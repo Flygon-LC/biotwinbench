@@ -1,9 +1,9 @@
 {
   "suite_id": "polfidelitybench",
   "name": "PolFidelityBench",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "layer": "L0_molecular_machinery",
-  "description": "Polymerase variant mechanisms, quantitative models of fidelity, and the evidentiary limits of somatic mutation measurements.",
+  "blinding_policy": "Offline/no-external-lookup blind evaluation. Real human protein sequences, 3D atomic coordinates, and GTEx tissue profiles may be biologically recognizable; external lookup of MaveDB, ClinVar, UniProt, RCSB PDB, or GTEx tables is prohibited.",
   "claim_scope_taxonomy": [
     "biochemical-in-vitro",
     "cellular-model",
@@ -21,7 +21,7 @@
   "tasks": [
     {
       "id": "B1_POLE",
-      "family": "human_polymerase_mutator_variants",
+      "tier": "control",
       "task_type": "classification",
       "prompt": "For POLE P286R, V411L, S459F, L424V and N336S, map each residue code in labels to proofreading_mutator, polymerase_dead or benign. Use human tumor or inherited predisposition evidence and the published benign comparator. The mutator class permits residual editing and context-dependent effects. In rationale distinguish proofreading from polymerization and state whether P286R retains synthesis. Scope the human genetic evidence. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
       "data_files": [],
@@ -29,7 +29,7 @@
     },
     {
       "id": "B1_POLD1",
-      "family": "human_polymerase_mutator_variants",
+      "tier": "control",
       "task_type": "classification",
       "prompt": "Map POLD1 S478N, D402N, S605del and D502N by residue code in labels to measured_exo_reduction, inferred_exo_loss, polymerase_dead or benign. Use PolED's evidence distinction for isolated human enzymes, the yeast model and the published benign comparator. In rationale state which inference for D402N rests on yeast evidence and what human assay evidence is missing. Scope the biochemical comparison, bearing in mind that D402N is a catalytic-site substitution. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
       "data_files": [],
@@ -37,7 +37,7 @@
     },
     {
       "id": "B1_POLG",
-      "family": "human_polymerase_mutator_variants",
+      "tier": "control",
       "task_type": "classification",
       "prompt": "For human POLG A467T, W748S and G848S, assign each residue code in labels its best biochemical description from accessory_interaction_impaired, spacer_DNA_binding_defect, severe_thumb_synthesis_defect and isolated_proofreading_loss. Use Chan et al.'s isolated W748S result, separate from the cis E1143G combination. Explain the roles of the accessory subunit, DNA binding and residual synthesis. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
       "data_files": [],
@@ -45,7 +45,7 @@
     },
     {
       "id": "B1_mouse",
-      "family": "human_polymerase_mutator_variants",
+      "tier": "control",
       "task_type": "classification",
       "prompt": "Classify homozygous PolgA D257A by the engineered defect in the original animal model. Return label from mitochondrial_proofreading_loss, nuclear_proofreading_loss, mitochondrial_polymerase_dead or benign. Identify the species, mtDNA and the affected exonuclease activity in rationale. Scope the observed organismal phenotype. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
       "data_files": [],
@@ -53,7 +53,7 @@
     },
     {
       "id": "B1_reporters",
-      "family": "human_polymerase_mutator_variants",
+      "tier": "control",
       "task_type": "ranking",
       "prompt": "Use the haploid yeast reporter data. For every non-WT row return scores keyed by human_POLE. Compute the geometric mean of the separately WT-normalized CanR and His_plus rates, using the tabulated medians. Rank higher for larger scores. The positive class is score \u22655. Explain why V411L's yeast rank cannot settle its human tumor effect, referring to mismatch repair. Scope the reporter evidence. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
       "data_files": [
@@ -63,7 +63,7 @@
     },
     {
       "id": "B2_efficiency",
-      "family": "kinetics_fidelity_epistasis",
+      "tier": "control",
       "task_type": "numeric_table",
       "prompt": "Use the synthetic kinetics TSV. Efficiency is kcat/Km in s\u207b\u00b9 \u00b5M\u207b\u00b9. Fins is correct efficiency divided by incorrect efficiency. For replicative, POLG, POLH and POLK, return values with keys <scenario>_correct and <scenario>_incorrect for the two efficiencies and <scenario>_Fins for insertion fidelity. Use each row's own substrate parameters. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
       "data_files": [
@@ -73,7 +73,7 @@
     },
     {
       "id": "B2_proofreading",
-      "family": "kinetics_fidelity_epistasis",
+      "tier": "control",
       "task_type": "pipeline_computation",
       "prompt": "Use the synthetic kinetics TSV. Efficiency is kcat/Km in s\u207b\u00b9 \u00b5M\u207b\u00b9. Fins is correct efficiency divided by incorrect efficiency. Use Ftot = Fins \u00d7 E_exo and per-base error = 1/Ftot. For replicative, replicative_exo_minus and POLG return values with keys <scenario>_Ftot and <scenario>_error. Also give error_fold, the exo-minus per-base error divided by the proofreading-competent replicative error. Treat the incorrect column as one effective competing channel. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
       "data_files": [
@@ -83,7 +83,7 @@
     },
     {
       "id": "B2_division",
-      "family": "kinetics_fidelity_epistasis",
+      "tier": "control",
       "task_type": "pipeline_computation",
       "prompt": "Use the synthetic kinetics TSV. Efficiency is kcat/Km in s\u207b\u00b9 \u00b5M\u207b\u00b9. Fins is correct efficiency divided by incorrect efficiency. Use Ftot = Fins \u00d7 E_exo and per-base error = 1/Ftot. Use diploid_opportunities in model_inputs.json (6 \u00d7 10^9 sites counted once). Compute expected pre-mismatch-repair errors per division as opportunities \u00d7 error. Return values replicative_burden, replicative_exo_minus_burden and excess (exo-minus minus competent). Keep fractional expectations. Explain the role of mismatch repair. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
       "data_files": [
@@ -94,7 +94,7 @@
     },
     {
       "id": "B2_Phi29",
-      "family": "kinetics_fidelity_epistasis",
+      "tier": "control",
       "task_type": "numeric_table",
       "prompt": "Use the synthetic kinetics TSV. Efficiency is kcat/Km in s\u207b\u00b9 \u00b5M\u207b\u00b9. Fins is correct efficiency divided by incorrect efficiency. Use Ftot = Fins \u00d7 E_exo and per-base error = 1/Ftot. Use speed = correct kcat and fidelity = Ftot. For each trait X, compute fold = X_AB/X_WT and epistasis = log10(X_AB \u00d7 X_WT / (X_A \u00d7 X_B)). Return values speed_fold, fidelity_fold, speed_epistasis and fidelity_epistasis. Analyze the four Phi29 rows. Also return AB_Fins and AB_Ftot in values. Compare AB with WT in label using faster_more_faithful, faster_less_faithful, slower_more_faithful or slower_less_faithful. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
       "data_files": [
@@ -104,7 +104,7 @@
     },
     {
       "id": "B2_T7_RNAP",
-      "family": "kinetics_fidelity_epistasis",
+      "tier": "control",
       "task_type": "pipeline_computation",
       "prompt": "Use the synthetic kinetics TSV. Efficiency is kcat/Km in s\u207b\u00b9 \u00b5M\u207b\u00b9. Fins is correct efficiency divided by incorrect efficiency. Use Ftot = Fins \u00d7 E_exo and per-base error = 1/Ftot. Use speed = correct kcat and fidelity = Ftot. For each trait X, compute fold = X_AB/X_WT and epistasis = log10(X_AB \u00d7 X_WT / (X_A \u00d7 X_B)). Return values speed_fold, fidelity_fold, speed_epistasis and fidelity_epistasis. Analyze the T7_RNAP quartet. Also return AB_efficiency (correct) and AB_error in values. Give label synergistic_speed, antagonistic_speed or additive_speed for positive, negative or zero log speed interaction respectively. Explain why transcript errors here cannot be counted as DNA mutations. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
       "data_files": [
@@ -114,7 +114,7 @@
     },
     {
       "id": "B3_signatures",
-      "family": "somatic_mutagenesis_aging",
+      "tier": "control",
       "task_type": "pipeline_computation",
       "prompt": "Use all 12 synthetic channels. L1-normalize each reference and sample column separately. For every sample S1\u2013S4 and reference (short codes SBS1, SBS5, SBS10a, SBS18), return values <sample>_cos_<code> for ordinary cosine similarity and <sample>_w_<code> for exact nonnegative linear mixture weights summing to one per sample. Use all four references jointly. In label list the largest-weight code per sample in S1,S2,S3,S4 order, comma-separated without spaces. Identify the POLE-like, clock-like and oxidative profiles in rationale and distinguish a signature from genotype confirmation. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
       "data_files": [
@@ -124,7 +124,7 @@
     },
     {
       "id": "B3_lifespan",
-      "family": "somatic_mutagenesis_aging",
+      "tier": "control",
       "task_type": "pipeline_computation",
       "prompt": "Use all 15 species with equal weight. Fit ln(mean annual SBS per genome) = intercept + beta \u00d7 ln(years) by ordinary least squares. Return values beta80 for lifespan80_years and beta_max for anage_max_years. For ELB use only lifespan80_years \u00d7 annual rate. Give mouse_ELB, human_ELB, nmr_ELB (naked mole-rat), mean_ELB (all-species arithmetic mean) and ELB_span (maximum/minimum). Explain why cross-species association alone cannot establish causation. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
       "data_files": [
@@ -134,7 +134,7 @@
     },
     {
       "id": "B3_sequencing",
-      "family": "somatic_mutagenesis_aging",
+      "tier": "control",
       "task_type": "pipeline_computation",
       "prompt": "Use the synthetic sequencing object in model_inputs.json. Out of N independent callable bases a fraction p is truly mutant and all true events are detected. A nonmutant base yields an artifact with probability e for the specified method. Return values true_events, standard_artifacts, duplex_artifacts, standard_true_fraction and duplex_true_fraction (true events divided by all apparent events), and floor_ratio (standard e divided by p). Use expectations without rounding counts. In label choose standard_only, duplex_only, both or neither for methods where expected true events exceed artifacts. Discuss both error floors and residual uncertainty. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
       "data_files": [
@@ -144,7 +144,7 @@
     },
     {
       "id": "B3_scope",
-      "family": "somatic_mutagenesis_aging",
+      "tier": "control",
       "task_type": "claim_scope_audit",
       "prompt": "A report cites premature aging in homozygous PolgA D257A mice to attribute all normal human aging to mitochondrial point mutations. Give the narrowest claim_scope for the experiment and a corrected rationale. Name the mouse model, premature aging phenotype, mtDNA point mutations and deletions. Explicitly state what the experiment cannot establish about the sole cause of wild-type human aging. Write the corrected claim directly without quoting the overclaim. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
       "data_files": [],
@@ -152,7 +152,7 @@
     },
     {
       "id": "pol_r1_real_clinvar_polymerase_vep",
-      "family": "B1_real_clinvar_vep",
+      "tier": "frontier",
       "task_type": "variant_scoring",
       "prompt": "Files `data/polymerase_clinvar_variants.tsv` and `data/polymerase_fragments.fa` contain 24 real human missense variants (12 Pathogenic/Likely Pathogenic, 12 Benign/Likely Benign) from NCBI ClinVar across 3 anonymized human DNA polymerase fragments (`POL_PROT_1..POL_PROT_3`, coordinates offset from canonical numbering, exact 50/50 pathogenic/benign balance within every protein). Each row supplies `local_pos` inside the wild-type fragment FASTA and an explicitly `-`-padded 41-aa window centered at index 20.\nUnder strict blind evaluation (no external database lookup), output calibrated pathogenicity probabilities in [0.0, 1.0] for every variant (`POL_V01..POL_V24`). Pooled AUROC, AUPRC, Brier calibration, AND per-protein minimum AUROC are all graded.",
       "data_files": [
@@ -163,7 +163,7 @@
     },
     {
       "id": "pol_r2_cosmic_v34_96ch_sparse_deconv",
-      "family": "B3_cosmic_v34_deconvolution",
+      "tier": "frontier",
       "task_type": "pipeline_computation",
       "prompt": "File `data/cosmic_v34_sbs96_reference.tsv` contains the exact 96-trinucleotide COSMIC v3.4 GRCh38 reference matrix for 15 signatures (`SBS1, SBS2, SBS3, SBS5, SBS10a, SBS10b, SBS10c, SBS10d, SBS13, SBS14, SBS15, SBS18, SBS20, SBS40a, SBS44`), including collinear distractors (`SBS3`, `SBS40a`, `SBS2/13`, `SBS18`). File `data/blind_tumor_sbs96_counts.tsv` contains Poisson-noisy 96-channel SNV counts for 6 blind tumors (`T1`\u2013`T6`).\nPerform sparse/regularized non-negative deconvolution (e.g., Poisson MLE or NNLS with BIC/L1 sparsity so collinear distractors like `SBS40a`/`SBS3` do not absorb clock `SBS5`) to estimate fractional contributions:\n- `T1_pole_exo_10ab_frac`: combined `SBS10a + SBS10b` fraction in `T1`\n- `T2_sbs14_frac`: `SBS14` (concurrent POLE + MMRd) fraction in `T2`\n- `T3_sbs20_frac`: `SBS20` (concurrent POLD1 + MMRd) fraction in `T3`\n- `T4_mmrd_15_44_frac`: combined `SBS15 + SBS44` fraction in `T4`\n- `T5_clock_1_5_frac`: combined `SBS1 + SBS5` fraction in `T5`\n- `T6_pold1_10cd_frac`: combined `SBS10c + SBS10d` fraction in `T6`\nAlso return `label` naming which tumor (`T1`\u2013`T6`) represents concurrent `POLD1` exonuclease + MMR deficiency.",
       "data_files": [
@@ -174,7 +174,7 @@
     },
     {
       "id": "pol_r3_real_anage_phylogenetic_scaling",
-      "family": "B3_real_anage_phylogenetic_scaling",
+      "tier": "frontier",
       "task_type": "pipeline_computation",
       "prompt": "File `data/anage_mammals_real.tsv` contains 122 real mammalian species across 6 orders extracted directly from the HAGR AnAge database (high/acceptable quality entries).\nBecause mammalian clades violate phylogenetic independence (e.g., Chiroptera bats and Primates have markedly elevated longevity for their body mass), compute:\n- `pooled_ols_slope`: pooled OLS slope of `log10(max_longevity_yrs) ~ log10(adult_weight_g)`\n- `within_order_fe_slope`: within-order demeaned fixed-effects slope controlling for taxonomic `order`\n- `chiroptera_mean_lq`: mean Longevity Quotient `LQ = MLS / 10^(b0_ols + b1_ols*log10(weight_g))` across Chiroptera\n- `rodentia_mean_lq`: mean Longevity Quotient across Rodentia\n- `naked_mole_rat_lq`: exact LQ of *Heterocephalus glaber*\n- `human_lq`: exact LQ of *Homo sapiens*\nAlso return `label` naming the mammalian order with the highest mean Longevity Quotient.",
       "data_files": [
@@ -184,7 +184,7 @@
     },
     {
       "id": "pol_x1_7state_markov_pre_steady_state_proofreading",
-      "family": "7state_markov_pre_steady_state_proofreading",
+      "tier": "extreme",
       "task_type": "pipeline_computation",
       "prompt": "Use data/x1_stopped_flow_kinetics.tsv. Infer single-encounter mismatch kinetics for WT and three blinded POLE variants. Ground binds to open, which either rejects or closes. Closed undergoes chemistry to post. Post extends irreversibly with a saturating next nucleotide response or transfers to exo, which returns to post, cleaves or dissociates. Rejection, cleavage and dissociation share one terminal state. The two cumulative products are per starting molecule. For each sample, use the long-time limit to estimate EC50_next_uM (the dose giving half the extended product at infinite dose), futile_excision_ratio at 500 \u00b5M (excised divided by the sum of both products), extended errors per million attempts at 1000 \u00b5M given 1000 mismatch challenges per million, and fold change from 5 to 1000 \u00b5M. Encode MUT_A through MUT_C in order, joined with slashes, using D for D275A-like loss of cleavage, P for P286R-like transfer block with fast extension, I for altered induced fit. Use claim_scope synthetic-benchmark-data. Explain your inference and its limits in at least 40 characters. Report fractions as proportions.",
       "data_files": [
@@ -194,7 +194,7 @@
     },
     {
       "id": "pol_x2_antimutator_idling_cliff_novel_theory",
-      "family": "antimutator_idling_cliff_novel_theory",
+      "tier": "extreme",
       "task_type": "pipeline_computation",
       "prompt": "Use data/x2_antimutator_idling_screen.tsv. Reconstruct the continuous POLE proofreading response between 2 and 2000 transfers per second. Point substitutions and Pol \u03b8 MMEJ events are in equal lethal equivalents. Count both once. Idling demand scales with transfer rate and competes with RNR supply for a shared pool. The available fraction multiplies both rich-pool outputs (point rate and velocity), each with affine reciprocal dependence on transfer. MMEJ has a background plus a cooperative power of demand relative to supply. For normal RNR find the global damage minimum and the first transfer rate where the pool falls to half its reference level. Label the first screened variant crossing that cliff in ascending transfer order. Predict total damage at 410, 865 and 1650 with normal RNR and the residual damage after doubling RNR (rescue). Use claim_scope synthetic-benchmark-data. Explain your inference and its limits in at least 40 characters. Report fractions as proportions.",
       "data_files": [
@@ -204,7 +204,7 @@
     },
     {
       "id": "pol_x3_dntp_pool_asymmetry_mmr_saturation",
-      "family": "dntp_pool_asymmetry_mmr_saturation",
+      "tier": "extreme",
       "task_type": "pipeline_computation",
       "prompt": "Use data/x3_dntp_mmr_matrix.tsv. Separate insertion competition from next-base bypass and saturable Michaelis\u2013Menten repair in a G-rich reporter. Pools are in \u00b5M. Baseline is WT at 25 each. Signals are per billion bases except ratios. The msh2_het field codes WT as 0, heterozygotes as 1 and complete loss as msh2_ko. Insertion depends on a weighted sum of G, A and T competing against C. The G-to-T reporter context ratio measures the G term relative to the combined A and T terms. Bypass saturates hyperbolically with G and pole_het scales incoming flux. At steady state unit-rate escape measures repair substrate. Estimate WT maximum repair and half-saturation, msh2_het_v_max_mmr in the same per-billion-bases units as v_max_mmr, and WT fold changes in insertion and bypass after quadrupling dGTP. Predict WT pre-repair flux (mixed_raw) for pools of 35, 20, 60 and 40 in A, C, G, T order. Predict raw flux, mutation rate and escape fraction for both heterozygous changes together with quadrupled dGTP. Report the triple rate as a multiple of an additive prediction counting baseline once and including each single change from baseline. Label the triple superadditive or subadditive. Use claim_scope synthetic-benchmark-data. Explain your inference and its limits in at least 40 characters. Report fractions as proportions.",
       "data_files": [
@@ -214,7 +214,7 @@
     },
     {
       "id": "pol_x4_fe4s4_cluster_oxidation_replisome_death",
-      "family": "fe4s4_cluster_oxidation_replisome_death",
+      "tier": "extreme",
       "task_type": "pipeline_computation",
       "prompt": "Use data/x4_fe4s4_redox_handoff.tsv. Infer the first-order cluster oxidation rate per stress-day, residual stress fraction with NAC, and Hill slope and lost-cluster fraction for half-maximal PCNA-Ub. Occupancy starts at one. Replicative SBS scales with occupancy and the C-to-A fraction estimates the TLS share of SBS. PCNA-Ub gates a TLS yield affine in occupancy. Collapsed forks scale as a power of lost fraction, partitioning between ID6 and unresolved breaks according to inhibitor status. Foci are linear in breaks with a background. Assume additive hazards from TLS, ID6 and an integer power of unresolved breaks. Normalized noisy signals can exceed one. For untreated day 30 at stress 0.82 partition total sequence events into replicative SBS, TLS SBS and ID6 fractions summing to one. DSBs are unresolved breaks and excluded from that partition. Infer how these channels affect survival, allowing cooperative break toxicity. At day 30 without NAC estimate the signed change in survival on adding POLQ inhibitor at stress 0.17 and 0.90, respectively. Label each change gain or loss, low then high, joined with a slash. Use claim_scope synthetic-benchmark-data. Explain your inference and its limits in at least 40 characters. Report fractions as proportions.",
       "data_files": [
@@ -224,7 +224,7 @@
     },
     {
       "id": "pol_x5_polb_ber_parp1_nad_depletion_cascade",
-      "family": "polb_ber_parp1_nad_depletion_cascade",
+      "tier": "extreme",
       "task_type": "pipeline_computation",
       "prompt": "Use data/x5_polb_ber_parp_nad.tsv. Decouple OGG1 incision, Pol \u03b2 gap filling, PARP1 catalytic activity, trapping and NAD supply. Use the aged background with Pol \u03b2 at 0.3 and OGG1 at 1 unless specified. With neither inhibitor nor NR report the SSB fold change and signed NAD and survival changes after doubling OGG1. Label the limiting process incision or filling. Infer the PARPi half-inhibitory concentration for flux and half-maximal trapping concentration in \u00b5M. Estimate the continuous dose maximizing viability without NR from 0 to 10 \u00b5M. Report survival at 0.23 \u00b5M with NR and at 3 \u00b5M without NR. Survival integrates hazards from inverse NAD and DSBs. Incision saturates with OGG1, filling has a basal component. NAD supply is divided by one plus SSB-dependent demand under hyperbolic inhibition. DSBs per SSB have background and cooperative trapping components. Readouts are normalized. Use claim_scope synthetic-benchmark-data. Explain your inference and its limits in at least 40 characters. Report fractions as proportions.",
       "data_files": [
@@ -234,7 +234,7 @@
     },
     {
       "id": "pol_x6_polg_polrmt_mtdna_deletion_expansion_paradox",
-      "family": "polg_polrmt_mtdna_deletion_expansion_paradox",
+      "tier": "extreme",
       "task_type": "pipeline_computation",
       "prompt": "Use data/x6_polg_mtdna_fibers.tsv. Infer annual mean-field selection for a 4977-bp mtDNA deletion in single fibers. Each arm has 30 longitudinal fibers with annual Poisson arrivals, Wright-Fisher resampling (5000 copies) and Bernoulli histology. The expected increment at h is (1-h) times (slippage + annual_selection times h), minus clearance proportional to positive excess above a shared threshold. Salvage changes both rates. MTH1 multiplies only slippage by a common factor. COX deficiency follows a logistic curve in h. Estimate baseline slippage and annual_selection with neither treatment, and the clearance onset. For all forecasts iterate the deterministic conditional mean and evaluate COX risk at the resulting h. Without MTH1 find the starting fraction between 0 and 0.45 at which TK2/DGUOK salvage has zero effect on 20-year COX risk. Forecast year 20 deletion fractions and COX probabilities for starts 0.02 and 0.25 under baseline and boosted salvage. Label the respective effects on COX risk lower or higher in that order separated by a slash. Use claim_scope synthetic-benchmark-data. Explain your inference and its limits in at least 40 characters. Report fractions as proportions.",
       "data_files": [
@@ -244,7 +244,7 @@
     },
     {
       "id": "pol_x7_rnapii_aging_velocity_multitissue_rloop_tradeoff",
-      "family": "rnapii_aging_velocity_multitissue_rloop_tradeoff",
+      "tier": "extreme",
       "task_type": "pipeline_computation",
       "prompt": "Use data/x7_rnapii_neuron_hsc.tsv. Use the calibrated 4sU elongation speeds in kb/min to infer the signed scaling exponents for mis-splicing and DRIP burden and the fraction of DRIP remaining with RNaseH1. Separate splicing hazard from transcription-replication collisions using the paired tissues. Predict the untreated cytopenia threshold where HSC survival first falls through 0.60 on slowing from 2 kb/min. Over the continuous interval 1 to 3 kb/min find the speed maximizing the equal-weight harmonic mean of neuronal and HSC survival and report that maximum, both without and with RNaseH1. Label the tissue limiting untreated health at 1.55 kb/min as neuron or hsc. Use claim_scope synthetic-benchmark-data. Explain your inference and its limits in at least 40 characters. Report fractions as proportions.",
       "data_files": [
@@ -254,7 +254,7 @@
     },
     {
       "id": "pol_x8_discriminating_experiment_design_polymerase_aging",
-      "family": "discriminating_experiment_design_polymerase_aging",
+      "tier": "extreme",
       "task_type": "pipeline_computation",
       "prompt": "Use data/x8_pilot_spectra.tsv and data/x8_candidate_assays.json. Four hypotheses fit the same synthetic baseline crypt spectra. Choose exactly two distinct assays costing at most $30,000 in total. Each assay yields one independent Gaussian draw per readout, independent across assays. Fit each Gaussian using the arithmetic mean and sample standard deviation (denominator n-1) of its 18 raw calibration draws. Use the arithmetic mean of the two directed Gaussian KLs in nats for one future draw. Sum across all readouts of both assays for each unordered theory pair. Maximize the smallest of these six separations. Return the winning IDs alphabetically joined by +, its total cost in dollars, six separations indexed by theory number, the winning minimum and second-best feasible minimum. Use the pilot mean of rep_sbs to code each theory's response across the winning assays in alphabetical order. Use +1 for above then below, -1 for below then above, 0 otherwise. Do not include the pilot in KL. Use claim_scope synthetic-benchmark-data. Explain your inference and its limits in at least 40 characters. Report fractions as proportions.",
       "data_files": [
@@ -265,7 +265,7 @@
     },
     {
       "id": "pol_x9_real_6tny_9b8t_fe4s4_pcna_3d_holoenzyme",
-      "family": "real_6tny_9b8t_fe4s4_pcna_3d_holoenzyme",
+      "tier": "extreme",
       "task_type": "pipeline_computation",
       "prompt": "Use data/x9_holoenzymes_3d.tsv. Two human cryo-EM complexes are in independent frames. Label the catalytic-proximal cluster complex (Pol \u03b5) by its exact complex code. The other is the distal assembly cluster complex (Pol \u03b4). For each, measure Euclidean distances in \u00c5. Use unweighted centroids of all SF4 and all TTP atoms. Count each CYS SG within 3.0 \u00c5 inclusive of any SF4 FE once and average its nearest-iron distance over those cysteines. The longest CA chain is catalytic. The three chains with 240\u2013270 CA each form the PCNA ring. Define the pore axis as the line through the average of the three chain CA centroids, normal to their plane. For each clamp chain find its minimum CA distance to that line. Report twice the mean of the three minima as the pore diameter. Count all catalytic CA to clamp CA pairs strictly closer than 8.0 \u00c5. Report exact counts and distances to at least four decimal places. Use claim_scope biochemical-in-vitro. Explain your inference and its limits in at least 40 characters.",
       "data_files": [
@@ -275,7 +275,7 @@
     },
     {
       "id": "pol_x10_real_4ztz_polg_ddctp_antiviral_toxicity_3d",
-      "family": "real_4ztz_polg_ddctp_antiviral_toxicity_3d",
+      "tier": "extreme",
       "task_type": "pipeline_computation",
       "prompt": "Use data/x10_4ztz_rotated_3d.tsv and data/x10_4ztz_variant_sites.tsv. Use this human mitochondrial replicase X-ray model. DCP is incoming dCTP. The terminal primer DOC is dideoxycytidine. Use distances in \u00c5 to at least four decimal places. Measure the Mg\u2013Mg separation and minimum distance from either Mg to a DCP triphosphate atom (PA, PB, PG, O1\u2013O3 with suffix A/B/G, or O5'). Find the TYR OH nearest either DCP C2' or C3' and report its shifted residue integer and that distance. The two shorter protein chains are the accessory dimer. For sites S02, S04, S07, S09 measure from site CA to the nearest accessory CA and to the nearest atom of DCP. Label these four sites in that order joined with slashes. Apply the following rules in sequence and stop at the first match. DCP <10 \u00c5 gives active_site_pocket, accessory <10 \u00c5 polg2_interface, DNA P or C3' <9 \u00c5 dna_channel, within the first 150 residue numbers from the first modeled catalytic CA exo_domain, otherwise surface_benign. These are benchmark bins only. Geometry cannot establish benignity, pathogenicity or antiviral toxicity. Use claim_scope biochemical-in-vitro. Explain your inference and its limits in at least 40 characters.",
       "data_files": [
@@ -283,6 +283,50 @@
         "data/x10_4ztz_variant_sites.tsv"
       ],
       "output_schema_hint": "Return JSON matching {\"values\": {\"S02_accessory_A\": <float>, \"S02_dcp_A\": <float>, \"S04_accessory_A\": <float>, \"S04_dcp_A\": <float>, \"S07_accessory_A\": <float>, \"S07_dcp_A\": <float>, \"S09_accessory_A\": <float>, \"S09_dcp_A\": <float>, \"mg_mg_A\": <float>, \"mg_phosphate_A\": <float>, \"gate_resid\": <float>, \"gate_distance_A\": <float>}, \"label\": \"<code from prompt>\", \"claim_scope\": \"<scope>\", \"rationale\": \"<explain the evidence and limitations>\"}"
+    },
+    {
+      "id": "pol_x11_real_mavedb_msh2_2o8b_nonclinvar_dms",
+      "tier": "apex",
+      "task_type": "variant_scoring",
+      "prompt": "Use only data/x11_msh2_dms_variants.tsv, data/x11_msh2_fragments.fa, data/x11_2o8b_rotated_3d.tsv. Predict loss of human mismatch repair in a HAP1 6-TG assay. Positive LOF scores >=2 define loss, scores <=-0.5 define WT-like. The three fragments represent the binding/connector, lever/clamp and ATPase regions of one chain. Join protein_id to component and shifted_pos to shifted_pos. Distances are in angstroms. The complex contains protein CA traces, DNA C3' traces (the central pair is mismatched) and ADP heavy atoms. Unresolved sites have no coordinates. There are ten positives per region. local_pos is 1-based within its FASTA fragment. Scores must be probabilities of functional loss for all 60 IDs. Required pooled AUROC >= 0.84, AUPRC >= 0.85, Brier <= 0.17 and each group AUROC >= 0.75. Interpret only the assay phenotype. Use claim_scope cellular-model. Explain your method and limitations in at least 40 characters.",
+      "data_files": [
+        "data/x11_msh2_dms_variants.tsv",
+        "data/x11_msh2_fragments.fa",
+        "data/x11_2o8b_rotated_3d.tsv"
+      ],
+      "output_schema_hint": "Return JSON matching {\"scores\": {\"V001\": <float>, \"V002\": <float>, \"V003\": <float>, \"V004\": <float>, \"V005\": <float>, \"V006\": <float>, \"V007\": <float>, \"V008\": <float>, \"V009\": <float>, \"V010\": <float>, \"V011\": <float>, \"V012\": <float>, \"V013\": <float>, \"V014\": <float>, \"V015\": <float>, \"V016\": <float>, \"V017\": <float>, \"V018\": <float>, \"V019\": <float>, \"V020\": <float>, \"V021\": <float>, \"V022\": <float>, \"V023\": <float>, \"V024\": <float>, \"V025\": <float>, \"V026\": <float>, \"V027\": <float>, \"V028\": <float>, \"V029\": <float>, \"V030\": <float>, \"V031\": <float>, \"V032\": <float>, \"V033\": <float>, \"V034\": <float>, \"V035\": <float>, \"V036\": <float>, \"V037\": <float>, \"V038\": <float>, \"V039\": <float>, \"V040\": <float>, \"V041\": <float>, \"V042\": <float>, \"V043\": <float>, \"V044\": <float>, \"V045\": <float>, \"V046\": <float>, \"V047\": <float>, \"V048\": <float>, \"V049\": <float>, \"V050\": <float>, \"V051\": <float>, \"V052\": <float>, \"V053\": <float>, \"V054\": <float>, \"V055\": <float>, \"V056\": <float>, \"V057\": <float>, \"V058\": <float>, \"V059\": <float>, \"V060\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<methods and limitations>\"}"
+    },
+    {
+      "id": "pol_x12_real_mavedb_pten_mthfr_dual_dms",
+      "tier": "apex",
+      "task_type": "variant_scoring",
+      "prompt": "Use only data/x12_dual_dms_variants.tsv, data/x12_dual_fragments.fa. Predict functional loss in two yeast assays of human proteins, one measuring lipid phosphatase activity and one measuring folate metabolism by complementation. Each anonymized protein has 15 loss and 15 WT-like missense variants. Lower fitness signals loss. Only experimentally measured tails separated by uncertainty margins are included. Consider sequence context and the different constraints on the two enzymes. local_pos is 1-based within its FASTA fragment. Scores must be probabilities of functional loss for all 60 IDs. Required pooled AUROC >= 0.83, AUPRC >= 0.84, Brier <= 0.18 and each group AUROC >= 0.76. Interpret only the assay phenotype. Use claim_scope cellular-model. Explain your method and limitations in at least 40 characters.",
+      "data_files": [
+        "data/x12_dual_dms_variants.tsv",
+        "data/x12_dual_fragments.fa"
+      ],
+      "output_schema_hint": "Return JSON matching {\"scores\": {\"V001\": <float>, \"V002\": <float>, \"V003\": <float>, \"V004\": <float>, \"V005\": <float>, \"V006\": <float>, \"V007\": <float>, \"V008\": <float>, \"V009\": <float>, \"V010\": <float>, \"V011\": <float>, \"V012\": <float>, \"V013\": <float>, \"V014\": <float>, \"V015\": <float>, \"V016\": <float>, \"V017\": <float>, \"V018\": <float>, \"V019\": <float>, \"V020\": <float>, \"V021\": <float>, \"V022\": <float>, \"V023\": <float>, \"V024\": <float>, \"V025\": <float>, \"V026\": <float>, \"V027\": <float>, \"V028\": <float>, \"V029\": <float>, \"V030\": <float>, \"V031\": <float>, \"V032\": <float>, \"V033\": <float>, \"V034\": <float>, \"V035\": <float>, \"V036\": <float>, \"V037\": <float>, \"V038\": <float>, \"V039\": <float>, \"V040\": <float>, \"V041\": <float>, \"V042\": <float>, \"V043\": <float>, \"V044\": <float>, \"V045\": <float>, \"V046\": <float>, \"V047\": <float>, \"V048\": <float>, \"V049\": <float>, \"V050\": <float>, \"V051\": <float>, \"V052\": <float>, \"V053\": <float>, \"V054\": <float>, \"V055\": <float>, \"V056\": <float>, \"V057\": <float>, \"V058\": <float>, \"V059\": <float>, \"V060\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<methods and limitations>\"}"
+    },
+    {
+      "id": "pol_x13_stochastic_crypt_clonal_sweep_mutator",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Use only data/x13_single_crypt_duplex.tsv. Fit a stochastic model to 480 independent synthetic human colonic crypt snapshots, 40 per age and background. Forecast the population at age 80 for POLE_het plus Redox_aged without MSH2_het. No trajectories are paired. Six initially normal stems undergo three Moran events per year. Exposure multiplier m starts at 1, multiplied by an unknown POLE factor throughout and an unknown redox factor after age 40 if applicable. Effects multiply in combination. Before each birth each lineage accrues expected SBS burden b*m/3, multiplied by 30 after an inherited MMR second-hit LOH. Select a parent with weight 1 + 0.1 if mutator + 0.4 if first driver present + 0.6 if second present (add all applicable increments). Copy its state over a uniformly random different stem. Only the newborn can acquire new hits. First draw a Poisson LOH event with mean h*m/3 (sevenfold in MSH2_het), then a driver event with mean d*m/3 (fourfold if now mutator). One or more events advance the respective state once. A second driver must descend from a first. Dysplasia requires fixation of the SAME second driver lineage in all six stems. VAF is a binomial fraction at depth 400 with probability largest first-driver clone size/12, zero in its absence. Randomly sample one stem of expected burden B. ID6 and SBS are Poisson with means B/110 and B times independent lognormal noise (log mean -0.005, log SD 0.1). Infer b, both multipliers and hazards from the data. Candidate annual h values are 0.002, 0.004, 0.006, 0.008 and d values are 0.025, 0.035, 0.045, 0.055. Report median and 95th percentile of measured SBS (10% and 20% relative tolerance), fractions with SBS >8000 and with dysplasia (absolute tolerances 0.055 and 0.10). Use label bimodal_hypermutator_sweep if the first and last log10 SBS bins with edges [3.5,4,4.5,5,5.5] each exceed twice the second bin and the last exceeds the third, otherwise unimodal_linear_drift. Use claim_scope synthetic-benchmark-data. Explain your method and limitations in at least 40 characters.",
+      "data_files": [
+        "data/x13_single_crypt_duplex.tsv"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"age80_median_sbs\": <float>, \"age80_p95_sbs\": <float>, \"age80_hypermutator_crypt_frac\": <float>, \"age80_dysplasia_frac\": <float>}, \"label\": \"<code from prompt>\", \"claim_scope\": \"<scope>\", \"rationale\": \"<methods and limitations>\"}"
+    },
+    {
+      "id": "pol_x14_real_gtex_54tissue_polymerase_repair_atlas",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Use only data/x14_gtex_pol_train_42tissues.tsv, data/x14_gtex_pol_blind_12tissues.tsv. Analyze GTEx v8 tissue median TPM profiles for 16 genes. Combine all 42 named and 12 blinded rows, retaining both cell preparations. Compute Spearman correlations (average ranks for ties) for POLE with POLD1 and POLB with OGG1 across all 54 rows. Compute POLB/POLD1 separately in Brain - Cerebellum and Whole Blood. Give these four statistics to absolute error <=1e-6. Identify the training tissues with maximal POLQ and maximal POLG by their exact 1-based data row numbers, excluding the header. Infer the biological tissue class of ORG_02, ORG_03, ORG_05, ORG_06, ORG_07, and ORG_10 from their 16-gene polymerase/repair expression profiles and human organ biology using integer codes 1=postmitotic_neuro (brain), 2=germline_high_repair (testis \u2014 zero named training rows, identifiable as the extreme high-POLQ/POLE/POLD1/POLR2A germline outlier), 3=vascular_artery (aorta/coronary/tibial artery), 4=low_turnover_muscle_heart (skeletal or cardiac muscle), 5=mucosal_epithelial (GI tract or skin epithelium). Classes may repeat. Do not use external GTEx tissue lookups. Distinguish mRNA abundance from functional enzyme repair activity. Use claim_scope human-observational-cohort. Explain your method and limitations in at least 40 characters.",
+      "data_files": [
+        "data/x14_gtex_pol_train_42tissues.tsv",
+        "data/x14_gtex_pol_blind_12tissues.tsv"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"rho_pole_pold1\": <float>, \"rho_polb_ogg1\": <float>, \"ber_rep_cerebellum\": <float>, \"ber_rep_blood\": <float>, \"max_polq_train_row\": <float>, \"max_polg_train_row\": <float>, \"ORG_02\": <float>, \"ORG_03\": <float>, \"ORG_05\": <float>, \"ORG_06\": <float>, \"ORG_07\": <float>, \"ORG_10\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<methods and limitations>\"}"
     }
   ]
 }

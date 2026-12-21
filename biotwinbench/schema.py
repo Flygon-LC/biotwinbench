@@ -47,6 +47,7 @@ ALLOWED_REGISTRY_STATUSES = {
     "implemented_v0.2",
     "pilot_v0.2",
     "implemented_v0.3",
+    "implemented_v0.4",
     "planned",
     "wrapped_external",
 }

@@ -33,11 +33,13 @@ jobs:
       - name: Run automated shortcut, leakage, and key-completeness audit
         run: biotwinbench audit
 
-      - name: Smoke-test full-lifecycle telomere, polymerase, and coupled simulators
+      - name: Smoke-test full-lifecycle telomere, polymerase, coupled, and 10-organ human-body simulators
         run: |
           biotwinbench simulate --engine telomere --list-protocols > /dev/null
           biotwinbench simulate --engine polymerase --list-protocols > /dev/null
           biotwinbench simulate --engine coupled --protocol pareto_optimum > /dev/null
+          biotwinbench simulate --engine human_body --list-protocols > /dev/null
+          biotwinbench simulate --engine human_body --protocol balanced_multiorgan_geroprotection > /dev/null
 
       - name: Run full unit test suite (including Kaggle & Inspect export compilation)
         run: python3 -m unittest discover -s tests -v

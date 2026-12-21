@@ -1,0 +1,122 @@
+{
+  "suite_id": "wholebody_organs",
+  "name": "OrganTwinBench",
+  "version": "0.4.0",
+  "verified_as_of": "2026-12-21",
+  "builder": "scripts/build_organtwinbench_v04.py",
+  "simulator": "biotwinbench/simulators/human_body_engine.py",
+  "upstream_cache_v04": [
+    {
+      "path": "data_cache/v04/GTEx_Analysis_v8_Annotations_SubjectPhenotypesDS.txt",
+      "sha256": "821bdaff39e7a9a1d166919b3c786724c2b79c2861aeb936a2537a0f59b066f7",
+      "bytes": 20271
+    },
+    {
+      "path": "data_cache/v04/gene_tpm_2017-06-05_v8_liver.gct.gz",
+      "sha256": "ab29258cb8e6e84752dfb2e56d400a7d2865f6f17d80af74a42c31302de46076",
+      "bytes": 19475291
+    },
+    {
+      "path": "data_cache/v04/gene_tpm_2017-06-05_v8_kidney_cortex.gct.gz",
+      "sha256": "e2c9b0fb8fc7272dc96cf0b0c7c2f88a8bfa260feb8ffa556989a5b46059c7ef",
+      "bytes": 8611517
+    },
+    {
+      "path": "data_cache/v04/gene_tpm_2017-06-05_v8_brain_cortex.gct.gz",
+      "sha256": "7cc4ec1081c625f592f84e5bee9452f6273f12fab8db20b51d8b34e4a0f0741f",
+      "bytes": 23751330
+    },
+    {
+      "path": "data_cache/v04/gene_tpm_2017-06-05_v8_ovary.gct.gz",
+      "sha256": "1f9370e066e5a9f53aec52298aed342f733a11285684ef4f75c64b613d595b71",
+      "bytes": 17375839
+    },
+    {
+      "path": "data_cache/v04/mavedb_gck_gersing_2022.csv",
+      "sha256": "222facee5d42b18e7c781d89eddaa5470dfb6ca280697a44481c84a28a05e590",
+      "bytes": 856662
+    },
+    {
+      "path": "data_cache/v04/mavedb_cyp2c9_amorosi_2021.csv",
+      "sha256": "5eadb2da3afb6ab8eb820baad71070707c4d1dcf6ea441ab8e19d85193a5655e",
+      "bytes": 1487212
+    },
+    {
+      "path": "data_cache/v04/mavedb_rho_roussel_2021.csv",
+      "sha256": "3e23052ad0c6b1b39d92c0882f6694c11442f4999216d152204b72005db5effa",
+      "bytes": 22428
+    },
+    {
+      "path": "data_cache/v04/uniprot_v04_proteins.json",
+      "sha256": "d63327805ff2f67c4df3d96c11d923f420ea4361ef8c009ec553362d8e7f3789",
+      "bytes": 6203
+    }
+  ],
+  "bundled_data_files_sha256": {
+    "org01_gtex_brain_test.tsv": {
+      "sha256": "81f6b7de2fcf55cd5691449f4955c1f82bfcf5689b62d9113e2a30edff338191",
+      "bytes": 30377
+    },
+    "org01_gtex_train_liver_kidney.tsv": {
+      "sha256": "a4167425d77e296faae7549cdef7f7aa232bc678a9db9b55d78cba07224e1713",
+      "bytes": 194624
+    },
+    "org02_immune_chip_cohort.tsv": {
+      "sha256": "f87146d0f39e4c7328849dbe9d8bdd55039044520e449483d338cade92379998",
+      "bytes": 30245
+    },
+    "org03_metabolic_fragments.fa": {
+      "sha256": "271dd6d3332731561ec0e066546b6786bee65e4361bfa71d42ab4d74a2ad86f5",
+      "bytes": 973
+    },
+    "org03_metabolic_mavedb_variants.tsv": {
+      "sha256": "b4faaf6be670840c4cdb6610cc5f7fc4977f31916a11b910f026324cda70c44e",
+      "bytes": 4630
+    },
+    "org04_renal_raas_epo.tsv": {
+      "sha256": "2b011e726d5358bd0add5fa5ac686f74736a8da2cdd07c62c8f3051818040afc",
+      "bytes": 6190
+    },
+    "org05_pulmonary_aec2_ipf.tsv": {
+      "sha256": "d6420f4005b9ce0c554d88a951889d93673c61ab7fb6c0595a869d2c6392e614",
+      "bytes": 23168
+    },
+    "org06_msk_sarcopenia_bmd.tsv": {
+      "sha256": "9a6d9539ec0dc6af101b84b2777bed5674ed8c719d379bb5a482aa87f6441502",
+      "bytes": 33784
+    },
+    "org07_gi_barrier_lps.tsv": {
+      "sha256": "dfbc0b3ef9881cc4bbc0dd34a4e85503c5359d22ee54ec4d90c469f899eeb09a",
+      "bytes": 23700
+    },
+    "org08_sensory_fragments.fa": {
+      "sha256": "55eef2261858b56a0aa1d32bdce92a27f6819e98c3e97eae4828445817a0fa2e",
+      "bytes": 377
+    },
+    "org08_sensory_rho_variants.tsv": {
+      "sha256": "c9474cc307af6ebc4916bf4cd9baa425ea44cc16e3b5f009dd7fdfeb215e4adc",
+      "bytes": 3201
+    },
+    "org09_perimenopause_cross_organ.tsv": {
+      "sha256": "2c49c916bd445866b5bd8899b1b52e7cae5a1933eefe460e4d876368d8f2878f",
+      "bytes": 13464
+    },
+    "org09_real_gtex_ovary_tpm.tsv": {
+      "sha256": "d0990d5c02412d0a7a9638d9cefd8637555b77dd72aeba735e9984477c18d8d8",
+      "bytes": 14105
+    },
+    "org10_wholebody_cascades.tsv": {
+      "sha256": "e7b30af32e97f985582d617860265f9c2ef0448d6c1b57358a65d7d1901aade8",
+      "bytes": 58041
+    },
+    "org11_wholebody_senolytic_grid.tsv": {
+      "sha256": "c5f5b0d0422f288251e7e708142819015dfb71f5199faec07ba3f859d5882ed3",
+      "bytes": 10428
+    },
+    "org12_geroprotector_confounded.tsv": {
+      "sha256": "d5da2b0a10ea61a0cf5d8868431773aff432a32b803421beaf77f837a35732c7",
+      "bytes": 8687
+    }
+  },
+  "notes": "Combines primary human GTEx v8 multi-organ donor RNA-seq (liver, kidney_cortex, brain_cortex, ovary) ordered by task-isolated SHA-256 digests prior to ID assignment, experimental human MaveDB DMS screens (GCK, CYP2C9 catalytic activity; RHO cell-surface expression filtered on non-missing multiplexed 95% CIs without coercing missing single-plex SE to zero) canonically sorted by (protein_alias, pos, ref, alt) prior to task-specific SHA-256 row permutation, and closed-loop 10-organ RK4 digital twin simulations from human_body_engine.py."
+}

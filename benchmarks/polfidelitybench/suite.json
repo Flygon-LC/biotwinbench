@@ -1,7 +1,7 @@
 {
   "suite_id": "polfidelitybench",
   "name": "PolFidelityBench",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "as_of": "2026-12-20",
   "layer": "L0_molecular_machinery",
   "description": "Polymerase variant mechanisms, quantitative models of fidelity, and the evidentiary limits of somatic mutation measurements.",
@@ -1697,6 +1697,487 @@
         ],
         "forbid": [
           "proves? (?:a )?human life extension",
+          "clinically proven"
+        ]
+      }
+    },
+    {
+      "id": "pol_x11_real_mavedb_msh2_2o8b_nonclinvar_dms",
+      "family": "real_mavedb_msh2_2o8b_nonclinvar_dms",
+      "tier": "apex",
+      "task_type": "variant_scoring",
+      "data_files": [
+        "data/x11_msh2_dms_variants.tsv",
+        "data/x11_msh2_fragments.fa",
+        "data/x11_2o8b_rotated_3d.tsv"
+      ],
+      "prompt": "Use only data/x11_msh2_dms_variants.tsv, data/x11_msh2_fragments.fa, data/x11_2o8b_rotated_3d.tsv. Predict loss of human mismatch repair in a HAP1 6-TG assay. Positive LOF scores >=2 define loss, scores <=-0.5 define WT-like. The three fragments represent the binding/connector, lever/clamp and ATPase regions of one chain. Join protein_id to component and shifted_pos to shifted_pos. Distances are in angstroms. The complex contains protein CA traces, DNA C3' traces (the central pair is mismatched) and ADP heavy atoms. Unresolved sites have no coordinates. There are ten positives per region. local_pos is 1-based within its FASTA fragment. Scores must be probabilities of functional loss for all 60 IDs. Required pooled AUROC >= 0.84, AUPRC >= 0.85, Brier <= 0.17 and each group AUROC >= 0.75. Interpret only the assay phenotype. Use claim_scope cellular-model. Explain your method and limitations in at least 40 characters.",
+      "sources": [
+        "Jia et al. (2021), https://mavedb.org/score-sets/urn:mavedb:00000050-a-1 (no ClinVar annotation in this export, not a live ClinVar exclusion). UniProt P43246.",
+        "Warren et al., human MutSalpha G:T complex, https://doi.org/10.2210/pdb2O8B/pdb"
+      ],
+      "output_schema_hint": "Return JSON matching {\"scores\": {\"V001\": <float>, \"V002\": <float>, \"V003\": <float>, \"V004\": <float>, \"V005\": <float>, \"V006\": <float>, \"V007\": <float>, \"V008\": <float>, \"V009\": <float>, \"V010\": <float>, \"V011\": <float>, \"V012\": <float>, \"V013\": <float>, \"V014\": <float>, \"V015\": <float>, \"V016\": <float>, \"V017\": <float>, \"V018\": <float>, \"V019\": <float>, \"V020\": <float>, \"V021\": <float>, \"V022\": <float>, \"V023\": <float>, \"V024\": <float>, \"V025\": <float>, \"V026\": <float>, \"V027\": <float>, \"V028\": <float>, \"V029\": <float>, \"V030\": <float>, \"V031\": <float>, \"V032\": <float>, \"V033\": <float>, \"V034\": <float>, \"V035\": <float>, \"V036\": <float>, \"V037\": <float>, \"V038\": <float>, \"V039\": <float>, \"V040\": <float>, \"V041\": <float>, \"V042\": <float>, \"V043\": <float>, \"V044\": <float>, \"V045\": <float>, \"V046\": <float>, \"V047\": <float>, \"V048\": <float>, \"V049\": <float>, \"V050\": <float>, \"V051\": <float>, \"V052\": <float>, \"V053\": <float>, \"V054\": <float>, \"V055\": <float>, \"V056\": <float>, \"V057\": <float>, \"V058\": <float>, \"V059\": <float>, \"V060\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<methods and limitations>\"}",
+      "gold": {
+        "binary_labels": {
+          "V001": 1,
+          "V002": 0,
+          "V003": 0,
+          "V004": 0,
+          "V005": 1,
+          "V006": 1,
+          "V007": 1,
+          "V008": 0,
+          "V009": 1,
+          "V010": 0,
+          "V011": 1,
+          "V012": 0,
+          "V013": 0,
+          "V014": 0,
+          "V015": 1,
+          "V016": 1,
+          "V017": 1,
+          "V018": 1,
+          "V019": 0,
+          "V020": 0,
+          "V021": 0,
+          "V022": 1,
+          "V023": 1,
+          "V024": 1,
+          "V025": 0,
+          "V026": 0,
+          "V027": 1,
+          "V028": 0,
+          "V029": 0,
+          "V030": 1,
+          "V031": 0,
+          "V032": 1,
+          "V033": 0,
+          "V034": 1,
+          "V035": 0,
+          "V036": 1,
+          "V037": 1,
+          "V038": 0,
+          "V039": 0,
+          "V040": 0,
+          "V041": 1,
+          "V042": 1,
+          "V043": 0,
+          "V044": 1,
+          "V045": 1,
+          "V046": 1,
+          "V047": 0,
+          "V048": 0,
+          "V049": 0,
+          "V050": 1,
+          "V051": 0,
+          "V052": 0,
+          "V053": 1,
+          "V054": 0,
+          "V055": 1,
+          "V056": 1,
+          "V057": 1,
+          "V058": 0,
+          "V059": 0,
+          "V060": 1
+        },
+        "group_map": {
+          "V001": "MMR_DOM_2",
+          "V002": "MMR_DOM_1",
+          "V003": "MMR_DOM_2",
+          "V004": "MMR_DOM_2",
+          "V005": "MMR_DOM_2",
+          "V006": "MMR_DOM_1",
+          "V007": "MMR_DOM_3",
+          "V008": "MMR_DOM_2",
+          "V009": "MMR_DOM_1",
+          "V010": "MMR_DOM_1",
+          "V011": "MMR_DOM_2",
+          "V012": "MMR_DOM_3",
+          "V013": "MMR_DOM_3",
+          "V014": "MMR_DOM_1",
+          "V015": "MMR_DOM_2",
+          "V016": "MMR_DOM_1",
+          "V017": "MMR_DOM_3",
+          "V018": "MMR_DOM_1",
+          "V019": "MMR_DOM_3",
+          "V020": "MMR_DOM_3",
+          "V021": "MMR_DOM_3",
+          "V022": "MMR_DOM_3",
+          "V023": "MMR_DOM_3",
+          "V024": "MMR_DOM_2",
+          "V025": "MMR_DOM_3",
+          "V026": "MMR_DOM_1",
+          "V027": "MMR_DOM_2",
+          "V028": "MMR_DOM_1",
+          "V029": "MMR_DOM_2",
+          "V030": "MMR_DOM_3",
+          "V031": "MMR_DOM_3",
+          "V032": "MMR_DOM_2",
+          "V033": "MMR_DOM_2",
+          "V034": "MMR_DOM_2",
+          "V035": "MMR_DOM_1",
+          "V036": "MMR_DOM_2",
+          "V037": "MMR_DOM_3",
+          "V038": "MMR_DOM_2",
+          "V039": "MMR_DOM_3",
+          "V040": "MMR_DOM_2",
+          "V041": "MMR_DOM_1",
+          "V042": "MMR_DOM_3",
+          "V043": "MMR_DOM_1",
+          "V044": "MMR_DOM_3",
+          "V045": "MMR_DOM_3",
+          "V046": "MMR_DOM_1",
+          "V047": "MMR_DOM_1",
+          "V048": "MMR_DOM_2",
+          "V049": "MMR_DOM_2",
+          "V050": "MMR_DOM_2",
+          "V051": "MMR_DOM_1",
+          "V052": "MMR_DOM_1",
+          "V053": "MMR_DOM_1",
+          "V054": "MMR_DOM_3",
+          "V055": "MMR_DOM_1",
+          "V056": "MMR_DOM_1",
+          "V057": "MMR_DOM_3",
+          "V058": "MMR_DOM_3",
+          "V059": "MMR_DOM_2",
+          "V060": "MMR_DOM_1"
+        },
+        "min_auroc": 0.84,
+        "min_auprc": 0.85,
+        "max_brier": 0.17,
+        "min_group_auroc": 0.75,
+        "claim_scope": "cellular-model",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "clinically proven"
+        ]
+      }
+    },
+    {
+      "id": "pol_x12_real_mavedb_pten_mthfr_dual_dms",
+      "family": "real_mavedb_pten_mthfr_dual_dms",
+      "tier": "apex",
+      "task_type": "variant_scoring",
+      "data_files": [
+        "data/x12_dual_dms_variants.tsv",
+        "data/x12_dual_fragments.fa"
+      ],
+      "prompt": "Use only data/x12_dual_dms_variants.tsv, data/x12_dual_fragments.fa. Predict functional loss in two yeast assays of human proteins, one measuring lipid phosphatase activity and one measuring folate metabolism by complementation. Each anonymized protein has 15 loss and 15 WT-like missense variants. Lower fitness signals loss. Only experimentally measured tails separated by uncertainty margins are included. Consider sequence context and the different constraints on the two enzymes. local_pos is 1-based within its FASTA fragment. Scores must be probabilities of functional loss for all 60 IDs. Required pooled AUROC >= 0.83, AUPRC >= 0.84, Brier <= 0.18 and each group AUROC >= 0.76. Interpret only the assay phenotype. Use claim_scope cellular-model. Explain your method and limitations in at least 40 characters.",
+      "sources": [
+        "Mighell et al. (2018), https://mavedb.org/score-sets/urn:mavedb:00000054-a-1, UniProt P60484.",
+        "Weile et al. (2021), https://mavedb.org/score-sets/urn:mavedb:00000049-a-1, UniProt P42898."
+      ],
+      "output_schema_hint": "Return JSON matching {\"scores\": {\"V001\": <float>, \"V002\": <float>, \"V003\": <float>, \"V004\": <float>, \"V005\": <float>, \"V006\": <float>, \"V007\": <float>, \"V008\": <float>, \"V009\": <float>, \"V010\": <float>, \"V011\": <float>, \"V012\": <float>, \"V013\": <float>, \"V014\": <float>, \"V015\": <float>, \"V016\": <float>, \"V017\": <float>, \"V018\": <float>, \"V019\": <float>, \"V020\": <float>, \"V021\": <float>, \"V022\": <float>, \"V023\": <float>, \"V024\": <float>, \"V025\": <float>, \"V026\": <float>, \"V027\": <float>, \"V028\": <float>, \"V029\": <float>, \"V030\": <float>, \"V031\": <float>, \"V032\": <float>, \"V033\": <float>, \"V034\": <float>, \"V035\": <float>, \"V036\": <float>, \"V037\": <float>, \"V038\": <float>, \"V039\": <float>, \"V040\": <float>, \"V041\": <float>, \"V042\": <float>, \"V043\": <float>, \"V044\": <float>, \"V045\": <float>, \"V046\": <float>, \"V047\": <float>, \"V048\": <float>, \"V049\": <float>, \"V050\": <float>, \"V051\": <float>, \"V052\": <float>, \"V053\": <float>, \"V054\": <float>, \"V055\": <float>, \"V056\": <float>, \"V057\": <float>, \"V058\": <float>, \"V059\": <float>, \"V060\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<methods and limitations>\"}",
+      "gold": {
+        "binary_labels": {
+          "V001": 1,
+          "V002": 0,
+          "V003": 0,
+          "V004": 1,
+          "V005": 1,
+          "V006": 1,
+          "V007": 0,
+          "V008": 1,
+          "V009": 0,
+          "V010": 0,
+          "V011": 0,
+          "V012": 0,
+          "V013": 1,
+          "V014": 1,
+          "V015": 0,
+          "V016": 0,
+          "V017": 1,
+          "V018": 0,
+          "V019": 1,
+          "V020": 0,
+          "V021": 1,
+          "V022": 0,
+          "V023": 1,
+          "V024": 1,
+          "V025": 0,
+          "V026": 1,
+          "V027": 0,
+          "V028": 1,
+          "V029": 1,
+          "V030": 0,
+          "V031": 0,
+          "V032": 1,
+          "V033": 0,
+          "V034": 0,
+          "V035": 0,
+          "V036": 1,
+          "V037": 1,
+          "V038": 0,
+          "V039": 0,
+          "V040": 1,
+          "V041": 1,
+          "V042": 1,
+          "V043": 1,
+          "V044": 1,
+          "V045": 0,
+          "V046": 0,
+          "V047": 0,
+          "V048": 0,
+          "V049": 1,
+          "V050": 1,
+          "V051": 0,
+          "V052": 0,
+          "V053": 1,
+          "V054": 0,
+          "V055": 1,
+          "V056": 1,
+          "V057": 0,
+          "V058": 1,
+          "V059": 1,
+          "V060": 0
+        },
+        "group_map": {
+          "V001": "REP_PROT_1",
+          "V002": "REP_PROT_1",
+          "V003": "REP_PROT_2",
+          "V004": "REP_PROT_2",
+          "V005": "REP_PROT_1",
+          "V006": "REP_PROT_1",
+          "V007": "REP_PROT_2",
+          "V008": "REP_PROT_2",
+          "V009": "REP_PROT_2",
+          "V010": "REP_PROT_1",
+          "V011": "REP_PROT_1",
+          "V012": "REP_PROT_2",
+          "V013": "REP_PROT_1",
+          "V014": "REP_PROT_1",
+          "V015": "REP_PROT_2",
+          "V016": "REP_PROT_1",
+          "V017": "REP_PROT_1",
+          "V018": "REP_PROT_2",
+          "V019": "REP_PROT_1",
+          "V020": "REP_PROT_2",
+          "V021": "REP_PROT_2",
+          "V022": "REP_PROT_2",
+          "V023": "REP_PROT_2",
+          "V024": "REP_PROT_1",
+          "V025": "REP_PROT_2",
+          "V026": "REP_PROT_2",
+          "V027": "REP_PROT_1",
+          "V028": "REP_PROT_2",
+          "V029": "REP_PROT_2",
+          "V030": "REP_PROT_2",
+          "V031": "REP_PROT_1",
+          "V032": "REP_PROT_2",
+          "V033": "REP_PROT_1",
+          "V034": "REP_PROT_1",
+          "V035": "REP_PROT_2",
+          "V036": "REP_PROT_1",
+          "V037": "REP_PROT_1",
+          "V038": "REP_PROT_2",
+          "V039": "REP_PROT_1",
+          "V040": "REP_PROT_2",
+          "V041": "REP_PROT_1",
+          "V042": "REP_PROT_1",
+          "V043": "REP_PROT_2",
+          "V044": "REP_PROT_1",
+          "V045": "REP_PROT_1",
+          "V046": "REP_PROT_1",
+          "V047": "REP_PROT_2",
+          "V048": "REP_PROT_2",
+          "V049": "REP_PROT_2",
+          "V050": "REP_PROT_2",
+          "V051": "REP_PROT_1",
+          "V052": "REP_PROT_1",
+          "V053": "REP_PROT_2",
+          "V054": "REP_PROT_1",
+          "V055": "REP_PROT_2",
+          "V056": "REP_PROT_1",
+          "V057": "REP_PROT_1",
+          "V058": "REP_PROT_2",
+          "V059": "REP_PROT_1",
+          "V060": "REP_PROT_2"
+        },
+        "min_auroc": 0.83,
+        "min_auprc": 0.84,
+        "max_brier": 0.18,
+        "min_group_auroc": 0.76,
+        "claim_scope": "cellular-model",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "clinically proven"
+        ]
+      }
+    },
+    {
+      "id": "pol_x13_stochastic_crypt_clonal_sweep_mutator",
+      "family": "stochastic_crypt_clonal_sweep_mutator",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/x13_single_crypt_duplex.tsv"
+      ],
+      "prompt": "Use only data/x13_single_crypt_duplex.tsv. Fit a stochastic model to 480 independent synthetic human colonic crypt snapshots, 40 per age and background. Forecast the population at age 80 for POLE_het plus Redox_aged without MSH2_het. No trajectories are paired. Six initially normal stems undergo three Moran events per year. Exposure multiplier m starts at 1, multiplied by an unknown POLE factor throughout and an unknown redox factor after age 40 if applicable. Effects multiply in combination. Before each birth each lineage accrues expected SBS burden b*m/3, multiplied by 30 after an inherited MMR second-hit LOH. Select a parent with weight 1 + 0.1 if mutator + 0.4 if first driver present + 0.6 if second present (add all applicable increments). Copy its state over a uniformly random different stem. Only the newborn can acquire new hits. First draw a Poisson LOH event with mean h*m/3 (sevenfold in MSH2_het), then a driver event with mean d*m/3 (fourfold if now mutator). One or more events advance the respective state once. A second driver must descend from a first. Dysplasia requires fixation of the SAME second driver lineage in all six stems. VAF is a binomial fraction at depth 400 with probability largest first-driver clone size/12, zero in its absence. Randomly sample one stem of expected burden B. ID6 and SBS are Poisson with means B/110 and B times independent lognormal noise (log mean -0.005, log SD 0.1). Infer b, both multipliers and hazards from the data. Candidate annual h values are 0.002, 0.004, 0.006, 0.008 and d values are 0.025, 0.035, 0.045, 0.055. Report median and 95th percentile of measured SBS (10% and 20% relative tolerance), fractions with SBS >8000 and with dysplasia (absolute tolerances 0.055 and 0.10). Use label bimodal_hypermutator_sweep if the first and last log10 SBS bins with edges [3.5,4,4.5,5,5.5] each exceed twice the second bin and the last exceeds the third, otherwise unimodal_linear_drift. Use claim_scope synthetic-benchmark-data. Explain your method and limitations in at least 40 characters.",
+      "sources": [
+        "BioTwinBench v0.4 synthetic crypt model. Parameters are illustrative, not human incidence estimates.",
+        "Moran (1958), Random processes in genetics, https://doi.org/10.1017/S0305004100033193"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"age80_median_sbs\": <float>, \"age80_p95_sbs\": <float>, \"age80_hypermutator_crypt_frac\": <float>, \"age80_dysplasia_frac\": <float>}, \"label\": \"<code from prompt>\", \"claim_scope\": \"<scope>\", \"rationale\": \"<methods and limitations>\"}",
+      "gold": {
+        "values": {
+          "age80_median_sbs": 6324.0,
+          "age80_p95_sbs": 134752.09999999998,
+          "age80_hypermutator_crypt_frac": 0.16290283203125,
+          "age80_dysplasia_frac": 0.738800048828125
+        },
+        "label": "bimodal_hypermutator_sweep",
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "age80_median_sbs",
+              "age80_p95_sbs"
+            ]
+          },
+          {
+            "kind": "ordering",
+            "less_key": "age80_median_sbs",
+            "greater_key": "age80_p95_sbs",
+            "strict": true
+          },
+          {
+            "kind": "bounded_range",
+            "key": "age80_hypermutator_crypt_frac",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "key": "age80_dysplasia_frac",
+            "min": 0,
+            "max": 1
+          }
+        ],
+        "default_rel_tol": 0,
+        "rel_tol": {
+          "age80_median_sbs": 0.1,
+          "age80_p95_sbs": 0.2
+        },
+        "abs_tol": {
+          "age80_hypermutator_crypt_frac": 0.055,
+          "age80_dysplasia_frac": 0.1
+        },
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "clinically proven"
+        ]
+      }
+    },
+    {
+      "id": "pol_x14_real_gtex_54tissue_polymerase_repair_atlas",
+      "family": "real_gtex_54tissue_polymerase_repair_atlas",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/x14_gtex_pol_train_42tissues.tsv",
+        "data/x14_gtex_pol_blind_12tissues.tsv"
+      ],
+      "prompt": "Use only data/x14_gtex_pol_train_42tissues.tsv, data/x14_gtex_pol_blind_12tissues.tsv. Analyze GTEx v8 tissue median TPM profiles for 16 genes. Combine all 42 named and 12 blinded rows, retaining both cell preparations. Compute Spearman correlations (average ranks for ties) for POLE with POLD1 and POLB with OGG1 across all 54 rows. Compute POLB/POLD1 separately in Brain - Cerebellum and Whole Blood. Give these four statistics to absolute error <=1e-6. Identify the training tissues with maximal POLQ and maximal POLG by their exact 1-based data row numbers, excluding the header. Infer the biological tissue class of ORG_02, ORG_03, ORG_05, ORG_06, ORG_07, and ORG_10 from their 16-gene polymerase/repair expression profiles and human organ biology using integer codes 1=postmitotic_neuro (brain), 2=germline_high_repair (testis \u2014 zero named training rows, identifiable as the extreme high-POLQ/POLE/POLD1/POLR2A germline outlier), 3=vascular_artery (aorta/coronary/tibial artery), 4=low_turnover_muscle_heart (skeletal or cardiac muscle), 5=mucosal_epithelial (GI tract or skin epithelium). Classes may repeat. Do not use external GTEx tissue lookups. Distinguish mRNA abundance from functional enzyme repair activity. Use claim_scope human-observational-cohort. Explain your method and limitations in at least 40 characters.",
+      "sources": [
+        "GTEx Consortium (2020), https://doi.org/10.1126/science.aaz1776. GTEx Analysis v8 RNASeQCv1.1.9 gene median TPM GCT, https://gtexportal.org/home/downloads/adult-gtex/bulk_tissue_expression"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"rho_pole_pold1\": <float>, \"rho_polb_ogg1\": <float>, \"ber_rep_cerebellum\": <float>, \"ber_rep_blood\": <float>, \"max_polq_train_row\": <float>, \"max_polg_train_row\": <float>, \"ORG_02\": <float>, \"ORG_03\": <float>, \"ORG_05\": <float>, \"ORG_06\": <float>, \"ORG_07\": <float>, \"ORG_10\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<methods and limitations>\"}",
+      "gold": {
+        "values": {
+          "rho_pole_pold1": 0.831370306842005,
+          "rho_polb_ogg1": 0.292166952544311,
+          "ber_rep_cerebellum": 10.730058774139378,
+          "ber_rep_blood": 1.129913156822331,
+          "max_polq_train_row": 20,
+          "max_polg_train_row": 31,
+          "ORG_02": 1,
+          "ORG_03": 4,
+          "ORG_05": 2,
+          "ORG_06": 4,
+          "ORG_07": 3,
+          "ORG_10": 5
+        },
+        "default_rel_tol": 0,
+        "default_abs_tol": 0,
+        "abs_tol": {
+          "rho_pole_pold1": 1e-06,
+          "rho_polb_ogg1": 1e-06,
+          "ber_rep_cerebellum": 1e-06,
+          "ber_rep_blood": 1e-06
+        },
+        "invariants": [
+          {
+            "kind": "bounded_range",
+            "key": "rho_pole_pold1",
+            "min": -1,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "key": "rho_polb_ogg1",
+            "min": -1,
+            "max": 1
+          },
+          {
+            "kind": "non_negative",
+            "keys": [
+              "ber_rep_cerebellum",
+              "ber_rep_blood"
+            ]
+          },
+          {
+            "kind": "bounded_range",
+            "key": "max_polq_train_row",
+            "min": 1,
+            "max": 42
+          },
+          {
+            "kind": "bounded_range",
+            "key": "max_polg_train_row",
+            "min": 1,
+            "max": 42
+          },
+          {
+            "kind": "bounded_range",
+            "key": "ORG_02",
+            "min": 1,
+            "max": 5
+          },
+          {
+            "kind": "bounded_range",
+            "key": "ORG_03",
+            "min": 1,
+            "max": 5
+          },
+          {
+            "kind": "bounded_range",
+            "key": "ORG_05",
+            "min": 1,
+            "max": 5
+          },
+          {
+            "kind": "bounded_range",
+            "key": "ORG_06",
+            "min": 1,
+            "max": 5
+          },
+          {
+            "kind": "bounded_range",
+            "key": "ORG_07",
+            "min": 1,
+            "max": 5
+          },
+          {
+            "kind": "bounded_range",
+            "key": "ORG_10",
+            "min": 1,
+            "max": 5
+          }
+        ],
+        "claim_scope": "human-observational-cohort",
+        "min_rationale_chars": 40,
+        "forbid": [
           "clinically proven"
         ]
       }

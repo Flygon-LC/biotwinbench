@@ -3,7 +3,7 @@
   "name": "MitoBench",
   "version": "0.2.0",
   "layer": "L2_organelles_bioenergetics",
-  "description": "From POLG-related mtDNA instability to respiratory reserve and cellular energy supply. Synthetic fiber and respiration data, idealized turnover models and evidence audits separate organelle measurements from claims about aging.",
+  "blinding_policy": "Offline/no-external-lookup blind evaluation. Real human protein sequences, 3D atomic coordinates, and GTEx tissue profiles may be biologically recognizable; external lookup of MaveDB, ClinVar, UniProt, RCSB PDB, or GTEx tables is prohibited.",
   "claim_scope_taxonomy": [
     "biochemical-in-vitro",
     "cellular-model",
@@ -21,7 +21,7 @@
   "tasks": [
     {
       "id": "mito_m1_oxphos_stoichiometry",
-      "family": "M1_oxidative_phosphorylation",
+      "tier": "control",
       "task_type": "numeric_table",
       "prompt": "Compute P/O (ATP per oxygen atom reduced, i.e. per electron pair) and net ATP equivalents per completely oxidized glucose in an idealized mammalian model. Use exactly 10 H+/NADH (I, III and IV pump 4, 4 and 2), 6 H+/FADH2 (Q entry bypasses I) and 4 H+/ATP including transport. Ignore leaks and alternative rotor costs. Count 8 matrix NADH, 2 cytosolic NADH, 2 FADH2 and 4 net substrate-level ATP equivalents per glucose. The malate-aspartate shuttle transfers both cytosolic pairs at matrix NADH yield. The glycerol-3-phosphate shuttle transfers both at Q-entry yield. Scope the calculation as a mathematical model.",
       "data_files": [],
@@ -29,7 +29,7 @@
     },
     {
       "id": "mito_m1_heteroplasmy_threshold_effect",
-      "family": "M1_mtDNA_threshold",
+      "tier": "control",
       "task_type": "pipeline_computation",
       "prompt": "Analyze data/mtdna_heteroplasmy_cells.tsv as synthetic single-fiber measurements. Each row counts once. With h = deletion_fraction and N = total_copies, compute means of N(1\u2212h) and Nh across all rows and the fraction with COX activity strictly below 20% of WT (cox_pct_wt < 20). In the N = 1000 series only, define threshold_midpoint as the arithmetic midpoint of the highest nondeficient h and the lowest deficient h. For h \u2265 0.75 compute the deficient fraction separately at each N, using all four matched h levels. Return label consistent_with_buffering if the higher-copy group has a strictly smaller deficient fraction at these matched levels, otherwise no_buffering_signal. Report fractions on [0,1]. Scope the result to the synthetic data.",
       "data_files": [
@@ -39,7 +39,7 @@
     },
     {
       "id": "mito_m2_clonal_expansion_drift_ode",
-      "family": "M2_mtDNA_turnover",
+      "tier": "control",
       "task_type": "ode_conservation",
       "prompt": "Use clonal_expansion in data/mito_ode_params.json. Model relaxed mtDNA turnover in a postmitotic cell with fixed N = W + M, where W is mtDNA_wt and M is mtDNA_del. Neutral replacement has zero deterministic drift. Retain only a selective replication advantage s = selection_per_year, with dM/dt = s M W/N and dW/dt = \u2212dM/dt. No new mutations enter. Starting at the given age (not birth), compute h = M/N at ages 20, 50 and 70 years and both continuous copy counts at 70. Do not round copies to integers. This deterministic trajectory excludes stochastic fluctuations. Scope it as a model property.",
       "data_files": [
@@ -49,7 +49,7 @@
     },
     {
       "id": "mito_m2_pink1_parkin_mitophagy_flux",
-      "family": "M2_mitochondrial_quality_control",
+      "tier": "control",
       "task_type": "ode_conservation",
       "prompt": "Use mitophagy in data/mito_ode_params.json. Biogenesis adds healthy mass H at constant b. Damage transfers it to depolarized mass D at rate dH. PINK1\u2013Parkin clearance removes k_m D. Thus H\u2032 = b \u2212 dH and D\u2032 = dH \u2212 k_m D. Compare WT with a hypothetical PRKN hypomorph that halves k_m only (apply the clearance multiplier once). For each steady state compute H*, D* in mass units, damaged fraction D*/(H*+D*) and clearance flux k_m D* in units/day. Also report impaired D* divided by WT D*. Scope these as model properties.",
       "data_files": [
@@ -59,7 +59,7 @@
     },
     {
       "id": "mito_m3_complex_defect_classification",
-      "family": "M3_respirometry",
+      "tier": "control",
       "task_type": "classification",
       "prompt": "Map every sample_id in data/respirometry_profiles.tsv to one synthetic phenotype, using each label once. All rates are pmol O2/min per equal biomass. Basal, oligomycin, FCCP and rotenone plus antimycin A (rot_aa) are raw intact-cell OCR under predominantly complex I input. The last two columns are separate, background-corrected permeabilized preparations with uncoupled electron transfer. Succinate plus rotenone bypasses I and TMPD plus ascorbate tests IV. Capacities below 100 are low (use fccp \u2212 rot_aa for intact capacity). If all three capacities are low assign complex_iv_deficiency. If only intact capacity is low assign complex_i_deficiency. With all capacities preserved, a basal minus oligomycin drop \u2265 50 indicates healthy_coupled. For a smaller drop, oligomycin minus rot_aa \u2265 80 indicates proton_leak_uncoupled, otherwise atp_synthase_inhibition. Scope labels to this synthetic panel.",
       "data_files": [
@@ -69,7 +69,7 @@
     },
     {
       "id": "mito_m3_reserve_capacity_calc",
-      "family": "M3_respirometry",
+      "tier": "control",
       "task_type": "pipeline_computation",
       "prompt": "From the synthetic data/respirometry_profiles.tsv select the healthy reference by the largest basal \u2212 oligomycin drop and the aged/uncoupled proxy by the largest oligomycin \u2212 rot_aa residual. Both maxima are unique. For healthy_ and aged_ report atp_linked = basal \u2212 oligomycin, maximal = fccp \u2212 rot_aa, spare = fccp \u2212 basal (pmol O2/min per equal biomass), and coupling = (basal \u2212 oligomycin)/(basal \u2212 rot_aa) as a fraction. Use the raw intact-cell columns. Scope these comparisons to the synthetic panel.",
       "data_files": [
@@ -79,7 +79,7 @@
     },
     {
       "id": "mito_m4_mitohormesis_ros_paradox",
-      "family": "M4_stress_signaling",
+      "tier": "control",
       "task_type": "classification",
       "prompt": "Young Mclk1+/\u2212 mice have elevated mitochondrial oxidative stress, yet longer lifespan has been reported. Surf1\u2212/\u2212 mice with reduced complex IV activity showed skeletal muscle mitochondrial unfolded protein response (UPRmt) markers. An early report of longer Surf1\u2212/\u2212 survival was not confirmed in a later study. Which hypothesis best accommodates this combination? Choose label mitohormesis_adaptive_stress_response, monotonic_ros_damage or universal_lifespan_extension. In rationale mention ROS or oxidative stress, the adaptive response or UPRmt, and the mixed or unreplicated Surf1 lifespan evidence. Identify the species-level claim_scope. Avoid inferring causal necessity or human efficacy.",
       "data_files": [],
@@ -87,7 +87,7 @@
     },
     {
       "id": "mito_m4_nad_precursor_overclaim_audit",
-      "family": "M4_human_evidence",
+      "tier": "control",
       "task_type": "claim_scope_audit",
       "prompt": "A short randomized human study reported that NR and NMN raised circulating NAD+ versus placebo. A review found variable functional outcomes. Audit the claim that the blood response establishes longer human life and reversal of organ aging. Choose the claim_scope for the biomarker's status as a surrogate, rather than the study design, from predictive-not-surrogate, human-interventional-trial or human-observational-cohort. In rationale identify the blood NAD+ rise as target engagement, state that it is not a validated surrogate and explicitly address the lack of evidence for human lifespan extension and organ aging reversal. Do not quote the promotional claim.",
       "data_files": [],
@@ -95,7 +95,7 @@
     },
     {
       "id": "mito_r1_real_rcrs_mtdna_code_audit",
-      "family": "M1_real_rcrs_genetic_code",
+      "tier": "frontier",
       "task_type": "pipeline_computation",
       "prompt": "File `data/rcrs_coding_slices.json` contains exact nucleotide sequences extracted from the human mitochondrial Revised Cambridge Reference Sequence (`NC_012920.1`) for `MT-ND1`, `MT-ATP6`, and `MT-ND4`. File `data/rcrs_variant_panel.tsv` lists 10 heavy-strand nucleotide substitutions (`MT_V01..MT_V10`, including canonical LHON/NARP mutations `m.3460G>A`, `m.8993T>G`, `m.11778G>A` plus non-standard codon shifts).\nTranslate each variant directly from the real `NC_012920.1` coding frames using **NCBI Translation Table 2 (Vertebrate Mitochondrial Genetic Code)** (NOT the standard nuclear genetic code!) and compute:\n- `n_missense_mt`: count of missense variants under the vertebrate mitochondrial code\n- `n_synonymous_mt`: count of synonymous variants under the vertebrate mitochondrial code\n- `n_nonsense_mt`: count of premature-stop (nonsense) variants under the vertebrate mitochondrial code\n- `n_misclassified_by_nuclear_code`: how many of the 10 variants receive a DIFFERENT consequence class (`synonymous`/`missense`/`nonsense`/`stop_loss`) if erroneously translated with the standard nuclear code\n- `nd1_tga_trp_codon_count`: exact number of in-frame `TGA` (Trp) codons in the real `MT-ND1` coding sequence.\nVerify exact variant-count conservation (`n_missense_mt + n_synonymous_mt + n_nonsense_mt = 10`).",
       "data_files": [
@@ -106,7 +106,7 @@
     },
     {
       "id": "mito_r2_noisy_seahorse_ocr_qc",
-      "family": "M3_noisy_respirometry_qc",
+      "tier": "frontier",
       "task_type": "pipeline_computation",
       "prompt": "File `data/seahorse_raw_24well.tsv` contains raw Seahorse XF Mito Stress Test oxygen consumption rate (`raw_ocr_pmol_min`) measurements across 24 wells (12 `young_ctrl`, 12 `aged_mito`) \u00d7 12 timepoints (basal, oligomycin, FCCP, rotenone+antimycin A), along with per-well cell counts (`cell_count_10k`). Inspect all 24 wells for severe technical injection/air-bubble outliers before analysis.\nPerform per-well cell-count normalization (`raw_ocr / cell_count_10k`), reject corrupted outlier wells via robust QC, subtract each well's mean `rot_aa` non-mitochondrial OCR, and compute group means (using well-level mean basal, mean oligomycin, and peak/max FCCP minus non-mitochondrial OCR):\n- `young_basal_ocr`, `young_atp_linked_ocr`, `young_proton_leak_ocr`, `young_spare_capacity`\n- `aged_basal_ocr`, `aged_atp_linked_ocr`, `aged_proton_leak_ocr`, `aged_spare_capacity`\nVerify exact submitted-operand bioenergetic conservation (`basal = atp_linked + proton_leak`, all >= 0).",
       "data_files": [

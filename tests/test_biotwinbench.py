@@ -172,18 +172,18 @@ class TestRegistryAndSuites(unittest.TestCase):
         self.assertEqual(reg["umbrella_name"], "BioTwinBench")
         self.assertEqual(len(reg["layers"]), 7)
         ids = {s["id"] for s in reg["sub_benchmarks"]}
-        for required_id in ("telobench", "polfidelitybench", "epidriftbench", "mitobench", "senescencebench", "cardiovascbench", "coupling_pilot", "hard_frontier"):
+        for required_id in ("telobench", "polfidelitybench", "epidriftbench", "mitobench", "senescencebench", "cardiovascbench", "wholebody_organs", "coupling_pilot", "hard_frontier"):
             self.assertIn(required_id, ids)
 
     def test_automated_difficulty_and_shortcut_audit(self) -> None:
         rep = audit_all_suites()
-        self.assertGreaterEqual(rep["suites_audited"], 8)
+        self.assertGreaterEqual(rep["suites_audited"], 9)
         self.assertEqual(rep["total_high_findings"], 0, f"High-severity audit findings: {rep}")
         self.assertEqual(rep["total_medium_findings"], 0, f"Medium-severity audit findings: {rep}")
 
     def test_all_suites_valid_and_pass_gold_fail_adversarial(self) -> None:
         suites = discover_suites()
-        for expected in ("telobench", "polfidelitybench", "mitobench", "senescencebench", "coupling_pilot"):
+        for expected in ("telobench", "polfidelitybench", "mitobench", "senescencebench", "cardiovascbench", "wholebody_organs", "coupling_pilot", "epidriftbench", "hard_frontier"):
             self.assertIn(expected, suites, f"Missing expected suite '{expected}'")
 
         for sid, sfile in suites.items():
@@ -220,7 +220,7 @@ class TestRegistryAndSuites(unittest.TestCase):
     def test_adapter_exports_compile_cleanly(self) -> None:
         import biotwinbench
 
-        self.assertEqual(biotwinbench.__version__, "0.3.0")
+        self.assertEqual(biotwinbench.__version__, "0.4.0")
         with tempfile.TemporaryDirectory() as tmp:
             tdir = Path(tmp)
             for sid in discover_suites():
@@ -233,17 +233,23 @@ class TestRegistryAndSuites(unittest.TestCase):
                 py_compile.compile(str(i_out), doraise=True)
 
     def test_full_lifecycle_simulators_run_cleanly(self) -> None:
-        from biotwinbench.simulators import coupled_aging_engine, polymerase_engine, telomere_engine
+        from biotwinbench.simulators import coupled_aging_engine, human_body_engine, polymerase_engine, telomere_engine
 
         t_protos = telomere_engine.list_builtin_protocols()
         p_protos = polymerase_engine.list_builtin_protocols()
-        self.assertGreaterEqual(len(t_protos), 8)
+        h_protos = human_body_engine.list_builtin_protocols()
+        self.assertGreaterEqual(len(t_protos), 12)
         self.assertGreaterEqual(len(p_protos), 8)
+        self.assertGreaterEqual(len(h_protos), 8)
         t_out = telomere_engine.run_telomere_experiment(telomere_engine.get_builtin_protocol(t_protos[0]), seed=42)
         p_out = polymerase_engine.run_polymerase_experiment(polymerase_engine.get_builtin_protocol(p_protos[0]), seed=42)
+        h_out = human_body_engine.run_human_body_experiment(human_body_engine.get_builtin_protocol("balanced_multiorgan_geroprotection"), seed=42)
         c_opt = coupled_aging_engine.optimize_coupled_regimen()
         self.assertIn("result", t_out)
         self.assertIn("proofreading", p_out)
+        self.assertIn("cause_of_death_partition", h_out)
+        self.assertAlmostEqual(sum(h_out["cause_of_death_partition"].values()), 1.0, places=4)
+        self.assertGreater(h_out["median_lifespan"], 70.0)
         self.assertLessEqual(c_opt["cancer_hazard"], 0.0801)
         self.assertGreaterEqual(c_opt["shock_survival"], 0.65)
 

@@ -231,6 +231,69 @@ def _builtin_protocols() -> dict[str, TelomereProtocol]:
             },
             notes="ATRX-null M2 crisis with TERTi driving ALT-switch resistance.",
         ),
+        "germline_meiosis_2c_reset": TelomereProtocol(
+            name="germline_meiosis_2c_reset",
+            module="germline",
+            params={
+                "paternal_age": 46.0,
+                "maternal_age": 42.0,
+                "zscan4": 1.0,
+                "terb1": 1.0,
+                "n_embryos": 80,
+            },
+            notes="Meiotic bouquet pairing, 2C/ZSCAN4 embryonic reset, and parental-age telomere effects.",
+        ),
+        "terra_rloop_sirt6_chromatin": TelomereProtocol(
+            name="terra_rloop_sirt6_chromatin",
+            module="terra",
+            params={
+                "dnmt3b": 0.15,
+                "sirt6": 1.0,
+                "rnaseh1": 1.8,
+                "tert_pos": True,
+                "atrx_loss": False,
+                "s_phase_frac": 0.32,
+            },
+            notes="TERRA/R-loop bifurcation across TERT+ versus ATRX-null ALT backgrounds.",
+        ),
+        "tpe_old_looping": TelomereProtocol(
+            name="tpe_old_looping",
+            module="tpe_old",
+            params={"mean_tl_kb": 7.4, "n_ends": 92},
+            notes="Pre-senescent TPE-OLD 3D loop uncoupling before M1 DNA-damage signalling.",
+        ),
+        "end_processing_nhej_fusions": TelomereProtocol(
+            name="end_processing_nhej_fusions",
+            module="nhej",
+            params={
+                "trf2": 0.18,
+                "pot1": 1.0,
+                "apollo": 1.0,
+                "exo1": 1.0,
+                "p53bp1": 1.0,
+                "lig4": 1.0,
+                "polq": 1.0,
+                "n_metaphases": 40,
+            },
+            notes="Leading/lagging end processing versus TRF2 c-NHEJ and POT1 alt-NHEJ fusions.",
+        ),
+        "tzap_trimming_cgas_sting": TelomereProtocol(
+            name="tzap_trimming_cgas_sting",
+            module="tzap",
+            params={"tert_dose": 4.0, "tzap": 1.0, "n_cells": 80},
+            notes="TZAP/ZBTB48 trimming, t-circle flux, and the cGAS-STING inflammatory cliff.",
+        ),
+        "lmna_progerin_percolation": TelomereProtocol(
+            name="lmna_progerin_percolation",
+            module="progerin",
+            params={
+                "progerin_frac": 0.42,
+                "tert_pulse": "late",
+                "lonafarnib": False,
+                "n_cells": 80,
+            },
+            notes="LMNA/progerin 3D telomere-cluster percolation and late TERT rescue failure.",
+        ),
     }
 
 
@@ -1178,6 +1241,466 @@ def simulate_m2_crisis_competition(
 
 
 # ---------------------------------------------------------------------------
+# 8. Germline meiosis, bouquet pairing, and 2C/ZSCAN4 embryonic reset
+# ---------------------------------------------------------------------------
+
+PATERNAL_ELONG_BP_PER_YEAR = 20.0
+MATERNAL_SHORTEN_BP_PER_YEAR = 12.0
+ZSCAN4_RESET_KB = 0.92
+ANEUPLOIDY_CLIFF_AGE = 38.0
+
+
+def simulate_germline_meiosis_2c_reset(
+    paternal_age: float = 32.0,
+    maternal_age: float = 32.0,
+    zscan4: float = 1.0,
+    terb1: float = 1.0,
+    sun1: float = 1.0,
+    n_embryos: int = 60,
+    seed: int = 42,
+    return_records: bool = False,
+) -> dict[str, Any]:
+    """Parental-age germline telomeres, TERB1/SUN1 bouquet pairing, ZSCAN4 2C reset.
+
+    Oocyte meiotic aneuploidy is fixed before fertilization and depends on maternal
+    age and TERB1/SUN1 bouquet pairing. The post-fertilization embryonic 2C ZSCAN4
+    reset changes blastocyst and offspring telomere length only.
+    """
+    rng = random.Random(seed)
+    zscan4 = _clamp(float(zscan4), 0.0, 1.5)
+    terb1 = _clamp(float(terb1), 0.0, 1.5)
+    sun1 = _clamp(float(sun1), 0.0, 1.5)
+    bouquet = _clamp(0.18 + 0.74 * min(terb1, sun1), 0.05, 0.98)
+    pat_elong_kb = (PATERNAL_ELONG_BP_PER_YEAR * (float(paternal_age) - 30.0)) / 1000.0
+    mat_short_kb = (MATERNAL_SHORTEN_BP_PER_YEAR * max(0.0, float(maternal_age) - 30.0)) / 1000.0
+    reset_kb = ZSCAN4_RESET_KB * zscan4
+    cliff = _sigmoid(1.15 * (float(maternal_age) - ANEUPLOIDY_CLIFF_AGE))
+    # Pre-fertilization oocyte endpoint: ZSCAN4 acts later in the embryonic 2C reset.
+    aneuploidy_p = _clamp(
+        0.035 + 0.62 * cliff + 0.28 * (1.0 - bouquet),
+        0.01,
+        0.96,
+    )
+    records = []
+    aneuploid_flags = []
+    shortest = []
+    offspring = []
+    for i in range(int(n_embryos)):
+        pair_ok = rng.random() < bouquet
+        z_draw = max(0.0, rng.gauss(reset_kb, 0.08 + 0.04 * (1.0 - zscan4)))
+        blast = (
+            7.15
+            + 0.85 * pat_elong_kb
+            - 0.70 * mat_short_kb
+            + z_draw
+            - (0.55 if not pair_ok else 0.0)
+            + rng.gauss(0.0, 0.16)
+        )
+        child = (
+            9.55
+            + pat_elong_kb
+            - 0.55 * mat_short_kb
+            + 0.62 * z_draw
+            + rng.gauss(0.0, 0.14)
+        )
+        aneup = 1 if rng.random() < aneuploidy_p + (0.08 if not pair_ok else 0.0) else 0
+        blast = max(2.4, blast)
+        child = max(4.0, child)
+        aneuploid_flags.append(aneup)
+        shortest.append(blast)
+        offspring.append(child)
+        if return_records:
+            records.append(
+                {
+                    "embryo_index": i,
+                    "oocyte_aneuploidy": aneup,
+                    "blastocyst_shortest_arm_kb": blast,
+                    "offspring_leukocyte_tl_kb": child,
+                }
+            )
+    out: dict[str, Any] = {
+        "bouquet_efficiency": bouquet,
+        "paternal_elongation_kb": pat_elong_kb,
+        "maternal_shortening_kb": mat_short_kb,
+        "zscan4_reset_kb": reset_kb,
+        "aneuploidy_probability": aneuploidy_p,
+        "emp_aneuploidy_fraction": _mean([float(x) for x in aneuploid_flags]),
+        "mean_blastocyst_shortest_arm_kb": _mean(shortest),
+        "mean_offspring_leukocyte_tl_kb": _mean(offspring),
+        "n_embryos": int(n_embryos),
+    }
+    if return_records:
+        out["records"] = records
+    return out
+
+
+# ---------------------------------------------------------------------------
+# 9. TERRA / R-loop / SIRT6 / DNMT3B chromatin bifurcation
+# ---------------------------------------------------------------------------
+
+def simulate_terra_rloop_sirt6_chromatin(
+    dnmt3b: float = 1.0,
+    sirt6: float = 1.0,
+    rnaseh1: float = 1.0,
+    tert_pos: bool = True,
+    atrx_loss: bool = False,
+    s_phase_frac: float = 0.28,
+    wrn: float = 1.0,
+    seed: int = 42,
+    n_cells: int = 80,
+) -> dict[str, Any]:
+    """DNMT3B-gated TERRA, R-loops, TERT+ cis-inhibition versus ATRX- ALT-BIR."""
+    rng = random.Random(seed)
+    dnmt3b = max(0.05, float(dnmt3b))
+    sirt6 = max(0.05, float(sirt6))
+    rnaseh1 = max(0.05, float(rnaseh1))
+    wrn = max(0.05, float(wrn))
+    s_phase = _clamp(float(s_phase_frac), 0.05, 0.85)
+    terra = (1.55 - 0.78 * min(dnmt3b, 1.4)) * (0.55 + 0.90 * s_phase) / (0.55 + 0.45 * rnaseh1)
+    terra = max(0.08, terra + rng.gauss(0.0, 0.03))
+    rloop = max(0.04, 0.72 * terra / (0.40 + 0.60 * rnaseh1) + rng.gauss(0.0, 0.02))
+    if atrx_loss:
+        alt_bir = _clamp(0.10 + 0.62 * rloop * (1.15 if not tert_pos else 0.85), 0.02, 0.95)
+        telomere_kb = 8.4 + 2.6 * alt_bir - 0.35 * rloop
+        maintenance = alt_bir
+    else:
+        alt_bir = _clamp(0.03 + 0.04 * rloop, 0.01, 0.20)
+        tert_drive = 1.0 if tert_pos else 0.18
+        maintenance = _clamp(tert_drive * (1.05 - 0.55 * rloop), 0.05, 1.20)
+        telomere_kb = 6.6 + 2.1 * maintenance
+    lagging = _clamp(
+        0.06 + 0.48 * (1.0 / sirt6 - 0.55) + 0.22 * rloop * (1.0 / wrn) + 0.10 * s_phase,
+        0.02,
+        0.92,
+    )
+    cells = []
+    for _ in range(int(n_cells)):
+        cells.append(
+            {
+                "terra_rna": max(0.05, terra + rng.gauss(0.0, 0.08)),
+                "rloop_foci": max(0.02, rloop + rng.gauss(0.0, 0.05)),
+                "telomere_fish_kb": max(2.5, telomere_kb + rng.gauss(0.0, 0.22)),
+                "alt_apb_frac": _clamp(alt_bir + rng.gauss(0.0, 0.04), 0.0, 1.0),
+                "lagging_fragility_frac": _clamp(lagging + rng.gauss(0.0, 0.04), 0.0, 1.0),
+            }
+        )
+    return {
+        "terra_rna": terra,
+        "rloop_load": rloop,
+        "alt_bir_activity": alt_bir,
+        "telomerase_maintenance": maintenance if not atrx_loss else 0.12,
+        "mean_telomere_kb": telomere_kb,
+        "lagging_fragility": lagging,
+        "s_phase_frac": s_phase,
+        "atrx_loss": bool(atrx_loss),
+        "tert_pos": bool(tert_pos),
+        "cells": cells,
+        "mean_terra_obs": _mean([c["terra_rna"] for c in cells]),
+        "mean_rloop_obs": _mean([c["rloop_foci"] for c in cells]),
+        "mean_fish_kb": _mean([c["telomere_fish_kb"] for c in cells]),
+        "mean_apb": _mean([c["alt_apb_frac"] for c in cells]),
+        "mean_lagging": _mean([c["lagging_fragility_frac"] for c in cells]),
+    }
+
+
+# ---------------------------------------------------------------------------
+# 10. TPE-OLD long-range subtelomeric looping
+# ---------------------------------------------------------------------------
+
+L50_LOOP_KB = 7.45
+M1_P21_KB = 3.45
+
+
+def simulate_tpe_old_looping(
+    mean_tl_kb: float = 8.0,
+    n_ends: int = N_CHROMOSOME_ENDS,
+    batch_shift: float = 0.0,
+    leukocyte_frac: float = 0.35,
+    seed: int = 42,
+) -> dict[str, Any]:
+    """Stochastic 92-end 5p/1p loop dissociation across the TPE-OLD window."""
+    rng = random.Random(seed)
+    tl = float(mean_tl_kb)
+    ends = [max(2.2, rng.gauss(tl, 1.15)) for _ in range(int(n_ends))]
+    loop_p = []
+    for length in ends:
+        p = _sigmoid(2.4 * (length - L50_LOOP_KB))
+        loop_p.append(p)
+    contact_5p = _mean(loop_p) + rng.gauss(0.0, 0.02) + 0.04 * float(batch_shift)
+    contact_1p = 0.92 * _mean(loop_p) + rng.gauss(0.0, 0.02)
+    contact_5p = _clamp(contact_5p, 0.02, 0.98)
+    contact_1p = _clamp(contact_1p, 0.02, 0.98)
+    # 5p TERT auto-derepression: repressed at long TL, rises as loops open, falls again in deep M1.
+    window = math.exp(-0.5 * ((tl - 7.6) / 1.15) ** 2)
+    tert_expr = 0.18 + 1.35 * window * (1.0 - 0.35 * contact_5p) + 0.08 * float(batch_shift)
+    isg15 = 0.22 + 1.10 * (1.0 - contact_5p) + 0.18 * float(leukocyte_frac)
+    dsp = 0.30 + 0.95 * (1.0 - contact_1p) - 0.10 * float(leukocyte_frac)
+    p21 = _sigmoid(3.2 * (M1_P21_KB - tl))
+    p16 = 0.55 * p21 + 0.08 * (1.0 - contact_5p)
+    return {
+        "mean_tl_kb": tl,
+        "loop_contact_5p": contact_5p,
+        "loop_contact_1p": contact_1p,
+        "tert_expr": max(0.02, tert_expr),
+        "isg15_expr": max(0.02, isg15),
+        "dsp_expr": max(0.02, dsp),
+        "p21_frac": _clamp(p21, 0.0, 1.0),
+        "p16_frac": _clamp(p16, 0.0, 1.0),
+        "uncoupled_end_frac": 1.0 - _mean(loop_p),
+        "l50_loop_kb": L50_LOOP_KB,
+        "ends": ends,
+    }
+
+
+# ---------------------------------------------------------------------------
+# 11. Leading/lagging end processing and NHEJ fusion spectra
+# ---------------------------------------------------------------------------
+
+NHEJ_BACKGROUNDS: dict[str, dict[str, float]] = {
+    "WT": {"trf2": 1.0, "pot1": 1.0, "apollo": 1.0, "exo1": 1.0, "p53bp1": 1.0, "lig4": 1.0, "polq": 1.0, "shieldin": 1.0},
+    "TRF2_KD": {"trf2": 0.16, "pot1": 1.0, "apollo": 1.0, "exo1": 1.0, "p53bp1": 1.0, "lig4": 1.0, "polq": 1.0, "shieldin": 1.0},
+    "POT1_KD": {"trf2": 1.0, "pot1": 0.18, "apollo": 1.0, "exo1": 1.0, "p53bp1": 1.0, "lig4": 1.0, "polq": 1.0, "shieldin": 1.0},
+    "APOLLO_KO": {"trf2": 1.0, "pot1": 1.0, "apollo": 0.08, "exo1": 1.0, "p53bp1": 1.0, "lig4": 1.0, "polq": 1.0, "shieldin": 1.0},
+    "EXO1_KO": {"trf2": 1.0, "pot1": 1.0, "apollo": 1.0, "exo1": 0.10, "p53bp1": 1.0, "lig4": 1.0, "polq": 1.0, "shieldin": 1.0},
+    "TP53BP1_KO": {"trf2": 1.0, "pot1": 1.0, "apollo": 1.0, "exo1": 1.0, "p53bp1": 0.08, "lig4": 1.0, "polq": 1.0, "shieldin": 1.0},
+    "LIG4_KO": {"trf2": 1.0, "pot1": 1.0, "apollo": 1.0, "exo1": 1.0, "p53bp1": 1.0, "lig4": 0.08, "polq": 1.0, "shieldin": 1.0},
+    "POLQ_KO": {"trf2": 1.0, "pot1": 1.0, "apollo": 1.0, "exo1": 1.0, "p53bp1": 1.0, "lig4": 1.0, "polq": 0.08, "shieldin": 1.0},
+    "SHIELDIN_KO": {"trf2": 1.0, "pot1": 1.0, "apollo": 1.0, "exo1": 1.0, "p53bp1": 1.0, "lig4": 1.0, "polq": 1.0, "shieldin": 0.10},
+    "TRF2_KD_APOLLO_KO": {"trf2": 0.16, "pot1": 1.0, "apollo": 0.08, "exo1": 1.0, "p53bp1": 1.0, "lig4": 1.0, "polq": 1.0, "shieldin": 1.0},
+    "POT1_KD_LIG4_KO": {"trf2": 1.0, "pot1": 0.18, "apollo": 1.0, "exo1": 1.0, "p53bp1": 1.0, "lig4": 0.08, "polq": 1.0, "shieldin": 1.0},
+    "TRF2_KD_POLQ_KO": {"trf2": 0.16, "pot1": 1.0, "apollo": 1.0, "exo1": 1.0, "p53bp1": 1.0, "lig4": 1.0, "polq": 0.08, "shieldin": 1.0},
+    "APOLLO_KO_EXO1_KO": {"trf2": 1.0, "pot1": 1.0, "apollo": 0.08, "exo1": 0.10, "p53bp1": 1.0, "lig4": 1.0, "polq": 1.0, "shieldin": 1.0},
+    "POT1_KD_TP53BP1_KO": {"trf2": 1.0, "pot1": 0.18, "apollo": 1.0, "exo1": 1.0, "p53bp1": 0.08, "lig4": 1.0, "polq": 1.0, "shieldin": 1.0},
+}
+
+
+def simulate_end_processing_and_nhej_fusions(
+    trf2: float = 1.0,
+    pot1: float = 1.0,
+    apollo: float = 1.0,
+    exo1: float = 1.0,
+    p53bp1: float = 1.0,
+    lig4: float = 1.0,
+    polq: float = 1.0,
+    shieldin: float = 1.0,
+    cst: float = 1.0,
+    n_metaphases: int = 36,
+    seed: int = 42,
+    return_records: bool = False,
+) -> dict[str, Any]:
+    """Apollo/Exo1 leading resection versus CST lagging fill-in; TRF2 c-NHEJ vs POT1 alt-NHEJ."""
+    rng = random.Random(seed)
+    trf2 = max(0.04, float(trf2))
+    pot1 = max(0.04, float(pot1))
+    apollo = max(0.04, float(apollo))
+    exo1 = max(0.04, float(exo1))
+    p53bp1 = max(0.04, float(p53bp1))
+    lig4 = max(0.04, float(lig4))
+    polq = max(0.04, float(polq))
+    shieldin = max(0.04, float(shieldin))
+    cst = max(0.04, float(cst))
+    lead_unprot = _clamp((1.0 / trf2 - 0.85) * 0.55 + (1.0 / apollo - 0.7) * 0.22, 0.0, 1.4)
+    lag_unprot = _clamp((1.0 / pot1 - 0.85) * 0.62 + (1.0 / cst - 0.7) * 0.18, 0.0, 1.4)
+    # c-NHEJ competence collapses if TRF2 is present (ends protected) or downstream factors are lost
+    cnhej = _clamp((1.15 - min(trf2, 1.15)) * min(p53bp1, 1.0) * min(shieldin, 1.0) * min(lig4, 1.0), 0.0, 1.15)
+    altnhej = _clamp((1.15 - min(pot1, 1.15)) * min(polq, 1.0) * 0.95, 0.0, 1.15)
+    lead_lead = 0.35 + 7.8 * cnhej * (0.55 + 0.45 * lead_unprot) + 1.1 * (1.0 - min(apollo, exo1))
+    lag_lag = 0.28 + 6.4 * altnhej * (0.50 + 0.50 * lag_unprot)
+    lead_lag = 0.22 + 3.6 * (0.55 * cnhej + 0.70 * altnhej)
+    chromatid = 0.18 + 4.2 * cnhej + 0.6 * lead_unprot
+    mh_frac = _clamp(0.08 + 0.74 * altnhej / max(altnhej + cnhej, 1e-6), 0.02, 0.95)
+    records = []
+    totals = {"leading_leading_fusion": 0, "lagging_lagging_fusion": 0, "leading_lagging_fusion": 0, "chromatid_fusion": 0}
+    mh_obs = []
+    for i in range(int(n_metaphases)):
+        rec = {
+            "leading_leading_fusion": _poisson(rng, lead_lead),
+            "lagging_lagging_fusion": _poisson(rng, lag_lag),
+            "leading_lagging_fusion": _poisson(rng, lead_lag),
+            "chromatid_fusion": _poisson(rng, chromatid),
+            "alt_nhej_microhomology_frac": _clamp(mh_frac + rng.gauss(0.0, 0.04), 0.0, 1.0),
+        }
+        for k in totals:
+            totals[k] += rec[k]
+        mh_obs.append(rec["alt_nhej_microhomology_frac"])
+        if return_records:
+            rec["metaphase_index"] = i
+            records.append(rec)
+    n = float(max(1, n_metaphases))
+    out: dict[str, Any] = {
+        "mean_leading_leading_fusion": totals["leading_leading_fusion"] / n,
+        "mean_lagging_lagging_fusion": totals["lagging_lagging_fusion"] / n,
+        "mean_leading_lagging_fusion": totals["leading_lagging_fusion"] / n,
+        "mean_chromatid_fusion": totals["chromatid_fusion"] / n,
+        "mean_alt_nhej_microhomology_frac": _mean(mh_obs),
+        "cnhej_drive": cnhej,
+        "altnhej_drive": altnhej,
+        "n_metaphases": int(n_metaphases),
+    }
+    if return_records:
+        out["records"] = records
+    return out
+
+
+# ---------------------------------------------------------------------------
+# 12. TZAP/ZBTB48 trimming, t-circles, cGAS-STING cliff
+# ---------------------------------------------------------------------------
+
+L_TZAP_KB = 10.6
+CGAS_TCIRCLE_THRESHOLD = 7.5
+
+
+def simulate_tzap_trimming_cgas_sting(
+    tert_dose: float = 1.0,
+    tzap: float = 1.0,
+    n_cells: int = 80,
+    seed: int = 42,
+    return_records: bool = False,
+) -> dict[str, Any]:
+    """92-end TZAP competition, t-circle excision, discontinuous cGAS-STING activation."""
+    rng = random.Random(seed)
+    tert_dose = max(0.05, float(tert_dose))
+    tzap = max(0.0, float(tzap))
+    records = []
+    means = []
+    p95s = []
+    tcircles = []
+    cgas_flags = []
+    for i in range(int(n_cells)):
+        ends = []
+        tc = 0.0
+        for _ in range(N_CHROMOSOME_ENDS):
+            length = max(3.2, rng.gauss(7.4 + 1.85 * (tert_dose - 1.0), 1.05))
+            if tzap > 0.05 and length > L_TZAP_KB:
+                excess = length - L_TZAP_KB
+                trim = min(excess, rng.expovariate(1.0 / (0.55 * tzap + 0.15)))
+                # heavy-tailed sudden t-circle excision on a subset of ultra-long ends
+                if rng.random() < _clamp(0.18 + 0.22 * tzap, 0.0, 0.85):
+                    jump = min(length - 6.5, rng.expovariate(1.0 / 1.35))
+                    trim = max(trim, jump)
+                length = max(5.8, length - trim)
+                tc += max(0.0, trim) / 1.6
+            ends.append(length)
+        mean_tl = _mean(ends)
+        p95 = _percentile(ends, 95.0)
+        tc_count = max(0.0, tc + rng.gauss(0.0, 0.35))
+        # discontinuous inflammatory cliff; rare heavy-tailed cells can cross in training
+        cgas = 1 if tc_count >= CGAS_TCIRCLE_THRESHOLD and rng.random() < 0.92 else 0
+        if tc_count >= CGAS_TCIRCLE_THRESHOLD + 2.5:
+            cgas = 1
+        means.append(mean_tl)
+        p95s.append(p95)
+        tcircles.append(tc_count)
+        cgas_flags.append(cgas)
+        if return_records:
+            records.append(
+                {
+                    "cell_index": i,
+                    "mean_tl_kb": mean_tl,
+                    "p95_tl_kb": p95,
+                    "t_circle_count": tc_count,
+                    "cgas_sting_active": cgas,
+                }
+            )
+    out: dict[str, Any] = {
+        "tert_dose": tert_dose,
+        "tzap": tzap,
+        "mean_tl_kb": _mean(means),
+        "p95_tl_kb": _mean(p95s),
+        "mean_t_circle_count": _mean(tcircles),
+        "cgas_sting_fraction": _mean([float(x) for x in cgas_flags]),
+        "l_tzap_kb": L_TZAP_KB,
+        "n_cells": int(n_cells),
+    }
+    if return_records:
+        out["records"] = records
+    return out
+
+
+# ---------------------------------------------------------------------------
+# 13. LMNA / progerin 3D telomere-cluster percolation
+# ---------------------------------------------------------------------------
+
+PROGERIN_PC = 0.355
+
+
+def simulate_lmna_progerin_percolation(
+    progerin_frac: float = 0.12,
+    tert_pulse: str = "none",
+    lonafarnib: bool = False,
+    n_cells: int = 80,
+    seed: int = 42,
+    return_records: bool = False,
+) -> dict[str, Any]:
+    """Nuclear-volume telomere tethering versus progerin percolation collapse."""
+    rng = random.Random(seed)
+    p = _clamp(float(progerin_frac), 0.0, 0.80)
+    if lonafarnib:
+        p = max(0.0, p - 0.11)
+    records = []
+    cluster_fracs = []
+    tether_fracs = []
+    tl_means = []
+    rescue_flags = []
+    for i in range(int(n_cells)):
+        # cell-level percolation is stochastic near p_c; population occupancy jumps at p_c
+        p_cell = _clamp(p + rng.gauss(0.0, 0.018), 0.0, 0.90)
+        percolated = p_cell >= PROGERIN_PC
+        if not percolated:
+            giant = _clamp(0.07 + 0.42 * (p_cell / PROGERIN_PC) ** 2 + rng.gauss(0.0, 0.025), 0.02, 0.48)
+        else:
+            giant = _clamp(0.80 + 0.16 * _sigmoid(18.0 * (p_cell - PROGERIN_PC)) + rng.gauss(0.0, 0.02), 0.62, 0.99)
+        tether = _clamp(0.88 - 0.72 * giant + rng.gauss(0.0, 0.025), 0.05, 0.95)
+        base_tl = 6.4 + rng.gauss(0.0, 0.18)
+        rescued = 0
+        tl = base_tl
+        if tert_pulse == "early":
+            gain = 1.55 * tether if not percolated else 0.10 * tether
+            tl = base_tl + gain
+            rescued = 1 if (not percolated and gain > 0.70) else 0
+        elif tert_pulse == "late":
+            if not percolated:
+                gain = 1.40 * tether
+                tl = base_tl + gain
+                rescued = 1 if gain > 0.70 else 0
+            else:
+                # abrupt failure once lamina percolation has collapsed 3D access
+                gain = 0.10 * tether
+                tl = base_tl + gain
+                rescued = 0
+        cluster_fracs.append(giant)
+        tether_fracs.append(tether)
+        tl_means.append(tl)
+        rescue_flags.append(rescued)
+        if return_records:
+            records.append(
+                {
+                    "cell_index": i,
+                    "giant_cluster_frac": giant,
+                    "tethered_end_frac": tether,
+                    "mean_tl_kb": tl,
+                    "tert_rescued": rescued,
+                }
+            )
+    out: dict[str, Any] = {
+        "progerin_frac": float(progerin_frac),
+        "effective_progerin_frac": p,
+        "progerin_pc": PROGERIN_PC,
+        "mean_giant_cluster_frac": _mean(cluster_fracs),
+        "mean_tethered_end_frac": _mean(tether_fracs),
+        "mean_tl_kb": _mean(tl_means),
+        "tert_rescue_fraction": _mean([float(x) for x in rescue_flags]),
+        "tert_pulse": tert_pulse,
+        "lonafarnib": bool(lonafarnib),
+        "n_cells": int(n_cells),
+        "percolated": bool(p >= PROGERIN_PC),
+    }
+    if return_records:
+        out["records"] = records
+    return out
+
+
+# ---------------------------------------------------------------------------
 # 8. Tissue / oncogenic wrapper already in STC
 # ---------------------------------------------------------------------------
 
@@ -1249,6 +1772,65 @@ def run_telomere_experiment(protocol: TelomereProtocol | str, seed: int = 42) ->
             seed=seed,
         )
         result = {k: v for k, v in result.items() if k not in {"fates", "c_circles", "tvr"}}
+    elif module == "germline":
+        result = simulate_germline_meiosis_2c_reset(
+            paternal_age=float(p.get("paternal_age", 32.0)),
+            maternal_age=float(p.get("maternal_age", 32.0)),
+            zscan4=float(p.get("zscan4", 1.0)),
+            terb1=float(p.get("terb1", 1.0)),
+            sun1=float(p.get("sun1", 1.0)),
+            n_embryos=int(p.get("n_embryos", 60)),
+            seed=seed,
+        )
+    elif module == "terra":
+        result = simulate_terra_rloop_sirt6_chromatin(
+            dnmt3b=float(p.get("dnmt3b", 1.0)),
+            sirt6=float(p.get("sirt6", 1.0)),
+            rnaseh1=float(p.get("rnaseh1", 1.0)),
+            tert_pos=bool(p.get("tert_pos", True)),
+            atrx_loss=bool(p.get("atrx_loss", False)),
+            s_phase_frac=float(p.get("s_phase_frac", 0.28)),
+            wrn=float(p.get("wrn", 1.0)),
+            seed=seed,
+        )
+        result = {k: v for k, v in result.items() if k != "cells"}
+    elif module == "tpe_old":
+        result = simulate_tpe_old_looping(
+            mean_tl_kb=float(p.get("mean_tl_kb", 8.0)),
+            n_ends=int(p.get("n_ends", N_CHROMOSOME_ENDS)),
+            batch_shift=float(p.get("batch_shift", 0.0)),
+            leukocyte_frac=float(p.get("leukocyte_frac", 0.35)),
+            seed=seed,
+        )
+        result = {k: v for k, v in result.items() if k != "ends"}
+    elif module == "nhej":
+        result = simulate_end_processing_and_nhej_fusions(
+            trf2=float(p.get("trf2", 1.0)),
+            pot1=float(p.get("pot1", 1.0)),
+            apollo=float(p.get("apollo", 1.0)),
+            exo1=float(p.get("exo1", 1.0)),
+            p53bp1=float(p.get("p53bp1", 1.0)),
+            lig4=float(p.get("lig4", 1.0)),
+            polq=float(p.get("polq", 1.0)),
+            shieldin=float(p.get("shieldin", 1.0)),
+            n_metaphases=int(p.get("n_metaphases", 36)),
+            seed=seed,
+        )
+    elif module == "tzap":
+        result = simulate_tzap_trimming_cgas_sting(
+            tert_dose=float(p.get("tert_dose", 1.0)),
+            tzap=float(p.get("tzap", 1.0)),
+            n_cells=int(p.get("n_cells", 80)),
+            seed=seed,
+        )
+    elif module == "progerin":
+        result = simulate_lmna_progerin_percolation(
+            progerin_frac=float(p.get("progerin_frac", 0.12)),
+            tert_pulse=str(p.get("tert_pulse", "none")),
+            lonafarnib=bool(p.get("lonafarnib", False)),
+            n_cells=int(p.get("n_cells", 80)),
+            seed=seed,
+        )
     else:
         raise ValueError(f"Unknown protocol module '{module}'")
     return {"protocol": protocol.name, "module": module, "seed": seed, "result": result}
@@ -1269,6 +1851,12 @@ __all__ = [
     "simulate_cst_cstrand_overhang",
     "simulate_m2_crisis_competition",
     "simulate_stc_tissue",
+    "simulate_germline_meiosis_2c_reset",
+    "simulate_terra_rloop_sirt6_chromatin",
+    "simulate_tpe_old_looping",
+    "simulate_end_processing_and_nhej_fusions",
+    "simulate_tzap_trimming_cgas_sting",
+    "simulate_lmna_progerin_percolation",
     "run_telomere_experiment",
     "list_builtin_protocols",
     "get_builtin_protocol",
@@ -1283,6 +1871,10 @@ __all__ = [
     "CST_PANEL",
     "M2_BACKGROUNDS",
     "M2_HELDOUT",
+    "NHEJ_BACKGROUNDS",
     "ARM_OFFSETS_KB",
     "L_CRIT_KB",
+    "L50_LOOP_KB",
+    "L_TZAP_KB",
+    "PROGERIN_PC",
 ]

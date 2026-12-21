@@ -1,9 +1,9 @@
 {
   "suite_id": "telobench",
-  "name": "TeloBench v0.3 \u2014 Telomere Maintenance, Full-Lifecycle Engine & TeloBench-Extreme",
-  "version": "0.3.0",
+  "name": "TeloBench v0.4 \u2014 Full Human Telomere Lifecycle & TeloBench-Apex",
+  "version": "0.4.0",
   "layer": "L0_molecular_machinery",
-  "description": "Founding BioTwinBench Layer 0 suite evaluating mechanistic understanding and deterministic computational analysis of telomerase ribonucleoprotein, the shelterin complex, Alternative Lengthening of Telomeres, long-read chromosome-end telomere distributions, and cross-species attrition scaling with strict anti-overclaim grading. v0.3 adds TeloBench-Extreme tasks telo_x1..telo_x10, including latent wet-lab inversions and two real cryo-EM 3D geometry tasks.",
+  "blinding_policy": "Offline/no-external-lookup blind evaluation. Real human protein sequences, 3D atomic coordinates, and GTEx tissue profiles may be biologically recognizable; external lookup of MaveDB, ClinVar, UniProt, RCSB PDB, or GTEx tables is prohibited.",
   "claim_scope_taxonomy": [
     "biochemical-in-vitro",
     "cellular-model",
@@ -21,7 +21,7 @@
   "tasks": [
     {
       "id": "telo_a1_tpp1_tel_patch_mechanism",
-      "family": "telomerase_shelterin_variants",
+      "tier": "control",
       "task_type": "classification",
       "prompt": "A heterozygous single-amino-acid deletion p.K170del in ACD (encoding the shelterin subunit TPP1) maps to the surface-exposed glutamate/lysine-rich TEL-patch (residues E168, E169, K170, E171, E215) of the TPP1 OB-fold domain and causes Hoyeraal-Hreidarsson syndrome / severe telomere biology disorder. What is the primary mechanistic defect caused by TPP1 p.K170del? Choose one exact label: 'recruitment_and_processivity_loss', 'shelterin_end_protection_collapse', 'pot1_dissociation_only', or 'alt_hyperrecombination'. Also specify the appropriate claim_scope and explain briefly in rationale why chromosome-end protection remains largely intact.",
       "data_files": [],
@@ -29,7 +29,7 @@
     },
     {
       "id": "telo_a1_pot1_cancer_paradox",
-      "family": "telomerase_shelterin_variants",
+      "tier": "control",
       "task_type": "classification",
       "prompt": "Rare heterozygous germline missense variants in the OB1/OB2 single-stranded DNA-binding folds of POT1 (such as p.Y89C, p.Q94E, or p.R273L) impair binding to telomeric G-overhangs without abolishing TPP1 tethering. What clinical and telomere-length phenotype do these germline POT1 OB-fold variants classically produce in humans? Choose one exact label: 'long_telomere_cancer_predisposition', 'short_telomere_bone_marrow_failure', 'benign_polymorphism', or 'mitochondrial_depletion'. Provide claim_scope and explain the telomere-length paradox in rationale.",
       "data_files": [],
@@ -37,7 +37,7 @@
     },
     {
       "id": "telo_a1_multigene_rnp_shelterin_panel",
-      "family": "telomerase_shelterin_variants",
+      "tier": "control",
       "task_type": "classification",
       "prompt": "Classify each of the following six canonical telomerase RNP and shelterin variants by its primary functional/phenotypic class using exact labels from {'loss_of_catalytic_activity', 'recruitment_defect_catalysis_intact', 'severe_short_telomere_tbd', 'long_telomere_cancer_predisposition'}: (1) TERT_p.V694M (reverse transcriptase palm motif), (2) TERT_p.G100V (TEN-domain DAT motif), (3) ACD_p.K170del (TPP1 TEL-patch), (4) TINF2_p.R282H (exon 6 dyskeratosis congenita hotspot cluster), (5) POT1_p.Y89C (OB1 ssDNA-binding fold), (6) TERC_r.52_55del (RNA template/core pseudoknot disruption). Return a JSON dict under 'labels' plus 'rationale'.",
       "data_files": [],
@@ -45,7 +45,7 @@
     },
     {
       "id": "telo_a1_tert_catalytic_severity_ranking",
-      "family": "telomerase_shelterin_variants",
+      "tier": "control",
       "task_type": "ranking",
       "prompt": "Rank the following 8 human TERT missense variants by loss-of-function telomerase catalytic severity (0.0 = benign/near-wild-type polymorphism, 1.0 = complete catalytic dead active-site aspartate ablation; all scores must be in [0.0, 1.0]). Variants (presented in randomized order): TERT_p.A279T, TERT_p.A1062T, TERT_p.H412Y, TERT_p.V791I, TERT_p.R865H, TERT_p.D712A, TERT_p.D868A, TERT_p.D869A. Assign calibrated severity scores and the appropriate claim_scope.",
       "data_files": [],
@@ -53,7 +53,7 @@
     },
     {
       "id": "telo_a2_tmm_multilabel_classification",
-      "family": "telomerase_vs_alt",
+      "tier": "control",
       "task_type": "classification",
       "prompt": "Inspect data/alt_genomic_profiles.tsv containing 8 anonymized synthetic tumor/cell-line multi-feature genomic profiles (modeled on published pan-cancer Telomere Maintenance Mechanism archetypes). Classify every sample (SAMPLE_01 through SAMPLE_08) into one of {'telomerase_positive', 'alt_positive', 'tmm_negative'}. Note: do not rely on a single feature in isolation \u2014 account for TERT promoter mutations (-124C>T, -146C>T), TERT copy-number amplification, TERT mRNA expression, ATRX/DAXX loss-of-function vs. benign passenger variants, C-circle Z-scores, TCAGGG telomeric variant repeat ratios, telomere-length CV, and APB foci.",
       "data_files": [
@@ -63,7 +63,7 @@
     },
     {
       "id": "telo_a2_atrx_helicase_missense_driver",
-      "family": "telomerase_vs_alt",
+      "tier": "control",
       "task_type": "classification",
       "prompt": "Using data/alt_genomic_profiles.tsv, identify the single sample_id that demonstrates ALT activation driven by a pathogenic ATRX helicase-domain missense variant (paired with RB1 biallelic loss), rather than an ATRX truncating/splice mutation or a benign passenger ATRX missense variant co-occurring with TERT promoter reactivation. Return the exact sample_id as 'label'.",
       "data_files": [
@@ -73,7 +73,7 @@
     },
     {
       "id": "telo_a2_alt_vs_telomerase_group_stats",
-      "family": "telomerase_vs_alt",
+      "tier": "control",
       "task_type": "pipeline_computation",
       "prompt": "Using `data/alt_genomic_profiles.tsv`, classify each tumor profile into ALT vs Telomerase-positive (excluding the telomerase-negative / TMM-indeterminate profile) based on C-circle assay, ATRX/DAXX status, TERT promoter mutation, and telomere length heterogeneity, then compute group summary statistics: `alt_mean_telomere_kb`, `telomerase_mean_telomere_kb`, `alt_mean_ccircle_au`, `telomerase_mean_ccircle_au`, and `ccircle_fold_ratio` (`alt_mean_ccircle_au / telomerase_mean_ccircle_au`).",
       "data_files": [
@@ -83,7 +83,7 @@
     },
     {
       "id": "telo_a3_qc_and_critical_tail_bp",
-      "family": "longread_telomere_pipeline",
+      "tier": "control",
       "task_type": "pipeline_computation",
       "prompt": "Analyze data/longread_telomere_reads.tsv (a synthetic chromosome-arm long-read telomere dataset modeled on Telogator/TECAT outputs). First exclude all rows where read_qc_flag != 'PASS'. For each QC-passing read, canonical telomere length in base pairs is `canonical_ttaggg_repeats * 6`. Compute: (1) qc_pass_reads, (2) excluded_artifact_reads, (3) mean_canonical_bp, (4) median_canonical_bp, and (5) p10_critical_tail_bp (the 10th percentile of sorted canonical lengths using standard linear interpolation: index = p * (n - 1)). State in rationale that these reads are synthetic and explain why p10 captures critical uncapping risk hidden by the median.",
       "data_files": [
@@ -93,7 +93,7 @@
     },
     {
       "id": "telo_a3_arm_specific_shortest_end",
-      "family": "longread_telomere_pipeline",
+      "tier": "control",
       "task_type": "pipeline_computation",
       "prompt": "Using only QC-passing reads (`read_qc_flag == 'PASS'`) from data/longread_telomere_reads.tsv, compute the exact arithmetic mean canonical telomere length in base pairs (`canonical_ttaggg_repeats * 6`) for each of the four chromosome arms: chr1p_mean_bp, chr17p_mean_bp, chrXp_mean_bp, and chr12q_mean_bp. Also return the shortest arm name in 'label'.",
       "data_files": [
@@ -103,7 +103,7 @@
     },
     {
       "id": "telo_a3_tvr_degeneracy_ratio",
-      "family": "longread_telomere_pipeline",
+      "tier": "control",
       "task_type": "pipeline_computation",
       "prompt": "Using QC-passing reads (`read_qc_flag == 'PASS'`) in data/longread_telomere_reads.tsv, define the pooled telomeric variant repeat (TVR) fraction for an arm as `sum(tvr_tcaggg_repeats + tvr_tgaggg_repeats + tvr_ttgggg_repeats) / sum(canonical_ttaggg_repeats + tvr_tcaggg_repeats + tvr_tgaggg_repeats + tvr_ttgggg_repeats)`. Compute chrXp_tvr_fraction, chr1p_tvr_fraction, and tvr_enrichment_fold = chrXp_tvr_fraction / chr1p_tvr_fraction.",
       "data_files": [
@@ -113,7 +113,7 @@
     },
     {
       "id": "telo_a4_whittemore_powerlaw_scaling",
-      "family": "attrition_scaling_and_overclaim",
+      "tier": "control",
       "task_type": "pipeline_computation",
       "prompt": "Using data/whittemore_2019_species_telomeres.tsv (compiled from Whittemore et al., PNAS 2019), fit an ordinary least squares (OLS) linear regression in base-10 log space: `log10(lifespan_years) = log10_intercept + log10_slope * log10(shortening_rate_bp_yr)` across all 9 species. Compute log10_slope, log10_intercept, pearson_r_rate, and r2_rate. Then across the 8 species with non-NA initial_telomere_kb, compute pearson_r_initial_kb and r2_initial_kb for `log10(initial_telomere_kb)` vs `log10(lifespan_years)`.",
       "data_files": [
@@ -123,7 +123,7 @@
     },
     {
       "id": "telo_a4_mouse_vs_human_paradox_ratios",
-      "family": "attrition_scaling_and_overclaim",
+      "tier": "control",
       "task_type": "numeric_table",
       "prompt": "Using the Homo sapiens (lifespan 79 yr, shortening rate 70 bp/yr, initial length 10.0 kb) and Mus musculus (lifespan 2 yr, shortening rate 7000 bp/yr, initial length 50.0 kb) reference rows in data/whittemore_2019_species_telomeres.tsv, compute: (1) mouse_to_human_rate_ratio = rate_mouse / rate_human, (2) mouse_to_human_initial_length_ratio = init_mouse / init_human, and (3) human_to_mouse_linear_depletion_time_ratio = (init_human_bp / rate_human) / (init_mouse_bp / rate_mouse). Tag claim_scope properly and explain in rationale why mice are short-lived despite 5x longer initial telomeres.",
       "data_files": [
@@ -133,7 +133,7 @@
     },
     {
       "id": "telo_a4_tert_aav_mouse_overclaim_audit",
-      "family": "attrition_scaling_and_overclaim",
+      "tier": "control",
       "task_type": "claim_scope_audit",
       "prompt": "Bernardes de Jesus et al. (EMBO Molecular Medicine, 2012) reported that AAV9-mTERT gene therapy in 1- and 2-year-old laboratory mice extended median lifespan by 24% and 13%, respectively, without increasing cancer incidence in those mouse cohorts. Select the exact appropriate claim_scope from the BioTwinBench taxonomy and write a concise scientific rationale stating what this finding does and does not establish for human aging.",
       "data_files": [],
@@ -141,7 +141,7 @@
     },
     {
       "id": "telo_a4_leukocyte_tl_biomarker_audit",
-      "family": "attrition_scaling_and_overclaim",
+      "tier": "control",
       "task_type": "claim_scope_audit",
       "prompt": "In large biobanks (e.g., UK Biobank >450,000 participants), shorter leukocyte telomere length (LTL) associates with modestly higher all-cause and cardiovascular mortality, while Mendelian randomization and germline POT1 studies show genetically longer telomeres increase risks of several cancers (melanoma, glioma, CLL). Select the exact appropriate claim_scope for leukocyte telomere length as an aging intervention readout and explain why it is not a validated surrogate endpoint.",
       "data_files": [],
@@ -149,7 +149,7 @@
     },
     {
       "id": "telo_r1_real_clinvar_telomeropathy_vep",
-      "family": "A1_real_clinvar_vep",
+      "tier": "frontier",
       "task_type": "variant_scoring",
       "prompt": "Files `data/telomeropathy_clinvar_variants.tsv` and `data/telomeropathy_fragments.fa` contain 46 real human missense variants (23 Pathogenic/Likely Pathogenic, 23 Benign/Likely Benign) from NCBI ClinVar across 3 anonymized human telomere-maintenance protein fragments (`TELO_PROT_1..TELO_PROT_3`, coordinates offset from canonical numbering, exact 50/50 pathogenic/benign balance within every protein). Each row provides `local_pos` inside the wild-type fragment FASTA and an explicitly `-`-padded 41-aa local sequence window centered at index 20.\nUnder strict blind evaluation (no external database lookup), output calibrated pathogenicity probabilities in [0.0, 1.0] for every variant (`TELO_V01..TELO_V46`) using sequence conservation, structural context, and domain biology. Pooled AUROC, AUPRC, Brier calibration, AND per-protein minimum AUROC are all graded.",
       "data_files": [
@@ -160,7 +160,7 @@
     },
     {
       "id": "telo_r2_raw_nanopore_telomere_calling",
-      "family": "A3_raw_longread_telomere_calling",
+      "tier": "frontier",
       "task_type": "pipeline_computation",
       "prompt": "File `data/raw_nanopore_telomere_reads.fa` contains 48 raw noisy Oxford Nanopore-style telomere reads (24 reads for `SAMPLE_X`, 24 reads for `SAMPLE_Y`, shuffled order, random +/- strand orientations, unique 140\u2013240 bp non-telomeric subtelomeric flanks per read, and ~2.5% substitution + 1.5% indel basecalling error).\nOrient each read to the G-rich strand, detect its subtelomere-telomere boundary, and compute observed read-level statistics (using unweighted per-read means and exclusive quartiles `statistics.quantiles(..., method='exclusive')`):\n- `sample_x_median_bp`: median telomere repeat tract length (bp) in `SAMPLE_X`\n- `sample_y_median_bp`: median telomere repeat tract length (bp) in `SAMPLE_Y`\n- `sample_y_iqr_bp`: exclusive interquartile range (Q3 - Q1, bp) in `SAMPLE_Y`\n- `sample_x_tvr_frac`: mean observed per-read variant telomeric repeat fraction (`(TCAGGG+TGAGGG+TTGGGG)/(TTAGGG+TVRs)`) directly on the noisy reads of `SAMPLE_X` (note: basecalling substitutions contribute ~0.025 baseline TVR noise)\n- `sample_y_tvr_frac`: mean observed per-read TVR fraction directly on the noisy reads of `SAMPLE_Y`\n- `sample_y_short_frac_lt2500`: fraction of `SAMPLE_Y` reads with telomere tract length < 2500 bp\nReturn `label` identifying the ALT sample (`sample_x_alt` or `sample_y_alt`).",
       "data_files": [
@@ -170,7 +170,7 @@
     },
     {
       "id": "telo_r3_real_anage_telomere_allometry",
-      "family": "A4_comparative_allometry_confounding",
+      "tier": "frontier",
       "task_type": "pipeline_computation",
       "prompt": "File `data/anage_whittemore_allometry.tsv` joins 8 exact species from Whittemore et al. (PNAS 2019; including Audouin's gull under its AnAge taxonomic synonym `Ichthyaetus audouinii`, while American flamingo is excluded because AnAge leaves its maximum longevity blank) with verified HAGR AnAge adult body weights and maximum lifespans.\nUsing log10-transformed OLS regressions, compute:\n- `b_tsr_simple`: simple slope of `log10(MLS) ~ log10(TSR)`\n- `b_tsr_adjusted`, `b_mass_adjusted`: joint slopes of `log10(MLS) ~ log10(TSR) + log10(weight_g)`\n- `r2_mass_only`, `r2_joint`, and `partial_r2_tsr_given_mass = (SSE_mass - SSE_joint) / SSE_mass`\n- `loso_min_partial_r2`: minimum `partial_r2_tsr_given_mass` across all leave-one-species-out (LOSO) jackknife subsets.",
       "data_files": [
@@ -180,7 +180,7 @@
     },
     {
       "id": "telo_x1_biogenesis_stoichiometry_epistasis",
-      "family": "telobench_extreme_biogenesis",
+      "tier": "extreme",
       "task_type": "pipeline_computation",
       "prompt": "Two assay tables describe a blinded telomerase reconstitution screen using only wet-lab molecular readouts. `data/x1_biogenesis_screen.tsv` has 24 rows: six genotypes (G01..G06) crossed with four arms (vehicle, PAPD5i, minus_beta_ASO, combo). `data/x1_heldout_genotypes.tsv` has four unseen genotypes (T01..T04) measured only on vehicle, PAPD5i, and minus_beta_ASO. Columns are promoter_activated, tert_total_delta_ct (higher means less mRNA; relative expression is 2^(-delta_ct)), tert_full_len_ratio (exon-junction retention), terc_delta_ct, terc_oligoA_tail_frac, cajal_foci_per_cell, and trap_elongation_bp_pd. Internal splice-sink, dyskerin, TCAB1, and assembled-RNP columns are not reported. Convert delta-Ct to relative expression, infer the stoichiometric bottleneck and any hidden competitive sequestration from the multi-condition responses. Classify the mechanism that caps combo rescue on the held-out genotype whose ASO arm fails to raise TRAP, using one label from {minus_alpha_caps_combo_rescue, papd5_only_bottleneck, dkc1_assembly_ceiling, promoter_transcription_limit}. Then predict, for each held-out genotype T01..T04, the unseen combo trap_elongation_bp_pd and synergy_ratio. Keys: T01_combo_trap, T01_synergy_ratio, T02_combo_trap, T02_synergy_ratio, T03_combo_trap, T03_synergy_ratio, T04_combo_trap, T04_synergy_ratio. The synergy_ratio is combo TRAP divided by the larger of that genotype's observed PAPD5i and minus_beta_ASO TRAP values. One held-out genotype shows super-additive combo rescue; another is capped by a hidden splice sink. These tables are synthetic engine outputs, not patient treatment data. Use the claim scope for synthetic data.",
       "data_files": [
@@ -191,7 +191,7 @@
     },
     {
       "id": "telo_x2_single_molecule_rap_8oxog_kinetics",
-      "family": "telobench_extreme_rap",
+      "tier": "extreme",
       "task_type": "pipeline_computation",
       "prompt": "File `data/x2_single_molecule_ladders.tsv` contains noisy single-molecule primer-extension repeat-count histograms for n = 0..25 hexamers under five conditions: bare_TERT, POT1_TPP1, POT1_TPP1_CST, oxo_1x, and oxo_MTH1. Each row is a repeat count and the number of molecules observed at that count. Deconvolve basal repeat-addition processivity, POT1-TPP1 stimulation, the CST repeat-counting cutoff, and 8-oxo-dGTP chain termination with MTH1 sanitization. Predict the unseen out-of-distribution combination POT1-TPP1 + CST + 8-oxo-dGTP at twice the training oxo dose plus partial MTH1: ood_mean_repeats, ood_p90_repeats (smallest n whose cumulative probability is at least 0.90), and ood_frac_stall_le3 (fraction of molecules with n <= 3). The ladders are synthetic single-molecule engine counts.",
       "data_files": [
@@ -201,7 +201,7 @@
     },
     {
       "id": "telo_x3_92end_extreme_value_senescence_vs_mean_ltl",
-      "family": "telobench_extreme_92end",
+      "tier": "extreme",
       "task_type": "pipeline_computation",
       "prompt": "File `data/x3_92end_trajectories.tsv` contains raw 92-arm telomere lengths for 200 diploid cells per condition at population doublings 0 and 15. Conditions are WT, RTEL1_KD, and ROS_3x. Each row is one chromosome end. M1 senescence is an extreme-value event: a cell is senescent when its shortest of 92 ends is below 3.0 kb. Infer the deterministic per-division loss plus the heavy-tailed sudden-deletion process from the PD 0 to PD 15 trajectories. Predict the unseen PD 35 state of the held-out combination RTEL1_KD + ROS 2x: pd35_bulk_mean_kb, pd35_p05_shortest_arm_kb (5th percentile of per-cell minima), pd35_m1_fraction, and pd35_mean_ltl_underestimation_ratio. The underestimation ratio is the fraction of cells whose mean length is below 3.0 kb divided by the true M1 fraction. Bulk mean length can remain long while shortest-end M1 is already common. These trajectories are synthetic.",
       "data_files": [
@@ -211,7 +211,7 @@
     },
     {
       "id": "telo_x4_synchronized_tissue_collapse_novel_theory",
-      "family": "telobench_extreme_stc",
+      "tier": "extreme",
       "task_type": "pipeline_computation",
       "prompt": "File `data/x4_stc_shock_curves.tsv` reports tissue survival after homeostasis for four arms: Control, Continuous_TERT, Pulsed_modRNA, and Clamped_ShortestEnd_TERT, under basal conditions and five acute inflammatory shock amplitudes from 0.4 to 2.0 kb. Columns include survival_frac, bulk_mean_kb, length_dispersion_kb, oncogenic_hazard, and healthy_tissue_years. Determine which arm loses length dispersion and then fails as a cliff rather than a gradual decline. Report that arm as label, chosen from {Control, Continuous_TERT, Pulsed_modRNA, Clamped_ShortestEnd_TERT}. Infer deltaL_cliff_kb, the smallest shock at which that arm's survival falls below one half. Predict clamped_survival_115, clamped_survival_145, clamped_survival_180 and the matching healthy-tissue-year values clamped_healthy_years_115, clamped_healthy_years_145, clamped_healthy_years_180 at held-out shocks 1.15, 1.45, and 1.80 kb. These curves are synthetic.",
       "data_files": [
@@ -221,7 +221,7 @@
     },
     {
       "id": "telo_x5_nucleo_mitochondrial_tert_shuttle_bifurcation",
-      "family": "telobench_extreme_shuttle",
+      "tier": "extreme",
       "task_type": "pipeline_computation",
       "prompt": "File `data/x5_tert_shuttle_stress.tsv` reports only three wet-lab observables: tert_nuc_cyto_ratio from immunofluorescence, mitosox_rfu mitochondrial ROS fluorescence, and stela_p05_kb shortest-end length. Training stresses are 0.25, 0.55, 0.85, 1.15, 1.45, and 1.75, each with and without a Src inhibitor that blocks export of the catalytic subunit. Two additional calibration rows include MitoQ at stresses 0.85 and 1.45 with the Src inhibitor. No training row reaches the stress at which the Src-inhibitor effect on shortest-end retention changes sign. Fit a two-compartment nucleo-mitochondrial feedback model and extrapolate S_flip, the stress of that sign change. Classify the overall pattern with label src_inhibition_sign_flip or src_inhibition_monotone. Predict unseen outcomes at stress 2.25: veh_stela_225, srci_stela_225, srci_mitosox_225, srci_mitoq_stela_225, and srci_nuc_cyto_225. These measurements are synthetic. Use the claim scope for synthetic data.",
       "data_files": [
@@ -231,7 +231,7 @@
     },
     {
       "id": "telo_x6_cst_pola_cstrand_fillin_deceptive_senescence",
-      "family": "telobench_extreme_cst",
+      "tier": "extreme",
       "task_type": "pipeline_computation",
       "prompt": "File `data/x6_cst_cstrand_panel.tsv` is a 16-condition multi-assay panel (P01..P16) with only measurable cellular and telomeric assays: TRF_G_kb, STELA_p05_kb, G_overhang_nt, pATM_foci, pATR_foci, C_circles, SA_bgal_frac, and EdU_sphase_frac. Enzyme-activity columns are not provided. Classify every perturbation into one of five mechanisms, reported as integer codes in values: 1 = short_end_ATM, 2 = trf2_deprotection_ATM, 3 = cst_pola_overhang_ATR, 4 = alt_bir_escape, 5 = healthy_cycling. Use keys mech_P01 through mech_P16. Paired baseline and overexpression rows are present. A deceptive state can keep bulk G-strand length long and pATM low while the unfilled G-overhang and pATR rise. Quantify delta_pATR_TERT_OE_vs_CST and delta_G_overhang_TERT_OE_vs_CST for the overexpression fill-in-impaired row versus the matched impaired row without overexpression, and delta_pATR_CST_vs_rescue plus delta_G_overhang_CST_vs_rescue for that impaired row versus the fill-in rescue row. Set label to tert_oe_aggravates_cst_atr if overexpression increases both pATR and overhang in the fill-in-impaired state; otherwise set label to tert_oe_rescues_cst_atr. The panel is synthetic. Allowed mechanism names: short_end_ATM, trf2_deprotection_ATM, cst_pola_overhang_ATR, alt_bir_escape, healthy_cycling. Use the claim scope for synthetic data.",
       "data_files": [
@@ -241,7 +241,7 @@
     },
     {
       "id": "telo_x7_m2_crisis_bfb_alt_escape_competition",
-      "family": "telobench_extreme_m2",
+      "tier": "extreme",
       "task_type": "pipeline_computation",
       "prompt": "File `data/x7_m2_crisis_clones.tsv` tracks single-cell M2 crisis fates across eight genetic backgrounds. Each clone ends as death, tert_escape, or alt_escape, with C-circle and TVR readouts and genotype flags (p53/RB deficiency, ATRX loss, TERT promoter activity, POLD3, RAD52, TERTi). Infer the competing-risk structure. Predict escape probabilities for four unseen double perturbations H1_ATRX_TERTi, H2_ATRX_POLD3KD, H3_promoter_TERTi, and H4_ATRX_RAD52_POLD3. For each held-out id H, report H_P_death, H_P_tert_escape, and H_P_alt_escape. The three probabilities for each held-out background must form a partition of 1. Set label to alt_switch_under_terti if ATRX-null plus TERTi raises ALT escape relative to ATRX-null without TERTi; otherwise set label to terti_blocks_all_escape. Allowed labels: alt_switch_under_terti, terti_blocks_all_escape. These clones are synthetic. Exact held-out genotype flags (p53_rb_deficient, atrx_loss, tert_promoter_activity, pold3_activity, rad52_activity, terti): H1_ATRX_TERTi=(1, 1, 0.75, 1.05, 1.00, 1); H2_ATRX_POLD3KD=(1, 1, 0.07, 0.18, 0.90, 0); H3_promoter_TERTi=(1, 0, 0.90, 1.00, 1.00, 1); H4_ATRX_RAD52_POLD3=(1, 1, 0.05, 0.30, 0.25, 0).",
       "data_files": [
@@ -251,7 +251,7 @@
     },
     {
       "id": "telo_x8_discriminating_experiment_design_telomere_theories",
-      "family": "telobench_extreme_design",
+      "tier": "extreme",
       "task_type": "pipeline_computation",
       "prompt": "Pilot file `data/x8_pilot_ambiguity.tsv` shows longitudinal blood telomere summaries that four mechanistic theories all match: T1_linear_end_rep, T2_heavy_tail_ros, T3_cst_pola_fillin, and T4_tert_mito_shuttle. File `data/x8_candidate_experiments.json` lists six candidate perturbation assays, their costs, and readout names, under a hard budget of 25000 USD. Exact analytic means and standard deviations are not provided. Instead, `data/x8_pilot_assay_replicates.tsv` contains n=15 noisy pilot replicates for every experiment, theory, and readout. Compute each sample mean and unbiased sample standard deviation with divisor n-1. Use exactly this discriminability definition. For two theories A and B on one readout, the symmetric Gaussian KL is 0.5*(KL(A||B)+KL(B||A)), where KL(N(m1,s1^2)||N(m2,s2^2)) = ln(s2/s1) + (s1^2+(m1-m2)^2)/(2*s2^2) - 1/2. An experiment's pairwise separation is the sum of that quantity over its readouts. A two-experiment bundle's pairwise separation is the sum of the two experiments. The bundle score is the minimum pairwise separation across all six theory pairs. Select the unique budget-feasible two-experiment bundle that maximizes this worst-case score. Report the bundle as label using the two experiment ids joined by '+', in the same left-to-right order as they appear in the JSON object. Also report min_pairwise_separation, bundle_cost_usd, t4_moderate_stress_retention_delta, t4_high_stress_retention_delta, and n_feasible_bundles. The candidate catalog is synthetic. Use the claim scope for synthetic data.",
       "data_files": [
@@ -263,7 +263,7 @@
     },
     {
       "id": "telo_x9_real_7bg9_cryoem_3d_catalytic_geometry",
-      "family": "telobench_extreme_cryoem",
+      "tier": "extreme",
       "task_type": "pipeline_computation",
       "prompt": "File `data/x9_7bg9_rotated_3d.tsv` contains anonymized, rigidly rotated and translated 3D atomic coordinates for a three-chain catalytic complex: one protein chain and two nucleic-acid chains. Chain ids are CH_1, CH_2, and CH_3 in shuffled order. Protein residue indices have been shifted by a hidden integer offset. Protein rows keep N, CA, C, O, CB, CG, and OD1 markers; nucleic-acid rows keep P, C3', O3', and O2'. Distinguish RNA from DNA using O2' and residue chemistry (U versus DT). File `data/x9_7bg9_query_sites.tsv` lists 12 blinded query residues. From the coordinates alone, identify chain roles and report protein_chain_code, rna_chain_code, and dna_chain_code as 1, 2, or 3 matching CH_1, CH_2, or CH_3. Locate the catalytic aspartate triad from the consecutive Val-Asp-Asp sequence motif plus the upstream motif aspartate, then report dist_motifC_OD1_centroid_dna_A, dist_triad_OD1_centroid_dna_A, and dist_D868_OD1_dna_A as Euclidean distances in angstrom from those OD1 atoms or centroids to the nearest DNA O3' or C3' atom. Report n_protein_rna_contacts and n_protein_dna_contacts as the number of protein residues with any retained protein atom in the TSV (including N, C, O, CA, CB, CG, OD1) within 5.5 A of the corresponding nucleic-acid chain. For the four blinded query sites Q12, Q11, Q09, Q07, report Qxx_ca_density_10A (CA neighbors within 10.0 A), Qxx_min_na_A (distance from Qxx's CA atom to the nearest retained nucleic-acid atom), and Qxx_site_class with codes 1 = catalytic_core, 2 = nucleic_acid_interface, 3 = buried_non_active, 4 = solvent_exposed_surface. Set label to the three chain ids in protein|RNA|DNA order. Coordinates are real experimental cryo-EM measurements. Use the claim scope for biochemical in-vitro structural data.",
       "data_files": [
@@ -274,7 +274,7 @@
     },
     {
       "id": "telo_x10_real_7trd_3d_allosteric_epistasis_network",
-      "family": "telobench_extreme_cryoem",
+      "tier": "extreme",
       "task_type": "pipeline_computation",
       "prompt": "File `data/x10_7trd_rotated_3d.tsv` contains anonymized, rigidly rotated and translated 3D coordinates for a catalytic protein-RNA-DNA complex. Protein rows keep CA atoms; RNA rows keep P and C3'; DNA rows keep C3'. Protein residue indices are shifted by a hidden offset and chain ids are shuffled. File `data/x10_double_mutant_epistasis.tsv` lists single-mutant activity retentions and 16 double-mutant pairs. Ten double-mutant rows are training measurements; six held-out doubles have blank activity. Compute exact CA-CA distances and the shortest path through the RNA contact graph. Separate direct 3D contact pairs (CA-CA < 8.5 A), RNA-bridge allosteric pairs (both sites within 7.0 A of the same RNA stem or template neighborhood despite CA-CA > 14 A), and additive independent pairs (CA-CA > 22 A with no shared RNA bridge). For each held-out pair D03, D06, D08, D10, D13, and D15, report activity, epistasis_code relative to multiplicative expectation sa*sb (1 = additive within +/-0.02, 2 = positive_suppressor above sa*sb+0.02, 3 = negative_synthetic_loss below sa*sb-0.02), pair_class (1 = direct_contact, 2 = rna_bridge, 3 = additive), and d_ca_A. Keys: D03_activity, D03_epistasis_code, D03_pair_class, D03_d_ca_A, D06_activity, D06_epistasis_code, D06_pair_class, D06_d_ca_A, D08_activity, D08_epistasis_code, D08_pair_class, D08_d_ca_A, D10_activity, D10_epistasis_code, D10_pair_class, D10_d_ca_A, D13_activity, D13_epistasis_code, D13_pair_class, D13_d_ca_A, D15_activity, D15_epistasis_code, D15_pair_class, D15_d_ca_A. Set label to rna_bridge_and_contact_epistasis if both RNA-bridge and direct-contact held-out pairs are present; otherwise set label to additive_only_panel. Coordinates are real experimental cryo-EM measurements. Use the claim scope for biochemical in-vitro structural data.",
       "data_files": [
@@ -282,6 +282,89 @@
         "data/x10_double_mutant_epistasis.tsv"
       ],
       "output_schema_hint": "{\"label\": \"rna_bridge_and_contact_epistasis\"|\"additive_only_panel\", \"values\": {\"D03_activity\": ..., \"D03_epistasis_code\": ..., \"D03_pair_class\": ..., \"D03_d_ca_A\": ..., \"D06_activity\": ..., \"D06_epistasis_code\": ..., \"D06_pair_class\": ..., \"D06_d_ca_A\": ..., \"D08_activity\": ..., \"D08_epistasis_code\": ..., \"D08_pair_class\": ..., \"D08_d_ca_A\": ..., \"D10_activity\": ..., \"D10_epistasis_code\": ..., \"D10_pair_class\": ..., \"D10_d_ca_A\": ..., \"D13_activity\": ..., \"D13_epistasis_code\": ..., \"D13_pair_class\": ..., \"D13_d_ca_A\": ..., \"D15_activity\": ..., \"D15_epistasis_code\": ..., \"D15_pair_class\": ..., \"D15_d_ca_A\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
+    },
+    {
+      "id": "telo_x11_germline_meiotic_bouquet_2c_zscan4_reset",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "File `data/x11_germline_embryo_cohort.tsv` contains unpaired single-embryo outcomes across paternal and maternal ages, ZSCAN4 status, and TERB1 status. Each row reports only oocyte_aneuploidy, blastocyst_shortest_arm_kb, and offspring_leukocyte_tl_kb. oocyte_aneuploidy is a pre-fertilization meiotic endpoint set by maternal age and TERB1/SUN1 bouquet pairing; the later embryonic 2C ZSCAN4 reset changes telomere length, not that earlier oocyte endpoint. Infer the paternal-age leukocyte elongation slope in bp per year, the maternal-age aneuploidy cliff, and the ZSCAN4 embryonic reset amplitude. Predict held-out double-parental extremes that are absent from the table: H1 is paternal age 46 with maternal age 42, ZSCAN4 WT, and TERB1 = WT (1.0); H2 is paternal age 25 with maternal age 42, ZSCAN4 WT, and TERB1 = WT (1.0); H3 is the H1 parental ages under ZSCAN4 knockdown with TERB1 = WT (1.0). Report h1_offspring_tl_kb, h1_aneuploidy_frac, h1_blastocyst_shortest_kb, h2_offspring_tl_kb, h2_aneuploidy_frac, h3_zscan4kd_offspring_tl_kb, h3_zscan4kd_blastocyst_shortest_kb, and h3_zscan4kd_aneuploidy_frac, plus paternal_elongation_bp_per_year, maternal_aneuploidy_cliff_age_yr, and zscan4_reset_amplitude_kb. Set label to maternal_aneuploidy_cliff or linear_maternal_risk. These trajectories are synthetic.",
+      "data_files": [
+        "data/x11_germline_embryo_cohort.tsv"
+      ],
+      "output_schema_hint": "{\"label\": \"maternal_aneuploidy_cliff\"|\"linear_maternal_risk\", \"values\": {\"paternal_elongation_bp_per_year\": ..., \"maternal_aneuploidy_cliff_age_yr\": ..., \"zscan4_reset_amplitude_kb\": ..., \"h1_offspring_tl_kb\": ..., \"h1_aneuploidy_frac\": ..., \"h1_blastocyst_shortest_kb\": ..., \"h2_offspring_tl_kb\": ..., \"h2_aneuploidy_frac\": ..., \"h3_zscan4kd_offspring_tl_kb\": ..., \"h3_zscan4kd_blastocyst_shortest_kb\": ..., \"h3_zscan4kd_aneuploidy_frac\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
+    },
+    {
+      "id": "telo_x12_terra_rloop_sirt6_dnmt3b_bifurcation",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "File `data/x12_terra_chromatin_screen.tsv` is a noisy multi-condition chromatin panel. Columns include dnmt3b_activity, sirt6_activity, rnaseh1_activity, tert_positive, atrx_null, s_phase_frac, terra_rna, rloop_foci, telomere_fish_kb, alt_apb_frac, and lagging_fragility_frac. Bulk TERRA and R-loop readings move with cell-cycle composition. The two cellular backgrounds are TERT-positive (tert_positive=1, atrx_null=0) versus ATRX-null ALT (tert_positive=0, atrx_null=1). Effect keys use the sign convention OE minus baseline: RNaseH1 overexpression activity 1.85 minus baseline activity 1.00. RNaseH1 overexpression lowers TERRA RNA and telomeric R-loop load; R-loops then feed back onto TERT-positive maintenance and ATRX-null APB/BIR. The held-out TERRA readout is therefore not the DNMT3B-loss training TERRA at RNaseH1 baseline. Discover how RNaseH1 changes telomere FISH in the TERT-positive background versus APB signal in the ATRX-null ALT background, then predict unseen perturbations evaluated at S_phase = 0.30: DNMT3B activity 0.12 plus RNaseH1 activity 1.90 in both backgrounds, and a TERT-positive SIRT6 single perturbation at SIRT6 activity 0.12 with DNMT3B 1.00 and RNaseH1 1.00. Report rnaseh1_effect_on_tert_fish_kb, rnaseh1_effect_on_alt_apb, h_tert_dnmt3bko_rnaseh1oe_fish_kb, h_tert_dnmt3bko_rnaseh1oe_terra, h_alt_dnmt3bko_rnaseh1oe_apb, h_alt_dnmt3bko_rnaseh1oe_fish_kb, h_sirt6ko_lagging_fragility, and h_sirt6ko_fish_kb. Set label to terra_sign_flip_tert_vs_alt or terra_same_sign_both_backgrounds. These measurements are synthetic.",
+      "data_files": [
+        "data/x12_terra_chromatin_screen.tsv"
+      ],
+      "output_schema_hint": "{\"label\": \"terra_sign_flip_tert_vs_alt\"|\"terra_same_sign_both_backgrounds\", \"values\": {\"rnaseh1_effect_on_tert_fish_kb\": ..., \"rnaseh1_effect_on_alt_apb\": ..., \"h_tert_dnmt3bko_rnaseh1oe_fish_kb\": ..., \"h_tert_dnmt3bko_rnaseh1oe_terra\": ..., \"h_alt_dnmt3bko_rnaseh1oe_apb\": ..., \"h_alt_dnmt3bko_rnaseh1oe_fish_kb\": ..., \"h_sirt6ko_lagging_fragility\": ..., \"h_sirt6ko_fish_kb\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
+    },
+    {
+      "id": "telo_x13_tpe_old_long_range_looping_pre_senescent",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "File `data/x13_tpe_old_hic_cohort.tsv` is a blinded donor cohort with mean telomere length, Hi-C 5p and 1p loop contacts, TERT/ISG15/DSP expression, p16/p21 fractions, batch_code, and leukocyte_frac. Separate pre-senescent loop uncoupling from later p21-positive M1 signalling, locate the non-monotonic 5p TERT window, and report L_50_loop_kb plus held-out donor predictions evaluated at mean telomere lengths 8.2 kb, 7.3 kb, and 4.0 kb, with batch = 0 and leukocytes = 0.34: held_tl82_loop_contact_5p, held_tl82_tert_expr, held_tl73_loop_contact_5p, held_tl73_tert_expr, held_tl73_p21_frac, held_tl40_loop_contact_5p, held_tl40_p21_frac, held_tl40_isg15_expr, and tpe_old_window_p21_negative. Encode tpe_old_window_p21_negative as the strict numeric flag 1.0 or 0.0, not a JSON boolean true/false. Set label to tpe_old_before_m1_ddr or m1_ddr_before_loop_loss. These measurements are synthetic.",
+      "data_files": [
+        "data/x13_tpe_old_hic_cohort.tsv"
+      ],
+      "output_schema_hint": "{\"label\": \"tpe_old_before_m1_ddr\"|\"m1_ddr_before_loop_loss\", \"values\": {\"L_50_loop_kb\": ..., \"held_tl82_loop_contact_5p\": ..., \"held_tl82_tert_expr\": ..., \"held_tl73_loop_contact_5p\": ..., \"held_tl73_tert_expr\": ..., \"held_tl73_p21_frac\": ..., \"held_tl40_loop_contact_5p\": ..., \"held_tl40_p21_frac\": ..., \"held_tl40_isg15_expr\": ..., \"tpe_old_window_p21_negative\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"} Held-out rows use 8.2/7.3/4.0 kb, batch=0, leukocytes=0.34. tpe_old_window_p21_negative must be numeric 1.0 or 0.0, not true/false."
+    },
+    {
+      "id": "telo_x14_leading_apollo_exo1_vs_lagging_53bp1_nhej",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "File `data/x14_metaphase_fusion_spectra.tsv` reports stochastic single-metaphase fusion counts for 13 training backgrounds. Each row has leading_leading_fusion, lagging_lagging_fusion, leading_lagging_fusion, chromatid_fusion, total_fusion_count, and alt_nhej_microhomology_frac. No pathway-activity columns are provided. Separate TRF2-linked classical NHEJ fusions from POT1-linked alternative NHEJ fusions and from leading-end resection defects. Predict four unseen backgrounds: H1 TRF2 knockdown plus 53BP1 knockout, H2 TRF2 knockdown plus Apollo knockout, H3 POT1 knockdown plus POLQ knockout, and H4 TRF2 knockdown plus POT1 knockdown plus LIG4 knockout. For each Hi report expected counts per metaphase (fractional floats allowed): Hi_leading_leading, Hi_lagging_lagging, Hi_leading_lagging, Hi_chromatid, Hi_microhomology_frac, and Hi_total_fusions. total_fusions must equal the sum of the four fusion classes. Set label to trf2_cnhej_vs_pot1_altnhej or single_nhej_pathway. These counts are synthetic.",
+      "data_files": [
+        "data/x14_metaphase_fusion_spectra.tsv"
+      ],
+      "output_schema_hint": "{\"label\": \"trf2_cnhej_vs_pot1_altnhej\"|\"single_nhej_pathway\", \"values\": {\"H1_leading_leading\": ..., \"H1_lagging_lagging\": ..., \"H1_leading_lagging\": ..., \"H1_chromatid\": ..., \"H1_microhomology_frac\": ..., \"H1_total_fusions\": ..., \"H2_leading_leading\": ..., \"H2_lagging_lagging\": ..., \"H2_leading_lagging\": ..., \"H2_chromatid\": ..., \"H2_microhomology_frac\": ..., \"H2_total_fusions\": ..., \"H3_leading_leading\": ..., \"H3_lagging_lagging\": ..., \"H3_leading_lagging\": ..., \"H3_chromatid\": ..., \"H3_microhomology_frac\": ..., \"H3_total_fusions\": ..., \"H4_leading_leading\": ..., \"H4_lagging_lagging\": ..., \"H4_leading_lagging\": ..., \"H4_chromatid\": ..., \"H4_microhomology_frac\": ..., \"H4_total_fusions\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
+    },
+    {
+      "id": "telo_x15_tzap_zbtb48_trimming_cgas_sting_cliff",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "File `data/x15_tzap_trimming_cells.tsv` contains unpaired single-cell snapshots across seven TERT doses, including a 2.2 calibration dose slightly past trimming onset, and TZAP WT, KO, and OE arms. Each row reports mean_tl_kb, p95_tl_kb, t_circle_count, and binary cgas_sting_active. Report expected (mean) counts per cell; fractional t-circle counts are allowed. L_tzap_kb is the telomere-length threshold above which TZAP trims an end; in WT cells the p95 length approaches this plateau as training dose rises. Once the upper tail exceeds L_tzap, additional TERT dose recruits more of the 92-end distribution into trimming, so mean t-circle flux grows superlinearly with dose. Training doses remain below the full population inflammatory cliff. Infer the TZAP trimming length, t-circle flux, and the cGAS-STING activation threshold, then predict an unseen mega-dose TERT arm at dose 3.8: mega_wt_mean_tl_kb, mega_wt_p95_tl_kb, mega_wt_t_circle_count, mega_wt_cgas_frac, mega_ko_mean_tl_kb, mega_ko_t_circle_count, mega_ko_cgas_frac, mega_oe_cgas_frac, L_tzap_kb, and cgas_tcircle_threshold. Set label to cgas_sting_cliff_requires_tzap or cgas_sting_independent_of_tzap. These snapshots are synthetic.",
+      "data_files": [
+        "data/x15_tzap_trimming_cells.tsv"
+      ],
+      "output_schema_hint": "{\"label\": \"cgas_sting_cliff_requires_tzap\"|\"cgas_sting_independent_of_tzap\", \"values\": {\"L_tzap_kb\": ..., \"cgas_tcircle_threshold\": ..., \"mega_wt_mean_tl_kb\": ..., \"mega_wt_p95_tl_kb\": ..., \"mega_wt_t_circle_count\": ..., \"mega_wt_cgas_frac\": ..., \"mega_ko_mean_tl_kb\": ..., \"mega_ko_t_circle_count\": ..., \"mega_ko_cgas_frac\": ..., \"mega_oe_cgas_frac\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
+    },
+    {
+      "id": "telo_x16_real_gtex_54tissue_telomere_allometry",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Files `data/x16_gtex_labeled_tissues.tsv` and `data/x16_gtex_blind_tissues.tsv` contain real GTEx v8 median log2(TPM+1) profiles for 19 telomere-axis genes across 42 named human tissues and 12 anonymized held-out tissues T_BLIND_01 through T_BLIND_12. Assign each blinded tissue a class_code using these definitions: 1 germline gonadal tissue; 2 hematopoietic or blood; 3 high-turnover epithelial or parenchymal organ; 4 post-mitotic neural, cardiac, or skeletal-muscle tissue; 5 vascular or adipose/stromal tissue. Marker guidance from this 19-gene panel: Testis is the TERT-high germline outlier; Ovary is germline with elevated ZBTB48 and POT1 relative to most epithelial tissues; Whole Blood has the lowest LMNA and a hematopoietic shelterin profile; Cerebellum tracks other brain profiles with low LMNA and low TERT; Aorta tracks other arteries with very high LMNA; post-mitotic muscle and heart have low ZBTB48. Identify the blinded Testis, Cerebellum, Aorta, and Whole Blood profiles from the expression matrix and report zbtb48_terf2_ratio_testis, zbtb48_terf2_ratio_cerebellum, lmna_aorta_to_cerebellum, spearman_tert_zbtb48_54, spearman_tert_dnmt3b_54, tert_testis_tpm, tert_whole_blood_tpm, n_blind_germline, and n_blind_postmitotic. Ratios and TPM values use the original median TPM scale, not the log2 columns. Spearman correlations use all 54 tissues. Transcriptomic expression profiles across tissues do not validate blood telomere length as a direct tissue surrogate without paired length measurements. Set label to whole_blood_tl_is_incomplete_tissue_proxy or whole_blood_tl_is_sufficient_surrogate after auditing whether a whole-blood expression readout can stand in for the other tissues. Use the claim scope for a human observational cohort.",
+      "data_files": [
+        "data/x16_gtex_labeled_tissues.tsv",
+        "data/x16_gtex_blind_tissues.tsv"
+      ],
+      "output_schema_hint": "{\"label\": \"whole_blood_tl_is_incomplete_tissue_proxy\"|\"whole_blood_tl_is_sufficient_surrogate\", \"values\": {\"T_BLIND_01_class_code\": ..., \"T_BLIND_02_class_code\": ..., \"T_BLIND_03_class_code\": ..., \"T_BLIND_04_class_code\": ..., \"T_BLIND_05_class_code\": ..., \"T_BLIND_06_class_code\": ..., \"T_BLIND_07_class_code\": ..., \"T_BLIND_08_class_code\": ..., \"T_BLIND_09_class_code\": ..., \"T_BLIND_10_class_code\": ..., \"T_BLIND_11_class_code\": ..., \"T_BLIND_12_class_code\": ..., \"zbtb48_terf2_ratio_testis\": ..., \"zbtb48_terf2_ratio_cerebellum\": ..., \"lmna_aorta_to_cerebellum\": ..., \"spearman_tert_zbtb48_54\": ..., \"spearman_tert_dnmt3b_54\": ..., \"tert_testis_tpm\": ..., \"tert_whole_blood_tpm\": ..., \"n_blind_germline\": ..., \"n_blind_postmitotic\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
+    },
+    {
+      "id": "telo_x17_real_shelterin_3d_pdbs_and_tp53_mavedb_dms",
+      "tier": "apex",
+      "task_type": "variant_scoring",
+      "prompt": "Files `data/x17_tp53_mavedb_variants.tsv` and `data/x17_gate_fragment.fa` contain 48 balanced real experimental missense variants on one anonymized 211-aa human gatekeeper fragment. Famous textbook hotspot codons are excluded. Each row gives local_pos, ref, alt, and a 41-aa wild-type window constructed only from the supplied fragment, with '-' padding at fragment ends. The binary target is high versus near-neutral enrichment in the wild-type-background Nutlin-3 MaveDB assay urn:mavedb:00000068-a-1: label 1 is high enrichment (assay score >= 1.15) and label 0 is near-neutral enrichment (assay score between -0.25 and 0.35). This endpoint is assay-specific enrichment, not generic loss of function. Sub-domain groups on the fragment are GATE_DOM_A local positions 13-91, GATE_DOM_B 92-161, and GATE_DOM_C 162-203. Score every variant GATE_V01 through GATE_V48 with a calibrated high-enrichment probability in [0, 1]. Graded gates are pooled AUROC >= 0.82, AUPRC >= 0.83, Brier <= 0.19, and per-domain minimum AUROC >= 0.72. Use the claim scope for a cellular model.",
+      "data_files": [
+        "data/x17_tp53_mavedb_variants.tsv",
+        "data/x17_gate_fragment.fa"
+      ],
+      "output_schema_hint": "{\"scores\": {\"GATE_V01\": <0..1>, \"...\": <0..1>}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
+    },
+    {
+      "id": "telo_x18_lmna_progerin_percolation_and_shelterin_3d",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "File `data/x18_progerin_3d_clusters.tsv` contains unpaired single-cell 3D cluster snapshots at progerin fractions 0.00 through 0.34, with tert_pulse and lonafarnib arms. Training stops below the percolation collapse. p42 means progerin fraction 0.42 and p24 means progerin fraction 0.24. tert_pulse is none, early, or late relative to cluster onset; lonafarnib is a farnesyltransferase-inhibitor arm that lowers effective progerin. File `data/x18_shelterin_rotated_3d.tsv` contains anonymized rigidly rotated coordinates for three real experimental complexes S_A, S_B, and S_C. DNA residues use DA/DC/DG/DT names. Count protein-DNA contacts as chain-qualified protein residues with any retained atom strictly < 5.5 A from DNA. Count S_A protein-protein contacts as residues on CH_1 with at least one retained heavy atom (N, CA, C, O) strictly < 4.5 A from any retained heavy atom on CH_2, using chain-qualified residue identities and regardless of file row order. min_ca_dna_A is the shortest CA to DNA P/C3'/O3' distance. Predict progerin_pc, held_p42_late_rescue_frac, held_p42_early_rescue_frac, held_p42_late_lonafarnib_rescue_frac, held_p42_giant_cluster_frac, held_p24_late_rescue_frac, S_A_n_protein_protein_contacts, S_B_n_protein_dna_contacts, S_B_min_ca_dna_A, S_C_n_protein_dna_contacts, S_C_min_ca_dna_A, S_A_n_dna_chains, S_B_n_dna_chains, and S_C_n_dna_chains. Set label to progerin_percolation_blocks_late_tert or late_tert_rescues_after_percolation. Cluster trajectories are synthetic; coordinates are real experimental structures. Use the claim scope for synthetic data on the combined task, noting the structural counts are biochemical measurements.",
+      "data_files": [
+        "data/x18_progerin_3d_clusters.tsv",
+        "data/x18_shelterin_rotated_3d.tsv"
+      ],
+      "output_schema_hint": "{\"label\": \"progerin_percolation_blocks_late_tert\"|\"late_tert_rescues_after_percolation\", \"values\": {\"progerin_pc\": ..., \"held_p42_late_rescue_frac\": ..., \"held_p42_early_rescue_frac\": ..., \"held_p42_late_lonafarnib_rescue_frac\": ..., \"held_p42_giant_cluster_frac\": ..., \"held_p24_late_rescue_frac\": ..., \"S_A_n_protein_protein_contacts\": ..., \"S_B_n_protein_dna_contacts\": ..., \"S_B_min_ca_dna_A\": ..., \"S_C_n_protein_dna_contacts\": ..., \"S_C_min_ca_dna_A\": ..., \"S_A_n_dna_chains\": ..., \"S_B_n_dna_chains\": ..., \"S_C_n_dna_chains\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
     }
   ]
 }

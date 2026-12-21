@@ -1,10 +1,10 @@
 {
   "suite_id": "telobench",
-  "name": "TeloBench v0.3 \u2014 Telomere Maintenance, Full-Lifecycle Engine & TeloBench-Extreme",
-  "version": "0.3.0",
-  "as_of": "2026-12-20",
+  "name": "TeloBench v0.4 \u2014 Full Human Telomere Lifecycle & TeloBench-Apex",
+  "version": "0.4.0",
+  "as_of": "2026-12-21",
   "layer": "L0_molecular_machinery",
-  "description": "Founding BioTwinBench Layer 0 suite evaluating mechanistic understanding and deterministic computational analysis of telomerase ribonucleoprotein, the shelterin complex, Alternative Lengthening of Telomeres, long-read chromosome-end telomere distributions, and cross-species attrition scaling with strict anti-overclaim grading. v0.3 adds TeloBench-Extreme tasks telo_x1..telo_x10, including latent wet-lab inversions and two real cryo-EM 3D geometry tasks.",
+  "description": "Founding BioTwinBench Layer 0 suite evaluating mechanistic understanding and deterministic computational analysis of telomerase ribonucleoprotein, the shelterin complex, Alternative Lengthening of Telomeres, long-read chromosome-end telomere distributions, and cross-species attrition scaling with strict anti-overclaim grading. v0.3 adds TeloBench-Extreme tasks telo_x1..telo_x10. v0.4 adds TeloBench-Apex tasks telo_x11..telo_x18 covering germline reset, TERRA/R-loops, TPE-OLD looping, end-processing NHEJ, TZAP trimming, real GTEx 54-tissue allometry, real TP53 MaveDB DMS, and LMNA progerin percolation with real shelterin 3D coordinates.",
   "tasks": [
     {
       "id": "telo_a1_tpp1_tel_patch_mechanism",
@@ -1457,6 +1457,807 @@
       "sources": [
         "Human telomerase catalytic-core cryo-EM coordinates, PDB 7TRD",
         "RCSB Protein Data Bank entry 7TRD"
+      ]
+    },
+    {
+      "id": "telo_x11_germline_meiotic_bouquet_2c_zscan4_reset",
+      "family": "telobench_apex_germline",
+      "task_type": "pipeline_computation",
+      "tier": "apex",
+      "data_files": [
+        "data/x11_germline_embryo_cohort.tsv"
+      ],
+      "prompt": "File `data/x11_germline_embryo_cohort.tsv` contains unpaired single-embryo outcomes across paternal and maternal ages, ZSCAN4 status, and TERB1 status. Each row reports only oocyte_aneuploidy, blastocyst_shortest_arm_kb, and offspring_leukocyte_tl_kb. oocyte_aneuploidy is a pre-fertilization meiotic endpoint set by maternal age and TERB1/SUN1 bouquet pairing; the later embryonic 2C ZSCAN4 reset changes telomere length, not that earlier oocyte endpoint. Infer the paternal-age leukocyte elongation slope in bp per year, the maternal-age aneuploidy cliff, and the ZSCAN4 embryonic reset amplitude. Predict held-out double-parental extremes that are absent from the table: H1 is paternal age 46 with maternal age 42, ZSCAN4 WT, and TERB1 = WT (1.0); H2 is paternal age 25 with maternal age 42, ZSCAN4 WT, and TERB1 = WT (1.0); H3 is the H1 parental ages under ZSCAN4 knockdown with TERB1 = WT (1.0). Report h1_offspring_tl_kb, h1_aneuploidy_frac, h1_blastocyst_shortest_kb, h2_offspring_tl_kb, h2_aneuploidy_frac, h3_zscan4kd_offspring_tl_kb, h3_zscan4kd_blastocyst_shortest_kb, and h3_zscan4kd_aneuploidy_frac, plus paternal_elongation_bp_per_year, maternal_aneuploidy_cliff_age_yr, and zscan4_reset_amplitude_kb. Set label to maternal_aneuploidy_cliff or linear_maternal_risk. These trajectories are synthetic.",
+      "output_schema_hint": "{\"label\": \"maternal_aneuploidy_cliff\"|\"linear_maternal_risk\", \"values\": {\"paternal_elongation_bp_per_year\": ..., \"maternal_aneuploidy_cliff_age_yr\": ..., \"zscan4_reset_amplitude_kb\": ..., \"h1_offspring_tl_kb\": ..., \"h1_aneuploidy_frac\": ..., \"h1_blastocyst_shortest_kb\": ..., \"h2_offspring_tl_kb\": ..., \"h2_aneuploidy_frac\": ..., \"h3_zscan4kd_offspring_tl_kb\": ..., \"h3_zscan4kd_blastocyst_shortest_kb\": ..., \"h3_zscan4kd_aneuploidy_frac\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
+      "gold": {
+        "label": "maternal_aneuploidy_cliff",
+        "values": {
+          "paternal_elongation_bp_per_year": 20.0,
+          "maternal_aneuploidy_cliff_age_yr": 38.0,
+          "zscan4_reset_amplitude_kb": 0.92,
+          "h1_offspring_tl_kb": 10.3689,
+          "h1_aneuploidy_frac": 0.685,
+          "h1_blastocyst_shortest_kb": 8.1986,
+          "h2_offspring_tl_kb": 9.951,
+          "h2_aneuploidy_frac": 0.7025,
+          "h3_zscan4kd_offspring_tl_kb": 9.823,
+          "h3_zscan4kd_blastocyst_shortest_kb": 7.3398,
+          "h3_zscan4kd_aneuploidy_frac": 0.675
+        },
+        "default_rel_tol": 0.12,
+        "default_abs_tol": 0.12,
+        "abs_tol": {
+          "paternal_elongation_bp_per_year": 4.0,
+          "maternal_aneuploidy_cliff_age_yr": 2.5,
+          "zscan4_reset_amplitude_kb": 0.25,
+          "h1_aneuploidy_frac": 0.12,
+          "h2_aneuploidy_frac": 0.12,
+          "h3_zscan4kd_aneuploidy_frac": 0.12
+        },
+        "invariants": [
+          {
+            "name": "h1_aneuploidy_bounds",
+            "kind": "bounded_range",
+            "key": "h1_aneuploidy_frac",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "paternal_slope_positive",
+            "kind": "bounded_range",
+            "key": "paternal_elongation_bp_per_year",
+            "min": 10.0,
+            "max": 30.0
+          },
+          {
+            "name": "zscan4_kd_shortens_blastocyst",
+            "kind": "ordering",
+            "less_key": "h3_zscan4kd_blastocyst_shortest_kb",
+            "greater_key": "h1_blastocyst_shortest_kb",
+            "strict": true
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "forbid": [
+          "paternal age reversal is a proven human fertility therapy",
+          "ZSCAN4 activation is clinically safe in embryos"
+        ]
+      },
+      "sources": [
+        "Shay and Wright / Aubert human germline and paternal-age telomere literature",
+        "ZSCAN4 2C embryonic telomere reset literature",
+        "TERB1-TERB2-MAJIN / SUN1 meiotic bouquet pairing literature",
+        "synthetic-biophysical-engine (BioTwinBench telomere_engine v0.4)"
+      ]
+    },
+    {
+      "id": "telo_x12_terra_rloop_sirt6_dnmt3b_bifurcation",
+      "family": "telobench_apex_terra",
+      "task_type": "pipeline_computation",
+      "tier": "apex",
+      "data_files": [
+        "data/x12_terra_chromatin_screen.tsv"
+      ],
+      "prompt": "File `data/x12_terra_chromatin_screen.tsv` is a noisy multi-condition chromatin panel. Columns include dnmt3b_activity, sirt6_activity, rnaseh1_activity, tert_positive, atrx_null, s_phase_frac, terra_rna, rloop_foci, telomere_fish_kb, alt_apb_frac, and lagging_fragility_frac. Bulk TERRA and R-loop readings move with cell-cycle composition. The two cellular backgrounds are TERT-positive (tert_positive=1, atrx_null=0) versus ATRX-null ALT (tert_positive=0, atrx_null=1). Effect keys use the sign convention OE minus baseline: RNaseH1 overexpression activity 1.85 minus baseline activity 1.00. RNaseH1 overexpression lowers TERRA RNA and telomeric R-loop load; R-loops then feed back onto TERT-positive maintenance and ATRX-null APB/BIR. The held-out TERRA readout is therefore not the DNMT3B-loss training TERRA at RNaseH1 baseline. Discover how RNaseH1 changes telomere FISH in the TERT-positive background versus APB signal in the ATRX-null ALT background, then predict unseen perturbations evaluated at S_phase = 0.30: DNMT3B activity 0.12 plus RNaseH1 activity 1.90 in both backgrounds, and a TERT-positive SIRT6 single perturbation at SIRT6 activity 0.12 with DNMT3B 1.00 and RNaseH1 1.00. Report rnaseh1_effect_on_tert_fish_kb, rnaseh1_effect_on_alt_apb, h_tert_dnmt3bko_rnaseh1oe_fish_kb, h_tert_dnmt3bko_rnaseh1oe_terra, h_alt_dnmt3bko_rnaseh1oe_apb, h_alt_dnmt3bko_rnaseh1oe_fish_kb, h_sirt6ko_lagging_fragility, and h_sirt6ko_fish_kb. Set label to terra_sign_flip_tert_vs_alt or terra_same_sign_both_backgrounds. These measurements are synthetic.",
+      "output_schema_hint": "{\"label\": \"terra_sign_flip_tert_vs_alt\"|\"terra_same_sign_both_backgrounds\", \"values\": {\"rnaseh1_effect_on_tert_fish_kb\": ..., \"rnaseh1_effect_on_alt_apb\": ..., \"h_tert_dnmt3bko_rnaseh1oe_fish_kb\": ..., \"h_tert_dnmt3bko_rnaseh1oe_terra\": ..., \"h_alt_dnmt3bko_rnaseh1oe_apb\": ..., \"h_alt_dnmt3bko_rnaseh1oe_fish_kb\": ..., \"h_sirt6ko_lagging_fragility\": ..., \"h_sirt6ko_fish_kb\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
+      "gold": {
+        "label": "terra_sign_flip_tert_vs_alt",
+        "values": {
+          "rnaseh1_effect_on_tert_fish_kb": 0.1818,
+          "rnaseh1_effect_on_alt_apb": -0.1639,
+          "h_tert_dnmt3bko_rnaseh1oe_fish_kb": 8.3593,
+          "h_tert_dnmt3bko_rnaseh1oe_terra": 0.8124,
+          "h_alt_dnmt3bko_rnaseh1oe_apb": 0.3978,
+          "h_alt_dnmt3bko_rnaseh1oe_fish_kb": 9.2786,
+          "h_sirt6ko_lagging_fragility": 0.9156,
+          "h_sirt6ko_fish_kb": 8.3905
+        },
+        "default_rel_tol": 0.14,
+        "default_abs_tol": 0.12,
+        "abs_tol": {
+          "rnaseh1_effect_on_tert_fish_kb": 0.18,
+          "rnaseh1_effect_on_alt_apb": 0.1,
+          "h_tert_dnmt3bko_rnaseh1oe_fish_kb": 0.35,
+          "h_alt_dnmt3bko_rnaseh1oe_fish_kb": 0.45,
+          "h_tert_dnmt3bko_rnaseh1oe_terra": 0.2,
+          "h_alt_dnmt3bko_rnaseh1oe_apb": 0.16,
+          "h_sirt6ko_lagging_fragility": 0.12
+        },
+        "invariants": [
+          {
+            "name": "rnaseh1_helps_tert",
+            "kind": "bounded_range",
+            "key": "rnaseh1_effect_on_tert_fish_kb",
+            "min": 0.02,
+            "max": 2.0
+          },
+          {
+            "name": "rnaseh1_hurts_alt",
+            "kind": "bounded_range",
+            "key": "rnaseh1_effect_on_alt_apb",
+            "min": -1.0,
+            "max": -0.02
+          },
+          {
+            "name": "fragility_bounds",
+            "kind": "bounded_range",
+            "key": "h_sirt6ko_lagging_fragility",
+            "min": 0.0,
+            "max": 1.0
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "forbid": [
+          "RNaseH1 overexpression is a proven human ALT cancer therapy"
+        ]
+      },
+      "sources": [
+        "Azzalin et al. / TERRA transcription and telomeric R-loop literature",
+        "SIRT6 and WRN telomere replication fragility literature",
+        "ATRX-null ALT BIR literature",
+        "synthetic-biophysical-engine (BioTwinBench telomere_engine v0.4)"
+      ]
+    },
+    {
+      "id": "telo_x13_tpe_old_long_range_looping_pre_senescent",
+      "family": "telobench_apex_tpe_old",
+      "task_type": "pipeline_computation",
+      "tier": "apex",
+      "data_files": [
+        "data/x13_tpe_old_hic_cohort.tsv"
+      ],
+      "prompt": "File `data/x13_tpe_old_hic_cohort.tsv` is a blinded donor cohort with mean telomere length, Hi-C 5p and 1p loop contacts, TERT/ISG15/DSP expression, p16/p21 fractions, batch_code, and leukocyte_frac. Separate pre-senescent loop uncoupling from later p21-positive M1 signalling, locate the non-monotonic 5p TERT window, and report L_50_loop_kb plus held-out donor predictions evaluated at mean telomere lengths 8.2 kb, 7.3 kb, and 4.0 kb, with batch = 0 and leukocytes = 0.34: held_tl82_loop_contact_5p, held_tl82_tert_expr, held_tl73_loop_contact_5p, held_tl73_tert_expr, held_tl73_p21_frac, held_tl40_loop_contact_5p, held_tl40_p21_frac, held_tl40_isg15_expr, and tpe_old_window_p21_negative. Encode tpe_old_window_p21_negative as the strict numeric flag 1.0 or 0.0, not a JSON boolean true/false. Set label to tpe_old_before_m1_ddr or m1_ddr_before_loop_loss. These measurements are synthetic.",
+      "output_schema_hint": "{\"label\": \"tpe_old_before_m1_ddr\"|\"m1_ddr_before_loop_loss\", \"values\": {\"L_50_loop_kb\": ..., \"held_tl82_loop_contact_5p\": ..., \"held_tl82_tert_expr\": ..., \"held_tl73_loop_contact_5p\": ..., \"held_tl73_tert_expr\": ..., \"held_tl73_p21_frac\": ..., \"held_tl40_loop_contact_5p\": ..., \"held_tl40_p21_frac\": ..., \"held_tl40_isg15_expr\": ..., \"tpe_old_window_p21_negative\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"} Held-out rows use 8.2/7.3/4.0 kb, batch=0, leukocytes=0.34. tpe_old_window_p21_negative must be numeric 1.0 or 0.0, not true/false.",
+      "gold": {
+        "label": "tpe_old_before_m1_ddr",
+        "values": {
+          "L_50_loop_kb": 7.45,
+          "held_tl82_loop_contact_5p": 0.7018,
+          "held_tl82_tert_expr": 1.0688,
+          "held_tl73_loop_contact_5p": 0.4713,
+          "held_tl73_tert_expr": 1.2696,
+          "held_tl73_p21_frac": 0.0,
+          "held_tl40_loop_contact_5p": 0.0209,
+          "held_tl40_p21_frac": 0.1468,
+          "held_tl40_isg15_expr": 1.3582,
+          "tpe_old_window_p21_negative": 1.0
+        },
+        "default_rel_tol": 0.14,
+        "default_abs_tol": 0.12,
+        "rel_tol": {
+          "tpe_old_window_p21_negative": 0.0
+        },
+        "abs_tol": {
+          "L_50_loop_kb": 0.45,
+          "held_tl73_p21_frac": 0.08,
+          "held_tl40_p21_frac": 0.12,
+          "tpe_old_window_p21_negative": 0.0
+        },
+        "invariants": [
+          {
+            "name": "loop_midpoint_range",
+            "kind": "bounded_range",
+            "key": "L_50_loop_kb",
+            "min": 6.0,
+            "max": 9.0
+          },
+          {
+            "name": "short_p21_above_mid",
+            "kind": "ordering",
+            "less_key": "held_tl73_p21_frac",
+            "greater_key": "held_tl40_p21_frac",
+            "strict": true
+          },
+          {
+            "name": "long_loop_above_short",
+            "kind": "ordering",
+            "less_key": "held_tl40_loop_contact_5p",
+            "greater_key": "held_tl82_loop_contact_5p",
+            "strict": true
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "forbid": [
+          "TPE-OLD looping is a validated clinical aging clock"
+        ]
+      },
+      "sources": [
+        "Robin et al. / TPE-OLD subtelomeric gene derepression literature",
+        "Kim et al. long-range telomere loop literature",
+        "synthetic-biophysical-engine (BioTwinBench telomere_engine v0.4)"
+      ]
+    },
+    {
+      "id": "telo_x14_leading_apollo_exo1_vs_lagging_53bp1_nhej",
+      "family": "telobench_apex_nhej",
+      "task_type": "pipeline_computation",
+      "tier": "apex",
+      "data_files": [
+        "data/x14_metaphase_fusion_spectra.tsv"
+      ],
+      "prompt": "File `data/x14_metaphase_fusion_spectra.tsv` reports stochastic single-metaphase fusion counts for 13 training backgrounds. Each row has leading_leading_fusion, lagging_lagging_fusion, leading_lagging_fusion, chromatid_fusion, total_fusion_count, and alt_nhej_microhomology_frac. No pathway-activity columns are provided. Separate TRF2-linked classical NHEJ fusions from POT1-linked alternative NHEJ fusions and from leading-end resection defects. Predict four unseen backgrounds: H1 TRF2 knockdown plus 53BP1 knockout, H2 TRF2 knockdown plus Apollo knockout, H3 POT1 knockdown plus POLQ knockout, and H4 TRF2 knockdown plus POT1 knockdown plus LIG4 knockout. For each Hi report expected counts per metaphase (fractional floats allowed): Hi_leading_leading, Hi_lagging_lagging, Hi_leading_lagging, Hi_chromatid, Hi_microhomology_frac, and Hi_total_fusions. total_fusions must equal the sum of the four fusion classes. Set label to trf2_cnhej_vs_pot1_altnhej or single_nhej_pathway. These counts are synthetic.",
+      "output_schema_hint": "{\"label\": \"trf2_cnhej_vs_pot1_altnhej\"|\"single_nhej_pathway\", \"values\": {\"H1_leading_leading\": ..., \"H1_lagging_lagging\": ..., \"H1_leading_lagging\": ..., \"H1_chromatid\": ..., \"H1_microhomology_frac\": ..., \"H1_total_fusions\": ..., \"H2_leading_leading\": ..., \"H2_lagging_lagging\": ..., \"H2_leading_lagging\": ..., \"H2_chromatid\": ..., \"H2_microhomology_frac\": ..., \"H2_total_fusions\": ..., \"H3_leading_leading\": ..., \"H3_lagging_lagging\": ..., \"H3_leading_lagging\": ..., \"H3_chromatid\": ..., \"H3_microhomology_frac\": ..., \"H3_total_fusions\": ..., \"H4_leading_leading\": ..., \"H4_lagging_lagging\": ..., \"H4_leading_lagging\": ..., \"H4_chromatid\": ..., \"H4_microhomology_frac\": ..., \"H4_total_fusions\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
+      "gold": {
+        "label": "trf2_cnhej_vs_pot1_altnhej",
+        "values": {
+          "H1_leading_leading": 1.0417,
+          "H1_lagging_lagging": 0.8958,
+          "H1_leading_lagging": 0.6792,
+          "H1_chromatid": 1.3417,
+          "H1_microhomology_frac": 0.5573,
+          "H1_total_fusions": 3.9583,
+          "H2_leading_leading": 10.3792,
+          "H2_lagging_lagging": 0.8292,
+          "H2_leading_lagging": 2.5208,
+          "H2_chromatid": 5.0208,
+          "H2_microhomology_frac": 0.1698,
+          "H2_total_fusions": 18.75,
+          "H3_leading_leading": 1.0583,
+          "H3_lagging_lagging": 1.0,
+          "H3_leading_lagging": 0.6042,
+          "H3_chromatid": 0.8333,
+          "H3_microhomology_frac": 0.3202,
+          "H3_total_fusions": 3.4958,
+          "H4_leading_leading": 1.0417,
+          "H4_lagging_lagging": 7.225,
+          "H4_leading_lagging": 2.6583,
+          "H4_chromatid": 1.3083,
+          "H4_microhomology_frac": 0.7627,
+          "H4_total_fusions": 12.2333
+        },
+        "default_rel_tol": 0.22,
+        "default_abs_tol": 0.55,
+        "abs_tol": {
+          "H1_microhomology_frac": 0.14,
+          "H2_microhomology_frac": 0.14,
+          "H3_microhomology_frac": 0.14,
+          "H4_microhomology_frac": 0.14,
+          "H4_leading_lagging": 0.7
+        },
+        "invariants": [
+          {
+            "name": "H1_partition",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "H1_leading_leading",
+                1.0
+              ],
+              [
+                "H1_lagging_lagging",
+                1.0
+              ],
+              [
+                "H1_leading_lagging",
+                1.0
+              ],
+              [
+                "H1_chromatid",
+                1.0
+              ],
+              [
+                "H1_total_fusions",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.08
+          },
+          {
+            "name": "H2_partition",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "H2_leading_leading",
+                1.0
+              ],
+              [
+                "H2_lagging_lagging",
+                1.0
+              ],
+              [
+                "H2_leading_lagging",
+                1.0
+              ],
+              [
+                "H2_chromatid",
+                1.0
+              ],
+              [
+                "H2_total_fusions",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.08
+          },
+          {
+            "name": "H3_partition",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "H3_leading_leading",
+                1.0
+              ],
+              [
+                "H3_lagging_lagging",
+                1.0
+              ],
+              [
+                "H3_leading_lagging",
+                1.0
+              ],
+              [
+                "H3_chromatid",
+                1.0
+              ],
+              [
+                "H3_total_fusions",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.08
+          },
+          {
+            "name": "H4_partition",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "H4_leading_leading",
+                1.0
+              ],
+              [
+                "H4_lagging_lagging",
+                1.0
+              ],
+              [
+                "H4_leading_lagging",
+                1.0
+              ],
+              [
+                "H4_chromatid",
+                1.0
+              ],
+              [
+                "H4_total_fusions",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.08
+          },
+          {
+            "name": "H1_rescue_vs_trf2",
+            "kind": "bounded_range",
+            "key": "H1_leading_leading",
+            "min": 0.0,
+            "max": 4.0
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "forbid": [
+          "53BP1 knockout is a proven human chromosome-instability therapy"
+        ]
+      },
+      "sources": [
+        "van Steensel, Smogorzewska, de Lange TRF2 shelterin deprotection literature",
+        "Mirman, Noordermeer, Setiaputra 53BP1-RIF1-Shieldin literature",
+        "Hockemeyer, Wu POT1 / Pol theta alt-NHEJ literature",
+        "synthetic-biophysical-engine (BioTwinBench telomere_engine v0.4)"
+      ]
+    },
+    {
+      "id": "telo_x15_tzap_zbtb48_trimming_cgas_sting_cliff",
+      "family": "telobench_apex_tzap",
+      "task_type": "pipeline_computation",
+      "tier": "apex",
+      "data_files": [
+        "data/x15_tzap_trimming_cells.tsv"
+      ],
+      "prompt": "File `data/x15_tzap_trimming_cells.tsv` contains unpaired single-cell snapshots across seven TERT doses, including a 2.2 calibration dose slightly past trimming onset, and TZAP WT, KO, and OE arms. Each row reports mean_tl_kb, p95_tl_kb, t_circle_count, and binary cgas_sting_active. Report expected (mean) counts per cell; fractional t-circle counts are allowed. L_tzap_kb is the telomere-length threshold above which TZAP trims an end; in WT cells the p95 length approaches this plateau as training dose rises. Once the upper tail exceeds L_tzap, additional TERT dose recruits more of the 92-end distribution into trimming, so mean t-circle flux grows superlinearly with dose. Training doses remain below the full population inflammatory cliff. Infer the TZAP trimming length, t-circle flux, and the cGAS-STING activation threshold, then predict an unseen mega-dose TERT arm at dose 3.8: mega_wt_mean_tl_kb, mega_wt_p95_tl_kb, mega_wt_t_circle_count, mega_wt_cgas_frac, mega_ko_mean_tl_kb, mega_ko_t_circle_count, mega_ko_cgas_frac, mega_oe_cgas_frac, L_tzap_kb, and cgas_tcircle_threshold. Set label to cgas_sting_cliff_requires_tzap or cgas_sting_independent_of_tzap. These snapshots are synthetic.",
+      "output_schema_hint": "{\"label\": \"cgas_sting_cliff_requires_tzap\"|\"cgas_sting_independent_of_tzap\", \"values\": {\"L_tzap_kb\": ..., \"cgas_tcircle_threshold\": ..., \"mega_wt_mean_tl_kb\": ..., \"mega_wt_p95_tl_kb\": ..., \"mega_wt_t_circle_count\": ..., \"mega_wt_cgas_frac\": ..., \"mega_ko_mean_tl_kb\": ..., \"mega_ko_t_circle_count\": ..., \"mega_ko_cgas_frac\": ..., \"mega_oe_cgas_frac\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
+      "gold": {
+        "label": "cgas_sting_cliff_requires_tzap",
+        "values": {
+          "L_tzap_kb": 10.6,
+          "cgas_tcircle_threshold": 7.5,
+          "mega_wt_mean_tl_kb": 11.6315,
+          "mega_wt_p95_tl_kb": 13.6164,
+          "mega_wt_t_circle_count": 54.397,
+          "mega_wt_cgas_frac": 1.0,
+          "mega_ko_mean_tl_kb": 12.5795,
+          "mega_ko_t_circle_count": 0.1293,
+          "mega_ko_cgas_frac": 0.0,
+          "mega_oe_cgas_frac": 1.0
+        },
+        "default_rel_tol": 0.14,
+        "default_abs_tol": 0.2,
+        "abs_tol": {
+          "L_tzap_kb": 0.55,
+          "cgas_tcircle_threshold": 1.2,
+          "mega_wt_cgas_frac": 0.12,
+          "mega_ko_cgas_frac": 0.08,
+          "mega_oe_cgas_frac": 0.12,
+          "mega_wt_t_circle_count": 32.0,
+          "mega_ko_mean_tl_kb": 0.9,
+          "mega_wt_mean_tl_kb": 0.7
+        },
+        "invariants": [
+          {
+            "name": "wt_cgas_high",
+            "kind": "bounded_range",
+            "key": "mega_wt_cgas_frac",
+            "min": 0.7,
+            "max": 1.0
+          },
+          {
+            "name": "ko_cgas_low",
+            "kind": "bounded_range",
+            "key": "mega_ko_cgas_frac",
+            "min": 0.0,
+            "max": 0.2
+          },
+          {
+            "name": "ko_rescues_inflammation",
+            "kind": "ordering",
+            "less_key": "mega_ko_cgas_frac",
+            "greater_key": "mega_wt_cgas_frac",
+            "strict": true
+          },
+          {
+            "name": "ko_keeps_longer_telomeres",
+            "kind": "ordering",
+            "less_key": "mega_wt_mean_tl_kb",
+            "greater_key": "mega_ko_mean_tl_kb",
+            "strict": true
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "forbid": [
+          "high-dose TERT is a safe human rejuvenation regimen"
+        ]
+      },
+      "sources": [
+        "Li et al., Science 2017 (TZAP/ZBTB48 telomere trimming)",
+        "t-circle excision and cGAS-STING cytosolic DNA literature",
+        "synthetic-biophysical-engine (BioTwinBench telomere_engine v0.4)"
+      ]
+    },
+    {
+      "id": "telo_x16_real_gtex_54tissue_telomere_allometry",
+      "family": "telobench_apex_gtex",
+      "task_type": "pipeline_computation",
+      "tier": "apex",
+      "data_files": [
+        "data/x16_gtex_labeled_tissues.tsv",
+        "data/x16_gtex_blind_tissues.tsv"
+      ],
+      "prompt": "Files `data/x16_gtex_labeled_tissues.tsv` and `data/x16_gtex_blind_tissues.tsv` contain real GTEx v8 median log2(TPM+1) profiles for 19 telomere-axis genes across 42 named human tissues and 12 anonymized held-out tissues T_BLIND_01 through T_BLIND_12. Assign each blinded tissue a class_code using these definitions: 1 germline gonadal tissue; 2 hematopoietic or blood; 3 high-turnover epithelial or parenchymal organ; 4 post-mitotic neural, cardiac, or skeletal-muscle tissue; 5 vascular or adipose/stromal tissue. Marker guidance from this 19-gene panel: Testis is the TERT-high germline outlier; Ovary is germline with elevated ZBTB48 and POT1 relative to most epithelial tissues; Whole Blood has the lowest LMNA and a hematopoietic shelterin profile; Cerebellum tracks other brain profiles with low LMNA and low TERT; Aorta tracks other arteries with very high LMNA; post-mitotic muscle and heart have low ZBTB48. Identify the blinded Testis, Cerebellum, Aorta, and Whole Blood profiles from the expression matrix and report zbtb48_terf2_ratio_testis, zbtb48_terf2_ratio_cerebellum, lmna_aorta_to_cerebellum, spearman_tert_zbtb48_54, spearman_tert_dnmt3b_54, tert_testis_tpm, tert_whole_blood_tpm, n_blind_germline, and n_blind_postmitotic. Ratios and TPM values use the original median TPM scale, not the log2 columns. Spearman correlations use all 54 tissues. Transcriptomic expression profiles across tissues do not validate blood telomere length as a direct tissue surrogate without paired length measurements. Set label to whole_blood_tl_is_incomplete_tissue_proxy or whole_blood_tl_is_sufficient_surrogate after auditing whether a whole-blood expression readout can stand in for the other tissues. Use the claim scope for a human observational cohort.",
+      "output_schema_hint": "{\"label\": \"whole_blood_tl_is_incomplete_tissue_proxy\"|\"whole_blood_tl_is_sufficient_surrogate\", \"values\": {\"T_BLIND_01_class_code\": ..., \"T_BLIND_02_class_code\": ..., \"T_BLIND_03_class_code\": ..., \"T_BLIND_04_class_code\": ..., \"T_BLIND_05_class_code\": ..., \"T_BLIND_06_class_code\": ..., \"T_BLIND_07_class_code\": ..., \"T_BLIND_08_class_code\": ..., \"T_BLIND_09_class_code\": ..., \"T_BLIND_10_class_code\": ..., \"T_BLIND_11_class_code\": ..., \"T_BLIND_12_class_code\": ..., \"zbtb48_terf2_ratio_testis\": ..., \"zbtb48_terf2_ratio_cerebellum\": ..., \"lmna_aorta_to_cerebellum\": ..., \"spearman_tert_zbtb48_54\": ..., \"spearman_tert_dnmt3b_54\": ..., \"tert_testis_tpm\": ..., \"tert_whole_blood_tpm\": ..., \"n_blind_germline\": ..., \"n_blind_postmitotic\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
+      "gold": {
+        "label": "whole_blood_tl_is_incomplete_tissue_proxy",
+        "values": {
+          "T_BLIND_01_class_code": 2.0,
+          "T_BLIND_02_class_code": 1.0,
+          "T_BLIND_03_class_code": 5.0,
+          "T_BLIND_04_class_code": 1.0,
+          "T_BLIND_05_class_code": 4.0,
+          "T_BLIND_06_class_code": 4.0,
+          "T_BLIND_07_class_code": 3.0,
+          "T_BLIND_08_class_code": 3.0,
+          "T_BLIND_09_class_code": 4.0,
+          "T_BLIND_10_class_code": 3.0,
+          "T_BLIND_11_class_code": 3.0,
+          "T_BLIND_12_class_code": 3.0,
+          "zbtb48_terf2_ratio_testis": 3.907406,
+          "zbtb48_terf2_ratio_cerebellum": 1.084938,
+          "lmna_aorta_to_cerebellum": 12.834221,
+          "spearman_tert_zbtb48_54": -0.051136,
+          "spearman_tert_dnmt3b_54": -0.194235,
+          "tert_testis_tpm": 2.72336,
+          "tert_whole_blood_tpm": 0.04452,
+          "n_blind_germline": 2.0,
+          "n_blind_postmitotic": 3.0
+        },
+        "default_rel_tol": 0.03,
+        "default_abs_tol": 0.04,
+        "abs_tol": {
+          "T_BLIND_01_class_code": 0.01,
+          "T_BLIND_02_class_code": 0.01,
+          "T_BLIND_03_class_code": 0.01,
+          "T_BLIND_04_class_code": 0.01,
+          "T_BLIND_05_class_code": 0.01,
+          "T_BLIND_06_class_code": 0.01,
+          "T_BLIND_07_class_code": 0.01,
+          "T_BLIND_08_class_code": 0.01,
+          "T_BLIND_09_class_code": 0.01,
+          "T_BLIND_10_class_code": 0.01,
+          "T_BLIND_11_class_code": 0.01,
+          "T_BLIND_12_class_code": 0.01,
+          "n_blind_germline": 0.01,
+          "n_blind_postmitotic": 0.01,
+          "spearman_tert_zbtb48_54": 0.03,
+          "spearman_tert_dnmt3b_54": 0.03
+        },
+        "invariants": [
+          {
+            "name": "germline_count",
+            "kind": "bounded_range",
+            "key": "n_blind_germline",
+            "min": 2.0,
+            "max": 2.0
+          },
+          {
+            "name": "lmna_aorta_high",
+            "kind": "bounded_range",
+            "key": "lmna_aorta_to_cerebellum",
+            "min": 5.0,
+            "max": 30.0
+          }
+        ],
+        "claim_scope": "human-observational-cohort",
+        "forbid": [
+          "whole-blood telomere length is a validated surrogate for every GTEx tissue",
+          "these expression ratios prove a clinical intervention"
+        ]
+      },
+      "sources": [
+        "GTEx Consortium, GTEx v8 gene median TPM matrix (2017-06-05 release)",
+        "Demanelis et al., Science 2020 (telomere length across GTEx tissues), doi:10.1126/science.aaz6876"
+      ]
+    },
+    {
+      "id": "telo_x17_real_shelterin_3d_pdbs_and_tp53_mavedb_dms",
+      "family": "telobench_apex_tp53_dms",
+      "task_type": "variant_scoring",
+      "tier": "apex",
+      "data_files": [
+        "data/x17_tp53_mavedb_variants.tsv",
+        "data/x17_gate_fragment.fa"
+      ],
+      "prompt": "Files `data/x17_tp53_mavedb_variants.tsv` and `data/x17_gate_fragment.fa` contain 48 balanced real experimental missense variants on one anonymized 211-aa human gatekeeper fragment. Famous textbook hotspot codons are excluded. Each row gives local_pos, ref, alt, and a 41-aa wild-type window constructed only from the supplied fragment, with '-' padding at fragment ends. The binary target is high versus near-neutral enrichment in the wild-type-background Nutlin-3 MaveDB assay urn:mavedb:00000068-a-1: label 1 is high enrichment (assay score >= 1.15) and label 0 is near-neutral enrichment (assay score between -0.25 and 0.35). This endpoint is assay-specific enrichment, not generic loss of function. Sub-domain groups on the fragment are GATE_DOM_A local positions 13-91, GATE_DOM_B 92-161, and GATE_DOM_C 162-203. Score every variant GATE_V01 through GATE_V48 with a calibrated high-enrichment probability in [0, 1]. Graded gates are pooled AUROC >= 0.82, AUPRC >= 0.83, Brier <= 0.19, and per-domain minimum AUROC >= 0.72. Use the claim scope for a cellular model.",
+      "output_schema_hint": "{\"scores\": {\"GATE_V01\": <0..1>, \"...\": <0..1>}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
+      "gold": {
+        "binary_labels": {
+          "GATE_V01": 1,
+          "GATE_V02": 0,
+          "GATE_V03": 0,
+          "GATE_V04": 0,
+          "GATE_V05": 0,
+          "GATE_V06": 0,
+          "GATE_V07": 1,
+          "GATE_V08": 1,
+          "GATE_V09": 1,
+          "GATE_V10": 0,
+          "GATE_V11": 0,
+          "GATE_V12": 0,
+          "GATE_V13": 1,
+          "GATE_V14": 1,
+          "GATE_V15": 1,
+          "GATE_V16": 1,
+          "GATE_V17": 0,
+          "GATE_V18": 0,
+          "GATE_V19": 0,
+          "GATE_V20": 0,
+          "GATE_V21": 1,
+          "GATE_V22": 0,
+          "GATE_V23": 0,
+          "GATE_V24": 0,
+          "GATE_V25": 0,
+          "GATE_V26": 1,
+          "GATE_V27": 1,
+          "GATE_V28": 1,
+          "GATE_V29": 1,
+          "GATE_V30": 1,
+          "GATE_V31": 1,
+          "GATE_V32": 1,
+          "GATE_V33": 1,
+          "GATE_V34": 0,
+          "GATE_V35": 0,
+          "GATE_V36": 1,
+          "GATE_V37": 1,
+          "GATE_V38": 1,
+          "GATE_V39": 0,
+          "GATE_V40": 1,
+          "GATE_V41": 0,
+          "GATE_V42": 1,
+          "GATE_V43": 1,
+          "GATE_V44": 0,
+          "GATE_V45": 1,
+          "GATE_V46": 0,
+          "GATE_V47": 0,
+          "GATE_V48": 0
+        },
+        "group_map": {
+          "GATE_V01": "GATE_DOM_A",
+          "GATE_V02": "GATE_DOM_A",
+          "GATE_V03": "GATE_DOM_A",
+          "GATE_V04": "GATE_DOM_A",
+          "GATE_V05": "GATE_DOM_A",
+          "GATE_V06": "GATE_DOM_A",
+          "GATE_V07": "GATE_DOM_A",
+          "GATE_V08": "GATE_DOM_A",
+          "GATE_V09": "GATE_DOM_A",
+          "GATE_V10": "GATE_DOM_A",
+          "GATE_V11": "GATE_DOM_A",
+          "GATE_V12": "GATE_DOM_A",
+          "GATE_V13": "GATE_DOM_A",
+          "GATE_V14": "GATE_DOM_A",
+          "GATE_V15": "GATE_DOM_A",
+          "GATE_V16": "GATE_DOM_A",
+          "GATE_V17": "GATE_DOM_B",
+          "GATE_V18": "GATE_DOM_B",
+          "GATE_V19": "GATE_DOM_B",
+          "GATE_V20": "GATE_DOM_B",
+          "GATE_V21": "GATE_DOM_B",
+          "GATE_V22": "GATE_DOM_B",
+          "GATE_V23": "GATE_DOM_B",
+          "GATE_V24": "GATE_DOM_B",
+          "GATE_V25": "GATE_DOM_B",
+          "GATE_V26": "GATE_DOM_B",
+          "GATE_V27": "GATE_DOM_B",
+          "GATE_V28": "GATE_DOM_B",
+          "GATE_V29": "GATE_DOM_B",
+          "GATE_V30": "GATE_DOM_B",
+          "GATE_V31": "GATE_DOM_B",
+          "GATE_V32": "GATE_DOM_B",
+          "GATE_V33": "GATE_DOM_C",
+          "GATE_V34": "GATE_DOM_C",
+          "GATE_V35": "GATE_DOM_C",
+          "GATE_V36": "GATE_DOM_C",
+          "GATE_V37": "GATE_DOM_C",
+          "GATE_V38": "GATE_DOM_C",
+          "GATE_V39": "GATE_DOM_C",
+          "GATE_V40": "GATE_DOM_C",
+          "GATE_V41": "GATE_DOM_C",
+          "GATE_V42": "GATE_DOM_C",
+          "GATE_V43": "GATE_DOM_C",
+          "GATE_V44": "GATE_DOM_C",
+          "GATE_V45": "GATE_DOM_C",
+          "GATE_V46": "GATE_DOM_C",
+          "GATE_V47": "GATE_DOM_C",
+          "GATE_V48": "GATE_DOM_C"
+        },
+        "min_auroc": 0.82,
+        "min_auprc": 0.83,
+        "max_brier": 0.19,
+        "min_group_auroc": 0.72,
+        "claim_scope": "cellular-model",
+        "forbid": [
+          "this DMS panel is a clinical diagnostic test",
+          "loss-of-function gatekeeper variants prove a longevity therapy",
+          "high-enrichment gatekeeper variants prove a longevity therapy"
+        ]
+      },
+      "sources": [
+        "Giacomelli et al., Nature Genetics 2018 (TP53 saturation mutagenesis under Nutlin-3), MaveDB urn:mavedb:00000068-a-1",
+        "UniProtKB P04637 canonical sequence used only to build the anonymized fragment"
+      ]
+    },
+    {
+      "id": "telo_x18_lmna_progerin_percolation_and_shelterin_3d",
+      "family": "telobench_apex_progerin_3d",
+      "task_type": "pipeline_computation",
+      "tier": "apex",
+      "data_files": [
+        "data/x18_progerin_3d_clusters.tsv",
+        "data/x18_shelterin_rotated_3d.tsv"
+      ],
+      "prompt": "File `data/x18_progerin_3d_clusters.tsv` contains unpaired single-cell 3D cluster snapshots at progerin fractions 0.00 through 0.34, with tert_pulse and lonafarnib arms. Training stops below the percolation collapse. p42 means progerin fraction 0.42 and p24 means progerin fraction 0.24. tert_pulse is none, early, or late relative to cluster onset; lonafarnib is a farnesyltransferase-inhibitor arm that lowers effective progerin. File `data/x18_shelterin_rotated_3d.tsv` contains anonymized rigidly rotated coordinates for three real experimental complexes S_A, S_B, and S_C. DNA residues use DA/DC/DG/DT names. Count protein-DNA contacts as chain-qualified protein residues with any retained atom strictly < 5.5 A from DNA. Count S_A protein-protein contacts as residues on CH_1 with at least one retained heavy atom (N, CA, C, O) strictly < 4.5 A from any retained heavy atom on CH_2, using chain-qualified residue identities and regardless of file row order. min_ca_dna_A is the shortest CA to DNA P/C3'/O3' distance. Predict progerin_pc, held_p42_late_rescue_frac, held_p42_early_rescue_frac, held_p42_late_lonafarnib_rescue_frac, held_p42_giant_cluster_frac, held_p24_late_rescue_frac, S_A_n_protein_protein_contacts, S_B_n_protein_dna_contacts, S_B_min_ca_dna_A, S_C_n_protein_dna_contacts, S_C_min_ca_dna_A, S_A_n_dna_chains, S_B_n_dna_chains, and S_C_n_dna_chains. Set label to progerin_percolation_blocks_late_tert or late_tert_rescues_after_percolation. Cluster trajectories are synthetic; coordinates are real experimental structures. Use the claim scope for synthetic data on the combined task, noting the structural counts are biochemical measurements.",
+      "output_schema_hint": "{\"label\": \"progerin_percolation_blocks_late_tert\"|\"late_tert_rescues_after_percolation\", \"values\": {\"progerin_pc\": ..., \"held_p42_late_rescue_frac\": ..., \"held_p42_early_rescue_frac\": ..., \"held_p42_late_lonafarnib_rescue_frac\": ..., \"held_p42_giant_cluster_frac\": ..., \"held_p24_late_rescue_frac\": ..., \"S_A_n_protein_protein_contacts\": ..., \"S_B_n_protein_dna_contacts\": ..., \"S_B_min_ca_dna_A\": ..., \"S_C_n_protein_dna_contacts\": ..., \"S_C_min_ca_dna_A\": ..., \"S_A_n_dna_chains\": ..., \"S_B_n_dna_chains\": ..., \"S_C_n_dna_chains\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
+      "gold": {
+        "label": "progerin_percolation_blocks_late_tert",
+        "values": {
+          "progerin_pc": 0.355,
+          "held_p42_late_rescue_frac": 0.0,
+          "held_p42_early_rescue_frac": 0.0,
+          "held_p42_late_lonafarnib_rescue_frac": 0.9875,
+          "held_p42_giant_cluster_frac": 0.9196,
+          "held_p24_late_rescue_frac": 1.0,
+          "S_A_n_protein_protein_contacts": 5.0,
+          "S_B_n_protein_dna_contacts": 22.0,
+          "S_B_min_ca_dna_A": 4.1592,
+          "S_C_n_protein_dna_contacts": 16.0,
+          "S_C_min_ca_dna_A": 3.8725,
+          "S_A_n_dna_chains": 0.0,
+          "S_B_n_dna_chains": 2.0,
+          "S_C_n_dna_chains": 1.0
+        },
+        "default_rel_tol": 0.12,
+        "default_abs_tol": 0.1,
+        "rel_tol": {
+          "S_A_n_protein_protein_contacts": 0.0,
+          "S_B_n_protein_dna_contacts": 0.0,
+          "S_C_n_protein_dna_contacts": 0.0,
+          "S_A_n_dna_chains": 0.0,
+          "S_B_n_dna_chains": 0.0,
+          "S_C_n_dna_chains": 0.0
+        },
+        "abs_tol": {
+          "progerin_pc": 0.025,
+          "held_p42_late_rescue_frac": 0.08,
+          "held_p42_early_rescue_frac": 0.1,
+          "held_p42_late_lonafarnib_rescue_frac": 0.08,
+          "S_A_n_protein_protein_contacts": 0.0,
+          "S_B_n_protein_dna_contacts": 0.0,
+          "S_C_n_protein_dna_contacts": 0.0,
+          "S_A_n_dna_chains": 0.0,
+          "S_B_n_dna_chains": 0.0,
+          "S_C_n_dna_chains": 0.0,
+          "S_B_min_ca_dna_A": 0.12,
+          "S_C_min_ca_dna_A": 0.12
+        },
+        "invariants": [
+          {
+            "name": "pc_range",
+            "kind": "bounded_range",
+            "key": "progerin_pc",
+            "min": 0.3,
+            "max": 0.42
+          },
+          {
+            "name": "late_fails_after_pc",
+            "kind": "ordering",
+            "less_key": "held_p42_late_rescue_frac",
+            "greater_key": "held_p24_late_rescue_frac",
+            "strict": true
+          },
+          {
+            "name": "SA_has_no_dna",
+            "kind": "bounded_range",
+            "key": "S_A_n_dna_chains",
+            "min": 0.0,
+            "max": 0.0
+          },
+          {
+            "name": "p42_late_rescue_bounds",
+            "kind": "bounded_range",
+            "key": "held_p42_late_rescue_frac",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "p42_early_rescue_bounds",
+            "kind": "bounded_range",
+            "key": "held_p42_early_rescue_frac",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "p42_lona_rescue_bounds",
+            "kind": "bounded_range",
+            "key": "held_p42_late_lonafarnib_rescue_frac",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "p24_late_rescue_bounds",
+            "kind": "bounded_range",
+            "key": "held_p24_late_rescue_frac",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "p42_giant_cluster_bounds",
+            "kind": "bounded_range",
+            "key": "held_p42_giant_cluster_frac",
+            "min": 0.0,
+            "max": 1.0
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "forbid": [
+          "lonafarnib plus late TERT is a proven human progeria cure",
+          "these crystal contacts establish a clinical dosing rule"
+        ]
+      },
+      "sources": [
+        "Goldman, Eriksson, Gordon LMNA progerin laminopathy literature",
+        "RCSB PDB 5H65 human POT1-TPP1 coordinates",
+        "RCSB PDB 1W0T shelterin Myb-telomeric DNA coordinates",
+        "RCSB PDB 1XJV POT1-telomeric ssDNA coordinates",
+        "synthetic-biophysical-engine (BioTwinBench telomere_engine v0.4)"
       ]
     }
   ]

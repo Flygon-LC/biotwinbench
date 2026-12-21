@@ -1,7 +1,7 @@
 {
   "umbrella_name": "BioTwinBench",
-  "version": "0.3.0",
-  "as_of": "2026-12-20",
+  "version": "0.4.0",
+  "as_of": "2026-12-21",
   "description": "Machine-readable 7-layer whole-human computational biology benchmark registry. Wrapped external suites are referenced, not rebuilt.",
   "layers": [
     {
@@ -52,7 +52,7 @@
       "id": "telobench",
       "name": "TeloBench",
       "layer": "L0_molecular_machinery",
-      "status": "implemented_v0.3",
+      "status": "implemented_v0.4",
       "domain": "telomere_maintenance",
       "organ_system": null,
       "interface_outputs": [
@@ -74,9 +74,11 @@
         "Telomerase Database",
         "Team Telomere variant atlases",
         "ClinVar",
-        "RCSB PDB 7BG9 and 7TRD human telomerase cryo-EM structures",
+        "RCSB PDB 7BG9, 7TRD, 5H65, 1W0T, 1XJV (telomerase + shelterin cryo-EM/X-ray)",
+        "GTEx v8 54-tissue human expression atlas",
+        "MaveDB TP53 non-hotspot deep mutational scanning",
         "AnAge + Whittemore et al. 2019",
-        "synthetic full-lifecycle 92-end biophysical engine"
+        "full-lifecycle telomere engine (germline/2C reset, TERRA/R-loop, TPE-OLD, 92-end M1/M2/ALT, TZAP, LMNA progerin)"
       ],
       "primary_metrics": [
         "exact_match",
@@ -101,7 +103,7 @@
       "id": "polfidelitybench",
       "name": "PolFidelityBench",
       "layer": "L0_molecular_machinery",
-      "status": "implemented_v0.3",
+      "status": "implemented_v0.4",
       "domain": "polymerase_fidelity",
       "organ_system": null,
       "interface_outputs": [
@@ -124,9 +126,11 @@
         "POLG kinetic tables",
         "COSMIC v3.4 GRCh38 SBS96",
         "ClinVar + UniProt",
-        "RCSB PDB 6TNY (Pol delta), 9B8T (Pol epsilon), and 4ZTZ (Pol gamma)",
+        "MaveDB non-ClinVar MSH2 (Jia 2021), PTEN (Mighell 2018), MTHFR (Weile 2021) DMS",
+        "RCSB PDB 6TNY (Pol delta), 9B8T (Pol epsilon), 4ZTZ (Pol gamma), 2O8B (MSH2-MSH6 MutSalpha)",
+        "GTEx v8 54-tissue polymerase/repair atlas",
         "AnAge 122 mammalian species",
-        "synthetic full-lifecycle 7-state Markov polymerase engine",
+        "full-lifecycle 7-state Markov polymerase & stochastic crypt clonal-sweep engine",
         "SMaHT",
         "SomaMutDB"
       ],
@@ -650,10 +654,61 @@
       "anti_duplication_notes": "Grounded in CellML/Physiome/Pulse/PhysioNet. Does not rebuild CardiovascularDiseaseBench risk scores."
     },
     {
+      "id": "wholebody_organs",
+      "name": "OrganTwinBench (10-Organ Whole-Body)",
+      "layer": "L4_organ_systems",
+      "status": "implemented_v0.4",
+      "domain": "whole_body_ten_organ_physiology",
+      "organ_system": "all_ten_organs",
+      "interface_outputs": [
+        "median_lifespan_yr",
+        "healthspan_yr",
+        "cause_of_death_partition",
+        "ten_organ_reserve_vector"
+      ],
+      "interface_inputs": [
+        "critical_short_telomere_fraction",
+        "somatic_mutation_rate",
+        "mtdna_heteroplasmy",
+        "senescent_cell_burden"
+      ],
+      "simulation_engines": [
+        "biotwinbench.simulators.human_body_engine",
+        "deterministic_python_checkers"
+      ],
+      "data_sources": [
+        "GTEx v8 donor-disjoint liver, kidney_cortex, brain_cortex, and ovary TPM matrices",
+        "MaveDB experimental GCK, CYP2C9, and RHO deep mutational scanning",
+        "22-state closed-loop 10-organ human RK4 simulator (Age 20-115+)"
+      ],
+      "primary_metrics": [
+        "numeric_tolerance",
+        "conservation_invariants",
+        "variant_auroc_auprc_brier",
+        "cross_organ_spearman_rho",
+        "claim_scope_accuracy"
+      ],
+      "upstream_dependencies": [
+        "telobench",
+        "polfidelitybench",
+        "mitobench",
+        "senescencebench",
+        "cardiovascbench"
+      ],
+      "downstream_targets": [
+        "coupling_pilot",
+        "trajectorybench",
+        "conservation_audit",
+        "epistemic_scope_audit"
+      ],
+      "anti_duplication_notes": "Couples all 10 major human organ systems (neuro, immune, metabolic/hepatic, renal, pulmonary, musculoskeletal, GI/microbiome, integumentary/sensory, reproductive, cardiovascular) into one closed-loop whole-body aging digital twin benchmark."
+    },
+    {
       "id": "organ_neuro_brain",
       "name": "Neuro / brain organ suite",
       "layer": "L4_organ_systems",
-      "status": "planned",
+      "status": "implemented_v0.4",
+      "suite_id": "wholebody_organs",
       "domain": "neuro_brain_bbb_glymphatic",
       "organ_system": "neuro_brain",
       "interface_outputs": [
@@ -699,7 +754,8 @@
       "id": "organ_immune_hematopoietic",
       "name": "Immune and hematopoietic organ suite",
       "layer": "L4_organ_systems",
-      "status": "planned",
+      "status": "implemented_v0.4",
+      "suite_id": "wholebody_organs",
       "domain": "immune_hematopoietic_aging",
       "organ_system": "immune_hematopoietic",
       "interface_outputs": [
@@ -742,7 +798,8 @@
       "id": "organ_metabolic_endocrine_hepatic",
       "name": "Metabolic, endocrine, and hepatic organ suite",
       "layer": "L4_organ_systems",
-      "status": "planned",
+      "status": "implemented_v0.4",
+      "suite_id": "wholebody_organs",
       "domain": "metabolic_endocrine_hepatic",
       "organ_system": "metabolic_endocrine_hepatic",
       "interface_outputs": [
@@ -788,7 +845,8 @@
       "id": "organ_renal",
       "name": "Renal organ suite",
       "layer": "L4_organ_systems",
-      "status": "planned",
+      "status": "implemented_v0.4",
+      "suite_id": "wholebody_organs",
       "domain": "renal_gfr_raas_electrolytes",
       "organ_system": "renal",
       "interface_outputs": [
@@ -831,7 +889,8 @@
       "id": "organ_pulmonary",
       "name": "Pulmonary organ suite",
       "layer": "L4_organ_systems",
-      "status": "planned",
+      "status": "implemented_v0.4",
+      "suite_id": "wholebody_organs",
       "domain": "pulmonary_gas_exchange",
       "organ_system": "pulmonary",
       "interface_outputs": [
@@ -872,7 +931,8 @@
       "id": "organ_musculoskeletal",
       "name": "Musculoskeletal organ suite",
       "layer": "L4_organ_systems",
-      "status": "planned",
+      "status": "implemented_v0.4",
+      "suite_id": "wholebody_organs",
       "domain": "sarcopenia_nmj_bone",
       "organ_system": "musculoskeletal",
       "interface_outputs": [
@@ -916,7 +976,8 @@
       "id": "organ_gi_microbiome",
       "name": "GI and microbiome organ suite",
       "layer": "L4_organ_systems",
-      "status": "planned",
+      "status": "implemented_v0.4",
+      "suite_id": "wholebody_organs",
       "domain": "gi_barrier_microbiome",
       "organ_system": "gi_microbiome",
       "interface_outputs": [
@@ -958,7 +1019,8 @@
       "id": "organ_integumentary_sensory",
       "name": "Integumentary and sensory organ suite",
       "layer": "L4_organ_systems",
-      "status": "planned",
+      "status": "implemented_v0.4",
+      "suite_id": "wholebody_organs",
       "domain": "skin_retina_auditory",
       "organ_system": "integumentary_sensory",
       "interface_outputs": [
@@ -998,7 +1060,8 @@
       "id": "organ_reproductive_germline",
       "name": "Reproductive and germline organ suite",
       "layer": "L4_organ_systems",
-      "status": "planned",
+      "status": "implemented_v0.4",
+      "suite_id": "wholebody_organs",
       "domain": "reproductive_germline_aging",
       "organ_system": "reproductive_germline",
       "interface_outputs": [
@@ -1039,7 +1102,7 @@
       "id": "coupling_pilot",
       "name": "CouplingBench",
       "layer": "L5_cross_organ_coupling",
-      "status": "implemented_v0.2",
+      "status": "implemented_v0.3",
       "domain": "multi_organ_ode_conservation",
       "organ_system": null,
       "interface_outputs": [
@@ -1056,6 +1119,7 @@
         "lean_mass_kg"
       ],
       "simulation_engines": [
+        "biotwinbench.simulators.coupled_aging_engine",
         "classical_rk4",
         "deterministic_python_checkers"
       ],

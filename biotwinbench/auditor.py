@@ -216,11 +216,13 @@ def audit_suite(suite_id: str, root: Path | None = None, seed: int = 2026) -> di
                         r[id_col]: _heuristic_aa_score(r["ref"], r["alt"]) for r in matched_rows
                     }
 
-                # Local window composition / Shannon entropy / Cys-density shortcuts (added in Round 2)
+                # Local window composition / Shannon entropy / Cys-density / 2-feature KD hydropathy shortcuts
                 if "wt_window_41aa" in matched_rows[0]:
                     import math as _m
                     ent_scores = {}
                     cys_scores = {}
+                    kd41_vals: dict[str, float] = {}
+                    kdalt_vals: dict[str, float] = {}
                     for r in matched_rows:
                         w = r["wt_window_41aa"].replace("-", "")
                         L = max(1, len(w))
@@ -228,8 +230,46 @@ def audit_suite(suite_id: str, root: Path | None = None, seed: int = 2026) -> di
                         ent = -sum(f * _m.log2(f) for f in freqs if f > 0) / 4.3219
                         ent_scores[r[id_col]] = max(0.05, min(0.95, 1.0 - ent))
                         cys_scores[r[id_col]] = max(0.05, min(0.95, 0.25 + 4.0 * (w.count("C") / L)))
+                        kd41_vals[r[id_col]] = sum(KD_HYDRO.get(ch, 0.0) for ch in w) / L
+                        if "alt" in r:
+                            kdalt_vals[r[id_col]] = KD_HYDRO.get(r["alt"], 0.0)
                     controls["window_low_entropy"] = ent_scores
                     controls["window_cys_density"] = cys_scores
+                    if len(kdalt_vals) == n:
+                        m1 = statistics.fmean(kd41_vals.values())
+                        s1 = statistics.pstdev(kd41_vals.values()) or 1.0
+                        m2 = statistics.fmean(kdalt_vals.values())
+                        s2 = statistics.pstdev(kdalt_vals.values()) or 1.0
+                        for name_s, sgn1, sgn2 in (
+                            ("hydro_2f_neg_neg", -1.0, -1.0),
+                            ("hydro_2f_pos_pos", 1.0, 1.0),
+                            ("hydro_2f_neg_pos", -1.0, 1.0),
+                            ("hydro_2f_pos_neg", 1.0, -1.0),
+                        ):
+                            controls[name_s] = {
+                                k: 1.0 / (1.0 + _m.exp(-(sgn1 * (kd41_vals[k] - m1) / s1 + sgn2 * (kdalt_vals[k] - m2) / s2)))
+                                for k in kd41_vals
+                            }
+
+                # Variant-ID numeric-suffix & block-modulo permutation leak detectors (Round 4 Judge #1)
+                id_nums: dict[str, int] = {}
+                for r in matched_rows:
+                    m_num = re.search(r"(\d+)$", r[id_col])
+                    if m_num:
+                        id_nums[r[id_col]] = int(m_num.group(1))
+                if len(id_nums) == n:
+                    max_id = max(id_nums.values()) or 1
+                    controls["id_numeric_asc"] = {k: (v - 0.5) / max_id for k, v in id_nums.items()}
+                    controls["id_numeric_desc"] = {k: (max_id - v + 0.5) / max_id for k, v in id_nums.items()}
+                    for blk in (16, 20, 30, 40, n):
+                        if blk >= 8 and n % blk == 0:
+                            half = blk // 2
+                            controls[f"id_mod{blk}_firsthalf"] = {
+                                k: (0.95 if ((v - 1) % blk) < half else 0.05) for k, v in id_nums.items()
+                            }
+                            controls[f"id_mod{blk}_secondhalf"] = {
+                                k: (0.05 if ((v - 1) % blk) < half else 0.95) for k, v in id_nums.items()
+                            }
 
                 # Duplicate-entity check on gene panels (catches sen_r2 duplicate CellAge symbols!)
                 if "gene_symbol" in matched_rows[0]:

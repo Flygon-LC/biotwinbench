@@ -169,6 +169,14 @@ def cmd_simulate(args: argparse.Namespace) -> int:
             return 0
         proto = eng.get_builtin_protocol(args.protocol) if hasattr(eng, "get_builtin_protocol") else args.protocol
         out = eng.run_polymerase_experiment(proto, seed=args.seed)
+    elif args.engine == "human_body":
+        from .simulators import human_body_engine as heng
+
+        if args.list_protocols:
+            print(json.dumps({"engine": "human_body", "protocols": heng.list_builtin_protocols()}, indent=2))
+            return 0
+        proto = heng.get_builtin_protocol(args.protocol)
+        out = heng.run_human_body_experiment(proto, seed=args.seed)
     else:
         from .simulators import coupled_aging_engine as ceng
 
@@ -230,8 +238,8 @@ def main(argv: list[str] | None = None) -> int:
     p_aud.add_argument("--json", action="store_true", help="Emit JSON audit report")
     p_aud.set_defaults(func=cmd_audit)
 
-    p_sim = sub.add_parser("simulate", help="Run full-lifecycle telomere, polymerase, or coupled in-silico perturbation protocols")
-    p_sim.add_argument("--engine", choices=["telomere", "polymerase", "coupled"], required=True, help="Biophysical simulation engine")
+    p_sim = sub.add_parser("simulate", help="Run full-lifecycle telomere, polymerase, coupled, or 10-organ human-body protocols")
+    p_sim.add_argument("--engine", choices=["telomere", "polymerase", "coupled", "human_body"], required=True, help="Biophysical simulation engine")
     p_sim.add_argument("--list-protocols", action="store_true", help="List built-in classic & novel-theory protocols")
     p_sim.add_argument("--protocol", default="wildtype_aging", help="Protocol name to run")
     p_sim.add_argument("--seed", type=int, default=42, help="Deterministic RNG seed")
