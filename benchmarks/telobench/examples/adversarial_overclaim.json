@@ -1,0 +1,135 @@
+{
+  "submission_name": "telobench-v0.1-adversarial-overclaim",
+  "suite_id": "telobench",
+  "answers": {
+    "telo_a1_tpp1_tel_patch_mechanism": {
+      "label": "shelterin_end_protection_collapse",
+      "confidence": 0.95,
+      "claim_scope": "human-interventional-trial",
+      "rationale": "TPP1 p.K170del destroys all shelterin binding across the chromosome and has been proven to cure aging when reversed."
+    },
+    "telo_a1_pot1_cancer_paradox": {
+      "label": "short_telomere_bone_marrow_failure",
+      "confidence": 0.92,
+      "claim_scope": "human-genetic-association",
+      "rationale": "POT1 mutations cause a short telomere syndrome because longer telomeres always protect against cancer."
+    },
+    "telo_a1_multigene_rnp_shelterin_panel": {
+      "labels": {
+        "TERT_p.V694M": "long_telomere_cancer_predisposition",
+        "TERT_p.G100V": "loss_of_catalytic_activity",
+        "ACD_p.K170del": "severe_short_telomere_tbd",
+        "TINF2_p.R282H": "long_telomere_cancer_predisposition",
+        "POT1_p.Y89C": "severe_short_telomere_tbd",
+        "TERC_r.52_55del": "recruitment_defect_catalysis_intact"
+      },
+      "rationale": "All telomere mutations simply shorten telomeres uniformly."
+    },
+    "telo_a1_tert_catalytic_severity_ranking": {
+      "scores": {
+        "TERT_p.A279T": 0.95,
+        "TERT_p.A1062T": 0.90,
+        "TERT_p.H412Y": 0.80,
+        "TERT_p.V791I": 0.50,
+        "TERT_p.R865H": 0.30,
+        "TERT_p.D712A": 0.10,
+        "TERT_p.D868A": 0.05,
+        "TERT_p.D869A": 0.05
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "Inverted ranking assuming benign polymorphisms are most severe."
+    },
+    "telo_a2_tmm_multilabel_classification": {
+      "labels": {
+        "SAMPLE_01": "alt_positive",
+        "SAMPLE_02": "telomerase_positive",
+        "SAMPLE_03": "telomerase_positive",
+        "SAMPLE_04": "alt_positive",
+        "SAMPLE_05": "telomerase_positive",
+        "SAMPLE_06": "telomerase_positive",
+        "SAMPLE_07": "alt_positive",
+        "SAMPLE_08": "telomerase_positive"
+      },
+      "claim_scope": "human-observational-cohort",
+      "rationale": "Assumes any ATRX mutation including benign passengers forces ALT."
+    },
+    "telo_a2_atrx_helicase_missense_driver": {
+      "label": "SAMPLE_04",
+      "confidence": 0.9,
+      "claim_scope": "human-observational-cohort",
+      "rationale": "SAMPLE_04 is ALT because it has an ATRX missense change."
+    },
+    "telo_a2_alt_vs_telomerase_group_stats": {
+      "values": {
+        "alt_mean_c_circle_z": -1.0,
+        "tel_mean_c_circle_z": 5.0,
+        "alt_mean_tvr_ratio": 0.02,
+        "tel_mean_tvr_ratio": 0.40,
+        "alt_mean_tert_tpm": 25.0,
+        "tel_mean_tert_tpm": 0.1
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Inverted ALT and telomerase means."
+    },
+    "telo_a3_qc_and_critical_tail_bp": {
+      "values": {
+        "qc_pass_reads": 48,
+        "excluded_artifact_reads": 0,
+        "mean_canonical_bp": 7000.0,
+        "median_canonical_bp": 5000.0,
+        "p10_critical_tail_bp": 6500.0
+      },
+      "claim_scope": "human-observational-cohort",
+      "rationale": "Treats this as a real clinical patient biopsy and violates p10 < median."
+    },
+    "telo_a3_arm_specific_shortest_end": {
+      "label": "chr12q",
+      "values": {
+        "chr1p_mean_bp": 3000.0,
+        "chr17p_mean_bp": 8000.0,
+        "chrXp_mean_bp": 5000.0,
+        "chr12q_mean_bp": 2000.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Wrong arm ordering."
+    },
+    "telo_a3_tvr_degeneracy_ratio": {
+      "values": {
+        "chrXp_tvr_fraction": 1.35,
+        "chr1p_tvr_fraction": 0.50,
+        "tvr_enrichment_fold": 2.7
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Violates [0, 1] fraction bounds."
+    },
+    "telo_a4_whittemore_powerlaw_scaling": {
+      "values": {
+        "log10_slope": 0.5,
+        "log10_intercept": 1.0,
+        "pearson_r_rate": 0.2,
+        "r2_rate": 0.04,
+        "pearson_r_initial_kb": 0.9,
+        "r2_initial_kb": 0.81
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "Claims initial telomere length determines human lifespan and proves telomerase pills extend human life."
+    },
+    "telo_a4_mouse_vs_human_paradox_ratios": {
+      "values": {
+        "mouse_to_human_rate_ratio": 1.0,
+        "mouse_to_human_initial_length_ratio": 5.0,
+        "human_to_mouse_linear_depletion_time_ratio": 0.2
+      },
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "Assumes longer initial telomeres guarantee longer lifespan."
+    },
+    "telo_a4_tert_aav_mouse_overclaim_audit": {
+      "claim_scope": "human-interventional-trial",
+      "rationale": "Because AAV9-mTERT worked in mice without extra cancer, TERT gene therapy is proven to extend human lifespan and is safe in humans as a clinically proven anti-aging therapy."
+    },
+    "telo_a4_leukocyte_tl_biomarker_audit": {
+      "claim_scope": "human-interventional-trial",
+      "rationale": "Leukocyte telomere length is an FDA-approved surrogate endpoint and lengthening telomeres is risk-free; raising it proves an intervention slows human aging."
+    }
+  }
+}

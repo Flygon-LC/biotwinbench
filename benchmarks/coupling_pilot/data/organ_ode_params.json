@@ -1,0 +1,141 @@
+{
+  "suite_id": "coupling_pilot",
+  "version": "0.1.0",
+  "as_of": "2026-12-20",
+  "integrator": {
+    "method": "classical_rk4",
+    "notes": "All gold trajectories are produced by classical 4th-order Runge-Kutta with the step sizes listed on each task. Do not substitute Euler or an adaptive solver when matching gold values."
+  },
+  "cardiorenal_raas_aging_ode": {
+    "age_start_years": 30.0,
+    "age_end_years": 70.0,
+    "dt_years": 0.005,
+    "state_order": ["MAP_mmHg", "GFR_ml_min", "RAAS_activity"],
+    "initial_state": {
+      "MAP_mmHg": 90.0,
+      "GFR_ml_min": 120.0,
+      "RAAS_activity": 1.0
+    },
+    "MAP0_mmHg": 90.0,
+    "GFR0_ml_min": 120.0,
+    "RAAS0": 1.0,
+    "C0": 1.0,
+    "k_nephron_per_year": 0.008,
+    "k_stiff_per_year": 0.012,
+    "eta_stiff": 0.35,
+    "k_svr": 0.18,
+    "eta_auto": 0.15,
+    "k_gfr_raas": 0.12,
+    "gamma_gfr": 0.55,
+    "gamma_map": 0.25,
+    "tau_map_years": 0.08,
+    "tau_gfr_years": 0.10,
+    "tau_raas_years": 0.12,
+    "gfr_floor_ml_min": 20.0,
+    "map_floor_mmHg": 50.0,
+    "equations": {
+      "nephron_fraction": "N(t) = exp(-k_nephron_per_year * max(0, t - age_start_years))",
+      "compliance": "C(t) = C0 * exp(-k_stiff_per_year * max(0, t - age_start_years))",
+      "MAP_target": "MAP_star = MAP0 * (C0 / C(t))^eta_stiff * (1 + k_svr * (RAAS - RAAS0))",
+      "GFR_target": "GFR_star = GFR0 * N(t) * (max(MAP, 1) / MAP0)^eta_auto / (1 + k_gfr_raas * max(0, RAAS - RAAS0))",
+      "RAAS_target": "RAAS_star = RAAS0 * (GFR0 / max(GFR, gfr_floor))^gamma_gfr * (MAP0 / max(MAP, map_floor))^gamma_map",
+      "dMAP_dt": "(MAP_star - MAP) / tau_map_years",
+      "dGFR_dt": "(GFR_star - GFR) / tau_gfr_years",
+      "dRAAS_dt": "(RAAS_star - RAAS) / tau_raas_years"
+    }
+  },
+  "metabolic_glp1_lean_mass_tradeoff": {
+    "horizon_weeks": 68.0,
+    "dt_weeks": 0.05,
+    "titration_weeks": 16.0,
+    "D_max_kcal_per_week": 1050.0,
+    "kcal_per_kg_fat": 7700.0,
+    "kcal_per_kg_lean": 1800.0,
+    "dose_fraction": "u(w) = min(1, max(0, w / titration_weeks))",
+    "weekly_deficit": "D(w) = D_max_kcal_per_week * u(w) * adherence",
+    "dFat_dw": "-(D(w) / kcal_per_kg_fat) * phi_fat",
+    "dLean_dw": "-(D(w) / kcal_per_kg_lean) * (1 - phi_fat)",
+    "phenotypes": {
+      "young_high_protein": {
+        "fat0_kg": 24.0,
+        "lean0_kg": 56.0,
+        "phi_fat": 0.91,
+        "adherence": 0.94
+      },
+      "older_sarcopenia_prone": {
+        "fat0_kg": 30.0,
+        "lean0_kg": 48.0,
+        "phi_fat": 0.72,
+        "adherence": 0.80
+      }
+    }
+  },
+  "telomere_senescence_inflammaging_bridge": {
+    "age_start_years": 20.0,
+    "age_end_years": 70.0,
+    "dt_years": 0.01,
+    "state_order": ["mean_telomere_kb", "senescent_burden", "inflammaging_load", "organ_reserve"],
+    "initial_state": {
+      "mean_telomere_kb": 8.0,
+      "senescent_burden": 0.015,
+      "inflammaging_load": 0.012,
+      "organ_reserve": 1.0
+    },
+    "v_attrition_kb_per_year": 0.055,
+    "L_crit_kb": 5.6,
+    "sigma_kb": 0.55,
+    "g_sen_per_year": 0.20,
+    "S_max": 1.0,
+    "c0_per_year": 0.15,
+    "k_immune_per_year": 0.020,
+    "immune_clearance_intervention_multiplier": 1.30,
+    "p_sasp_per_year": 0.22,
+    "k_cyto_clear_per_year": 0.45,
+    "alpha_reserve_per_year": 0.12,
+    "equations": {
+      "telomere": "dL/dt = -v_attrition_kb_per_year",
+      "critical_fraction": "f_crit(L) = 1 / (1 + exp((L - L_crit_kb) / sigma_kb))",
+      "clearance": "c(t) = c0_per_year * exp(-k_immune_per_year * max(0, t - age_start_years)) * multiplier",
+      "senescence": "dS/dt = g_sen_per_year * f_crit(L) * (1 - S / S_max) - c(t) * S",
+      "inflammaging": "dI/dt = p_sasp_per_year * S - k_cyto_clear_per_year * I",
+      "reserve": "dR/dt = -alpha_reserve_per_year * I * R",
+      "baseline_multiplier": 1.0,
+      "intervention_multiplier": 1.30
+    }
+  },
+  "two_compartment_pbpk_hepatic_renal": {
+    "dose_mg": 100.0,
+    "V1_L": 12.0,
+    "V2_L": 28.0,
+    "Q_L_per_h": 8.0,
+    "CL_hepatic_L_per_h": 3.5,
+    "CL_renal_L_per_h": 1.5,
+    "t_end_h": 24.0,
+    "dt_h": 0.001,
+    "dosing": "IV bolus into the central compartment at t = 0",
+    "state_order": [
+      "A_central_mg",
+      "A_peripheral_mg",
+      "A_excreted_hepatic_mg",
+      "A_excreted_renal_mg",
+      "AUC_central_mg_h_per_L"
+    ],
+    "initial_state": {
+      "A_central_mg": 100.0,
+      "A_peripheral_mg": 0.0,
+      "A_excreted_hepatic_mg": 0.0,
+      "A_excreted_renal_mg": 0.0,
+      "AUC_central_mg_h_per_L": 0.0
+    },
+    "equations": {
+      "C1": "A_central_mg / V1_L",
+      "C2": "A_peripheral_mg / V2_L",
+      "dA_central_dt": "-(CL_hepatic_L_per_h + CL_renal_L_per_h) * C1 - Q_L_per_h * (C1 - C2)",
+      "dA_peripheral_dt": "Q_L_per_h * (C1 - C2)",
+      "dA_excreted_hepatic_dt": "CL_hepatic_L_per_h * C1",
+      "dA_excreted_renal_dt": "CL_renal_L_per_h * C1",
+      "dAUC_dt": "C1",
+      "Cmax": "C1(0) = dose_mg / V1_L for this IV bolus"
+    }
+  }
+}

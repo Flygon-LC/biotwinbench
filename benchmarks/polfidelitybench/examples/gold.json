@@ -1,0 +1,190 @@
+{
+  "submission_name": "polfidelitybench_gold",
+  "suite_id": "polfidelitybench",
+  "answers": {
+    "B1_POLE": {
+      "labels": {
+        "P286R": "proofreading_mutator",
+        "V411L": "proofreading_mutator",
+        "S459F": "proofreading_mutator",
+        "L424V": "proofreading_mutator",
+        "N336S": "benign"
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "P286R retains polymerization and its yeast counterpart shows enhanced synthesis despite impaired proofreading. V411L is context dependent. S459F and inherited L424V also implicate editing, while N336S is a benign comparator."
+    },
+    "B1_POLD1": {
+      "labels": {
+        "S478N": "measured_exo_reduction",
+        "D402N": "inferred_exo_loss",
+        "S605del": "polymerase_dead",
+        "D502N": "benign"
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "S478N reduces exonuclease activity. D402N affects an editing catalytic residue and elevates mutation rate in yeast, but direct human enzyme evidence for exonuclease loss is lacking in PolED. S605del abolishes synthesis. D502N is the benign comparator."
+    },
+    "B1_POLG": {
+      "labels": {
+        "A467T": "accessory_interaction_impaired",
+        "W748S": "spacer_DNA_binding_defect",
+        "G848S": "severe_thumb_synthesis_defect"
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "A467T impairs accessory subunit interaction and catalysis. W748S compromises DNA binding in the specified assay. G848S has very low residual synthesis in a thumb-domain assay. Such defects do not imply selective editing loss."
+    },
+    "B1_mouse": {
+      "label": "mitochondrial_proofreading_loss",
+      "claim_scope": "animal-model-mouse",
+      "rationale": "The mouse retains mtDNA synthesis with defective 3′ to 5′ exonuclease proofreading, allowing mitochondrial replication errors to accumulate."
+    },
+    "B1_reporters": {
+      "scores": {
+        "V411L": 1.4991636464362343,
+        "F367S": 14.25989065895497,
+        "R231H": 0.6852482888641929,
+        "N336S": 1.060068780503413,
+        "S459F": 28.213234874320573,
+        "L424V": 6.64433271221689,
+        "F104L": 0.9180464936747458,
+        "P286H": 16.771133027020966
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "I normalized each reporter to its own WT and took the square root of the product. V411L can show a stronger phenotype in mismatch repair deficient yeast. These ranks do not estimate human penetrance."
+    },
+    "B2_efficiency": {
+      "values": {
+        "replicative_correct": 30.0,
+        "replicative_incorrect": 0.00021428571428571427,
+        "replicative_Fins": 140000.0,
+        "POLG_correct": 20.0,
+        "POLG_incorrect": 0.00016666666666666666,
+        "POLG_Fins": 120000.0,
+        "POLH_correct": 0.3,
+        "POLH_incorrect": 0.003,
+        "POLH_Fins": 100.0,
+        "POLK_correct": 0.6,
+        "POLK_incorrect": 0.00075,
+        "POLK_Fins": 800.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Dividing turnover by the corresponding Km gives each specificity constant. Their ratio is dimensionless and excludes proofreading."
+    },
+    "B2_proofreading": {
+      "values": {
+        "replicative_Ftot": 16800000.0,
+        "replicative_error": 5.952380952380952e-08,
+        "replicative_exo_minus_Ftot": 140000.0,
+        "replicative_exo_minus_error": 7.142857142857143e-06,
+        "POLG_Ftot": 6600000.0,
+        "POLG_error": 1.5151515151515152e-07,
+        "error_fold": 120.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The paired replicative scenarios have identical insertion selectivity. Editing changes the error rate by the ratio of proofreading factors."
+    },
+    "B2_division": {
+      "values": {
+        "replicative_burden": 357.14285714285717,
+        "replicative_exo_minus_burden": 42857.142857142855,
+        "excess": 42500.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Mismatch repair acts downstream. Expected misincorporations surviving proofreading can exceed the number of mutations eventually fixed."
+    },
+    "B2_Phi29": {
+      "values": {
+        "speed_fold": 0.875,
+        "speed_epistasis": -0.02996322337744321,
+        "fidelity_fold": 1.23046875,
+        "fidelity_epistasis": -0.09938463213591181,
+        "AB_Fins": 105000.0,
+        "AB_Ftot": 9450000.0
+      },
+      "label": "slower_more_faithful",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "AB turns over more slowly than WT and gains total fidelity. Both traits fall below their multiplicative predictions even though fidelity improves over WT."
+    },
+    "B2_T7_RNAP": {
+      "values": {
+        "speed_fold": 1.1666666666666667,
+        "speed_epistasis": 0.01882072181341973,
+        "fidelity_fold": 0.6533333333333333,
+        "fidelity_epistasis": -0.15247165436049276,
+        "AB_efficiency": 4.48,
+        "AB_error": 3.826530612244898e-05
+      },
+      "label": "synergistic_speed",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The positive speed interaction coexists with a negative fidelity interaction. RNA transcription errors alter transcripts without rewriting the DNA template."
+    },
+    "B3_signatures": {
+      "values": {
+        "S1_cos_SBS1": 0.9773763702678323,
+        "S1_w_SBS1": 0.65,
+        "S1_cos_SBS5": 0.5998122084214897,
+        "S1_w_SBS5": 0.35,
+        "S1_cos_SBS10a": 0.13612901899267654,
+        "S1_w_SBS10a": 0.0,
+        "S1_cos_SBS18": 0.16568408138369725,
+        "S1_w_SBS18": 0.0,
+        "S2_cos_SBS1": 0.14740414557646728,
+        "S2_w_SBS1": 0.05,
+        "S2_cos_SBS5": 0.4433731313088891,
+        "S2_w_SBS5": 0.15,
+        "S2_cos_SBS10a": 0.9929230344774899,
+        "S2_w_SBS10a": 0.7666666666666667,
+        "S2_cos_SBS18": 0.3484734221076264,
+        "S2_w_SBS18": 0.03333333333333333,
+        "S3_cos_SBS1": 0.16771683562202838,
+        "S3_w_SBS1": 0.04,
+        "S3_cos_SBS5": 0.6060886159388784,
+        "S3_w_SBS5": 0.2,
+        "S3_cos_SBS10a": 0.317581949814062,
+        "S3_w_SBS10a": 0.0,
+        "S3_cos_SBS18": 0.9882796053745926,
+        "S3_w_SBS18": 0.76,
+        "S4_cos_SBS1": 0.6057201666635387,
+        "S4_w_SBS1": 0.15,
+        "S4_cos_SBS5": 0.938509518501973,
+        "S4_w_SBS5": 0.6875,
+        "S4_cos_SBS10a": 0.5219176330395044,
+        "S4_w_SBS10a": 0.1,
+        "S4_cos_SBS18": 0.525222729324627,
+        "S4_w_SBS18": 0.0625
+      },
+      "label": "SBS1,SBS10a,SBS18,SBS5",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "S1 and S4 are clock-like, S2 is POLE proofreading-like and S3 is oxidative. This synthetic attribution cannot confirm a genotype."
+    },
+    "B3_lifespan": {
+      "values": {
+        "beta80": -0.8618057695157131,
+        "beta_max": -0.7677596554965725,
+        "mouse_ELB": 2932.7583542718667,
+        "human_ELB": 3942.753241063838,
+        "nmr_ELB": 2346.254747133616,
+        "mean_ELB": 3265.4222702682932,
+        "ELB_span": 2.942275086583292
+      },
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "This cross-species association in colorectal crypts cannot identify causation. Body size, life history and shared ancestry may covary with lifespan."
+    },
+    "B3_sequencing": {
+      "values": {
+        "true_events": 250.0,
+        "standard_artifacts": 2499999.75,
+        "standard_true_fraction": 9.99900109979013e-05,
+        "duplex_artifacts": 24.9999975,
+        "duplex_true_fraction": 0.909090917355372,
+        "floor_ratio": 10000.0
+      },
+      "label": "duplex_only",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The standard error floor overwhelms the signal. Duplex consensus reduces artifacts but residual error remains even under perfect sensitivity."
+    },
+    "B3_scope": {
+      "claim_scope": "animal-model-mouse",
+      "rationale": "The D257A mouse model shows premature aging with increased mtDNA point mutations and deletions. This experiment cannot establish that point mutations alone cause normal human aging."
+    }
+  }
+}

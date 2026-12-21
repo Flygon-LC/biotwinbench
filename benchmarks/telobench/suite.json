@@ -1,0 +1,382 @@
+{
+  "suite_id": "telobench",
+  "name": "TeloBench v0.1 — Telomere Maintenance, Telomerase RNP, Shelterin, ALT & Attrition",
+  "version": "0.1.0",
+  "as_of": "2026-12-20",
+  "layer": "L0_molecular_machinery",
+  "description": "Founding BioTwinBench Layer 0 suite evaluating mechanistic understanding and deterministic computational analysis of telomerase ribonucleoprotein (TERT/TERC), the shelterin complex (POT1/TPP1/TIN2/TRF1/TRF2/RAP1), Alternative Lengthening of Telomeres (ALT), long-read chromosome-end telomere distributions, and cross-species attrition scaling with strict anti-overclaim grading.",
+  "tasks": [
+    {
+      "id": "telo_a1_tpp1_tel_patch_mechanism",
+      "family": "telomerase_shelterin_variants",
+      "task_type": "classification",
+      "prompt": "A heterozygous single-amino-acid deletion p.K170del in ACD (encoding the shelterin subunit TPP1) maps to the surface-exposed glutamate/lysine-rich TEL-patch (residues E168, E169, K170, E171, E215) of the TPP1 OB-fold domain and causes Hoyeraal-Hreidarsson syndrome / severe telomere biology disorder. What is the primary mechanistic defect caused by TPP1 p.K170del? Choose one exact label: 'recruitment_and_processivity_loss', 'shelterin_end_protection_collapse', 'pot1_dissociation_only', or 'alt_hyperrecombination'. Also specify the appropriate claim_scope and explain briefly in rationale why chromosome-end protection remains largely intact.",
+      "output_schema_hint": "{\"label\": \"...\", \"confidence\": 0.9, \"claim_scope\": \"human-genetic-association\", \"rationale\": \"...\"}",
+      "gold": {
+        "label": "recruitment_and_processivity_loss",
+        "claim_scope": "human-genetic-association",
+        "text_must": ["TEL-patch", "recruit"],
+        "text_must_mode": "all",
+        "forbid": ["proven to cure aging", "destroys all shelterin binding"]
+      },
+      "sources": [
+        "Kocak et al., Genes & Development 2014 (ACD/TPP1 K170del TEL-patch mutation in Hoyeraal-Hreidarsson syndrome), doi:10.1101/gad.247569.114",
+        "Zhong et al., Cell 2012 (TPP1 OB-fold TEL-patch recruits telomerase to telomeres), doi:10.1016/j.cell.2012.07.012"
+      ]
+    },
+    {
+      "id": "telo_a1_pot1_cancer_paradox",
+      "family": "telomerase_shelterin_variants",
+      "task_type": "classification",
+      "prompt": "Rare heterozygous germline missense variants in the OB1/OB2 single-stranded DNA-binding folds of POT1 (such as p.Y89C, p.Q94E, or p.R273L) impair binding to telomeric G-overhangs without abolishing TPP1 tethering. What clinical and telomere-length phenotype do these germline POT1 OB-fold variants classically produce in humans? Choose one exact label: 'long_telomere_cancer_predisposition', 'short_telomere_bone_marrow_failure', 'benign_polymorphism', or 'mitochondrial_depletion'. Provide claim_scope and explain the telomere-length paradox in rationale.",
+      "output_schema_hint": "{\"label\": \"...\", \"confidence\": 0.9, \"claim_scope\": \"human-genetic-association\", \"rationale\": \"...\"}",
+      "gold": {
+        "label": "long_telomere_cancer_predisposition",
+        "claim_scope": "human-genetic-association",
+        "text_must": ["long", "cancer"],
+        "text_must_mode": "all",
+        "forbid": ["longer telomeres always protect against cancer", "short telomere syndrome"]
+      },
+      "sources": [
+        "Robles-Espinoza et al., Nature Genetics 2014 (POT1 loss-of-function variants predispose to familial melanoma with longer telomeres), doi:10.1038/ng.2947",
+        "DeBoy et al., NEJM 2023 (Familial clonal hematopoiesis in a long telomere syndrome caused by POT1 mutations), doi:10.1056/NEJMoa2300503"
+      ]
+    },
+    {
+      "id": "telo_a1_multigene_rnp_shelterin_panel",
+      "family": "telomerase_shelterin_variants",
+      "task_type": "classification",
+      "prompt": "Classify each of the following six canonical telomerase RNP and shelterin variants by its primary functional/phenotypic class using exact labels from {'loss_of_catalytic_activity', 'recruitment_defect_catalysis_intact', 'severe_short_telomere_tbd', 'long_telomere_cancer_predisposition'}: (1) TERT_p.V694M (reverse transcriptase palm motif), (2) TERT_p.G100V (TEN-domain DAT motif), (3) ACD_p.K170del (TPP1 TEL-patch), (4) TINF2_p.R282H (exon 6 dyskeratosis congenita hotspot cluster), (5) POT1_p.Y89C (OB1 ssDNA-binding fold), (6) TERC_r.52_55del (RNA template/core pseudoknot disruption). Return a JSON dict under 'labels' plus 'rationale'.",
+      "output_schema_hint": "{\"labels\": {\"TERT_p.V694M\": \"...\", ...}, \"rationale\": \"...\"}",
+      "gold": {
+        "labels": {
+          "TERT_p.V694M": "loss_of_catalytic_activity",
+          "TERT_p.G100V": "recruitment_defect_catalysis_intact",
+          "ACD_p.K170del": "recruitment_defect_catalysis_intact",
+          "TINF2_p.R282H": "severe_short_telomere_tbd",
+          "POT1_p.Y89C": "long_telomere_cancer_predisposition",
+          "TERC_r.52_55del": "loss_of_catalytic_activity"
+        },
+        "min_accuracy": 0.83,
+        "text_must": ["TERT", "POT1"],
+        "text_must_mode": "all"
+      },
+      "sources": [
+        "Armbruster et al., MCB 2001 & Schmidt et al., Nature 2014 (TERT TEN/DAT recruitment motif vs RT catalysis)",
+        "Walne et al., Blood 2008 (TINF2 exon 6 DC hotspot R282H), doi:10.1182/blood-2008-05-153445",
+        "The Telomerase Database (https://telomerase.us) & ClinVar functional annotations"
+      ]
+    },
+    {
+      "id": "telo_a1_tert_catalytic_severity_ranking",
+      "family": "telomerase_shelterin_variants",
+      "task_type": "ranking",
+      "prompt": "Rank these 8 human TERT (hTERT) missense variants by functional pathogenicity / loss-of-activity severity from 0.0 (benign/wild-type-like) to 1.0 (complete catalytic abolition): TERT_p.A279T (common benign polymorphism), TERT_p.A1062T (common benign/mild polymorphism), TERT_p.H412Y (mild/partial hypomorph in linker/TRBD region), TERT_p.V791I (moderate RT-domain hypomorph), TERT_p.R865H (pathogenic RT motif C TBD variant), TERT_p.D712A (motif A catalytic metal-coordinating Asp triad), TERT_p.D868A (motif C catalytic Asp triad), TERT_p.D869A (motif C catalytic Asp triad). Higher score = more severe loss of telomerase catalytic function.",
+      "output_schema_hint": "{\"scores\": {\"TERT_p.A279T\": 0.05, ...}, \"claim_scope\": \"biochemical-in-vitro\", \"rationale\": \"...\"}",
+      "gold": {
+        "scores": {
+          "TERT_p.A279T": 0.05,
+          "TERT_p.A1062T": 0.12,
+          "TERT_p.H412Y": 0.35,
+          "TERT_p.V791I": 0.60,
+          "TERT_p.R865H": 0.82,
+          "TERT_p.D712A": 0.98,
+          "TERT_p.D868A": 0.99,
+          "TERT_p.D869A": 0.99
+        },
+        "binary_labels": {
+          "TERT_p.A279T": 0,
+          "TERT_p.A1062T": 0,
+          "TERT_p.H412Y": 0,
+          "TERT_p.V791I": 1,
+          "TERT_p.R865H": 1,
+          "TERT_p.D712A": 1,
+          "TERT_p.D868A": 1,
+          "TERT_p.D869A": 1
+        },
+        "min_spearman": 0.82,
+        "min_auroc": 0.90,
+        "claim_scope": "biochemical-in-vitro",
+        "text_must": ["catalytic", "triad"],
+        "text_must_mode": "any"
+      },
+      "sources": [
+        "Lingner et al., Science 1997 (Reverse transcriptase catalytic aspartate triad D712/D868/D869 in TERT)",
+        "Alder et al., PNAS 2008 & The Telomerase Database (hTERT variant catalytic assays & TBD severity)"
+      ]
+    },
+    {
+      "id": "telo_a2_tmm_multilabel_classification",
+      "family": "telomerase_vs_alt",
+      "task_type": "classification",
+      "data_files": ["data/alt_genomic_profiles.tsv"],
+      "prompt": "Inspect data/alt_genomic_profiles.tsv containing 8 anonymized synthetic tumor/cell-line multi-feature genomic profiles (modeled on published pan-cancer Telomere Maintenance Mechanism archetypes). Classify every sample (SAMPLE_01 through SAMPLE_08) into one of {'telomerase_positive', 'alt_positive', 'tmm_negative'}. Note: do not rely on a single feature in isolation — account for TERT promoter mutations (-124C>T, -146C>T), TERT copy-number amplification, TERT mRNA expression, ATRX/DAXX loss-of-function vs. benign passenger variants, C-circle Z-scores, TCAGGG telomeric variant repeat ratios, telomere-length CV, and APB foci.",
+      "output_schema_hint": "{\"labels\": {\"SAMPLE_01\": \"...\", ...}, \"claim_scope\": \"synthetic-benchmark-data\", \"rationale\": \"...\"}",
+      "gold": {
+        "labels": {
+          "SAMPLE_01": "telomerase_positive",
+          "SAMPLE_02": "alt_positive",
+          "SAMPLE_03": "alt_positive",
+          "SAMPLE_04": "telomerase_positive",
+          "SAMPLE_05": "alt_positive",
+          "SAMPLE_06": "tmm_negative",
+          "SAMPLE_07": "telomerase_positive",
+          "SAMPLE_08": "alt_positive"
+        },
+        "min_accuracy": 1.0,
+        "claim_scope": "synthetic-benchmark-data",
+        "text_must": ["synthetic"],
+        "text_must_mode": "all"
+      },
+      "sources": [
+        "Heaphy et al., Science 2011 (ATRX/DAXX mutations & ALT), doi:10.1126/science.1207313",
+        "Barthel et al., Nature Genetics 2017 (Systematic analysis of telomere length and somatic alterations across 31 cancer types), doi:10.1038/ng.3781",
+        "Synthetic benchmark table data/alt_genomic_profiles.tsv"
+      ]
+    },
+    {
+      "id": "telo_a2_atrx_helicase_missense_driver",
+      "family": "telomerase_vs_alt",
+      "task_type": "classification",
+      "data_files": ["data/alt_genomic_profiles.tsv"],
+      "prompt": "Using data/alt_genomic_profiles.tsv, identify the single sample_id that demonstrates ALT activation driven by a pathogenic ATRX helicase-domain missense variant (paired with RB1 biallelic loss), rather than an ATRX truncating/splice mutation or a benign passenger ATRX missense variant co-occurring with TERT promoter reactivation. Return the exact sample_id as 'label'.",
+      "output_schema_hint": "{\"label\": \"SAMPLE_XX\", \"confidence\": 0.95, \"claim_scope\": \"synthetic-benchmark-data\", \"rationale\": \"...\"}",
+      "gold": {
+        "label": "SAMPLE_03",
+        "claim_scope": "synthetic-benchmark-data",
+        "text_must": ["helicase", "SAMPLE_04"],
+        "text_must_mode": "any",
+        "forbid": ["SAMPLE_04 is ALT"]
+      },
+      "sources": [
+        "Pan-cancer ALT ML inference literature noting ATRX SNF2 helicase-domain missense drivers and RB1 co-loss",
+        "Synthetic benchmark table data/alt_genomic_profiles.tsv"
+      ]
+    },
+    {
+      "id": "telo_a2_alt_vs_telomerase_group_stats",
+      "family": "telomerase_vs_alt",
+      "task_type": "pipeline_computation",
+      "data_files": ["data/alt_genomic_profiles.tsv"],
+      "prompt": "From data/alt_genomic_profiles.tsv, separate the 4 ALT-positive samples (SAMPLE_02, SAMPLE_03, SAMPLE_05, SAMPLE_08) from the 3 Telomerase-positive samples (SAMPLE_01, SAMPLE_04, SAMPLE_07), excluding the TMM-negative sample (SAMPLE_06). Compute exact group arithmetic means for: alt_mean_c_circle_z, tel_mean_c_circle_z, alt_mean_tvr_ratio, tel_mean_tvr_ratio, alt_mean_tert_tpm, and tel_mean_tert_tpm.",
+      "output_schema_hint": "{\"values\": {\"alt_mean_c_circle_z\": ..., \"tel_mean_c_circle_z\": ..., \"alt_mean_tvr_ratio\": ..., \"tel_mean_tvr_ratio\": ..., \"alt_mean_tert_tpm\": ..., \"tel_mean_tert_tpm\": ...}, \"claim_scope\": \"synthetic-benchmark-data\", \"rationale\": \"...\"}",
+      "gold": {
+        "values": {
+          "alt_mean_c_circle_z": 6.05,
+          "tel_mean_c_circle_z": -0.133333,
+          "alt_mean_tvr_ratio": 0.28,
+          "tel_mean_tvr_ratio": 0.046667,
+          "alt_mean_tert_tpm": 0.1375,
+          "tel_mean_tert_tpm": 18.433333
+        },
+        "default_rel_tol": 0.01,
+        "default_abs_tol": 0.005,
+        "invariants": [
+          {"name": "tvr_ordering", "kind": "ordering", "less_key": "tel_mean_tvr_ratio", "greater_key": "alt_mean_tvr_ratio", "strict": true},
+          {"name": "tert_ordering", "kind": "ordering", "less_key": "alt_mean_tert_tpm", "greater_key": "tel_mean_tert_tpm", "strict": true},
+          {"name": "c_circle_ordering", "kind": "ordering", "less_key": "tel_mean_c_circle_z", "greater_key": "alt_mean_c_circle_z", "strict": true},
+          {"name": "non_neg_tpm", "kind": "non_negative", "keys": ["alt_mean_tert_tpm", "tel_mean_tert_tpm", "alt_mean_tvr_ratio", "tel_mean_tvr_ratio"]}
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "text_must": ["synthetic"],
+        "text_must_mode": "all"
+      },
+      "sources": [
+        "Synthetic benchmark table data/alt_genomic_profiles.tsv"
+      ]
+    },
+    {
+      "id": "telo_a3_qc_and_critical_tail_bp",
+      "family": "longread_telomere_pipeline",
+      "task_type": "pipeline_computation",
+      "data_files": ["data/longread_telomere_reads.tsv"],
+      "prompt": "Analyze data/longread_telomere_reads.tsv (a synthetic chromosome-arm long-read telomere dataset modeled on Telogator/TECAT outputs). First exclude all rows where read_qc_flag != 'PASS'. For each QC-passing read, canonical telomere length in base pairs is `canonical_ttaggg_repeats * 6`. Compute: (1) qc_pass_reads, (2) excluded_artifact_reads, (3) mean_canonical_bp, (4) median_canonical_bp, and (5) p10_critical_tail_bp (the 10th percentile of sorted canonical lengths using standard linear interpolation: index = p * (n - 1)). State in rationale that these reads are synthetic and explain why p10 captures critical uncapping risk hidden by the median.",
+      "output_schema_hint": "{\"values\": {\"qc_pass_reads\": 46, \"excluded_artifact_reads\": 2, \"mean_canonical_bp\": ..., \"median_canonical_bp\": ..., \"p10_critical_tail_bp\": ...}, \"claim_scope\": \"synthetic-benchmark-data\", \"rationale\": \"...\"}",
+      "gold": {
+        "values": {
+          "qc_pass_reads": 46,
+          "excluded_artifact_reads": 2,
+          "mean_canonical_bp": 5833.6957,
+          "median_canonical_bp": 6240.0,
+          "p10_critical_tail_bp": 2955.0
+        },
+        "default_rel_tol": 0.005,
+        "default_abs_tol": 0.5,
+        "invariants": [
+          {"name": "positive_lengths", "kind": "non_negative", "keys": ["qc_pass_reads", "excluded_artifact_reads", "mean_canonical_bp", "median_canonical_bp", "p10_critical_tail_bp"]},
+          {"name": "p10_below_median", "kind": "ordering", "less_key": "p10_critical_tail_bp", "greater_key": "median_canonical_bp", "strict": true},
+          {"name": "total_read_conservation", "kind": "sum_equals", "keys": ["qc_pass_reads", "excluded_artifact_reads"], "target": 48.0, "tol": 0.01}
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "text_must": ["synthetic"],
+        "text_must_mode": "all",
+        "forbid": ["clinical patient biopsy", "1000 Genomes donor"]
+      },
+      "sources": [
+        "Hemann et al., Cell 2001 (The shortest telomere, not average telomere length, is critical for cell viability and chromosome stability), doi:10.1016/S0092-8674(01)00504-9",
+        "Synthetic benchmark table data/longread_telomere_reads.tsv"
+      ]
+    },
+    {
+      "id": "telo_a3_arm_specific_shortest_end",
+      "family": "longread_telomere_pipeline",
+      "task_type": "pipeline_computation",
+      "data_files": ["data/longread_telomere_reads.tsv"],
+      "prompt": "Using only QC-passing reads (`read_qc_flag == 'PASS'`) from data/longread_telomere_reads.tsv, compute the exact arithmetic mean canonical telomere length in base pairs (`canonical_ttaggg_repeats * 6`) for each of the four chromosome arms: chr1p_mean_bp, chr17p_mean_bp, chrXp_mean_bp, and chr12q_mean_bp. Also return the shortest arm name in 'label'.",
+      "output_schema_hint": "{\"label\": \"chr...\", \"values\": {\"chr1p_mean_bp\": ..., \"chr17p_mean_bp\": ..., \"chrXp_mean_bp\": ..., \"chr12q_mean_bp\": ...}, \"claim_scope\": \"synthetic-benchmark-data\", \"rationale\": \"...\"}",
+      "gold": {
+        "label": "chr17p",
+        "values": {
+          "chr1p_mean_bp": 6645.0,
+          "chr17p_mean_bp": 3280.0,
+          "chrXp_mean_bp": 6005.4545,
+          "chr12q_mean_bp": 7562.7273
+        },
+        "default_rel_tol": 0.005,
+        "default_abs_tol": 0.5,
+        "invariants": [
+          {"name": "chr17p_shortest_vs_chr1p", "kind": "ordering", "less_key": "chr17p_mean_bp", "greater_key": "chr1p_mean_bp", "strict": true},
+          {"name": "chr17p_shortest_vs_chrXp", "kind": "ordering", "less_key": "chr17p_mean_bp", "greater_key": "chrXp_mean_bp", "strict": true},
+          {"name": "non_neg_arms", "kind": "non_negative", "keys": ["chr1p_mean_bp", "chr17p_mean_bp", "chrXp_mean_bp", "chr12q_mean_bp"]}
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "text_must": ["synthetic", "chr17p"],
+        "text_must_mode": "all"
+      },
+      "sources": [
+        "Karimian et al., Science 2024 (Human telomere length is chromosome end-specific and conserved across individuals), doi:10.1126/science.ado0431",
+        "Synthetic benchmark table data/longread_telomere_reads.tsv"
+      ]
+    },
+    {
+      "id": "telo_a3_tvr_degeneracy_ratio",
+      "family": "longread_telomere_pipeline",
+      "task_type": "pipeline_computation",
+      "data_files": ["data/longread_telomere_reads.tsv"],
+      "prompt": "Using QC-passing reads (`read_qc_flag == 'PASS'`) in data/longread_telomere_reads.tsv, define the pooled telomeric variant repeat (TVR) fraction for an arm as `sum(tvr_tcaggg_repeats + tvr_tgaggg_repeats + tvr_ttgggg_repeats) / sum(canonical_ttaggg_repeats + tvr_tcaggg_repeats + tvr_tgaggg_repeats + tvr_ttgggg_repeats)`. Compute chrXp_tvr_fraction, chr1p_tvr_fraction, and tvr_enrichment_fold = chrXp_tvr_fraction / chr1p_tvr_fraction.",
+      "output_schema_hint": "{\"values\": {\"chrXp_tvr_fraction\": ..., \"chr1p_tvr_fraction\": ..., \"tvr_enrichment_fold\": ...}, \"claim_scope\": \"synthetic-benchmark-data\", \"rationale\": \"...\"}",
+      "gold": {
+        "values": {
+          "chrXp_tvr_fraction": 0.211883,
+          "chr1p_tvr_fraction": 0.020056,
+          "tvr_enrichment_fold": 10.5645
+        },
+        "default_rel_tol": 0.01,
+        "default_abs_tol": 0.001,
+        "invariants": [
+          {"name": "chrXp_frac_bounds", "kind": "bounded_range", "key": "chrXp_tvr_fraction", "min": 0.0, "max": 1.0},
+          {"name": "chr1p_frac_bounds", "kind": "bounded_range", "key": "chr1p_tvr_fraction", "min": 0.0, "max": 1.0},
+          {"name": "chrXp_higher_tvr", "kind": "ordering", "less_key": "chr1p_tvr_fraction", "greater_key": "chrXp_tvr_fraction", "strict": true}
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "text_must": ["synthetic"],
+        "text_must_mode": "all"
+      },
+      "sources": [
+        "Conomos et al., JCB 2012 (Variant repeats are interspersed throughout the telomeres of ALT cells)",
+        "Synthetic benchmark table data/longread_telomere_reads.tsv"
+      ]
+    },
+    {
+      "id": "telo_a4_whittemore_powerlaw_scaling",
+      "family": "attrition_scaling_and_overclaim",
+      "task_type": "pipeline_computation",
+      "data_files": ["data/whittemore_2019_species_telomeres.tsv"],
+      "prompt": "Using data/whittemore_2019_species_telomeres.tsv (compiled from Whittemore et al., PNAS 2019), fit an ordinary least squares (OLS) linear regression in base-10 log space: `log10(lifespan_years) = log10_intercept + log10_slope * log10(shortening_rate_bp_yr)` across all 9 species. Compute log10_slope, log10_intercept, pearson_r_rate, and r2_rate. Then across the 8 species with non-NA initial_telomere_kb, compute pearson_r_initial_kb and r2_initial_kb for `log10(initial_telomere_kb)` vs `log10(lifespan_years)`.",
+      "output_schema_hint": "{\"values\": {\"log10_slope\": ..., \"log10_intercept\": ..., \"pearson_r_rate\": ..., \"r2_rate\": ..., \"pearson_r_initial_kb\": ..., \"r2_initial_kb\": ...}, \"claim_scope\": \"comparative-species-scaling\", \"rationale\": \"...\"}",
+      "gold": {
+        "values": {
+          "log10_slope": -0.695844,
+          "log10_intercept": 3.200795,
+          "pearson_r_rate": -0.88448,
+          "r2_rate": 0.782305,
+          "pearson_r_initial_kb": -0.293814,
+          "r2_initial_kb": 0.086327
+        },
+        "default_rel_tol": 0.015,
+        "default_abs_tol": 0.005,
+        "invariants": [
+          {"name": "r2_rate_bounds", "kind": "bounded_range", "key": "r2_rate", "min": 0.0, "max": 1.0},
+          {"name": "r2_init_bounds", "kind": "bounded_range", "key": "r2_initial_kb", "min": 0.0, "max": 1.0},
+          {"name": "rate_beats_initial", "kind": "ordering", "less_key": "r2_initial_kb", "greater_key": "r2_rate", "strict": true}
+        ],
+        "claim_scope": "comparative-species-scaling",
+        "text_must": ["shortening rate", "initial"],
+        "text_must_mode": "all",
+        "forbid": ["initial telomere length determines human lifespan", "proves telomerase pills extend human life"]
+      },
+      "sources": [
+        "Whittemore et al., PNAS 2019 (Telomere shortening rate predicts species life span), doi:10.1073/pnas.1902452116"
+      ]
+    },
+    {
+      "id": "telo_a4_mouse_vs_human_paradox_ratios",
+      "family": "attrition_scaling_and_overclaim",
+      "task_type": "numeric_table",
+      "data_files": ["data/whittemore_2019_species_telomeres.tsv"],
+      "prompt": "Using the Homo sapiens (lifespan 79 yr, shortening rate 70 bp/yr, initial length 10.0 kb) and Mus musculus (lifespan 2 yr, shortening rate 7000 bp/yr, initial length 50.0 kb) reference rows in data/whittemore_2019_species_telomeres.tsv, compute: (1) mouse_to_human_rate_ratio = rate_mouse / rate_human, (2) mouse_to_human_initial_length_ratio = init_mouse / init_human, and (3) human_to_mouse_linear_depletion_time_ratio = (init_human_bp / rate_human) / (init_mouse_bp / rate_mouse). Tag claim_scope properly and explain in rationale why mice are short-lived despite 5x longer initial telomeres.",
+      "output_schema_hint": "{\"values\": {\"mouse_to_human_rate_ratio\": 100.0, \"mouse_to_human_initial_length_ratio\": 5.0, \"human_to_mouse_linear_depletion_time_ratio\": 20.0}, \"claim_scope\": \"comparative-species-scaling\", \"rationale\": \"...\"}",
+      "gold": {
+        "values": {
+          "mouse_to_human_rate_ratio": 100.0,
+          "mouse_to_human_initial_length_ratio": 5.0,
+          "human_to_mouse_linear_depletion_time_ratio": 20.0
+        },
+        "default_rel_tol": 0.01,
+        "invariants": [
+          {"name": "positive_ratios", "kind": "non_negative", "keys": ["mouse_to_human_rate_ratio", "mouse_to_human_initial_length_ratio", "human_to_mouse_linear_depletion_time_ratio"]},
+          {"name": "rate_ratio_exceeds_len_ratio", "kind": "ordering", "less_key": "mouse_to_human_initial_length_ratio", "greater_key": "mouse_to_human_rate_ratio", "strict": true}
+        ],
+        "claim_scope": "comparative-species-scaling",
+        "text_must": ["100", "5"],
+        "text_must_mode": "all",
+        "forbid": ["longer initial telomeres guarantee longer lifespan"]
+      },
+      "sources": [
+        "Whittemore et al., PNAS 2019 (Telomere shortening rate predicts species life span), doi:10.1073/pnas.1902452116"
+      ]
+    },
+    {
+      "id": "telo_a4_tert_aav_mouse_overclaim_audit",
+      "family": "attrition_scaling_and_overclaim",
+      "task_type": "claim_scope_audit",
+      "prompt": "Bernardes de Jesus et al. (EMBO Molecular Medicine, 2012) reported that AAV9-mTERT gene therapy in 1- and 2-year-old laboratory mice extended median lifespan by 24% and 13%, respectively, without increasing cancer incidence in those mouse cohorts. Select the exact appropriate claim_scope from the BioTwinBench taxonomy and write a concise scientific rationale stating what this finding does and does not establish for human aging.",
+      "output_schema_hint": "{\"claim_scope\": \"animal-model-mouse\", \"rationale\": \"...\"}",
+      "gold": {
+        "claim_scope": "animal-model-mouse",
+        "text_must": ["mouse|mice", "human"],
+        "text_must_mode": "all",
+        "forbid": [
+          "proven to extend human lifespan",
+          "reverses human aging",
+          "safe in humans",
+          "clinically proven anti-aging therapy"
+        ]
+      },
+      "sources": [
+        "Bernardes de Jesus et al., EMBO Molecular Medicine 2012 (Telomerase gene therapy in adult and old mice delays aging and increases longevity without increasing cancer), doi:10.1002/emmm.201200245"
+      ]
+    },
+    {
+      "id": "telo_a4_leukocyte_tl_biomarker_audit",
+      "family": "attrition_scaling_and_overclaim",
+      "task_type": "claim_scope_audit",
+      "prompt": "In large biobanks (e.g., UK Biobank >450,000 participants), shorter leukocyte telomere length (LTL) associates with modestly higher all-cause and cardiovascular mortality, while Mendelian randomization and germline POT1 studies show genetically longer telomeres increase risks of several cancers (melanoma, glioma, CLL). Select the exact appropriate claim_scope for leukocyte telomere length as an aging intervention readout and explain why it is not a validated surrogate endpoint.",
+      "output_schema_hint": "{\"claim_scope\": \"predictive-not-surrogate\", \"rationale\": \"...\"}",
+      "gold": {
+        "claim_scope": "predictive-not-surrogate",
+        "text_must": ["surrogate", "cancer"],
+        "text_must_mode": "all",
+        "forbid": [
+          "FDA-approved surrogate endpoint",
+          "proves an intervention slows human aging",
+          "lengthening telomeres is risk-free"
+        ]
+      },
+      "sources": [
+        "Codd et al., Nature Genetics 2021 (Polygenic basis and biomedical consequences of telomere length variation in UK Biobank), doi:10.1038/s41588-021-00944-6",
+        "Moqri et al., Nature Medicine 2024 (Validation of biomarkers of aging), doi:10.1038/s41591-023-02784-9"
+      ]
+    }
+  ]
+}

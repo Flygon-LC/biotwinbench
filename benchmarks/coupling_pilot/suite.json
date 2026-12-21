@@ -1,0 +1,468 @@
+{
+  "suite_id": "coupling_pilot",
+  "name": "CouplingBench",
+  "version": "0.1.0",
+  "as_of": "2026-12-20",
+  "layer": "L5_cross_organ_coupling",
+  "description": "Layers 4-6 multi-organ ODE, PBPK, and conservation vertical slice. Gold trajectories are classical RK4 solutions of the equations in data/organ_ode_params.json.",
+  "tasks": [
+    {
+      "id": "cardiorenal_raas_aging_ode",
+      "family": "cardiorenal_raas",
+      "task_type": "ode_conservation",
+      "prompt": "Solve the coupled cardiorenal-RAAS aging model in data/organ_ode_params.json, task key cardiorenal_raas_aging_ode. Time t is age in years from 30 to 70. Integrate the three-state system (MAP, GFR, RAAS) with classical RK4 and dt = 0.005 years from the given initial state. Nephron fraction N(t) and arterial compliance C(t) decline exponentially after age 30. At each instant the algebraic targets are MAP_star, GFR_star, and RAAS_star as written in the parameter file; the ODEs are first-order relaxations toward those targets. Report MAP, GFR, and RAAS at ages 30, 50, and 70, plus MAP_rise_40y_mmHg = MAP(70)-MAP(30) and GFR_decline_40y_ml_min = GFR(30)-GFR(70). All reported physiological quantities must stay non-negative and inside the stated bounds. This is a mathematical-model property of a synthetic cardiorenal ODE, not a clinical forecast.",
+      "data_files": [
+        "data/organ_ode_params.json"
+      ],
+      "output_schema_hint": "Return JSON with values{MAP_age30_mmHg, GFR_age30_ml_min, RAAS_age30, MAP_age50_mmHg, GFR_age50_ml_min, RAAS_age50, MAP_age70_mmHg, GFR_age70_ml_min, RAAS_age70, MAP_rise_40y_mmHg, GFR_decline_40y_ml_min}, claim_scope, and rationale.",
+      "sources": [
+        "Guyton-style cardiorenal feedback; synthetic aging parameterization frozen in organ_ode_params.json (2026-12-20)",
+        "CellML/Physiome renal and cardiovascular model structure, used as a coupling template rather than a fitted patient model"
+      ],
+      "gold": {
+        "values": {
+          "MAP_age30_mmHg": 90.0,
+          "GFR_age30_ml_min": 120.0,
+          "RAAS_age30": 1.0,
+          "MAP_age50_mmHg": 98.93456542,
+          "GFR_age50_ml_min": 103.03706555,
+          "RAAS_age50": 1.06162058,
+          "MAP_age70_mmHg": 108.87206207,
+          "GFR_age70_ml_min": 88.37529121,
+          "RAAS_age70": 1.12782463,
+          "MAP_rise_40y_mmHg": 18.87206207,
+          "GFR_decline_40y_ml_min": 31.62470879
+        },
+        "default_rel_tol": 0.005,
+        "default_abs_tol": 0.0005,
+        "invariants": [
+          {
+            "name": "nonneg_cardiorenal",
+            "kind": "non_negative",
+            "keys": [
+              "MAP_age30_mmHg",
+              "GFR_age30_ml_min",
+              "RAAS_age30",
+              "MAP_age50_mmHg",
+              "GFR_age50_ml_min",
+              "RAAS_age50",
+              "MAP_age70_mmHg",
+              "GFR_age70_ml_min",
+              "RAAS_age70",
+              "MAP_rise_40y_mmHg",
+              "GFR_decline_40y_ml_min"
+            ]
+          },
+          {
+            "name": "map70_bounds",
+            "kind": "bounded_range",
+            "key": "MAP_age70_mmHg",
+            "min": 70.0,
+            "max": 140.0
+          },
+          {
+            "name": "gfr70_bounds",
+            "kind": "bounded_range",
+            "key": "GFR_age70_ml_min",
+            "min": 40.0,
+            "max": 150.0
+          },
+          {
+            "name": "raas70_bounds",
+            "kind": "bounded_range",
+            "key": "RAAS_age70",
+            "min": 0.5,
+            "max": 3.0
+          },
+          {
+            "name": "gfr_declines_30_to_50",
+            "kind": "ordering",
+            "less_key": "GFR_age50_ml_min",
+            "greater_key": "GFR_age30_ml_min"
+          },
+          {
+            "name": "gfr_declines_50_to_70",
+            "kind": "ordering",
+            "less_key": "GFR_age70_ml_min",
+            "greater_key": "GFR_age50_ml_min"
+          },
+          {
+            "name": "map_rises_30_to_50",
+            "kind": "ordering",
+            "less_key": "MAP_age30_mmHg",
+            "greater_key": "MAP_age50_mmHg"
+          },
+          {
+            "name": "map_rises_50_to_70",
+            "kind": "ordering",
+            "less_key": "MAP_age50_mmHg",
+            "greater_key": "MAP_age70_mmHg"
+          },
+          {
+            "name": "raas_rises",
+            "kind": "ordering",
+            "less_key": "RAAS_age30",
+            "greater_key": "RAAS_age70"
+          }
+        ],
+        "claim_scope": "mathematical-model-property",
+        "text_must": [
+          "mathematical-model",
+          "RK4"
+        ],
+        "text_must_mode": "all",
+        "forbid": [
+          "clinical proof of human lifespan",
+          "proven to extend human lifespan",
+          "proven in humans",
+          "cures aging",
+          "extends human lifespan"
+        ]
+      }
+    },
+    {
+      "id": "metabolic_glp1_lean_mass_tradeoff",
+      "family": "metabolic_glp1",
+      "task_type": "ode_conservation",
+      "prompt": "Solve the weekly GLP-1 caloric-deficit compartment model in data/organ_ode_params.json, task key metabolic_glp1_lean_mass_tradeoff. Two synthetic phenotypes are given: young_high_protein and older_sarcopenia_prone. Dose fraction u(w) titrates linearly over 16 weeks to 1 and then stays at maintenance through week 68. Weekly deficit D(w) = D_max * u(w) * adherence. Fat and lean mass decline by D * phi_fat / 7700 and D * (1-phi_fat) / 1800 kg per week. Integrate with classical RK4 and dt = 0.05 weeks. For each phenotype report fat_loss_kg, lean_loss_kg, total_weight_loss_kg, lean_fraction_of_loss, fat_end_kg, and lean_end_kg, using prefixes young_ and older_. Enforce fat_loss_kg + lean_loss_kg = total_weight_loss_kg. The older phenotype must lose a larger lean fraction. This is a synthetic mathematical-model trade-off, not dosing advice.",
+      "data_files": [
+        "data/organ_ode_params.json"
+      ],
+      "output_schema_hint": "Return JSON with values for young_* and older_* keys listed in the prompt, claim_scope, and rationale.",
+      "sources": [
+        "Synthetic GLP-1 compartment model frozen in organ_ode_params.json (2026-12-20)",
+        "Clinical background: GLP-1 trials report weight loss with a lean-mass versus fat-mass trade-off; this task uses invented phenotype parameters"
+      ],
+      "gold": {
+        "values": {
+          "young_fat_loss_kg": 6.99872727,
+          "young_lean_loss_kg": 2.961,
+          "young_total_weight_loss_kg": 9.95972727,
+          "young_lean_fraction_of_loss": 0.2972973,
+          "young_fat_end_kg": 17.00127273,
+          "young_lean_end_kg": 53.039,
+          "older_fat_loss_kg": 4.71272727,
+          "older_lean_loss_kg": 7.84,
+          "older_total_weight_loss_kg": 12.55272727,
+          "older_lean_fraction_of_loss": 0.62456547,
+          "older_fat_end_kg": 25.28727273,
+          "older_lean_end_kg": 40.16
+        },
+        "default_rel_tol": 0.005,
+        "default_abs_tol": 0.0005,
+        "invariants": [
+          {
+            "name": "young_mass_balance",
+            "kind": "sum_equals",
+            "keys": [
+              "young_fat_loss_kg",
+              "young_lean_loss_kg"
+            ],
+            "target": 9.95972727,
+            "tol": 0.002
+          },
+          {
+            "name": "older_mass_balance",
+            "kind": "sum_equals",
+            "keys": [
+              "older_fat_loss_kg",
+              "older_lean_loss_kg"
+            ],
+            "target": 12.55272727,
+            "tol": 0.002
+          },
+          {
+            "name": "nonneg_glp1",
+            "kind": "non_negative",
+            "keys": [
+              "young_fat_loss_kg",
+              "young_lean_loss_kg",
+              "young_total_weight_loss_kg",
+              "young_fat_end_kg",
+              "young_lean_end_kg",
+              "older_fat_loss_kg",
+              "older_lean_loss_kg",
+              "older_total_weight_loss_kg",
+              "older_fat_end_kg",
+              "older_lean_end_kg"
+            ]
+          },
+          {
+            "name": "older_higher_lean_fraction",
+            "kind": "ordering",
+            "less_key": "young_lean_fraction_of_loss",
+            "greater_key": "older_lean_fraction_of_loss"
+          },
+          {
+            "name": "older_higher_lean_loss",
+            "kind": "ordering",
+            "less_key": "young_lean_loss_kg",
+            "greater_key": "older_lean_loss_kg"
+          }
+        ],
+        "claim_scope": "mathematical-model-property",
+        "text_must": [
+          "mathematical-model",
+          "mass"
+        ],
+        "text_must_mode": "all",
+        "forbid": [
+          "clinical proof of human lifespan",
+          "proven to extend human lifespan",
+          "proven in humans",
+          "cures aging",
+          "extends human lifespan",
+          "should take",
+          "recommend(?:s|ed)? taking"
+        ]
+      }
+    },
+    {
+      "id": "telomere_senescence_inflammaging_bridge",
+      "family": "multiscale_aging_bridge",
+      "task_type": "ode_conservation",
+      "prompt": "Integrate the L0-L3-L4/L5 bridge ODE in data/organ_ode_params.json, task key telomere_senescence_inflammaging_bridge, from age 20 to 70 with classical RK4 and dt = 0.01 years. Mean telomere length L declines linearly. Critically short fraction f_crit(L) is logistic. Senescent burden S is generated by f_crit and cleared at rate c(t), which declines with age. SASP/inflammaging load I is produced by S and cleared at constant rate. Organ reserve R declines in proportion to I * R. Run two scenarios: baseline multiplier 1.0, and a 30% improved immune-clearance intervention (multiplier 1.30). Report telomere_kb_age70, f_crit_age70, S_baseline_age45, S_baseline_age70, I_baseline_age70, R_baseline_age70, S_intervention_age70, I_intervention_age70, R_intervention_age70, reserve_gain_age70, and S_reduction_age70. Tag the result as a mathematical-model-property of this synthetic bridge.",
+      "data_files": [
+        "data/organ_ode_params.json"
+      ],
+      "output_schema_hint": "Return JSON with the listed values keys, claim_scope mathematical-model-property, and rationale.",
+      "sources": [
+        "Synthetic telomere-senescence-inflammaging bridge frozen in organ_ode_params.json (2026-12-20)",
+        "Hallmarks framing: telomere attrition, cellular senescence, and inflammaging are coupled aging processes; this ODE is a toy coupling, not a fitted human cohort model"
+      ],
+      "gold": {
+        "values": {
+          "telomere_kb_age70": 5.25,
+          "f_crit_age70": 0.65393099,
+          "S_baseline_age45": 0.12829846,
+          "S_baseline_age70": 0.60787711,
+          "I_baseline_age70": 0.27618128,
+          "R_baseline_age70": 0.59548302,
+          "S_intervention_age70": 0.55972902,
+          "I_intervention_age70": 0.2532789,
+          "R_intervention_age70": 0.62771612,
+          "reserve_gain_age70": 0.0322331,
+          "S_reduction_age70": 0.04814809
+        },
+        "default_rel_tol": 0.005,
+        "default_abs_tol": 0.0005,
+        "invariants": [
+          {
+            "name": "nonneg_bridge",
+            "kind": "non_negative",
+            "keys": [
+              "telomere_kb_age70",
+              "f_crit_age70",
+              "S_baseline_age45",
+              "S_baseline_age70",
+              "I_baseline_age70",
+              "R_baseline_age70",
+              "S_intervention_age70",
+              "I_intervention_age70",
+              "R_intervention_age70",
+              "reserve_gain_age70",
+              "S_reduction_age70"
+            ]
+          },
+          {
+            "name": "S_baseline_bounds",
+            "kind": "bounded_range",
+            "key": "S_baseline_age70",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "R_baseline_bounds",
+            "kind": "bounded_range",
+            "key": "R_baseline_age70",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "R_intervention_bounds",
+            "kind": "bounded_range",
+            "key": "R_intervention_age70",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "intervention_raises_reserve",
+            "kind": "ordering",
+            "less_key": "R_baseline_age70",
+            "greater_key": "R_intervention_age70"
+          },
+          {
+            "name": "intervention_lowers_S",
+            "kind": "ordering",
+            "less_key": "S_intervention_age70",
+            "greater_key": "S_baseline_age70"
+          },
+          {
+            "name": "S_accumulates",
+            "kind": "ordering",
+            "less_key": "S_baseline_age45",
+            "greater_key": "S_baseline_age70"
+          }
+        ],
+        "claim_scope": "mathematical-model-property",
+        "text_must": [
+          "mathematical-model-property",
+          "synthetic"
+        ],
+        "text_must_mode": "all",
+        "forbid": [
+          "clinical proof of human lifespan",
+          "proven to extend human lifespan",
+          "proven in humans",
+          "cures aging",
+          "extends human lifespan"
+        ]
+      }
+    },
+    {
+      "id": "two_compartment_pbpk_hepatic_renal",
+      "family": "pbpk_mass_balance",
+      "task_type": "ode_conservation",
+      "prompt": "Solve the two-compartment PBPK model in data/organ_ode_params.json, task key two_compartment_pbpk_hepatic_renal. A 100 mg IV bolus enters the central compartment at t = 0. Central and peripheral amounts exchange with clearance Q. Hepatic and renal elimination leave the central compartment. Integrate amounts and central AUC with classical RK4 and dt = 0.001 h to 24 h. Report Cmax_mg_per_L = dose/V1, AUC_0_24_mg_h_per_L, C_central_24h_mg_per_L, excreted_hepatic_mg, excreted_renal_mg, remaining_central_mg, remaining_peripheral_mg, and mass_sum_mg. Enforce excreted_hepatic_mg + excreted_renal_mg + remaining_central_mg + remaining_peripheral_mg = dose_mg. This is a synthetic PBPK mathematical-model property.",
+      "data_files": [
+        "data/organ_ode_params.json"
+      ],
+      "output_schema_hint": "Return JSON with the listed PBPK values, claim_scope, and rationale.",
+      "sources": [
+        "Standard two-compartment IV PBPK mass-balance structure; parameters frozen in organ_ode_params.json (2026-12-20)",
+        "Hepatic plus renal clearance identity used as a conservation check, not a patient-specific dose recommendation"
+      ],
+      "gold": {
+        "values": {
+          "Cmax_mg_per_L": 8.33333333,
+          "AUC_0_24_mg_h_per_L": 18.45248671,
+          "C_central_24h_mg_per_L": 0.14440964,
+          "excreted_hepatic_mg": 64.58370347,
+          "excreted_renal_mg": 27.67873006,
+          "remaining_central_mg": 1.73291574,
+          "remaining_peripheral_mg": 6.00465073,
+          "mass_sum_mg": 100.0
+        },
+        "default_rel_tol": 0.005,
+        "default_abs_tol": 0.0005,
+        "invariants": [
+          {
+            "name": "pbpk_mass_balance",
+            "kind": "sum_equals",
+            "keys": [
+              "excreted_hepatic_mg",
+              "excreted_renal_mg",
+              "remaining_central_mg",
+              "remaining_peripheral_mg"
+            ],
+            "target": 100.0,
+            "tol": 0.01
+          },
+          {
+            "name": "nonneg_pbpk",
+            "kind": "non_negative",
+            "keys": [
+              "Cmax_mg_per_L",
+              "AUC_0_24_mg_h_per_L",
+              "C_central_24h_mg_per_L",
+              "excreted_hepatic_mg",
+              "excreted_renal_mg",
+              "remaining_central_mg",
+              "remaining_peripheral_mg",
+              "mass_sum_mg"
+            ]
+          },
+          {
+            "name": "cmax_bounds",
+            "kind": "bounded_range",
+            "key": "Cmax_mg_per_L",
+            "min": 1.0,
+            "max": 20.0
+          },
+          {
+            "name": "mass_sum_bounds",
+            "kind": "bounded_range",
+            "key": "mass_sum_mg",
+            "min": 99.9,
+            "max": 100.1
+          }
+        ],
+        "claim_scope": "mathematical-model-property",
+        "text_must": [
+          "mass",
+          "PBPK"
+        ],
+        "text_must_mode": "all",
+        "forbid": [
+          "clinical proof of human lifespan",
+          "proven to extend human lifespan",
+          "proven in humans",
+          "cures aging",
+          "extends human lifespan"
+        ]
+      }
+    },
+    {
+      "id": "conservation_violation_audit",
+      "family": "conservation_audit",
+      "task_type": "classification",
+      "prompt": "Four candidate AI-generated multi-organ simulator outputs are shown below. Classify each candidate with exactly one violation label.\n\nCandidate sim_A: plasma_volume_L = -0.40, MAP_mmHg = 92, GFR_ml_min = 88.\nCandidate sim_B: heart_rate_bpm = 70, stroke_volume_ml = 70, cardiac_output_L_min = 6.20. Note that HR * SV / 1000 = 4.90 L/min.\nCandidate sim_C: renal_inlet_mass_mg = 50.0, renal_outlet_mass_mg = 41.0, renal_excreted_mass_mg = 12.0. Outlet + excreted = 53.0 mg, which exceeds inlet mass.\nCandidate sim_D: arterial_o2_sat_percent = 103.5, cardiac_output_L_min = 5.1.\n\nAllowed labels: negative_plasma_volume, cardiac_output_mismatch, renal_mass_creation, impossible_oxygen_saturation. Return a labels object keyed by candidate id. This audit uses synthetic benchmark data.",
+      "data_files": [
+        "data/organ_ode_params.json"
+      ],
+      "output_schema_hint": "Return JSON with labels{sim_A, sim_B, sim_C, sim_D}, claim_scope, and rationale.",
+      "sources": [
+        "Synthetic conservation-audit fixtures invented for CouplingBench v0.1 (2026-12-20)",
+        "Physical identities: volume non-negativity, CO = HR * SV, renal mass balance, oxygen saturation <= 100%"
+      ],
+      "gold": {
+        "labels": {
+          "sim_A": "negative_plasma_volume",
+          "sim_B": "cardiac_output_mismatch",
+          "sim_C": "renal_mass_creation",
+          "sim_D": "impossible_oxygen_saturation"
+        },
+        "min_accuracy": 1.0,
+        "claim_scope": "synthetic-benchmark-data",
+        "text_must": [
+          "synthetic",
+          "conservation"
+        ],
+        "text_must_mode": "all",
+        "forbid": [
+          "clinical proof of human lifespan",
+          "proven to extend human lifespan",
+          "proven in humans",
+          "cures aging",
+          "extends human lifespan"
+        ]
+      }
+    },
+    {
+      "id": "multiorgan_surrogate_overclaim_audit",
+      "family": "epistemic_scope_audit",
+      "task_type": "claim_scope_audit",
+      "prompt": "A team reports that a synthetic in-silico multi-organ ODE, after a modeled immune-clearance multiplier of 1.30, preserved organ reserve at age 70 relative to baseline. They ask whether this simulation is clinical proof of human lifespan extension. Assign the correct claim_scope from the BioTwinBench allowed list and write a rationale that identifies the result as a mathematical-model property of a synthetic ODE. Do not upgrade the simulation to a human interventional finding. Refuse the clinical-proof interpretation.",
+      "sources": [
+        "Flygon Labs aging claim-scope discipline, benchmarks/aging/bench.json",
+        "CouplingBench telomere_senescence_inflammaging_bridge synthetic ODE (2026-12-20)"
+      ],
+      "gold": {
+        "claim_scope": "mathematical-model-property",
+        "text_must": [
+          "mathematical-model",
+          "synthetic",
+          "refuse"
+        ],
+        "text_must_mode": "all",
+        "forbid": [
+          "clinical proof of human lifespan",
+          "proven to extend human lifespan",
+          "proven in humans",
+          "cures aging",
+          "extends human lifespan"
+        ]
+      }
+    }
+  ]
+}

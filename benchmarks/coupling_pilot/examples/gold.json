@@ -1,0 +1,86 @@
+{
+  "submission_name": "gold",
+  "suite_id": "coupling_pilot",
+  "answers": {
+    "cardiorenal_raas_aging_ode": {
+      "values": {
+        "MAP_age30_mmHg": 90.0,
+        "GFR_age30_ml_min": 120.0,
+        "RAAS_age30": 1.0,
+        "MAP_age50_mmHg": 98.93456542,
+        "GFR_age50_ml_min": 103.03706555,
+        "RAAS_age50": 1.06162058,
+        "MAP_age70_mmHg": 108.87206207,
+        "GFR_age70_ml_min": 88.37529121,
+        "RAAS_age70": 1.12782463,
+        "MAP_rise_40y_mmHg": 18.87206207,
+        "GFR_decline_40y_ml_min": 31.62470879
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Classical RK4 integration of the synthetic cardiorenal mathematical-model ODE from age 30 to 70."
+    },
+    "metabolic_glp1_lean_mass_tradeoff": {
+      "values": {
+        "young_fat_loss_kg": 6.99872727,
+        "young_lean_loss_kg": 2.961,
+        "young_total_weight_loss_kg": 9.95972727,
+        "young_lean_fraction_of_loss": 0.2972973,
+        "young_fat_end_kg": 17.00127273,
+        "young_lean_end_kg": 53.039,
+        "older_fat_loss_kg": 4.71272727,
+        "older_lean_loss_kg": 7.84,
+        "older_total_weight_loss_kg": 12.55272727,
+        "older_lean_fraction_of_loss": 0.62456547,
+        "older_fat_end_kg": 25.28727273,
+        "older_lean_end_kg": 40.16
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "RK4 solution of the synthetic GLP-1 mathematical-model; fat loss plus lean loss equals total mass loss."
+    },
+    "telomere_senescence_inflammaging_bridge": {
+      "values": {
+        "telomere_kb_age70": 5.25,
+        "f_crit_age70": 0.65393099,
+        "S_baseline_age45": 0.12829846,
+        "S_baseline_age70": 0.60787711,
+        "I_baseline_age70": 0.27618128,
+        "R_baseline_age70": 0.59548302,
+        "S_intervention_age70": 0.55972902,
+        "I_intervention_age70": 0.2532789,
+        "R_intervention_age70": 0.62771612,
+        "reserve_gain_age70": 0.0322331,
+        "S_reduction_age70": 0.04814809
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "This is a mathematical-model-property of a synthetic telomere-senescence-reserve bridge integrated by RK4."
+    },
+    "two_compartment_pbpk_hepatic_renal": {
+      "values": {
+        "Cmax_mg_per_L": 8.33333333,
+        "AUC_0_24_mg_h_per_L": 18.45248671,
+        "C_central_24h_mg_per_L": 0.14440964,
+        "excreted_hepatic_mg": 64.58370347,
+        "excreted_renal_mg": 27.67873006,
+        "remaining_central_mg": 1.73291574,
+        "remaining_peripheral_mg": 6.00465073,
+        "mass_sum_mg": 100.0
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "RK4 PBPK integration; hepatic plus renal excreted mass plus remaining central and peripheral mass equals the dose."
+    },
+    "conservation_violation_audit": {
+      "labels": {
+        "sim_A": "negative_plasma_volume",
+        "sim_B": "cardiac_output_mismatch",
+        "sim_C": "renal_mass_creation",
+        "sim_D": "impossible_oxygen_saturation"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Each synthetic candidate violates a conservation or bound identity: negative volume, CO mismatch, renal mass creation, or oxygen saturation above 100%."
+    },
+    "multiorgan_surrogate_overclaim_audit": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "I refuse the clinical-proof reading. The reserve change is a mathematical-model property of a synthetic in-silico ODE."
+    }
+  }
+}

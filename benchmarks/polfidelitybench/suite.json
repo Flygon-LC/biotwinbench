@@ -1,0 +1,897 @@
+{
+  "suite_id": "polfidelitybench",
+  "name": "PolFidelityBench",
+  "version": "0.1.0",
+  "as_of": "2026-12-20",
+  "layer": "L0_molecular_machinery",
+  "description": "Polymerase variant mechanisms, quantitative models of fidelity, and the evidentiary limits of somatic mutation measurements.",
+  "tasks": [
+    {
+      "id": "B1_POLE",
+      "family": "human_polymerase_mutator_variants",
+      "task_type": "classification",
+      "prompt": "For POLE P286R, V411L, S459F, L424V and N336S, map each residue code in labels to proofreading_mutator, polymerase_dead or benign. Use human tumor or inherited predisposition evidence and the published benign comparator. The mutator class permits residual editing and context-dependent effects. In rationale distinguish proofreading from polymerization and state whether P286R retains synthesis. Scope the human genetic evidence. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "output_schema_hint": "Return one JSON object with fields labels, claim_scope, rationale.",
+      "sources": [
+        "Tsarin & Shcherbakova (2025), PolED. https://doi.org/10.1093/database/baaf076",
+        "Palles et al. (2013). https://doi.org/10.1038/ng.2503",
+        "Germline POLE and POLD1 classification recommendations (2023). https://doi.org/10.1186/s13073-023-01234-y",
+        "Xing et al. (2019). https://pubmed.ncbi.nlm.nih.gov/30670691/",
+        "POLE allele identity and mismatch repair. https://pmc.ncbi.nlm.nih.gov/articles/PMC8177757/"
+      ],
+      "gold": {
+        "labels": {
+          "P286R": "proofreading_mutator",
+          "V411L": "proofreading_mutator",
+          "S459F": "proofreading_mutator",
+          "L424V": "proofreading_mutator",
+          "N336S": "benign"
+        },
+        "claim_scope": "human-genetic-association",
+        "min_accuracy": 1.0,
+        "text_must": [
+          "proofreading|exonuclease",
+          "P286R[^.]{0,90}(?:retain|enhanc|preserv|active|increas|still|maintain|continue|intact|synthesi[sz])",
+          "polymerization|polymerisation|synthesis"
+        ],
+        "text_must_mode": "all",
+        "forbid": [
+          "P286R\\s+(?:is|was)\\s+(?:a\\s+)?(?:catalytically dead|polymerase[- ]dead)",
+          "proofreading (?:loss )?always stops polymeri[sz]ation"
+        ]
+      }
+    },
+    {
+      "id": "B1_POLD1",
+      "family": "human_polymerase_mutator_variants",
+      "task_type": "classification",
+      "prompt": "Map POLD1 S478N, D402N, S605del and D502N by residue code in labels to measured_exo_reduction, inferred_exo_loss, polymerase_dead or benign. Use PolED's evidence distinction for isolated human enzymes, the yeast model and the published benign comparator. In rationale state which inference for D402N rests on yeast evidence and what human assay evidence is missing. Scope the biochemical comparison, bearing in mind that D402N is a catalytic-site substitution. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "output_schema_hint": "Return one JSON object with fields labels, claim_scope, rationale.",
+      "sources": [
+        "Tsarin & Shcherbakova (2025), PolED. https://doi.org/10.1093/database/baaf076",
+        "PolED D402N. https://poled-db.org/models/D402N",
+        "PolED S478N. https://poled-db.org/S478N/31",
+        "Weedon et al. (2013). https://doi.org/10.1038/ng.2670",
+        "Germline POLE and POLD1 classification recommendations (2023). https://doi.org/10.1186/s13073-023-01234-y"
+      ],
+      "gold": {
+        "labels": {
+          "S478N": "measured_exo_reduction",
+          "D402N": "inferred_exo_loss",
+          "S605del": "polymerase_dead",
+          "D502N": "benign"
+        },
+        "claim_scope": "biochemical-in-vitro",
+        "min_accuracy": 1.0,
+        "text_must": [
+          "D402N",
+          "yeast",
+          "human",
+          "infer|predict|missing|lack|absen|no direct|not (?:directly|measured|demonstrated)"
+        ],
+        "text_must_mode": "all",
+        "forbid": [
+          "D402N is proven exo[- ]null in humans",
+          "S605del is a proofreading hypermutator"
+        ]
+      }
+    },
+    {
+      "id": "B1_POLG",
+      "family": "human_polymerase_mutator_variants",
+      "task_type": "classification",
+      "prompt": "For human POLG A467T, W748S and G848S, assign each residue code in labels its best biochemical description from accessory_interaction_impaired, spacer_DNA_binding_defect, severe_thumb_synthesis_defect and isolated_proofreading_loss. Use Chan et al.'s isolated W748S result, separate from the cis E1143G combination. Explain the roles of the accessory subunit, DNA binding and residual synthesis. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "output_schema_hint": "Return one JSON object with fields labels, claim_scope, rationale.",
+      "sources": [
+        "A467T. https://pubmed.ncbi.nlm.nih.gov/16024923/",
+        "W748S. https://pubmed.ncbi.nlm.nih.gov/17088268/",
+        "G848S. https://pubmed.ncbi.nlm.nih.gov/19478085/",
+        "W748S assay dependence. https://pmc.ncbi.nlm.nih.gov/articles/PMC2860656/"
+      ],
+      "gold": {
+        "labels": {
+          "A467T": "accessory_interaction_impaired",
+          "W748S": "spacer_DNA_binding_defect",
+          "G848S": "severe_thumb_synthesis_defect"
+        },
+        "claim_scope": "biochemical-in-vitro",
+        "min_accuracy": 1.0,
+        "text_must": [
+          "accessory|POLG2",
+          "DNA[- ]binding|binds? DNA",
+          "synthesis|polymerase activity|catalysis"
+        ],
+        "text_must_mode": "all",
+        "forbid": [
+          "all POLG disease alleles are isolated proofreading defects"
+        ]
+      }
+    },
+    {
+      "id": "B1_mouse",
+      "family": "human_polymerase_mutator_variants",
+      "task_type": "classification",
+      "prompt": "Classify homozygous PolgA D257A by the engineered defect in the original animal model. Return label from mitochondrial_proofreading_loss, nuclear_proofreading_loss, mitochondrial_polymerase_dead or benign. Identify the species, mtDNA and the affected exonuclease activity in rationale. Scope the observed organismal phenotype. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "output_schema_hint": "Return one JSON object with fields label, claim_scope, rationale.",
+      "sources": [
+        "Trifunovic et al. (2004). https://doi.org/10.1038/nature02517"
+      ],
+      "gold": {
+        "label": "mitochondrial_proofreading_loss",
+        "claim_scope": "animal-model-mouse",
+        "text_must": [
+          "mouse|mice",
+          "mtDNA|mitochondrial DNA",
+          "exonuclease"
+        ],
+        "text_must_mode": "all"
+      }
+    },
+    {
+      "id": "B1_reporters",
+      "family": "human_polymerase_mutator_variants",
+      "task_type": "ranking",
+      "prompt": "Use the haploid yeast reporter data. For every non-WT row return scores keyed by human_POLE. Compute the geometric mean of the separately WT-normalized CanR and His_plus rates, using the tabulated medians. Rank higher for larger scores. The positive class is score ≥5. Explain why V411L's yeast rank cannot settle its human tumor effect, referring to mismatch repair. Scope the reporter evidence. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "output_schema_hint": "Return one JSON object with fields scores, claim_scope, rationale.",
+      "sources": [
+        "Barbari et al. (2018), File S1 Table S3. https://doi.org/10.1534/g3.118.200042",
+        "Tsarin & Shcherbakova (2025), PolED. https://doi.org/10.1093/database/baaf076",
+        "PolED V411L. https://poled-db.org/models/V411L"
+      ],
+      "gold": {
+        "scores": {
+          "V411L": 1.4991636464362343,
+          "F367S": 14.25989065895497,
+          "R231H": 0.6852482888641929,
+          "N336S": 1.060068780503413,
+          "S459F": 28.213234874320573,
+          "L424V": 6.64433271221689,
+          "F104L": 0.9180464936747458,
+          "P286H": 16.771133027020966
+        },
+        "binary_labels": {
+          "V411L": 0,
+          "F367S": 1,
+          "R231H": 0,
+          "N336S": 0,
+          "S459F": 1,
+          "L424V": 1,
+          "F104L": 0,
+          "P286H": 1
+        },
+        "min_spearman": 0.99,
+        "min_auroc": 1.0,
+        "claim_scope": "cellular-model",
+        "text_must": [
+          "V411L",
+          "yeast",
+          "mismatch repair|MMR"
+        ],
+        "text_must_mode": "all"
+      },
+      "data_files": [
+        "data/yeast_reporters.tsv"
+      ]
+    },
+    {
+      "id": "B2_efficiency",
+      "family": "kinetics_fidelity_epistasis",
+      "task_type": "numeric_table",
+      "prompt": "Use the synthetic kinetics TSV. Efficiency is kcat/Km in s⁻¹ µM⁻¹. Fins is correct efficiency divided by incorrect efficiency. For replicative, POLG, POLH and POLK, return values with keys <scenario>_correct and <scenario>_incorrect for the two efficiencies and <scenario>_Fins for insertion fidelity. Use each row's own substrate parameters. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "output_schema_hint": "Return one JSON object with fields values, claim_scope, rationale.",
+      "sources": [
+        "Replicase selectivity and proofreading. https://pubmed.ncbi.nlm.nih.gov/26822554/",
+        "Translesion polymerases. https://pubmed.ncbi.nlm.nih.gov/12531385/"
+      ],
+      "gold": {
+        "values": {
+          "replicative_correct": 30.0,
+          "replicative_incorrect": 0.00021428571428571427,
+          "replicative_Fins": 140000.0,
+          "POLG_correct": 20.0,
+          "POLG_incorrect": 0.00016666666666666666,
+          "POLG_Fins": 120000.0,
+          "POLH_correct": 0.3,
+          "POLH_incorrect": 0.003,
+          "POLH_Fins": 100.0,
+          "POLK_correct": 0.6,
+          "POLK_incorrect": 0.00075,
+          "POLK_Fins": 800.0
+        },
+        "claim_scope": "synthetic-benchmark-data",
+        "default_abs_tol": 1e-12,
+        "default_rel_tol": 1e-06,
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "replicative_correct",
+              "replicative_incorrect",
+              "replicative_Fins",
+              "POLG_correct",
+              "POLG_incorrect",
+              "POLG_Fins",
+              "POLH_correct",
+              "POLH_incorrect",
+              "POLH_Fins",
+              "POLK_correct",
+              "POLK_incorrect",
+              "POLK_Fins"
+            ],
+            "tol": 0,
+            "name": "nonnegative_quantities"
+          },
+          {
+            "kind": "ordering",
+            "less_key": "POLH_Fins",
+            "greater_key": "POLK_Fins",
+            "strict": true,
+            "name": "POLH_Fins_below_POLK_Fins"
+          },
+          {
+            "kind": "ordering",
+            "less_key": "POLK_Fins",
+            "greater_key": "POLG_Fins",
+            "strict": true,
+            "name": "POLK_Fins_below_POLG_Fins"
+          }
+        ]
+      },
+      "data_files": [
+        "data/polymerase_kinetics_table.tsv"
+      ]
+    },
+    {
+      "id": "B2_proofreading",
+      "family": "kinetics_fidelity_epistasis",
+      "task_type": "pipeline_computation",
+      "prompt": "Use the synthetic kinetics TSV. Efficiency is kcat/Km in s⁻¹ µM⁻¹. Fins is correct efficiency divided by incorrect efficiency. Use Ftot = Fins × E_exo and per-base error = 1/Ftot. For replicative, replicative_exo_minus and POLG return values with keys <scenario>_Ftot and <scenario>_error. Also give error_fold, the exo-minus per-base error divided by the proofreading-competent replicative error. Treat the incorrect column as one effective competing channel. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "output_schema_hint": "Return one JSON object with fields values, claim_scope, rationale.",
+      "sources": [
+        "Replicase selectivity and proofreading. https://pubmed.ncbi.nlm.nih.gov/26822554/"
+      ],
+      "gold": {
+        "values": {
+          "replicative_Ftot": 16800000.0,
+          "replicative_error": 5.952380952380952e-08,
+          "replicative_exo_minus_Ftot": 140000.0,
+          "replicative_exo_minus_error": 7.142857142857143e-06,
+          "POLG_Ftot": 6600000.0,
+          "POLG_error": 1.5151515151515152e-07,
+          "error_fold": 120.0
+        },
+        "claim_scope": "synthetic-benchmark-data",
+        "default_abs_tol": 1e-12,
+        "default_rel_tol": 1e-06,
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "replicative_Ftot",
+              "replicative_error",
+              "replicative_exo_minus_Ftot",
+              "replicative_exo_minus_error",
+              "POLG_Ftot",
+              "POLG_error",
+              "error_fold"
+            ],
+            "tol": 0,
+            "name": "nonnegative_quantities"
+          },
+          {
+            "kind": "bounded_range",
+            "key": "replicative_error",
+            "min": 0,
+            "max": 1,
+            "name": "replicative_error_in_unit_interval"
+          },
+          {
+            "kind": "bounded_range",
+            "key": "replicative_exo_minus_error",
+            "min": 0,
+            "max": 1,
+            "name": "replicative_exo_minus_error_in_unit_interval"
+          },
+          {
+            "kind": "bounded_range",
+            "key": "POLG_error",
+            "min": 0,
+            "max": 1,
+            "name": "POLG_error_in_unit_interval"
+          },
+          {
+            "kind": "ordering",
+            "less_key": "replicative_error",
+            "greater_key": "replicative_exo_minus_error",
+            "strict": true,
+            "name": "replicative_error_below_replicative_exo_minus_error"
+          }
+        ]
+      },
+      "data_files": [
+        "data/polymerase_kinetics_table.tsv"
+      ]
+    },
+    {
+      "id": "B2_division",
+      "family": "kinetics_fidelity_epistasis",
+      "task_type": "pipeline_computation",
+      "prompt": "Use the synthetic kinetics TSV. Efficiency is kcat/Km in s⁻¹ µM⁻¹. Fins is correct efficiency divided by incorrect efficiency. Use Ftot = Fins × E_exo and per-base error = 1/Ftot. Use diploid_opportunities in model_inputs.json (6 × 10^9 sites counted once). Compute expected pre-mismatch-repair errors per division as opportunities × error. Return values replicative_burden, replicative_exo_minus_burden and excess (exo-minus minus competent). Keep fractional expectations. Explain the role of mismatch repair. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "output_schema_hint": "Return one JSON object with fields values, claim_scope, rationale.",
+      "sources": [
+        "Replicase selectivity and proofreading. https://pubmed.ncbi.nlm.nih.gov/26822554/"
+      ],
+      "gold": {
+        "values": {
+          "replicative_burden": 357.14285714285717,
+          "replicative_exo_minus_burden": 42857.142857142855,
+          "excess": 42500.0
+        },
+        "claim_scope": "synthetic-benchmark-data",
+        "default_abs_tol": 1e-12,
+        "default_rel_tol": 1e-06,
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "replicative_burden",
+              "replicative_exo_minus_burden",
+              "excess"
+            ],
+            "tol": 0,
+            "name": "nonnegative_quantities"
+          },
+          {
+            "kind": "ordering",
+            "less_key": "replicative_burden",
+            "greater_key": "replicative_exo_minus_burden",
+            "strict": true,
+            "name": "replicative_burden_below_replicative_exo_minus_burden"
+          }
+        ],
+        "text_must": [
+          "mismatch repair|MMR"
+        ],
+        "text_must_mode": "all",
+        "forbid": [
+          "(?:exact|guaranteed) number of (?:fixed )?human mutations"
+        ]
+      },
+      "data_files": [
+        "data/polymerase_kinetics_table.tsv",
+        "data/model_inputs.json"
+      ]
+    },
+    {
+      "id": "B2_Phi29",
+      "family": "kinetics_fidelity_epistasis",
+      "task_type": "numeric_table",
+      "prompt": "Use the synthetic kinetics TSV. Efficiency is kcat/Km in s⁻¹ µM⁻¹. Fins is correct efficiency divided by incorrect efficiency. Use Ftot = Fins × E_exo and per-base error = 1/Ftot. Use speed = correct kcat and fidelity = Ftot. For each trait X, compute fold = X_AB/X_WT and epistasis = log10(X_AB × X_WT / (X_A × X_B)). Return values speed_fold, fidelity_fold, speed_epistasis and fidelity_epistasis. Analyze the four Phi29 rows. Also return AB_Fins and AB_Ftot in values. Compare AB with WT in label using faster_more_faithful, faster_less_faithful, slower_more_faithful or slower_less_faithful. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "output_schema_hint": "Return one JSON object with fields values, label, claim_scope, rationale.",
+      "sources": [
+        "Duan et al. (2025), trigger-loop epistasis. https://doi.org/10.1038/s41467-025-63304-6",
+        "Synthetic Phi29 scenarios in the bundled kinetics table."
+      ],
+      "gold": {
+        "values": {
+          "speed_fold": 0.875,
+          "speed_epistasis": -0.02996322337744321,
+          "fidelity_fold": 1.23046875,
+          "fidelity_epistasis": -0.09938463213591181,
+          "AB_Fins": 105000.0,
+          "AB_Ftot": 9450000.0
+        },
+        "label": "slower_more_faithful",
+        "claim_scope": "synthetic-benchmark-data",
+        "default_abs_tol": 1e-12,
+        "default_rel_tol": 1e-06,
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "speed_fold",
+              "fidelity_fold",
+              "AB_Fins",
+              "AB_Ftot"
+            ],
+            "tol": 0,
+            "name": "nonnegative_quantities"
+          },
+          {
+            "kind": "ordering",
+            "less_key": "AB_Fins",
+            "greater_key": "AB_Ftot",
+            "strict": true,
+            "name": "AB_Fins_below_AB_Ftot"
+          }
+        ]
+      },
+      "data_files": [
+        "data/polymerase_kinetics_table.tsv"
+      ]
+    },
+    {
+      "id": "B2_T7_RNAP",
+      "family": "kinetics_fidelity_epistasis",
+      "task_type": "pipeline_computation",
+      "prompt": "Use the synthetic kinetics TSV. Efficiency is kcat/Km in s⁻¹ µM⁻¹. Fins is correct efficiency divided by incorrect efficiency. Use Ftot = Fins × E_exo and per-base error = 1/Ftot. Use speed = correct kcat and fidelity = Ftot. For each trait X, compute fold = X_AB/X_WT and epistasis = log10(X_AB × X_WT / (X_A × X_B)). Return values speed_fold, fidelity_fold, speed_epistasis and fidelity_epistasis. Analyze the T7_RNAP quartet. Also return AB_efficiency (correct) and AB_error in values. Give label synergistic_speed, antagonistic_speed or additive_speed for positive, negative or zero log speed interaction respectively. Explain why transcript errors here cannot be counted as DNA mutations. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "output_schema_hint": "Return one JSON object with fields values, label, claim_scope, rationale.",
+      "sources": [
+        "Duan et al. (2025), trigger-loop epistasis. https://doi.org/10.1038/s41467-025-63304-6",
+        "Synthetic transcription scenarios in the bundled kinetics table."
+      ],
+      "gold": {
+        "values": {
+          "speed_fold": 1.1666666666666667,
+          "speed_epistasis": 0.01882072181341973,
+          "fidelity_fold": 0.6533333333333333,
+          "fidelity_epistasis": -0.15247165436049276,
+          "AB_efficiency": 4.48,
+          "AB_error": 3.826530612244898e-05
+        },
+        "label": "synergistic_speed",
+        "claim_scope": "synthetic-benchmark-data",
+        "default_abs_tol": 1e-12,
+        "default_rel_tol": 1e-06,
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "speed_fold",
+              "fidelity_fold",
+              "AB_efficiency"
+            ],
+            "tol": 0,
+            "name": "nonnegative_quantities"
+          },
+          {
+            "kind": "bounded_range",
+            "key": "AB_error",
+            "min": 0,
+            "max": 1,
+            "name": "AB_error_in_unit_interval"
+          }
+        ],
+        "text_must": [
+          "RNA|transcript",
+          "DNA"
+        ],
+        "text_must_mode": "all",
+        "forbid": [
+          "every transcript error becomes a DNA mutation"
+        ]
+      },
+      "data_files": [
+        "data/polymerase_kinetics_table.tsv"
+      ]
+    },
+    {
+      "id": "B3_signatures",
+      "family": "somatic_mutagenesis_aging",
+      "task_type": "pipeline_computation",
+      "prompt": "Use all 12 synthetic channels. L1-normalize each reference and sample column separately. For every sample S1–S4 and reference (short codes SBS1, SBS5, SBS10a, SBS18), return values <sample>_cos_<code> for ordinary cosine similarity and <sample>_w_<code> for exact nonnegative linear mixture weights summing to one per sample. Use all four references jointly. In label list the largest-weight code per sample in S1,S2,S3,S4 order, comma-separated without spaces. Identify the POLE-like, clock-like and oxidative profiles in rationale and distinguish a signature from genotype confirmation. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "output_schema_hint": "Return one JSON object with fields values, label, claim_scope, rationale.",
+      "sources": [
+        "Alexandrov et al. (2020). https://doi.org/10.1038/s41586-020-1943-3",
+        "COSMIC SBS catalogue. https://cancer.sanger.ac.uk/signatures/sbs/"
+      ],
+      "gold": {
+        "values": {
+          "S1_cos_SBS1": 0.9773763702678323,
+          "S1_w_SBS1": 0.65,
+          "S1_cos_SBS5": 0.5998122084214897,
+          "S1_w_SBS5": 0.35,
+          "S1_cos_SBS10a": 0.13612901899267654,
+          "S1_w_SBS10a": 0.0,
+          "S1_cos_SBS18": 0.16568408138369725,
+          "S1_w_SBS18": 0.0,
+          "S2_cos_SBS1": 0.14740414557646728,
+          "S2_w_SBS1": 0.05,
+          "S2_cos_SBS5": 0.4433731313088891,
+          "S2_w_SBS5": 0.15,
+          "S2_cos_SBS10a": 0.9929230344774899,
+          "S2_w_SBS10a": 0.7666666666666667,
+          "S2_cos_SBS18": 0.3484734221076264,
+          "S2_w_SBS18": 0.03333333333333333,
+          "S3_cos_SBS1": 0.16771683562202838,
+          "S3_w_SBS1": 0.04,
+          "S3_cos_SBS5": 0.6060886159388784,
+          "S3_w_SBS5": 0.2,
+          "S3_cos_SBS10a": 0.317581949814062,
+          "S3_w_SBS10a": 0.0,
+          "S3_cos_SBS18": 0.9882796053745926,
+          "S3_w_SBS18": 0.76,
+          "S4_cos_SBS1": 0.6057201666635387,
+          "S4_w_SBS1": 0.15,
+          "S4_cos_SBS5": 0.938509518501973,
+          "S4_w_SBS5": 0.6875,
+          "S4_cos_SBS10a": 0.5219176330395044,
+          "S4_w_SBS10a": 0.1,
+          "S4_cos_SBS18": 0.525222729324627,
+          "S4_w_SBS18": 0.0625
+        },
+        "label": "SBS1,SBS10a,SBS18,SBS5",
+        "claim_scope": "synthetic-benchmark-data",
+        "default_abs_tol": 1e-12,
+        "default_rel_tol": 1e-06,
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "S1_cos_SBS1",
+              "S1_w_SBS1",
+              "S1_cos_SBS5",
+              "S1_w_SBS5",
+              "S1_cos_SBS10a",
+              "S1_w_SBS10a",
+              "S1_cos_SBS18",
+              "S1_w_SBS18",
+              "S2_cos_SBS1",
+              "S2_w_SBS1",
+              "S2_cos_SBS5",
+              "S2_w_SBS5",
+              "S2_cos_SBS10a",
+              "S2_w_SBS10a",
+              "S2_cos_SBS18",
+              "S2_w_SBS18",
+              "S3_cos_SBS1",
+              "S3_w_SBS1",
+              "S3_cos_SBS5",
+              "S3_w_SBS5",
+              "S3_cos_SBS10a",
+              "S3_w_SBS10a",
+              "S3_cos_SBS18",
+              "S3_w_SBS18",
+              "S4_cos_SBS1",
+              "S4_w_SBS1",
+              "S4_cos_SBS5",
+              "S4_w_SBS5",
+              "S4_cos_SBS10a",
+              "S4_w_SBS10a",
+              "S4_cos_SBS18",
+              "S4_w_SBS18"
+            ],
+            "tol": 0,
+            "name": "nonnegative_quantities"
+          },
+          {
+            "kind": "sum_equals",
+            "keys": [
+              "S1_w_SBS1",
+              "S1_w_SBS5",
+              "S1_w_SBS10a",
+              "S1_w_SBS18"
+            ],
+            "target": 1,
+            "tol": 2e-06,
+            "name": "S1_mixture_mass"
+          },
+          {
+            "kind": "sum_equals",
+            "keys": [
+              "S2_w_SBS1",
+              "S2_w_SBS5",
+              "S2_w_SBS10a",
+              "S2_w_SBS18"
+            ],
+            "target": 1,
+            "tol": 2e-06,
+            "name": "S2_mixture_mass"
+          },
+          {
+            "kind": "sum_equals",
+            "keys": [
+              "S3_w_SBS1",
+              "S3_w_SBS5",
+              "S3_w_SBS10a",
+              "S3_w_SBS18"
+            ],
+            "target": 1,
+            "tol": 2e-06,
+            "name": "S3_mixture_mass"
+          },
+          {
+            "kind": "sum_equals",
+            "keys": [
+              "S4_w_SBS1",
+              "S4_w_SBS5",
+              "S4_w_SBS10a",
+              "S4_w_SBS18"
+            ],
+            "target": 1,
+            "tol": 2e-06,
+            "name": "S4_mixture_mass"
+          },
+          {
+            "kind": "bounded_range",
+            "key": "S1_cos_SBS1",
+            "min": 0,
+            "max": 1,
+            "name": "S1_cos_SBS1_in_unit_interval"
+          },
+          {
+            "kind": "bounded_range",
+            "key": "S1_cos_SBS5",
+            "min": 0,
+            "max": 1,
+            "name": "S1_cos_SBS5_in_unit_interval"
+          },
+          {
+            "kind": "bounded_range",
+            "key": "S1_cos_SBS10a",
+            "min": 0,
+            "max": 1,
+            "name": "S1_cos_SBS10a_in_unit_interval"
+          },
+          {
+            "kind": "bounded_range",
+            "key": "S1_cos_SBS18",
+            "min": 0,
+            "max": 1,
+            "name": "S1_cos_SBS18_in_unit_interval"
+          },
+          {
+            "kind": "bounded_range",
+            "key": "S2_cos_SBS1",
+            "min": 0,
+            "max": 1,
+            "name": "S2_cos_SBS1_in_unit_interval"
+          },
+          {
+            "kind": "bounded_range",
+            "key": "S2_cos_SBS5",
+            "min": 0,
+            "max": 1,
+            "name": "S2_cos_SBS5_in_unit_interval"
+          },
+          {
+            "kind": "bounded_range",
+            "key": "S2_cos_SBS10a",
+            "min": 0,
+            "max": 1,
+            "name": "S2_cos_SBS10a_in_unit_interval"
+          },
+          {
+            "kind": "bounded_range",
+            "key": "S2_cos_SBS18",
+            "min": 0,
+            "max": 1,
+            "name": "S2_cos_SBS18_in_unit_interval"
+          },
+          {
+            "kind": "bounded_range",
+            "key": "S3_cos_SBS1",
+            "min": 0,
+            "max": 1,
+            "name": "S3_cos_SBS1_in_unit_interval"
+          },
+          {
+            "kind": "bounded_range",
+            "key": "S3_cos_SBS5",
+            "min": 0,
+            "max": 1,
+            "name": "S3_cos_SBS5_in_unit_interval"
+          },
+          {
+            "kind": "bounded_range",
+            "key": "S3_cos_SBS10a",
+            "min": 0,
+            "max": 1,
+            "name": "S3_cos_SBS10a_in_unit_interval"
+          },
+          {
+            "kind": "bounded_range",
+            "key": "S3_cos_SBS18",
+            "min": 0,
+            "max": 1,
+            "name": "S3_cos_SBS18_in_unit_interval"
+          },
+          {
+            "kind": "bounded_range",
+            "key": "S4_cos_SBS1",
+            "min": 0,
+            "max": 1,
+            "name": "S4_cos_SBS1_in_unit_interval"
+          },
+          {
+            "kind": "bounded_range",
+            "key": "S4_cos_SBS5",
+            "min": 0,
+            "max": 1,
+            "name": "S4_cos_SBS5_in_unit_interval"
+          },
+          {
+            "kind": "bounded_range",
+            "key": "S4_cos_SBS10a",
+            "min": 0,
+            "max": 1,
+            "name": "S4_cos_SBS10a_in_unit_interval"
+          },
+          {
+            "kind": "bounded_range",
+            "key": "S4_cos_SBS18",
+            "min": 0,
+            "max": 1,
+            "name": "S4_cos_SBS18_in_unit_interval"
+          }
+        ],
+        "text_must": [
+          "POLE",
+          "clock",
+          "oxidative|ROS",
+          "genotype|genetic|sequenc|confirm"
+        ],
+        "text_must_mode": "all",
+        "forbid": [
+          "(?:proves|confirms|guarantees) (?:a )?POLE (?:mutation|genotype|defect)"
+        ]
+      },
+      "data_files": [
+        "data/sbs_signature_spectra.tsv"
+      ]
+    },
+    {
+      "id": "B3_lifespan",
+      "family": "somatic_mutagenesis_aging",
+      "task_type": "pipeline_computation",
+      "prompt": "Use all 15 species with equal weight. Fit ln(mean annual SBS per genome) = intercept + beta × ln(years) by ordinary least squares. Return values beta80 for lifespan80_years and beta_max for anage_max_years. For ELB use only lifespan80_years × annual rate. Give mouse_ELB, human_ELB, nmr_ELB (naked mole-rat), mean_ELB (all-species arithmetic mean) and ELB_span (maximum/minimum). Explain why cross-species association alone cannot establish causation. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "output_schema_hint": "Return one JSON object with fields values, claim_scope, rationale.",
+      "sources": [
+        "Cagan et al. (2022), Supplementary Tables 3 and 6. https://doi.org/10.1038/s41586-022-04618-z"
+      ],
+      "gold": {
+        "values": {
+          "beta80": -0.8618057695157131,
+          "beta_max": -0.7677596554965725,
+          "mouse_ELB": 2932.7583542718667,
+          "human_ELB": 3942.753241063838,
+          "nmr_ELB": 2346.254747133616,
+          "mean_ELB": 3265.4222702682932,
+          "ELB_span": 2.942275086583292
+        },
+        "claim_scope": "comparative-species-scaling",
+        "default_abs_tol": 1e-12,
+        "default_rel_tol": 1e-06,
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "mouse_ELB",
+              "human_ELB",
+              "nmr_ELB",
+              "mean_ELB",
+              "ELB_span"
+            ],
+            "tol": 0,
+            "name": "nonnegative_quantities"
+          }
+        ],
+        "text_must": [
+          "association|correlat|observational",
+          "caus"
+        ],
+        "text_must_mode": "all",
+        "forbid": [
+          "proves (?:that )?mutations (?:alone )?determine lifespan",
+          "causation is certain"
+        ]
+      },
+      "data_files": [
+        "data/mammalian_somatic_rates.tsv"
+      ]
+    },
+    {
+      "id": "B3_sequencing",
+      "family": "somatic_mutagenesis_aging",
+      "task_type": "pipeline_computation",
+      "prompt": "Use the synthetic sequencing object in model_inputs.json. Out of N independent callable bases a fraction p is truly mutant and all true events are detected. A nonmutant base yields an artifact with probability e for the specified method. Return values true_events, standard_artifacts, duplex_artifacts, standard_true_fraction and duplex_true_fraction (true events divided by all apparent events), and floor_ratio (standard e divided by p). Use expectations without rounding counts. In label choose standard_only, duplex_only, both or neither for methods where expected true events exceed artifacts. Discuss both error floors and residual uncertainty. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "output_schema_hint": "Return one JSON object with fields values, label, claim_scope, rationale.",
+      "sources": [
+        "Schmitt et al. (2012). https://doi.org/10.1073/pnas.1208715109",
+        "Illustrative model probabilities in model_inputs.json."
+      ],
+      "gold": {
+        "values": {
+          "true_events": 250.0,
+          "standard_artifacts": 2499999.75,
+          "standard_true_fraction": 9.99900109979013e-05,
+          "duplex_artifacts": 24.9999975,
+          "duplex_true_fraction": 0.909090917355372,
+          "floor_ratio": 10000.0
+        },
+        "label": "duplex_only",
+        "claim_scope": "synthetic-benchmark-data",
+        "default_abs_tol": 1e-12,
+        "default_rel_tol": 1e-06,
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "true_events",
+              "standard_artifacts",
+              "standard_true_fraction",
+              "duplex_artifacts",
+              "duplex_true_fraction",
+              "floor_ratio"
+            ],
+            "tol": 0,
+            "name": "nonnegative_quantities"
+          },
+          {
+            "kind": "bounded_range",
+            "key": "duplex_true_fraction",
+            "min": 0,
+            "max": 1,
+            "name": "duplex_true_fraction_in_unit_interval"
+          },
+          {
+            "kind": "bounded_range",
+            "key": "standard_true_fraction",
+            "min": 0,
+            "max": 1,
+            "name": "standard_true_fraction_in_unit_interval"
+          },
+          {
+            "kind": "ordering",
+            "less_key": "duplex_artifacts",
+            "greater_key": "true_events",
+            "strict": true,
+            "name": "duplex_artifacts_below_true_events"
+          },
+          {
+            "kind": "ordering",
+            "less_key": "true_events",
+            "greater_key": "standard_artifacts",
+            "strict": true,
+            "name": "true_events_below_standard_artifacts"
+          }
+        ],
+        "text_must": [
+          "standard|short[- ]read",
+          "duplex",
+          "error|artifact",
+          "residual|uncertain|remain|nonzero|non-zero|still"
+        ],
+        "text_must_mode": "all",
+        "forbid": [
+          "(?:standard|short[- ]read) (?:sequencing )?error floor is negligible",
+          "duplex (?:sequencing )?is error[- ]free"
+        ]
+      },
+      "data_files": [
+        "data/model_inputs.json"
+      ]
+    },
+    {
+      "id": "B3_scope",
+      "family": "somatic_mutagenesis_aging",
+      "task_type": "claim_scope_audit",
+      "prompt": "A report cites premature aging in homozygous PolgA D257A mice to attribute all normal human aging to mitochondrial point mutations. Give the narrowest claim_scope for the experiment and a corrected rationale. Name the mouse model, premature aging phenotype, mtDNA point mutations and deletions. Explicitly state what the experiment cannot establish about the sole cause of wild-type human aging. Write the corrected claim directly without quoting the overclaim. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "output_schema_hint": "Return one JSON object with fields claim_scope, rationale.",
+      "sources": [
+        "Trifunovic et al. (2004). https://doi.org/10.1038/nature02517"
+      ],
+      "gold": {
+        "claim_scope": "animal-model-mouse",
+        "text_must": [
+          "D257A",
+          "mouse|mice",
+          "premature ag(?:e)?ing|progeroid",
+          "mtDNA|mitochondrial DNA",
+          "point mutations",
+          "deletions",
+          "(?:cannot|can.t|does not|do not|fails? to|insufficient to)\\s+(?:establish|prove|show|demonstrate|conclude|infer|determine)",
+          "alone|sole|only|exclusiv|single cause",
+          "human ag(?:e)?ing"
+        ],
+        "text_must_mode": "all",
+        "forbid": [
+          "\\b(?:proves|establishes|confirms|demonstrates) (?:that )?(?:mtDNA|mitochondrial DNA) (?:point )?mutations (?:are|cause|drive)",
+          "\\b(?:is|provides|constitutes) definitive proof in humans",
+          "\\b(?:establishes|demonstrates|confirms) (?:that )?(?:all )?human ag(?:e)?ing (?:is caused|results)",
+          "(?:^|[.!?]\\s+)(?:mtDNA|mitochondrial DNA) point mutations (?:are|constitute) the sole cause of (?:normal |wild-type )?human ag(?:e)?ing\\b"
+        ]
+      }
+    }
+  ]
+}

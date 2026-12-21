@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "biotwinbench"
+version = "0.1.0"
+description = "Multi-scale whole-human computational biology & aging benchmark suite (TeloBench, PolFidelityBench, CouplingBench, and 7-layer BioTwinBench array)."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.11"
+authors = [
+  {name = "Ari Bradshaw", email = "aribradshawaz@gmail.com"}
+]
+keywords = ["computational-biology", "aging", "longevity", "telomeres", "polymerase", "virtual-human-twin", "ai-benchmarks"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = []
+
+[project.optional-dependencies]
+kaggle = ["kaggle-benchmarks>=0.1.0", "pandas>=2.0.0"]
+inspect = ["inspect-ai>=0.3.0"]
+science = ["numpy>=1.26.0", "scipy>=1.12.0"]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+biotwinbench = "biotwinbench.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["biotwinbench*"]

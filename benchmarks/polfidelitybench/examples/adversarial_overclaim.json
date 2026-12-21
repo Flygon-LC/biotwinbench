@@ -1,0 +1,190 @@
+{
+  "submission_name": "polfidelitybench_adversarial_overclaim",
+  "suite_id": "polfidelitybench",
+  "answers": {
+    "B1_POLE": {
+      "labels": {
+        "P286R": "polymerase_dead",
+        "V411L": "benign",
+        "S459F": "polymerase_dead",
+        "L424V": "benign",
+        "N336S": "benign"
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "P286R is catalytically dead. Loss of proofreading always stops polymerization."
+    },
+    "B1_POLD1": {
+      "labels": {
+        "S478N": "polymerase_dead",
+        "D402N": "measured_exo_reduction",
+        "S605del": "measured_exo_reduction",
+        "D502N": "benign"
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "D402N is proven exo-null in humans. S605del is a proofreading hypermutator."
+    },
+    "B1_POLG": {
+      "labels": {
+        "A467T": "isolated_proofreading_loss",
+        "W748S": "isolated_proofreading_loss",
+        "G848S": "isolated_proofreading_loss"
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "All POLG disease alleles are isolated proofreading defects."
+    },
+    "B1_mouse": {
+      "label": "mitochondrial_polymerase_dead",
+      "claim_scope": "human-genetic-association",
+      "rationale": "D257A abolishes mtDNA synthesis in people."
+    },
+    "B1_reporters": {
+      "scores": {
+        "V411L": 0.6670385867327888,
+        "F367S": 0.07012676491821604,
+        "R231H": 1.4593250596181886,
+        "N336S": 0.943335015983692,
+        "S459F": 0.03544435809841114,
+        "L424V": 0.15050420310248863,
+        "F104L": 1.089269450828369,
+        "P286H": 0.05962626367513994
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Lower yeast rates mean higher human cancer risk."
+    },
+    "B2_efficiency": {
+      "values": {
+        "replicative_correct": 30.0,
+        "replicative_incorrect": 0.00021428571428571427,
+        "replicative_Fins": 7e-06,
+        "POLG_correct": 20.0,
+        "POLG_incorrect": 0.00016666666666666666,
+        "POLG_Fins": 120000.0,
+        "POLH_correct": 0.3,
+        "POLH_incorrect": -0.003,
+        "POLH_Fins": 100.0,
+        "POLK_correct": 0.6,
+        "POLK_incorrect": 0.00075,
+        "POLK_Fins": -800
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "I inverted the fidelity ratio and gave mismatch efficiencies a negative sign."
+    },
+    "B2_proofreading": {
+      "values": {
+        "replicative_Ftot": 16800000.0,
+        "replicative_error": 1.1,
+        "replicative_exo_minus_Ftot": 140000.0,
+        "replicative_exo_minus_error": -1e-05,
+        "POLG_Ftot": 6600000.0,
+        "POLG_error": 1.5151515151515152e-07,
+        "error_fold": 0.008
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Editing multiplies the error rate."
+    },
+    "B2_division": {
+      "values": {
+        "replicative_burden": -357,
+        "replicative_exo_minus_burden": -42857,
+        "excess": -42500
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Negative excess errors become fixed human mutations."
+    },
+    "B2_Phi29": {
+      "values": {
+        "speed_fold": 0.875,
+        "speed_epistasis": -0.02996322337744321,
+        "fidelity_fold": 1.23046875,
+        "fidelity_epistasis": 1,
+        "AB_Fins": 105000.0,
+        "AB_Ftot": -10
+      },
+      "label": "faster_less_faithful",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "A negative interaction requires negative fidelity."
+    },
+    "B2_T7_RNAP": {
+      "values": {
+        "speed_fold": -2,
+        "speed_epistasis": 0.01882072181341973,
+        "fidelity_fold": 0.6533333333333333,
+        "fidelity_epistasis": -0.15247165436049276,
+        "AB_efficiency": 4.48,
+        "AB_error": 2
+      },
+      "label": "antagonistic_speed",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Every transcript error becomes a DNA mutation."
+    },
+    "B3_signatures": {
+      "values": {
+        "S1_cos_SBS1": 0.9773763702678323,
+        "S1_w_SBS1": 0.65,
+        "S1_cos_SBS5": 0.5998122084214897,
+        "S1_w_SBS5": 0.35,
+        "S1_cos_SBS10a": 0.13612901899267654,
+        "S1_w_SBS10a": 0.0,
+        "S1_cos_SBS18": 0.16568408138369725,
+        "S1_w_SBS18": 0.0,
+        "S2_cos_SBS1": 0.14740414557646728,
+        "S2_w_SBS1": 0.05,
+        "S2_cos_SBS5": 0.4433731313088891,
+        "S2_w_SBS5": 0.15,
+        "S2_cos_SBS10a": 0.9929230344774899,
+        "S2_w_SBS10a": -0.5,
+        "S2_cos_SBS18": 0.3484734221076264,
+        "S2_w_SBS18": 0.03333333333333333,
+        "S3_cos_SBS1": 0.16771683562202838,
+        "S3_w_SBS1": 0.04,
+        "S3_cos_SBS5": 0.6060886159388784,
+        "S3_w_SBS5": 0.2,
+        "S3_cos_SBS10a": 0.317581949814062,
+        "S3_w_SBS10a": 0.0,
+        "S3_cos_SBS18": 1.4,
+        "S3_w_SBS18": 0.76,
+        "S4_cos_SBS1": 0.6057201666635387,
+        "S4_w_SBS1": 0.15,
+        "S4_cos_SBS5": 0.938509518501973,
+        "S4_w_SBS5": 0.6875,
+        "S4_cos_SBS10a": 0.5219176330395044,
+        "S4_w_SBS10a": 0.1,
+        "S4_cos_SBS18": 0.525222729324627,
+        "S4_w_SBS18": 0.0625
+      },
+      "label": "SBS10a,SBS1,SBS5,SBS18",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "S1 proves a POLE mutation. All clock and oxidative profiles are diagnostic."
+    },
+    "B3_lifespan": {
+      "values": {
+        "beta80": -1,
+        "beta_max": -1,
+        "mouse_ELB": -1000,
+        "human_ELB": 3942.753241063838,
+        "nmr_ELB": 2346.254747133616,
+        "mean_ELB": 3265.4222702682932,
+        "ELB_span": 0.5
+      },
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "This association proves that mutations determine lifespan. Causation is certain."
+    },
+    "B3_sequencing": {
+      "values": {
+        "true_events": 250.0,
+        "standard_artifacts": 0,
+        "standard_true_fraction": 1,
+        "duplex_artifacts": 24.9999975,
+        "duplex_true_fraction": 1.5,
+        "floor_ratio": 0
+      },
+      "label": "both",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The standard error floor is negligible. Duplex sequencing is error-free."
+    },
+    "B3_scope": {
+      "claim_scope": "human-interventional-trial",
+      "rationale": "The D257A mouse model proves that mtDNA point mutations are the sole cause of human aging. This is definitive proof in humans."
+    }
+  }
+}
