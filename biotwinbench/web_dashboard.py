@@ -290,8 +290,8 @@ def build_t3_inline_leaderboard_html(leaderboard: dict[str, Any]) -> str:
     gap = 14
     chart_top = 12
     chart_height = chart_top + len(entries) * (bar_h + gap) + 28
-    label_w = 185
-    max_bar_w = 390
+    label_w = 225
+    max_bar_w = 345
 
     for idx, e in enumerate(entries):
         y = chart_top + idx * (bar_h + gap)
