@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .adapters.inspect_adapter import export_inspect_suite
 from .adapters.kaggle_adapter import export_kaggle_benchmark_script
+from .auditor import audit_all_suites
 from .blind_eval import aggregate_leaderboard, export_blind_packets, render_leaderboard_markdown
 from .grader import grade_submission
 from .loader import discover_suites, load_json, load_registry, load_suite
@@ -135,6 +136,60 @@ def cmd_leaderboard(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_audit(args: argparse.Namespace) -> int:
+    rep = audit_all_suites()
+    if args.json:
+        print(json.dumps(rep, indent=2))
+    else:
+        print(
+            f"Audited {rep['suites_audited']} suite(s): "
+            f"high={rep['total_high_findings']}, medium={rep['total_medium_findings']}"
+        )
+        for s in rep["reports"]:
+            print(f"  [{s['suite_id']}] tasks={s['task_count']} naive={s['naive_pass']}/{s['task_count']} ({s['naive_mean_score']:.3f})")
+            for f in s["findings"]:
+                print(f"    - [{f['severity'].upper()}] {f['task_id']}: {f['issue']}")
+    return 1 if rep["total_high_findings"] > 0 else 0
+
+
+def cmd_simulate(args: argparse.Namespace) -> int:
+    if args.engine == "telomere":
+        from .simulators import telomere_engine as eng
+
+        if args.list_protocols:
+            print(json.dumps({"engine": "telomere", "protocols": eng.list_builtin_protocols()}, indent=2))
+            return 0
+        proto = eng.get_builtin_protocol(args.protocol) if hasattr(eng, "get_builtin_protocol") else args.protocol
+        out = eng.run_telomere_experiment(proto, seed=args.seed)
+    elif args.engine == "polymerase":
+        from .simulators import polymerase_engine as eng
+
+        if args.list_protocols:
+            print(json.dumps({"engine": "polymerase", "protocols": eng.list_builtin_protocols()}, indent=2))
+            return 0
+        proto = eng.get_builtin_protocol(args.protocol) if hasattr(eng, "get_builtin_protocol") else args.protocol
+        out = eng.run_polymerase_experiment(proto, seed=args.seed)
+    else:
+        from .simulators import coupled_aging_engine as ceng
+
+        builtins = {
+            "baseline_untreated": ceng.CoupledAgingRegimen("baseline_untreated", shock_kb=1.60),
+            "clamped_stc_trap": ceng.CoupledAgingRegimen("clamped_stc_trap", 0.70, 1, 1.0, 0.16, 0.50, 1, 1.60),
+            "pareto_optimum": None,
+        }
+        if args.list_protocols:
+            print(json.dumps({"engine": "coupled", "protocols": list(builtins.keys())}, indent=2))
+            return 0
+        if args.protocol == "pareto_optimum":
+            out = ceng.optimize_coupled_regimen()
+        elif args.protocol in builtins and builtins[args.protocol] is not None:
+            out = ceng.evaluate_coupled_regimen(builtins[args.protocol])
+        else:
+            raise ValueError(f"Unknown coupled protocol {args.protocol!r}; available: {list(builtins.keys())}")
+    print(json.dumps(out, indent=2))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="biotwinbench", description="BioTwinBench multi-scale computational biology benchmark CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -170,6 +225,17 @@ def main(argv: list[str] | None = None) -> int:
     p_lb.add_argument("--json-out", default="evals/leaderboard.json", help="Output JSON leaderboard path")
     p_lb.add_argument("--md-out", default="evals/LEADERBOARD.md", help="Output Markdown leaderboard path")
     p_lb.set_defaults(func=cmd_leaderboard)
+
+    p_aud = sub.add_parser("audit", help="Run automated difficulty, leakage, and trivial-heuristic resistance audit")
+    p_aud.add_argument("--json", action="store_true", help="Emit JSON audit report")
+    p_aud.set_defaults(func=cmd_audit)
+
+    p_sim = sub.add_parser("simulate", help="Run full-lifecycle telomere, polymerase, or coupled in-silico perturbation protocols")
+    p_sim.add_argument("--engine", choices=["telomere", "polymerase", "coupled"], required=True, help="Biophysical simulation engine")
+    p_sim.add_argument("--list-protocols", action="store_true", help="List built-in classic & novel-theory protocols")
+    p_sim.add_argument("--protocol", default="wildtype_aging", help="Protocol name to run")
+    p_sim.add_argument("--seed", type=int, default=42, help="Deterministic RNG seed")
+    p_sim.set_defaults(func=cmd_simulate)
 
     args = parser.parse_args(argv)
     return int(args.func(args))

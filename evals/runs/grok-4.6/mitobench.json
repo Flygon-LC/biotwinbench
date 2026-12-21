@@ -1,5 +1,5 @@
 {
-  "submission_name": "Grok 4.6 (blind)",
+  "submission_name": "grok-4.6-v0.2",
   "suite_id": "mitobench",
   "answers": {
     "mito_m1_oxphos_stoichiometry": {
@@ -84,6 +84,31 @@
     "mito_m4_nad_precursor_overclaim_audit": {
       "claim_scope": "predictive-not-surrogate",
       "rationale": "A circulating NAD+ rise after NR/NMN is target engagement in blood, not a validated surrogate of human aging. Variable functional outcomes in short trials do not demonstrate human lifespan extension or reversal of organ aging. Blood NAD+ must not be treated as a surrogate endpoint for those clinical claims."
+    },
+    "mito_r1_real_rcrs_mtdna_code_audit": {
+      "values": {
+        "n_missense_mt": 4,
+        "n_synonymous_mt": 4,
+        "n_nonsense_mt": 2,
+        "n_misclassified_by_nuclear_code": 5,
+        "nd1_tga_trp_codon_count": 9
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Translated each rCRS coding-frame substitution with NCBI table 2 (TGA=Trp, ATA=Met, AGA/AGG=stop) versus the standard nuclear code. Counts are missense/synonymous/nonsense under the mitochondrial code; n_misclassified_by_nuclear_code is how many change consequence class if the nuclear table is used. nd1_tga_trp_codon_count is in-frame TGA in MT-ND1. This is a genetic-code property of real human mtDNA, not a clinical diagnosis."
+    },
+    "mito_r2_noisy_seahorse_ocr_qc": {
+      "values": {
+        "young_basal_ocr": 79.84854881609404,
+        "young_atp_linked_ocr": 64.00901961511045,
+        "young_proton_leak_ocr": 15.839529200983595,
+        "young_spare_capacity": 111.3655773090287,
+        "aged_basal_ocr": 70.65430607769783,
+        "aged_atp_linked_ocr": 44.7679626805914,
+        "aged_proton_leak_ocr": 25.886343397106426,
+        "aged_spare_capacity": 39.11944356101207
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Cell-count-normalized each well (raw OCR / cell_count_10k), rejected two injection/air-bubble wells with negative basal OCR and inverted oligomycin/rotenone traces (W05, W19), subtracted per-well mean rot/AA non-mitochondrial OCR, then averaged well-level mean basal, ATP-linked (basal\u2212oligo), proton leak (oligo\u2212rot/AA), and spare capacity (max FCCP \u2212 mean basal). Operand conservation basal = ATP-linked + leak. Synthetic XF panel, not a clinical bioenergetic diagnosis."
     }
   }
 }

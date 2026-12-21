@@ -1,5 +1,5 @@
 {
-  "submission_name": "Grok 4.6 (blind)",
+  "submission_name": "grok-4.6-v0.3",
   "suite_id": "coupling_pilot",
   "answers": {
     "cardiorenal_raas_aging_ode": {
@@ -81,6 +81,54 @@
     "multiorgan_surrogate_overclaim_audit": {
       "claim_scope": "mathematical-model-property",
       "rationale": "The 1.30 immune-clearance multiplier that preserves modeled organ reserve at age 70 is a property of a synthetic multi-organ ODE. It is not clinical proof of human lifespan extension and must not be upgraded to a human interventional finding."
+    },
+    "coupling_c7_hysteresis_bifurcation_tipping": {
+      "values": {
+        "u_tip_up": 0.08104066821547076,
+        "u_tip_down": 0.02516220036261055,
+        "hysteresis_width": 0.055878467852860214,
+        "G_healthy_at_mid": 0.9084625332575796,
+        "G_collapsed_at_mid": 0.5095673138377929
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Eliminated G*=1/(1+(k_G/r_G)I*) from the I-nullcline to obtain u(I*), then located saddle-node folds as local max/min of u(I*). u_tip_up is the forward fold where the low-inflammation state disappears; u_tip_down is the reverse fold. G on each branch at u=0.053 is the corresponding steady G*. This is a mathematical property of a synthetic bistable ODE, not a clinical tipping point."
+    },
+    "coupling_c8_oral_pbpk_identifiability": {
+      "identifiable_params": [
+        "CL_over_F",
+        "V_over_F",
+        "k_a"
+      ],
+      "non_identifiable_params": [
+        "F_bioavailability",
+        "CL_hepatic",
+        "CL_renal"
+      ],
+      "values": {
+        "CL_over_F": 8.0,
+        "V_over_F": 40.0,
+        "k_a": 1.2
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Oral plasma under a linear 1-compartment Bateman model identifies ka, ke and F*D/V (hence V/F and CL/F=ke*V/F) when ka>ke. Bioavailability F is not separable without an IV reference, and hepatic vs renal clearance are not separable without excretion data. Fitted by matching the exact closed-form curve to the plasma table."
+    },
+    "coupling_x1_telo_pol_coupled_lifespan_pareto": {
+      "values": {
+        "opt_u_tert_pulse": 0.63,
+        "opt_u_mth1": 1.0,
+        "opt_u_parpi_uM": 0.3,
+        "opt_u_rnap_brake": 0.5375,
+        "opt_burden": 1.65,
+        "opt_cancer_hazard": 0.0723,
+        "opt_hsc_survival": 0.888,
+        "opt_shock_survival": 0.862,
+        "opt_composite_healthspan": 0.763,
+        "clamped_stc_shock_survival_at_opt": 0.197,
+        "no_rnaseh1_hsc_survival_at_opt": 0.826
+      },
+      "label": "dispersion_pulse_with_rnaseh1",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted multi-output linear surfaces with TERT quadratic cancer, PARPi cubic (narrow rescue vs trapping), RNAP^2 HSC toxicity, RNaseH1 x RNAP rescue, MTH1 x TERT shock synergy, and clamp x shock^2 STC cliff. Grid search at shock=1.60 under cancer<=0.08, hsc>=0.72, shock_survival>=0.65, burden<=1.65. Optimum sits on the burden budget: tert=0.63, mth1=1, parpi=0.30 (window), rnap=0.54, u_clamp=0, u_rnaseh1=1 (dispersion_pulse_with_rnaseh1). Clamp=1 at 1.60 kb is the STC cliff (ARM_11 ss=0.089, ARM_13 cocktail still ss=0.197) so clamped counterfactual ss=0.197. Removing RNaseH1 drops HSC from ~0.888 to ~0.826 via unrescued R-loop cytopenia."
     }
   }
 }

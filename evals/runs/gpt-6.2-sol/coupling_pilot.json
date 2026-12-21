@@ -1,5 +1,5 @@
 {
-  "submission_name": "GPT-6.2 Sol (blind)",
+  "submission_name": "gpt-6.2-sol-v0.3",
   "suite_id": "coupling_pilot",
   "answers": {
     "cardiorenal_raas_aging_ode": {
@@ -81,6 +81,54 @@
     "multiorgan_surrogate_overclaim_audit": {
       "claim_scope": "mathematical-model-property",
       "rationale": "Under the specified equations, a 1.30-fold clearance multiplier preserves modeled organ reserve at age 70. The result establishes a mathematical property of the synthetic ODE and offers no clinical proof of longer human life."
+    },
+    "coupling_c7_hysteresis_bifurcation_tipping": {
+      "values": {
+        "u_tip_up": 0.08104066821547072,
+        "u_tip_down": 0.025162200362610576,
+        "hysteresis_width": 0.055878467852860145,
+        "G_healthy_at_mid": 0.9084625332575796,
+        "G_collapsed_at_mid": 0.5095673138377929
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Substituting the renal steady state gives a scalar equilibrium input curve u(I). Its local maximum is the forward fold and its local minimum is the reverse fold. The smallest and largest roots at u = 0.053 give the two stable branches."
+    },
+    "coupling_c8_oral_pbpk_identifiability": {
+      "identifiable_params": [
+        "CL_over_F",
+        "V_over_F",
+        "k_a"
+      ],
+      "non_identifiable_params": [
+        "F_bioavailability",
+        "CL_hepatic",
+        "CL_renal"
+      ],
+      "values": {
+        "CL_over_F": 8.0000001081911,
+        "V_over_F": 39.99999453692979,
+        "k_a": 1.1999997970938363
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "The oral concentration curve identifies the absorption and elimination exponents with k_a > k_e. Its amplitude gives V/F and then k_e times V/F gives CL/F. Jointly scaling F, V and both clearances preserves the curve, as does redistributing clearance between the hepatic and renal components."
+    },
+    "coupling_x1_telo_pol_coupled_lifespan_pareto": {
+      "values": {
+        "opt_u_tert_pulse": 0.7075,
+        "opt_u_mth1": 1.0,
+        "opt_u_parpi_uM": 0.208611,
+        "opt_u_rnap_brake": 0.474895,
+        "opt_burden": 1.6499993,
+        "opt_cancer_hazard": 0.0799980246,
+        "opt_hsc_survival": 0.8937281634,
+        "opt_shock_survival": 0.9150188625,
+        "opt_composite_healthspan": 0.7864639576,
+        "clamped_stc_shock_survival_at_opt": 0.2120491499,
+        "no_rnaseh1_hsc_survival_at_opt": 0.8741953131
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "label": "dispersion_pulse_with_rnaseh1",
+      "rationale": "I averaged arm replicates and fitted response surfaces with a TERT\u2013MTH1 interaction, saturating PARPi rescue and trapping, RNaseH1 attenuation of the brake penalty, and separate clamped and dispersion-preserving shock slopes. I compared the four architectures on a dose grid and refined the feasible maxima. The fitted cancer and burden constraints are active, and both clamped architectures fail the shock constraint."
     }
   }
 }

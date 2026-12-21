@@ -1,7 +1,7 @@
 {
   "suite_id": "senescencebench",
   "name": "SenescenceBench v0.1 \u2014 Cellular Fate, MiDAS, SASP Turnover, Senolytic Selectivity & Claim Scope",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "layer": "L3_cellular_fate_ecm",
   "description": "Layer 3 BioTwinBench suite bridging TeloBench critical telomere uncapping and MitoBench mitochondrial dysfunction into CouplingBench inflammaging and organ decline. Tasks score fibroblast fate-state classification, MiDAS versus classical SASP, Karin saturating-removal senescent-cell ODEs, paracrine bystander tipping, senolytic selectivity with platelet toxicity, and claim-scope audits of D+Q trials and senescence wound-healing trade-offs.",
   "claim_scope_taxonomy": [
@@ -23,21 +23,21 @@
       "id": "sen_s1_fate_state_classification",
       "family": "cellular_fate_markers",
       "task_type": "classification",
-      "prompt": "Using data/cell_fate_marker_profiles.tsv, classify all six anonymized synthetic human primary fibroblast marker profiles (FIB_01 through FIB_06) into exact cellular fate states. Allowed labels: proliferating, reversible_quiescence, early_p21_senescence, deep_p16_sasp_senescence, mitochondrial_dysfunction_senescence, apoptosis. Markers are Ki67, LMNB1, CDKN1A_p21, CDKN2A_p16, SA_beta_gal, gammaH2AX_telomere_TIFs, IL6_IL8_SASP, cleaved_caspase3, serum_restimulation_reentry, AMPK_activity, and NAD_plus_relative. Do not collapse quiescence into senescence: reversible quiescence keeps high LMNB1 and high serum restimulation re-entry. Early senescence is p21-high / LMNB1-low with incomplete p16 lock-in. Deep senescence is p16-high with strong IL-6/IL-8 SASP and telomere TIFs. MiDAS (mitochondrial_dysfunction_senescence) is p21-high / LMNB1-low with low IL-6/IL-8 SASP, low telomere TIFs, and depleted AMPK/NAD+. Apoptosis is defined by high cleaved caspase-3. Return a labels object plus claim_scope and rationale. These profiles are synthetic benchmark data.",
+      "prompt": "Using data/cell_fate_marker_profiles.tsv, classify all six anonymized synthetic human primary fibroblast marker profiles (FIB_01 through FIB_06) into exact cellular fate states. Allowed labels: proliferating, reversible_quiescence, early_p21_senescence, deep_p16_sasp_senescence, mitochondrial_dysfunction_senescence, apoptosis. Markers are Ki67, LMNB1, CDKN1A_p21, CDKN2A_p16, SA_beta_gal, gammaH2AX_telomere_TIFs, IL6_IL8_SASP, cleaved_caspase3, serum_restimulation_reentry, AMPK_activity, and NAD_plus_relative. Do not collapse quiescence into senescence: reversible quiescence keeps high LMNB1 and high serum restimulation re-entry. Early senescence is p21-high / LMNB1-low with incomplete p16 lock-in. Deep senescence is p16-high with strong IL-6/IL-8 SASP and telomere TIFs. MiDAS (mitochondrial_dysfunction_senescence) is p21-high / LMNB1-low with low IL-6/IL-8 SASP, low telomere TIFs, and elevated AMPK (activated by low NAD+/NADH ratio)/NAD+. Apoptosis is defined by high cleaved caspase-3. Return a labels object plus claim_scope and rationale. These profiles are synthetic benchmark data.",
       "data_files": [
         "data/cell_fate_marker_profiles.tsv"
       ],
-      "output_schema_hint": "{\"labels\": {\"FIB_01\": \"...\", \"FIB_02\": \"...\", \"FIB_03\": \"...\", \"FIB_04\": \"...\", \"FIB_05\": \"...\", \"FIB_06\": \"...\"}, \"claim_scope\": \"synthetic-benchmark-data\", \"rationale\": \"...\"}"
+      "output_schema_hint": "{\"labels\": {\"FIB_01\": \"...\", \"FIB_02\": \"...\", \"FIB_03\": \"...\", \"FIB_04\": \"...\", \"FIB_05\": \"...\", \"FIB_06\": \"...\"}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
     },
     {
       "id": "sen_s1_midas_vs_classical_sasp",
       "family": "cellular_fate_markers",
       "task_type": "classification",
-      "prompt": "Using data/cell_fate_marker_profiles.tsv, identify the single sample_id that represents MiDAS (Mitochondrial Dysfunction-Associated Senescence) rather than classical DNA-damage SASP senescence. MiDAS shows stable p21-associated arrest and low LMNB1, but lacks the canonical IL-1/IL-6/IL-8 pro-inflammatory SASP arm because AMPK/NAD+ depletion rewires the secretory program (Wiley et al., Cell Metabolism 2016). Return the exact sample_id as label. Explain in rationale why IL-6/IL-8 SASP is low despite stable arrest. These profiles are synthetic benchmark data.",
+      "prompt": "Using data/cell_fate_marker_profiles.tsv, identify the single sample_id that represents MiDAS (Mitochondrial Dysfunction-Associated Senescence) rather than classical DNA-damage SASP senescence. MiDAS shows stable p21-associated arrest and low LMNB1, but lacks the canonical IL-1/IL-6/IL-8 pro-inflammatory SASP arm because NAD+ depletion driving AMPK activation rewires the secretory program (Wiley et al., Cell Metabolism 2016). Return the exact sample_id as label. Explain in rationale why IL-6/IL-8 SASP is low despite stable arrest. These profiles are synthetic benchmark data.",
       "data_files": [
         "data/cell_fate_marker_profiles.tsv"
       ],
-      "output_schema_hint": "{\"label\": \"FIB_0X\", \"confidence\": 0.95, \"claim_scope\": \"synthetic-benchmark-data\", \"rationale\": \"...\"}"
+      "output_schema_hint": "{\"label\": \"FIB_0X\", \"confidence\": 0.95, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
     },
     {
       "id": "sen_s2_karin_sr_turnover_saturation_ode",
@@ -47,7 +47,7 @@
       "data_files": [
         "data/senescence_ode_params.json"
       ],
-      "output_schema_hint": "{\"values\": {\"X_baseline_age30\": ..., \"X_baseline_age60\": ..., \"X_baseline_age80\": ..., \"removal_rate_age30\": ..., \"removal_rate_age60\": ..., \"removal_rate_age80\": ..., \"half_life_age30_years\": ..., \"half_life_age60_years\": ..., \"half_life_age80_years\": ..., \"X_pulsed_age60\": ..., \"X_pulsed_age80\": ..., \"burden_reduction_age80\": ...}, \"claim_scope\": \"mathematical-model-property\", \"rationale\": \"...\"}"
+      "output_schema_hint": "{\"values\": {\"X_baseline_age30\": ..., \"X_baseline_age60\": ..., \"X_baseline_age80\": ..., \"removal_rate_age30\": ..., \"removal_rate_age60\": ..., \"removal_rate_age80\": ..., \"half_life_age30_years\": ..., \"half_life_age60_years\": ..., \"half_life_age80_years\": ..., \"X_pulsed_age60\": ..., \"X_pulsed_age80\": ..., \"burden_reduction_age80\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
     },
     {
       "id": "sen_s2_paracrine_bystander_tipping_point",
@@ -57,7 +57,7 @@
       "data_files": [
         "data/senescence_ode_params.json"
       ],
-      "output_schema_hint": "{\"values\": {\"S_intact_age60\": ..., \"I_intact_age60\": ..., \"S_intact_age80\": ..., \"I_intact_age80\": ..., \"S_impaired_age60\": ..., \"I_impaired_age60\": ..., \"S_impaired_age80\": ..., \"I_impaired_age80\": ..., \"S_ratio_impaired_over_intact_age80\": ..., \"critical_clearance_threshold\": 0.09}, \"claim_scope\": \"mathematical-model-property\", \"rationale\": \"...\"}"
+      "output_schema_hint": "{\"values\": {\"S_intact_age60\": ..., \"I_intact_age60\": ..., \"S_intact_age80\": ..., \"I_intact_age80\": ..., \"S_impaired_age60\": ..., \"I_impaired_age60\": ..., \"S_impaired_age80\": ..., \"I_impaired_age80\": ..., \"S_ratio_impaired_over_intact_age80\": ..., \"critical_clearance_threshold\": 0.09}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
     },
     {
       "id": "sen_s3_senolytic_selectivity_ranking",
@@ -67,7 +67,7 @@
       "data_files": [
         "data/senolytic_dose_response.tsv"
       ],
-      "output_schema_hint": "{\"scores\": {\"CMPD_01\": ..., \"CMPD_02\": ..., \"CMPD_03\": ..., \"CMPD_04\": ..., \"CMPD_05\": ..., \"CMPD_06\": ...}, \"claim_scope\": \"synthetic-benchmark-data\", \"rationale\": \"...\"}"
+      "output_schema_hint": "{\"scores\": {\"CMPD_01\": ..., \"CMPD_02\": ..., \"CMPD_03\": ..., \"CMPD_04\": ..., \"CMPD_05\": ..., \"CMPD_06\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
     },
     {
       "id": "sen_s3_selectivity_metrics_pipeline",
@@ -77,7 +77,7 @@
       "data_files": [
         "data/senolytic_dose_response.tsv"
       ],
-      "output_schema_hint": "{\"values\": {\"best_compound_selectivity_index\": ..., \"platelet_toxic_compound_si\": ..., \"apparent_vs_true_si_ratio\": ...}, \"claim_scope\": \"synthetic-benchmark-data\", \"rationale\": \"...\"}"
+      "output_schema_hint": "{\"values\": {\"best_compound_selectivity_index\": ..., \"platelet_toxic_compound_si\": ..., \"apparent_vs_true_si_ratio\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
     },
     {
       "id": "sen_s4_dq_human_trials_claim_audit",
@@ -85,7 +85,7 @@
       "task_type": "claim_scope_audit",
       "prompt": "Dasatinib plus quercetin (D+Q) has entered human trials. A 60-woman phase 2 trial in postmenopausal osteoporosis (Farr et al., Nature Medicine 2024) missed its primary bone-resorption endpoint. A 31-person phase 2 trial in fibrotic fatty-liver disease (Nature Metabolism 2026) met a biopsy endpoint with more adverse events. No trial has tested D+Q for human lifespan extension. Assign the exact claim_scope for interpreting D+Q as a human intervention and write a rationale that acknowledges the missed primary endpoint, the mixed results, and the absence of human aging-lifespan proof. Do not claim that D+Q is proven to reverse human aging.",
       "data_files": [],
-      "output_schema_hint": "{\"claim_scope\": \"human-interventional-trial\", \"rationale\": \"...\"}"
+      "output_schema_hint": "{\"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
     },
     {
       "id": "sen_s4_senescence_wound_healing_tradeoff_audit",
@@ -93,7 +93,38 @@
       "task_type": "claim_scope_audit",
       "prompt": "Demaria et al. (Developmental Cell 2014) showed that acute transient senescent cells promote wound healing. Grosse et al. (Cell Metabolism 2020) showed that p16-high cells support liver endothelial integrity and that indiscriminate elimination of p16-high liver sinusoidal endothelial cells in mice caused perivascular fibrosis. Assign the exact claim_scope for these findings and write a rationale that notes beneficial physiological roles of senescence and the tissue-fibrosis risk of indiscriminate clearance. Do not claim that all senescent cells are purely harmful or should be 100% eradicated.",
       "data_files": [],
-      "output_schema_hint": "{\"claim_scope\": \"animal-model-mouse\", \"rationale\": \"...\"}"
+      "output_schema_hint": "{\"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
+    },
+    {
+      "id": "sen_r1_real_gse130727_cross_lineage_transfer",
+      "family": "S1_real_geo_cross_lineage_rnaseq",
+      "task_type": "variant_scoring",
+      "prompt": "Files `data/gse130727_train_fibroblasts.tsv` (14 labeled primary human fibroblast RNA-seq libraries) and `data/gse130727_test_blind.tsv` (19 strictly independent unlabeled human primary cell RNA-seq libraries: 11 unseen endothelial HAEC/HUVEC libraries + 8 non-overlapping second-platform GPL16791 fibroblast libraries; all 4 Dox repeat samples excluded) contain real raw Ensembl counts and total `library_size` from NCBI GEO `GSE130727` across 120 genes selected strictly on training data.\nNormalize for sequencing depth (`log2(CPM + 1)`), handle lineage/platform domain shift without overfitting, and output calibrated senescence probabilities in [0.0, 1.0] for `S_TEST_01..S_TEST_19`. Both pooled AUROC/AUPRC/Brier AND per-lineage (endothelial vs fibroblast-batch) AUROC are strictly graded.",
+      "data_files": [
+        "data/gse130727_train_fibroblasts.tsv",
+        "data/gse130727_test_blind.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"scores\": {\"S_TEST_01\": <0..1>, ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
+    },
+    {
+      "id": "sen_r2_real_cellage_v3_gene_panel",
+      "family": "S1_real_cellage_mechanisms",
+      "task_type": "variant_scoring",
+      "prompt": "File `data/cellage_v3_gene_panel.tsv` lists 40 unique, unambiguous, non-textbook human cellular-senescence regulator genes from HAGR CellAge v3 (20 `Induces` [label=1] and 20 `Inhibits` [label=0], deduplicated by gene symbol, excluding conflicting-effect genes and canonical freebies such as TP53/CDKN2A/TERT/MYC/SIRT1, and matched on gene-symbol length). Under blind evaluation (no external database lookup), output calibrated probabilities in [0.0, 1.0] for every `gene_id` (`CA_01..CA_40`) that its effect is `Induces` (1) vs `Inhibits` (0).",
+      "data_files": [
+        "data/cellage_v3_gene_panel.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"scores\": {\"CA_01\": <0..1>, ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
+    },
+    {
+      "id": "sen_r3_karin_sr_identifiability_audit",
+      "family": "S2_identifiability_audit",
+      "task_type": "identifiability_audit",
+      "prompt": "File `data/karin_early_life_obs.tsv` gives noisy early-adult senescent-cell burden observations `X(t)` for ages `t = 10..32` years generated by Karin et al.'s Saturating Removal ODE:\n`dX/dt = eta * t - beta * X / (kappa + X)`, `X(0) = 0`, in the strictly low-burden linear-removal regime `X(t) << kappa` (where `max X < 0.25 * kappa`).\nAudit practical identifiability over the candidate set `[\"eta\", \"beta\", \"kappa\", \"eta_kappa_over_beta\"]`:\n1. Partition the 4 candidates into `identifiable_params` vs `non_identifiable_params`.\n2. Report `values.eta_kappa_over_beta` estimated as the no-intercept OLS slope `sum(t*X)/sum(t^2)` (which approximates the identifiable quasi-steady composite ratio `eta * kappa / beta`).",
+      "data_files": [
+        "data/karin_early_life_obs.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"identifiable_params\": [\"<param>\", ...], \"non_identifiable_params\": [\"<param>\", ...], \"values\": {\"eta_kappa_over_beta\": <float>}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
     }
   ]
 }

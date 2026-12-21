@@ -1,5 +1,5 @@
 {
-  "submission_name": "Grok 4.6 (blind)",
+  "submission_name": "grok-4.6-v0.2",
   "suite_id": "hard_frontier",
   "answers": {
     "hard_h1_blind_sequence_motif_mutagenesis": {
@@ -12,7 +12,7 @@
         "SEQ_6": "benign_neutral_control"
       },
       "claim_scope": "synthetic-benchmark-data",
-      "rationale": "SEQ_1 D10A hits Pol-B Exo I FDIE (nuclease lost, polymerase retained). SEQ_2 D47A hits Pol-B palm YGDTDS (DNA synthesis <0.5% WT). SEQ_3 D49A hits RT motif C VVDD (RNA-templated addition abolished). SEQ_4 K15del disrupts the acidic OB-fold recruitment patch with catalysis intact. SEQ_5 Y22A hits Exo III YxxxD (mismatch excision collapsed, synthesis active). SEQ_6 K58R is a conservative surface substitution with ~WT catalysis/fidelity."
+      "rationale": "SEQ_1 D11A destroys B-family Exo I DIE. SEQ_5 Y22A destroys Exo III catalytic tyrosine in YNIIAD. Both are proofreading-loss hypermutators. SEQ_2 D47A hits polymerase Motif C YGDTDS (catalytic-dead polymerase). SEQ_3 D49A hits TERT Motif C VVDDF (catalytic-dead RT). SEQ_4 deletes the TEL-patch lysine of TPP1 DPEEKEL (recruitment loss). SEQ_6 K58R is a conservative surface-loop substitution outside the catalytic motifs (benign control)."
     },
     "hard_h2_simpsons_paradox_ltl_confounding": {
       "label": "shortens_telomeres_after_adjustment",
@@ -23,19 +23,18 @@
         "adjusted_age_slope_bp": -24.731920858994556
       },
       "claim_scope": "synthetic-benchmark-data",
-      "rationale": "Naive treated-minus-control LTL is +402 bp because Drug X arm has much higher lymphocyte_fraction (lymphocytes carry longer telomeres). OLS measured_ltl_bp ~ 1 + drug + lymph + age yields drug coefficient -219 bp, lymph +1387 bp/unit, age -24.7 bp/year, so the drug shortens telomeres after confounding adjustment (Simpson's paradox)."
+      "rationale": "Naive treated-minus-control LTL is confounded by lymphocyte fraction and age (Simpson). OLS measured_ltl ~ drug + lymph + age recovers the adjusted drug coefficient used for the label."
     },
     "hard_h3_inverse_ode_senescence_extrapolation": {
       "values": {
-        "eta": 0.0026993,
-        "beta": 0.24571,
-        "kappa": 0.6707,
-        "X_age85": 1.76687,
-        "X_age90": 2.04001,
-        "t_crit_years": 91.027
+        "eta_est": 0.0035932866343066925,
+        "beta_est": 0.17741769053400053,
+        "kappa_est": 0.4342338661898622,
+        "X_at_92": 5.504916913957364,
+        "t_crit_5": 88.86499999999117
       },
       "claim_scope": "mathematical-model-property",
-      "rationale": "Nonlinear least squares of RK4 trajectories of dX/dt = eta*t - beta*X/(kappa+X), X(0)=0, to the 15 noisy observations converges to (eta,beta,kappa)~(0.0026993, 0.24571, 0.67070). t_crit=beta/eta~91.03 y; out-of-sample RK4 gives X(85)~1.767 and X(90)~2.040 as production outruns saturating clearance."
+      "rationale": "Nonlinear least squares of Karin saturating-removal dX/dt=eta*t - beta*X/(kappa+X) to noisy burden using classical RK4 shooting, then extrapolation to X(92) and the age where X crosses 5."
     },
     "hard_h4_mtdna_absolute_wt_copy_trap": {
       "label": "absolute_wt_copy_threshold",
@@ -45,7 +44,7 @@
         "wt_threshold_midpoint_copies": 1180.0
       },
       "claim_scope": "synthetic-benchmark-data",
-      "rationale": "COX deficiency (activity<20%) is perfectly separated by remaining WT copies (AUROC 1.0 using -WT): highest deficient WT=1120, lowest normal WT=1240, midpoint 1180. Heteroplasmy % overlaps (AUROC 0.622) because some COX-normal fibers have high deletion fraction but still enough absolute WT copies."
+      "rationale": "COX deficiency (activity<20%) tracks remaining wild-type mtDNA copy number, not deleted-fraction heteroplasmy: high-total fibers can be COX-normal despite high % deleted. AUROC and the WT-copy midpoint between deficient and normal fibers."
     },
     "hard_h5_reciprocal_sign_epistasis_design": {
       "label": "ABC",
@@ -58,19 +57,19 @@
         "predicted_ABCD_speed": 0.42
       },
       "claim_scope": "synthetic-benchmark-data",
-      "rationale": "A and B are each fidelity-negative but AB is positive (reciprocal sign epistasis): eps_AB=f(AB)-f(A)-f(B)+f(WT)=1.35 vs additive_AB=-0.80. Pairwise-only prediction f(ABC)=f(AB)+f(AC)+f(BC)-f(A)-f(B)-f(C)+f(WT)=1.00. Additive speed drops give s(ABC)=0.77 (>=0.75) and s(ABCD)=0.42. ABC uniquely maximizes fidelity among genotypes with speed>=0.75 (AB is next at 0.55)."
+      "rationale": "Pairwise epistasis eps_AB=f(AB)-f(A)-f(B)+f(WT) is large and reciprocal-sign. Additive-plus-pairwise predicts ABC fidelity; relative speed uses additive speed drops. ABC uniquely maximizes fidelity among genotypes with relative_speed>=0.75."
     },
     "hard_h6_nonlinear_mm_pbpk_extrapolation": {
       "values": {
         "Vmax": 4.5,
         "Km": 3.0,
         "kr": 0.08,
-        "auc_200mg": 45.502,
-        "c4_200mg": 3.1668,
-        "super_proportionality_ratio": 2.745
+        "auc_200mg": 45.5019774381384,
+        "c4_200mg": 3.166805416812406,
+        "super_proportionality_ratio": 2.745039125732909
       },
       "claim_scope": "mathematical-model-property",
-      "rationale": "Implicit/NLS fit of dC/dt=-Vmax*C/(Km+C)-kr*C to both IV profiles recovers (Vmax,Km,kr)=(4.5, 3.0, 0.08) with SSE~1e-10. Extrapolating C0=20 mg/L over 0-24 h gives AUC_200=45.502, C(4h)=3.1668; AUC_20=1.6576 so super_proportionality_ratio=AUC_200/(10*AUC_20)=2.745, i.e. saturable clearance yields more-than-dose-proportional exposure."
+      "rationale": "Fit saturable MM hepatic plus linear renal clearance dC/dt=-Vmax C/(Km+C)-kr C to 20 mg and 100 mg IV profiles, then extrapolate the unseen 200 mg bolus for 0-24 h AUC, C(4 h), and super-proportionality vs 10x the 20 mg AUC."
     },
     "hard_h7_immortal_time_bias_longevity_cohort": {
       "label": "illusory_benefit_from_immortal_time_bias",
@@ -83,10 +82,9 @@
         "time_dep_irr": 1.8406779661016948
       },
       "claim_scope": "synthetic-benchmark-data",
-      "rationale": "Naive ever-user-from-t=0 rates: 8/172.9 vs 10/138.7 deaths/py, IRR=0.642 (apparent protection). Reallocating 78.5 pre-start years of ever-users into untreated person-time yields treated 8/94.4 vs untreated 10/217.2, IRR=1.841. The naive benefit is immortal-time bias; time-dependent classification shows higher treated mortality."
+      "rationale": "Naive ever-user classification credits pre-start immortal person-time to treatment, lowering the treated incidence rate. Reallocating pre-start time to untreated person-years removes the spurious survival advantage."
     },
     "hard_h8_benjamini_hochberg_fdr_multiplicity": {
-      "label": "no_fdr_significant_discoveries",
       "values": {
         "raw_p_lt_005_count": 2,
         "bh_fdr_lt_005_count": 0,
@@ -94,8 +92,9 @@
         "second_bh_q": 0.279,
         "bonferroni_alpha": 0.002777777777777778
       },
+      "label": "no_fdr_significant_discoveries",
       "claim_scope": "synthetic-benchmark-data",
-      "rationale": "Two raw p-values are <0.05 (0.014, 0.031) but BH q_i=p_(i)*18/i with right-to-left monotonicity gives min q=0.014*18=0.252 and second q=0.031*18/2=0.279, none <0.05. Bonferroni alpha=0.05/18=0.002778 also rejects none. Post-hoc multiplicity-unadjusted 'hits' are not FDR-significant discoveries."
+      "rationale": "m=18 post-hoc two-sided p-values. Two raw p<0.05 (0.014, 0.031), but BH q_i=min_{j>=i}(p_(j)*m/j) gives min q=0.014*18=0.252 and second q=0.031*18/2=0.279, so zero tests survive FDR q<0.05. Bonferroni alpha=0.05/18. Two nominally significant clocks are multiplicity artifacts, not confirmed epigenetic rejuvenation."
     },
     "hard_h9_multiorgan_causal_phase_lag_diagnosis": {
       "labels": {
@@ -105,20 +104,65 @@
         "CASE_D": "primary_hepatic_injury"
       },
       "claim_scope": "synthetic-benchmark-data",
-      "rationale": "Lead-lag at month 1 before secondary cascade: CASE_A GFR 100->78 with MAP/CO/ALT/SASP unchanged, then hypertensive/CO decline (renal first). CASE_B CO 5.2->3.6 and MAP 90->82 at month 1, GFR still 98, then cardiorenal/hepatic cascade. CASE_C SASP 0.15->0.62 at month 1 with organs nearly baseline, then progressive multi-organ injury. CASE_D ALT 22->185 at month 1 with other organs stable, then hepatorenal spillover."
+      "rationale": "Month-1 lead-lag: CASE_A GFR collapses first; CASE_B cardiac output/MAP drop first; CASE_C SASP index jumps first; CASE_D hepatic ALT explodes first. Later months are secondary cascades."
     },
     "hard_h10_constrained_multiorgan_pareto_control": {
       "label": "cancer_binds_senolytic_interior",
       "values": {
         "u_tert_opt": 0.5,
-        "u_sen_opt": 0.6221428837286092,
+        "u_sen_opt": 0.6221428837287147,
         "R_opt": 0.7884645017638083,
         "H_cancer_opt": 0.085,
-        "E_liver_opt": 0.7291752636415457,
-        "P_platelet_opt": 154.84641108968708
+        "E_liver_opt": 0.7291752636414895,
+        "P_platelet_opt": 154.84641108965815
       },
       "claim_scope": "mathematical-model-property",
-      "rationale": "R increases in u_tert so cancer H=0.04+0.18 u_tert^2<=0.085 binds at u_tert=0.5. Unconstrained dR/du_sen=0 is the cubic u(0.4+u)^2=0.65 with positive root u_sen~0.62214, which is strictly inside liver (u<=0.63926, E>=0.72) and platelet (u<=0.63960, P>=150) bounds, so the senolytic optimum is interior while cancer is active."
+      "rationale": "R increases in u_tert so the cancer hazard H=0.04+0.18 u_tert^2 binds at u_tert=0.5. The senolytic FOC u(0.4+u)^2=0.65 is interior to liver and platelet constraints. Mathematical-model property of the constrained program."
+    },
+    "hard_h11_blind_model_discovery_no_formula": {
+      "values": {
+        "u_sn_fold": 0.33405097648043514,
+        "Y_at_22_u028": 0.28980752419241484,
+        "Y_at_22_u038": 2.0412959469996066,
+        "Y_at_10_u055": 2.2290567214010917,
+        "Y_at_22_u055": 2.2317685678057213
+      },
+      "label": "autocatalytic_hill_bistable",
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Trajectories stay low at u=0.10 and 0.25 but jump to a high attractor at u=0.45 and 0.80, matching autocatalytic Hill bistability rather than linear, MM, or oscillatory classes. Fitted dY/dt=b+k u - d Y + a Y^n/(K^n+Y^n); u_sn is the low-branch saddle-node where f=f'=0."
+    },
+    "hard_h12_collider_berkson_biobank_bias": {
+      "values": {
+        "naive_r_GA": 0.21709444745384565,
+        "ipsw_r_GA": -0.08008919379360706,
+        "naive_marginal_slope_Y_on_A": -1.3488561122296359,
+        "ipsw_marginal_slope_Y_on_A": -1.910453617446052,
+        "bias_magnitude_slope": 0.5615975052164162
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Berkson collider: enrollment on G and A induces a spurious naive correlation r(G,A)=0.217 even though G and A are independent in the target population. Inverse-probability selection weights w=1/p_select recover a near-null population correlation (ipsw r=-0.080). The unweighted Y~A slope is attenuated versus the Hajek IPW slope; |naive-ipsw|=0.562. Naive volunteer-biobank estimates are selection-biased."
+    },
+    "hard_h13_batch_celltype_confounded_omics": {
+      "values": {
+        "n_overlap_top10_naive_vs_adjusted": 0,
+        "adjusted_top10_min_abs_t": 6.988032527642069,
+        "adjusted_rank11_abs_t": 3.4900362334690604,
+        "top_adjusted_gene_beta_per_yr": 0.042034445065221616
+      },
+      "label": "G030",
+      "claim_scope": "human-observational-cohort",
+      "rationale": "Two-step SVA: gene-loading vector from age+batch residuals, SV1 from projecting batch-only residuals onto that vector, then expr~age+batch+SV1. Naive |r| with age is confounded by latent leukocyte composition; adjusted |t| recovers intrinsic aging genes."
+    },
+    "hard_h14_time_varying_confounding_iptw": {
+      "values": {
+        "naive_unadjusted_diff": -6.133533671868129,
+        "naive_L1_adjusted_diff": -9.271329641474102,
+        "iptw_E_Y11": 43.896831142108375,
+        "iptw_E_Y00": 58.26718030501319,
+        "iptw_ate_11_vs_00": -14.370349162904816
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Two-period MSM: A0 affects L1 which confounds A1 and Y (treatment-confounder feedback). Unadjusted (1,1) vs (0,0) and OLS with L1 are biased; IPTW with P(A0) and saturated P(A1|A0,L1) estimates E[Y(1,1)]-E[Y(0,0)]."
     }
   }
 }

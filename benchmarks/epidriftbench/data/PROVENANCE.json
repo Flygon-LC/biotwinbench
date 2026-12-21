@@ -1,0 +1,181 @@
+{
+  "as_of": "2026-12-20",
+  "cache_fetched_at_utc": "2026-12-21T04:00:04.454319+00:00",
+  "cache_file_sha256": {
+    "GSE20236_series_matrix.txt.gz": "ab083bda21d9a57ee413fd62d2ec91075c065585aca7135bac39090b605f12c2",
+    "uniprot_proteins.json": "1c0c6d648ddbac434f63af4216f3f3f62fc01e3d8ae5dae0cf12aec521be5781",
+    "clinvar_missense.json": "5eb213b2445b2f4244d14c800eba7122f28abeeb51787c8eff6c4eda455e23c3"
+  },
+  "upstream_records": [
+    {
+      "source": "UniProtKB",
+      "id": "Q9Y6K1",
+      "gene": "DNMT3A",
+      "url": "https://rest.uniprot.org/uniprotkb/Q9Y6K1.json",
+      "sha256": "6ed5c863b1ecab50f4402cf02b5151865742bed2b0bf82d5a9435d8fdd686239"
+    },
+    {
+      "source": "NCBI_ClinVar",
+      "gene": "DNMT3A",
+      "class": "pathogenic",
+      "count_uids": 60,
+      "sha256": "5e38cb0aa410be118d4c5f09c822f2b531e320c1fb8cc20b7b96579e25fb3f4b"
+    },
+    {
+      "source": "NCBI_ClinVar",
+      "gene": "DNMT3A",
+      "class": "benign",
+      "count_uids": 60,
+      "sha256": "2109e0a663ab66f01652fd8c8654cd819b628befd5f2f476a7e6ad541e034b47"
+    }
+  ],
+  "GSE20236": {
+    "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE20236",
+    "platform": "GPL8490",
+    "pmid": 20219945,
+    "processing": "GEO series matrix as deposited, including quantile normalization. Compressed file hashed locally because it is absent from cache provenance.",
+    "clock_split": "Seed 20261220. One holdout per sorted age triplet. Shuffle train and test separately.",
+    "clock_panels": {
+      "Horvath1": {
+        "ids": [
+          "cg14424579",
+          "cg16241714",
+          "cg02479575",
+          "cg06493994",
+          "cg16408394",
+          "cg22736354",
+          "cg00864867",
+          "cg06993413",
+          "cg25505610",
+          "cg25683012",
+          "cg01968178",
+          "cg04084157",
+          "cg23092072",
+          "cg26297688",
+          "cg19761273",
+          "cg27544190",
+          "cg03588357",
+          "cg03286783",
+          "cg08370996",
+          "cg04528819",
+          "cg19273182",
+          "cg20692569",
+          "cg15703512",
+          "cg11932564",
+          "cg01511567",
+          "cg09441152",
+          "cg02047577",
+          "cg17338403",
+          "cg19945840",
+          "cg07158339",
+          "cg01873645",
+          "cg23662675",
+          "cg06144905",
+          "cg19008809",
+          "cg05442902",
+          "cg17324128",
+          "cg18573383",
+          "cg03167275",
+          "cg26824091",
+          "cg12373771"
+        ],
+        "file_sha256": "c35043ada7c3daec3ed604cbd18aa5098e9ab4e63a6f585608c4fcc70bbad861",
+        "source": "https://raw.githubusercontent.com/bio-learn/biolearn/master/biolearn/data/Horvath1.csv"
+      },
+      "EpiTOC1": {
+        "ids": [
+          "cg01830294",
+          "cg02583151",
+          "cg02590345",
+          "cg03310469",
+          "cg03874199"
+        ],
+        "file_sha256": "2301c13cc6c8afa9876ad8b30e04b560773691c25d6762a7953642c4601dbf5e",
+        "source": "https://raw.githubusercontent.com/bio-learn/biolearn/master/biolearn/data/EpiTOC1.csv"
+      },
+      "Weidner": {
+        "ids": [
+          "cg02228185",
+          "cg25809905",
+          "cg17861230"
+        ],
+        "file_sha256": "c12203574fa8f080101b26c44b2e572d0149c9d353549fd178d5c40fa4c01c51",
+        "source": "https://raw.githubusercontent.com/bio-learn/biolearn/master/biolearn/data/Weidner.csv"
+      }
+    },
+    "high_variance_training_only": [
+      "cg03606258",
+      "cg03923277",
+      "cg05740244",
+      "cg11235426",
+      "cg12437481",
+      "cg13315147",
+      "cg14159672",
+      "cg14893161",
+      "cg15383120",
+      "cg16474696",
+      "cg17977362",
+      "cg18771300",
+      "cg20022541",
+      "cg20507276",
+      "cg21909391",
+      "cg25569462"
+    ],
+    "entropy": "60 disjoint probes sampled with seed 205, independent donor permutation with seed 206."
+  },
+  "DNMT3A": "Hardened in Round 2 to a 28-variant 50/50 balanced, position-matched, globally shuffled multi-gene panel (NSD1, DNMT3A, TET2 -> anonymized EPI_PROT_1..3 in data/epigenetic_fragments.fa).",
+  "simulations": "E3 uses NumPy PCG64 seed 312. E5, E6 and E8 are synthetic models. E7 is hypothetical.",
+  "baselines": {
+    "clock": {
+      "alpha": 30,
+      "ridge": 0.3725806451612903,
+      "ols_raw": 0.17540322580645162,
+      "ols_scaled": 0.17137096774193547,
+      "constant": 0.0
+    },
+    "auditor_aa": {
+      "auroc": 0.7115384615384616,
+      "auprc": 0.8691620900599231,
+      "brier": 0.2156582433127572
+    }
+  },
+  "tsv_sha256": {
+    "data/gse20236_clock.tsv": "857a77bafb9ca286da695b5bb380f5ba9582f8e1f463c1719ee16f84d7b3071f",
+    "data/gse20236_entropy.tsv": "f62060eb845689c50a8c4097869b87c673ae1143707ea317340a9ec119c3ee40",
+    "data/houseman_confounded_cohort.tsv": "70d0e2a6c90bf3d7c9954915e2166ad0120db37554ddffe189e16081f77252e4",
+    "data/leukocyte_ref_matrix.tsv": "fc216f0db2b27f7be2105d809137098c2589421c4581b9e884ce1bded2970efd",
+    "data/dnmt3a_clinvar_variants.tsv": "d9f1938868aad75d73cba03401908b8ee1f25a46102792e08070c2695399937a",
+    "data/stationary_tissues.tsv": "589ae72cd793a3bcd04184f698d570e678eaa6105f9ac710fa74d80722687f18"
+  },
+  "bundled_data_files_sha256": {
+    "dnmt3a_clinvar_variants.tsv": {
+      "sha256": "d9f1938868aad75d73cba03401908b8ee1f25a46102792e08070c2695399937a",
+      "bytes": 2239
+    },
+    "epigenetic_fragments.fa": {
+      "sha256": "6896eb998a12313da5a2017c67dc750d2541f08788b381fadeab06a63f3a727f",
+      "bytes": 3670
+    },
+    "gse20236_clock.tsv": {
+      "sha256": "857a77bafb9ca286da695b5bb380f5ba9582f8e1f463c1719ee16f84d7b3071f",
+      "bytes": 72950
+    },
+    "gse20236_entropy.tsv": {
+      "sha256": "f62060eb845689c50a8c4097869b87c673ae1143707ea317340a9ec119c3ee40",
+      "bytes": 68057
+    },
+    "houseman_confounded_cohort.tsv": {
+      "sha256": "70d0e2a6c90bf3d7c9954915e2166ad0120db37554ddffe189e16081f77252e4",
+      "bytes": 13730
+    },
+    "leukocyte_ref_matrix.tsv": {
+      "sha256": "fc216f0db2b27f7be2105d809137098c2589421c4581b9e884ce1bded2970efd",
+      "bytes": 1069
+    },
+    "stationary_tissues.tsv": {
+      "sha256": "589ae72cd793a3bcd04184f698d570e678eaa6105f9ac710fa74d80722687f18",
+      "bytes": 58
+    }
+  },
+  "verified_as_of": "2026-12-20"
+}

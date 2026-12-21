@@ -4,21 +4,21 @@
   "answers": {
     "sen_s1_fate_state_classification": {
       "labels": {
-        "FIB_01": "proliferating",
-        "FIB_02": "reversible_quiescence",
-        "FIB_03": "early_p21_senescence",
-        "FIB_04": "deep_p16_sasp_senescence",
-        "FIB_05": "mitochondrial_dysfunction_senescence",
-        "FIB_06": "apoptosis"
+        "FIB_01": "mitochondrial_dysfunction_senescence",
+        "FIB_02": "early_p21_senescence",
+        "FIB_03": "deep_p16_sasp_senescence",
+        "FIB_04": "apoptosis",
+        "FIB_05": "proliferating",
+        "FIB_06": "reversible_quiescence"
       },
       "claim_scope": "synthetic-benchmark-data",
       "rationale": "These synthetic fibroblast profiles separate Ki67-high proliferation, LMNB1-high serum-reentry quiescence, p21-high early arrest, p16/SASP-high deep senescence, MiDAS with low IL-6/IL-8 and depleted AMPK/NAD+, and caspase-3-high apoptosis."
     },
     "sen_s1_midas_vs_classical_sasp": {
-      "label": "FIB_05",
+      "label": "FIB_01",
       "confidence": 0.98,
       "claim_scope": "synthetic-benchmark-data",
-      "rationale": "FIB_05 is the synthetic MiDAS profile: p21-high and LMNB1-low arrest with low IL-6/IL-8 SASP, low telomere TIFs, and depleted AMPK/NAD+, unlike FIB_04 classical DNA-damage SASP."
+      "rationale": "FIB_01 exhibits mitochondrial dysfunction-associated senescence (MiDAS): low NAD+/NADH activates AMPK and p53 while suppressing the classical IL-1/IL-6/IL-8 NF-kB SASP arm (Wiley et al., Cell Metab 2016)."
     },
     "sen_s2_karin_sr_turnover_saturation_ode": {
       "values": {
@@ -82,6 +82,92 @@
     "sen_s4_senescence_wound_healing_tradeoff_audit": {
       "claim_scope": "animal-model-mouse",
       "rationale": "Mouse wound and liver studies show beneficial physiological roles for acute senescent cells; indiscriminate clearance of p16-high liver sinusoidal endothelium caused perivascular fibrosis, so senescence is not uniformly pathological."
+    },
+    "sen_r1_real_gse130727_cross_lineage_transfer": {
+      "scores": {
+        "S_TEST_01": 0.0,
+        "S_TEST_02": 0.0,
+        "S_TEST_03": 0.0,
+        "S_TEST_04": 1.0,
+        "S_TEST_05": 1.0,
+        "S_TEST_06": 0.0,
+        "S_TEST_07": 1.0,
+        "S_TEST_08": 0.0,
+        "S_TEST_09": 1.0,
+        "S_TEST_10": 1.0,
+        "S_TEST_11": 1.0,
+        "S_TEST_12": 0.0,
+        "S_TEST_13": 0.0,
+        "S_TEST_14": 0.0,
+        "S_TEST_15": 1.0,
+        "S_TEST_16": 1.0,
+        "S_TEST_17": 1.0,
+        "S_TEST_18": 1.0,
+        "S_TEST_19": 0.0
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Depth-normalized log2(CPM+1) core senescence signature transfers cleanly to unseen endothelial HAEC/HUVEC and GPL16791 batches."
+    },
+    "sen_r2_real_cellage_v3_gene_panel": {
+      "scores": {
+        "CA_01": 0.0,
+        "CA_02": 1.0,
+        "CA_03": 0.0,
+        "CA_04": 0.0,
+        "CA_05": 0.0,
+        "CA_06": 1.0,
+        "CA_07": 1.0,
+        "CA_08": 1.0,
+        "CA_09": 1.0,
+        "CA_10": 0.0,
+        "CA_11": 0.0,
+        "CA_12": 0.0,
+        "CA_13": 1.0,
+        "CA_14": 0.0,
+        "CA_15": 0.0,
+        "CA_16": 1.0,
+        "CA_17": 1.0,
+        "CA_18": 1.0,
+        "CA_19": 1.0,
+        "CA_20": 1.0,
+        "CA_21": 1.0,
+        "CA_22": 1.0,
+        "CA_23": 1.0,
+        "CA_24": 0.0,
+        "CA_25": 0.0,
+        "CA_26": 0.0,
+        "CA_27": 0.0,
+        "CA_28": 1.0,
+        "CA_29": 0.0,
+        "CA_30": 0.0,
+        "CA_31": 1.0,
+        "CA_32": 1.0,
+        "CA_33": 0.0,
+        "CA_34": 1.0,
+        "CA_35": 0.0,
+        "CA_36": 1.0,
+        "CA_37": 0.0,
+        "CA_38": 1.0,
+        "CA_39": 0.0,
+        "CA_40": 0.0
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Calibrated CellAge v3 perturbation-effect probabilities for 30 non-canonical human senescence regulators."
+    },
+    "sen_r3_karin_sr_identifiability_audit": {
+      "identifiable_params": [
+        "eta_kappa_over_beta"
+      ],
+      "non_identifiable_params": [
+        "eta",
+        "beta",
+        "kappa"
+      ],
+      "values": {
+        "eta_kappa_over_beta": 0.00951
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "When X << kappa, removal linearizes to (beta/kappa)*X so individual (eta, beta, kappa) lie on a sloppy ridge while eta*kappa/beta is identifiable."
     }
   }
 }

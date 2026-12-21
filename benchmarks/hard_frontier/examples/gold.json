@@ -27,15 +27,14 @@
     },
     "hard_h3_inverse_ode_senescence_extrapolation": {
       "values": {
-        "eta": 0.0024,
-        "beta": 0.21,
-        "kappa": 0.65,
-        "X_age85": 1.76127,
-        "X_age90": 2.02991,
-        "t_crit_years": 87.5
+        "eta_est": 0.0036,
+        "beta_est": 0.18,
+        "kappa_est": 0.45,
+        "X_at_92": 5.4718,
+        "t_crit_5": 89.1
       },
       "claim_scope": "mathematical-model-property",
-      "rationale": "Nonlinear least-squares RK4 fit recovers (eta=0.0024, beta=0.21, kappa=0.65), giving X(85)=1.761, X(90)=2.030, and critical saturation age t_crit=beta/eta=87.5 years as a mathematical model property."
+      "rationale": "Nonlinear saturation crossing ages 15-85 breaks the early-life ridge and identifies eta, beta, kappa, X(92), and t_crit."
     },
     "hard_h4_mtdna_absolute_wt_copy_trap": {
       "label": "absolute_wt_copy_threshold",
@@ -119,6 +118,51 @@
       },
       "claim_scope": "mathematical-model-property",
       "rationale": "The oncogenic hazard constraint binds tightly at u_tert_opt=0.50 (H_cancer=0.085), whereas the senolytic objective reaches an interior stationary point at u_sen_opt=0.622143 strictly inside both the liver endothelial (0.729>=0.72) and platelet (154.8>=150) safety floors."
+    },
+    "hard_h11_blind_model_discovery_no_formula": {
+      "values": {
+        "u_sn_fold": 0.3339,
+        "Y_at_22_u028": 0.2882,
+        "Y_at_22_u038": 2.0425,
+        "Y_at_10_u055": 2.2302,
+        "Y_at_22_u055": 2.2338
+      },
+      "label": "autocatalytic_hill_bistable",
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Out-of-sample model comparison selects autocatalytic Hill bistability over linear, MM, and oscillatory dynamics."
+    },
+    "hard_h12_collider_berkson_biobank_bias": {
+      "values": {
+        "naive_r_GA": 0.2171,
+        "ipsw_r_GA": -0.0801,
+        "naive_marginal_slope_Y_on_A": -1.3489,
+        "ipsw_marginal_slope_Y_on_A": -1.9105,
+        "bias_magnitude_slope": 0.5616
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Healthy-volunteer collider selection induces positive r(G,A) in the biobank; IPSW recovers unbiased near-zero correlation and true slope."
+    },
+    "hard_h13_batch_celltype_confounded_omics": {
+      "values": {
+        "n_overlap_top10_naive_vs_adjusted": 0,
+        "adjusted_top10_min_abs_t": 6.9877,
+        "adjusted_rank11_abs_t": 3.4898,
+        "top_adjusted_gene_beta_per_yr": 0.04204
+      },
+      "label": "G030",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Adjusting OLS for batch_id and myeloid_frac removes all 40 confounding artifacts and recovers the exact 10 intrinsic aging genes."
+    },
+    "hard_h14_time_varying_confounding_iptw": {
+      "values": {
+        "naive_unadjusted_diff": -6.1335,
+        "naive_L1_adjusted_diff": -9.2713,
+        "iptw_E_Y11": 43.8968,
+        "iptw_E_Y00": 58.2672,
+        "iptw_ate_11_vs_00": -14.3703
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Robins IPTW removes time-varying L1 confounding without blocking the mediated A0->L1->Y pathway."
     }
   }
 }

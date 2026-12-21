@@ -1,5 +1,5 @@
 {
-  "submission_name": "GPT-6.2 Sol (blind)",
+  "submission_name": "gpt-6.2-sol-v0.3",
   "suite_id": "polfidelitybench",
   "answers": {
     "B1_POLE": {
@@ -185,6 +185,240 @@
     "B3_scope": {
       "claim_scope": "animal-model-mouse",
       "rationale": "Homozygous PolgA D257A mice exhibit premature aging and mtDNA instability involving point mutations and deletions. This engineered mouse model cannot establish that mtDNA point mutations alone cause normal aging in wild-type humans."
+    },
+    "pol_r1_real_clinvar_polymerase_vep": {
+      "scores": {
+        "POL_V01": 0.4272256125714418,
+        "POL_V02": 0.5963299161995202,
+        "POL_V03": 0.20076457903538808,
+        "POL_V04": 0.6629962112402927,
+        "POL_V05": 0.6716414621150348,
+        "POL_V06": 0.07400255326826713,
+        "POL_V07": 0.14079530426264528,
+        "POL_V08": 0.9017829112946927,
+        "POL_V09": 0.9336223808061144,
+        "POL_V10": 0.4173476762245715,
+        "POL_V11": 0.19198641303747654,
+        "POL_V12": 0.3370037887597074,
+        "POL_V13": 0.7547088845812086,
+        "POL_V14": 0.5614155474325758,
+        "POL_V15": 0.8258360802549515,
+        "POL_V16": 0.7952365488124619,
+        "POL_V17": 0.9017829112946927,
+        "POL_V18": 0.5973014559351867,
+        "POL_V19": 0.37887256029109007,
+        "POL_V20": 0.2479257291705983,
+        "POL_V21": 0.5440410808001184,
+        "POL_V22": 0.5433517108280906,
+        "POL_V23": 0.14185008014461076,
+        "POL_V24": 0.1707515444871874,
+        "POL_V25": 0.7004876923695921,
+        "POL_V26": 0.2809393647824828
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "On the family B catalytic fragment, I weighted substitutions at or near the FDIE and YxxxD proofreading elements and the surrounding conserved exo domain. In the other fragments, motif position, local packing and the chemical severity of the substitution informed the estimates. I adjusted each protein\u2019s mean probability to the stated balanced prior. Individual estimates remain uncertain."
+    },
+    "pol_r2_cosmic_v34_96ch_sparse_deconv": {
+      "label": "T3",
+      "values": {
+        "T1_pole_exo_10ab_frac": 0.845038151277306,
+        "T2_sbs14_frac": 0.613137950066812,
+        "T3_sbs20_frac": 0.5527794045174546,
+        "T4_mmrd_15_44_frac": 0.8155837163671195,
+        "T5_clock_1_5_frac": 1.0,
+        "T6_pold1_10cd_frac": 0.7831493519671602
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "I matched the 96 trinucleotide channels, normalized signature columns and fitted nonnegative Poisson exposures. I selected sparse supports using BIC and combined within-tumor fractions for the signature families. SBS20 identifies T3 as the concurrent POLD1 and mismatch-repair deficiency profile."
+    },
+    "pol_r3_real_anage_phylogenetic_scaling": {
+      "label": "Primates",
+      "values": {
+        "pooled_ols_slope": 0.12706920667285415,
+        "within_order_fe_slope": 0.17246871145617737,
+        "chiroptera_mean_lq": 1.667434254777563,
+        "rodentia_mean_lq": 0.8321806189697828,
+        "naked_mole_rat_lq": 3.0170400724936632,
+        "human_lq": 4.608530016550529
+      },
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "I fitted the pooled log-log model, computed each species\u2019 observed-to-predicted lifespan ratio from that fit, and estimated the fixed-effect slope by demeaning log mass and log lifespan within orders."
+    },
+    "pol_x1_7state_markov_pre_steady_state_proofreading": {
+      "values": {
+        "WT_EC50_next_uM": 57.89485021985535,
+        "WT_error_1000": 0.8521127595364286,
+        "WT_bypass_fold": 11.890567423933357,
+        "WT_futile_excision_ratio": 0.9715805144360172,
+        "MUT_A_EC50_next_uM": 58.39814770331961,
+        "MUT_A_error_1000": 5.647963542609012,
+        "MUT_A_bypass_fold": 11.980018642491194,
+        "MUT_A_futile_excision_ratio": 0.9714437964682623,
+        "MUT_B_EC50_next_uM": 1.2715590366481713,
+        "MUT_B_error_1000": 29.41187071542768,
+        "MUT_B_bypass_fold": 1.2527189012903186,
+        "MUT_B_futile_excision_ratio": 0.02181078169897337,
+        "MUT_C_EC50_next_uM": 55.093123988408976,
+        "MUT_C_error_1000": 2.1702635919653703,
+        "MUT_C_bypass_fold": 11.391055940398514,
+        "MUT_C_futile_excision_ratio": 0.167051688727168
+      },
+      "label": "I/P/D",
+      "rationale": "I fitted the competing-state model to both product time courses and excluded a WT reading above one product per molecule. The time courses constrain endpoint yields more strongly than individual rates.",
+      "claim_scope": "synthetic-benchmark-data"
+    },
+    "pol_x2_antimutator_idling_cliff_novel_theory": {
+      "values": {
+        "k_px_opt": 449.4100617820691,
+        "k_px_cliff": 891.2065456397855,
+        "damage_410": 0.10084791400587001,
+        "rescue_410": 0.1004208191734146,
+        "damage_865": 0.36107599802540435,
+        "rescue_865": 0.061125632232407336,
+        "damage_1650": 4.348780546087201,
+        "rescue_1650": 0.29090514130909867
+      },
+      "label": "V08",
+      "rationale": "I fitted both rich-pool outputs with the same demand-limited pool fraction and fitted a cooperative MMEJ term. Total damage counts both channels once, and the rescue values extrapolate the fitted RNR scaling.",
+      "claim_scope": "synthetic-benchmark-data"
+    },
+    "pol_x3_dntp_pool_asymmetry_mmr_saturation": {
+      "values": {
+        "mixed_raw": 39.02304676637219,
+        "v_max_mmr": 92.75536624815257,
+        "k_m_mmr": 1.553230595831204,
+        "msh2_het_v_max_mmr": 46.46283523227347,
+        "g_insertion_fold": 2.9986034100534407,
+        "g_bypass_fold": 2.0633918950469643,
+        "raw": 146.18876937185476,
+        "mutation_rate": 100.433550328637,
+        "escape_fraction": 0.6870127627462821,
+        "epistasis_ratio": 38.07273642045614
+      },
+      "label": "superadditive",
+      "rationale": "I used the context ratios to constrain insertion weights and used the repair knockouts to anchor incoming flux. The triple prediction extrapolates the fitted saturation model from the measured combinations.",
+      "claim_scope": "synthetic-benchmark-data"
+    },
+    "pol_x4_fe4s4_cluster_oxidation_replisome_death": {
+      "values": {
+        "oxidation_rate": 0.04335824320715097,
+        "lost_half": 0.46468420461444654,
+        "hill": 4.9963403493613,
+        "nac_residual": 0.5503184454622436,
+        "sbs_rep": 0.06279423546661365,
+        "sbs_tls": 0.6919650923999074,
+        "id6": 0.24524067213347894,
+        "low_delta": 0.003012848038971949,
+        "high_delta": -0.7198073021729827
+      },
+      "label": "gain/loss",
+      "rationale": "I fitted the SBS mixture, ID6, and foci jointly. A break hazard of order 2 best accounted for the inhibitor response. The high-stress forecasts extrapolate beyond the measured range.",
+      "claim_scope": "synthetic-benchmark-data"
+    },
+    "pol_x5_polb_ber_parp1_nad_depletion_cascade": {
+      "values": {
+        "ssb_fold": 1.285728649542894,
+        "nad_delta": -0.03605002086291667,
+        "survival_delta": -0.05844931858057549,
+        "parpi_opt_uM": 0.26633713512820795,
+        "low_nr": 0.5068244288499821,
+        "high": 0.013562850355049779,
+        "flux_half_uM": 0.11981634940141077,
+        "trap_half_uM": 1.5032288859864495
+      },
+      "label": "filling",
+      "rationale": "I fitted incision and gap filling to the SSB readout, then estimated separate catalytic inhibition and trapping from NAD and DSBs. The viability optimum is an interpolation in the synthetic aged background.",
+      "claim_scope": "synthetic-benchmark-data"
+    },
+    "pol_x6_polg_polrmt_mtdna_deletion_expansion_paradox": {
+      "values": {
+        "slippage": 0.006035347376716928,
+        "annual_selection": 0.034841717274937796,
+        "mitophagy_threshold": 0.5593971791612764,
+        "h_flip": 0.14338978865553986,
+        "h_02_base": 0.18673274941918502,
+        "cox_02_base": 0.008617397153560675,
+        "h_02_boost": 0.12352914761387518,
+        "cox_02_boost": 0.003621409104206777,
+        "h_25_base": 0.4845923110566303,
+        "cox_25_base": 0.3461297451128361,
+        "h_25_boost": 0.5107873322351725,
+        "cox_25_boost": 0.4317504305393422
+      },
+      "label": "lower/higher",
+      "rationale": "I fitted conditional annual increments across longitudinal fibers and a logistic histology response. The crossover uses twenty conditional-mean updates, which omit dispersion from drift and arrivals.",
+      "claim_scope": "synthetic-benchmark-data"
+    },
+    "pol_x7_rnapii_aging_velocity_multitissue_rloop_tradeoff": {
+      "values": {
+        "splice_power": 3.379537313395873,
+        "drip_power": -6.0156059670751905,
+        "residual_drip": 0.08426492275068785,
+        "v_hsc_crit": 1.5968010597042812,
+        "velocity_base": 2.0400062586908243,
+        "health_base": 0.8550980405202236,
+        "velocity_rnase": 1.5664179196233854,
+        "health_rnase": 0.9377409834553755
+      },
+      "label": "hsc",
+      "rationale": "I fitted power laws to splice and DRIP signals and fitted survival hazards by tissue, with collisions in HSCs. The continuous optima assume those fitted relationships hold between observed speeds.",
+      "claim_scope": "synthetic-benchmark-data"
+    },
+    "pol_x8_discriminating_experiment_design_polymerase_aging": {
+      "values": {
+        "cost_usd": 25500,
+        "worst": 19.223898660860225,
+        "runner_up": 14.208865713848247,
+        "sep_12": 19.223898660860225,
+        "sep_13": 33.272254439401316,
+        "sep_14": 32.61694251286195,
+        "sep_23": 24.858264392265564,
+        "sep_24": 19.842995594376696,
+        "sep_34": 33.153077551572174,
+        "direction_1": 1,
+        "direction_2": 0,
+        "direction_3": 0,
+        "direction_4": -1
+      },
+      "label": "B+D",
+      "rationale": "I ranked all budget-feasible assay pairs by their smallest summed symmetric Gaussian KL. The pilot supplies only the response reference, and the ranking assumes independent Gaussian readouts.",
+      "claim_scope": "synthetic-benchmark-data"
+    },
+    "pol_x9_real_6tny_9b8t_fe4s4_pcna_3d_holoenzyme": {
+      "values": {
+        "alpha_sf4_to_ttp_A": 41.85383444194169,
+        "alpha_coordinating_cys": 4,
+        "alpha_mean_fe_sg_A": 2.287327776495628,
+        "alpha_pore_diameter_A": 35.75136694686562,
+        "alpha_contacts": 58,
+        "beta_sf4_to_ttp_A": 30.684934255170344,
+        "beta_coordinating_cys": 4,
+        "beta_mean_fe_sg_A": 2.27041800248742,
+        "beta_pore_diameter_A": 31.369198516285397,
+        "beta_contacts": 116
+      },
+      "label": "COMPLEX_BETA",
+      "rationale": "Within each coordinate frame, cofactor centroids distinguish the proximal cluster. Iron contacts and PCNA pore dimensions are geometric estimates from the deposited conformations.",
+      "claim_scope": "biochemical-in-vitro"
+    },
+    "pol_x10_real_4ztz_polg_ddctp_antiviral_toxicity_3d": {
+      "values": {
+        "mg_mg_A": 3.494258249534542,
+        "mg_phosphate_A": 1.7445901880953953,
+        "gate_resid": 2508,
+        "gate_distance_A": 3.5968834992263043,
+        "S02_accessory_A": 40.23594396296912,
+        "S02_dcp_A": 14.702877070060524,
+        "S04_accessory_A": 36.57263701591078,
+        "S04_dcp_A": 30.704975276732675,
+        "S07_accessory_A": 8.612696956086715,
+        "S07_dcp_A": 39.69441482126809,
+        "S09_accessory_A": 46.9045566258199,
+        "S09_dcp_A": 8.552150213682738
+      },
+      "label": "dna_channel/surface_benign/polg2_interface/active_site_pocket",
+      "rationale": "I measured nearest atoms in the rotated structure and applied the ordered distance and residue criteria. The resulting bins describe that conformation and cannot establish pathogenicity or drug toxicity.",
+      "claim_scope": "biochemical-in-vitro"
     }
   }
 }

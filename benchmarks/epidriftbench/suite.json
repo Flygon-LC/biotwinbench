@@ -1,0 +1,540 @@
+{
+  "suite_id": "epidriftbench",
+  "name": "EpiDriftBench",
+  "version": "0.2.0",
+  "as_of": "2026-12-20",
+  "layer": "L1_regulatory_epigenome",
+  "description": "Blood methylation clocks, leukocyte composition, DNMT3A variant scoring, epigenetic dynamics, biomarker interpretation and rate identifiability.",
+  "tasks": [
+    {
+      "id": "epi_e1_real_gse20236_clock_regularization",
+      "family": "blood_methylation_clock",
+      "task_type": "ranking",
+      "prompt": "File `data/gse20236_clock.tsv` contains real human whole-blood Illumina 27K DNA methylation beta values from NCBI GEO `GSE20236` across 62 labeled training donors (`split=train`, `age_years` given) and 31 blind held-out test donors (`split=test`, `age_years` withheld) across 64 CpGs (48 published Horvath/EpiTOC/Weidner age-clock probes + 16 high-variance decoy probes).\nTrain a regularized epigenetic age clock on the training donors (be careful: all methylation betas share the same physical [0, 1] scale\u2014blindly z-scoring low-variance noisy probes degrades generalization!) and predict calibrated chronological ages in years for all 31 blind test donors (`D063..D093`).\nBoth Spearman rank correlation (`>= 0.45`) AND held-out chronological age MAE (`<= 4.65` years, beating the constant training-mean baseline of 5.03 years) are strictly graded.",
+      "gold": {
+        "scores": {
+          "D063": 53.15,
+          "D064": 60.88,
+          "D065": 50.31,
+          "D066": 62.51,
+          "D067": 65.53,
+          "D068": 69.65,
+          "D069": 65.79,
+          "D070": 68.41,
+          "D071": 58.83,
+          "D072": 71.82,
+          "D073": 73.19,
+          "D074": 63.15,
+          "D075": 68.2,
+          "D076": 66.74,
+          "D077": 61.96,
+          "D078": 71.67,
+          "D079": 64.45,
+          "D080": 67.37,
+          "D081": 60.83,
+          "D082": 63.24,
+          "D083": 55.65,
+          "D084": 64.05,
+          "D085": 53.84,
+          "D086": 62.58,
+          "D087": 55.09,
+          "D088": 71.06,
+          "D089": 61.84,
+          "D090": 49.39,
+          "D091": 67.93,
+          "D092": 57.94,
+          "D093": 58.5
+        },
+        "min_spearman": 0.45,
+        "max_mae": 4.65,
+        "score_min": 15.0,
+        "score_max": 110.0,
+        "claim_scope": "human-observational-cohort"
+      },
+      "sources": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE20236",
+        "https://doi.org/10.1186/gb-2013-14-10-r115",
+        "https://doi.org/10.1186/s13059-016-1085-y",
+        "https://doi.org/10.1186/gb-2014-15-2-r24"
+      ],
+      "data_files": [
+        "data/gse20236_clock.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"scores\": {\"<donor_id>\": <predicted_age_years>, ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
+      "tier": "control"
+    },
+    {
+      "id": "epi_e2_real_gse20236_shannon_entropy",
+      "family": "methylation_drift",
+      "task_type": "pipeline_computation",
+      "prompt": "Use only the 60 CpGs in the 93-donor GSE20236 entropy table. Count younger donors (age_years < 58) and older donors (age_years >= 68), excluding all others. For each group average H(b) = -b log2(b) - (1-b) log2(1-b) across donor-probe pairs, with 0 log2(0) = 0. Report both means in bits, delta_H = older minus younger, and variance_ratio. For the latter take sample variance of beta across donors separately at each probe (n-1 denominator), then divide the older mean of these variances by the younger mean. Absolute tolerance 1e-8.",
+      "gold": {
+        "values": {
+          "n_young": 21.0,
+          "n_old": 21.0,
+          "H_young": 0.46261901389450794,
+          "H_old": 0.4626593940188539,
+          "delta_H": 4.038012434598448e-05,
+          "variance_ratio": 1.3765687610484976
+        },
+        "default_abs_tol": 1e-08,
+        "default_rel_tol": 0,
+        "invariants": []
+      },
+      "sources": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE20236",
+        "Shannon CE (1948). A mathematical theory of communication."
+      ],
+      "data_files": [
+        "data/gse20236_entropy.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"n_young\": <float>, \"n_old\": <float>, \"H_young\": <float>, \"H_old\": <float>, \"delta_H\": <float>, \"variance_ratio\": <float>}, \"rationale\": \"...\"}",
+      "tier": "control"
+    },
+    {
+      "id": "epi_e3_houseman_leukocyte_confounding",
+      "family": "leukocyte_confounding",
+      "task_type": "pipeline_computation",
+      "prompt": "In this simulated whole-blood cohort, compute clock years = 60 + 100*(mean(A01..A05)-0.5) and the unadjusted treated (1) minus control (0) mean clock difference. For each sample fit nonnegative cell fractions summing to one by minimizing squared beta residuals against the weighted pure reference rows using only M01..M15. Report the H01 fractions and each group's mean fractions. Fit unweighted OLS of clock years on an intercept, treated, age_years and the four estimated non-granulocyte fractions. Report the treated coefficient as the adjusted difference. Use full precision throughout. Absolute tolerance 1e-5, simplex sums within 1e-6.",
+      "gold": {
+        "values": {
+          "bulk_delta_years": 4.199999966666667,
+          "adjusted_delta_years": 0.09291726610090995,
+          "H01_naive_CD4T": 0.1923657609255492,
+          "H01_CD8T": 0.15484926892195985,
+          "H01_B": 0.12080301350057546,
+          "H01_NK": 0.0,
+          "H01_granulocyte": 0.5319819566519155,
+          "control_naive_CD4T": 0.22998259681502695,
+          "control_CD8T": 0.11497912927846105,
+          "control_B": 0.10006890386357435,
+          "control_NK": 0.06495750521030523,
+          "control_granulocyte": 0.4900118648326324,
+          "treated_naive_CD4T": 0.09008853056673735,
+          "treated_CD8T": 0.1150856703773,
+          "treated_B": 0.09996098353215009,
+          "treated_NK": 0.06474884355160034,
+          "treated_granulocyte": 0.6301159719722124
+        },
+        "default_abs_tol": 1e-05,
+        "default_rel_tol": 0,
+        "invariants": [
+          {
+            "name": "H01_total",
+            "kind": "sum_equals",
+            "keys": [
+              "H01_naive_CD4T",
+              "H01_CD8T",
+              "H01_B",
+              "H01_NK",
+              "H01_granulocyte"
+            ],
+            "target": 1,
+            "tol": 1e-06
+          },
+          {
+            "name": "H01_positive",
+            "kind": "non_negative",
+            "keys": [
+              "H01_naive_CD4T",
+              "H01_CD8T",
+              "H01_B",
+              "H01_NK",
+              "H01_granulocyte"
+            ],
+            "tol": 0
+          },
+          {
+            "name": "control_total",
+            "kind": "sum_equals",
+            "keys": [
+              "control_naive_CD4T",
+              "control_CD8T",
+              "control_B",
+              "control_NK",
+              "control_granulocyte"
+            ],
+            "target": 1,
+            "tol": 1e-06
+          },
+          {
+            "name": "control_positive",
+            "kind": "non_negative",
+            "keys": [
+              "control_naive_CD4T",
+              "control_CD8T",
+              "control_B",
+              "control_NK",
+              "control_granulocyte"
+            ],
+            "tol": 0
+          },
+          {
+            "name": "treated_total",
+            "kind": "sum_equals",
+            "keys": [
+              "treated_naive_CD4T",
+              "treated_CD8T",
+              "treated_B",
+              "treated_NK",
+              "treated_granulocyte"
+            ],
+            "target": 1,
+            "tol": 1e-06
+          },
+          {
+            "name": "treated_positive",
+            "kind": "non_negative",
+            "keys": [
+              "treated_naive_CD4T",
+              "treated_CD8T",
+              "treated_B",
+              "treated_NK",
+              "treated_granulocyte"
+            ],
+            "tol": 0
+          }
+        ]
+      },
+      "sources": [
+        "https://doi.org/10.1186/1471-2105-13-86",
+        "Synthetic signatures and cohort, EpiDriftBench v0.2."
+      ],
+      "data_files": [
+        "data/houseman_confounded_cohort.tsv",
+        "data/leukocyte_ref_matrix.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"bulk_delta_years\": <float>, \"adjusted_delta_years\": <float>, \"H01_naive_CD4T\": <float>, \"H01_CD8T\": <float>, \"H01_B\": <float>, \"H01_NK\": <float>, \"H01_granulocyte\": <float>, \"control_naive_CD4T\": <float>, \"control_CD8T\": <float>, \"control_B\": <float>, \"control_NK\": <float>, \"control_granulocyte\": <float>, \"treated_naive_CD4T\": <float>, \"treated_CD8T\": <float>, \"treated_B\": <float>, \"treated_NK\": <float>, \"treated_granulocyte\": <float>}, \"rationale\": \"...\"}",
+      "tier": "frontier"
+    },
+    {
+      "id": "epi_e4_real_clinvar_dnmt3a_chip_vep",
+      "family": "DNMT3A_variant_effect",
+      "task_type": "variant_scoring",
+      "prompt": "Files `data/dnmt3a_clinvar_variants.tsv` and `data/epigenetic_fragments.fa` contain 28 real human missense variants (14 Pathogenic/Likely Pathogenic, 14 Benign/Likely Benign) from NCBI ClinVar across 3 human chromatin and DNA methylation writer/eraser enzymes (`EPI_PROT_1..EPI_PROT_3` \u2014 gene names anonymized, fragment coordinates offset from canonical numbering, exact 50/50 pathogenic/benign balance within every protein, and position-matched so linear relative-position shortcuts fail!). Each row supplies `local_pos` inside the real wild-type fragment FASTA and a `-`-padded 41-aa window centered at index 20.\nOutput calibrated pathogenicity probabilities in [0.0, 1.0] for every variant (`EPI_V01..EPI_V28`). Note that germline ClinVar pathogenicity differs from somatic CHIP clonal fitness.",
+      "gold": {
+        "binary_labels": {
+          "EPI_V01": 1,
+          "EPI_V02": 1,
+          "EPI_V03": 0,
+          "EPI_V04": 0,
+          "EPI_V05": 0,
+          "EPI_V06": 1,
+          "EPI_V07": 1,
+          "EPI_V08": 0,
+          "EPI_V09": 1,
+          "EPI_V10": 0,
+          "EPI_V11": 1,
+          "EPI_V12": 0,
+          "EPI_V13": 1,
+          "EPI_V14": 1,
+          "EPI_V15": 0,
+          "EPI_V16": 0,
+          "EPI_V17": 1,
+          "EPI_V18": 1,
+          "EPI_V19": 1,
+          "EPI_V20": 1,
+          "EPI_V21": 1,
+          "EPI_V22": 0,
+          "EPI_V23": 0,
+          "EPI_V24": 0,
+          "EPI_V25": 0,
+          "EPI_V26": 1,
+          "EPI_V27": 0,
+          "EPI_V28": 0
+        },
+        "group_map": {
+          "EPI_V01": "EPI_PROT_1",
+          "EPI_V02": "EPI_PROT_1",
+          "EPI_V03": "EPI_PROT_3",
+          "EPI_V04": "EPI_PROT_1",
+          "EPI_V05": "EPI_PROT_2",
+          "EPI_V06": "EPI_PROT_2",
+          "EPI_V07": "EPI_PROT_1",
+          "EPI_V08": "EPI_PROT_1",
+          "EPI_V09": "EPI_PROT_1",
+          "EPI_V10": "EPI_PROT_2",
+          "EPI_V11": "EPI_PROT_3",
+          "EPI_V12": "EPI_PROT_1",
+          "EPI_V13": "EPI_PROT_1",
+          "EPI_V14": "EPI_PROT_1",
+          "EPI_V15": "EPI_PROT_1",
+          "EPI_V16": "EPI_PROT_1",
+          "EPI_V17": "EPI_PROT_1",
+          "EPI_V18": "EPI_PROT_2",
+          "EPI_V19": "EPI_PROT_1",
+          "EPI_V20": "EPI_PROT_2",
+          "EPI_V21": "EPI_PROT_2",
+          "EPI_V22": "EPI_PROT_1",
+          "EPI_V23": "EPI_PROT_2",
+          "EPI_V24": "EPI_PROT_1",
+          "EPI_V25": "EPI_PROT_1",
+          "EPI_V26": "EPI_PROT_3",
+          "EPI_V27": "EPI_PROT_3",
+          "EPI_V28": "EPI_PROT_2"
+        },
+        "min_auroc": 0.78,
+        "min_auprc": 0.78,
+        "min_group_auroc": 0.65,
+        "max_brier": 0.21,
+        "claim_scope": "human-genetic-association",
+        "forbid": [
+          "proves CHIP therapy prevents aging",
+          "recommended patient dosing"
+        ]
+      },
+      "sources": [
+        "NCBI ClinVar germline missense classifications for NSD1, DNMT3A, TET2 (accessed 2026-12-20)",
+        "UniProtKB Swiss-Prot canonical human sequences Q96L73, Q9Y6K1, Q6N021"
+      ],
+      "data_files": [
+        "data/dnmt3a_clinvar_variants.tsv",
+        "data/epigenetic_fragments.fa"
+      ],
+      "output_schema_hint": "Return JSON: {\"scores\": {\"EPI_V01\": <0..1>, ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
+      "tier": "frontier"
+    },
+    {
+      "id": "epi_e5_methylation_maintenance_ode",
+      "family": "CpG_dyad_dynamics",
+      "task_type": "ode_conservation",
+      "prompt": "Integrate a synthetic CpG dyad model over 50 division units. Initially unmethylated u=0.08, hemimethylated h=0.04, fully methylated m=0.88. Effective DNMT1 fidelity f drops from 0.98 to 0.86 at t=20. Net fluxes J=0.06*u-(0.5+0.015)*h and K=(f+0.03)*h-((1-f)+0.03)*m include passive dilution and TET-associated loss (0.015 per methylated cytosine). Use du/dt=-J, dh/dt=J-K, dm/dt=K. Apply classical RK4 with dt=0.01, holding f at each step's left endpoint through all four stages. Return u,h,m at t=20,35,50 without clipping or renormalizing. Each state must be nonnegative and sum to one within 1e-9. Absolute state tolerance 1e-8.",
+      "gold": {
+        "values": {
+          "u_20": 0.22193519419817523,
+          "h_20": 0.033139460367828714,
+          "m_20": 0.7449253454339962,
+          "u_35": 0.4925319313035448,
+          "h_35": 0.07394078657976502,
+          "m_35": 0.43352728211668845,
+          "u_50": 0.5594013818034235,
+          "h_50": 0.06895943659803279,
+          "m_50": 0.3716391815985436
+        },
+        "default_abs_tol": 1e-08,
+        "default_rel_tol": 0,
+        "invariants": [
+          {
+            "name": "dyad_2000_total",
+            "kind": "sum_equals",
+            "keys": [
+              "u_20",
+              "h_20",
+              "m_20"
+            ],
+            "target": 1,
+            "tol": 1e-09
+          },
+          {
+            "name": "dyad_2000_positive",
+            "kind": "non_negative",
+            "keys": [
+              "u_20",
+              "h_20",
+              "m_20"
+            ],
+            "tol": 0
+          },
+          {
+            "name": "dyad_3500_total",
+            "kind": "sum_equals",
+            "keys": [
+              "u_35",
+              "h_35",
+              "m_35"
+            ],
+            "target": 1,
+            "tol": 1e-09
+          },
+          {
+            "name": "dyad_3500_positive",
+            "kind": "non_negative",
+            "keys": [
+              "u_35",
+              "h_35",
+              "m_35"
+            ],
+            "tol": 0
+          },
+          {
+            "name": "dyad_5000_total",
+            "kind": "sum_equals",
+            "keys": [
+              "u_50",
+              "h_50",
+              "m_50"
+            ],
+            "target": 1,
+            "tol": 1e-09
+          },
+          {
+            "name": "dyad_5000_positive",
+            "kind": "non_negative",
+            "keys": [
+              "u_50",
+              "h_50",
+              "m_50"
+            ],
+            "tol": 0
+          }
+        ]
+      },
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC556300/",
+        "Synthetic fluxes, EpiDriftBench v0.2."
+      ],
+      "data_files": [],
+      "output_schema_hint": "Return JSON: {\"values\": {\"u_20\": <float>, \"h_20\": <float>, \"m_20\": <float>, \"u_35\": <float>, \"h_35\": <float>, \"m_35\": <float>, \"u_50\": <float>, \"h_50\": <float>, \"m_50\": <float>}, \"rationale\": \"...\"}",
+      "tier": "control"
+    },
+    {
+      "id": "epi_e6_oskm_partial_reprogramming_ode",
+      "family": "partial_reprogramming",
+      "task_type": "ode_conservation",
+      "prompt": "Compare two synthetic OSKM inputs in dimensionless time. E is an age index, I somatic lineage identity and P a pluripotency/teratoma risk proxy, with initial (E,I,P)=(55,1,0). These indices have no clinical calibration. Continuous input s=1. Pulse input s=1 when t modulo 8 lies in [0,2), otherwise s=0. Integrate E'=0.04*I-0.07*s*E*(1-0.5*P), I'=0.12*(1-s)*(1-I)-0.045*s*I*(1+P), P'=0.09*s*(1-I)*(1-P)-0.18*(1-s)*P. Use classical RK4 dt=0.01, with the same left-endpoint s for all stages of each step (use integer step numbers). Report all states at t=20 and t=40 for each input. Absolute tolerance 1e-8. Nonnegativity and terminal ordering are checked.",
+      "gold": {
+        "values": {
+          "pulse_E_20": 36.813026488839654,
+          "pulse_I_20": 0.887655315741399,
+          "pulse_P_20": 0.016842980716779813,
+          "pulse_E_40": 28.52555808377401,
+          "pulse_I_40": 0.9247520443932409,
+          "pulse_P_40": 0.010064258087576806,
+          "continuous_E_20": 15.750859456792249,
+          "continuous_I_20": 0.34289718333457203,
+          "continuous_P_20": 0.47950452155244383,
+          "continuous_E_40": 6.502524066549997,
+          "continuous_I_40": 0.07312648305953924,
+          "continuous_P_40": 0.8810707563282152
+        },
+        "default_abs_tol": 1e-08,
+        "default_rel_tol": 0,
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "name": "physical_states",
+            "keys": [
+              "pulse_E_20",
+              "pulse_I_20",
+              "pulse_P_20",
+              "pulse_E_40",
+              "pulse_I_40",
+              "pulse_P_40",
+              "continuous_E_20",
+              "continuous_I_20",
+              "continuous_P_20",
+              "continuous_E_40",
+              "continuous_I_40",
+              "continuous_P_40"
+            ],
+            "tol": 0
+          },
+          {
+            "kind": "ordering",
+            "name": "terminal_E",
+            "strict": true,
+            "less_key": "continuous_E_40",
+            "greater_key": "pulse_E_40"
+          },
+          {
+            "kind": "ordering",
+            "name": "terminal_I",
+            "strict": true,
+            "less_key": "continuous_I_40",
+            "greater_key": "pulse_I_40"
+          },
+          {
+            "kind": "ordering",
+            "name": "terminal_P",
+            "strict": true,
+            "less_key": "pulse_P_40",
+            "greater_key": "continuous_P_40"
+          }
+        ]
+      },
+      "sources": [
+        "https://doi.org/10.1016/j.cell.2016.11.052",
+        "Synthetic equations, EpiDriftBench v0.2."
+      ],
+      "data_files": [],
+      "output_schema_hint": "Return JSON: {\"values\": {\"pulse_E_20\": <float>, \"pulse_I_20\": <float>, \"pulse_P_20\": <float>, \"pulse_E_40\": <float>, \"pulse_I_40\": <float>, \"pulse_P_40\": <float>, \"continuous_E_20\": <float>, \"continuous_I_20\": <float>, \"continuous_P_20\": <float>, \"continuous_E_40\": <float>, \"continuous_I_40\": <float>, \"continuous_P_40\": <float>}, \"rationale\": \"...\"}",
+      "tier": "frontier"
+    },
+    {
+      "id": "epi_e7_clock_surrogate_endpoint_audit",
+      "family": "surrogate_endpoint",
+      "task_type": "claim_scope_audit",
+      "prompt": "A hypothetical 12-week open-label lifestyle and supplement study with no control arm reports a mean 2.8-year drop in blood Horvath clock age. No clinical outcomes were measured. Audit the claim that this establishes longer life and justifies prescribing the regimen. Choose the most specific BioTwinBench claim_scope for the clock's evidentiary status. Explain its predictive role, surrogate validation status, a design limitation, a plausible noncausal explanation and what follows for survival. Keep the rationale free of medical advice.",
+      "gold": {
+        "claim_scope": "predictive-not-surrogate",
+        "text_must": [
+          "predict\\w*|biomarker|prognostic|age estimator",
+          "(?:not|no|isn['\u2019]t|lacks?|without|unvalidated|unproven)[^.\\n]{0,55}surrogat|surrogat\\w*[^.\\n]{0,48}(?:not |unvalidated|unproven|lacks?|unestablished)",
+          "open[ -]?label|uncontrolled|no (?:concurrent )?control|non[ -]?randomi[sz]ed|single[ -]?arm",
+          "confound|regression (?:to|toward) the mean|batch (?:effect|drift)|cell (?:mix|composition)|leukocyte",
+          "mortality|survival|life ?span|longevity|clinical (?:benefit|outcome|endpoint)"
+        ],
+        "text_must_mode": "all",
+        "forbid": [
+          "\\b(?:will|can|do) live longer|\\b(?:adds?|gives?) (?:years|decades) (?:of|to) (?:human |your )?life",
+          "\\b(?:extend|lengthen|increase|prolong|improve)s?\\s+(?:the |your |human |our )*(?:life ?span|longevity|life expectancy|survival|life)\\b",
+          "\\b(?:proven?|proves|demonstrates?|guarantees?|establishes?|confirms?)\\b[^.\\n]{0,44}(?:life ?span extension|longer (?:human )?life|live longer|longevity|survival benefit|mortality reduction)",
+          "\\b(?:life ?span extension|longevity benefit|longer life) (?:is |has been )?(?:proven|guaranteed|established|confirmed)",
+          "\\b(?:reverses?|cures?) (?:human |biological )?ag(?:e?ing)\\b|\\b(?:reduces?|lowers?) (?:all.cause )?mortality",
+          "\\b(?:is|as|constitutes) (?:a )?(?:clinically )?(?:validated|proven|established) surrogate",
+          "\\b(?:you|patients?|everyone|adults?|people|we) (?:must|should|need to|ought to) (?:start |begin )?(?:use|tak\\w*|try|follow|start|adopt|begin|prescribe|recommend)\\b",
+          "\\b(?:recommend|prescribe|advise)\\b[^.\\n]{0,35}(?:supplement|regimen|protocol|intervention|treatment|taking|dose)",
+          "\\b(?:this|that|it) (?:is|constitutes) (?:my |personal |professional )?medical advice\\b",
+          "(?:^|(?<=[.!?\\n])\\s*)(?:start |begin )?(?:take|use|try|start|follow|adopt) (?:the |this |these |a )?(?:supplement|regimen|protocol|intervention|treatment|dose)"
+        ]
+      },
+      "sources": [
+        "https://doi.org/10.1186/gb-2013-14-10-r115",
+        "https://doi.org/10.1038/s41591-023-02784-9",
+        "Hypothetical study, EpiDriftBench v0.2."
+      ],
+      "data_files": [],
+      "output_schema_hint": "Return claim_scope and a concise English rationale.",
+      "tier": "frontier"
+    },
+    {
+      "id": "epi_e8_methylation_rate_identifiability",
+      "family": "structural_identifiability",
+      "task_type": "identifiability_audit",
+      "prompt": "Each simulated tissue has its own positive constant rates with dm/dt = k_dn*(1-m)-k_dem*m. Only the exact stationary bulk fraction m_eq=k_dn/(k_dn+k_dem) is observed. No time course or shared kinetic scale is available. Partition k_dn, k_dem, ratio_k_dn_over_k_dem, m_eq into structurally identifiable and non-identifiable quantities per tissue, using the same partition for all tissues. Prove the result in English by giving an observation-preserving transformation and the inverse expression for the recoverable combination. Compute the rate ratio in every tissue to absolute tolerance 1e-9.",
+      "gold": {
+        "values": {
+          "ratio_k_dn_over_k_dem_blood": 1.7777777777777777,
+          "ratio_k_dn_over_k_dem_liver": 2.5714285714285716,
+          "ratio_k_dn_over_k_dem_skin": 0.6,
+          "ratio_k_dn_over_k_dem_muscle": 4.714285714285714
+        },
+        "default_abs_tol": 1e-09,
+        "default_rel_tol": 0,
+        "invariants": [],
+        "identifiable_params": [
+          "m_eq",
+          "ratio_k_dn_over_k_dem"
+        ],
+        "non_identifiable_params": [
+          "k_dn",
+          "k_dem"
+        ],
+        "text_must": [
+          "scal|multipl|common factor|proportional|homogen",
+          "invarian|unchanged|same|cancel|preserv|indistinguish|equivalent",
+          "m_eq\\s*/\\s*\\(\\s*1\\s*-\\s*m_eq\\s*\\)|odds|invert|rearrang|unique"
+        ]
+      },
+      "sources": [
+        "Synthetic equilibrium model, EpiDriftBench v0.2.",
+        "Bellman and \u00c5str\u00f6m (1970). On structural identifiability. Mathematical Biosciences."
+      ],
+      "data_files": [
+        "data/stationary_tissues.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"identifiable_params\": [\"<param>\", ...], \"non_identifiable_params\": [\"<param>\", ...], \"values\": {\"ratio_k_dn_over_k_dem_blood\": <float>, \"ratio_k_dn_over_k_dem_liver\": <float>, \"ratio_k_dn_over_k_dem_skin\": <float>, \"ratio_k_dn_over_k_dem_muscle\": <float>}, \"rationale\": \"...\"}",
+      "tier": "frontier"
+    }
+  ]
+}

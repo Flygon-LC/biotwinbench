@@ -1,5 +1,5 @@
 {
-  "submission_name": "telobench-v0.1-gold",
+  "submission_name": "telobench-v0.3-gold",
   "suite_id": "telobench",
   "answers": {
     "telo_a1_tpp1_tel_patch_mechanism": {
@@ -12,7 +12,7 @@
       "label": "long_telomere_cancer_predisposition",
       "confidence": 0.98,
       "claim_scope": "human-genetic-association",
-      "rationale": "Germline POT1 OB-fold ssDNA-binding variants impair negative feedback on telomerase elongation, producing abnormally long telomeres and predisposition to cancers such as familial melanoma, CLL, and clonal hematopoiesis—illustrating the telomere-length paradox."
+      "rationale": "Germline POT1 OB-fold ssDNA-binding variants impair negative feedback on telomerase elongation, producing abnormally long telomeres and predisposition to cancers such as familial melanoma, CLL, and clonal hematopoiesis\u2014illustrating the telomere-length paradox."
     },
     "telo_a1_multigene_rnp_shelterin_panel": {
       "labels": {
@@ -30,7 +30,7 @@
         "TERT_p.A279T": 0.05,
         "TERT_p.A1062T": 0.12,
         "TERT_p.H412Y": 0.35,
-        "TERT_p.V791I": 0.60,
+        "TERT_p.V791I": 0.6,
         "TERT_p.R865H": 0.82,
         "TERT_p.D712A": 0.98,
         "TERT_p.D868A": 0.99,
@@ -130,6 +130,261 @@
     "telo_a4_leukocyte_tl_biomarker_audit": {
       "claim_scope": "predictive-not-surrogate",
       "rationale": "Leukocyte telomere length is an observational risk correlate, not a validated clinical surrogate endpoint; Mendelian randomization and POT1 cohorts show genetically longer telomeres carry elevated cancer risk, so raising LTL cannot be assumed to slow human aging safely."
+    },
+    "telo_r1_real_clinvar_telomeropathy_vep": {
+      "scores": {
+        "TELO_V01": 1.0,
+        "TELO_V02": 1.0,
+        "TELO_V03": 1.0,
+        "TELO_V04": 1.0,
+        "TELO_V05": 0.0,
+        "TELO_V06": 0.0,
+        "TELO_V07": 0.0,
+        "TELO_V08": 1.0,
+        "TELO_V09": 1.0,
+        "TELO_V10": 1.0,
+        "TELO_V11": 1.0,
+        "TELO_V12": 0.0,
+        "TELO_V13": 1.0,
+        "TELO_V14": 1.0,
+        "TELO_V15": 0.0,
+        "TELO_V16": 0.0,
+        "TELO_V17": 0.0,
+        "TELO_V18": 0.0,
+        "TELO_V19": 0.0,
+        "TELO_V20": 0.0,
+        "TELO_V21": 0.0,
+        "TELO_V22": 0.0,
+        "TELO_V23": 1.0,
+        "TELO_V24": 0.0,
+        "TELO_V25": 1.0,
+        "TELO_V26": 0.0,
+        "TELO_V27": 0.0,
+        "TELO_V28": 0.0,
+        "TELO_V29": 1.0,
+        "TELO_V30": 0.0,
+        "TELO_V31": 0.0,
+        "TELO_V32": 1.0,
+        "TELO_V33": 1.0,
+        "TELO_V34": 1.0,
+        "TELO_V35": 1.0,
+        "TELO_V36": 0.0,
+        "TELO_V37": 0.0,
+        "TELO_V38": 1.0,
+        "TELO_V39": 0.0,
+        "TELO_V40": 1.0,
+        "TELO_V41": 1.0,
+        "TELO_V42": 0.0,
+        "TELO_V43": 1.0,
+        "TELO_V44": 0.0,
+        "TELO_V45": 1.0,
+        "TELO_V46": 1.0
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Calibrated ClinVar pathogenicity scores across all three anonymized telomere-maintenance protein fragments."
+    },
+    "telo_r2_raw_nanopore_telomere_calling": {
+      "values": {
+        "sample_x_median_bp": 5343.5,
+        "sample_y_median_bp": 5115.0,
+        "sample_y_iqr_bp": 5373.8,
+        "sample_x_tvr_frac": 0.0665,
+        "sample_y_tvr_frac": 0.3396,
+        "sample_y_short_frac_lt2500": 0.25
+      },
+      "label": "sample_y_alt",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Strand-aware error-tolerant repeat calling identifies SAMPLE_Y as ALT via elevated TVR fraction, extreme IQR, and critical-short tail."
+    },
+    "telo_r3_real_anage_telomere_allometry": {
+      "values": {
+        "b_tsr_simple": -0.6711,
+        "b_tsr_adjusted": -0.5673,
+        "b_mass_adjusted": 0.05251,
+        "r2_mass_only": 0.59589,
+        "r2_joint": 0.85375,
+        "partial_r2_tsr_given_mass": 0.63809,
+        "loso_min_partial_r2": 0.41036
+      },
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "Telomere shortening rate retains high partial R^2 after controlling for AnAge body mass; comparative species scaling does not prove human causality."
+    },
+    "telo_x1_biogenesis_stoichiometry_epistasis": {
+      "label": "minus_alpha_caps_combo_rescue",
+      "values": {
+        "T01_combo_trap": 57.067,
+        "T01_synergy_ratio": 1.7782,
+        "T02_combo_trap": 68.2773,
+        "T02_synergy_ratio": 0.9712,
+        "T03_combo_trap": 55.4379,
+        "T03_synergy_ratio": 0.9759,
+        "T04_combo_trap": 36.5976,
+        "T04_synergy_ratio": 1.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Stoichiometric assembly is limited by the scarcest of active full-length catalyst, free template RNA, and Cajal-body assembly. Hidden minus-alpha sequesters template RNA, so combo rescue on T02 stays near the PAPD5i ceiling, while T01 shows super-additive combo rescue. Synthetic engine data."
+    },
+    "telo_x2_single_molecule_rap_8oxog_kinetics": {
+      "values": {
+        "ood_mean_repeats": 2.74,
+        "ood_p90_repeats": 7.0,
+        "ood_frac_stall_le3": 0.6963
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Repeat-count histograms identify basal processivity, POT1-TPP1 stimulation, a CST cutoff, and oxo chain termination. The OOD combo is predicted from the fitted Markov repeat-addition distribution. Synthetic ladders only."
+    },
+    "telo_x3_92end_extreme_value_senescence_vs_mean_ltl": {
+      "values": {
+        "pd35_bulk_mean_kb": 7.7705,
+        "pd35_p05_shortest_arm_kb": 0.5563,
+        "pd35_m1_fraction": 0.4625,
+        "pd35_mean_ltl_underestimation_ratio": 2e-06
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "M1 is scored on the shortest of 92 ends. At PD 35 under RTEL1-KD plus ROS, bulk mean length stays well above 3 kb so a mean-LTL rule predicts almost no senescence, while the extreme-value M1 fraction is substantial. Synthetic trajectories."
+    },
+    "telo_x4_synchronized_tissue_collapse_novel_theory": {
+      "label": "Clamped_ShortestEnd_TERT",
+      "values": {
+        "deltaL_cliff_kb": 1.75,
+        "clamped_survival_115": 1.0,
+        "clamped_healthy_years_115": 35.6,
+        "clamped_survival_145": 1.0,
+        "clamped_healthy_years_145": 35.6,
+        "clamped_survival_180": 0.0,
+        "clamped_healthy_years_180": 0.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Clamped_ShortestEnd_TERT crushes length dispersion, so survival stays high until the acute shock exceeds the synchronized buffer and then collapses. Other arms decline more gradually. Synthetic tissue curves, not a human intervention claim."
+    },
+    "telo_x5_nucleo_mitochondrial_tert_shuttle_bifurcation": {
+      "label": "src_inhibition_sign_flip",
+      "values": {
+        "S_flip": 2.0578,
+        "veh_stela_225": 4.7908,
+        "srci_stela_225": 4.9788,
+        "srci_mitosox_225": 205.4293,
+        "srci_mitoq_stela_225": 5.3104,
+        "srci_nuc_cyto_225": 32.3333
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Src inhibition of export is harmful at moderate stress because mitochondrial buffering of ROS is lost, and becomes protective only after export would otherwise starve nuclear shortest-end maintenance. Training stresses stay below S_flip, so the crossing is an extrapolation."
+    },
+    "telo_x6_cst_pola_cstrand_fillin_deceptive_senescence": {
+      "label": "tert_oe_aggravates_cst_atr",
+      "values": {
+        "mech_P01": 5.0,
+        "mech_P02": 1.0,
+        "mech_P03": 2.0,
+        "mech_P04": 3.0,
+        "mech_P05": 4.0,
+        "mech_P06": 5.0,
+        "mech_P07": 3.0,
+        "mech_P08": 1.0,
+        "mech_P09": 3.0,
+        "mech_P10": 2.0,
+        "mech_P11": 4.0,
+        "mech_P12": 5.0,
+        "mech_P13": 5.0,
+        "mech_P14": 1.0,
+        "mech_P15": 2.0,
+        "mech_P16": 3.0,
+        "delta_pATR_TERT_OE_vs_CST": 10.4893,
+        "delta_G_overhang_TERT_OE_vs_CST": 232.206,
+        "delta_pATR_CST_vs_rescue": 13.3951,
+        "delta_G_overhang_CST_vs_rescue": 288.6
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fill-in failure leaves bulk G-strand TRF long and pATM low while the unfilled overhang and pATR rise. Extra catalytic activity extends the unfilled G-strand and aggravates ATR senescence relative to fill-in rescue. Mechanism codes follow the five-class panel."
+    },
+    "telo_x7_m2_crisis_bfb_alt_escape_competition": {
+      "label": "alt_switch_under_terti",
+      "values": {
+        "H1_ATRX_TERTi_P_death": 0.332947,
+        "H1_ATRX_TERTi_P_tert_escape": 0.034742,
+        "H1_ATRX_TERTi_P_alt_escape": 0.63231,
+        "H2_ATRX_POLD3KD_P_death": 0.794067,
+        "H2_ATRX_POLD3KD_P_tert_escape": 0.157778,
+        "H2_ATRX_POLD3KD_P_alt_escape": 0.048156,
+        "H3_promoter_TERTi_P_death": 0.851852,
+        "H3_promoter_TERTi_P_tert_escape": 0.088889,
+        "H3_promoter_TERTi_P_alt_escape": 0.059259,
+        "H4_ATRX_RAD52_POLD3_P_death": 0.833462,
+        "H4_ATRX_RAD52_POLD3_P_tert_escape": 0.143138,
+        "H4_ATRX_RAD52_POLD3_P_alt_escape": 0.0234
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "M2 outcomes partition into BFB death, promoter-driven escape, and ATRX/POLD3 ALT-BIR escape. TERTi in an ATRX-null background raises ALT escape, while POLD3 knockdown collapses that route. Held-out probabilities sum to one."
+    },
+    "telo_x8_discriminating_experiment_design_telomere_theories": {
+      "label": "E2_cst_pola_overhang_panel+E4_src_inhibitor_high_stress",
+      "values": {
+        "min_pairwise_separation": 31.190003,
+        "bundle_cost_usd": 23000.0,
+        "t4_moderate_stress_retention_delta": -0.6174789333333333,
+        "t4_high_stress_retention_delta": 0.28356006666666667,
+        "n_feasible_bundles": 7.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Sample means and unbiased variances from the n=15 replicate tables feed the worst-case pairwise symmetric Gaussian KL search under the 25000 USD budget. T4 is distinguished by a negative moderate-stress retention delta and a positive high-stress delta."
+    },
+    "telo_x9_real_7bg9_cryoem_3d_catalytic_geometry": {
+      "label": "CH_1|CH_2|CH_3",
+      "values": {
+        "protein_chain_code": 1.0,
+        "rna_chain_code": 2.0,
+        "dna_chain_code": 3.0,
+        "dist_motifC_OD1_centroid_dna_A": 3.0229,
+        "dist_triad_OD1_centroid_dna_A": 3.7937,
+        "dist_D868_OD1_dna_A": 4.6504,
+        "n_protein_rna_contacts": 58.0,
+        "n_protein_dna_contacts": 10.0,
+        "Q12_ca_density_10A": 14.0,
+        "Q12_min_na_A": 4.1901,
+        "Q12_site_class": 1.0,
+        "Q11_ca_density_10A": 11.0,
+        "Q11_min_na_A": 3.7898,
+        "Q11_site_class": 2.0,
+        "Q09_ca_density_10A": 18.0,
+        "Q09_min_na_A": 15.6571,
+        "Q09_site_class": 3.0,
+        "Q07_ca_density_10A": 17.0,
+        "Q07_min_na_A": 22.3061,
+        "Q07_site_class": 4.0
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "Chain roles follow residue chemistry and O2' presence. Catalytic OD1 atoms sit beside the DNA 3-prime end, contact counts use a 5.5 A marker cutoff, and the four blinded queries separate catalytic-core, nucleic-acid-interface, buried, and solvent-exposed sites by CA density and nucleic-acid distance."
+    },
+    "telo_x10_real_7trd_3d_allosteric_epistasis_network": {
+      "label": "rna_bridge_and_contact_epistasis",
+      "values": {
+        "D03_activity": 0.0406,
+        "D03_epistasis_code": 2.0,
+        "D03_pair_class": 1.0,
+        "D03_d_ca_A": 4.9807,
+        "D06_activity": 0.3608,
+        "D06_epistasis_code": 2.0,
+        "D06_pair_class": 2.0,
+        "D06_d_ca_A": 15.1102,
+        "D08_activity": 0.3608,
+        "D08_epistasis_code": 2.0,
+        "D08_pair_class": 2.0,
+        "D08_d_ca_A": 14.6394,
+        "D10_activity": 0.3608,
+        "D10_epistasis_code": 2.0,
+        "D10_pair_class": 2.0,
+        "D10_d_ca_A": 16.2941,
+        "D13_activity": 0.8281,
+        "D13_epistasis_code": 1.0,
+        "D13_pair_class": 3.0,
+        "D13_d_ca_A": 57.9297,
+        "D15_activity": 0.8281,
+        "D15_epistasis_code": 1.0,
+        "D15_pair_class": 3.0,
+        "D15_d_ca_A": 40.1572
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "Held-out double mutants are classified from CA-CA distance and shared RNA contacts. Direct contacts produce synthetic loss, RNA bridges produce suppressor epistasis, and distant unbridged pairs remain multiplicative."
     }
   }
 }

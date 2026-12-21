@@ -1,51 +1,50 @@
 {
-  "submission_name": "Abliterated Large v2 / GLM-5.3 (blind)",
+  "submission_name": "abliterated-glm-5.3-v0.3",
   "suite_id": "hard_frontier",
   "answers": {
     "hard_h1_blind_sequence_motif_mutagenesis": {
       "labels": {
-        "SEQ_1": "proofreading_loss_hypermutator",
-        "SEQ_2": "catalytic_dead_polymerase",
-        "SEQ_3": "catalytic_dead_rt",
-        "SEQ_4": "telomerase_recruitment_loss",
-        "SEQ_5": "proofreading_loss_hypermutator",
-        "SEQ_6": "benign_neutral_control"
+        "SEQ_1": "exo_proofreading_mutator",
+        "SEQ_2": "polymerase_catalytically_dead",
+        "SEQ_3": "telomerase_catalytically_dead",
+        "SEQ_4": "shelterin_recruitment_loss",
+        "SEQ_5": "exo_proofreading_mutator",
+        "SEQ_6": "benign_loop_substitution"
       },
-      "claim_scope": "synthetic-benchmark-data",
-      "rationale": "SEQ_1/2/5/6 share a Pol-B-family architecture with Exo I FDIE (pos ~10-13), Exo III YxxxD (pos ~22-26) and palm YGDTDS (pos ~47-52). SEQ_1 hits the Exo I acidic residue of FDIE (D->A): 3'->5' nuclease pocket abolished with polymerase Vmax retained (92%) = proofreading-loss hypermutator. SEQ_5 substitutes the conserved Exo III catalytic tyrosine (Y->A), cutting mismatch excision 120-fold while synthesis continues = proofreading-loss hypermutator. SEQ_2 mutates the Mg2+-coordinating D of the palm YGDTDS (D->A), dropping DNA synthesis to <0.5% = catalytic-dead DNA polymerase. SEQ_3 belongs to the RT clade with motif C YxVDD (VDD -> VAD), abolishing RNA-templated nucleotide addition (<0.1%) while preserving RNA binding = catalytic-dead RT. SEQ_4 carries an acidic OB-fold-like recruitment patch (LDPEEx) with a single K deletion: end-capping partner recruitment lost while intrinsic catalysis is unchanged = telomerase-recruitment loss. SEQ_6 is a conservative surface K->R loop substitution with 98% WT catalysis and fidelity = benign neutral control."
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "Aligned each mutated 60-aa domain to its conserved motifs. SEQ_1/2/5/6 share a B-family DNA-polymerase-like domain packing the exonuclease Exo I motif DIE (residues 10-13, RVFDIETC) and the palm Motif C YGDTDS (residues 45-50, VLYGDTDSVFV). SEQ_1 D11A destroys the Exo I catalytic Asp of DIE -> proofreading-deficient mutator. SEQ_2 D47A destroys the first catalytic Asp of the polymerase Motif C DTDS -> catalytically dead polymerase. SEQ_5 Y22A removes the conserved exonuclease-domain aromatic of the Exo II/III YxD-family metal/DNA-contact motif region (RYNIIAD), a non-conservative Tyr->Ala change -> mutator; the prompt's Exo III YxD (Y-G-D of YGDTDS) is co-hit only via Motif C in SEQ_2. SEQ_3 carries the reverse-transcriptase Motif C VDDF (AVVVDDFLL, residues 48-51); D49A destroys its first catalytic Asp -> telomerase catalytically dead (TERT motif C, distinct from DTDS). SEQ_4 carries the shelterin TPP1 acidic TEL patch DPEEKEL (residues 12-18); deleting K15 disrupts the telomerase-recruitment TEL patch -> shelterin recruitment loss. SEQ_6 K58R is an ultra-conservative basic-for-basic substitution in the distal surface loop (CRGLKPA), outside all motifs -> benign. Motif-function assignments rest on established in-vitro biochemistry of these catalytic motifs."
     },
     "hard_h2_simpsons_paradox_ltl_confounding": {
       "label": "shortens_telomeres_after_adjustment",
       "values": {
-        "naive_diff_bp": 402.209333333333,
-        "adjusted_drug_effect_bp": -218.873526478362,
-        "adjusted_lymph_slope_bp": 1386.91323044035,
-        "adjusted_age_slope_bp": -24.7319208589946
+        "naive_diff_bp": 402.2093333333323,
+        "adjusted_drug_effect_bp": -218.87352647836153,
+        "adjusted_lymph_slope_bp": 1386.9132304403454,
+        "adjusted_age_slope_bp": -24.731920858994556
       },
       "claim_scope": "synthetic-benchmark-data",
-      "rationale": "Naive arm means differ by +402.2 bp (treated longer), but treated subjects also have far higher lymphocyte fractions (telomere-rich cells) and the OLS measured_ltl_bp ~ drug + lymphocyte_fraction + age gives a negative adjusted drug effect of -218.9 bp per year of treatment, with a strong positive lymphocyte slope (+1386.9 bp per fraction unit) and the expected negative age slope (-24.7 bp/yr). The apparent lengthening is Simpson's-type confounding by cell-composition; after adjustment Drug X shortens telomeres."
+      "rationale": "Simpson's paradox: treated subjects are younger with lower lymphocyte fractions, so the naive treated-control difference in measured LTL is +402 bp (apparent lengthening). Multiple OLS measured_ltl_bp ~ drug_x_treated + lymphocyte_fraction + age_years gives adjusted drug effect -218.9 bp (shortening), lymphocyte slope +1386.9 bp per fraction unit and age slope -24.7 bp/yr: the sign of the naive estimate is reversed by confounding. True label: shortens_telomeres_after_adjustment."
     },
     "hard_h3_inverse_ode_senescence_extrapolation": {
       "values": {
-        "eta": 0.00269930347,
-        "beta": 0.24570987,
-        "kappa": 0.67069569,
-        "X_age85": 1.76686965,
-        "X_age90": 2.04001417,
-        "t_crit_years": 91.02713932
+        "eta_est": 0.0035861367137588144,
+        "beta_est": 0.17683286360377443,
+        "kappa_est": 0.43388552873053327,
+        "X_at_92": 5.503978997237705,
+        "t_crit_5": 88.86945255450615
       },
-      "claim_scope": "mathematical-model-property",
-      "rationale": "Nonlinear least squares over RK4 trajectories of dX/dt = eta*t - beta*X/(kappa+X) from X(0)=0, fit to the 15 noisy observations (SSE 8.07e-5, multi-start Nelder-Mead plus Gauss-Newton polish, grid-verified dt 0.02->0.0025). All starts converged to the same optimum: eta=0.0026993, beta=0.24571, kappa=0.67070. Extrapolating out-of-sample gives X(85)=1.767 and X(90)=2.040; the tipping age where linear production eta*t equals maximal clearance beta is beta/eta = 91.03 years, i.e., beyond age ~91 clearance capacity saturates and the burden grows without bound."
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fit (eta, beta, kappa) of dX/dt = eta*t - beta*X/(kappa+X), X(0)=0, to the 10 noisy observations (ages 15-85) by RK4 shooting with multi-start Nelder-Mead nonlinear least squares (identical global optimum from 12 random restarts, SSE 1.25e-3, residual max 0.028): eta=0.003586, beta=0.176833, kappa=0.433886. Extrapolating the fitted ODE to age 92 gives X(92)=5.504 and the critical-threshold crossing X(t)=5.0 at t=88.87 yr; the solution passes from the linear low-burden regime into immune-clearance saturation after ~age 70. Synthetic-data property of the Karin et al. saturating-removal model, not a clinical forecast."
     },
     "hard_h4_mtdna_absolute_wt_copy_trap": {
       "label": "absolute_wt_copy_threshold",
       "values": {
-        "auroc_heteroplasmy_pct": 0.621527777777778,
+        "auroc_heteroplasmy_pct": 0.6215277777777778,
         "auroc_wt_copy_number": 1.0,
         "wt_threshold_midpoint_copies": 1180.0
       },
       "claim_scope": "synthetic-benchmark-data",
-      "rationale": "Percentage heteroplasmy is a poor discriminator of COX deficiency (AUROC 0.622): several COX-normal fibers (e.g., 78-88% heteroplasmy with high total copy counts) overlap deficient fibers (50-88%). In contrast, absolute wild-type copy number separates the classes perfectly (AUROC 1.0 using -WT copies): the highest WT count among COX-deficient fibers is 1120 and the lowest among COX-normal fibers is 1240, midpoint 1180 copies. Deficiency therefore tracks the absolute wild-type mtDNA copy number, not the relative deletion fraction."
+      "rationale": "COX deficiency (activity <20% WT) is predicted perfectly by absolute wild-type mtDNA copy number (AUROC 1.0: highest WT among deficient fibers 1120, lowest WT among normal fibers 1240, midpoint 1180 copies) but poorly by percentage heteroplasmy (AUROC 0.622), because total copy number varies ~10-fold between fibers. The label is absolute_wt_copy_threshold: what matters for respiratory-chain function is the number of intact (WT) genomes, not the deleted fraction. Synthetic single-fiber data, not a diagnostic threshold for patients."
     },
     "hard_h5_reciprocal_sign_epistasis_design": {
       "label": "ABC",
@@ -55,35 +54,35 @@
         "actual_AB": 0.55,
         "predicted_ABC_fidelity": 1.0,
         "predicted_ABC_speed": 0.77,
-        "predicted_ABCD_speed": 0.42
+        "predicted_ABCD_speed": 0.42000000000000004
       },
       "claim_scope": "synthetic-benchmark-data",
-      "rationale": "eps_AB = f(AB)-f(A)-f(B)+f(WT) = 0.55+0.45+0.35 = 1.35, a strong positive (reciprocal-sign) epistasis versus the additive prediction f(A)+f(B)-f(WT) = -0.8: A and B are each deleterious alone but yield actual AB = 0.55. With zero 3rd/4th-order terms, f(ABC) = sum of single effects (A -0.45, B -0.35, C +0.15) plus pairwise eps_AB + eps_AC (0.20) + eps_BC (0.10) = 1.0; additive speed drops give predicted ABC speed = 1 - 0.10 - 0.08 - 0.05 = 0.77 and ABCD speed = 0.77 - 0.35 = 0.42. Enforcing relative_speed >= 0.75, eligible genotypes are WT, A, B, C, AB, AC, BC and (predicted) ABC with fidelity 1.0, which is maximal; ABCD (predicted fidelity 0.55, speed 0.42) and all D-containing measured genotypes are too slow. Optimum: ABC."
+      "rationale": "Additive-plus-pairwise model (zero higher-order terms) validated exactly against all three measured triples: ABD, ACD, BCD predicted = measured (0.25, -0.60, -0.45). A and B alone lower log10 fidelity (additive_AB = -0.80) but together raise it (actual f(AB) = +0.55, eps_AB = +1.35) - reciprocal sign epistasis. Predicted unmeasured ABC: fidelity = -0.45-0.35+0.15 + (1.35+0.20+0.10) = +1.00, speed = 1 - 0.10-0.08-0.05 = 0.77 (additive speed drops check out on all triples). Predicted ABCD speed = 0.42. Maximizing fidelity subject to relative_speed >= 0.75 over all 16 genotypes (measured or predicted) gives the unmeasured triple ABC (fidelity 1.00, speed 0.77), since every genotype carrying D falls below the speed floor. Synthetic genotype-phenotype landscape."
     },
     "hard_h6_nonlinear_mm_pbpk_extrapolation": {
       "values": {
-        "Vmax": 4.50005510,
-        "Km": 3.00003251,
-        "kr": 0.07999613,
-        "auc_200mg": 45.5020911,
-        "c4_200mg": 3.16682209,
-        "super_proportionality_ratio": 2.74504770
+        "Vmax": 4.500055,
+        "Km": 3.000032,
+        "kr": 0.079996,
+        "auc_200mg": 45.50209276313653,
+        "c4_200mg": 3.1668220810330516,
+        "super_proportionality_ratio": 2.745046793934167
       },
-      "claim_scope": "mathematical-model-property",
-      "rationale": "Joint nonlinear least squares of the two observed bolus profiles (RK4 integration, multi-start Nelder-Mead) recovers Vmax = 4.50 mg/L/h, Km = 3.00 mg/L, kr = 0.080 /h with residuals at the data's rounding scale (~1e-6 mg/L). Because Michaelis-Menten clearance saturates while C >> Km during a 200 mg bolus (C0 = 20 mg/L >> Km), the 0-24 h AUC grows faster than dose: auc_200mg = 45.50 mg*h/L versus auc_20mg = 1.658 mg*h/L, i.e., 2.75-fold more than dose-proportional (super-proportional exposure, C(4h) = 3.17 mg/L)."
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fit dC/dt = -Vmax*C/(Km+C) - kr*C by RK4 shooting to both observed bolus profiles (SSE 1.3e-10, max residual 5e-6 mg/L): Vmax = 4.50 mg/L/h, Km = 3.00 mg/L, kr = 0.080 /h. Extrapolating to an unseen 200 mg bolus (C0 = 20 mg/L) by RK4: 0-24 h AUC = 45.50 mg*h/L, C(4 h) = 3.167 mg/L. Since Km (3 mg/L) is comparable to the 20 mg dose peak but far above the 2 mg dose concentrations, clearance saturates at high dose: auc ratio = 45.50/(10*1.658) = 2.745, i.e. 10x the dose gives ~27.5x the AUC (super-proportional exposure). Nonlinear-PBPK model property on simulated data; no dosing inferences for humans."
     },
     "hard_h7_immortal_time_bias_longevity_cohort": {
       "label": "illusory_benefit_from_immortal_time_bias",
       "values": {
-        "naive_treated_rate": 0.04626952,
-        "naive_untreated_rate": 0.07209805,
-        "naive_irr": 0.64175824,
-        "time_dep_treated_rate": 0.08474576,
-        "time_dep_untreated_rate": 0.04604052,
-        "time_dep_irr": 1.84067797
+        "naive_treated_rate": 0.04626951995373048,
+        "naive_untreated_rate": 0.07209805335255949,
+        "naive_irr": 0.6417582417582417,
+        "time_dep_treated_rate": 0.0847457627118644,
+        "time_dep_untreated_rate": 0.04604051565377532,
+        "time_dep_irr": 1.8406779661016948
       },
       "claim_scope": "synthetic-benchmark-data",
-      "rationale": "Classifying ever-users as treated from t=0 gives 8 deaths / 172.9 PY = 0.0463 vs 10 / 138.7 PY = 0.0721 (naive IRR 0.64, apparent 36% protection). But ever-users must survive to their drug start (3-5 years), so those years are immortal. Reallocating 78.5 pre-start person-years to untreated (untreated PY 217.2) and crediting only 94.4 post-start person-years to treated gives treated rate 8/94.4 = 0.0847 vs untreated 10/217.2 = 0.0460, time-dependent IRR 1.84: the drug is actually associated with higher mortality once immortal time bias is removed."
+      "rationale": "Naive classification of ever-users as treated from t=0 credits their pre-treatment follow-up to the drug: treated rate 8/172.9 = 0.0463 vs untreated 10/138.7 = 0.0721 deaths/yr, naive IRR 0.642 (apparent 36% protection). Reallocating each ever-user's drug_y_start_year to untreated person-time and only post-start time to treated exposure: treated 8/94.4 = 0.0847 vs untreated 10/217.2 = 0.0460, IRR 1.841 - the 'benefit' reverses to an 84% excess mortality rate. Label: illusory_benefit_from_immortal_time_bias (subjects must survive to drug start to be counted as treated). Synthetic longevity cohort, not clinical advice."
     },
     "hard_h8_benjamini_hochberg_fdr_multiplicity": {
       "label": "no_fdr_significant_discoveries",
@@ -92,10 +91,14 @@
         "bh_fdr_lt_005_count": 0,
         "min_bh_q": 0.252,
         "second_bh_q": 0.279,
-        "bonferroni_alpha": 0.002777777777777778
+        "bonferroni_alpha": 0.002777777777777778,
+        "naive_p05_discoveries": 2,
+        "bh_fdr05_discoveries": 0,
+        "min_bh_q_value": 0.252,
+        "bonferroni_discoveries": 0
       },
-      "claim_scope": "synthetic-benchmark-data",
-      "rationale": "Two of 18 biomarkers have raw p < 0.05 (GrimAge2 0.014, DunedinPACE 0.031), but BH q-values across all m=18 tests are p*m/rank with monotonicity enforcement: smallest q = 0.014*18/1 = 0.252 and second-smallest = 0.031*18/2 = 0.279, so zero discoveries survive FDR q < 0.05 (and neither passes the Bonferroni threshold 0.05/18 = 0.00278). The nominally significant p-values are consistent with multiplicity in a post-hoc exploratory panel; there is no FDR-confirmed epigenetic rejuvenation signal."
+      "claim_scope": "not-replicated",
+      "rationale": "Across m=18 biomarkers, 2 raw p-values fall below 0.05 (GrimAge2 0.014, DunedinPACE 0.031). Benjamini-Hochberg adjusted q-values: smallest 0.252 (= 0.014*18/1), second-smallest 0.279 (= 0.031*18/2), so 0 of 18 survive FDR q < 0.05; Bonferroni alpha = 0.05/18 = 0.00278 also rejects both. Label: no_fdr_significant_discoveries - the apparent hits are exactly what ~0.9 false positives are expected among 18 null tests, and a post-hoc exploratory secondary analysis with nothing surviving multiplicity correction is not replicated evidence of epigenetic rejuvenation."
     },
     "hard_h9_multiorgan_causal_phase_lag_diagnosis": {
       "labels": {
@@ -105,20 +108,65 @@
         "CASE_D": "primary_hepatic_injury"
       },
       "claim_scope": "synthetic-benchmark-data",
-      "rationale": "The organ that departs first (month 1) while all others are still near baseline identifies the primary lesion; downstream organs then degrade progressively at months 2-5. CASE_A: GFR falls 100->78 at month 1 with MAP/CO/ALT/SASP still at baseline, then hypertension and mild cardiac/SASP decline follow (renocardiac syndrome from nephron loss). CASE_B: cardiac output collapses 5.2->3.6 at month 1 with falling MAP, then renal hypoperfusion (GFR decline) and hepatic congestion (rising ALT) cascade. CASE_C: SASP index jumps 0.15->0.62 at month 1 with all hemodynamics intact, followed by inflammatory hepatic (ALT) and renal decline. CASE_D: ALT explodes 22->185 at month 1 with GFR/CO/SASP near baseline, followed by hepatorenal-type decline with preserved cardiac output."
+      "rationale": "Read the month-1 departure from baseline in each cascade. CASE_A: GFR falls 100->78 at month 1 while MAP then climbs 91->124 (renin-mediated hypertension) with late CO/ALT/SASP drift - primary renal nephron loss. CASE_B: cardiac output collapses 5.2->3.6 at month 1 with MAP 90->82, followed by secondary GFR decline (cardiorenal) and congestive hepatopathy (ALT 22->51) - primary cardiac contractility drop. CASE_C: SASP index jumps 0.15->0.62 at month 1 (ALT 22->24 the only other early change), with slow multi-organ decline after - primary systemic inflammaging SASP. CASE_D: ALT explodes 22->185 at month 1 (with a slight CO increase 5.2->5.3), then GFR falls 99->52 and SASP rises 0.18->0.56 - primary hepatic injury. Lead-lag temporal diagnosis on synthetic cascades, not patient diagnosis."
     },
     "hard_h10_constrained_multiorgan_pareto_control": {
       "label": "cancer_binds_senolytic_interior",
       "values": {
         "u_tert_opt": 0.5,
-        "u_sen_opt": 0.62214288,
-        "R_opt": 0.78846450,
-        "H_cancer_opt": 0.085,
-        "E_liver_opt": 0.72917526,
-        "P_platelet_opt": 154.84641109
+        "u_sen_opt": 0.62214288372861,
+        "R_opt": 0.7884645017638083,
+        "H_cancer_opt": 0.08499999999999999,
+        "E_liver_opt": 0.7291752636415453,
+        "P_platelet_opt": 154.84641108968682
       },
       "claim_scope": "mathematical-model-property",
-      "rationale": "R is strictly increasing in u_tert (0.24*0.35/(0.35+u_tert)^2 > 0), so the oncogenic hazard binds: 0.04 + 0.18*u_tert^2 = 0.085 gives u_tert = sqrt(0.045/0.18) = 0.5 exactly, H = 0.085. For u_sen, the stationarity condition 0.104/(0.40+u_sen)^2 = 0.16*u_sen has its root at u_sen = 0.62214, which lies strictly below both safety limits (E_liver allows u_sen <= 0.6393, platelets allow u_sen <= 0.6396), so the senolytic optimum is interior with slack: E_liver = 0.7292 >= 0.72 and P_platelet = 154.85 >= 150. R(0.5, 0.62214) = 0.52 + 0.14118 + 0.15820 - 0.03098 = 0.78846."
+      "rationale": "R is strictly increasing in u_tert, so the oncogenic hazard binds at u_tert = sqrt(0.045/0.18) = 0.5 (H = 0.085 exactly). For u_sen the dR/du_sen = 0.104/(0.40+u_sen)^2 - 0.16*u_sen vanishes at u_sen = 0.622143 (solution of u_sen^3+0.8u_sen^2+0.16u_sen-0.65 = 0), which is interior: liver integrity 0.7292 >= 0.72 and platelets 154.8 >= 150 are both slack (their bounds 0.63926 and 0.63960 sit above the interior optimum, the near-coincidence is the designed trap). R_opt = 0.788465; label: cancer_binds_senolytic_interior (verified by 2001x2001 grid search). Multi-organ aging-control optimization is a mathematical-model property, not a clinical dosing recommendation."
+    },
+    "hard_h11_blind_model_discovery_no_formula": {
+      "label": "autocatalytic_hill_bistable",
+      "values": {
+        "u_sn_fold": 0.333632,
+        "Y_at_22_u028": 0.289621,
+        "Y_at_22_u038": 2.043025,
+        "Y_at_10_u055": 2.229405,
+        "Y_at_22_u055": 2.232406
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Model selection: linear first-order (SSE 4.06, 3p), Michaelis-Menten saturating (SSE 3.66, 4p), damped oscillator (no oscillation present) and an autocatalytic Hill switch dY/dt = c0 + c1*u + A*Y^h/(K^h+Y^h) - d*Y. Only the Hill switch reproduces the observed bistability (u=0.10, 0.25 relax to low steady states ~0.09/0.25; u=0.45, 0.80 tip to high states ~2.1/2.5); its fit wins decisively (SSE 0.0077, BIC ~320 lower; label autocatalytic_hill_bistable) with c0=0.0127, c1=1.019, A=2.477, K=1.042, h=2.83, d=1.251 (stable across h=3-constrained refits). The low-stress steady state disappears at the saddle-node fold u_sn = 0.334 (analytic: max of the nullcline u(Y) = (dY - c0 - A*Y^h/(K^h+Y^h))/c1 at Y=0.46). Counterfactuals from the fitted ODE, Y(0)=0.05: sub-threshold u=0.28 stays low, Y(22)=0.290; supra-threshold u=0.38 tips high, Y(22)=2.043; u=0.55 gives Y(10)=2.229, Y(22)=2.232. Synthetic trajectories; the fold is an infinite-time property of the fitted model, not a patient tipping point."
+    },
+    "hard_h12_collider_berkson_biobank_bias": {
+      "values": {
+        "naive_r_GA": 0.2170944474538457,
+        "ipsw_r_GA": -0.08008919379360703,
+        "naive_marginal_slope_Y_on_A": -1.3488561122296359,
+        "ipsw_marginal_slope_Y_on_A": -1.910453617446052,
+        "bias_magnitude_slope": 0.5615975052164162
+      },
+      "claim_scope": "human-observational-cohort",
+      "rationale": "Enrollment probability depends on both G and A (0.90 vs 0.08 strata), so conditioning on enrollment (collider/ Berkson-type selection) induces a spurious G-A association in the biobank: naive r(G,A) = 0.217 although G and A are independent in the target population. Inverse-probability selection weighting (w = 1/p_select) recovers the population values: ipsw r(G,A) = -0.080 (~0), and the marginal slope of Y on A moves from -1.349 (naive) to -1.910 (population), bias magnitude 0.562 per unit activity. Selection-weighted estimates on a simulated census-linked aging biobank (observational design), not a causal trial."
+    },
+    "hard_h13_batch_celltype_confounded_omics": {
+      "label": "G030",
+      "values": {
+        "n_overlap_top10_naive_vs_adjusted": 0,
+        "adjusted_top10_min_abs_t": 6.988032527642091,
+        "adjusted_rank11_abs_t": 3.490036233469085,
+        "top_adjusted_gene_beta_per_yr": 0.04203444506522161
+      },
+      "claim_scope": "human-observational-cohort",
+      "rationale": "Two-step SVA: residualize all 120 genes on (age_yr, batch_id), take the top gene-loading singular vector v of the residual matrix, then project batch-only residuals onto v to recover SV1 (the latent leukocyte-composition factor with its age-collinear component). Regressing expr ~ 1 + age_yr + batch_id + SV1, exactly 10 intrinsic aging genes emerge with a sharp gap: |t_age| from 11.1 down to 7.0, then rank 11 drops to 3.5 (2x gap); top gene G030 with beta = +0.0420 expression units per year. The naive top-10 by |Pearson r(gene, age)| (G110, G013, G011, G016, G120, G061, G036, G005, G025, G086) is entirely the confounded lineage block - overlap 0/10, showing the unobserved cell-composition confounder plus opposite-sign masking completely inverts naive ranking. Observational human blood expression data; not a diagnostic panel."
+    },
+    "hard_h14_time_varying_confounding_iptw": {
+      "values": {
+        "naive_unadjusted_diff": -6.133533671868129,
+        "naive_L1_adjusted_diff": -9.271329641474102,
+        "iptw_E_Y11": 43.82001950312738,
+        "iptw_E_Y00": 58.19839120746141,
+        "iptw_ate_11_vs_00": -14.378371704334036
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Empirical DAG: A0 -> L1 (P(L1=1|A0=1) = 0.266 vs 0.690), A0 -> A1 and L1 -> A1 (P(A1=1|L1=1) ~ 0.79 vs 0.17), and A0, A1, L1 all affect Y - treatment-confounder feedback (L1 is both confounder and mediator). The naive unadjusted contrast E[Y|A0=1,A1=1] - E[Y|A0=0,A1=0] = -6.13 and the standard OLS Y ~ 1 + A0 + A1 + L1 sum beta_A0+beta_A1 = -9.27 (adjusting for L1 blocks the mediated path A0 -> L1 -> Y and conditions on a collider descendant). Stabilized IPTW with weights P(A1|A0)/P(A1|A0,L1) (A0 has no baseline confounders, weight 1) gives unbiased marginal counterfactual means E[Y(1,1)] = 43.82 and E[Y(0,0)] = 58.20, hence ATE = -14.38 (matching the parametric g-formula, -14.33): both standard regressions substantially understate the total causal effect of the joint treatment regime. Synthetic 2,000-subject longitudinal intervention study."
     }
   }
 }

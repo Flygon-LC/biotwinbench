@@ -1,6 +1,6 @@
 {
   "umbrella_name": "BioTwinBench",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "as_of": "2026-12-20",
   "description": "Machine-readable 7-layer whole-human computational biology benchmark registry. Wrapped external suites are referenced, not rebuilt.",
   "layers": [
@@ -52,7 +52,7 @@
       "id": "telobench",
       "name": "TeloBench",
       "layer": "L0_molecular_machinery",
-      "status": "implemented_v0.1",
+      "status": "implemented_v0.3",
       "domain": "telomere_maintenance",
       "organ_system": null,
       "interface_outputs": [
@@ -66,6 +66,7 @@
         "oxidative_lesion_rate"
       ],
       "simulation_engines": [
+        "biotwinbench.simulators.telomere_engine",
         "deterministic_python_checkers",
         "long_read_telomere_pipeline"
       ],
@@ -73,7 +74,9 @@
         "Telomerase Database",
         "Team Telomere variant atlases",
         "ClinVar",
-        "synthetic long-read chromosome-end fixtures"
+        "RCSB PDB 7BG9 and 7TRD human telomerase cryo-EM structures",
+        "AnAge + Whittemore et al. 2019",
+        "synthetic full-lifecycle 92-end biophysical engine"
       ],
       "primary_metrics": [
         "exact_match",
@@ -98,7 +101,7 @@
       "id": "polfidelitybench",
       "name": "PolFidelityBench",
       "layer": "L0_molecular_machinery",
-      "status": "implemented_v0.1",
+      "status": "implemented_v0.3",
       "domain": "polymerase_fidelity",
       "organ_system": null,
       "interface_outputs": [
@@ -112,15 +115,20 @@
         "repair_capacity"
       ],
       "simulation_engines": [
+        "biotwinbench.simulators.polymerase_engine",
         "deterministic_python_checkers",
         "signature_decomposition"
       ],
       "data_sources": [
         "PolED",
         "POLG kinetic tables",
+        "COSMIC v3.4 GRCh38 SBS96",
+        "ClinVar + UniProt",
+        "RCSB PDB 6TNY (Pol delta), 9B8T (Pol epsilon), and 4ZTZ (Pol gamma)",
+        "AnAge 122 mammalian species",
+        "synthetic full-lifecycle 7-state Markov polymerase engine",
         "SMaHT",
-        "SomaMutDB",
-        "AnAge"
+        "SomaMutDB"
       ],
       "primary_metrics": [
         "exact_match",
@@ -258,7 +266,7 @@
       "id": "epidriftbench",
       "name": "EpiDriftBench",
       "layer": "L1_regulatory_epigenome",
-      "status": "planned",
+      "status": "implemented_v0.2",
       "domain": "epigenetic_drift",
       "organ_system": null,
       "interface_outputs": [
@@ -275,9 +283,9 @@
         "deterministic_python_checkers"
       ],
       "data_sources": [
-        "GEO DNAm",
-        "SMaHT",
-        "partial-reprogramming time courses"
+        "NCBI GEO GSE20236 human whole-blood 27K DNA methylation",
+        "NCBI ClinVar NSD1/DNMT3A/TET2 + UniProt Swiss-Prot",
+        "Houseman leukocyte deconvolution & CpG/OSKM ODE fixtures"
       ],
       "primary_metrics": [
         "numeric_tolerance",
@@ -331,7 +339,7 @@
       "id": "mitobench",
       "name": "MitoBench",
       "layer": "L2_organelles_bioenergetics",
-      "status": "implemented_v0.1",
+      "status": "implemented_v0.2",
       "domain": "mitochondrial_bioenergetics",
       "organ_system": null,
       "interface_outputs": [
@@ -363,7 +371,7 @@
       ],
       "downstream_targets": [
         "senescencebench",
-        "organ_cardiovascular",
+        "cardiovascbench",
         "organ_musculoskeletal",
         "organ_neuro_brain"
       ],
@@ -408,7 +416,7 @@
       "id": "senescencebench",
       "name": "SenescenceBench",
       "layer": "L3_cellular_fate_ecm",
-      "status": "implemented_v0.1",
+      "status": "implemented_v0.2",
       "domain": "cellular_senescence_sasp",
       "organ_system": null,
       "interface_outputs": [
@@ -529,7 +537,7 @@
       ],
       "downstream_targets": [
         "stemnichebench",
-        "organ_cardiovascular",
+        "cardiovascbench",
         "organ_musculoskeletal",
         "organ_integumentary_sensory",
         "organ_pulmonary"
@@ -595,10 +603,10 @@
       "anti_duplication_notes": "Wrapped, not rebuilt. Covers scBench, SpatialBench, EpiBench, VariantBench, and related agentic suites."
     },
     {
-      "id": "organ_cardiovascular",
-      "name": "Cardiovascular organ suite",
+      "id": "cardiovascbench",
+      "name": "CardioVascBench (L4 Cardiovascular)",
       "layer": "L4_organ_systems",
-      "status": "planned",
+      "status": "implemented_v0.2",
       "domain": "cardiovascular_physiology",
       "organ_system": "cardiovascular",
       "interface_outputs": [
@@ -614,20 +622,20 @@
         "RAAS_activity"
       ],
       "simulation_engines": [
-        "CellML",
-        "Physiome",
-        "Pulse",
-        "PhysioNet"
+        "deterministic_python_checkers",
+        "rk4_hemodynamics_ode"
       ],
       "data_sources": [
-        "PhysioNet",
-        "Pulse Physiology Engine",
-        "CellML cardiovascular models"
+        "3-element Windkessel & Frank-Starling ODE fixtures",
+        "NCBI ClinVar MYH7/MYBPC3/SCN5A/LMNA + UniProt Swiss-Prot",
+        "Competing-risks Aalen-Johansen & Bramwell-Hill PWV fixtures"
       ],
       "primary_metrics": [
         "numeric_tolerance",
-        "hemodynamic_conservation",
-        "ecg_feature_error"
+        "conservation_invariants",
+        "variant_auroc_auprc_brier",
+        "identifiability_audit",
+        "claim_scope_accuracy"
       ],
       "upstream_dependencies": [
         "ecmbench",
@@ -679,7 +687,7 @@
         "mitobench",
         "lysosome_er_bench",
         "proteostasisbench",
-        "organ_cardiovascular"
+        "cardiovascbench"
       ],
       "downstream_targets": [
         "coupling_pilot",
@@ -810,12 +818,12 @@
         "electrolyte_bounds"
       ],
       "upstream_dependencies": [
-        "organ_cardiovascular",
+        "cardiovascbench",
         "organ_metabolic_endocrine_hepatic"
       ],
       "downstream_targets": [
         "coupling_pilot",
-        "organ_cardiovascular"
+        "cardiovascbench"
       ],
       "anti_duplication_notes": "Mechanistic GFR/RAAS/fluid-electrolyte suite. Not a CKD risk calculator."
     },
@@ -853,7 +861,7 @@
       ],
       "upstream_dependencies": [
         "ecmbench",
-        "organ_cardiovascular"
+        "cardiovascbench"
       ],
       "downstream_targets": [
         "coupling_pilot"
@@ -1031,7 +1039,7 @@
       "id": "coupling_pilot",
       "name": "CouplingBench",
       "layer": "L5_cross_organ_coupling",
-      "status": "pilot_v0.1",
+      "status": "implemented_v0.2",
       "domain": "multi_organ_ode_conservation",
       "organ_system": null,
       "interface_outputs": [
@@ -1064,7 +1072,7 @@
       "upstream_dependencies": [
         "telobench",
         "senescencebench",
-        "organ_cardiovascular",
+        "cardiovascbench",
         "organ_renal",
         "organ_metabolic_endocrine_hepatic",
         "organ_musculoskeletal",
@@ -1187,7 +1195,7 @@
       ],
       "upstream_dependencies": [
         "coupling_pilot",
-        "organ_cardiovascular",
+        "cardiovascbench",
         "organ_renal",
         "organ_pulmonary"
       ],
@@ -1242,8 +1250,8 @@
       "id": "hard_frontier",
       "name": "BioTwinBench-Hard (Cross-Scale Frontier Stress Test)",
       "layer": "L5_cross_organ_coupling",
-      "status": "implemented_v0.1",
-      "domain": "Cross-scale inverse ODE inference, causal confounding (Simpson's paradox, immortal time bias, BH-FDR), blind motif mutagenesis, reciprocal sign epistasis, saturable PBPK, and constrained multi-organ Pareto optimization",
+      "status": "implemented_v0.2",
+      "domain": "cross_scale_frontier_stress_14_tasks",
       "organ_system": null,
       "interface_inputs": [
         "telomere_attrition_rate",
@@ -1262,7 +1270,7 @@
         "multi-organ constrained optimization"
       ],
       "data_sources": [
-        "Synthetic hard-frontier datasets grounded in published causal, kinetic, and structural failure modes"
+        "14 cross-scale frontier stress tasks (H1-H14): blind motif mutagenesis, Simpson's paradox, nonlinear inverse ODE, mtDNA copy threshold, reciprocal epistasis, saturable PBPK, immortal time bias, BH FDR, causal phase-lag, Pareto control, blind model discovery, Berkson collider IPSW, latent SVA omics, time-varying confounding IPTW"
       ],
       "primary_metrics": [
         "exact_numeric_tolerance",

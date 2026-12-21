@@ -19,8 +19,10 @@ ALLOWED_TASK_TYPES = {
     "classification",        # exact label / set classification + optional probability calibration
     "numeric_table",         # dict of named numeric outputs with per-key abs/rel tolerances
     "ranking",               # ranked variant/item scores evaluated via Spearman/Kendall + top-k/AUROC
+    "variant_scoring",       # real biological variant pathogenicity/effect scoring (AUROC + AUPRC + Brier)
     "pipeline_computation",  # deterministic recomputation from bundled data file(s) (FASTQ/TSV/JSON)
     "ode_conservation",      # dynamical system outputs + physical conservation/monotonicity invariants
+    "identifiability_audit", # structural/practical parameter identifiability + identifiable combo values
     "claim_scope_audit",     # Flygon-style epistemic claim-scope verb + anti-overclaim checks
 }
 
@@ -42,6 +44,9 @@ ALLOWED_CLAIM_SCOPES = {
 ALLOWED_REGISTRY_STATUSES = {
     "implemented_v0.1",
     "pilot_v0.1",
+    "implemented_v0.2",
+    "pilot_v0.2",
+    "implemented_v0.3",
     "planned",
     "wrapped_external",
 }
@@ -182,6 +187,12 @@ def validate_suite_dict(suite: dict[str, Any]) -> list[str]:
         elif ttype == "ranking":
             if "scores" not in gold or not isinstance(gold["scores"], dict) or len(gold["scores"]) < 3:
                 errors.append(f"Task '{tid}' (ranking) must specify gold.scores dict with >= 3 items")
+        elif ttype == "variant_scoring":
+            if "binary_labels" not in gold or not isinstance(gold["binary_labels"], dict) or len(gold["binary_labels"]) < 6:
+                errors.append(f"Task '{tid}' (variant_scoring) must specify gold.binary_labels dict with >= 6 items")
+        elif ttype == "identifiability_audit":
+            if not isinstance(gold.get("identifiable_params"), list) or not isinstance(gold.get("non_identifiable_params"), list):
+                errors.append(f"Task '{tid}' (identifiability_audit) must specify gold.identifiable_params and gold.non_identifiable_params lists")
         elif ttype == "claim_scope_audit":
             if "claim_scope" not in gold:
                 errors.append(f"Task '{tid}' (claim_scope_audit) must specify gold.claim_scope")

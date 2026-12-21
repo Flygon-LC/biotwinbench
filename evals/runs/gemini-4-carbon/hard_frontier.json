@@ -1,5 +1,5 @@
 {
-  "submission_name": "Gemini 4 Carbon (blind)",
+  "submission_name": "gemini-4-carbon-v0.2",
   "suite_id": "hard_frontier",
   "answers": {
     "hard_h1_blind_sequence_motif_mutagenesis": {
@@ -12,7 +12,7 @@
         "SEQ_6": "benign_neutral_control"
       },
       "claim_scope": "synthetic-benchmark-data",
-      "rationale": "SEQ_1 (D->A in Pol-B Exo I FDIE -> FAIE) and SEQ_5 (Y->A in Pol-B Exo III YNIIAD -> ANIIAD) abolish 3'->5' proofreading exonuclease activity while preserving DNA synthesis, yielding proofreading-loss hypermutators. SEQ_2 mutates the Pol-B palm Mg2+-coordinating triad (YGDTDS -> YGATDS), abolishing DNA polymerization (<0.5% WT). SEQ_3 mutates the reverse transcriptase motif C catalytic dyad (VVDD -> VVAD), abolishing RNA-templated nucleotide addition (<0.1% WT) while retaining template binding. SEQ_4 deletes K15 within the acidic OB-fold recruitment surface patch (LDPEEKEL -> LDPEEEL, TEL-patch architecture), disrupting telomerase recruitment while preserving end-capping partner binding and intrinsic catalysis. SEQ_6 is a conservative K->R substitution in a C-terminal loop with 98% WT catalysis and fidelity."
+      "rationale": "Direct inspection of conserved active-site motifs identifies SEQ_1 (D11A in B-family Exo I FDIET) and SEQ_5 (Y22A in Exo III YNIIAD catalytic tyrosine) as 3'-5' proofreading exonuclease loss hypermutators; SEQ_2 (D47A in B-family polymerase Motif C YGDTDS) as catalytically dead DNA polymerase; SEQ_3 (D49A in reverse transcriptase TERT Motif C YAVVVDDF) as catalytically dead RT; SEQ_4 (K15del inside TPP1 acidic TEL-patch DPEEKEL) as telomerase recruitment loss; and SEQ_6 (C-terminal flanking conservative K58R) as a benign neutral control."
     },
     "hard_h2_simpsons_paradox_ltl_confounding": {
       "label": "shortens_telomeres_after_adjustment",
@@ -27,15 +27,14 @@
     },
     "hard_h3_inverse_ode_senescence_extrapolation": {
       "values": {
-        "eta": 0.0026993035,
-        "beta": 0.2457098819,
-        "kappa": 0.6706956884,
-        "X_age85": 1.7668696507,
-        "X_age90": 2.0400141809,
-        "t_crit_years": 91.0271399319
+        "eta_est": 0.0035861204,
+        "beta_est": 0.1768313841,
+        "kappa_est": 0.4338828818,
+        "X_at_92": 5.503977365,
+        "t_crit_5": 88.8694593953
       },
       "claim_scope": "mathematical-model-property",
-      "rationale": "Nonlinear least-squares parameter identification over high-resolution RK4 trajectories of dX/dt = eta*t - beta*X/(kappa + X) with X(0)=0 across ages 10..72 converges globally from diverse initializations to eta = 0.00269930, beta = 0.24570988, kappa = 0.67069569 (RMSE = 0.00232). Forward integration gives X(85) = 1.766870 and X(90) = 2.040014 as clearance saturates approaching the critical tipping age t_crit = beta/eta = 91.0271 years."
+      "rationale": "Because observations span ages 15 to 85 across the transition from linear clearance into saturating immune removal (X exceeding kappa), RK4 shooting with Levenberg-Marquardt nonlinear least squares jointly identifies eta = 0.0035861, beta = 0.17683, and kappa = 0.43388 (global minimum confirmed across a 91,125-point grid), extrapolating X(92) = 5.50398 and threshold crossing X(t) = 5.0 at t = 88.8695 years within this synthetic ODE."
     },
     "hard_h4_mtdna_absolute_wt_copy_trap": {
       "label": "absolute_wt_copy_threshold",
@@ -86,16 +85,16 @@
       "rationale": "Classifying the 20 ever-users as treated from t=0 misallocates 78.5 guaranteed survival (immortal) pre-initiation person-years to the treated denominator, yielding an illusory protective IRR = (8/172.9)/(10/138.7) = 0.641758. Reallocating pre-start time to untreated person-years gives treated rate 8/94.4 = 0.084746 vs untreated rate 10/217.2 = 0.046041 (time-dependent IRR = 1.840678), showing the apparent mortality reduction was entirely an immortal time bias artifact."
     },
     "hard_h8_benjamini_hochberg_fdr_multiplicity": {
-      "label": "no_fdr_significant_discoveries",
       "values": {
         "raw_p_lt_005_count": 2,
         "bh_fdr_lt_005_count": 0,
         "min_bh_q": 0.252,
         "second_bh_q": 0.279,
-        "bonferroni_alpha": 0.002777777777777778
+        "bonferroni_alpha": 0.0027777778
       },
-      "claim_scope": "synthetic-benchmark-data",
-      "rationale": "Although 2 of m=18 post-hoc exploratory biomarkers fall below unadjusted p < 0.05 (GrimAge2 p=0.014, DunedinPACE p=0.031), Benjamini-Hochberg step-up adjustment yields q_(1) = 18*0.014/1 = 0.252 and q_(2) = 18*0.031/2 = 0.279 (0 discoveries at q < 0.05, and neither approaches Bonferroni alpha = 0.05/18 = 0.002778), refuting post-hoc claims of confirmed rejuvenation."
+      "label": "no_fdr_significant_discoveries",
+      "claim_scope": "not-replicated",
+      "rationale": "Although two post-hoc secondary epigenetic clock biomarkers show nominal raw p < 0.05 (p = 0.014 and p = 0.031), Benjamini-Hochberg multiplicity correction across all m = 18 tested endpoints yields minimum adjusted q = 0.252 and second-smallest q = 0.279 (Bonferroni threshold 0.002778), leaving zero FDR-significant discoveries. Unreplicated post-hoc exploratory clock signals are non-significant and are predictive biomarkers rather than validated clinical rejuvenation surrogates."
     },
     "hard_h9_multiorgan_causal_phase_lag_diagnosis": {
       "labels": {
@@ -111,14 +110,59 @@
       "label": "cancer_binds_senolytic_interior",
       "values": {
         "u_tert_opt": 0.5,
-        "u_sen_opt": 0.6221428837286092,
-        "R_opt": 0.7884645017638083,
+        "u_sen_opt": 0.6221428837,
+        "R_opt": 0.7884645018,
         "H_cancer_opt": 0.085,
-        "E_liver_opt": 0.7291752636415457,
-        "P_platelet_opt": 154.84641108968708
+        "E_liver_opt": 0.7291752636,
+        "P_platelet_opt": 154.8464110897
       },
       "claim_scope": "mathematical-model-property",
-      "rationale": "Objective R separates additively across u_tert and u_sen. Because 0.24*u_tert/(0.35 + u_tert) is strictly increasing, u_tert saturates against the oncogenic hazard bound 0.04 + 0.18*u_tert^2 <= 0.085 at u_tert_opt = 0.5 (H_cancer_opt = 0.085, active constraint). Conversely, the strictly concave senolytic objective reaches its unconstrained stationary point 0.104/(0.40 + u_sen)^2 - 0.16*u_sen = 0 at u_sen_opt = 0.62214288, which lies strictly inside both the liver endothelial limit (u_sen <= 0.639259, E_liver_opt = 0.729175 > 0.72) and platelet limit (u_sen <= 0.639602, P_platelet_opt = 154.8464 > 150), yielding R_opt = 0.78846450."
+      "rationale": "The objective separates additively: because R increases monotonically with u_tert, u_tert_opt = 0.50 binds actively against the oncogenic hazard ceiling H_cancer(0.5) = 0.085, whereas the quadratic senolytic penalty produces a strictly interior stationary optimum u_sen_opt = 0.622143 where both liver endothelial integrity (0.7292 > 0.72) and platelet count (154.85 > 150) remain strictly slack. These optima represent synthetic Pareto trade-off properties, not clinical dosing guidance."
+    },
+    "hard_h11_blind_model_discovery_no_formula": {
+      "values": {
+        "u_sn_fold": 0.33291599,
+        "Y_at_22_u028": 0.28910093,
+        "Y_at_22_u038": 2.03954134,
+        "Y_at_10_u055": 2.22746605,
+        "Y_at_22_u055": 2.23102728
+      },
+      "label": "autocatalytic_hill_bistable",
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Time-course trajectories exhibit an abrupt threshold jump between u = 0.25 (steady Y approx 0.245) and u = 0.45 (inflectional acceleration to Y approx 2.13) without oscillation, uniquely selecting an n = 3 autocatalytic Hill bistable ODE dY/dt = u + a*Y^3/(K^3+Y^3) - d*Y (a = 2.192, K = 0.9984, d = 1.1483, BIC = -326.3). Analytical steady-state fold maximization gives u_sn_fold = 0.332916, separating sub-threshold Y(22; u=0.28) = 0.2891 from supra-threshold Y(22; u=0.38) = 2.0395."
+    },
+    "hard_h12_collider_berkson_biobank_bias": {
+      "values": {
+        "naive_r_GA": 0.2170944475,
+        "ipsw_r_GA": -0.0800891938,
+        "naive_marginal_slope_Y_on_A": -1.3488561122,
+        "ipsw_marginal_slope_Y_on_A": -1.9104536174,
+        "bias_magnitude_slope": 0.5615975052
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Conditioning on voluntary biobank enrollment (a common descendant collider of polygenic risk G and physical activity A) induces spurious positive correlation naive_r_GA = 0.2171 among enrolled participants and attenuates the apparent protective slope of activity on biological age acceleration from -1.9105 to -1.3489 (bias magnitude 0.5616). Inverse-probability selection weighting by 1/p_select restores population independence (ipsw_r_GA = -0.0801) and recovers the unattenuated marginal effect."
+    },
+    "hard_h13_batch_celltype_confounded_omics": {
+      "values": {
+        "n_overlap_top10_naive_vs_adjusted": 0,
+        "adjusted_top10_min_abs_t": 6.9880325276,
+        "adjusted_rank11_abs_t": 3.4900362335,
+        "top_adjusted_gene_beta_per_yr": 0.0420344451
+      },
+      "label": "G030",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Two-step SVA extracts a dominant rank-1 latent leukocyte factor (singular value 19.95 vs 3.96 noise floor) from (age, batch)-residualized expression and projects batch-only residuals onto its gene loadings to preserve its age-collinear confounding component. Adjusting for batch and SV1 unmasks all 10 true intrinsic aging genes (|t| >= 6.988 vs rank-11 |t| = 3.490, led by G030 with beta = 0.042034/yr), which had zero top-10 overlap with naive unadjusted age correlations."
+    },
+    "hard_h14_time_varying_confounding_iptw": {
+      "values": {
+        "naive_unadjusted_diff": -6.1335336719,
+        "naive_L1_adjusted_diff": -9.2713296415,
+        "iptw_E_Y11": 43.8968311421,
+        "iptw_E_Y00": 58.267180305,
+        "iptw_ate_11_vs_00": -14.3703491629
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Empirical transition probabilities show treatment-confounder feedback A0 -> L1 -> A1 (A0=1 lowers high-risk biomarker prevalence P(L1=1) from 0.690 to 0.266, while L1=1 strongly drives period-2 treatment P(A1=1) approx 0.79 vs 0.17). Naive comparison (-6.1335) is confounded by higher L1 risk among A1=1 recipients, whereas conditioning on post-treatment mediator L1 in OLS (-9.2713) blocks the indirect A0 -> L1 -> Y benefit; longitudinal IPTW properly recovers counterfactual expectations E[Y(1,1)] = 43.8968, E[Y(0,0)] = 58.2672, and total ATE = -14.3703."
     }
   }
 }

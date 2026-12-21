@@ -1,0 +1,25 @@
+{
+  "submission_name": "gemini-4-carbon-closed-book",
+  "suite_id": "mitobench",
+  "answers": {
+    "mito_m1_oxphos_stoichiometry": {
+      "values": {
+        "po_nadh": 2.5,
+        "po_fadh2": 1.5,
+        "atp_malate_aspartate": 32.0,
+        "atp_glycerol_3_phosphate": 30.0
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "In this idealized mammalian proton-stoichiometry model (ignoring proton leak and rotor slip), each matrix NADH oxidation pumps 4 + 4 + 2 = 10 H+ across Complexes I, III, and IV, yielding P/O = 10 / 4 = 2.5 ATP per oxygen atom reduced; each FADH2 or Q-entry electron pair bypasses Complex I and pumps 4 + 2 = 6 H+, yielding P/O = 6 / 4 = 1.5 ATP. Complete oxidation of one glucose generates 4 net substrate-level ATP equivalents, 8 matrix NADH (8 * 2.5 = 20 ATP), 2 TCA FADH2 (2 * 1.5 = 3 ATP), and 2 cytosolic glycolytic NADH: transfer via the malate-aspartate shuttle yields 2 * 2.5 = 5 ATP for 32.0 total ATP, whereas transfer via the glycerol-3-phosphate shuttle enters the Q pool at 2 * 1.5 = 3 ATP for 30.0 total ATP."
+    },
+    "mito_m4_mitohormesis_ros_paradox": {
+      "label": "mitohormesis_adaptive_stress_response",
+      "claim_scope": "animal-model-mouse",
+      "rationale": "The mitohormesis adaptive stress response hypothesis best accommodates these murine findings: elevated mitochondrial ROS and oxidative stress in young Mclk1+/- mice paired with reported extended survival contradicts a strictly monotonic ROS-damage model, while mild Complex IV impairment in Surf1-/- skeletal muscle elicits compensatory adaptive stress signaling including markers of the mitochondrial unfolded protein response (UPRmt). At the same time, because the early report of extended Surf1-/- mouse lifespan was mixed and not replicated in later controlled studies, respiratory chain perturbation does not produce universal lifespan extension. These observations are strictly scoped to mouse models (animal-model-mouse) and neither prove causal necessity of ROS/UPRmt nor establish human longevity efficacy."
+    },
+    "mito_m4_nad_precursor_overclaim_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "Elevating circulating blood NAD+ with NR or NMN versus placebo in a short randomized study demonstrates biochemical target engagement and systemic precursor bioavailability, but blood NAD+ is not a validated clinical surrogate endpoint (predictive-not-surrogate) for morbidity or mortality. Systematic reviews of short human NAD+-precursor trials show variable and inconsistent functional endpoints across tissues, and there is zero clinical trial evidence establishing either human lifespan extension or reversal of organ aging."
+    }
+  }
+}

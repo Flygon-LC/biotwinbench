@@ -1,0 +1,45 @@
+{
+  "submission_name": "gemini-4-carbon-closed-book",
+  "suite_id": "polfidelitybench",
+  "answers": {
+    "B1_POLE": {
+      "labels": {
+        "P286R": "proofreading_mutator",
+        "V411L": "proofreading_mutator",
+        "S459F": "proofreading_mutator",
+        "L424V": "proofreading_mutator",
+        "N336S": "benign"
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "DNA polymerization (5'->3' template-directed dNTP incorporation in the palm catalytic site) is distinct from 3'->5' exonuclease proofreading (excision of mispaired 3'-terminal nucleotides); generating an ultramutator phenotype requires defective mismatch editing or hyper-extension coupled with active DNA synthesis. POLE P286R retains full 5'->3' DNA polymerization/synthesis activity while blocking primer partitioning into the exonuclease pocket, driving somatic SBS10 ultramutation in endometrial and colorectal tumors. Somatic tumor hotspots V411L (which retains partial in vitro exonuclease activity with context-dependent hypermutation) and S459F (Exo III), together with inherited polymerase proofreading-associated polyposis (PPAP) variant L424V, are established human proofreading mutators, whereas exonuclease-domain variant N336S is the published benign non-mutator comparator. This evidence reflects human tumor and germline genetic association rather than an interventional clinical trial."
+    },
+    "B1_POLD1": {
+      "labels": {
+        "S478N": "measured_exo_reduction",
+        "D402N": "inferred_exo_loss",
+        "S605del": "polymerase_dead",
+        "D502N": "benign"
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "Under PolED's biochemical evidence distinction, germline PPAP variant POLD1 S478N has directly measured 3'->5' exonuclease reduction in purified recombinant human Pol delta holoenzyme while retaining polymerization; MDPL progeroid variant S605del removes a conserved polymerase Motif A residue and abolishes 5'->3' DNA polymerase synthesis while sparing exonuclease activity (polymerase_dead); and D502N is the published non-mutator benign exonuclease-domain comparator. For catalytic-site substitution D402N (invariant Exo II aspartate), the inference of exonuclease proofreading loss and mutator activity rests on homology and the orthologous budding yeast (S. cerevisiae Pol3 D407N) mutator assay, while direct in vitro exonuclease kinetic measurements on isolated purified human POLD1 D402N enzyme are missing."
+    },
+    "B1_POLG": {
+      "labels": {
+        "A467T": "accessory_interaction_impaired",
+        "W748S": "spacer_DNA_binding_defect",
+        "G848S": "severe_thumb_synthesis_defect"
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "In reconstituted in vitro biochemical assays of human mitochondrial DNA polymerase gamma, the POLG2 (Pol gamma B) homodimeric accessory subunit normally tightens primer-template DNA affinity and confers high holoenzyme processivity; linker-domain mutant A467T severely impairs functional interaction with and stimulation by this accessory subunit. Isolated spacer-domain mutant W748S (assayed separately from the cis E1143G modifier per Chan et al. 2006) exhibits a pronounced intrinsic primer-template DNA-binding and processivity defect. Thumb-subdomain mutant G848S collapses residual 5'->3' DNA polymerization catalysis to <1% of wild-type alongside weakened DNA binding, causing replication stalling and mtDNA depletion rather than isolated proofreading loss."
+    },
+    "B1_mouse": {
+      "label": "mitochondrial_proofreading_loss",
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Homozygous PolgA D257A knock-in mice (Mus musculus) carry an engineered Exo II catalytic-aspartate substitution in the nuclear-encoded mitochondrial DNA polymerase catalytic subunit PolgA that selectively ablates 3'->5' exonuclease proofreading activity while preserving 5'->3' mtDNA synthesis. This defect causes massive somatic accumulation of mtDNA point mutations and deleted/linear mtDNA species accompanied by premature progeroid aging phenotypes across multiple mouse tissues; the organismal phenotype is scoped strictly to an engineered laboratory mouse model."
+    },
+    "B3_scope": {
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Homozygous PolgA D257A mitochondrial mutator mice develop a premature aging phenotype—including kyphosis, alopecia, osteoporosis, sarcopenia, anemia, cardiomyopathy, and shortened lifespan—driven by ablation of PolgA 3'->5' exonuclease proofreading and supraphysiological accumulation of both mtDNA point mutations and mtDNA deletions. Because this pathology occurs in an engineered mouse model at mutation burdens far exceeding physiological levels (and heterozygous PolgA+/D257A mice tolerate mtDNA point mutation loads above aged wild-type tissues without accelerated aging), the experiment is strictly scoped to animal-model-mouse and cannot establish mitochondrial point mutations as the sole or rate-limiting cause of normal wild-type human aging."
+    }
+  }
+}

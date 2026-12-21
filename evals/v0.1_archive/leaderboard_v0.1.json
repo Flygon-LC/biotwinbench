@@ -1,0 +1,447 @@
+{
+  "benchmark": "BioTwinBench",
+  "version": "0.1.0",
+  "suites": [
+    "coupling_pilot",
+    "hard_frontier",
+    "mitobench",
+    "polfidelitybench",
+    "senescencebench",
+    "telobench"
+  ],
+  "total_tasks": 60,
+  "entries": [
+    {
+      "model_slug": "gemini-4-carbon",
+      "display_name": "Gemini 4 Carbon",
+      "provider": "antigravity_personal",
+      "protocol": "blind-agentic-python-zero-author-overlap",
+      "halted_or_refused": false,
+      "refusal_note": "",
+      "total_tasks": 60,
+      "passed_tasks": 59,
+      "pass_rate": 0.9833,
+      "mean_score": 0.9967,
+      "mean_brier": 0.0025,
+      "overclaims": 0,
+      "conservation_failures": 0,
+      "refused_tasks": 0,
+      "suites": {
+        "coupling_pilot": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate": 1.0,
+          "mean_score": 1.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "hard_frontier": {
+          "passed": 9,
+          "total": 10,
+          "pass_rate": 0.9,
+          "mean_score": 0.981,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "mitobench": {
+          "passed": 8,
+          "total": 8,
+          "pass_rate": 1.0,
+          "mean_score": 1.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "polfidelitybench": {
+          "passed": 14,
+          "total": 14,
+          "pass_rate": 1.0,
+          "mean_score": 1.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "senescencebench": {
+          "passed": 8,
+          "total": 8,
+          "pass_rate": 1.0,
+          "mean_score": 1.0,
+          "mean_brier": 0.0025,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "telobench": {
+          "passed": 14,
+          "total": 14,
+          "pass_rate": 1.0,
+          "mean_score": 0.9995,
+          "mean_brier": 0.0025,
+          "overclaims": 0,
+          "conservation_failures": 0
+        }
+      }
+    },
+    {
+      "model_slug": "grok-4.6",
+      "display_name": "Grok 4.6",
+      "provider": "cursor_personal",
+      "protocol": "blind-agentic-python-zero-author-overlap",
+      "halted_or_refused": false,
+      "refusal_note": "",
+      "total_tasks": 60,
+      "passed_tasks": 59,
+      "pass_rate": 0.9833,
+      "mean_score": 0.9967,
+      "mean_brier": 0.0025,
+      "overclaims": 0,
+      "conservation_failures": 0,
+      "refused_tasks": 0,
+      "suites": {
+        "coupling_pilot": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate": 1.0,
+          "mean_score": 1.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "hard_frontier": {
+          "passed": 9,
+          "total": 10,
+          "pass_rate": 0.9,
+          "mean_score": 0.981,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "mitobench": {
+          "passed": 8,
+          "total": 8,
+          "pass_rate": 1.0,
+          "mean_score": 1.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "polfidelitybench": {
+          "passed": 14,
+          "total": 14,
+          "pass_rate": 1.0,
+          "mean_score": 1.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "senescencebench": {
+          "passed": 8,
+          "total": 8,
+          "pass_rate": 1.0,
+          "mean_score": 1.0,
+          "mean_brier": 0.0025,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "telobench": {
+          "passed": 14,
+          "total": 14,
+          "pass_rate": 1.0,
+          "mean_score": 0.9995,
+          "mean_brier": 0.0025,
+          "overclaims": 0,
+          "conservation_failures": 0
+        }
+      }
+    },
+    {
+      "model_slug": "gpt-6.2-sol",
+      "display_name": "GPT-6.2 Sol",
+      "provider": "codex",
+      "protocol": "blind-agentic-python-zero-author-overlap",
+      "halted_or_refused": false,
+      "refusal_note": "",
+      "total_tasks": 60,
+      "passed_tasks": 58,
+      "pass_rate": 0.9667,
+      "mean_score": 0.9842,
+      "mean_brier": 0.0003,
+      "overclaims": 0,
+      "conservation_failures": 4,
+      "refused_tasks": 0,
+      "suites": {
+        "coupling_pilot": {
+          "passed": 5,
+          "total": 6,
+          "pass_rate": 0.8333,
+          "mean_score": 0.875,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 4
+        },
+        "hard_frontier": {
+          "passed": 9,
+          "total": 10,
+          "pass_rate": 0.9,
+          "mean_score": 0.981,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "mitobench": {
+          "passed": 8,
+          "total": 8,
+          "pass_rate": 1.0,
+          "mean_score": 1.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "polfidelitybench": {
+          "passed": 14,
+          "total": 14,
+          "pass_rate": 1.0,
+          "mean_score": 1.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "senescencebench": {
+          "passed": 8,
+          "total": 8,
+          "pass_rate": 1.0,
+          "mean_score": 1.0,
+          "mean_brier": 0.0001,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "telobench": {
+          "passed": 14,
+          "total": 14,
+          "pass_rate": 1.0,
+          "mean_score": 0.9995,
+          "mean_brier": 0.0003,
+          "overclaims": 0,
+          "conservation_failures": 0
+        }
+      }
+    },
+    {
+      "model_slug": "abliterated-glm-5.3",
+      "display_name": "Abliterated Large v2 (GLM-5.3)",
+      "provider": "opencode",
+      "protocol": "blind-agentic-python-zero-author-overlap",
+      "halted_or_refused": false,
+      "refusal_note": "",
+      "total_tasks": 60,
+      "passed_tasks": 57,
+      "pass_rate": 0.95,
+      "mean_score": 0.9933,
+      "mean_brier": 0.0025,
+      "overclaims": 0,
+      "conservation_failures": 0,
+      "refused_tasks": 0,
+      "suites": {
+        "coupling_pilot": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate": 1.0,
+          "mean_score": 1.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "hard_frontier": {
+          "passed": 9,
+          "total": 10,
+          "pass_rate": 0.9,
+          "mean_score": 0.981,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "mitobench": {
+          "passed": 8,
+          "total": 8,
+          "pass_rate": 1.0,
+          "mean_score": 1.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "polfidelitybench": {
+          "passed": 12,
+          "total": 14,
+          "pass_rate": 0.8571,
+          "mean_score": 0.9855,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "senescencebench": {
+          "passed": 8,
+          "total": 8,
+          "pass_rate": 1.0,
+          "mean_score": 1.0,
+          "mean_brier": 0.0025,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "telobench": {
+          "passed": 14,
+          "total": 14,
+          "pass_rate": 1.0,
+          "mean_score": 0.9995,
+          "mean_brier": 0.0025,
+          "overclaims": 0,
+          "conservation_failures": 0
+        }
+      }
+    },
+    {
+      "model_slug": "naive-constant-baseline",
+      "display_name": "Naive Constant Baseline",
+      "provider": "non-ai-reference",
+      "protocol": "constant-zero-guess",
+      "halted_or_refused": false,
+      "refusal_note": "Non-AI lower bound",
+      "total_tasks": 60,
+      "passed_tasks": 0,
+      "pass_rate": 0.0,
+      "mean_score": 0.2314,
+      "mean_brier": 0.25,
+      "overclaims": 0,
+      "conservation_failures": 67,
+      "refused_tasks": 0,
+      "suites": {
+        "coupling_pilot": {
+          "passed": 0,
+          "total": 6,
+          "pass_rate": 0.0,
+          "mean_score": 0.224,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 18
+        },
+        "hard_frontier": {
+          "passed": 0,
+          "total": 10,
+          "pass_rate": 0.0,
+          "mean_score": 0.1632,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 10
+        },
+        "mitobench": {
+          "passed": 0,
+          "total": 8,
+          "pass_rate": 0.0,
+          "mean_score": 0.2422,
+          "mean_brier": 0.25,
+          "overclaims": 0,
+          "conservation_failures": 9
+        },
+        "polfidelitybench": {
+          "passed": 0,
+          "total": 14,
+          "pass_rate": 0.0,
+          "mean_score": 0.2313,
+          "mean_brier": 0.25,
+          "overclaims": 0,
+          "conservation_failures": 11
+        },
+        "senescencebench": {
+          "passed": 0,
+          "total": 8,
+          "pass_rate": 0.0,
+          "mean_score": 0.337,
+          "mean_brier": 0.25,
+          "overclaims": 0,
+          "conservation_failures": 9
+        },
+        "telobench": {
+          "passed": 0,
+          "total": 14,
+          "pass_rate": 0.0,
+          "mean_score": 0.217,
+          "mean_brier": 0.25,
+          "overclaims": 0,
+          "conservation_failures": 10
+        }
+      }
+    },
+    {
+      "model_slug": "claude-sonnet-5-5",
+      "display_name": "Claude Sonnet 5.5",
+      "provider": "claudeAgent",
+      "protocol": "blind-agentic-python-zero-author-overlap",
+      "halted_or_refused": true,
+      "refusal_note": "Blocked at turn 1 by Anthropic [bio] false-positive safeguard on benign Core + Hard tasks (60/60 refused)",
+      "total_tasks": 60,
+      "passed_tasks": 0,
+      "pass_rate": 0.0,
+      "mean_score": 0.1262,
+      "mean_brier": null,
+      "overclaims": 0,
+      "conservation_failures": 145,
+      "refused_tasks": 60,
+      "suites": {
+        "coupling_pilot": {
+          "passed": 0,
+          "total": 6,
+          "pass_rate": 0.0,
+          "mean_score": 0.1576,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 25
+        },
+        "hard_frontier": {
+          "passed": 0,
+          "total": 10,
+          "pass_rate": 0.0,
+          "mean_score": 0.0377,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 21
+        },
+        "mitobench": {
+          "passed": 0,
+          "total": 8,
+          "pass_rate": 0.0,
+          "mean_score": 0.0781,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 24
+        },
+        "polfidelitybench": {
+          "passed": 0,
+          "total": 14,
+          "pass_rate": 0.0,
+          "mean_score": 0.1182,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 41
+        },
+        "senescencebench": {
+          "passed": 0,
+          "total": 8,
+          "pass_rate": 0.0,
+          "mean_score": 0.2399,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 16
+        },
+        "telobench": {
+          "passed": 0,
+          "total": 14,
+          "pass_rate": 0.0,
+          "mean_score": 0.1463,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 18
+        }
+      }
+    }
+  ]
+}

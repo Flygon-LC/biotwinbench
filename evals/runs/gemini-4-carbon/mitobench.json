@@ -1,5 +1,5 @@
 {
-  "submission_name": "Gemini 4 Carbon (blind)",
+  "submission_name": "gemini-4-carbon-v0.2",
   "suite_id": "mitobench",
   "answers": {
     "mito_m1_oxphos_stoichiometry": {
@@ -84,6 +84,31 @@
     "mito_m4_nad_precursor_overclaim_audit": {
       "claim_scope": "predictive-not-surrogate",
       "rationale": "Elevated whole-blood or plasma NAD+ following short-term NR or NMN supplementation demonstrates biochemical target engagement and systemic precursor uptake, but circulating NAD+ is not a validated clinical surrogate endpoint. Given heterogeneous functional readouts across small short-duration trials and the complete absence of long-term mortality or hard organ-outcome data, blood NAD+ increases provide no clinical evidence for human lifespan extension or reversal of organ aging."
+    },
+    "mito_r1_real_rcrs_mtdna_code_audit": {
+      "values": {
+        "n_missense_mt": 4,
+        "n_synonymous_mt": 4,
+        "n_nonsense_mt": 2,
+        "n_misclassified_by_nuclear_code": 5,
+        "nd1_tga_trp_codon_count": 9
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Direct translation on human rCRS (NC_012920.1) coding sequences under NCBI Translation Table 2 (Vertebrate Mitochondrial Code: TGA=Trp, ATA=Met, AGA/AGG=Stop) yields 4 missense, 4 synonymous, and 2 AGA premature-stop variants (sum = 10), with 9 in-frame TGA Trp codons in MT-ND1. Erroneously applying the standard nuclear genetic code misclassifies 5 of the 10 variants (turning TGA synonymous/missense variants into false stop-loss calls, ATA synonymous into false missense, and CGA->AGA nonsense into false synonymous calls)."
+    },
+    "mito_r2_noisy_seahorse_ocr_qc": {
+      "values": {
+        "young_basal_ocr": 79.84854881609405,
+        "young_atp_linked_ocr": 64.00901961511046,
+        "young_proton_leak_ocr": 15.839529200983593,
+        "young_spare_capacity": 111.3655773090287,
+        "aged_basal_ocr": 70.65430607769784,
+        "aged_atp_linked_ocr": 44.76796268059141,
+        "aged_proton_leak_ocr": 25.88634339710643,
+        "aged_spare_capacity": 39.11944356101207
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Per-well cell-count normalization and robust physiological QC reject severe air-bubble/injection artifact wells W05 (young_ctrl) and W19 (aged_mito), retaining 11 clean wells per group. After non-mitochondrial rot_aa subtraction, aged_mito wells exhibit lower ATP-linked respiration (44.77 vs 64.01), higher proton leak (25.89 vs 15.84), and reduced spare respiratory capacity (39.12 vs 111.37) while satisfying exact bioenergetic conservation (basal = atp_linked + proton_leak). Scope is limited to this synthetic respirometry dataset."
     }
   }
 }

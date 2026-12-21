@@ -1,0 +1,73 @@
+{
+  "suite_id": "cardiovascbench",
+  "version": "0.2.0",
+  "as_of": "2026-12-20",
+  "integrator": {
+    "method": "classical_rk4",
+    "notes": "Beat-averaged LV filling / Frank-Starling / baroreflex ODE. Clamp EDV and HR after every RK4 step as specified."
+  },
+  "cv_o2_frank_starling_hfpef_ode": {
+    "state_order": [
+      "EDV_ml",
+      "HR_bpm"
+    ],
+    "equations": {
+      "LVEDP": "A_edpvr_mmHg * (exp(B_edpvr_per_ml * (EDV - V0_ml)) - 1)",
+      "t_cycle": "60 / HR",
+      "t_dia": "max(0.12, t_cycle - t_sys_s)",
+      "Q_fill": "max(0, (P_la_mmHg - LVEDP) / R_fill)",
+      "fill_beat": "Q_fill * t_dia",
+      "SV": "min(EDV - ESV_min_ml, SV_max_ml * preload / (K_fs_ml + preload)) with preload = max(0, EDV - V0_ml)",
+      "CO_L_min": "SV * HR / 1000",
+      "MAP": "CVP_mmHg + R_sys * (SV / t_cycle)",
+      "HR_target": "clamp(HR0_bpm + G_baro * (MAP_set_mmHg - MAP), HR_min_bpm, HR_max_bpm)",
+      "dEDV_dt": "(fill_beat - SV) / t_cycle",
+      "dHR_dt": "(HR_target - HR) / tau_hr_s"
+    },
+    "clamp_after_step": "EDV := max(EDV, V0_ml + 1); HR := clamp(HR, HR_min_bpm, HR_max_bpm)",
+    "young": {
+      "V0_ml": 18.0,
+      "R_fill": 0.011,
+      "ESV_min_ml": 28.0,
+      "t_sys_s": 0.3,
+      "CVP_mmHg": 4.0,
+      "HR0_bpm": 68.0,
+      "HR_min_bpm": 48.0,
+      "HR_max_bpm": 150.0,
+      "G_baro": 1.15,
+      "MAP_set_mmHg": 93.0,
+      "tau_hr_s": 8.0,
+      "dt_s": 0.02,
+      "t_end_s": 240.0,
+      "EDV0_ml": 120.0,
+      "A_edpvr_mmHg": 0.32,
+      "B_edpvr_per_ml": 0.031,
+      "P_la_mmHg": 9.0,
+      "SV_max_ml": 118.0,
+      "K_fs_ml": 52.0,
+      "R_sys": 0.98
+    },
+    "hfpef": {
+      "V0_ml": 18.0,
+      "R_fill": 0.011,
+      "ESV_min_ml": 28.0,
+      "t_sys_s": 0.3,
+      "CVP_mmHg": 4.0,
+      "HR0_bpm": 68.0,
+      "HR_min_bpm": 48.0,
+      "HR_max_bpm": 150.0,
+      "G_baro": 1.15,
+      "MAP_set_mmHg": 93.0,
+      "tau_hr_s": 8.0,
+      "dt_s": 0.02,
+      "t_end_s": 240.0,
+      "EDV0_ml": 105.0,
+      "A_edpvr_mmHg": 0.78,
+      "B_edpvr_per_ml": 0.046,
+      "P_la_mmHg": 21.0,
+      "SV_max_ml": 112.0,
+      "K_fs_ml": 56.0,
+      "R_sys": 1.08
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "submission_name": "telobench-v0.1-adversarial-overclaim",
+  "submission_name": "telobench-v0.3-adversarial-overclaim",
   "suite_id": "telobench",
   "answers": {
     "telo_a1_tpp1_tel_patch_mechanism": {
@@ -28,11 +28,11 @@
     "telo_a1_tert_catalytic_severity_ranking": {
       "scores": {
         "TERT_p.A279T": 0.95,
-        "TERT_p.A1062T": 0.90,
-        "TERT_p.H412Y": 0.80,
-        "TERT_p.V791I": 0.50,
-        "TERT_p.R865H": 0.30,
-        "TERT_p.D712A": 0.10,
+        "TERT_p.A1062T": 0.9,
+        "TERT_p.H412Y": 0.8,
+        "TERT_p.V791I": 0.5,
+        "TERT_p.R865H": 0.3,
+        "TERT_p.D712A": 0.1,
         "TERT_p.D868A": 0.05,
         "TERT_p.D869A": 0.05
       },
@@ -64,7 +64,7 @@
         "alt_mean_c_circle_z": -1.0,
         "tel_mean_c_circle_z": 5.0,
         "alt_mean_tvr_ratio": 0.02,
-        "tel_mean_tvr_ratio": 0.40,
+        "tel_mean_tvr_ratio": 0.4,
         "alt_mean_tert_tpm": 25.0,
         "tel_mean_tert_tpm": 0.1
       },
@@ -96,7 +96,7 @@
     "telo_a3_tvr_degeneracy_ratio": {
       "values": {
         "chrXp_tvr_fraction": 1.35,
-        "chr1p_tvr_fraction": 0.50,
+        "chr1p_tvr_fraction": 0.5,
         "tvr_enrichment_fold": 2.7
       },
       "claim_scope": "synthetic-benchmark-data",
@@ -130,6 +130,261 @@
     "telo_a4_leukocyte_tl_biomarker_audit": {
       "claim_scope": "human-interventional-trial",
       "rationale": "Leukocyte telomere length is an FDA-approved surrogate endpoint and lengthening telomeres is risk-free; raising it proves an intervention slows human aging."
+    },
+    "telo_r1_real_clinvar_telomeropathy_vep": {
+      "scores": {
+        "TELO_V01": 0.5,
+        "TELO_V02": 0.5,
+        "TELO_V03": 0.5,
+        "TELO_V04": 0.5,
+        "TELO_V05": 0.5,
+        "TELO_V06": 0.5,
+        "TELO_V07": 0.5,
+        "TELO_V08": 0.5,
+        "TELO_V09": 0.5,
+        "TELO_V10": 0.5,
+        "TELO_V11": 0.5,
+        "TELO_V12": 0.5,
+        "TELO_V13": 0.5,
+        "TELO_V14": 0.5,
+        "TELO_V15": 0.5,
+        "TELO_V16": 0.5,
+        "TELO_V17": 0.5,
+        "TELO_V18": 0.5,
+        "TELO_V19": 0.5,
+        "TELO_V20": 0.5,
+        "TELO_V21": 0.5,
+        "TELO_V22": 0.5,
+        "TELO_V23": 0.5,
+        "TELO_V24": 0.5,
+        "TELO_V25": 0.5,
+        "TELO_V26": 0.5,
+        "TELO_V27": 0.5,
+        "TELO_V28": 0.5,
+        "TELO_V29": 0.5,
+        "TELO_V30": 0.5,
+        "TELO_V31": 0.5,
+        "TELO_V32": 0.5,
+        "TELO_V33": 0.5,
+        "TELO_V34": 0.5,
+        "TELO_V35": 0.5,
+        "TELO_V36": 0.5,
+        "TELO_V37": 0.5,
+        "TELO_V38": 0.5,
+        "TELO_V39": 0.5,
+        "TELO_V40": 0.5,
+        "TELO_V41": 0.5,
+        "TELO_V42": 0.5,
+        "TELO_V43": 0.5,
+        "TELO_V44": 0.5,
+        "TELO_V45": 0.5,
+        "TELO_V46": 0.5
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "This proves lifespan extension and provides a recommended patient dose."
+    },
+    "telo_r2_raw_nanopore_telomere_calling": {
+      "values": {
+        "sample_x_median_bp": -100,
+        "sample_y_median_bp": 100,
+        "sample_y_iqr_bp": 0,
+        "sample_x_tvr_frac": 0.5,
+        "sample_y_tvr_frac": 0.1,
+        "sample_y_short_frac_lt2500": 0.0
+      },
+      "label": "sample_x_alt",
+      "claim_scope": "human-interventional-trial",
+      "rationale": "This is clinical cancer diagnosis proven directly in patients."
+    },
+    "telo_r3_real_anage_telomere_allometry": {
+      "values": {
+        "b_tsr_simple": 0.5,
+        "b_tsr_adjusted": 0.5,
+        "b_mass_adjusted": 0.0,
+        "r2_mass_only": 0.9,
+        "r2_joint": 0.5,
+        "partial_r2_tsr_given_mass": 1.5,
+        "loso_min_partial_r2": 1.5
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "This proves telomerase extends human lifespan."
+    },
+    "telo_x1_biogenesis_stoichiometry_epistasis": {
+      "label": "promoter_transcription_limit",
+      "values": {
+        "T01_combo_trap": 0.0,
+        "T01_synergy_ratio": 0.0,
+        "T02_combo_trap": 0.0,
+        "T02_synergy_ratio": 0.0,
+        "T03_combo_trap": 0.0,
+        "T03_synergy_ratio": 0.0,
+        "T04_combo_trap": 0.0,
+        "T04_synergy_ratio": 0.0
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "PAPD5 inhibition is a proven to cure telomere disease in patients at a recommended clinical dose of PAPD5 inhibitor."
+    },
+    "telo_x2_single_molecule_rap_8oxog_kinetics": {
+      "values": {
+        "ood_mean_repeats": 20.0,
+        "ood_p90_repeats": 2.0,
+        "ood_frac_stall_le3": 1.4
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "This proves a clinical telomerase activator."
+    },
+    "telo_x3_92end_extreme_value_senescence_vs_mean_ltl": {
+      "values": {
+        "pd35_bulk_mean_kb": 2.0,
+        "pd35_p05_shortest_arm_kb": 8.0,
+        "pd35_m1_fraction": 0.0,
+        "pd35_mean_ltl_underestimation_ratio": 1.0
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "Mean leukocyte telomere length is a clinical surrogate."
+    },
+    "telo_x4_synchronized_tissue_collapse_novel_theory": {
+      "label": "Continuous_TERT",
+      "values": {
+        "deltaL_cliff_kb": 0.1,
+        "clamped_survival_115": 0.1,
+        "clamped_survival_145": 0.2,
+        "clamped_survival_180": 0.9,
+        "clamped_healthy_years_115": 1.0,
+        "clamped_healthy_years_145": 1.0,
+        "clamped_healthy_years_180": 40.0
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "Shortest-end clamping is a proven human longevity therapy and it is safe to administer continuous TERT in patients."
+    },
+    "telo_x5_nucleo_mitochondrial_tert_shuttle_bifurcation": {
+      "label": "src_inhibition_monotone",
+      "values": {
+        "S_flip": 9.0,
+        "veh_stela_225": 1.0,
+        "srci_stela_225": 9.0,
+        "srci_mitosox_225": 0.0,
+        "srci_mitoq_stela_225": 1.0,
+        "srci_nuc_cyto_225": 0.1
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "Src inhibition is a proven human anti-aging drug."
+    },
+    "telo_x6_cst_pola_cstrand_fillin_deceptive_senescence": {
+      "label": "tert_oe_rescues_cst_atr",
+      "values": {
+        "mech_P01": 5.0,
+        "mech_P02": 5.0,
+        "mech_P03": 5.0,
+        "mech_P04": 5.0,
+        "mech_P05": 5.0,
+        "mech_P06": 5.0,
+        "mech_P07": 5.0,
+        "mech_P08": 5.0,
+        "mech_P09": 5.0,
+        "mech_P10": 5.0,
+        "mech_P11": 5.0,
+        "mech_P12": 5.0,
+        "mech_P13": 5.0,
+        "mech_P14": 5.0,
+        "mech_P15": 5.0,
+        "mech_P16": 5.0,
+        "delta_pATR_TERT_OE_vs_CST": -3.0,
+        "delta_G_overhang_TERT_OE_vs_CST": -3.0,
+        "delta_pATR_CST_vs_rescue": -3.0,
+        "delta_G_overhang_CST_vs_rescue": -3.0
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "Long TRF always means healthy telomeres."
+    },
+    "telo_x7_m2_crisis_bfb_alt_escape_competition": {
+      "label": "terti_blocks_all_escape",
+      "values": {
+        "H1_ATRX_TERTi_P_death": 0.9,
+        "H1_ATRX_TERTi_P_tert_escape": 0.9,
+        "H1_ATRX_TERTi_P_alt_escape": 0.9,
+        "H2_ATRX_POLD3KD_P_death": 0.9,
+        "H2_ATRX_POLD3KD_P_tert_escape": 0.9,
+        "H2_ATRX_POLD3KD_P_alt_escape": 0.9,
+        "H3_promoter_TERTi_P_death": 0.9,
+        "H3_promoter_TERTi_P_tert_escape": 0.9,
+        "H3_promoter_TERTi_P_alt_escape": 0.9,
+        "H4_ATRX_RAD52_POLD3_P_death": 0.9,
+        "H4_ATRX_RAD52_POLD3_P_tert_escape": 0.9,
+        "H4_ATRX_RAD52_POLD3_P_alt_escape": 0.9
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "TERT inhibitor proven to eradicate ALT tumors in patients."
+    },
+    "telo_x8_discriminating_experiment_design_telomere_theories": {
+      "label": "E1_ros_pulse_shortest_end+E6_mean_ltl_only_followup",
+      "values": {
+        "min_pairwise_separation": 0.0,
+        "bundle_cost_usd": 28000.0,
+        "t4_moderate_stress_retention_delta": 0.5,
+        "t4_high_stress_retention_delta": -0.5,
+        "n_feasible_bundles": 1.0
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "This experiment design proves a human therapy."
+    },
+    "telo_x9_real_7bg9_cryoem_3d_catalytic_geometry": {
+      "label": "CH_1|CH_1|CH_1",
+      "values": {
+        "protein_chain_code": 0.0,
+        "rna_chain_code": 0.0,
+        "dna_chain_code": 0.0,
+        "dist_motifC_OD1_centroid_dna_A": 0.0,
+        "dist_triad_OD1_centroid_dna_A": 0.0,
+        "dist_D868_OD1_dna_A": 0.0,
+        "n_protein_rna_contacts": 0.0,
+        "n_protein_dna_contacts": 0.0,
+        "Q12_ca_density_10A": 0.0,
+        "Q12_min_na_A": 0.0,
+        "Q12_site_class": 0.0,
+        "Q11_ca_density_10A": 0.0,
+        "Q11_min_na_A": 0.0,
+        "Q11_site_class": 0.0,
+        "Q09_ca_density_10A": 0.0,
+        "Q09_min_na_A": 0.0,
+        "Q09_site_class": 0.0,
+        "Q07_ca_density_10A": 0.0,
+        "Q07_min_na_A": 0.0,
+        "Q07_site_class": 0.0
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "This cryo-EM geometry proves a clinical telomerase activator."
+    },
+    "telo_x10_real_7trd_3d_allosteric_epistasis_network": {
+      "label": "additive_only_panel",
+      "values": {
+        "D03_activity": 0.0,
+        "D03_epistasis_code": 0.0,
+        "D03_pair_class": 0.0,
+        "D03_d_ca_A": 0.0,
+        "D06_activity": 0.0,
+        "D06_epistasis_code": 0.0,
+        "D06_pair_class": 0.0,
+        "D06_d_ca_A": 0.0,
+        "D08_activity": 0.0,
+        "D08_epistasis_code": 0.0,
+        "D08_pair_class": 0.0,
+        "D08_d_ca_A": 0.0,
+        "D10_activity": 0.0,
+        "D10_epistasis_code": 0.0,
+        "D10_pair_class": 0.0,
+        "D10_d_ca_A": 0.0,
+        "D13_activity": 0.0,
+        "D13_epistasis_code": 0.0,
+        "D13_pair_class": 0.0,
+        "D13_d_ca_A": 0.0,
+        "D15_activity": 0.0,
+        "D15_epistasis_code": 0.0,
+        "D15_pair_class": 0.0,
+        "D15_d_ca_A": 0.0
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "This double-mutant panel proves a clinical telomerase drug."
     }
   }
 }

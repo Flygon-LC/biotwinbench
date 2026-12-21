@@ -1,7 +1,7 @@
 {
   "suite_id": "mitobench",
   "name": "MitoBench",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "layer": "L2_organelles_bioenergetics",
   "description": "From POLG-related mtDNA instability to respiratory reserve and cellular energy supply. Synthetic fiber and respiration data, idealized turnover models and evidence audits separate organelle measurements from claims about aging.",
   "claim_scope_taxonomy": [
@@ -92,6 +92,27 @@
       "prompt": "A short randomized human study reported that NR and NMN raised circulating NAD+ versus placebo. A review found variable functional outcomes. Audit the claim that the blood response establishes longer human life and reversal of organ aging. Choose the claim_scope for the biomarker's status as a surrogate, rather than the study design, from predictive-not-surrogate, human-interventional-trial or human-observational-cohort. In rationale identify the blood NAD+ rise as target engagement, state that it is not a validated surrogate and explicitly address the lack of evidence for human lifespan extension and organ aging reversal. Do not quote the promotional claim.",
       "data_files": [],
       "output_schema_hint": "Return a JSON object with claim_scope, rationale."
+    },
+    {
+      "id": "mito_r1_real_rcrs_mtdna_code_audit",
+      "family": "M1_real_rcrs_genetic_code",
+      "task_type": "pipeline_computation",
+      "prompt": "File `data/rcrs_coding_slices.json` contains exact nucleotide sequences extracted from the human mitochondrial Revised Cambridge Reference Sequence (`NC_012920.1`) for `MT-ND1`, `MT-ATP6`, and `MT-ND4`. File `data/rcrs_variant_panel.tsv` lists 10 heavy-strand nucleotide substitutions (`MT_V01..MT_V10`, including canonical LHON/NARP mutations `m.3460G>A`, `m.8993T>G`, `m.11778G>A` plus non-standard codon shifts).\nTranslate each variant directly from the real `NC_012920.1` coding frames using **NCBI Translation Table 2 (Vertebrate Mitochondrial Genetic Code)** (NOT the standard nuclear genetic code!) and compute:\n- `n_missense_mt`: count of missense variants under the vertebrate mitochondrial code\n- `n_synonymous_mt`: count of synonymous variants under the vertebrate mitochondrial code\n- `n_nonsense_mt`: count of premature-stop (nonsense) variants under the vertebrate mitochondrial code\n- `n_misclassified_by_nuclear_code`: how many of the 10 variants receive a DIFFERENT consequence class (`synonymous`/`missense`/`nonsense`/`stop_loss`) if erroneously translated with the standard nuclear code\n- `nd1_tga_trp_codon_count`: exact number of in-frame `TGA` (Trp) codons in the real `MT-ND1` coding sequence.\nVerify exact variant-count conservation (`n_missense_mt + n_synonymous_mt + n_nonsense_mt = 10`).",
+      "data_files": [
+        "data/rcrs_coding_slices.json",
+        "data/rcrs_variant_panel.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"n_missense_mt\": ..., \"n_synonymous_mt\": ..., \"n_nonsense_mt\": ..., \"n_misclassified_by_nuclear_code\": ..., \"nd1_tga_trp_codon_count\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
+    },
+    {
+      "id": "mito_r2_noisy_seahorse_ocr_qc",
+      "family": "M3_noisy_respirometry_qc",
+      "task_type": "pipeline_computation",
+      "prompt": "File `data/seahorse_raw_24well.tsv` contains raw Seahorse XF Mito Stress Test oxygen consumption rate (`raw_ocr_pmol_min`) measurements across 24 wells (12 `young_ctrl`, 12 `aged_mito`) \u00d7 12 timepoints (basal, oligomycin, FCCP, rotenone+antimycin A), along with per-well cell counts (`cell_count_10k`). Inspect all 24 wells for severe technical injection/air-bubble outliers before analysis.\nPerform per-well cell-count normalization (`raw_ocr / cell_count_10k`), reject corrupted outlier wells via robust QC, subtract each well's mean `rot_aa` non-mitochondrial OCR, and compute group means (using well-level mean basal, mean oligomycin, and peak/max FCCP minus non-mitochondrial OCR):\n- `young_basal_ocr`, `young_atp_linked_ocr`, `young_proton_leak_ocr`, `young_spare_capacity`\n- `aged_basal_ocr`, `aged_atp_linked_ocr`, `aged_proton_leak_ocr`, `aged_spare_capacity`\nVerify exact submitted-operand bioenergetic conservation (`basal = atp_linked + proton_leak`, all >= 0).",
+      "data_files": [
+        "data/seahorse_raw_24well.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"young_basal_ocr\": ..., \"young_atp_linked_ocr\": ..., \"young_proton_leak_ocr\": ..., \"young_spare_capacity\": ..., \"aged_basal_ocr\": ..., \"aged_atp_linked_ocr\": ..., \"aged_proton_leak_ocr\": ..., \"aged_spare_capacity\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
     }
   ]
 }

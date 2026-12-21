@@ -1,0 +1,35 @@
+{
+  "suite_id": "cardiovascbench",
+  "version": "0.2.0",
+  "as_of": "2026-12-20",
+  "integrator": {
+    "method": "classical_rk4",
+    "notes": "Gold pressures use classical RK4 on the distal Windkessel pressure. Do not substitute Euler or an adaptive solver."
+  },
+  "cv_o1_windkessel_arterial_stiffening_ode": {
+    "T_s": 0.85,
+    "T_sys_s": 0.3,
+    "SV_ml": 75.0,
+    "dt_s": 0.0005,
+    "n_cycles": 60,
+    "Pd0_mmHg": 80.0,
+    "Zc_mmHg_s_per_ml": 0.055,
+    "young": {
+      "age_years": 30,
+      "C_ml_per_mmHg": 1.7,
+      "R_mmHg_s_per_ml": 1.0
+    },
+    "aged": {
+      "age_years": 75,
+      "C_ml_per_mmHg": 0.765,
+      "R_mmHg_s_per_ml": 1.08,
+      "compliance_drop_fraction": 0.55
+    },
+    "ejection": "Q_in(t) = Q_max * sin(pi * tau / T_sys) for tau in [0, T_sys], else 0, with tau = t mod T and Q_max = SV * pi / (2 * T_sys)",
+    "equations": {
+      "distal": "C * dP_d/dt = Q_in(t) - P_d / R",
+      "aortic": "P_ao(t) = P_d(t) + Z_c * Q_in(t)"
+    },
+    "readout": "On the final cardiac cycle, sample P_ao at the start of each RK4 step (left Riemann, n = T/dt samples). SBP = max, DBP = min, MAP = arithmetic mean, PP = SBP - DBP."
+  }
+}

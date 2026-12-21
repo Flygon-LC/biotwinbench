@@ -1,0 +1,109 @@
+{
+  "suite_id": "cardiovascbench",
+  "version": "0.2.0",
+  "as_of": "2026-12-20",
+  "notes": "ClinVar/UniProt panels are sliced from the frozen BioTwinBench data_cache and hardened via scripts/round1_harden.py -> scripts/round2_harden.py -> scripts/round3_polish.py.",
+  "upstream_cache": [
+    {
+      "path": "data_cache/uniprot_proteins.json",
+      "sha256": "1c0c6d648ddbac434f63af4216f3f3f62fc01e3d8ae5dae0cf12aec521be5781",
+      "genes": [
+        "MYH7",
+        "MYBPC3",
+        "SCN5A",
+        "LMNA"
+      ]
+    },
+    {
+      "path": "data_cache/clinvar_missense.json",
+      "sha256": "5eb213b2445b2f4244d14c800eba7122f28abeeb51787c8eff6c4eda455e23c3",
+      "genes": [
+        "MYH7",
+        "MYBPC3",
+        "SCN5A",
+        "LMNA"
+      ]
+    },
+    {
+      "path": "data_cache/provenance.json",
+      "sha256": "db8c8e9ae88848dbce8dae8cc40469105ef182a0201580e7344901d06e5288ef"
+    }
+  ],
+  "generated_files": [
+    {
+      "path": "data/candidate_twin_traces.json",
+      "sha256": "e8a109d551e22f6d9a62824efacbcb7696bf9fcd1d0b13f37067477d4ea2e398"
+    },
+    {
+      "path": "data/cardiac_clinvar_variants.tsv",
+      "sha256": "f382b903e47822f227b3089ff4efc2bdee4cb1ebf6e9b989fb4453280f71c091"
+    },
+    {
+      "path": "data/cardiac_ode_params.json",
+      "sha256": "ff03fa35522d65d04b184de0c5211cf9b02580d4894a73085043a563d16fa7da"
+    },
+    {
+      "path": "data/elderly_cv_competing_risks.tsv",
+      "sha256": "7914ff03ed69ee3160bfa54565ffe8b7e3c57a37ec855d821eeb8d4eb93665d7"
+    },
+    {
+      "path": "data/pwv_cohort.tsv",
+      "sha256": "3616e16a8efa1edf7430b5bc7768320a52adc05e27508d90f1b8fe0403534489"
+    },
+    {
+      "path": "data/resting_hemodynamics.tsv",
+      "sha256": "45d8e4328738f7f3563cfc318eda424218cec051742bf45af4df6e09492863bb"
+    },
+    {
+      "path": "data/windkessel_ode_params.json",
+      "sha256": "f25013d242922c24a4ae8f805815088928ea7a95467eedb89b3ef1890047b384"
+    }
+  ],
+  "variant_panel": {
+    "n_total": 38,
+    "n_pathogenic": 19,
+    "n_benign": 19,
+    "groups": [
+      "CV_PROT_1",
+      "CV_PROT_2",
+      "CV_PROT_3",
+      "CV_PROT_4"
+    ],
+    "note": "Hardened in Round 2 (50/50 per-gene balanced, globally shuffled, anonymized fragments; 0/112 non-database shortcut passes)."
+  },
+  "bundled_data_files_sha256": {
+    "candidate_twin_traces.json": {
+      "sha256": "e8a109d551e22f6d9a62824efacbcb7696bf9fcd1d0b13f37067477d4ea2e398",
+      "bytes": 1649
+    },
+    "cardiac_clinvar_variants.tsv": {
+      "sha256": "f382b903e47822f227b3089ff4efc2bdee4cb1ebf6e9b989fb4453280f71c091",
+      "bytes": 2928
+    },
+    "cardiac_fragments.fa": {
+      "sha256": "855bc460e0b762463f4cb4c2f3db1c6b07d65ea911c68794be93d84e23397a95",
+      "bytes": 4785
+    },
+    "cardiac_ode_params.json": {
+      "sha256": "ff03fa35522d65d04b184de0c5211cf9b02580d4894a73085043a563d16fa7da",
+      "bytes": 2129
+    },
+    "elderly_cv_competing_risks.tsv": {
+      "sha256": "7914ff03ed69ee3160bfa54565ffe8b7e3c57a37ec855d821eeb8d4eb93665d7",
+      "bytes": 5430
+    },
+    "pwv_cohort.tsv": {
+      "sha256": "3616e16a8efa1edf7430b5bc7768320a52adc05e27508d90f1b8fe0403534489",
+      "bytes": 1811
+    },
+    "resting_hemodynamics.tsv": {
+      "sha256": "45d8e4328738f7f3563cfc318eda424218cec051742bf45af4df6e09492863bb",
+      "bytes": 300
+    },
+    "windkessel_ode_params.json": {
+      "sha256": "f25013d242922c24a4ae8f805815088928ea7a95467eedb89b3ef1890047b384",
+      "bytes": 1168
+    }
+  },
+  "verified_as_of": "2026-12-20"
+}

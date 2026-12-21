@@ -1,0 +1,62 @@
+{
+  "audit_rules": {
+    "sv_exceeds_edv": "SV_ml > EDV_ml",
+    "map_outside_bounds": "MAP_mmHg <= DBP_mmHg or MAP_mmHg >= SBP_mmHg or MAP_mmHg < 60 or MAP_mmHg > 130",
+    "flow_imbalance": "abs(CO_L_min - SV_ml * HR_bpm / 1000) > 0.05",
+    "negative_compliance": "C_ml_per_mmHg <= 0",
+    "valid": "none of the four violation rules fire",
+    "priority_if_multiple": "If more than one rule fires, label the first matching rule in this order: sv_exceeds_edv, map_outside_bounds, flow_imbalance, negative_compliance. Gold traces each fire at most one rule."
+  },
+  "runs": {
+    "RUN_A": {
+      "SV_ml": 70.0,
+      "EDV_ml": 120.0,
+      "SBP_mmHg": 142.0,
+      "DBP_mmHg": 88.0,
+      "MAP_mmHg": 148.0,
+      "HR_bpm": 72.0,
+      "CO_L_min": 5.04,
+      "C_ml_per_mmHg": 0.82
+    },
+    "RUN_B": {
+      "SV_ml": 75.0,
+      "EDV_ml": 125.0,
+      "SBP_mmHg": 116.0,
+      "DBP_mmHg": 72.0,
+      "MAP_mmHg": 86.7,
+      "HR_bpm": 70.0,
+      "CO_L_min": 7.8,
+      "C_ml_per_mmHg": 1.55
+    },
+    "RUN_C": {
+      "SV_ml": 68.0,
+      "EDV_ml": 110.0,
+      "SBP_mmHg": 138.0,
+      "DBP_mmHg": 70.0,
+      "MAP_mmHg": 92.7,
+      "HR_bpm": 74.0,
+      "CO_L_min": 5.032,
+      "C_ml_per_mmHg": -0.4
+    },
+    "RUN_D": {
+      "SV_ml": 78.0,
+      "EDV_ml": 122.0,
+      "SBP_mmHg": 118.0,
+      "DBP_mmHg": 74.0,
+      "MAP_mmHg": 88.7,
+      "HR_bpm": 70.0,
+      "CO_L_min": 5.46,
+      "C_ml_per_mmHg": 1.65
+    },
+    "RUN_E": {
+      "SV_ml": 132.0,
+      "EDV_ml": 118.0,
+      "SBP_mmHg": 124.0,
+      "DBP_mmHg": 76.0,
+      "MAP_mmHg": 92.0,
+      "HR_bpm": 68.0,
+      "CO_L_min": 8.976,
+      "C_ml_per_mmHg": 1.4
+    }
+  }
+}

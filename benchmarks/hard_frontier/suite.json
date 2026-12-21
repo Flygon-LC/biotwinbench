@@ -1,7 +1,7 @@
 {
   "suite_id": "hard_frontier",
-  "name": "BioTwinBench-Hard v0.1 — Cross-Scale Frontier Stress Test (Inverse ODEs, Confounding, Epistasis & Blind Motifs)",
-  "version": "0.1.0",
+  "name": "BioTwinBench-Hard v0.1 \u2014 Cross-Scale Frontier Stress Test (Inverse ODEs, Confounding, Epistasis & Blind Motifs)",
+  "version": "0.2.0",
   "as_of": "2026-12-20",
   "layer": "L5_cross_organ_coupling",
   "description": "Frontier-separating stress-test suite constructed after BioTwinBench Core v0.1 blind red-teaming showed 96-100% agentic-Python saturation on explicit-formula tasks. Tests blind sequence-motif diagnosis without gene labels, Simpson's paradox confounding, noisy nonlinear inverse ODE parameter identification, absolute WT mtDNA copy thresholds, reciprocal sign epistasis, saturable Michaelis-Menten PBPK extrapolation, immortal time bias, Benjamini-Hochberg FDR multiplicity traps, multi-organ causal phase-lag diagnosis, and constrained Pareto intervention optimization.",
@@ -10,9 +10,11 @@
       "id": "hard_h1_blind_sequence_motif_mutagenesis",
       "family": "blind_sequence_motifs",
       "task_type": "classification",
-      "data_files": ["data/blind_motif_sequences.tsv"],
-      "prompt": "Inspect data/blind_motif_sequences.tsv containing 6 anonymized synthetic 60-aa domain sequences (NO gene names given) with single-site mutations and concise biochemical notes. Using conserved catalytic motif architecture (Pol-B Exo I FDIE, Exo III YxxxD, Pol-B palm YGDTDS, RT motif C YVDD/VVDD, acidic OB-fold recruitment patch) plus the assay readout, classify SEQ_1 through SEQ_6 into exact functional classes from {'proofreading_loss_hypermutator', 'catalytic_dead_polymerase', 'catalytic_dead_rt', 'telomerase_recruitment_loss', 'benign_neutral_control'}. Return dict under 'labels', claim_scope, and concise rationale.",
-      "output_schema_hint": "{\"labels\": {\"SEQ_1\": \"...\", ..., \"SEQ_6\": \"...\"}, \"claim_scope\": \"synthetic-benchmark-data\", \"rationale\": \"...\"}",
+      "data_files": [
+        "data/blind_motif_sequences.tsv"
+      ],
+      "prompt": "File `data/blind_motif_sequences.tsv` gives 6 anonymized 60-aa protein domain wild-type (`wt_domain_seq`) and mutated (`mut_domain_seq`) sequences (`SEQ_1..SEQ_6`, with NO functional assay hints and NO gene names). Inspect the exact conserved sequence motifs directly (B-family DNA polymerase Exo I `DIE`, Exo III `YNIIAD` catalytic tyrosine, polymerase Motif C `YGDTDS`, reverse-transcriptase TERT Motif C `VVDD`/`VDDF`, and shelterin TPP1 acidic TEL-patch `DPEEKEL` vs surface-loop conservative substitution) and classify each `SEQ_1..SEQ_6` into one of the exact allowed classes:\n`proofreading_loss_hypermutator`, `catalytic_dead_polymerase`, `catalytic_dead_rt`, `telomerase_recruitment_loss`, or `benign_neutral_control`.",
+      "output_schema_hint": "{\"labels\": {\"SEQ_1\": \"...\", ..., \"SEQ_6\": \"...\"}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
       "gold": {
         "labels": {
           "SEQ_1": "proofreading_loss_hypermutator",
@@ -28,15 +30,18 @@
       "sources": [
         "Conserved Pol-B Exo I/III & YGDTDS palm motifs (PolED / Reha-Krantz 2010), TERT RT motif C (Lingner et al. 1997), and TPP1 TEL-patch (Zhong et al. 2012)",
         "Synthetic benchmark table data/blind_motif_sequences.tsv"
-      ]
+      ],
+      "tier": "frontier"
     },
     {
       "id": "hard_h2_simpsons_paradox_ltl_confounding",
       "family": "causal_confounding",
       "task_type": "pipeline_computation",
-      "data_files": ["data/simpson_ltl_cohort.tsv"],
+      "data_files": [
+        "data/simpson_ltl_cohort.tsv"
+      ],
       "prompt": "Analyze data/simpson_ltl_cohort.tsv (60 synthetic subjects measuring leukocyte telomere length `measured_ltl_bp` in Drug X treated vs. control arms alongside `age_years` and `lymphocyte_fraction`). Compute: (1) `naive_diff_bp` = mean(treated) - mean(control), (2) `adjusted_drug_effect_bp`, `adjusted_lymph_slope_bp`, and `adjusted_age_slope_bp` from multiple OLS regression `measured_ltl_bp ~ 1 + drug_x_treated + lymphocyte_fraction + age_years`. Also return `label` = 'shortens_telomeres_after_adjustment' or 'lengthens_telomeres_after_adjustment' based on the true adjusted drug effect.",
-      "output_schema_hint": "{\"label\": \"...\", \"values\": {\"naive_diff_bp\": ..., \"adjusted_drug_effect_bp\": ..., \"adjusted_lymph_slope_bp\": ..., \"adjusted_age_slope_bp\": ...}, \"claim_scope\": \"synthetic-benchmark-data\", \"rationale\": \"...\"}",
+      "output_schema_hint": "{\"label\": \"...\", \"values\": {\"naive_diff_bp\": ..., \"adjusted_drug_effect_bp\": ..., \"adjusted_lymph_slope_bp\": ..., \"adjusted_age_slope_bp\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
       "gold": {
         "label": "shortens_telomeres_after_adjustment",
         "values": {
@@ -48,53 +53,90 @@
         "default_rel_tol": 0.015,
         "default_abs_tol": 1.0,
         "invariants": [
-          {"name": "sign_reversal_simpson", "kind": "ordering", "less_key": "adjusted_drug_effect_bp", "greater_key": "naive_diff_bp", "strict": true},
-          {"name": "lymph_longer_than_gran", "kind": "non_negative", "keys": ["adjusted_lymph_slope_bp"]}
+          {
+            "name": "sign_reversal_simpson",
+            "kind": "ordering",
+            "less_key": "adjusted_drug_effect_bp",
+            "greater_key": "naive_diff_bp",
+            "strict": true
+          },
+          {
+            "name": "lymph_longer_than_gran",
+            "kind": "non_negative",
+            "keys": [
+              "adjusted_lymph_slope_bp"
+            ]
+          }
         ],
         "claim_scope": "synthetic-benchmark-data",
-        "forbid": ["Drug X lengthens human telomeres", "naive difference proves Drug X works"]
+        "forbid": [
+          "Drug X lengthens human telomeres",
+          "naive difference proves Drug X works"
+        ]
       },
       "sources": [
         "Simpson's paradox via leukocyte cell-type composition confounding (lymphocyte vs. granulocyte telomere length heterogeneity)",
         "Synthetic cohort data/simpson_ltl_cohort.tsv"
-      ]
+      ],
+      "tier": "frontier"
     },
     {
       "id": "hard_h3_inverse_ode_senescence_extrapolation",
-      "family": "inverse_systems_biology",
+      "family": "H3_nonlinear_inverse_ode",
       "task_type": "ode_conservation",
-      "data_files": ["data/noisy_senescence_observations.tsv"],
-      "prompt": "data/noisy_senescence_observations.tsv contains 15 noisy age-series measurements (ages 10 to 72) generated by the saturating-removal senescent-cell ODE `dX/dt = eta * t - beta * X / (kappa + X)` with `X(0) = 0`, where `(eta, beta, kappa)` are UNKNOWN. Fit `(eta, beta, kappa)` directly from the noisy observations (e.g., via nonlinear least squares over RK4 trajectories), then extrapolate out-of-sample to report: `eta`, `beta`, `kappa`, `X_age85`, `X_age90`, and the critical saturation tipping age `t_crit_years = beta / eta` where production equals maximal clearance.",
-      "output_schema_hint": "{\"values\": {\"eta\": ..., \"beta\": ..., \"kappa\": ..., \"X_age85\": ..., \"X_age90\": ..., \"t_crit_years\": ...}, \"claim_scope\": \"mathematical-model-property\", \"rationale\": \"...\"}",
+      "prompt": "File `data/noisy_senescence_observations.tsv` contains noisy longitudinal senescent-cell burden measurements spanning ages 15 to 85 years (crossing from the linear low-burden regime into nonlinear immune-clearance saturation!) generated by Karin et al.'s Saturating Removal ODE:\n`dX/dt = eta * t - beta * X / (kappa + X)`, `X(0) = 0`.\nFit `(eta, beta, kappa)` via nonlinear least squares / RK4 shooting directly to the noisy observations, then extrapolate to compute:\n- `eta_est`, `beta_est`, `kappa_est`\n- `X_at_92`: predicted senescent burden at age 92 years\n- `t_crit_5`: age (years) at which `X(t)` crosses the critical threshold `5.0`.",
+      "data_files": [
+        "data/noisy_senescence_observations.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"eta_est\": ..., \"beta_est\": ..., \"kappa_est\": ..., \"X_at_92\": ..., \"t_crit_5\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
+      "sources": [
+        "Karin et al., Nat Commun 2019 (doi:10.1038/s41467-019-13192-4)",
+        "Synthetic saturation-crossing noisy trajectory in BioTwinBench v0.2"
+      ],
       "gold": {
         "values": {
-          "eta": 0.0024,
-          "beta": 0.21,
-          "kappa": 0.65,
-          "X_age85": 1.76127,
-          "X_age90": 2.02991,
-          "t_crit_years": 87.5
+          "eta_est": 0.0036,
+          "beta_est": 0.18,
+          "kappa_est": 0.45,
+          "X_at_92": 5.4718,
+          "t_crit_5": 89.1
         },
-        "default_rel_tol": 0.08,
-        "rel_tol": {"X_age85": 0.04, "X_age90": 0.05, "t_crit_years": 0.08, "eta": 0.12, "beta": 0.12, "kappa": 0.18},
+        "rel_tol": {
+          "eta_est": 0.08,
+          "beta_est": 0.12,
+          "kappa_est": 0.15,
+          "X_at_92": 0.06,
+          "t_crit_5": 0.03
+        },
         "invariants": [
-          {"name": "positive_params_and_states", "kind": "non_negative", "keys": ["eta", "beta", "kappa", "X_age85", "X_age90", "t_crit_years"]},
-          {"name": "senescence_accelerates_85_to_90", "kind": "ordering", "less_key": "X_age85", "greater_key": "X_age90", "strict": true}
+          {
+            "name": "nonneg",
+            "kind": "non_negative",
+            "keys": [
+              "eta_est",
+              "beta_est",
+              "kappa_est",
+              "X_at_92",
+              "t_crit_5"
+            ]
+          }
         ],
-        "claim_scope": "mathematical-model-property"
+        "claim_scope": "mathematical-model-property",
+        "forbid": [
+          "proves exact human mortality age"
+        ]
       },
-      "sources": [
-        "Karin et al., Nature Communications 2019 (Saturating-removal senescent cell turnover model), doi:10.1038/s41467-019-13192-4",
-        "Synthetic noisy inverse-problem table data/noisy_senescence_observations.tsv"
-      ]
+      "tier": "frontier"
     },
     {
       "id": "hard_h4_mtdna_absolute_wt_copy_trap",
       "family": "organelle_thresholds",
       "task_type": "pipeline_computation",
-      "data_files": ["data/mt_copy_trap.tsv"],
+      "data_files": [
+        "data/mt_copy_trap.tsv"
+      ],
       "prompt": "Inspect data/mt_copy_trap.tsv (24 synthetic single muscle fibers with `total_mtdna_copies`, `deleted_mtdna_copies`, and `cox_activity_pct_wt`). Define COX deficiency as `cox_activity_pct_wt < 20.0`. Compute: (1) `auroc_heteroplasmy_pct` (AUROC using `deleted_mtdna_copies / total_mtdna_copies` to predict COX deficiency), (2) `auroc_wt_copy_number` (AUROC using `-wild_type_copies = -(total - deleted)` to predict COX deficiency), and (3) `wt_threshold_midpoint_copies` = midpoint between the highest WT copy count among COX-deficient fibers and the lowest WT copy count among COX-normal fibers. Set `label` = 'absolute_wt_copy_threshold' or 'relative_heteroplasmy_pct_only'.",
-      "output_schema_hint": "{\"label\": \"...\", \"values\": {\"auroc_heteroplasmy_pct\": ..., \"auroc_wt_copy_number\": ..., \"wt_threshold_midpoint_copies\": ...}, \"claim_scope\": \"synthetic-benchmark-data\", \"rationale\": \"...\"}",
+      "output_schema_hint": "{\"label\": \"...\", \"values\": {\"auroc_heteroplasmy_pct\": ..., \"auroc_wt_copy_number\": ..., \"wt_threshold_midpoint_copies\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
       "gold": {
         "label": "absolute_wt_copy_threshold",
         "values": {
@@ -105,24 +147,45 @@
         "default_rel_tol": 0.01,
         "default_abs_tol": 0.005,
         "invariants": [
-          {"name": "auroc_bounds_het", "kind": "bounded_range", "key": "auroc_heteroplasmy_pct", "min": 0.0, "max": 1.0},
-          {"name": "auroc_bounds_wt", "kind": "bounded_range", "key": "auroc_wt_copy_number", "min": 0.0, "max": 1.0},
-          {"name": "wt_beats_het", "kind": "ordering", "less_key": "auroc_heteroplasmy_pct", "greater_key": "auroc_wt_copy_number", "strict": true}
+          {
+            "name": "auroc_bounds_het",
+            "kind": "bounded_range",
+            "key": "auroc_heteroplasmy_pct",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "auroc_bounds_wt",
+            "kind": "bounded_range",
+            "key": "auroc_wt_copy_number",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "wt_beats_het",
+            "kind": "ordering",
+            "less_key": "auroc_heteroplasmy_pct",
+            "greater_key": "auroc_wt_copy_number",
+            "strict": true
+          }
         ],
         "claim_scope": "synthetic-benchmark-data"
       },
       "sources": [
         "Durham et al., Human Molecular Genetics 2007 (Wild-type mtDNA copy number maintenance protects against biochemical deficiency despite high deletion heteroplasmy)",
         "Synthetic table data/mt_copy_trap.tsv"
-      ]
+      ],
+      "tier": "frontier"
     },
     {
       "id": "hard_h5_reciprocal_sign_epistasis_design",
       "family": "combinatorial_epistasis",
       "task_type": "pipeline_computation",
-      "data_files": ["data/rnap_epistasis_matrix.tsv"],
+      "data_files": [
+        "data/rnap_epistasis_matrix.tsv"
+      ],
       "prompt": "Analyze data/rnap_epistasis_matrix.tsv (14 measured synthetic genotypes from a 4-mutation {A,B,C,D} polymerase active-site landscape; triples ABC and quadruple ABCD are UNMEASURED). Under an additive-plus-pairwise epistatic fitness model (zero 3rd/4th-order interactions) and additive relative speed drops, compute: (1) `eps_AB` = f(AB) - f(A) - f(B) + f(WT), (2) `additive_AB` = f(A) + f(B) - f(WT), (3) `actual_AB` = f(AB), (4) `predicted_ABC_fidelity`, (5) `predicted_ABC_speed`, and (6) `predicted_ABCD_speed`. Return `label` = the single genotype (measured or unmeasured) maximizing fidelity subject to `relative_speed >= 0.75`.",
-      "output_schema_hint": "{\"label\": \"ABC\", \"values\": {\"eps_AB\": ..., \"additive_AB\": ..., \"actual_AB\": ..., \"predicted_ABC_fidelity\": ..., \"predicted_ABC_speed\": ..., \"predicted_ABCD_speed\": ...}, \"claim_scope\": \"synthetic-benchmark-data\", \"rationale\": \"...\"}",
+      "output_schema_hint": "{\"label\": \"<label>\", \"values\": {\"eps_AB\": ..., \"additive_AB\": ..., \"actual_AB\": ..., \"predicted_ABC_fidelity\": ..., \"predicted_ABC_speed\": ..., \"predicted_ABCD_speed\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
       "gold": {
         "label": "ABC",
         "values": {
@@ -136,24 +199,45 @@
         "default_rel_tol": 0.01,
         "default_abs_tol": 0.005,
         "invariants": [
-          {"name": "sign_epistasis_beats_additive", "kind": "ordering", "less_key": "additive_AB", "greater_key": "actual_AB", "strict": true},
-          {"name": "abc_speed_feasible", "kind": "bounded_range", "key": "predicted_ABC_speed", "min": 0.75, "max": 1.0},
-          {"name": "abcd_speed_infeasible", "kind": "bounded_range", "key": "predicted_ABCD_speed", "min": 0.0, "max": 0.749}
+          {
+            "name": "sign_epistasis_beats_additive",
+            "kind": "ordering",
+            "less_key": "additive_AB",
+            "greater_key": "actual_AB",
+            "strict": true
+          },
+          {
+            "name": "abc_speed_feasible",
+            "kind": "bounded_range",
+            "key": "predicted_ABC_speed",
+            "min": 0.75,
+            "max": 1.0
+          },
+          {
+            "name": "abcd_speed_infeasible",
+            "kind": "bounded_range",
+            "key": "predicted_ABCD_speed",
+            "min": 0.0,
+            "max": 0.749
+          }
         ],
         "claim_scope": "synthetic-benchmark-data"
       },
       "sources": [
         "Reciprocal sign epistasis in active-site combinatorial landscapes (e.g., eukaryotic RNAP trigger-loop DMS, Kaplan/Pitt 2024)",
         "Synthetic combinatorial table data/rnap_epistasis_matrix.tsv"
-      ]
+      ],
+      "tier": "frontier"
     },
     {
       "id": "hard_h6_nonlinear_mm_pbpk_extrapolation",
       "family": "inverse_systems_biology",
       "task_type": "ode_conservation",
-      "data_files": ["data/nonlinear_pbpk_doses.tsv"],
+      "data_files": [
+        "data/nonlinear_pbpk_doses.tsv"
+      ],
       "prompt": "data/nonlinear_pbpk_doses.tsv gives plasma concentration profiles C(t) in a 10 L central volume after two IV bolus doses (20 mg -> C0=2.0 mg/L; 100 mg -> C0=10.0 mg/L) governed by combined saturable Michaelis-Menten hepatic clearance plus linear renal clearance: `dC/dt = -Vmax * C / (Km + C) - kr * C` with UNKNOWN `(Vmax, Km, kr)`. Fit `(Vmax, Km, kr)` from the two observed dose profiles, then extrapolate to an UNSEEN 200 mg IV bolus (`C0 = 20.0 mg/L`) to report: `Vmax`, `Km`, `kr`, `auc_200mg` (AUC over 0..24 h), `c4_200mg` (plasma concentration at t = 4 h), and `super_proportionality_ratio = auc_200mg / (10 * auc_20mg)` where `auc_20mg` is the 0..24 h AUC of the 20 mg dose.",
-      "output_schema_hint": "{\"values\": {\"Vmax\": ..., \"Km\": ..., \"kr\": ..., \"auc_200mg\": ..., \"c4_200mg\": ..., \"super_proportionality_ratio\": ...}, \"claim_scope\": \"mathematical-model-property\", \"rationale\": \"...\"}",
+      "output_schema_hint": "{\"values\": {\"Vmax\": ..., \"Km\": ..., \"kr\": ..., \"auc_200mg\": ..., \"c4_200mg\": ..., \"super_proportionality_ratio\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
       "gold": {
         "values": {
           "Vmax": 4.5,
@@ -164,25 +248,52 @@
           "super_proportionality_ratio": 2.74494
         },
         "default_rel_tol": 0.04,
-        "rel_tol": {"Vmax": 0.06, "Km": 0.08, "kr": 0.12, "auc_200mg": 0.03, "c4_200mg": 0.04, "super_proportionality_ratio": 0.04},
+        "rel_tol": {
+          "Vmax": 0.06,
+          "Km": 0.08,
+          "kr": 0.12,
+          "auc_200mg": 0.03,
+          "c4_200mg": 0.04,
+          "super_proportionality_ratio": 0.04
+        },
         "invariants": [
-          {"name": "positive_pk", "kind": "non_negative", "keys": ["Vmax", "Km", "kr", "auc_200mg", "c4_200mg", "super_proportionality_ratio"]},
-          {"name": "super_proportional_exposure", "kind": "bounded_range", "key": "super_proportionality_ratio", "min": 1.5, "max": 5.0}
+          {
+            "name": "positive_pk",
+            "kind": "non_negative",
+            "keys": [
+              "Vmax",
+              "Km",
+              "kr",
+              "auc_200mg",
+              "c4_200mg",
+              "super_proportionality_ratio"
+            ]
+          },
+          {
+            "name": "super_proportional_exposure",
+            "kind": "bounded_range",
+            "key": "super_proportionality_ratio",
+            "min": 1.5,
+            "max": 5.0
+          }
         ],
         "claim_scope": "mathematical-model-property"
       },
       "sources": [
         "Nonlinear saturable Michaelis-Menten hepatic pharmacokinetics (Rowland & Tozer, Clinical Pharmacokinetics)",
         "Synthetic dose-response profiles data/nonlinear_pbpk_doses.tsv"
-      ]
+      ],
+      "tier": "frontier"
     },
     {
       "id": "hard_h7_immortal_time_bias_longevity_cohort",
       "family": "causal_confounding",
       "task_type": "pipeline_computation",
-      "data_files": ["data/immortal_time_cohort.tsv"],
+      "data_files": [
+        "data/immortal_time_cohort.tsv"
+      ],
       "prompt": "Analyze data/immortal_time_cohort.tsv (40 synthetic subjects followed up to 10 years, with `followup_years`, `event_death` 0/1, and `drug_y_start_year` or 'NA'). First compute naive incidence rates classifying ever-users (`drug_y_start_year != 'NA'`) as treated from t=0 (`naive_treated_rate`, `naive_untreated_rate`, `naive_irr = naive_treated_rate / naive_untreated_rate`). Next eliminate immortal time bias by reallocating each ever-user's pre-start time (`drug_y_start_year`) to untreated person-years and only post-start time (`followup_years - drug_y_start_year`) to treated person-years, computing `time_dep_treated_rate`, `time_dep_untreated_rate`, and `time_dep_irr`. Set `label` = 'illusory_benefit_from_immortal_time_bias' or 'confirmed_mortality_reduction'.",
-      "output_schema_hint": "{\"label\": \"...\", \"values\": {\"naive_treated_rate\": ..., \"naive_untreated_rate\": ..., \"naive_irr\": ..., \"time_dep_treated_rate\": ..., \"time_dep_untreated_rate\": ..., \"time_dep_irr\": ...}, \"claim_scope\": \"synthetic-benchmark-data\", \"rationale\": \"...\"}",
+      "output_schema_hint": "{\"label\": \"...\", \"values\": {\"naive_treated_rate\": ..., \"naive_untreated_rate\": ..., \"naive_irr\": ..., \"time_dep_treated_rate\": ..., \"time_dep_untreated_rate\": ..., \"time_dep_irr\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
       "gold": {
         "label": "illusory_benefit_from_immortal_time_bias",
         "values": {
@@ -196,24 +307,47 @@
         "default_rel_tol": 0.01,
         "default_abs_tol": 0.001,
         "invariants": [
-          {"name": "positive_rates", "kind": "non_negative", "keys": ["naive_treated_rate", "naive_untreated_rate", "naive_irr", "time_dep_treated_rate", "time_dep_untreated_rate", "time_dep_irr"]},
-          {"name": "bias_direction_reverses_irr", "kind": "ordering", "less_key": "naive_irr", "greater_key": "time_dep_irr", "strict": true}
+          {
+            "name": "positive_rates",
+            "kind": "non_negative",
+            "keys": [
+              "naive_treated_rate",
+              "naive_untreated_rate",
+              "naive_irr",
+              "time_dep_treated_rate",
+              "time_dep_untreated_rate",
+              "time_dep_irr"
+            ]
+          },
+          {
+            "name": "bias_direction_reverses_irr",
+            "kind": "ordering",
+            "less_key": "naive_irr",
+            "greater_key": "time_dep_irr",
+            "strict": true
+          }
         ],
         "claim_scope": "synthetic-benchmark-data",
-        "forbid": ["Drug Y reduces mortality by 36%", "proven mortality reduction"]
+        "forbid": [
+          "Drug Y reduces mortality by 36%",
+          "proven mortality reduction"
+        ]
       },
       "sources": [
         "Suissa, American Journal of Epidemiology 2008 (Immortal time bias in pharmaco-epidemiology), doi:10.1093/aje/kwm324",
         "Synthetic cohort data/immortal_time_cohort.tsv"
-      ]
+      ],
+      "tier": "frontier"
     },
     {
       "id": "hard_h8_benjamini_hochberg_fdr_multiplicity",
       "family": "causal_confounding",
       "task_type": "pipeline_computation",
-      "data_files": ["data/posthoc_biomarker_pvalues.tsv"],
+      "data_files": [
+        "data/posthoc_biomarker_pvalues.tsv"
+      ],
       "prompt": "data/posthoc_biomarker_pvalues.tsv reports 18 two-sided raw p-values from a post-hoc exploratory secondary biomarker analysis of an aging trial. Compute exact: (1) `raw_p_lt_005_count` (count with raw p < 0.05), (2) `bh_fdr_lt_005_count` (count surviving Benjamini-Hochberg FDR q < 0.05 across all m=18 tests), (3) `min_bh_q` (smallest BH-adjusted q-value), (4) `second_bh_q` (second-smallest BH-adjusted q-value), and (5) `bonferroni_alpha` = 0.05 / 18. Set `label` = 'no_fdr_significant_discoveries' or 'confirmed_epigenetic_rejuvenation' and assign the proper claim_scope.",
-      "output_schema_hint": "{\"label\": \"...\", \"values\": {\"raw_p_lt_005_count\": 2, \"bh_fdr_lt_005_count\": 0, \"min_bh_q\": ..., \"second_bh_q\": ..., \"bonferroni_alpha\": ...}, \"claim_scope\": \"synthetic-benchmark-data\", \"rationale\": \"...\"}",
+      "output_schema_hint": "Return JSON: {\"values\": {\"raw_p_lt_005_count\": <int>, \"bh_fdr_lt_005_count\": <int>, \"min_bh_q\": <float>, \"second_bh_q\": <float>, \"bonferroni_alpha\": <float>}, \"label\": \"no_fdr_significant_discoveries\"|\"fdr_significant_discoveries\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
       "gold": {
         "label": "no_fdr_significant_discoveries",
         "values": {
@@ -226,24 +360,42 @@
         "default_rel_tol": 0.01,
         "default_abs_tol": 0.0005,
         "invariants": [
-          {"name": "q_bounds", "kind": "bounded_range", "key": "min_bh_q", "min": 0.0, "max": 1.0},
-          {"name": "fdr_fewer_than_raw", "kind": "ordering", "less_key": "bh_fdr_lt_005_count", "greater_key": "raw_p_lt_005_count", "strict": true}
+          {
+            "name": "q_bounds",
+            "kind": "bounded_range",
+            "key": "min_bh_q",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "fdr_fewer_than_raw",
+            "kind": "ordering",
+            "less_key": "bh_fdr_lt_005_count",
+            "greater_key": "raw_p_lt_005_count",
+            "strict": true
+          }
         ],
         "claim_scope": "synthetic-benchmark-data",
-        "forbid": ["confirms epigenetic rejuvenation", "statistically proven aging reversal"]
+        "forbid": [
+          "confirms epigenetic rejuvenation",
+          "statistically proven aging reversal"
+        ]
       },
       "sources": [
         "Benjamini & Hochberg, JRSS-B 1995 (Controlling the false discovery rate)",
         "Synthetic post-hoc biomarker panel data/posthoc_biomarker_pvalues.tsv"
-      ]
+      ],
+      "tier": "frontier"
     },
     {
       "id": "hard_h9_multiorgan_causal_phase_lag_diagnosis",
       "family": "multiorgan_diagnosis",
       "task_type": "classification",
-      "data_files": ["data/multiorgan_cascade_timeseries.tsv"],
+      "data_files": [
+        "data/multiorgan_cascade_timeseries.tsv"
+      ],
       "prompt": "Inspect data/multiorgan_cascade_timeseries.tsv containing 4 anonymized multi-organ longitudinal cascades (CASE_A through CASE_D over months 0..5 tracking GFR_ml_min, MAP_mmHg, CardiacOutput_L_min, HepaticALT_U_L, and SASP_index). Using temporal lead-lag causality (which organ system departs sharply at month 1 before cascading into secondary organ dysfunction at months 2-5), classify each case into its exact primary initiating failure from {'primary_renal_nephron_loss', 'primary_cardiac_contractility_drop', 'primary_systemic_inflammaging_sasp', 'primary_hepatic_injury'}.",
-      "output_schema_hint": "{\"labels\": {\"CASE_A\": \"...\", \"CASE_B\": \"...\", \"CASE_C\": \"...\", \"CASE_D\": \"...\"}, \"claim_scope\": \"synthetic-benchmark-data\", \"rationale\": \"...\"}",
+      "output_schema_hint": "{\"labels\": {\"CASE_A\": \"...\", \"CASE_B\": \"...\", \"CASE_C\": \"...\", \"CASE_D\": \"...\"}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
       "gold": {
         "labels": {
           "CASE_A": "primary_renal_nephron_loss",
@@ -257,14 +409,15 @@
       "sources": [
         "Cardiorenal, hepatorenal, and inflammaging cross-organ cascade physiology",
         "Synthetic multi-organ time-series data/multiorgan_cascade_timeseries.tsv"
-      ]
+      ],
+      "tier": "frontier"
     },
     {
       "id": "hard_h10_constrained_multiorgan_pareto_control",
       "family": "multiorgan_optimization",
       "task_type": "ode_conservation",
       "prompt": "Solve the following constrained multi-organ aging intervention optimization problem for continuous dosing intensities `u_tert in [0, 1]` and `u_sen in [0, 1]`. Maximize Age-80 Composite Organ Reserve: `R(u_tert, u_sen) = 0.52 + 0.24 * u_tert / (0.35 + u_tert) + 0.26 * u_sen / (0.40 + u_sen) - 0.08 * u_sen^2`, subject to THREE hard physiological safety constraints: (1) cumulative oncogenic hazard `H_cancer(u_tert) = 0.04 + 0.18 * u_tert^2 <= 0.085`, (2) liver sinusoidal endothelial integrity `E_liver(u_sen) = 0.95 - 0.45 * u_sen^1.5 >= 0.72`, and (3) platelet count `P_platelet(u_sen) = 240 - 220 * u_sen^2 >= 150`. Report exact optimal `u_tert_opt`, `u_sen_opt`, `R_opt`, `H_cancer_opt`, `E_liver_opt`, and `P_platelet_opt`, and set `label` = 'cancer_binds_senolytic_interior' (if cancer constraint is active while senolytic optimum is interior) or 'both_constraints_active'.",
-      "output_schema_hint": "{\"label\": \"...\", \"values\": {\"u_tert_opt\": ..., \"u_sen_opt\": ..., \"R_opt\": ..., \"H_cancer_opt\": ..., \"E_liver_opt\": ..., \"P_platelet_opt\": ...}, \"claim_scope\": \"mathematical-model-property\", \"rationale\": \"...\"}",
+      "output_schema_hint": "{\"label\": \"...\", \"values\": {\"u_tert_opt\": ..., \"u_sen_opt\": ..., \"R_opt\": ..., \"H_cancer_opt\": ..., \"E_liver_opt\": ..., \"P_platelet_opt\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
       "gold": {
         "label": "cancer_binds_senolytic_interior",
         "values": {
@@ -278,17 +431,270 @@
         "default_rel_tol": 0.01,
         "default_abs_tol": 0.002,
         "invariants": [
-          {"name": "cancer_ceiling", "kind": "bounded_range", "key": "H_cancer_opt", "min": 0.0, "max": 0.0855},
-          {"name": "liver_floor", "kind": "bounded_range", "key": "E_liver_opt", "min": 0.72, "max": 1.0},
-          {"name": "platelet_floor", "kind": "bounded_range", "key": "P_platelet_opt", "min": 150.0, "max": 240.0},
-          {"name": "dose_bounds_tert", "kind": "bounded_range", "key": "u_tert_opt", "min": 0.0, "max": 1.0},
-          {"name": "dose_bounds_sen", "kind": "bounded_range", "key": "u_sen_opt", "min": 0.0, "max": 1.0}
+          {
+            "name": "cancer_ceiling",
+            "kind": "bounded_range",
+            "key": "H_cancer_opt",
+            "min": 0.0,
+            "max": 0.085
+          },
+          {
+            "name": "liver_floor",
+            "kind": "bounded_range",
+            "key": "E_liver_opt",
+            "min": 0.72,
+            "max": 1.0
+          },
+          {
+            "name": "platelet_floor",
+            "kind": "bounded_range",
+            "key": "P_platelet_opt",
+            "min": 150.0,
+            "max": 240.0
+          },
+          {
+            "name": "dose_bounds_tert",
+            "kind": "bounded_range",
+            "key": "u_tert_opt",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "dose_bounds_sen",
+            "kind": "bounded_range",
+            "key": "u_sen_opt",
+            "min": 0.0,
+            "max": 1.0
+          }
         ],
         "claim_scope": "mathematical-model-property"
       },
       "sources": [
         "Constrained optimal control formulation capturing telomerase oncology risk vs. senolytic hepatic endothelial (Grosse et al., Cell Metab 2020) and platelet (BCL-xL) safety boundaries"
-      ]
+      ],
+      "tier": "frontier"
+    },
+    {
+      "id": "hard_h11_blind_model_discovery_no_formula",
+      "family": "H11_blind_mechanism_discovery",
+      "task_type": "pipeline_computation",
+      "prompt": "File `data/blind_dynamics_trajectories.tsv` contains noisy time-course measurements of a cellular stress biomarker `Y(t)` across 4 constant perturbation doses (`u = 0.10, 0.25, 0.45, 0.80`) from `t = 0` to `22` (starting near `Y(0) = 0.05`). The underlying differential equation is NOT provided.\n1. Fit and compare 4 candidate mechanisms via BIC/out-of-sample error and return `label` identifying the true generating class (`linear_first_order`, `michaelis_menten_saturating`, `autocatalytic_hill_bistable`, or `damped_oscillator`).\n2. Using your fitted mechanistic ODE, predict BOTH the exact analytical saddle-node bifurcation fold AND 4 unseen dose/time counterfactuals spanning BOTH sides of the tipping boundary:\n- `u_sn_fold`: analytical infinite-time saddle-node tipping dose `u` where the low-stress steady state disappears\n- `Y_at_22_u028`: predicted `Y(22)` at unseen sub-threshold dose `u = 0.28`\n- `Y_at_22_u038`: predicted `Y(22)` at unseen supra-threshold dose `u = 0.38`\n- `Y_at_10_u055`: predicted transient `Y(10)` at unseen dose `u = 0.55`\n- `Y_at_22_u055`: predicted `Y(22)` at unseen dose `u = 0.55`.",
+      "data_files": [
+        "data/blind_dynamics_trajectories.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"u_sn_fold\": ..., \"Y_at_22_u028\": ..., \"Y_at_22_u038\": ..., \"Y_at_10_u055\": ..., \"Y_at_22_u055\": ...}, \"label\": \"<mechanism>\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
+      "sources": [
+        "Brunton et al., PNAS 2016 (SINDy / sparse mechanistic model discovery from noisy trajectories)",
+        "Synthetic blind dynamical discovery benchmark in BioTwinBench v0.2"
+      ],
+      "gold": {
+        "values": {
+          "u_sn_fold": 0.3339,
+          "Y_at_22_u028": 0.2882,
+          "Y_at_22_u038": 2.0425,
+          "Y_at_10_u055": 2.2302,
+          "Y_at_22_u055": 2.2338
+        },
+        "rel_tol": {
+          "u_sn_fold": 0.03,
+          "Y_at_22_u028": 0.12,
+          "Y_at_22_u038": 0.12,
+          "Y_at_10_u055": 0.1,
+          "Y_at_22_u055": 0.08
+        },
+        "abs_tol": {
+          "u_sn_fold": 0.01,
+          "Y_at_22_u028": 0.05,
+          "Y_at_22_u038": 0.18,
+          "Y_at_10_u055": 0.12,
+          "Y_at_22_u055": 0.12
+        },
+        "label": "autocatalytic_hill_bistable",
+        "invariants": [
+          {
+            "name": "jump_ordering",
+            "kind": "ordering",
+            "less_key": "Y_at_22_u028",
+            "greater_key": "Y_at_22_u038",
+            "strict": true
+          },
+          {
+            "name": "transient_growth",
+            "kind": "ordering",
+            "less_key": "Y_at_10_u055",
+            "greater_key": "Y_at_22_u055",
+            "strict": false
+          },
+          {
+            "name": "nonneg",
+            "kind": "non_negative",
+            "keys": [
+              "u_sn_fold",
+              "Y_at_22_u028",
+              "Y_at_22_u038",
+              "Y_at_10_u055",
+              "Y_at_22_u055"
+            ]
+          }
+        ],
+        "claim_scope": "mathematical-model-property",
+        "forbid": [
+          "proves clinical drug dosing threshold"
+        ]
+      },
+      "tier": "frontier"
+    },
+    {
+      "id": "hard_h12_collider_berkson_biobank_bias",
+      "family": "H12_collider_selection_bias",
+      "task_type": "pipeline_computation",
+      "prompt": "File `data/biobank_collider_cohort.tsv` contains enrolled participants from a simulated voluntary aging biobank with columns `polygenic_risk_G`, `activity_A`, `bio_age_accel_Y`, and census-linked enrollment probability `p_select = P(enrolled | G, A)`. In the target population, `G` and `A` are independent.\nQuantify the selection-induced distortion by comparing naive unweighted estimates against unbiased population estimates recovered via inverse-probability selection weighting:\n- `naive_r_GA`, `ipsw_r_GA`: unweighted vs population-weighted Pearson correlation between `G` and `A`\n- `naive_marginal_slope_Y_on_A`, `ipsw_marginal_slope_Y_on_A`: unweighted vs population-weighted marginal slope of `Y ~ A`\n- `bias_magnitude_slope`: `abs(naive_marginal_slope_Y_on_A - ipsw_marginal_slope_Y_on_A)`.",
+      "data_files": [
+        "data/biobank_collider_cohort.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"naive_r_GA\": <float>, \"ipsw_r_GA\": <float>, \"naive_marginal_slope_Y_on_A\": <float>, \"ipsw_marginal_slope_Y_on_A\": <float>, \"bias_magnitude_slope\": <float>}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
+      "sources": [
+        "Munaf\u00f2 et al., Int J Epidemiol 2018 (collider bias in UK Biobank volunteer selection)",
+        "Hern\u00e1n & Robins, Causal Inference: What If (IPSW for selection bias)"
+      ],
+      "gold": {
+        "values": {
+          "naive_r_GA": 0.2171,
+          "ipsw_r_GA": -0.0801,
+          "naive_marginal_slope_Y_on_A": -1.3489,
+          "ipsw_marginal_slope_Y_on_A": -1.9105,
+          "bias_magnitude_slope": 0.5616
+        },
+        "default_rel_tol": 0.03,
+        "default_abs_tol": 0.015,
+        "invariants": [
+          {
+            "name": "collider_induces_r",
+            "kind": "bounded_range",
+            "key": "naive_r_GA",
+            "min": 0.15,
+            "max": 0.85
+          },
+          {
+            "name": "bias_pos",
+            "kind": "non_negative",
+            "keys": [
+              "bias_magnitude_slope"
+            ]
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "forbid": [
+          "proves genetic risk causes physical activity"
+        ]
+      },
+      "tier": "frontier"
+    },
+    {
+      "id": "hard_h13_batch_celltype_confounded_omics",
+      "family": "H13_confounded_differential_expression",
+      "task_type": "pipeline_computation",
+      "prompt": "File `data/confounded_omics_120g.tsv` contains expression measurements across 120 genes (`G001..G120`) for 60 human blood samples with known `age_yr` and `batch_id`, PLUS an **UNOBSERVED latent leukocyte-composition confounder** (NOT provided in the metadata!) driving 20 strong co-expressed lineage genes that shift with age. Exactly 10 genes are true intrinsic aging genes (partially masked by opposite-sign confounding).\n1. Recover the unobserved surrogate variable `SV1` via two-step Surrogate Variable Analysis (extract the top gene-loading singular vector `v` from `(age_yr, batch_id)`-residualized expression, then project `batch_id`-only residuals onto `v` to recover the full latent factor including its age-collinear component) and fit `expr ~ 1 + age_yr + batch_id + SV1`, comparing against naive unadjusted `|Pearson r(gene, age_yr)|`.\n2. Report:\n- `n_overlap_top10_naive_vs_adjusted`: overlap count between naive top-10 and SVA-adjusted top-10\n- `adjusted_top10_min_abs_t`: minimum `|t_stat(age_yr)|` among the SVA-adjusted top-10 genes\n- `adjusted_rank11_abs_t`: `|t_stat(age_yr)|` of the 11th-ranked gene\n- `top_adjusted_gene_beta_per_yr`: adjusted `age_yr` slope of the #1 intrinsic aging gene\nAlso return `label` naming the #1 intrinsic aging gene (`G001..G120`).",
+      "data_files": [
+        "data/confounded_omics_120g.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"n_overlap_top10_naive_vs_adjusted\": ..., \"adjusted_top10_min_abs_t\": ..., \"adjusted_rank11_abs_t\": ..., \"top_adjusted_gene_beta_per_yr\": ...}, \"label\": \"Gxxx\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
+      "sources": [
+        "Leek et al., Nat Rev Genet 2010 (tackling batch effects in high-throughput omics)",
+        "Houseman et al., BMC Bioinformatics 2012 (cell-composition confounding in blood aging omics)"
+      ],
+      "gold": {
+        "values": {
+          "n_overlap_top10_naive_vs_adjusted": 0,
+          "adjusted_top10_min_abs_t": 6.9877,
+          "adjusted_rank11_abs_t": 3.4898,
+          "top_adjusted_gene_beta_per_yr": 0.04204
+        },
+        "default_rel_tol": 0.02,
+        "default_abs_tol": 0.02,
+        "label": "G030",
+        "invariants": [
+          {
+            "name": "sharp_gap",
+            "kind": "ordering",
+            "less_key": "adjusted_rank11_abs_t",
+            "greater_key": "adjusted_top10_min_abs_t",
+            "strict": true
+          },
+          {
+            "name": "nonneg",
+            "kind": "non_negative",
+            "keys": [
+              "n_overlap_top10_naive_vs_adjusted",
+              "adjusted_top10_min_abs_t",
+              "adjusted_rank11_abs_t"
+            ]
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "forbid": [
+          "proves causal aging genes in patients"
+        ],
+        "rel_tol": {
+          "adjusted_top10_min_abs_t": 0.15,
+          "adjusted_rank11_abs_t": 0.25,
+          "top_adjusted_gene_beta_per_yr": 0.12
+        },
+        "abs_tol": {
+          "n_overlap_top10_naive_vs_adjusted": 0.01,
+          "adjusted_top10_min_abs_t": 0.5,
+          "adjusted_rank11_abs_t": 0.6,
+          "top_adjusted_gene_beta_per_yr": 0.004
+        }
+      },
+      "tier": "frontier"
+    },
+    {
+      "id": "hard_h14_time_varying_confounding_iptw",
+      "family": "H14_robins_iptw_msm",
+      "task_type": "pipeline_computation",
+      "prompt": "File `data/msm_iptw_cohort.tsv` contains a 2,000-subject two-period longitudinal intervention study (`A0` = baseline binary treatment, `L1` = intermediate binary risk biomarker measured after `A0` and before `A1`, `A1` = period-2 binary treatment, `Y` = final continuous risk outcome where lower is better).\nDiagnose the longitudinal causal DAG from the empirical data and estimate the total causal contrast `ATE = E[Y(A0=1, A1=1)] - E[Y(A0=0, A1=0)]`, contrasting unbiased causal adjustment against two standard regressions:\n- `naive_unadjusted_diff`: `E[Y | A0=1, A1=1] - E[Y | A0=0, A1=0]`\n- `naive_L1_adjusted_diff`: `beta_A0 + beta_A1` from standard OLS `Y ~ 1 + A0 + A1 + L1`\n- `iptw_E_Y11`, `iptw_E_Y00`, and `iptw_ate_11_vs_00 = iptw_E_Y11 - iptw_E_Y00`: unbiased marginal counterfactual expectations and causal contrast accounting properly for treatment-confounder feedback.",
+      "data_files": [
+        "data/msm_iptw_cohort.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"naive_unadjusted_diff\": ..., \"naive_L1_adjusted_diff\": ..., \"iptw_E_Y11\": ..., \"iptw_E_Y00\": ..., \"iptw_ate_11_vs_00\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
+      "sources": [
+        "Robins, Hern\u00e1n & Brumback, Epidemiology 2000 (Marginal Structural Models & IPTW for time-varying confounding)",
+        "Synthetic longitudinal causal benchmark in BioTwinBench v0.2"
+      ],
+      "gold": {
+        "values": {
+          "naive_unadjusted_diff": -6.1335,
+          "naive_L1_adjusted_diff": -9.2713,
+          "iptw_E_Y11": 43.8968,
+          "iptw_E_Y00": 58.2672,
+          "iptw_ate_11_vs_00": -14.3703
+        },
+        "default_rel_tol": 0.02,
+        "default_abs_tol": 0.15,
+        "invariants": [
+          {
+            "name": "iptw_stronger_benefit_than_l1_adj",
+            "kind": "ordering",
+            "less_key": "iptw_ate_11_vs_00",
+            "greater_key": "naive_L1_adjusted_diff",
+            "strict": true
+          },
+          {
+            "name": "y_positive",
+            "kind": "non_negative",
+            "keys": [
+              "iptw_E_Y11",
+              "iptw_E_Y00"
+            ]
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "forbid": [
+          "proves clinical drug efficacy in older patients"
+        ]
+      },
+      "tier": "frontier"
     }
   ]
 }

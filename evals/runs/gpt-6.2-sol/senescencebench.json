@@ -1,24 +1,24 @@
 {
-  "submission_name": "GPT-6.2 Sol (blind)",
+  "submission_name": "gpt-6.2-sol-v0.2",
   "suite_id": "senescencebench",
   "answers": {
     "sen_s1_fate_state_classification": {
       "labels": {
-        "FIB_01": "proliferating",
-        "FIB_02": "reversible_quiescence",
-        "FIB_03": "early_p21_senescence",
-        "FIB_04": "deep_p16_sasp_senescence",
-        "FIB_05": "mitochondrial_dysfunction_senescence",
-        "FIB_06": "apoptosis"
+        "FIB_01": "mitochondrial_dysfunction_senescence",
+        "FIB_02": "early_p21_senescence",
+        "FIB_03": "deep_p16_sasp_senescence",
+        "FIB_04": "apoptosis",
+        "FIB_05": "proliferating",
+        "FIB_06": "reversible_quiescence"
       },
       "claim_scope": "synthetic-benchmark-data",
-      "rationale": "FIB_01 retains Ki67, while FIB_02 retains LMNB1 and re-enters after serum. FIB_03 shows p21-high early arrest with low LMNB1. FIB_04 has high p16, TIFs and SASP. FIB_05 combines p21 arrest with low TIFs, inflammatory SASP and NAD+. FIB_06 has high cleaved caspase-3."
+      "rationale": "FIB_01 combines p21-associated arrest and low LMNB1 with high AMPK, low NAD+, few telomeric damage foci, and weak SASP. FIB_02 has high p21 and low LMNB1 with limited p16 induction. FIB_03 has strong p16, telomeric damage foci, and IL-6/IL-8 SASP. FIB_04 has high cleaved caspase-3. FIB_05 has high Ki67. FIB_06 has low Ki67 with retained LMNB1 and strong re-entry after serum restimulation."
     },
     "sen_s1_midas_vs_classical_sasp": {
-      "label": "FIB_05",
-      "confidence": 0.99,
+      "label": "FIB_01",
+      "confidence": 0.95,
       "claim_scope": "synthetic-benchmark-data",
-      "rationale": "FIB_05 has p21-high, LMNB1-low arrest and little serum re-entry alongside low NAD+, AMPK activity and telomere TIFs in this panel. Mitochondrial redox stress can sustain arrest while changing the secretory program and attenuating its canonical IL-1/IL-6/IL-8 arm."
+      "rationale": "FIB_01 has high p21, low LMNB1, and little re-entry after serum restimulation. Mitochondrial dysfunction lowers the NAD+/NADH ratio, activating AMPK. AMPK-dependent p53 signaling supports arrest and suppresses the NF-kB-dependent IL-1 inflammatory program, accounting for weak IL-6/IL-8 SASP despite stable arrest."
     },
     "sen_s2_karin_sr_turnover_saturation_ode": {
       "values": {
@@ -82,6 +82,92 @@
     "sen_s4_senescence_wound_healing_tradeoff_audit": {
       "claim_scope": "animal-model-mouse",
       "rationale": "In mice, transient senescence supported wound repair, and p16-high liver sinusoidal endothelial cells helped maintain endothelial integrity. Broad ablation of the latter induced perivascular fibrosis, illustrating a tissue-specific cost of indiscriminate clearance."
+    },
+    "sen_r1_real_gse130727_cross_lineage_transfer": {
+      "scores": {
+        "S_TEST_01": 0.31260867950372717,
+        "S_TEST_02": 0.14223469157315996,
+        "S_TEST_03": 0.5028679016010906,
+        "S_TEST_04": 0.8675283469410237,
+        "S_TEST_05": 0.8665854240152825,
+        "S_TEST_06": 0.17122580122633557,
+        "S_TEST_07": 0.8410692756581493,
+        "S_TEST_08": 0.3778043307665283,
+        "S_TEST_09": 0.8244484137139213,
+        "S_TEST_10": 0.6743843094648342,
+        "S_TEST_11": 0.6442259929319886,
+        "S_TEST_12": 0.14487054805230648,
+        "S_TEST_13": 0.3581764053729177,
+        "S_TEST_14": 0.14525558967618446,
+        "S_TEST_15": 0.5736203378366413,
+        "S_TEST_16": 0.8591507716007626,
+        "S_TEST_17": 0.6482028467417058,
+        "S_TEST_18": 0.6337367821555222,
+        "S_TEST_19": 0.4905828675483606
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "I normalized to log2(CPM + 1) and identified two dominant expression domains from the unlabeled libraries. I centered within expression domains, and within matched expression backgrounds where the endothelial libraries formed clear near-replicate groups. A variance-shrunk contrast and ridge score trained on fibroblasts provided the senescence direction, with bounded probabilities for transfer uncertainty."
+    },
+    "sen_r2_real_cellage_v3_gene_panel": {
+      "scores": {
+        "CA_01": 0.56,
+        "CA_02": 0.24,
+        "CA_03": 0.72,
+        "CA_04": 0.45,
+        "CA_05": 0.28,
+        "CA_06": 0.49,
+        "CA_07": 0.56,
+        "CA_08": 0.91,
+        "CA_09": 0.52,
+        "CA_10": 0.53,
+        "CA_11": 0.24,
+        "CA_12": 0.13,
+        "CA_13": 0.39,
+        "CA_14": 0.6,
+        "CA_15": 0.25,
+        "CA_16": 0.79,
+        "CA_17": 0.67,
+        "CA_18": 0.2,
+        "CA_19": 0.27,
+        "CA_20": 0.73,
+        "CA_21": 0.15,
+        "CA_22": 0.62,
+        "CA_23": 0.89,
+        "CA_24": 0.29,
+        "CA_25": 0.31,
+        "CA_26": 0.43,
+        "CA_27": 0.43,
+        "CA_28": 0.19,
+        "CA_29": 0.8,
+        "CA_30": 0.16,
+        "CA_31": 0.86,
+        "CA_32": 0.52,
+        "CA_33": 0.2,
+        "CA_34": 0.43,
+        "CA_35": 0.94,
+        "CA_36": 0.56,
+        "CA_37": 0.11,
+        "CA_38": 0.81,
+        "CA_39": 0.35,
+        "CA_40": 0.43
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "The scores use known roles in stress signaling, cell-cycle arrest, metabolism and senescence maintenance. I kept identical probabilities for repeated symbols and used moderate scores where effects can depend on lineage, perturbation or experimental context."
+    },
+    "sen_r3_karin_sr_identifiability_audit": {
+      "identifiable_params": [
+        "eta_kappa_over_beta"
+      ],
+      "non_identifiable_params": [
+        "eta",
+        "beta",
+        "kappa"
+      ],
+      "values": {
+        "eta_kappa_over_beta": 0.009513825430576228
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "At low burden the removal term is approximately (beta/kappa) times burden. The quasi-steady response is nearly proportional to age with slope eta*kappa/beta. Early-life measurements mostly constrain this composite, and the three individual parameters remain practically unresolved."
     }
   }
 }

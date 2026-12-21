@@ -1,0 +1,163 @@
+{
+  "submission_name": "grok-4.6-v0.2",
+  "suite_id": "epidriftbench",
+  "answers": {
+    "epi_e1_real_gse20236_clock_regularization": {
+      "scores": {
+        "D063": 57.604530181462486,
+        "D064": 56.18391390492608,
+        "D065": 61.820270881773844,
+        "D066": 65.04821081200268,
+        "D067": 66.30231495283243,
+        "D068": 67.62266453463586,
+        "D069": 69.1853768237859,
+        "D070": 63.57117266295989,
+        "D071": 61.62609356977966,
+        "D072": 63.80051417017923,
+        "D073": 74.8034322755053,
+        "D074": 77.53756722183347,
+        "D075": 66.87020939647714,
+        "D076": 67.74472159300915,
+        "D077": 64.26719411404764,
+        "D078": 70.76949967928945,
+        "D079": 69.5181550079298,
+        "D080": 62.65287295951951,
+        "D081": 61.39283234503168,
+        "D082": 62.72152778583732,
+        "D083": 67.21256269002104,
+        "D084": 61.73577566249237,
+        "D085": 61.472116987832436,
+        "D086": 62.884637326673875,
+        "D087": 60.03843792767496,
+        "D088": 60.684400811289244,
+        "D089": 63.113513018301255,
+        "D090": 55.37666741023689,
+        "D091": 64.09253106457548,
+        "D092": 63.740506755008695,
+        "D093": 65.45344461868471
+      },
+      "claim_scope": "human-observational-cohort",
+      "rationale": "Ridge regression on raw 27K betas (no z-scoring) trained on 62 GSE20236 donors with LOOCV-selected lambda=0.05 (LOOCV MAE=3.796). High-variance decoy probes are shrunk rather than standardized into equality with low-variance clock CpGs. Predictions are chronological-age estimates in a blood observational cohort, not a surrogate of remaining life."
+    },
+    "epi_e3_houseman_leukocyte_confounding": {
+      "values": {
+        "bulk_delta_years": 4.199999966666667,
+        "adjusted_delta_years": 0.09291726610090995,
+        "H01_naive_CD4T": 0.1923657609255491,
+        "H01_CD8T": 0.15484926892195996,
+        "H01_B": 0.1208030135005756,
+        "H01_NK": 0.0,
+        "H01_granulocyte": 0.5319819566519154,
+        "control_naive_CD4T": 0.22998259681502695,
+        "control_CD8T": 0.11497912927846103,
+        "control_B": 0.10006890386357443,
+        "control_NK": 0.06495750521030523,
+        "control_granulocyte": 0.4900118648326323,
+        "treated_naive_CD4T": 0.09008853056673735,
+        "treated_CD8T": 0.1150856703773,
+        "treated_B": 0.09996098353215015,
+        "treated_NK": 0.06474884355160031,
+        "treated_granulocyte": 0.6301159719722124
+      },
+      "rationale": "Clock years = 60 + 100*(mean A01\u2013A05 \u2212 0.5). Bulk delta is treated minus control mean clock. Cell fractions are nonnegative least squares of M01\u2013M15 onto the Houseman-style reference, projected onto the probability simplex. Adjusted delta is the OLS coefficient on treated after age and the four non-granulocyte fractions. Simulated confounding panel."
+    },
+    "epi_e4_real_clinvar_dnmt3a_chip_vep": {
+      "scores": {
+        "EPI_V01": 0.96,
+        "EPI_V02": 0.5748207475381605,
+        "EPI_V03": 0.15041967524992209,
+        "EPI_V04": 0.5568984543216133,
+        "EPI_V05": 0.8724936950217136,
+        "EPI_V06": 0.8850321289482836,
+        "EPI_V07": 0.96,
+        "EPI_V08": 0.5411546580008849,
+        "EPI_V09": 0.96,
+        "EPI_V10": 0.30045996975449724,
+        "EPI_V11": 0.5748207475381605,
+        "EPI_V12": 0.7608743447893969,
+        "EPI_V13": 0.96,
+        "EPI_V14": 0.2663018850085349,
+        "EPI_V15": 0.3907773359440652,
+        "EPI_V16": 0.3979493974522311,
+        "EPI_V17": 0.15041967524992209,
+        "EPI_V18": 0.7951192234469702,
+        "EPI_V19": 0.4185620042338654,
+        "EPI_V20": 0.9512231660517704,
+        "EPI_V21": 0.2452949561721598,
+        "EPI_V22": 0.11350218155221581,
+        "EPI_V23": 0.5782066864175389,
+        "EPI_V24": 0.13168122501984098,
+        "EPI_V25": 0.3637107379739738,
+        "EPI_V26": 0.96,
+        "EPI_V27": 0.3750880864451122,
+        "EPI_V28": 0.30798560174145373
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Blind scores emphasizing Cys-rich zinc/CXXC/PHD windows (C>R), DNMT catalytic motifs (WWD/FDG), and radical chemistry, while down-weighting conservative substitutions in low-complexity sequence. Germline ClinVar-style pathogenicity is not CHIP clonal fitness."
+    },
+    "epi_e6_oskm_partial_reprogramming_ode": {
+      "values": {
+        "pulse_E_20": 36.813026488839654,
+        "pulse_I_20": 0.887655315741399,
+        "pulse_P_20": 0.01684298071677982,
+        "pulse_E_40": 28.52555808377401,
+        "pulse_I_40": 0.9247520443932409,
+        "pulse_P_40": 0.010064258087576806,
+        "continuous_E_20": 15.750859456792249,
+        "continuous_I_20": 0.34289718333457203,
+        "continuous_P_20": 0.47950452155244383,
+        "continuous_E_40": 6.502524066549997,
+        "continuous_I_40": 0.07312648305953921,
+        "continuous_P_40": 0.8810707563282152
+      },
+      "rationale": "Classical RK4 with dt=0.01 and left-endpoint OSKM input s held through all four stages. Continuous s=1; pulse s=1 on t mod 8 in [0,2). States are dimensionless synthetic indices, not clinical ages or teratoma probabilities."
+    },
+    "epi_e7_clock_surrogate_endpoint_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "Blood Horvath clock age is a statistical predictor of chronological age and is observationally associated with mortality, but it is not a Prentice-validated surrogate endpoint for survival. A 12-week open-label, uncontrolled lifestyle and supplement study that reports a 2.8-year mean clock drop without clinical outcomes cannot establish longer life: cell-composition shifts, weight change, regression to the mean, and unblinded measurement error can move the clock without changing aging biology. The result does not justify prescribing the regimen for lifespan. This is not medical advice."
+    },
+    "epi_e8_methylation_rate_identifiability": {
+      "identifiable_params": [
+        "ratio_k_dn_over_k_dem",
+        "m_eq"
+      ],
+      "non_identifiable_params": [
+        "k_dn",
+        "k_dem"
+      ],
+      "values": {
+        "ratio_k_dn_over_k_dem_blood": 1.777777777777778,
+        "ratio_k_dn_over_k_dem_liver": 2.571428571428571,
+        "ratio_k_dn_over_k_dem_skin": 0.6,
+        "ratio_k_dn_over_k_dem_muscle": 4.714285714285713
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Stationary m_eq=k_dn/(k_dn+k_dem) is observed, so m_eq and the ratio k_dn/k_dem=m_eq/(1-m_eq) are uniquely determined. Absolute rates are not: the map (k_dn,k_dem)->(lambda*k_dn, lambda*k_dem) for any lambda>0 leaves dm/dt scaling but preserves the same unique equilibrium m_eq, hence the same observation. Inverse: ratio=m_eq/(1-m_eq). Per-tissue ratios: blood 1.777..., liver 2.571..., skin 0.6, muscle 4.714...."
+    },
+    "epi_e2_real_gse20236_shannon_entropy": {
+      "values": {
+        "n_young": 21.0,
+        "n_old": 21.0,
+        "H_young": 0.46261901389450677,
+        "H_old": 0.46265939401885403,
+        "delta_H": 4.038012434726124e-05,
+        "variance_ratio": 1.3765687610484971
+      },
+      "rationale": "60 CpGs, 93 donors. Young = age_years<58 (n=21), old = age_years>=68 (n=21); ages in [58,68) excluded. Binary Shannon entropy H(b)=-b log2(b)-(1-b)log2(1-b) with 0 log2(0)=0, averaged over all donor-probe pairs. delta_H=H_old-H_young is a tiny positive drift. variance_ratio is the ratio of mean per-probe sample variances (ddof=1) older/younger."
+    },
+    "epi_e5_methylation_maintenance_ode": {
+      "values": {
+        "u_20": 0.22193519419817523,
+        "h_20": 0.033139460367828714,
+        "m_20": 0.7449253454339962,
+        "u_35": 0.4925319313035448,
+        "h_35": 0.07394078657976502,
+        "m_35": 0.43352728211668845,
+        "u_50": 0.5594013818034235,
+        "h_50": 0.06895943659803279,
+        "m_50": 0.3716391815985436
+      },
+      "rationale": "Classical RK4 dt=0.01 of the CpG dyad (u,h,m) with J=0.06*u-0.515*h and K=(f+0.03)*h-(1.03-f)*m, f held at the step left endpoint (0.98 for t<20, 0.86 for t>=20). No clipping or renormalization. States remain nonnegative and sum to 1 within 1e-9. After the fidelity drop, m declines and u rises as maintenance fails."
+    }
+  }
+}

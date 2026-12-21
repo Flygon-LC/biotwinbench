@@ -1,5 +1,5 @@
 {
-  "submission_name": "GPT-6.2 Sol (blind)",
+  "submission_name": "gpt-6.2-sol-v0.2",
   "suite_id": "mitobench",
   "answers": {
     "mito_m1_oxphos_stoichiometry": {
@@ -84,6 +84,31 @@
     "mito_m4_nad_precursor_overclaim_audit": {
       "claim_scope": "predictive-not-surrogate",
       "rationale": "Higher circulating NAD+ shows target engagement. Blood NAD+ is an unvalidated surrogate for clinical aging outcomes, so these results establish neither human lifespan extension nor reversal of organ aging."
+    },
+    "mito_r1_real_rcrs_mtdna_code_audit": {
+      "values": {
+        "n_missense_mt": 4,
+        "n_synonymous_mt": 4,
+        "n_nonsense_mt": 2,
+        "n_misclassified_by_nuclear_code": 5,
+        "nd1_tga_trp_codon_count": 9
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Each reference base matched the supplied coding sequence. I compared the two translated codons under each code, using mitochondrial TGA = Trp, ATA = Met and AGA/AGG = stop. Consequence calls change for MT_V04, MT_V05, MT_V06, MT_V07, MT_V08."
+    },
+    "mito_r2_noisy_seahorse_ocr_qc": {
+      "values": {
+        "young_basal_ocr": 79.84854881609405,
+        "young_atp_linked_ocr": 64.00901961511046,
+        "young_proton_leak_ocr": 15.839529200983593,
+        "young_spare_capacity": 111.36557730902868,
+        "aged_basal_ocr": 70.65430607769784,
+        "aged_atp_linked_ocr": 44.76796268059141,
+        "aged_proton_leak_ocr": 25.88634339710643,
+        "aged_spare_capacity": 39.11944356101207
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "W05 and W19 are extreme outliers on the groupwise robust phase summaries and show negative OCR. After excluding those wells, I normalized by cell count and used each well\u2019s rotenone/antimycin A mean as its background. Basal OCR equals ATP-linked OCR plus proton leak."
     }
   }
 }

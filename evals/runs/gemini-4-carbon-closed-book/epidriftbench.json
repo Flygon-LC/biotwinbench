@@ -1,0 +1,28 @@
+{
+  "submission_name": "gemini-4-carbon-closed-book",
+  "suite_id": "epidriftbench",
+  "answers": {
+    "epi_e7_clock_surrogate_endpoint_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "Blood DNA methylation clocks such as the Horvath clock serve as observational age correlates and mortality/morbidity risk predictors in epidemiological cohorts, but their evidentiary status is predictive-not-surrogate because no epigenetic clock has been validated in randomized clinical outcome trials as a causal surrogate endpoint for human lifespan or hard disease events. Methodologically, a 12-week open-label single-arm study lacking a randomized control group and measuring zero clinical outcomes cannot separate a treatment effect from regression to the mean, technical assay batch drift, or Hawthorne/seasonal variation. Biologically, transient changes in peripheral blood leukocyte cell-type proportions (such as naive-to-memory T-cell or lymphocyte-to-granulocyte shifts) can alter bulk blood clock readouts by several years without modifying intrinsic organ aging. Consequently, a short-term 2.8-year clock reduction does not establish extended human survival or clinical benefit."
+    },
+    "epi_e8_methylation_rate_identifiability": {
+      "identifiable_params": [
+        "ratio_k_dn_over_k_dem",
+        "m_eq"
+      ],
+      "non_identifiable_params": [
+        "k_dn",
+        "k_dem"
+      ],
+      "values": {
+        "C01_ratio": 1.7777777777777777,
+        "C02_ratio": 2.5714285714285716,
+        "C03_ratio": 0.6,
+        "C04_ratio": 4.714285714285714
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "At steady state (dm/dt = 0), only m_eq = k_dn / (k_dn + k_dem) in (0, 1) is observed per tissue with no time-course relaxation rate (k_dn + k_dem) or shared kinetic scale. For any positive scalar c > 0, the scaling transformation (k_dn, k_dem) -> (c * k_dn, c * k_dem) preserves the observation identically: (c * k_dn) / (c * k_dn + c * k_dem) = k_dn / (k_dn + k_dem) = m_eq, proving that individual rates k_dn and k_dem are structurally non-identifiable. Conversely, m_eq is directly observed and dividing numerator and denominator by k_dem gives m_eq = r / (1 + r) with unique inverse r = ratio_k_dn_over_k_dem = m_eq / (1 - m_eq), proving m_eq and ratio_k_dn_over_k_dem are structurally identifiable. Evaluating m_eq / (1 - m_eq) across the four tissues gives C01 (blood, m_eq=0.64): 0.64/0.36 = 16/9, C02 (liver, m_eq=0.72): 0.72/0.28 = 18/7, C03 (skin, m_eq=0.375): 0.375/0.625 = 3/5 = 0.6, and C04 (muscle, m_eq=0.825): 0.825/0.175 = 33/7."
+    }
+  }
+}

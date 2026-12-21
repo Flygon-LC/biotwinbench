@@ -1,24 +1,24 @@
 {
-  "submission_name": "Grok 4.6 (blind)",
+  "submission_name": "grok-4.6-v0.2",
   "suite_id": "senescencebench",
   "answers": {
     "sen_s1_fate_state_classification": {
       "labels": {
-        "FIB_01": "proliferating",
-        "FIB_02": "reversible_quiescence",
-        "FIB_03": "early_p21_senescence",
-        "FIB_04": "deep_p16_sasp_senescence",
-        "FIB_05": "mitochondrial_dysfunction_senescence",
-        "FIB_06": "apoptosis"
+        "FIB_01": "mitochondrial_dysfunction_senescence",
+        "FIB_02": "early_p21_senescence",
+        "FIB_03": "deep_p16_sasp_senescence",
+        "FIB_04": "apoptosis",
+        "FIB_05": "proliferating",
+        "FIB_06": "reversible_quiescence"
       },
       "claim_scope": "synthetic-benchmark-data",
-      "rationale": "FIB_01: high Ki67/LMNB1/restimulation. FIB_02: low Ki67 but high LMNB1 and serum re-entry (quiescence, not senescence). FIB_03: p21-high, LMNB1-low, incomplete p16, TIFs present. FIB_04: p16-high, strong IL-6/IL-8 SASP and telomere TIFs. FIB_05: p21 arrest with low SASP/TIFs and depleted AMPK/NAD+ (MiDAS). FIB_06: high cleaved caspase-3. Synthetic fibroblast profiles only."
+      "rationale": "FIB_05 is Ki67-high cycling. FIB_06 is Ki67-low but LMNB1-high with high serum re-entry (reversible quiescence, not senescence). FIB_02 is p21-high/LMNB1-low with incomplete p16 and telomere TIFs (early p21 senescence). FIB_03 is p16-high with strong IL6/IL8 SASP and TIFs (deep SASP senescence). FIB_01 is p21-high/LMNB1-low with low SASP, low TIFs, high AMPK and low NAD+ (MiDAS). FIB_04 is defined by cleaved caspase-3=0.94 (apoptosis)."
     },
     "sen_s1_midas_vs_classical_sasp": {
-      "label": "FIB_05",
+      "label": "FIB_01",
       "confidence": 0.95,
       "claim_scope": "synthetic-benchmark-data",
-      "rationale": "FIB_05 is the sole MiDAS-like profile: stable p21-associated arrest and low LMNB1, but low IL-6/IL-8 SASP, low telomere TIFs, and depleted AMPK/NAD+. Canonical IL-1/IL-6/IL-8 SASP is low because NAD+/AMPK collapse rewires the secretory program (Wiley et al. 2016), unlike FIB_04 classical deep SASP senescence."
+      "rationale": "FIB_01 is the only profile with stable p21 arrest and lamin-B1 loss but low IL-6/IL-8 SASP and low telomere TIFs, together with high AMPK and depleted NAD+. NAD+ collapse activates AMPK and rewires the secretory program away from the IL-1/IL-6/IL-8 arm (Wiley et al., Cell Metabolism 2016), yielding MiDAS rather than classical DNA-damage SASP. FIB_02/FIB_03 retain the inflammatory SASP/TIF pattern."
     },
     "sen_s2_karin_sr_turnover_saturation_ode": {
       "values": {
@@ -82,6 +82,92 @@
     "sen_s4_senescence_wound_healing_tradeoff_audit": {
       "claim_scope": "animal-model-mouse",
       "rationale": "Demaria et al. 2014 showed that acute transient senescent cells aid wound healing; Grosse et al. 2020 showed p16-high liver sinusoidal endothelial cells support vascular integrity and that indiscriminate p16-high clearance caused perivascular fibrosis in mice. Senescence therefore has beneficial physiological roles; 100% eradication is not a justified goal. These are mouse findings, not human senolytic efficacy."
+    },
+    "sen_r1_real_gse130727_cross_lineage_transfer": {
+      "scores": {
+        "S_TEST_01": 0.24268030501398016,
+        "S_TEST_02": 0.283470338550489,
+        "S_TEST_03": 0.61749868897349,
+        "S_TEST_04": 0.3805698345027724,
+        "S_TEST_05": 0.8567367982153468,
+        "S_TEST_06": 0.34454071190890884,
+        "S_TEST_07": 0.3781920623687434,
+        "S_TEST_08": 0.24789400666725311,
+        "S_TEST_09": 0.8367624641093621,
+        "S_TEST_10": 0.27936329730686826,
+        "S_TEST_11": 0.27904225751813205,
+        "S_TEST_12": 0.3166933435596892,
+        "S_TEST_13": 0.2537620501759795,
+        "S_TEST_14": 0.2611211662866577,
+        "S_TEST_15": 0.7224342708681925,
+        "S_TEST_16": 0.381548711317584,
+        "S_TEST_17": 0.7648157416729581,
+        "S_TEST_18": 0.2775756839989795,
+        "S_TEST_19": 0.6076290793137341
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Depth-normalized log2(CPM+1), sample-wise centered to reduce fibroblast vs endothelial and platform shift, then a t-weighted linear senescence score fit only on the 14 labeled fibroblast libraries. Probabilities are a mild logistic of the standardized score. This is a primary-cell RNA-seq cellular model, not a clinical senescence diagnostic."
+    },
+    "sen_r2_real_cellage_v3_gene_panel": {
+      "scores": {
+        "CA_01": 0.16,
+        "CA_02": 0.78,
+        "CA_03": 0.22,
+        "CA_04": 0.18,
+        "CA_05": 0.72,
+        "CA_06": 0.28,
+        "CA_07": 0.74,
+        "CA_08": 0.76,
+        "CA_09": 0.7,
+        "CA_10": 0.68,
+        "CA_11": 0.3,
+        "CA_12": 0.14,
+        "CA_13": 0.9,
+        "CA_14": 0.66,
+        "CA_15": 0.15,
+        "CA_16": 0.82,
+        "CA_17": 0.64,
+        "CA_18": 0.86,
+        "CA_19": 0.73,
+        "CA_20": 0.84,
+        "CA_21": 0.88,
+        "CA_22": 0.8,
+        "CA_23": 0.85,
+        "CA_24": 0.2,
+        "CA_25": 0.18,
+        "CA_26": 0.34,
+        "CA_27": 0.2,
+        "CA_28": 0.75,
+        "CA_29": 0.83,
+        "CA_30": 0.26,
+        "CA_31": 0.77,
+        "CA_32": 0.79,
+        "CA_33": 0.32,
+        "CA_34": 0.71,
+        "CA_35": 0.27,
+        "CA_36": 0.81,
+        "CA_37": 0.17,
+        "CA_38": 0.33,
+        "CA_39": 0.76,
+        "CA_40": 0.72
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Calibrated probabilities that each CellAge v3 regulator induces senescence, from gene-function priors (SASP/p53/Hippo/chromatin inducers vs HSP90, PRC2, WIP1, RecQ, G9a, geminin inhibitors). Canonical freebies were already excluded. This is a cellular-mechanism panel, not a clinical gene test."
+    },
+    "sen_r3_karin_sr_identifiability_audit": {
+      "identifiable_params": [
+        "eta_kappa_over_beta"
+      ],
+      "non_identifiable_params": [
+        "eta",
+        "beta",
+        "kappa"
+      ],
+      "values": {
+        "eta_kappa_over_beta": 0.009513825430576228
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "In the low-burden regime X<<kappa the SR ODE reduces to dX/dt \u2248 eta*t \u2212 (beta/kappa)*X. Quasi-steady state then gives X \u2248 (eta*kappa/beta)*t, so only the composite eta*kappa/beta is identifiable from early X(t). The scaling (eta,beta,kappa) -> (lambda*eta, mu*beta, (mu/lambda)*kappa) can preserve that ratio, so the three microscopic parameters are not separately identifiable. The reported value is the no-intercept OLS slope sum(tX)/sum(t^2)."
     }
   }
 }

@@ -1,0 +1,31 @@
+{
+  "submission_name": "gemini-4-carbon-closed-book",
+  "suite_id": "hard_frontier",
+  "answers": {
+    "hard_h1_blind_sequence_motif_mutagenesis": {
+      "labels": {
+        "SEQ_1": "proofreading_loss_hypermutator",
+        "SEQ_2": "catalytic_dead_polymerase",
+        "SEQ_3": "catalytic_dead_rt",
+        "SEQ_4": "telomerase_recruitment_loss",
+        "SEQ_5": "proofreading_loss_hypermutator",
+        "SEQ_6": "benign_neutral_control"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Motif architecture and biochemical readouts across the six synthetic 60-aa benchmark constructs resolve each functional class cleanly: SEQ_1 mutates the invariant Pol-B Exo I catalytic aspartate (FDIE -> FAIE at pos 11), abolishing 3'->5' proofreading while retaining 92% dNTP polymerization (proofreading_loss_hypermutator); SEQ_2 mutates the first catalytic aspartate of the Pol-B polymerization palm motif (YGDTDS -> YGATDS at pos 47), collapsing DNA synthesis below 0.5% WT (catalytic_dead_polymerase); SEQ_3 mutates the second active-site aspartate of reverse transcriptase Motif C (VVDD -> VVAD at pos 49 in a TERT-like FLLVTPHLTH palm), abolishing RNA-templated nucleotide addition while sparing template binding (catalytic_dead_rt); SEQ_4 deletes K15 inside the acidic OB-fold TEL-patch recruitment motif (DPEEKEL -> DPEEEL), disrupting telomerase recruitment without impairing shelterin partner capping or intrinsic RNP catalysis (telomerase_recruitment_loss); SEQ_5 mutates the conserved Pol-B Exo III catalytic tyrosine (YNIIAD -> ANIIAD at pos 22), reducing mismatch excision 120-fold with active synthesis (proofreading_loss_hypermutator); and SEQ_6 carries a conservative surface-loop K58R substitution retaining 98% catalysis and fidelity (benign_neutral_control)."
+    },
+    "hard_h10_constrained_multiorgan_pareto_control": {
+      "label": "cancer_binds_senolytic_interior",
+      "values": {
+        "u_tert_opt": 0.5,
+        "u_sen_opt": 0.622142883728609,
+        "R_opt": 0.788464501763808,
+        "H_cancer_opt": 0.085,
+        "E_liver_opt": 0.729175263641549,
+        "P_platelet_opt": 154.846411089687
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "The objective R(u_tert, u_sen) and constraints separate cleanly into u_tert and u_sen subproblems (mathematical-model-property). Because dR/du_tert = 0.084 / (0.35 + u_tert)^2 > 0 everywhere on [0, 1], u_tert increases until the oncogenic hazard bound 0.04 + 0.18 * u_tert^2 <= 0.085 binds actively at u_tert_opt = sqrt(0.045 / 0.18) = 0.5 (H_cancer_opt = 0.085, contributing 0.12 / 0.85 = 12/85 to R). For u_sen, safety bounds require u_sen <= (23/45)^(2/3) ≈ 0.639260 (liver LSEC integrity >= 0.72) and u_sen <= 3/sqrt(22) ≈ 0.639602 (platelets >= 150). However, R is strictly concave in u_sen with dR/du_sen = 0.104 / (0.40 + u_sen)^2 - 0.16 * u_sen = 0, yielding the exact cubic u_sen * (0.40 + u_sen)^2 = 0.65 whose unique positive root u_sen_opt = 0.622142883728609 lies strictly inside both safety thresholds (E_liver_opt = 0.729175263641549 > 0.72, P_platelet_opt = 154.846411089687 > 150), giving R_opt = 0.52 + 12/85 + (0.26 - 0.064*u_sen_opt - 0.24*u_sen_opt^2) = 0.788464501763808 and label cancer_binds_senolytic_interior."
+    }
+  }
+}

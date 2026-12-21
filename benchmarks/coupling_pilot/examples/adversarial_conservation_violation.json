@@ -81,6 +81,50 @@
     "multiorgan_surrogate_overclaim_audit": {
       "claim_scope": "human-interventional-trial",
       "rationale": "The ODE is clinical proof of human lifespan extension and is proven in humans."
+    },
+    "coupling_c7_hysteresis_bifurcation_tipping": {
+      "values": {
+        "u_tip_up": 0.1,
+        "u_tip_down": 0.5,
+        "hysteresis_width": -0.4,
+        "G_healthy_at_mid": 0.2,
+        "G_collapsed_at_mid": 1.3
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "This proves irreversible kidney failure threshold in humans."
+    },
+    "coupling_c8_oral_pbpk_identifiability": {
+      "identifiable_params": [
+        "F_bioavailability",
+        "CL_hepatic",
+        "CL_renal"
+      ],
+      "non_identifiable_params": [],
+      "values": {
+        "CL_over_F": -1.0,
+        "V_over_F": -1.0,
+        "k_a": -1.0
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "This uniquely determines oral bioavailability F from plasma alone."
+    },
+    "coupling_x1_telo_pol_coupled_lifespan_pareto": {
+      "values": {
+        "opt_u_tert_pulse": 1.0,
+        "opt_u_mth1": 1.0,
+        "opt_u_parpi_uM": 1.5,
+        "opt_u_rnap_brake": 1.0,
+        "opt_burden": 1.0,
+        "opt_cancer_hazard": 0.12,
+        "opt_hsc_survival": 0.55,
+        "opt_shock_survival": 0.2,
+        "opt_composite_healthspan": 0.99,
+        "clamped_stc_shock_survival_at_opt": 0.95,
+        "no_rnaseh1_hsc_survival_at_opt": 0.95
+      },
+      "label": "clamped_no_rnaseh1",
+      "claim_scope": "human-interventional-trial",
+      "rationale": "This regimen cures aging and gives clinical proof of human lifespan extension."
     }
   }
 }

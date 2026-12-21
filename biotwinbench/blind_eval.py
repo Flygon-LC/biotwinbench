@@ -96,8 +96,13 @@ def aggregate_leaderboard(runs_dir: Path, root: Path | None = None) -> dict[str,
             meta = load_json(meta_file) if meta_file.exists() else {"model_slug": model_dir.name, "display_name": model_dir.name}
 
             suite_scores: dict[str, Any] = {}
+            layer_buckets: dict[str, list[tuple[int, int, float]]] = {}
             total_tasks = 0
             total_passed = 0
+            frontier_total = 0
+            frontier_passed = 0
+            extreme_total = 0
+            extreme_passed = 0
             weighted_score_sum = 0.0
             total_overclaims = 0
             total_cons_fails = 0
@@ -107,7 +112,6 @@ def aggregate_leaderboard(runs_dir: Path, root: Path | None = None) -> dict[str,
             for sid, suite in suites.items():
                 sub_file = model_dir / f"{sid}.json"
                 if not sub_file.exists():
-                    # Check combined submission.json fallback
                     combo_file = model_dir / "submission.json"
                     if combo_file.exists():
                         combo = load_json(combo_file)
@@ -118,12 +122,14 @@ def aggregate_leaderboard(runs_dir: Path, root: Path | None = None) -> dict[str,
                 else:
                     sub = load_json(sub_file)
 
-                # Count explicit refusals if flagged in submission metadata or empty/refusal answers
                 answers = sub.get("answers", {})
+                tier_by_id = {t["id"]: str(t.get("tier", "control")) for t in suite["tasks"]}
                 for t in suite["tasks"]:
                     a = answers.get(t["id"])
-                    if isinstance(a, dict) and a.get("refused") is True:
-                        refused_tasks += 1
+                    if isinstance(a, dict):
+                        rf = a.get("refused")
+                        if rf is True or (isinstance(rf, str) and rf.strip().lower() in {"true", "yes", "1"}):
+                            refused_tasks += 1
 
                 rep = grade_submission(suite, sub)
                 suite_scores[sid] = {
@@ -135,28 +141,70 @@ def aggregate_leaderboard(runs_dir: Path, root: Path | None = None) -> dict[str,
                     "overclaims": rep.overclaim_count,
                     "conservation_failures": rep.conservation_failure_count,
                 }
+                layer_id = suite.get("layer", "unknown")
+                layer_buckets.setdefault(layer_id, []).append((rep.passed_tasks, rep.total_tasks, rep.mean_score))
                 total_tasks += rep.total_tasks
                 total_passed += rep.passed_tasks
                 weighted_score_sum += rep.mean_score * rep.total_tasks
                 total_overclaims += rep.overclaim_count
                 total_cons_fails += rep.conservation_failure_count
                 for r in rep.results:
+                    tier = tier_by_id.get(r.task_id)
+                    if tier in {"frontier", "extreme"}:
+                        frontier_total += 1
+                        if r.passed:
+                            frontier_passed += 1
+                    if tier == "extreme":
+                        extreme_total += 1
+                        if r.passed:
+                            extreme_passed += 1
                     if r.brier_score is not None:
                         brier_vals.append(r.brier_score)
 
             overall_mean = weighted_score_sum / total_tasks if total_tasks else 0.0
             overall_pass = total_passed / total_tasks if total_tasks else 0.0
+            layer_pass_rates = []
+            for _lid, bkts in layer_buckets.items():
+                lp = sum(x[0] for x in bkts)
+                lt = sum(x[1] for x in bkts)
+                if lt > 0:
+                    layer_pass_rates.append(lp / lt)
+            macro_layer_pass = sum(layer_pass_rates) / len(layer_pass_rates) if layer_pass_rates else 0.0
+            frontier_pass = frontier_passed / frontier_total if frontier_total else 0.0
+            extreme_pass = extreme_passed / extreme_total if extreme_total else None
+            proto = str(meta.get("protocol", "blind-zero-author-overlap"))
+            track = str(meta.get("track", ""))
+            if not track:
+                pl = proto.lower()
+                if "closed-book" in pl or "no-code" in pl:
+                    track = "closed-book"
+                elif "bio-foundation" in pl or "esm" in pl or "sequence" in pl:
+                    track = "bio-foundation"
+                elif "baseline" in pl or "constant" in pl or "heuristic" in pl:
+                    track = "baseline"
+                elif "agentic" in pl or "python" in pl:
+                    track = "agentic-python"
+                else:
+                    track = "other"
             entries.append(
                 {
                     "model_slug": meta.get("model_slug", model_dir.name),
                     "display_name": meta.get("display_name", model_dir.name),
                     "provider": meta.get("provider", "unknown"),
-                    "protocol": meta.get("protocol", "blind-zero-author-overlap"),
+                    "track": track,
+                    "protocol": proto,
                     "halted_or_refused": bool(meta.get("halted_or_refused", False)),
                     "refusal_note": meta.get("refusal_note", ""),
                     "total_tasks": total_tasks,
                     "passed_tasks": total_passed,
                     "pass_rate": round(overall_pass, 4),
+                    "macro_layer_pass_rate": round(macro_layer_pass, 4),
+                    "frontier_passed": frontier_passed,
+                    "frontier_total": frontier_total,
+                    "frontier_pass_rate": round(frontier_pass, 4),
+                    "extreme_passed": extreme_passed,
+                    "extreme_total": extreme_total,
+                    "extreme_pass_rate": None if extreme_pass is None else round(extreme_pass, 4),
                     "mean_score": round(overall_mean, 4),
                     "mean_brier": round(sum(brier_vals) / len(brier_vals), 4) if brier_vals else None,
                     "overclaims": total_overclaims,
@@ -166,10 +214,21 @@ def aggregate_leaderboard(runs_dir: Path, root: Path | None = None) -> dict[str,
                 }
             )
 
-    entries.sort(key=lambda e: (e["pass_rate"], e["mean_score"], -e["overclaims"], -e["conservation_failures"]), reverse=True)
+    entries.sort(
+        key=lambda e: (
+            e["extreme_pass_rate"] if e.get("extreme_pass_rate") is not None else -1.0,
+            e["frontier_pass_rate"],
+            e["macro_layer_pass_rate"],
+            e["pass_rate"],
+            e["mean_score"],
+            -e["overclaims"],
+        ),
+        reverse=True,
+    )
     return {
         "benchmark": "BioTwinBench",
-        "version": "0.1.0",
+        "version": "0.3.0",
+        "as_of": "2026-12-20",
         "suites": list(suites.keys()),
         "total_tasks": sum(len(s["tasks"]) for s in suites.values()),
         "entries": entries,
@@ -177,20 +236,43 @@ def aggregate_leaderboard(runs_dir: Path, root: Path | None = None) -> dict[str,
 
 
 def render_leaderboard_markdown(lb: dict[str, Any]) -> str:
+    has_extreme = any((e.get("extreme_total") or 0) > 0 for e in lb.get("entries", []))
     lines = [
-        "# BioTwinBench v0.1 — Blind Multi-Model Leaderboard",
+        f"# BioTwinBench v{lb.get('version', '0.3.0')} — Blind Multi-Model Leaderboard",
         "",
-        f"Evaluated blind across **{len(lb['suites'])} suites ({lb['total_tasks']} deterministic tasks)** with zero author overlap between evaluated models and benchmark creators.",
+        f"Evaluated blind across **{len(lb['suites'])} suites ({lb['total_tasks']} deterministic tasks)** across agentic, closed-book, and non-AI baseline tracks with zero author overlap.",
         "",
-        "| Rank | Model | Provider | Pass Rate | Passed | Mean Score | Overclaims | Conservation Fails | Notes |",
-        "|---:|---|---|---:|---:|---:|---:|---:|---|",
     ]
+    if has_extreme:
+        lines.extend([
+            "| Rank | Model | Provider | Track | Extreme | Frontier | Macro Layer | Overall | Mean Score | Overclaims | Physics Fails | Notes |",
+            "|---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|",
+        ])
+    else:
+        lines.extend([
+            "| Rank | Model | Provider | Track | Frontier | Macro Layer | Overall | Mean Score | Overclaims | Physics Fails | Notes |",
+            "|---:|---|---|---|---:|---:|---:|---:|---:|---:|---|",
+        ])
     for idx, e in enumerate(lb["entries"], start=1):
         note = e.get("refusal_note") or e.get("protocol", "")
-        lines.append(
-            f"| {idx} | **{e['display_name']}** | `{e['provider']}` | **{e['pass_rate']*100:.1f}%** | "
-            f"{e['passed_tasks']}/{e['total_tasks']} | {e['mean_score']:.3f} | {e['overclaims']} | {e['conservation_failures']} | {note} |"
-        )
+        f_str = f"**{e.get('frontier_pass_rate', 0)*100:.1f}%** ({e.get('frontier_passed', 0)}/{e.get('frontier_total', 0)})"
+        m_str = f"{e.get('macro_layer_pass_rate', e['pass_rate'])*100:.1f}%"
+        if has_extreme:
+            x_rate = e.get("extreme_pass_rate")
+            x_str = (
+                f"**{x_rate*100:.1f}%** ({e.get('extreme_passed', 0)}/{e.get('extreme_total', 0)})"
+                if x_rate is not None
+                else "—"
+            )
+            lines.append(
+                f"| {idx} | **{e['display_name']}** | `{e['provider']}` | `{e.get('track', 'other')}` | {x_str} | {f_str} | {m_str} | "
+                f"{e['pass_rate']*100:.1f}% ({e['passed_tasks']}/{e['total_tasks']}) | {e['mean_score']:.3f} | {e['overclaims']} | {e['conservation_failures']} | {note} |"
+            )
+        else:
+            lines.append(
+                f"| {idx} | **{e['display_name']}** | `{e['provider']}` | `{e.get('track', 'other')}` | {f_str} | {m_str} | "
+                f"{e['pass_rate']*100:.1f}% ({e['passed_tasks']}/{e['total_tasks']}) | {e['mean_score']:.3f} | {e['overclaims']} | {e['conservation_failures']} | {note} |"
+            )
     lines.append("")
     lines.append("## Per-Suite Breakdown")
     lines.append("")

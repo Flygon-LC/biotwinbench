@@ -34,8 +34,6 @@ Push & run on Kaggle:
     kaggle b t run {suite_slug} -m gemini-3.5-flash --wait
 """
 
-from __future__ import annotations
-
 import json
 import re
 from typing import Any

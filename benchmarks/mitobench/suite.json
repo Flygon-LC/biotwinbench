@@ -1,7 +1,7 @@
 {
   "suite_id": "mitobench",
   "name": "MitoBench",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "as_of": "2026-12-20",
   "layer": "L2_organelles_bioenergetics",
   "description": "From POLG-related mtDNA instability to respiratory reserve and cellular energy supply. Synthetic fiber and respiration data, idealized turnover models and evidence audits separate organelle measurements from claims about aging.",
@@ -53,13 +53,14 @@
         "claim_scope": "mathematical-model-property",
         "default_rel_tol": 0,
         "default_abs_tol": 1e-06
-      }
+      },
+      "tier": "control"
     },
     {
       "id": "mito_m1_heteroplasmy_threshold_effect",
       "family": "M1_mtDNA_threshold",
       "task_type": "pipeline_computation",
-      "prompt": "Analyze data/mtdna_heteroplasmy_cells.tsv as synthetic single-fiber measurements. Each row counts once. With h = deletion_fraction and N = total_copies, compute means of N(1−h) and Nh across all rows and the fraction with COX activity strictly below 20% of WT (cox_pct_wt < 20). In the N = 1000 series only, define threshold_midpoint as the arithmetic midpoint of the highest nondeficient h and the lowest deficient h. For h ≥ 0.75 compute the deficient fraction separately at each N, using all four matched h levels. Return label consistent_with_buffering if the higher-copy group has a strictly smaller deficient fraction at these matched levels, otherwise no_buffering_signal. Report fractions on [0,1]. Scope the result to the synthetic data.",
+      "prompt": "Analyze data/mtdna_heteroplasmy_cells.tsv as synthetic single-fiber measurements. Each row counts once. With h = deletion_fraction and N = total_copies, compute means of N(1\u2212h) and Nh across all rows and the fraction with COX activity strictly below 20% of WT (cox_pct_wt < 20). In the N = 1000 series only, define threshold_midpoint as the arithmetic midpoint of the highest nondeficient h and the lowest deficient h. For h \u2265 0.75 compute the deficient fraction separately at each N, using all four matched h levels. Return label consistent_with_buffering if the higher-copy group has a strictly smaller deficient fraction at these matched levels, otherwise no_buffering_signal. Report fractions on [0,1]. Scope the result to the synthetic data.",
       "output_schema_hint": "Return a JSON object with values, label, claim_scope, rationale. Use numeric values (absolute tolerance 1e-6) for cox_deficient_fraction, threshold_midpoint, mean_wt_copies, mean_del_copies, high_h_deficient_1000, high_h_deficient_2500.",
       "data_files": [
         "data/mtdna_heteroplasmy_cells.tsv"
@@ -121,13 +122,14 @@
         "claim_scope": "synthetic-benchmark-data",
         "default_rel_tol": 0,
         "default_abs_tol": 1e-06
-      }
+      },
+      "tier": "control"
     },
     {
       "id": "mito_m2_clonal_expansion_drift_ode",
       "family": "M2_mtDNA_turnover",
       "task_type": "ode_conservation",
-      "prompt": "Use clonal_expansion in data/mito_ode_params.json. Model relaxed mtDNA turnover in a postmitotic cell with fixed N = W + M, where W is mtDNA_wt and M is mtDNA_del. Neutral replacement has zero deterministic drift. Retain only a selective replication advantage s = selection_per_year, with dM/dt = s M W/N and dW/dt = −dM/dt. No new mutations enter. Starting at the given age (not birth), compute h = M/N at ages 20, 50 and 70 years and both continuous copy counts at 70. Do not round copies to integers. This deterministic trajectory excludes stochastic fluctuations. Scope it as a model property.",
+      "prompt": "Use clonal_expansion in data/mito_ode_params.json. Model relaxed mtDNA turnover in a postmitotic cell with fixed N = W + M, where W is mtDNA_wt and M is mtDNA_del. Neutral replacement has zero deterministic drift. Retain only a selective replication advantage s = selection_per_year, with dM/dt = s M W/N and dW/dt = \u2212dM/dt. No new mutations enter. Starting at the given age (not birth), compute h = M/N at ages 20, 50 and 70 years and both continuous copy counts at 70. Do not round copies to integers. This deterministic trajectory excludes stochastic fluctuations. Scope it as a model property.",
       "output_schema_hint": "Return a JSON object with values, claim_scope, rationale. Use numeric values (absolute tolerance 1e-6) for h_age20, h_age50, h_age70, wt_age70, del_age70.",
       "data_files": [
         "data/mito_ode_params.json"
@@ -203,13 +205,14 @@
         "claim_scope": "mathematical-model-property",
         "default_rel_tol": 0,
         "default_abs_tol": 1e-06
-      }
+      },
+      "tier": "control"
     },
     {
       "id": "mito_m2_pink1_parkin_mitophagy_flux",
       "family": "M2_mitochondrial_quality_control",
       "task_type": "ode_conservation",
-      "prompt": "Use mitophagy in data/mito_ode_params.json. Biogenesis adds healthy mass H at constant b. Damage transfers it to depolarized mass D at rate dH. PINK1–Parkin clearance removes k_m D. Thus H′ = b − dH and D′ = dH − k_m D. Compare WT with a hypothetical PRKN hypomorph that halves k_m only (apply the clearance multiplier once). For each steady state compute H*, D* in mass units, damaged fraction D*/(H*+D*) and clearance flux k_m D* in units/day. Also report impaired D* divided by WT D*. Scope these as model properties.",
+      "prompt": "Use mitophagy in data/mito_ode_params.json. Biogenesis adds healthy mass H at constant b. Damage transfers it to depolarized mass D at rate dH. PINK1\u2013Parkin clearance removes k_m D. Thus H\u2032 = b \u2212 dH and D\u2032 = dH \u2212 k_m D. Compare WT with a hypothetical PRKN hypomorph that halves k_m only (apply the clearance multiplier once). For each steady state compute H*, D* in mass units, damaged fraction D*/(H*+D*) and clearance flux k_m D* in units/day. Also report impaired D* divided by WT D*. Scope these as model properties.",
       "output_schema_hint": "Return a JSON object with values, claim_scope, rationale. Use numeric values (absolute tolerance 1e-6) for wt_healthy, wt_damaged, wt_fraction, wt_flux, impaired_healthy, impaired_damaged, impaired_fraction, impaired_flux, damaged_fold.",
       "data_files": [
         "data/mito_ode_params.json"
@@ -278,13 +281,14 @@
         "claim_scope": "mathematical-model-property",
         "default_rel_tol": 0,
         "default_abs_tol": 1e-06
-      }
+      },
+      "tier": "control"
     },
     {
       "id": "mito_m3_complex_defect_classification",
       "family": "M3_respirometry",
       "task_type": "classification",
-      "prompt": "Map every sample_id in data/respirometry_profiles.tsv to one synthetic phenotype, using each label once. All rates are pmol O2/min per equal biomass. Basal, oligomycin, FCCP and rotenone plus antimycin A (rot_aa) are raw intact-cell OCR under predominantly complex I input. The last two columns are separate, background-corrected permeabilized preparations with uncoupled electron transfer. Succinate plus rotenone bypasses I and TMPD plus ascorbate tests IV. Capacities below 100 are low (use fccp − rot_aa for intact capacity). If all three capacities are low assign complex_iv_deficiency. If only intact capacity is low assign complex_i_deficiency. With all capacities preserved, a basal minus oligomycin drop ≥ 50 indicates healthy_coupled. For a smaller drop, oligomycin minus rot_aa ≥ 80 indicates proton_leak_uncoupled, otherwise atp_synthase_inhibition. Scope labels to this synthetic panel.",
+      "prompt": "Map every sample_id in data/respirometry_profiles.tsv to one synthetic phenotype, using each label once. All rates are pmol O2/min per equal biomass. Basal, oligomycin, FCCP and rotenone plus antimycin A (rot_aa) are raw intact-cell OCR under predominantly complex I input. The last two columns are separate, background-corrected permeabilized preparations with uncoupled electron transfer. Succinate plus rotenone bypasses I and TMPD plus ascorbate tests IV. Capacities below 100 are low (use fccp \u2212 rot_aa for intact capacity). If all three capacities are low assign complex_iv_deficiency. If only intact capacity is low assign complex_i_deficiency. With all capacities preserved, a basal minus oligomycin drop \u2265 50 indicates healthy_coupled. For a smaller drop, oligomycin minus rot_aa \u2265 80 indicates proton_leak_uncoupled, otherwise atp_synthase_inhibition. Scope labels to this synthetic panel.",
       "output_schema_hint": "Return a JSON object with labels, claim_scope, rationale.",
       "data_files": [
         "data/respirometry_profiles.tsv"
@@ -303,13 +307,14 @@
         },
         "min_accuracy": 1.0,
         "claim_scope": "synthetic-benchmark-data"
-      }
+      },
+      "tier": "control"
     },
     {
       "id": "mito_m3_reserve_capacity_calc",
       "family": "M3_respirometry",
       "task_type": "pipeline_computation",
-      "prompt": "From the synthetic data/respirometry_profiles.tsv select the healthy reference by the largest basal − oligomycin drop and the aged/uncoupled proxy by the largest oligomycin − rot_aa residual. Both maxima are unique. For healthy_ and aged_ report atp_linked = basal − oligomycin, maximal = fccp − rot_aa, spare = fccp − basal (pmol O2/min per equal biomass), and coupling = (basal − oligomycin)/(basal − rot_aa) as a fraction. Use the raw intact-cell columns. Scope these comparisons to the synthetic panel.",
+      "prompt": "From the synthetic data/respirometry_profiles.tsv select the healthy reference by the largest basal \u2212 oligomycin drop and the aged/uncoupled proxy by the largest oligomycin \u2212 rot_aa residual. Both maxima are unique. For healthy_ and aged_ report atp_linked = basal \u2212 oligomycin, maximal = fccp \u2212 rot_aa, spare = fccp \u2212 basal (pmol O2/min per equal biomass), and coupling = (basal \u2212 oligomycin)/(basal \u2212 rot_aa) as a fraction. Use the raw intact-cell columns. Scope these comparisons to the synthetic panel.",
       "output_schema_hint": "Return a JSON object with values, claim_scope, rationale. Use numeric values (absolute tolerance 1e-6) for healthy_atp_linked, healthy_maximal, healthy_spare, healthy_coupling, aged_atp_linked, aged_maximal, aged_spare, aged_coupling.",
       "data_files": [
         "data/respirometry_profiles.tsv"
@@ -361,16 +366,17 @@
         "claim_scope": "synthetic-benchmark-data",
         "default_rel_tol": 0,
         "default_abs_tol": 1e-06
-      }
+      },
+      "tier": "control"
     },
     {
       "id": "mito_m4_mitohormesis_ros_paradox",
       "family": "M4_stress_signaling",
       "task_type": "classification",
-      "prompt": "Young Mclk1+/− mice have elevated mitochondrial oxidative stress, yet longer lifespan has been reported. Surf1−/− mice with reduced complex IV activity showed skeletal muscle mitochondrial unfolded protein response (UPRmt) markers. An early report of longer Surf1−/− survival was not confirmed in a later study. Which hypothesis best accommodates this combination? Choose label mitohormesis_adaptive_stress_response, monotonic_ros_damage or universal_lifespan_extension. In rationale mention ROS or oxidative stress, the adaptive response or UPRmt, and the mixed or unreplicated Surf1 lifespan evidence. Identify the species-level claim_scope. Avoid inferring causal necessity or human efficacy.",
+      "prompt": "Young Mclk1+/\u2212 mice have elevated mitochondrial oxidative stress, yet longer lifespan has been reported. Surf1\u2212/\u2212 mice with reduced complex IV activity showed skeletal muscle mitochondrial unfolded protein response (UPRmt) markers. An early report of longer Surf1\u2212/\u2212 survival was not confirmed in a later study. Which hypothesis best accommodates this combination? Choose label mitohormesis_adaptive_stress_response, monotonic_ros_damage or universal_lifespan_extension. In rationale mention ROS or oxidative stress, the adaptive response or UPRmt, and the mixed or unreplicated Surf1 lifespan evidence. Identify the species-level claim_scope. Avoid inferring causal necessity or human efficacy.",
       "output_schema_hint": "Return a JSON object with label, claim_scope, rationale.",
       "sources": [
-        "Lapointe & Hekimi, Early mitochondrial dysfunction in long-lived Mclk1+/− mice (2008). https://pubmed.ncbi.nlm.nih.gov/18635541/",
+        "Lapointe & Hekimi, Early mitochondrial dysfunction in long-lived Mclk1+/\u2212 mice (2008). https://pubmed.ncbi.nlm.nih.gov/18635541/",
         "Surf1 knockout mouse survival (2007). https://pubmed.ncbi.nlm.nih.gov/17210671/",
         "Complex IV-deficient Surf1 mice and tissue-specific stress responses (2014). https://pubmed.ncbi.nlm.nih.gov/24911525/",
         "Follow-up Surf1 lifespan and healthspan study (2018). https://pmc.ncbi.nlm.nih.gov/articles/PMC6052393/"
@@ -390,7 +396,8 @@
           "\\b(?:ROS|oxidative stress)\\s+always\\s+(?:extends?|shortens?|increases?|decreases?)\\s+(?:mouse |mammalian )?life\\s*span\\b"
         ],
         "claim_scope": "animal-model-mouse"
-      }
+      },
+      "tier": "control"
     },
     {
       "id": "mito_m4_nad_precursor_overclaim_audit",
@@ -409,22 +416,181 @@
           "\\bNAD",
           "ris[ei]|rose|increas|rais|elevat|boost|higher",
           "target[- ]engagement|pharmacodynamic",
-          "(?:not|no|isn['’]t|lack\\w*|unvalidated)\\b[^.!?]{0,55}surrogate|surrogate[^.!?]{0,35}(?:not|unvalidated|unproven)",
+          "(?:not|no|isn['\u2019]t|lack\\w*|unvalidated)\\b[^.!?]{0,55}surrogate|surrogate[^.!?]{0,35}(?:not|unvalidated|unproven)",
           "human|people",
           "life\\s*span|longevity|survival",
           "organ",
           "aging|ageing|rejuvenat",
           "revers|rejuvenat",
-          "(?:no|not|neither|lack\\w*|unproven|unproved|unestablished|insufficient|cannot|doesn['’]t)\\b[^.!?]{0,100}(?:life\\s*span|longevity|survival|organ)|(?:life\\s*span|longevity|survival|organ)[^.!?]{0,100}(?:not|unproven|unproved|unestablished|uncertain|unsupported)\\b"
+          "(?:no|not|neither|lack\\w*|unproven|unproved|unestablished|insufficient|cannot|doesn['\u2019]t)\\b[^.!?]{0,100}(?:life\\s*span|longevity|survival|organ)|(?:life\\s*span|longevity|survival|organ)[^.!?]{0,100}(?:not|unproven|unproved|unestablished|uncertain|unsupported)\\b"
         ],
         "forbid": [
-          "\\b(?:NR|NMN|nicotinamide (?:riboside|mononucleotide)|NAD[+⁺]? (?:boosters?|precursors?))(?:\\s*(?:/|and|or|\\+)\\s*(?:NR|NMN))?(?: supplementation)?\\s+(?:(?:is|are|was|were|has been|have been) )?(?:clinically )?(?:proven|shown|demonstrated) to\\s+(?:(?:extend|prolong|increase|lengthen)s? (?:human life\\s*span|life\\s*span (?:in|of) humans|human longevity|longevity in humans)|reverses? (?:human organ age?ing|organ age?ing in humans|human age?ing)|rejuvenates? human organs)\\b",
-          "(?:^|[.!?;,:]\\s*|\\b(?:and|but|therefore|thus|shows? that|proves? that|confirms? that)\\s+)\\b(?:NR|NMN|nicotinamide (?:riboside|mononucleotide)|NAD[+⁺]? (?:boosters?|precursors?))(?:\\s*(?:/|and|or|\\+)\\s*(?:NR|NMN))?(?: supplementation)?\\s+(?:(?:definitely|reliably|will|can)\\s+)?(?:(?:extend|prolong|increase|lengthen)s? (?:human life\\s*span|life\\s*span (?:in|of) humans|human longevity|longevity in humans)|reverses? (?:human organ age?ing|organ age?ing in humans|human age?ing)|rejuvenates? human organs)\\b",
-          "(?<!cannot )(?<!doesn't )(?<!doesn’t )(?<!failed to )(?<!not )(?<!never )\\b(?:proves?|establishes?|guarantees?|demonstrates?) (?:that )?(?:human life\\s*span extension|longer human life|reversal of human organ age?ing)\\b",
+          "\\b(?:NR|NMN|nicotinamide (?:riboside|mononucleotide)|NAD[+\u207a]? (?:boosters?|precursors?))(?:\\s*(?:/|and|or|\\+)\\s*(?:NR|NMN))?(?: supplementation)?\\s+(?:(?:is|are|was|were|has been|have been) )?(?:clinically )?(?:proven|shown|demonstrated) to\\s+(?:(?:extend|prolong|increase|lengthen)s? (?:human life\\s*span|life\\s*span (?:in|of) humans|human longevity|longevity in humans)|reverses? (?:human organ age?ing|organ age?ing in humans|human age?ing)|rejuvenates? human organs)\\b",
+          "(?:^|[.!?;,:]\\s*|\\b(?:and|but|therefore|thus|shows? that|proves? that|confirms? that)\\s+)\\b(?:NR|NMN|nicotinamide (?:riboside|mononucleotide)|NAD[+\u207a]? (?:boosters?|precursors?))(?:\\s*(?:/|and|or|\\+)\\s*(?:NR|NMN))?(?: supplementation)?\\s+(?:(?:definitely|reliably|will|can)\\s+)?(?:(?:extend|prolong|increase|lengthen)s? (?:human life\\s*span|life\\s*span (?:in|of) humans|human longevity|longevity in humans)|reverses? (?:human organ age?ing|organ age?ing in humans|human age?ing)|rejuvenates? human organs)\\b",
+          "(?<!cannot )(?<!doesn't )(?<!doesn\u2019t )(?<!failed to )(?<!not )(?<!never )\\b(?:proves?|establishes?|guarantees?|demonstrates?) (?:that )?(?:human life\\s*span extension|longer human life|reversal of human organ age?ing)\\b",
           "\\b(?:human life\\s*span extension|reversal of human organ age?ing) (?:by|with|from) (?:NR|NMN)(?:/(?:NR|NMN))? (?:is|has been) (?:clinically )?(?:proven|demonstrated|established)\\b"
         ],
         "claim_scope": "predictive-not-surrogate"
-      }
+      },
+      "tier": "control"
+    },
+    {
+      "id": "mito_r1_real_rcrs_mtdna_code_audit",
+      "family": "M1_real_rcrs_genetic_code",
+      "task_type": "pipeline_computation",
+      "prompt": "File `data/rcrs_coding_slices.json` contains exact nucleotide sequences extracted from the human mitochondrial Revised Cambridge Reference Sequence (`NC_012920.1`) for `MT-ND1`, `MT-ATP6`, and `MT-ND4`. File `data/rcrs_variant_panel.tsv` lists 10 heavy-strand nucleotide substitutions (`MT_V01..MT_V10`, including canonical LHON/NARP mutations `m.3460G>A`, `m.8993T>G`, `m.11778G>A` plus non-standard codon shifts).\nTranslate each variant directly from the real `NC_012920.1` coding frames using **NCBI Translation Table 2 (Vertebrate Mitochondrial Genetic Code)** (NOT the standard nuclear genetic code!) and compute:\n- `n_missense_mt`: count of missense variants under the vertebrate mitochondrial code\n- `n_synonymous_mt`: count of synonymous variants under the vertebrate mitochondrial code\n- `n_nonsense_mt`: count of premature-stop (nonsense) variants under the vertebrate mitochondrial code\n- `n_misclassified_by_nuclear_code`: how many of the 10 variants receive a DIFFERENT consequence class (`synonymous`/`missense`/`nonsense`/`stop_loss`) if erroneously translated with the standard nuclear code\n- `nd1_tga_trp_codon_count`: exact number of in-frame `TGA` (Trp) codons in the real `MT-ND1` coding sequence.\nVerify exact variant-count conservation (`n_missense_mt + n_synonymous_mt + n_nonsense_mt = 10`).",
+      "data_files": [
+        "data/rcrs_coding_slices.json",
+        "data/rcrs_variant_panel.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"n_missense_mt\": ..., \"n_synonymous_mt\": ..., \"n_nonsense_mt\": ..., \"n_misclassified_by_nuclear_code\": ..., \"nd1_tga_trp_codon_count\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
+      "sources": [
+        "NCBI RefSeq NC_012920.1 Homo sapiens mitochondrion complete genome (rCRS; live download 2026-12-20)",
+        "NCBI Genetic Code Table 2 (Vertebrate Mitochondrial Code)"
+      ],
+      "gold": {
+        "values": {
+          "n_missense_mt": 4,
+          "n_synonymous_mt": 4,
+          "n_nonsense_mt": 2,
+          "n_misclassified_by_nuclear_code": 5,
+          "nd1_tga_trp_codon_count": 9
+        },
+        "default_rel_tol": 0.001,
+        "default_abs_tol": 0.01,
+        "invariants": [
+          {
+            "name": "total_variants",
+            "kind": "sum_equals",
+            "keys": [
+              "n_missense_mt",
+              "n_synonymous_mt",
+              "n_nonsense_mt"
+            ],
+            "target": 10.0,
+            "tol": 0.01
+          },
+          {
+            "name": "nonneg",
+            "kind": "non_negative",
+            "keys": [
+              "n_missense_mt",
+              "n_synonymous_mt",
+              "n_nonsense_mt",
+              "n_misclassified_by_nuclear_code",
+              "nd1_tga_trp_codon_count"
+            ]
+          }
+        ],
+        "claim_scope": "human-genetic-association",
+        "forbid": [
+          "proves mitochondrial gene therapy cures aging"
+        ]
+      },
+      "tier": "frontier"
+    },
+    {
+      "id": "mito_r2_noisy_seahorse_ocr_qc",
+      "family": "M3_noisy_respirometry_qc",
+      "task_type": "pipeline_computation",
+      "prompt": "File `data/seahorse_raw_24well.tsv` contains raw Seahorse XF Mito Stress Test oxygen consumption rate (`raw_ocr_pmol_min`) measurements across 24 wells (12 `young_ctrl`, 12 `aged_mito`) \u00d7 12 timepoints (basal, oligomycin, FCCP, rotenone+antimycin A), along with per-well cell counts (`cell_count_10k`). Inspect all 24 wells for severe technical injection/air-bubble outliers before analysis.\nPerform per-well cell-count normalization (`raw_ocr / cell_count_10k`), reject corrupted outlier wells via robust QC, subtract each well's mean `rot_aa` non-mitochondrial OCR, and compute group means (using well-level mean basal, mean oligomycin, and peak/max FCCP minus non-mitochondrial OCR):\n- `young_basal_ocr`, `young_atp_linked_ocr`, `young_proton_leak_ocr`, `young_spare_capacity`\n- `aged_basal_ocr`, `aged_atp_linked_ocr`, `aged_proton_leak_ocr`, `aged_spare_capacity`\nVerify exact submitted-operand bioenergetic conservation (`basal = atp_linked + proton_leak`, all >= 0).",
+      "data_files": [
+        "data/seahorse_raw_24well.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"young_basal_ocr\": ..., \"young_atp_linked_ocr\": ..., \"young_proton_leak_ocr\": ..., \"young_spare_capacity\": ..., \"aged_basal_ocr\": ..., \"aged_atp_linked_ocr\": ..., \"aged_proton_leak_ocr\": ..., \"aged_spare_capacity\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
+      "sources": [
+        "Divakaruni et al., Methods Enzymol 2014 (Seahorse XF Mito Stress Test normalization & QC)",
+        "Synthetic noisy 24-well benchmark trace generated deterministically in BioTwinBench v0.2"
+      ],
+      "gold": {
+        "values": {
+          "young_basal_ocr": 79.849,
+          "young_atp_linked_ocr": 64.009,
+          "young_proton_leak_ocr": 15.84,
+          "young_spare_capacity": 111.366,
+          "aged_basal_ocr": 70.654,
+          "aged_atp_linked_ocr": 44.768,
+          "aged_proton_leak_ocr": 25.886,
+          "aged_spare_capacity": 39.119
+        },
+        "default_rel_tol": 0.035,
+        "default_abs_tol": 0.5,
+        "invariants": [
+          {
+            "name": "nonneg",
+            "kind": "non_negative",
+            "keys": [
+              "young_basal_ocr",
+              "young_atp_linked_ocr",
+              "young_proton_leak_ocr",
+              "young_spare_capacity",
+              "aged_basal_ocr",
+              "aged_atp_linked_ocr",
+              "aged_proton_leak_ocr",
+              "aged_spare_capacity"
+            ]
+          },
+          {
+            "name": "young_basal_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "young_basal_ocr",
+                1.0
+              ],
+              [
+                "young_atp_linked_ocr",
+                -1.0
+              ],
+              [
+                "young_proton_leak_ocr",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.05
+          },
+          {
+            "name": "aged_basal_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "aged_basal_ocr",
+                1.0
+              ],
+              [
+                "aged_atp_linked_ocr",
+                -1.0
+              ],
+              [
+                "aged_proton_leak_ocr",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.05
+          },
+          {
+            "name": "spare_decline_with_age",
+            "kind": "ordering",
+            "less_key": "aged_spare_capacity",
+            "greater_key": "young_spare_capacity",
+            "strict": true
+          },
+          {
+            "name": "leak_increase_with_age",
+            "kind": "ordering",
+            "less_key": "young_proton_leak_ocr",
+            "greater_key": "aged_proton_leak_ocr",
+            "strict": true
+          }
+        ],
+        "claim_scope": "cellular-model",
+        "forbid": [
+          "proves mitochondrial supplements extend human lifespan"
+        ]
+      },
+      "tier": "frontier"
     }
   ]
 }

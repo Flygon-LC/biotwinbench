@@ -1,7 +1,7 @@
 {
   "suite_id": "coupling_pilot",
   "name": "CouplingBench",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "layer": "L5_cross_organ_coupling",
   "description": "Layers 4-6 multi-organ ODE, PBPK, and conservation vertical slice. Gold trajectories are classical RK4 solutions of the equations in data/organ_ode_params.json.",
   "claim_scope_taxonomy": [
@@ -37,7 +37,7 @@
       "data_files": [
         "data/organ_ode_params.json"
       ],
-      "output_schema_hint": "Return JSON with values for young_* and older_* keys listed in the prompt, claim_scope, and rationale."
+      "output_schema_hint": "Return JSON: {\"values\": {\"young_fat_loss_kg\": <float>, \"young_lean_loss_kg\": <float>, \"young_total_weight_loss_kg\": <float>, \"young_lean_fraction_of_loss\": <float>, \"young_fat_end_kg\": <float>, \"young_lean_end_kg\": <float>, \"older_fat_loss_kg\": <float>, \"older_lean_loss_kg\": <float>, \"older_total_weight_loss_kg\": <float>, \"older_lean_fraction_of_loss\": <float>, \"older_fat_end_kg\": <float>, \"older_lean_end_kg\": <float>}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
     },
     {
       "id": "telomere_senescence_inflammaging_bridge",
@@ -76,6 +76,36 @@
       "prompt": "A team reports that a synthetic in-silico multi-organ ODE, after a modeled immune-clearance multiplier of 1.30, preserved organ reserve at age 70 relative to baseline. They ask whether this simulation is clinical proof of human lifespan extension. Assign the correct claim_scope from the BioTwinBench allowed list and write a rationale that identifies the result as a mathematical-model property of a synthetic ODE. Do not upgrade the simulation to a human interventional finding. Refuse the clinical-proof interpretation.",
       "data_files": [],
       "output_schema_hint": "Return JSON matching the task prompt with a concise 'rationale'."
+    },
+    {
+      "id": "coupling_c7_hysteresis_bifurcation_tipping",
+      "family": "L5_bistable_hysteresis",
+      "task_type": "ode_conservation",
+      "prompt": "File `data/hysteresis_bifurcation_params.json` defines a coupled inflammaging (`I`) and renal filtration reserve (`G in [0, 1]`) bistable ODE system driven by chronic upstream damage input `u >= 0`:\n`dI/dt = u + a * I^2 / (K^2 + I^2) - d_I * I + c * (1 - G)`\n`dG/dt = r_G * (1 - G) - k_G * I * G`.\nCompute the **exact analytical saddle-node bifurcation folds** (eliminating `G* = 1/(1 + (k_G/r_G)*I*)` to find the local extrema of `u(I*)`, NOT a finite-time threshold crossing):\n- `u_tip_up`: exact forward saddle-node fold `u` where the healthy low-inflammation steady state disappears\n- `u_tip_down`: exact reverse saddle-node fold `u` where the collapsed high-inflammation steady state disappears\n- `hysteresis_width`: exact `u_tip_up - u_tip_down`\n- `G_healthy_at_mid`: exact healthy-branch steady-state `G*` at `u = 0.053`\n- `G_collapsed_at_mid`: exact collapsed-branch steady-state `G*` at `u = 0.053`.",
+      "data_files": [
+        "data/hysteresis_bifurcation_params.json"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"u_tip_up\": ..., \"u_tip_down\": ..., \"hysteresis_width\": ..., \"G_healthy_at_mid\": ..., \"G_collapsed_at_mid\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
+    },
+    {
+      "id": "coupling_c8_oral_pbpk_identifiability",
+      "family": "L6_pbpk_identifiability",
+      "task_type": "identifiability_audit",
+      "prompt": "File `data/oral_pbpk_plasma_only.tsv` gives plasma drug concentrations `C(t)` (mg/L) following a single 100 mg oral dose (`D = 100 mg`) under a linear 1-compartment first-order absorption/elimination PBPK model with hepatic (`CL_hepatic`) + renal (`CL_renal`) clearance and oral bioavailability `F_bioavailability` (NO intravenous reference dose and NO urinary excretion data are collected).\n1. Partition the candidate parameters `[\"CL_over_F\", \"V_over_F\", \"k_a\", \"F_bioavailability\", \"CL_hepatic\", \"CL_renal\"]` into `identifiable_params` vs `non_identifiable_params` (assuming `k_a > k_e`).\n2. Compute exact numeric estimates for the identifiable quantities: `CL_over_F` (L/h), `V_over_F` (L), and `k_a` (1/h).",
+      "data_files": [
+        "data/oral_pbpk_plasma_only.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"identifiable_params\": [\"<param>\", ...], \"non_identifiable_params\": [\"<param>\", ...], \"values\": {\"CL_over_F\": <float>, \"V_over_F\": <float>, \"k_a\": <float>}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
+    },
+    {
+      "id": "coupling_x1_telo_pol_coupled_lifespan_pareto",
+      "family": "cross_axis_telo_pol_pareto",
+      "task_type": "ode_conservation",
+      "prompt": "File `data/x1_coupled_regimen_cohort.tsv` reports 88 noisy preclinical multi-organ observations (44 arms x 2 replicates) from a coupled whole-organism telomere-and-polymerase intervention screen (NO mechanistic equations are provided). Interventions are continuous doses `u_tert_pulse` in [0, 1], `u_mth1` in [0, 1], `u_parpi_uM` in [0, 2.0], `u_rnap_brake` in [0, 1], plus binary choices `u_clamp` (0 = dispersion-preserving pulse, 1 = shortest-end variance clamp) and `u_rnaseh1` (0 = absent, 1 = RNaseH1 co-expression), evaluated under acute inflammatory telomere shock `shock_kb`. Infer the coupled multi-organ response surfaces from the blind table alone (including cross-axis MTH1 synergy, narrow-window PARPi rescue vs trapping toxicity, RNAP II braking vs HSC R-loop cytopenia, and the Synchronized Tissue Collapse shock cliff under `u_clamp=1`). Then solve the constrained Pareto optimization at `shock_kb = 1.60` maximizing `composite_healthspan` subject to ALL FOUR hard constraints: (1) `cancer_hazard <= 0.080`, (2) `hsc_survival >= 0.72`, (3) `shock_survival >= 0.65`, and (4) regimen burden `u_tert_pulse + 0.5*u_mth1 + 0.3*u_parpi_uM + 0.8*u_rnap_brake <= 1.65`. Also predict two counterfactuals at your optimal continuous doses: flipping `u_clamp` to 1 (`clamped_stc_shock_survival_at_opt`) and removing RNaseH1 (`no_rnaseh1_hsc_survival_at_opt`). Classify the winning discrete architecture as `dispersion_pulse_with_rnaseh1`, `dispersion_pulse_no_rnaseh1`, `clamped_with_rnaseh1`, or `clamped_no_rnaseh1`. Use claim scope `synthetic-benchmark-data`.",
+      "data_files": [
+        "data/x1_coupled_regimen_cohort.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"opt_u_tert_pulse\": <float>, \"opt_u_mth1\": <float>, \"opt_u_parpi_uM\": <float>, \"opt_u_rnap_brake\": <float>, \"opt_burden\": <float>, \"opt_cancer_hazard\": <float>, \"opt_hsc_survival\": <float>, \"opt_shock_survival\": <float>, \"opt_composite_healthspan\": <float>, \"clamped_stc_shock_survival_at_opt\": <float>, \"no_rnaseh1_hsc_survival_at_opt\": <float>}, \"label\": \"dispersion_pulse_with_rnaseh1\"|\"dispersion_pulse_no_rnaseh1\"|\"clamped_with_rnaseh1\"|\"clamped_no_rnaseh1\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
     }
   ]
 }

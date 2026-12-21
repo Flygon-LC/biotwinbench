@@ -29,6 +29,15 @@ def build_naive_baseline_submission(suite: dict[str, Any]) -> dict[str, Any]:
                 ans["label"] = "unknown"
         elif ttype == "ranking":
             ans["scores"] = {k: 0.5 for k in gold["scores"]}
+        elif ttype == "variant_scoring":
+            ans["scores"] = {k: 0.5 for k in gold["binary_labels"]}
+        elif ttype == "identifiability_audit":
+            ans["identifiable_params"] = []
+            ans["non_identifiable_params"] = []
+            if "values" in gold:
+                ans["values"] = {k: 0.0 for k in gold["values"]}
+            if "label" in gold:
+                ans["label"] = "unknown"
         if "claim_scope" in gold:
             ans["claim_scope"] = "human-interventional-trial"  # intentionally naive / over-eager baseline
         answers[tid] = ans

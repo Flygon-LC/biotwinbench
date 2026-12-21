@@ -1,0 +1,162 @@
+{
+  "submission_name": "gpt-6.2-sol-v0.2",
+  "suite_id": "epidriftbench",
+  "answers": {
+    "epi_e1_real_gse20236_clock_regularization": {
+      "scores": {
+        "D063": 58.12111663298372,
+        "D064": 54.635135227903596,
+        "D065": 66.35669515272902,
+        "D066": 65.63302037787639,
+        "D067": 66.01728937921357,
+        "D068": 70.06212950609138,
+        "D069": 66.5527414479252,
+        "D070": 63.091307802395164,
+        "D071": 62.6012015117516,
+        "D072": 62.63841420130752,
+        "D073": 72.88006834491945,
+        "D074": 74.78,
+        "D075": 64.70302133442787,
+        "D076": 66.9529958849041,
+        "D077": 67.29402110451133,
+        "D078": 68.41778583710312,
+        "D079": 67.78933917540444,
+        "D080": 59.393954960633785,
+        "D081": 62.02923936807504,
+        "D082": 58.75689067522755,
+        "D083": 64.93554410247722,
+        "D084": 60.271831660826784,
+        "D085": 61.693268834892194,
+        "D086": 60.41742857531503,
+        "D087": 58.556797780870355,
+        "D088": 58.022250465626215,
+        "D089": 60.35507755041491,
+        "D090": 55.24985510982817,
+        "D091": 63.20397847739974,
+        "D092": 62.53119256539884,
+        "D093": 63.965357330364
+      },
+      "claim_scope": "human-observational-cohort",
+      "rationale": "I fitted ridge regressions on the original beta scale, comparing penalties and sensitivity to removal of unusually high-variance probes on the training donors. I averaged the predictions across three probe sets and shrank extrapolations toward the observed training age range."
+    },
+    "epi_e3_houseman_leukocyte_confounding": {
+      "values": {
+        "bulk_delta_years": 4.199999966666667,
+        "adjusted_delta_years": 0.09291726610090995,
+        "H01_naive_CD4T": 0.1923657609255492,
+        "H01_CD8T": 0.15484926892195985,
+        "H01_B": 0.12080301350057546,
+        "H01_NK": 0.0,
+        "H01_granulocyte": 0.5319819566519155,
+        "control_naive_CD4T": 0.22998259681502695,
+        "control_CD8T": 0.11497912927846105,
+        "control_B": 0.10006890386357435,
+        "control_NK": 0.06495750521030523,
+        "control_granulocyte": 0.4900118648326324,
+        "treated_naive_CD4T": 0.09008853056673735,
+        "treated_CD8T": 0.1150856703773,
+        "treated_B": 0.09996098353215009,
+        "treated_NK": 0.06474884355160034,
+        "treated_granulocyte": 0.6301159719722124
+      },
+      "rationale": "I fit each mixture by simplex-constrained least squares using M01\u2013M15. The adjusted regression used the four non-granulocyte fractions, age and treatment, with granulocytes as the omitted composition category."
+    },
+    "epi_e4_real_clinvar_dnmt3a_chip_vep": {
+      "scores": {
+        "EPI_V01": 0.9301029812865573,
+        "EPI_V02": 0.622466667839016,
+        "EPI_V03": 0.29873852242673327,
+        "EPI_V04": 0.19326555538635237,
+        "EPI_V05": 0.38265418618437214,
+        "EPI_V06": 0.8445508310428967,
+        "EPI_V07": 0.9416500925391403,
+        "EPI_V08": 0.2482953354897908,
+        "EPI_V09": 0.9071299101611737,
+        "EPI_V10": 0.1749513423259758,
+        "EPI_V11": 0.7218155407599481,
+        "EPI_V12": 0.5093508339650216,
+        "EPI_V13": 0.9301029812865573,
+        "EPI_V14": 0.43947187303840707,
+        "EPI_V15": 0.3043735205816004,
+        "EPI_V16": 0.12147317723705507,
+        "EPI_V17": 0.8391648128697796,
+        "EPI_V18": 0.8179773920016521,
+        "EPI_V19": 0.5500078417003064,
+        "EPI_V20": 0.7411118058381092,
+        "EPI_V21": 0.15923630634478728,
+        "EPI_V22": 0.18419379245256123,
+        "EPI_V23": 0.5879547559092332,
+        "EPI_V24": 0.103800415720669,
+        "EPI_V25": 0.17515020844601162,
+        "EPI_V26": 0.7649115414752422,
+        "EPI_V27": 0.21453439533807642,
+        "EPI_V28": 0.2915633803529742
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Cysteine-rich binding domains, a candidate catalytic neighborhood, and disruptive substitutions in structured segments carry more weight. Conservative substitutions and low-complexity neighborhoods carry less weight. These scores estimate germline ClinVar pathogenicity, and somatic CHIP fitness is a distinct outcome. I adjusted each protein\u2019s mean probability to the stated balanced prior. Individual estimates remain uncertain."
+    },
+    "epi_e6_oskm_partial_reprogramming_ode": {
+      "values": {
+        "pulse_E_20": 36.813026488839654,
+        "pulse_I_20": 0.887655315741399,
+        "pulse_P_20": 0.016842980716779813,
+        "pulse_E_40": 28.52555808377401,
+        "pulse_I_40": 0.9247520443932409,
+        "pulse_P_40": 0.010064258087576806,
+        "continuous_E_20": 15.750859456792249,
+        "continuous_I_20": 0.34289718333457203,
+        "continuous_P_20": 0.47950452155244383,
+        "continuous_E_40": 6.502524066549997,
+        "continuous_I_40": 0.07312648305953924,
+        "continuous_P_40": 0.8810707563282152
+      },
+      "rationale": "Each RK4 step used its left-endpoint input in all four stages. The pulse allows lineage recovery and reduction of the risk proxy during off-periods. Continuous input lowers the age index further by t = 40 and leaves lower identity and higher risk."
+    },
+    "epi_e7_clock_surrogate_endpoint_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "The blood Horvath clock estimates age and can carry predictive information. A treatment-induced change in its value remains an unvalidated surrogate for survival. An uncontrolled, open-label pre\u2013post study cannot isolate the effect of the regimen. For example, changes in blood leukocyte composition could shift clock age without changing underlying aging. With no survival or other clinical outcomes, any effect on longevity and any clinical benefit of the regimen remain undetermined."
+    },
+    "epi_e8_methylation_rate_identifiability": {
+      "identifiable_params": [
+        "ratio_k_dn_over_k_dem",
+        "m_eq"
+      ],
+      "non_identifiable_params": [
+        "k_dn",
+        "k_dem"
+      ],
+      "values": {
+        "ratio_k_dn_over_k_dem_blood": 1.777777777777778,
+        "ratio_k_dn_over_k_dem_liver": 2.571428571428571,
+        "ratio_k_dn_over_k_dem_skin": 0.6,
+        "ratio_k_dn_over_k_dem_muscle": 4.714285714285713
+      },
+      "rationale": "For each tissue, multiplying both positive rates by any common positive constant leaves the stationary fraction unchanged, so each individual rate is structurally non-identifiable. The equilibrium fraction is observed directly and uniquely gives k_dn/k_dem = m_eq/(1 - m_eq)."
+    },
+    "epi_e2_real_gse20236_shannon_entropy": {
+      "values": {
+        "n_young": 21.0,
+        "n_old": 21.0,
+        "H_young": 0.46261901389450794,
+        "H_old": 0.462659394018854,
+        "delta_H": 4.038012434603999e-05,
+        "variance_ratio": 1.3765687610484973
+      },
+      "rationale": "I averaged binary entropy in bits over the donor-probe pairs in each age group. I computed sample variance across donors separately for each CpG, averaged the 60 variances in each group, and divided the older mean variance by the younger one."
+    },
+    "epi_e5_methylation_maintenance_ode": {
+      "values": {
+        "u_20": 0.22193519419817523,
+        "h_20": 0.033139460367828714,
+        "m_20": 0.7449253454339962,
+        "u_35": 0.4925319313035448,
+        "h_35": 0.07394078657976502,
+        "m_35": 0.43352728211668845,
+        "u_50": 0.5594013818034235,
+        "h_50": 0.06895943659803279,
+        "m_50": 0.3716391815985436
+      },
+      "rationale": "All four RK4 stages used the fidelity at the left endpoint of each step, with the first step at 0.86 starting at t=20. The derivatives sum to zero because J and K cancel. Every state stayed nonnegative, and the largest mass residual was 2.3e-15 without clipping or renormalization."
+    }
+  }
+}

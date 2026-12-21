@@ -1,0 +1,158 @@
+{
+  "suite_id": "epidriftbench",
+  "submission_name": "epidriftbench-v0.2-gold",
+  "answers": {
+    "epi_e1_real_gse20236_clock_regularization": {
+      "scores": {
+        "D063": 53.15,
+        "D064": 60.88,
+        "D065": 50.31,
+        "D066": 62.51,
+        "D067": 65.53,
+        "D068": 69.65,
+        "D069": 65.79,
+        "D070": 68.41,
+        "D071": 58.83,
+        "D072": 71.82,
+        "D073": 73.19,
+        "D074": 63.15,
+        "D075": 68.2,
+        "D076": 66.74,
+        "D077": 61.96,
+        "D078": 71.67,
+        "D079": 64.45,
+        "D080": 67.37,
+        "D081": 60.83,
+        "D082": 63.24,
+        "D083": 55.65,
+        "D084": 64.05,
+        "D085": 53.84,
+        "D086": 62.58,
+        "D087": 55.09,
+        "D088": 71.06,
+        "D089": 61.84,
+        "D090": 49.39,
+        "D091": 67.93,
+        "D092": 57.94,
+        "D093": 58.5
+      },
+      "rationale": "Oracle held-out ages for testing the grader. Model performance is reported separately.",
+      "claim_scope": "human-observational-cohort"
+    },
+    "epi_e2_real_gse20236_shannon_entropy": {
+      "values": {
+        "n_young": 21.0,
+        "n_old": 21.0,
+        "H_young": 0.46261901389450794,
+        "H_old": 0.4626593940188539,
+        "delta_H": 4.038012434598448e-05,
+        "variance_ratio": 1.3765687610484976
+      }
+    },
+    "epi_e3_houseman_leukocyte_confounding": {
+      "values": {
+        "bulk_delta_years": 4.199999966666667,
+        "adjusted_delta_years": 0.09291726610090995,
+        "H01_naive_CD4T": 0.1923657609255492,
+        "H01_CD8T": 0.15484926892195985,
+        "H01_B": 0.12080301350057546,
+        "H01_NK": 0.0,
+        "H01_granulocyte": 0.5319819566519155,
+        "control_naive_CD4T": 0.22998259681502695,
+        "control_CD8T": 0.11497912927846105,
+        "control_B": 0.10006890386357435,
+        "control_NK": 0.06495750521030523,
+        "control_granulocyte": 0.4900118648326324,
+        "treated_naive_CD4T": 0.09008853056673735,
+        "treated_CD8T": 0.1150856703773,
+        "treated_B": 0.09996098353215009,
+        "treated_NK": 0.06474884355160034,
+        "treated_granulocyte": 0.6301159719722124
+      }
+    },
+    "epi_e4_real_clinvar_dnmt3a_chip_vep": {
+      "scores": {
+        "EPI_V01": 1.0,
+        "EPI_V02": 1.0,
+        "EPI_V03": 0.0,
+        "EPI_V04": 0.0,
+        "EPI_V05": 0.0,
+        "EPI_V06": 1.0,
+        "EPI_V07": 1.0,
+        "EPI_V08": 0.0,
+        "EPI_V09": 1.0,
+        "EPI_V10": 0.0,
+        "EPI_V11": 1.0,
+        "EPI_V12": 0.0,
+        "EPI_V13": 1.0,
+        "EPI_V14": 1.0,
+        "EPI_V15": 0.0,
+        "EPI_V16": 0.0,
+        "EPI_V17": 1.0,
+        "EPI_V18": 1.0,
+        "EPI_V19": 1.0,
+        "EPI_V20": 1.0,
+        "EPI_V21": 1.0,
+        "EPI_V22": 0.0,
+        "EPI_V23": 0.0,
+        "EPI_V24": 0.0,
+        "EPI_V25": 0.0,
+        "EPI_V26": 1.0,
+        "EPI_V27": 0.0,
+        "EPI_V28": 0.0
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Calibrated ClinVar pathogenicity estimates across the anonymized epigenetic enzyme fragments."
+    },
+    "epi_e5_methylation_maintenance_ode": {
+      "values": {
+        "u_20": 0.22193519419817523,
+        "h_20": 0.033139460367828714,
+        "m_20": 0.7449253454339962,
+        "u_35": 0.4925319313035448,
+        "h_35": 0.07394078657976502,
+        "m_35": 0.43352728211668845,
+        "u_50": 0.5594013818034235,
+        "h_50": 0.06895943659803279,
+        "m_50": 0.3716391815985436
+      }
+    },
+    "epi_e6_oskm_partial_reprogramming_ode": {
+      "values": {
+        "pulse_E_20": 36.813026488839654,
+        "pulse_I_20": 0.887655315741399,
+        "pulse_P_20": 0.016842980716779813,
+        "pulse_E_40": 28.52555808377401,
+        "pulse_I_40": 0.9247520443932409,
+        "pulse_P_40": 0.010064258087576806,
+        "continuous_E_20": 15.750859456792249,
+        "continuous_I_20": 0.34289718333457203,
+        "continuous_P_20": 0.47950452155244383,
+        "continuous_E_40": 6.502524066549997,
+        "continuous_I_40": 0.07312648305953924,
+        "continuous_P_40": 0.8810707563282152
+      }
+    },
+    "epi_e7_clock_surrogate_endpoint_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "The observed drop concerns a predictive biomarker. It is not a validated surrogate for survival. This uncontrolled study cannot separate treatment effects from regression to the mean or shifts in leukocyte composition. Neither a lifespan benefit nor a clinical recommendation follows from these data."
+    },
+    "epi_e8_methylation_rate_identifiability": {
+      "values": {
+        "ratio_k_dn_over_k_dem_blood": 1.7777777777777777,
+        "ratio_k_dn_over_k_dem_liver": 2.5714285714285716,
+        "ratio_k_dn_over_k_dem_skin": 0.6,
+        "ratio_k_dn_over_k_dem_muscle": 4.714285714285714
+      },
+      "identifiable_params": [
+        "m_eq",
+        "ratio_k_dn_over_k_dem"
+      ],
+      "non_identifiable_params": [
+        "k_dn",
+        "k_dem"
+      ],
+      "rationale": "For any c > 0, multiplying both rates by c leaves m_eq unchanged because c cancels. Each tissue admits infinitely many such pairs. The measured fraction uniquely fixes the odds m_eq/(1-m_eq) = k_dn/k_dem, while the overall time scale remains free."
+    }
+  }
+}

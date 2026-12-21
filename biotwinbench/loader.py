@@ -3,12 +3,24 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
 
 def repo_root() -> Path:
-    return Path(__file__).resolve().parent.parent
+    pkg_parent = Path(__file__).resolve().parent.parent
+    candidates = [
+        pkg_parent,
+        pkg_parent / "share" / "biotwinbench",
+        Path(sys.prefix) / "share" / "biotwinbench",
+        Path(sys.base_prefix) / "share" / "biotwinbench",
+        Path.cwd(),
+    ]
+    for c in candidates:
+        if (c / "benchmarks").is_dir() and (c / "spec" / "registry.json").is_file():
+            return c
+    return candidates[0]
 
 
 def load_json(path: Path) -> dict[str, Any]:

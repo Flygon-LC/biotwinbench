@@ -1,0 +1,57 @@
+{
+  "budget_usd": 25000,
+  "n_replicates": 15,
+  "theories": [
+    "T1_linear_end_rep",
+    "T2_heavy_tail_ros",
+    "T3_cst_pola_fillin",
+    "T4_tert_mito_shuttle"
+  ],
+  "metric": {
+    "name": "summed_symmetric_gaussian_kl",
+    "definition": "Estimate each theory/readout Gaussian from the n=15 pilot replicates: sample mean and unbiased sample standard deviation with divisor n-1. For two theories A and B on one Gaussian readout with means mA,mB and sds sA,sB, the symmetric KL is 0.5*(KL(A||B)+KL(B||A)) where KL(N(m1,s1^2)||N(m2,s2^2)) = ln(s2/s1) + (s1^2+(m1-m2)^2)/(2*s2^2) - 1/2. An experiment's pairwise separation is the sum of this quantity over its readouts. A bundle's pairwise separation is the sum over its experiments. The bundle score is the minimum pairwise separation across all six theory pairs."
+  },
+  "experiments": {
+    "E1_ros_pulse_shortest_end": {
+      "cost_usd": 8000,
+      "readouts": [
+        "p05_kb",
+        "oxo_breaks"
+      ]
+    },
+    "E2_cst_pola_overhang_panel": {
+      "cost_usd": 9000,
+      "readouts": [
+        "G_overhang_nt",
+        "pATR_foci"
+      ]
+    },
+    "E3_src_inhibitor_moderate_stress": {
+      "cost_usd": 12000,
+      "readouts": [
+        "shortest_retention_delta",
+        "mtros"
+      ]
+    },
+    "E4_src_inhibitor_high_stress": {
+      "cost_usd": 14000,
+      "readouts": [
+        "shortest_retention_delta",
+        "mitosox_rfu"
+      ]
+    },
+    "E5_acute_shock_clamped_vs_control": {
+      "cost_usd": 16000,
+      "readouts": [
+        "clamped_survival",
+        "control_survival"
+      ]
+    },
+    "E6_mean_ltl_only_followup": {
+      "cost_usd": 20000,
+      "readouts": [
+        "bulk_mean_kb"
+      ]
+    }
+  }
+}

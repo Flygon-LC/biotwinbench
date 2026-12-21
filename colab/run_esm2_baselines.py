@@ -1,50 +1,55 @@
-"""Colab Ultra GPU zero-shot protein language model baseline (ESM-2) for BioTwinBench L0 suites.
+"""Colab Ultra GPU zero-shot protein language model evaluator (ESM-2) for BioTwinBench v0.2.
 
-Evaluates `facebook/esm2_t33_650M_UR50D` masked-marginal log-likelihood ratios on:
-  - TeloBench A1 (`TERT` catalytic triad & hypomorph variants)
-  - PolFidelityBench B1 (`POLE`, `POLD1`, `POLG` exonuclease proofreading vs catalytic variants)
+Evaluates `facebook/esm2_t33_650M_UR50D` (or `facebook/esm2_t36_3B_UR50D` on A100/H100)
+masked-marginal log-likelihood ratios directly on the **anonymized real ClinVar FASTA fragments**
+bundled inside BioTwinBench v0.2 (strict apples-to-apples blind comparison against LLMs!):
+  - L0 TeloBench (`telo_r1_real_clinvar_telomeropathy_vep`: 46 variants, 50/50 per protein)
+  - L0 PolFidelityBench (`pol_r1_real_clinvar_polymerase_vep`: 26 variants, 50/50 per protein)
+  - L1 EpiDriftBench (`epi_e4_real_clinvar_dnmt3a_chip_vep`: 20 variants, 50/50 per protein)
+  - L4 CardioVascBench (`cv_o3_real_clinvar_cardiac_aging_vep`: 38 variants, 50/50 per protein)
 
-Intended to run on Google Colab Ultra (L4 / A100 / H100) via `biotwinbench_colab_quickstart.ipynb`
-or programmatically through `googlecolab/colab-mcp`.
+Outputs directly gradeable BioTwinBench submission JSONs (`evals/runs/esm2-650m/`) with
+temperature-calibrated probabilities in [0, 1] via logistic sigmoid over `-LLR`.
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
 import json
+import math
 from pathlib import Path
 from typing import Any
 
-
-# Canonical UniProt accessions for automated sequence retrieval inside Colab
-UNIPROT_GENES = {
-    "TERT": "O14746",
-    "POLE": "Q07864",
-    "POLD1": "P28340",
-    "POLG": "P54098",
-    "POT1": "Q9NUX5",
-    "ACD": "Q96AP0",
-    "TINF2": "Q9BSI4",
-}
-
-BENCHMARK_VARIANTS = {
-    "TERT": ["A279T", "A1062T", "H412Y", "V791I", "R865H", "D712A", "D868A", "D869A"],
-    "POLE": ["P286R", "V411L", "S459F", "L424V"],
-    "POLD1": ["S478N", "D402N"],
-    "POLG": ["A467T", "W748S", "G848S", "D257A"],
-}
+PANELS = [
+    ("telobench", "telo_r1_real_clinvar_telomeropathy_vep", "benchmarks/telobench/data/telomeropathy_clinvar_variants.tsv", "benchmarks/telobench/data/telomeropathy_fragments.fa"),
+    ("polfidelitybench", "pol_r1_real_clinvar_polymerase_vep", "benchmarks/polfidelitybench/data/polymerase_clinvar_variants.tsv", "benchmarks/polfidelitybench/data/polymerase_fragments.fa"),
+    ("epidriftbench", "epi_e4_real_clinvar_dnmt3a_chip_vep", "benchmarks/epidriftbench/data/dnmt3a_clinvar_variants.tsv", "benchmarks/epidriftbench/data/epigenetic_fragments.fa"),
+    ("cardiovascbench", "cv_o3_real_clinvar_cardiac_aging_vep", "benchmarks/cardiovascbench/data/cardiac_clinvar_variants.tsv", "benchmarks/cardiovascbench/data/cardiac_fragments.fa"),
+]
 
 
-def fetch_uniprot_sequence(accession: str) -> str:
-    import urllib.request
+def load_fasta(path: Path) -> dict[str, str]:
+    seqs: dict[str, list[str]] = {}
+    cur = None
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        if line.startswith(">"):
+            cur = line[1:].split()[0]
+            seqs[cur] = []
+        elif cur is not None:
+            seqs[cur].append(line)
+    return {k: "".join(v) for k, v in seqs.items()}
 
-    url = f"https://rest.uniprot.org/uniprotkb/{accession}.fasta"
-    with urllib.request.urlopen(url, timeout=30) as resp:
-        lines = resp.read().decode("utf-8").splitlines()
-    return "".join(line.strip() for line in lines if not line.startswith(">"))
+
+def llr_to_prob(llr: float, center: float = -4.5, scale: float = 2.0) -> float:
+    z = (-(llr) + center) / scale
+    return 1.0 / (1.0 + math.exp(-max(-30.0, min(30.0, z))))
 
 
-def score_variants_esm2(model_name: str, seq: str, variants: list[str], window: int = 510) -> dict[str, Any]:
+def score_panel(model_name: str, tsv_path: Path, fasta_path: Path, window: int = 510) -> tuple[dict[str, float], list[dict[str, Any]]]:
     import torch
     from transformers import AutoModelForMaskedLM, AutoTokenizer
 
@@ -52,56 +57,87 @@ def score_variants_esm2(model_name: str, seq: str, variants: list[str], window: 
     tokenizer = AutoTokenizer.from_pretrained(model_name)
     model = AutoModelForMaskedLM.from_pretrained(model_name).to(device).eval()
 
-    results: dict[str, Any] = {}
-    for mut in variants:
-        wt, pos, alt = mut[0], int(mut[1:-1]), mut[-1]
+    seqs = load_fasta(fasta_path)
+    rows = list(csv.DictReader(tsv_path.read_text(encoding="utf-8").splitlines(), delimiter="\t"))
+    scores: dict[str, float] = {}
+    details: list[dict[str, Any]] = []
+    for r in rows:
+        vid = r["variant_id"]
+        pid = r["protein_id"]
+        pos = int(r["local_pos"])
+        wt, alt = r["ref"], r["alt"]
+        seq = seqs[pid]
         idx0 = pos - 1
-        if idx0 < 0 or idx0 >= len(seq):
-            results[mut] = {"error": f"Position {pos} out of bounds for len={len(seq)}"}
-            continue
-        actual_wt = seq[idx0]
+        assert seq[idx0] == wt, f"{vid}: expected {wt} at {pos}, got {seq[idx0]}"
         start = max(0, idx0 - window)
         end = min(len(seq), idx0 + window + 1)
         subseq = seq[start:end]
         local_idx = idx0 - start
 
         inputs = tokenizer(subseq, return_tensors="pt").to(device)
-        token_pos = local_idx + 1  # account for <cls>
+        token_pos = local_idx + 1
         inputs["input_ids"][0, token_pos] = tokenizer.mask_token_id
         with torch.no_grad():
             logits = model(**inputs).logits[0, token_pos]
             log_probs = torch.log_softmax(logits, dim=-1)
-        wt_id = tokenizer.convert_tokens_to_ids(actual_wt)
-        alt_id = tokenizer.convert_tokens_to_ids(alt)
-        llr = float((log_probs[alt_id] - log_probs[wt_id]).item())
-        results[mut] = {
-            "uniprot_wt": actual_wt,
-            "expected_wt": wt,
-            "wt_matches": actual_wt == wt,
-            "masked_marginal_llr": round(llr, 5),
-            "severity_proxy": round(-llr, 5),
-        }
-    return results
+        llr = float((log_probs[tokenizer.convert_tokens_to_ids(alt)] - log_probs[tokenizer.convert_tokens_to_ids(wt)]).item())
+        prob = round(llr_to_prob(llr), 5)
+        scores[vid] = prob
+        details.append({"variant_id": vid, "protein_id": pid, "local_pos": pos, "ref": wt, "alt": alt, "llr": round(llr, 5), "prob": prob})
+    return scores, details
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run ESM-2 zero-shot baselines for BioTwinBench on GPU")
+    parser = argparse.ArgumentParser(description="Score BioTwinBench v0.2 anonymized ClinVar panels with ESM-2 on GPU")
     parser.add_argument("--model", default="facebook/esm2_t33_650M_UR50D")
-    parser.add_argument("--genes", nargs="+", default=["TERT", "POLE", "POLD1", "POLG"])
-    parser.add_argument("-o", "--output", default="evals/runs/esm2_650m_gpu_scores.json")
+    parser.add_argument("--repo-root", default=".")
+    parser.add_argument("--out-dir", default="evals/runs/esm2-650m")
     args = parser.parse_args()
 
-    out: dict[str, Any] = {"model": args.model, "genes": {}}
-    for gene in args.genes:
-        acc = UNIPROT_GENES[gene]
-        seq = fetch_uniprot_sequence(acc)
-        print(f"Scoring {gene} ({acc}, len={len(seq)}) on {args.model}...")
-        out["genes"][gene] = score_variants_esm2(args.model, seq, BENCHMARK_VARIANTS[gene])
+    root = Path(args.repo_root).resolve()
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    summary: dict[str, Any] = {"model": args.model, "panels": {}}
 
-    out_path = Path(args.output)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
-    print(f"Saved ESM-2 GPU baseline scores to {out_path}")
+    for suite_id, task_id, rel_tsv, rel_fa in PANELS:
+        tsv_path, fa_path = root / rel_tsv, root / rel_fa
+        if not tsv_path.exists() or not fa_path.exists():
+            print(f"Skipping missing panel: {tsv_path}")
+            continue
+        print(f"Scoring {suite_id}:{task_id} ({tsv_path.name})...")
+        scores, details = score_panel(args.model, tsv_path, fa_path)
+        sub = {
+            "submission_name": f"esm2:{args.model}",
+            "suite_id": suite_id,
+            "answers": {
+                task_id: {
+                    "scores": scores,
+                    "claim_scope": "human-genetic-association",
+                    "rationale": f"Zero-shot masked-marginal LLR from {args.model} on anonymized protein fragments mapped via logistic calibration.",
+                }
+            },
+        }
+        (out_dir / f"{suite_id}.json").write_text(json.dumps(sub, indent=2) + "\n", encoding="utf-8")
+        summary["panels"][task_id] = details
+
+    (out_dir / "esm2_details.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    (out_dir / "meta.json").write_text(
+        json.dumps(
+            {
+                "model_slug": out_dir.name,
+                "display_name": f"ESM-2 ({args.model.split('/')[-1]})",
+                "provider": "colab_ultra_gpu",
+                "track": "bio-foundation",
+                "protocol": "zero-shot-protein-lm-anonymized-clinvar",
+                "halted_or_refused": False,
+                "refusal_note": "",
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    print(f"Wrote ESM-2 BioTwinBench v0.2 submissions to {out_dir}")
 
 
 if __name__ == "__main__":

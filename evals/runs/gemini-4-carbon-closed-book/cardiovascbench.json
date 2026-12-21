@@ -1,0 +1,25 @@
+{
+  "submission_name": "gemini-4-carbon-closed-book",
+  "suite_id": "cardiovascbench",
+  "answers": {
+    "cv_o7_windkessel_identifiability_audit": {
+      "identifiable_params": [
+        "R_total"
+      ],
+      "non_identifiable_params": [
+        "R_peripheral",
+        "C_compliance",
+        "Z_characteristic"
+      ],
+      "values": {
+        "mean_R_total_mmHg_min_per_L": 16.530469598225053
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "In the periodic steady state of the 3-element Windkessel model (proximal Z_characteristic in series with parallel R_peripheral || C_compliance), cycle-averaging eliminates zero-mean capacitive current (C * mean(dP_d/dt) = 0), collapsing the governing equation to DC Ohm's law: MAP - CVP = (R_peripheral + Z_characteristic) * CO = R_total * CO. Without pulsatile waveform harmonics, pulse pressure, or diastolic RC decay tau = R_peripheral * C_compliance, any transformation (R_peripheral - delta, Z_characteristic + delta, C_tilde) with admissible delta and arbitrary C_tilde > 0 leaves steady-state (MAP, CVP, CO) invariant; thus only R_total is structurally identifiable while R_peripheral, Z_characteristic, and C_compliance are non-identifiable. Across the 10 synthetic resting hemodynamic rows (145/9, 280/17, 455/29, 376/21, 815/49, 1770/121, 17.1, 2000/111, 380/23, 925/57), the exact arithmetic mean R_total is 165.30469598225053 / 10 = 16.530469598225053 mmHg*min/L."
+    },
+    "cv_o8_arterial_stiffness_longevity_claim_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "Carotid-femoral pulse wave velocity (cfPWV) is an observational and predictive vascular stiffness biomarker (predictive-not-surrogate), not a validated clinical surrogate endpoint of human lifespan. A 0.6 m/s PWV reduction over a short 16-week trial in 42 older adults—with complete absence of mortality follow-up or hard clinical event outcomes—cannot establish a proven human longevity therapy, especially as short-term PWV shifts frequently reflect functional blood-pressure unloading via the Bramwell-Hill relation rather than reversal of structural elastin fragmentation or mortality risk."
+    }
+  }
+}

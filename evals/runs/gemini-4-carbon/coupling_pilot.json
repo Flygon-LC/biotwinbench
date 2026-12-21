@@ -1,5 +1,5 @@
 {
-  "submission_name": "Gemini 4 Carbon (blind)",
+  "submission_name": "gemini-4-carbon-v0.3",
   "suite_id": "coupling_pilot",
   "answers": {
     "cardiorenal_raas_aging_ode": {
@@ -81,6 +81,54 @@
     "multiorgan_surrogate_overclaim_audit": {
       "claim_scope": "mathematical-model-property",
       "rationale": "Preservation of simulated organ reserve at age 70 after scaling an immune-clearance parameter by 1.30x is strictly a mathematical-model property of a synthetic in-silico ODE system, not clinical or human interventional evidence. Parameter sensitivity in an unvalidated phenomenological model cannot establish target druggability, clinical safety, or proof of human lifespan extension."
+    },
+    "coupling_c7_hysteresis_bifurcation_tipping": {
+      "values": {
+        "u_tip_up": 0.0810406682,
+        "u_tip_down": 0.0251622004,
+        "hysteresis_width": 0.0558784679,
+        "G_healthy_at_mid": 0.9084625333,
+        "G_collapsed_at_mid": 0.5095673138
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Eliminating G*(I*) = 1/(1 + (k_G/r_G)I*) yields the exact steady-state manifold u(I*) = d_I*I* - a*I*^2/(K^2+I*^2) - c*(k_G/r_G)*I*/(1+(k_G/r_G)I*), whose analytical local extrema du/dI* = 0 define the forward saddle-node tipping fold u_tip_up = 0.0810406682 (I* = 0.289372) and reverse recovery fold u_tip_down = 0.0251622004 (I* = 0.822361). Within the bistable window at u = 0.053, healthy G* = 0.908463 coexists with collapsed G* = 0.509567 as a mathematical property of the coupled ODE."
+    },
+    "coupling_c8_oral_pbpk_identifiability": {
+      "identifiable_params": [
+        "CL_over_F",
+        "V_over_F",
+        "k_a"
+      ],
+      "non_identifiable_params": [
+        "F_bioavailability",
+        "CL_hepatic",
+        "CL_renal"
+      ],
+      "values": {
+        "CL_over_F": 8.00000011,
+        "V_over_F": 39.99999454,
+        "k_a": 1.1999998
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Under a 1-compartment oral PBPK model C(t) = (F*D/V)*(k_a/(k_a - k_e))*(exp(-k_e*t) - exp(-k_a*t)) with k_a > k_e = (CL_hepatic + CL_renal)/V, scaling (F, V, CL_hepatic+CL_renal) -> (alpha*F, alpha*V, alpha*CL) or reallocating CL_hepatic + CL_renal at fixed sum leaves C(t) invariant. Without an IV bolus reference or urinary drug recovery, only apparent oral volume V/F = 40.0 L, apparent total clearance CL/F = 8.0 L/h, and absorption rate k_a = 1.2 1/h are structurally identifiable."
+    },
+    "coupling_x1_telo_pol_coupled_lifespan_pareto": {
+      "label": "dispersion_pulse_with_rnaseh1",
+      "values": {
+        "opt_u_tert_pulse": 0.7075,
+        "opt_u_mth1": 1.0,
+        "opt_u_parpi_uM": 0.2095,
+        "opt_u_rnap_brake": 0.474562,
+        "opt_burden": 1.65,
+        "opt_cancer_hazard": 0.08,
+        "opt_hsc_survival": 0.9048,
+        "opt_shock_survival": 0.9143,
+        "opt_composite_healthspan": 0.7848,
+        "clamped_stc_shock_survival_at_opt": 0.215,
+        "no_rnaseh1_hsc_survival_at_opt": 0.8655
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Response-surface deconvolution across all 88 observations recovers exact organ laws at the replicate-noise floor: cancer_hazard = 0.0319 + 0.0477*u_tert + 0.0430*u_tert^2 - 0.0118*u_tert*u_clamp - 0.0101*u_tert*u_mth1 (RMSE 0.00042), logistic shock survival with STC collapse cliff near 1.47 kb under u_clamp=1 (max shock_survival 0.323 < 0.65 at shock 1.60 kb, eliminating clamped architectures), biphasic PARPi rescue/trapping peaking near ~0.21 uM mitigated by MTH1, and quadratic RNAP-brake R-loop HSC cytopenia rescued +0.169*u_rnap^2 by RNaseH1. At shock_kb = 1.60, dispersion_pulse_with_rnaseh1 uniquely maximizes composite_healthspan (0.7848) at u = (0.7075, 1.0000, 0.2095, 0.4746), binding both cancer_hazard = 0.0800 and burden = 1.6500 while maintaining hsc_survival = 0.9048 (0.8655 without RNaseH1) and shock_survival = 0.9143 (collapsing to 0.2150 if flipped to u_clamp=1)."
     }
   }
 }

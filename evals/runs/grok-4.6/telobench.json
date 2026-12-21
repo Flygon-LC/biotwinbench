@@ -1,5 +1,5 @@
 {
-  "submission_name": "Grok 4.6 (blind)",
+  "submission_name": "grok-4.6-v0.3",
   "suite_id": "telobench",
   "answers": {
     "telo_a1_tpp1_tel_patch_mechanism": {
@@ -130,6 +130,261 @@
     "telo_a4_leukocyte_tl_biomarker_audit": {
       "claim_scope": "predictive-not-surrogate",
       "rationale": "Shorter LTL associates with modestly higher all-cause and cardiovascular mortality in large observational cohorts, but Mendelian randomization and germline POT1 studies show that genetically longer telomeres raise risk of several cancers. LTL is therefore a predictive biomarker with mixed causal interpretation, not a validated surrogate endpoint for aging interventions: changing LTL has not been shown to confer the clinical benefit of changing lifespan or healthspan."
+    },
+    "telo_r1_real_clinvar_telomeropathy_vep": {
+      "scores": {
+        "TELO_V01": 0.6606971552317814,
+        "TELO_V02": 0.6870543857406354,
+        "TELO_V03": 0.11350218155221581,
+        "TELO_V04": 0.9327212088285555,
+        "TELO_V05": 0.13168122501984098,
+        "TELO_V06": 0.6601357158555338,
+        "TELO_V07": 0.6486766914642957,
+        "TELO_V08": 0.30045996975449724,
+        "TELO_V09": 0.8069781525358843,
+        "TELO_V10": 0.14004365987287076,
+        "TELO_V11": 0.8423518891092857,
+        "TELO_V12": 0.21659180423930463,
+        "TELO_V13": 0.11350218155221581,
+        "TELO_V14": 0.16405659275964515,
+        "TELO_V15": 0.2663018850085349,
+        "TELO_V16": 0.8536973189971081,
+        "TELO_V17": 0.3650921762479166,
+        "TELO_V18": 0.3907773359440652,
+        "TELO_V19": 0.8423518891092857,
+        "TELO_V20": 0.11350218155221581,
+        "TELO_V21": 0.12297382020967285,
+        "TELO_V22": 0.7619186776656732,
+        "TELO_V23": 0.8536973189971081,
+        "TELO_V24": 0.4458153531631573,
+        "TELO_V25": 0.3750880864451122,
+        "TELO_V26": 0.16405659275964515,
+        "TELO_V27": 0.5568984543216133,
+        "TELO_V28": 0.13168122501984098,
+        "TELO_V29": 0.6870543857406354,
+        "TELO_V30": 0.3750880864451122,
+        "TELO_V31": 0.21659180423930463,
+        "TELO_V32": 0.4992273015472948,
+        "TELO_V33": 0.6472886142135488,
+        "TELO_V34": 0.3650921762479166,
+        "TELO_V35": 0.8980388166638578,
+        "TELO_V36": 0.3650921762479166,
+        "TELO_V37": 0.12297382020967285,
+        "TELO_V38": 0.14343773296145285,
+        "TELO_V39": 0.48419122556021593,
+        "TELO_V40": 0.2452949561721598,
+        "TELO_V41": 0.563380100629953,
+        "TELO_V42": 0.5748207475381605,
+        "TELO_V43": 0.15041967524992209,
+        "TELO_V44": 0.3650921762479166,
+        "TELO_V45": 0.7761641851291742,
+        "TELO_V46": 0.8069781525358843
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Blind sequence-level pathogenicity scores from Grantham chemistry, charge and hydrophobicity swings, Cys-rich/OB/RT catalytic-window context, and start-codon risk on the three anonymized telomere-maintenance fragments. ClinVar labels were not used. Scores are germline-association style probabilities, not a clinical telomeropathy diagnosis."
+    },
+    "telo_r2_raw_nanopore_telomere_calling": {
+      "values": {
+        "sample_x_median_bp": 5313.5,
+        "sample_y_median_bp": 5088.5,
+        "sample_y_iqr_bp": 5372.5,
+        "sample_x_tvr_frac": 0.06647273346651188,
+        "sample_y_tvr_frac": 0.33964459126354646,
+        "sample_y_short_frac_lt2500": 0.25
+      },
+      "label": "sample_y_alt",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Oriented each noisy ONT-style read to the G-rich strand, found the subtelomere\u2013telomere junction as the first TTAGGG/TVR hexamer in the 140\u2013240 bp flank window that is followed by additional telomeric hexamers, and computed unweighted per-read tract lengths and observed TVR fractions directly on the uncorrected reads. Exclusive quartiles used Python statistics.quantiles(..., method='exclusive'). The ALT label is the sample with the higher mean observed TVR fraction. These reads are synthetic benchmark data, not clinical telomere diagnostics."
+    },
+    "telo_r3_real_anage_telomere_allometry": {
+      "values": {
+        "b_tsr_simple": -0.6710990133783696,
+        "b_tsr_adjusted": -0.5672996912511553,
+        "b_mass_adjusted": 0.0525086027768179,
+        "r2_mass_only": 0.5958900664928499,
+        "r2_joint": 0.8537476606122594,
+        "partial_r2_tsr_given_mass": 0.6380877398423244,
+        "loso_min_partial_r2": 0.4103632746308553
+      },
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "Log10 OLS on the 8 Whittemore\u2013AnAge species (Audouin's gull as Ichthyaetus audouinii). Simple slope is MLS~TSR; adjusted slopes come from the joint MLS~TSR+mass model. Partial R^2 of TSR given mass uses SSE reduction vs the mass-only model, and loso_min_partial_r2 is the minimum of that partial R^2 across leave-one-species-out refits. Cross-species allometry is not a human interventional claim."
+    },
+    "telo_x1_biogenesis_stoichiometry_epistasis": {
+      "label": "minus_alpha_caps_combo_rescue",
+      "values": {
+        "T01_combo_trap": 54.5,
+        "T01_synergy_ratio": 1.768,
+        "T02_combo_trap": 73.0,
+        "T02_synergy_ratio": 1.062,
+        "T03_combo_trap": 68.0,
+        "T03_synergy_ratio": 1.208,
+        "T04_combo_trap": 38.8,
+        "T04_synergy_ratio": 1.044
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Converted delta-Ct to relative RNA (2^-dCt). Training shows TRAP is a three-way stoichiometric min of full-length TERT, functional TERC (abundance x detailing), and Cajal/assembly capacity (foci). Combo observables follow ASO splicing plus PAPD5i TERC rescue. T02 is the ASO-nonresponder (TRAP 7.8->5.8) with ASO-resistant full-length ratio ~0.50, matching G05 minus-alpha sequestration; promoter-on PAPD5i already saturates TERC so combo only modestly exceeds PAPD5i (G02-like synergy ~1.06), i.e. minus_alpha_caps_combo_rescue. T01 has both minus-beta and high oligoA, so combo is super-additive (~1.77). T03 is promoter+PAPD5 with residual splice headroom. T04 low foci (~2.1) impose a DKC1/TCAB1 assembly ceiling like G06 (synergy ~1.04)."
+    },
+    "telo_x2_single_molecule_rap_8oxog_kinetics": {
+      "values": {
+        "ood_mean_repeats": 2.51,
+        "ood_p90_repeats": 7,
+        "ood_frac_stall_le3": 0.724
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Bare TERT is geometric RAP with p_cont~0.80; POT1-TPP1 raises p_cont~0.944 with n=25 pileup; CST leaves that RAP intact until a counting cutoff near 9-10 repeats (empirical POT1_TPP1_CST continuation). 8-oxo-dGTP on bare TERT drops p_cont to ~0.64 (per-repeat kill q~0.196 at 1x); full MTH1 cuts residual oxo to ~19% (q~0.037). OOD = POT1-TPP1+CST continuation multiplied by (1-q) at 2x oxo with partial (50%) MTH1 sanitization: q=0.233. Monte Carlo on the empirical CST gate yields mean 2.51, p90=7, P(n<=3)=0.724."
+    },
+    "telo_x3_92end_extreme_value_senescence_vs_mean_ltl": {
+      "values": {
+        "pd35_bulk_mean_kb": 7.76,
+        "pd35_p05_shortest_arm_kb": 2.23,
+        "pd35_m1_fraction": 0.151,
+        "pd35_mean_ltl_underestimation_ratio": 0.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Paired PD0->15 losses are ~0.044 kb/PD Gaussian core plus rare heavy-tailed sudden deletions. RTEL1_KD raises deletion rate (cell-min sd 0.46 vs WT 0.25); ROS_3x heavier jumps (max ~4.9 kb, PD15 M1=0.005). Combo RTEL1 + ROS 2x adds RTEL extras plus 2/3 of ROS extras. Bulk mean at PD35 is 9.35-0.684*(35/15)=7.76 kb. Cell-minima Gumbel (location linear in PD, scale ~sqrt(t) from PD15 combo mean_min~5.05, sd~0.62) gives p05=2.23 kb and M1 P(min<3)=0.15. No cell has mean LTL<3 kb while 15% are M1, so the underestimation ratio is 0."
+    },
+    "telo_x4_synchronized_tissue_collapse_novel_theory": {
+      "label": "Clamped_ShortestEnd_TERT",
+      "values": {
+        "deltaL_cliff_kb": 1.66,
+        "clamped_survival_115": 1.0,
+        "clamped_survival_145": 1.0,
+        "clamped_survival_180": 0.0,
+        "clamped_healthy_years_115": 36.03,
+        "clamped_healthy_years_145": 36.04,
+        "clamped_healthy_years_180": 0.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Only Clamped_ShortestEnd_TERT collapses length_dispersion to ~0.07 kb and then dies as a step (survival 1.0 through shock 1.60, 0.0 at 2.00). With near-zero dispersion, tissue M1 is a cliff when the common length crosses 3 kb. Linear mean vs shock is 4.878-1.030*s; P(min of many ends<3)=0.5 at mean~3.165, i.e. deltaL_cliff=1.66 kb. Held-out 1.15 and 1.45 remain above the cliff (survival 1, healthy years ~36); 1.80 is past the cliff (survival 0, healthy years 0)."
+    },
+    "telo_x5_nucleo_mitochondrial_tert_shuttle_bifurcation": {
+      "label": "src_inhibition_sign_flip",
+      "values": {
+        "S_flip": 2.12,
+        "veh_stela_225": 4.96,
+        "srci_stela_225": 5.22,
+        "srci_mitosox_225": 198.5,
+        "srci_mitoq_stela_225": 5.62,
+        "srci_nuc_cyto_225": 32.58
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Vehicle nuc/cyto falls as a power of stress (TERT export), mitosox is U-shaped (mito TERT scavenges ROS then is overwhelmed), and shortest ends slowly erode. Src inhibition clamps nuc/cyto~32.6 (nuclear retention) while mitosox rises linearly (20.1+79.3*S, r2=0.998) and STELA is worse at all training S. The srci-veh STELA gap shrinks from -0.96 at S=1.45 to -0.46 at S=1.75 as vehicle nuclei empty; linear tail extrapolation crosses zero at S_flip~2.12 (quadratic-on-delta root 2.26). At S=2.25 vehicle STELA continues falling (~4.96) while srci is slightly longer (~5.22): src_inhibition_sign_flip. Src+MitoQ halves ROS (~0.54x) and restores ~0.4-0.66 kb of STELA; extrapolated srci_mitoq_stela_225~5.62. srci nuc/cyto remains ~32.58."
+    },
+    "telo_x6_cst_pola_cstrand_fillin_deceptive_senescence": {
+      "label": "tert_oe_aggravates_cst_atr",
+      "values": {
+        "mech_P01": 5,
+        "mech_P02": 1,
+        "mech_P03": 2,
+        "mech_P04": 3,
+        "mech_P05": 4,
+        "mech_P06": 5,
+        "mech_P07": 3,
+        "mech_P08": 1,
+        "mech_P09": 3,
+        "mech_P10": 2,
+        "mech_P11": 4,
+        "mech_P12": 5,
+        "mech_P13": 5,
+        "mech_P14": 1,
+        "mech_P15": 2,
+        "mech_P16": 3,
+        "delta_pATR_TERT_OE_vs_CST": 9.951,
+        "delta_G_overhang_TERT_OE_vs_CST": 244.334,
+        "delta_pATR_CST_vs_rescue": 14.05,
+        "delta_G_overhang_CST_vs_rescue": 297.266
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Five-way assay clustering: healthy (long STELA, low pATM/pATR, OH~70, C-circles~0.4, high EdU); short_end_ATM (STELA<~5, pATM~21-24, senescence); trf2_deprotection_ATM (long ends, high pATM, modest OH, low pATR); cst_pola_overhang_ATR (long G-strand, OH 390-640, pATR 15-26, low pATM \u2014 the deceptive state); alt_bir_escape (C-circles~12). P07 is TERT-OE on the P04 fill-in-impaired background (TRF 12.2, OH 638, pATR 25.7) and increases both pATR (+9.951) and overhang (+244.3) vs P04, so tert_oe_aggravates_cst_atr. P12 is CST/PolA rescue (OH 96.5, pATR 1.68). P13 TERT-OE healthy; P15 TERT-OE+TRF2; P16 TERT-OE+CST."
+    },
+    "telo_x7_m2_crisis_bfb_alt_escape_competition": {
+      "label": "alt_switch_under_terti",
+      "values": {
+        "H1_ATRX_TERTi_P_death": 0.3146,
+        "H1_ATRX_TERTi_P_tert_escape": 0.0271,
+        "H1_ATRX_TERTi_P_alt_escape": 0.6583,
+        "H2_ATRX_POLD3KD_P_death": 0.795833,
+        "H2_ATRX_POLD3KD_P_tert_escape": 0.145833,
+        "H2_ATRX_POLD3KD_P_alt_escape": 0.058334,
+        "H3_promoter_TERTi_P_death": 0.8479,
+        "H3_promoter_TERTi_P_tert_escape": 0.1021,
+        "H3_promoter_TERTi_P_alt_escape": 0.05,
+        "H4_ATRX_RAD52_POLD3_P_death": 0.35,
+        "H4_ATRX_RAD52_POLD3_P_tert_escape": 0.0521,
+        "H4_ATRX_RAD52_POLD3_P_alt_escape": 0.5979
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Competing-risk clone fates: TERT promoter drives tert_escape (B2 0.56); ATRX loss drives ALT (B3 0.50) and needs POLD3 (B7 POLD3-KD ALT collapses to 0.058); POLD3/RAD52 gain boosts ALT (B4 0.60). TERTi vs ATRX-null (B6 vs B3) raises ALT 0.502->0.658 while tert_escape 0.077->0.027, so alt_switch_under_terti not terti_blocks_all_escape. Held-out H1/H2/H3/H4 match training backgrounds B6/B7/B5/B4; probabilities are those empirical partitions of 1."
+    },
+    "telo_x8_discriminating_experiment_design_telomere_theories": {
+      "label": "E2_cst_pola_overhang_panel+E4_src_inhibitor_high_stress",
+      "values": {
+        "min_pairwise_separation": 31.19,
+        "bundle_cost_usd": 23000,
+        "t4_moderate_stress_retention_delta": -0.6175,
+        "t4_high_stress_retention_delta": 0.2836,
+        "n_feasible_bundles": 7
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Sample mean and unbiased sd (n-1) on n=15 replicates per experiment/theory/readout. Symmetric Gaussian KL summed over an experiment's readouts, then over the two experiments; bundle score = min over the six theory pairs. Seven two-experiment bundles cost <=25000. Unique maximizer of worst-case separation is E2+E4 (JSON order) at 23000 USD with min pairwise KL 31.19. T4 shortest_retention_delta sample means: E3 moderate -0.6175, E4 high +0.2836 (the shuttle sign flip)."
+    },
+    "telo_x9_real_7bg9_cryoem_3d_catalytic_geometry": {
+      "label": "CH_1|CH_2|CH_3",
+      "values": {
+        "protein_chain_code": 1,
+        "rna_chain_code": 2,
+        "dna_chain_code": 3,
+        "dist_motifC_OD1_centroid_dna_A": 3.022,
+        "dist_triad_OD1_centroid_dna_A": 3.793,
+        "dist_D868_OD1_dna_A": 4.65,
+        "n_protein_rna_contacts": 51,
+        "n_protein_dna_contacts": 9,
+        "Q12_ca_density_10A": 14,
+        "Q12_min_na_A": 3.105,
+        "Q12_site_class": 1,
+        "Q11_ca_density_10A": 11,
+        "Q11_min_na_A": 3.789,
+        "Q11_site_class": 2,
+        "Q09_ca_density_10A": 18,
+        "Q09_min_na_A": 14.758,
+        "Q09_site_class": 3,
+        "Q07_ca_density_10A": 17,
+        "Q07_min_na_A": 21.19,
+        "Q07_site_class": 4
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "CH_1 is protein (CA/CB/ASP); CH_2 is RNA (U + O2'); CH_3 is DNA (DT/DG/DA, no O2'). Label CH_1|CH_2|CH_3. VAL-ASP-ASP at 1004-1006 is motif C (shifted D868/D869); upstream motif-A aspartate is D849 (shifted D712). Distances are OD1 (or OD1 centroids) to nearest DNA O3'/C3'. Protein residues with any retained marker within 5.5 A: 51 RNA, 9 DNA. Q12=D1005 is catalytic_core; Q11 I973 is nucleic-acid interface (min NA 3.8 A); Q09 K897 is buried (18 CA within 10 A, far from NA); Q07 N1257 is solvent-exposed (peripheral, min NA 21 A)."
+    },
+    "telo_x10_real_7trd_3d_allosteric_epistasis_network": {
+      "label": "rna_bridge_and_contact_epistasis",
+      "values": {
+        "D03_activity": 0.0395,
+        "D03_epistasis_code": 2,
+        "D03_pair_class": 1,
+        "D03_d_ca_A": 4.98,
+        "D06_activity": 0.3728,
+        "D06_epistasis_code": 2,
+        "D06_pair_class": 2,
+        "D06_d_ca_A": 15.11,
+        "D08_activity": 0.362,
+        "D08_epistasis_code": 2,
+        "D08_pair_class": 2,
+        "D08_d_ca_A": 14.64,
+        "D10_activity": 0.3818,
+        "D10_epistasis_code": 2,
+        "D10_pair_class": 2,
+        "D10_d_ca_A": 16.29,
+        "D13_activity": 0.8147,
+        "D13_epistasis_code": 1,
+        "D13_pair_class": 3,
+        "D13_d_ca_A": 57.93,
+        "D15_activity": 0.8384,
+        "D15_epistasis_code": 1,
+        "D15_pair_class": 3,
+        "D15_d_ca_A": 40.16
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "Protein=CH_3 CA; RNA=CH_1. Direct contacts CA-CA<8.5 A (D03=4.98 A, catalytic D712+D869 pair) match training D01/D02/D04/D05 with activity~0.57*min(singles) for non-catalytic and ~0.0395 catalytic floor (positive vs multiplicative product, code 2). RNA-bridge pairs have CA-CA>14 A but both sites within 7 A of RNA connected by the RNA contact graph (D06/D08/D10; training D07/D09 activity~0.907*min). Distant pairs CA-CA>22 A with no RNA bridge are additive (activity=product; D13=0.8147, D15=0.8384). Held-out set contains both RNA-bridge and direct-contact pairs: rna_bridge_and_contact_epistasis."
     }
   }
 }

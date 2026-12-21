@@ -10,7 +10,7 @@
         "atp_glycerol_3_phosphate": 30.0
       },
       "claim_scope": "mathematical-model-property",
-      "rationale": "Dividing the pumped protons by four gives 2.5 and 1.5 ATP per pair. The two budgets are 4 + 10×2.5 + 2×1.5 and 4 + 8×2.5 + 4×1.5."
+      "rationale": "Dividing the pumped protons by four gives 2.5 and 1.5 ATP per pair. The two budgets are 4 + 10\u00d72.5 + 2\u00d71.5 and 4 + 8\u00d72.5 + 4\u00d71.5."
     },
     "mito_m1_heteroplasmy_threshold_effect": {
       "values": {
@@ -34,7 +34,7 @@
         "del_age70": 1503.5791917544927
       },
       "claim_scope": "mathematical-model-property",
-      "rationale": "The deletion odds start at 1/49 and grow by exp(0.1 × elapsed years). At age 70 the two pools sum to 2000 copies. Selection drives the increase in this model."
+      "rationale": "The deletion odds start at 1/49 and grow by exp(0.1 \u00d7 elapsed years). At age 70 the two pools sum to 2000 copies. Selection drives the increase in this model."
     },
     "mito_m2_pink1_parkin_mitophagy_flux": {
       "values": {
@@ -84,6 +84,31 @@
     "mito_m4_nad_precursor_overclaim_audit": {
       "claim_scope": "predictive-not-surrogate",
       "rationale": "The rise in blood NAD+ indicates target engagement. It is not a validated surrogate for clinical benefit. Human lifespan extension and reversal of organ aging remain unproven."
+    },
+    "mito_r1_real_rcrs_mtdna_code_audit": {
+      "values": {
+        "n_missense_mt": 4,
+        "n_synonymous_mt": 4,
+        "n_nonsense_mt": 2,
+        "n_misclassified_by_nuclear_code": 5,
+        "nd1_tga_trp_codon_count": 9
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Translated directly from real NC_012920.1 slices using NCBI Table 2 vertebrate mitochondrial code (TGA=W, ATA=M, AGA/AGG=STOP)."
+    },
+    "mito_r2_noisy_seahorse_ocr_qc": {
+      "values": {
+        "young_basal_ocr": 79.849,
+        "young_atp_linked_ocr": 64.009,
+        "young_proton_leak_ocr": 15.84,
+        "young_spare_capacity": 111.366,
+        "aged_basal_ocr": 70.654,
+        "aged_atp_linked_ocr": 44.768,
+        "aged_proton_leak_ocr": 25.886,
+        "aged_spare_capacity": 39.119
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Normalized OCR per 10k cells and removed outlier air-bubble wells W05 and W19 prior to computing coupled bioenergetic metrics."
     }
   }
 }

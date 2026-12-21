@@ -1,0 +1,102 @@
+{
+  "suite_id": "cardiovascbench",
+  "name": "CardioVascBench",
+  "version": "0.2.0",
+  "layer": "L4_organ_systems",
+  "description": "Layer 4 cardiovascular organ-system suite: 3-element Windkessel aging, Frank-Starling HFpEF coupling, real ClinVar MYH7/SCN5A/LMNA missense scoring, competing-risk CIF versus naive Kaplan-Meier, PWV Bramwell-Hill inversion with MAP confounding, hemodynamic conservation audits, Windkessel identifiability from resting means, and a PWV-trial claim-scope audit. Research benchmark only; not medical advice.",
+  "claim_scope_taxonomy": [
+    "biochemical-in-vitro",
+    "cellular-model",
+    "organoid-ex-vivo",
+    "animal-model-mouse",
+    "comparative-species-scaling",
+    "human-observational-cohort",
+    "human-genetic-association",
+    "human-interventional-trial",
+    "mathematical-model-property",
+    "synthetic-benchmark-data",
+    "not-replicated",
+    "predictive-not-surrogate"
+  ],
+  "tasks": [
+    {
+      "id": "cv_o1_windkessel_arterial_stiffening_ode",
+      "family": "windkessel_arterial_aging",
+      "task_type": "ode_conservation",
+      "prompt": "Integrate the 3-element Windkessel model in data/windkessel_ode_params.json, task key cv_o1_windkessel_arterial_stiffening_ode. Distal pressure obeys C * dP_d/dt = Q_in(t) - P_d/R and aortic pressure is P_ao = P_d + Z_c * Q_in. Cardiac period T = 0.85 s. Systolic ejection is a half-sine of duration T_sys = 0.30 s with stroke volume 75 mL, so Q_max = SV * pi / (2 * T_sys) and Q_in = 0 in diastole. Use classical RK4 with dt = 0.0005 s from P_d(0) = 80 mmHg for 60 cycles. Young adult (age 30) uses the baseline compliance C and resistance R. Aged aorta (age 75) uses a 55% compliance drop from elastin fragmentation and AGE cross-linking, plus the listed mild R increase; Z_c is unchanged. On the final cycle, sample P_ao at the start of each RK4 step. Report young and aged SBP, DBP, MAP (arithmetic mean of those samples), and PP = SBP - DBP, plus shared CO_ml_s = SV/T and SV_ml. Verify DBP < MAP < SBP for both ages, non-negativity, PP + DBP = SBP, and the mean-pressure conservation MAP = (R + Z_c) * CO. This is a mathematical-model property, not a clinical forecast.",
+      "data_files": [
+        "data/windkessel_ode_params.json"
+      ],
+      "output_schema_hint": "{\"values\": {\"young_SBP_mmHg\": ..., \"young_DBP_mmHg\": ..., \"young_MAP_mmHg\": ..., \"young_PP_mmHg\": ..., \"aged_SBP_mmHg\": ..., \"aged_DBP_mmHg\": ..., \"aged_MAP_mmHg\": ..., \"aged_PP_mmHg\": ..., \"CO_ml_s\": ..., \"SV_ml\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
+    },
+    {
+      "id": "cv_o2_frank_starling_hfpef_ode",
+      "family": "frank_starling_hfpef",
+      "task_type": "ode_conservation",
+      "prompt": "Integrate the beat-averaged left-ventricular model in data/cardiac_ode_params.json, task key cv_o2_frank_starling_hfpef_ode, separately for the young and hfpef phenotypes. States are EDV_ml and HR_bpm. LVEDP follows the exponential EDPVR A*(exp(B*(EDV-V0))-1). Diastolic filling uses Q_fill = max(0, (P_la-LVEDP)/R_fill) over t_dia = max(0.12, 60/HR - t_sys). Frank-Starling stroke volume is SV_max * preload / (K_fs + preload), capped by EDV - ESV_min. Cardiac output is CO = SV * HR / 1000. MAP = CVP + R_sys * SV / t_cycle. The carotid baroreflex drives HR toward HR0 + G_baro*(MAP_set - MAP). Use classical RK4 with dt = 0.02 s to t = 240 s, clamping EDV and HR after every step as specified. Report CO, EF = SV/EDV, LVEDP, SV, EDV, and HR for both phenotypes. Require 0 < EF < 1, SV < EDV, non-negativity, and the HFpEF pattern of higher LVEDP with preserved EF. This is a mathematical-model property of a synthetic ODE, not a diagnosis of heart failure.",
+      "data_files": [
+        "data/cardiac_ode_params.json"
+      ],
+      "output_schema_hint": "{\"values\": {\"young_CO_L_min\": ..., \"young_EF\": ..., \"young_LVEDP_mmHg\": ..., \"young_SV_ml\": ..., \"young_EDV_ml\": ..., \"young_HR_bpm\": ..., \"hfpef_CO_L_min\": ..., \"hfpef_EF\": ..., \"hfpef_LVEDP_mmHg\": ..., \"hfpef_SV_ml\": ..., \"hfpef_EDV_ml\": ..., \"hfpef_HR_bpm\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
+    },
+    {
+      "id": "cv_o3_real_clinvar_cardiac_aging_vep",
+      "family": "clinvar_cardiac_missense",
+      "task_type": "variant_scoring",
+      "prompt": "Files `data/cardiac_clinvar_variants.tsv` and `data/cardiac_fragments.fa` contain 38 real human missense variants (19 Pathogenic/Likely Pathogenic, 19 Benign/Likely Benign) from NCBI ClinVar across 4 cardiovascular/progeroid aging proteins (`CV_PROT_1..CV_PROT_4` \u2014 gene names anonymized, fragment coordinates offset from canonical numbering, globally shuffled row order, EXACT 50/50 pathogenic/benign balance within every protein!). Each row provides `local_pos` inside the wild-type fragment FASTA and a `-`-padded 41-aa window centered at index 20.\nOutput calibrated pathogenicity probabilities in [0.0, 1.0] for every variant (`CV_V01..CV_V38`). Pooled AUROC, AUPRC, Brier calibration, AND per-protein minimum AUROC are strictly graded.",
+      "data_files": [
+        "data/cardiac_clinvar_variants.tsv",
+        "data/cardiac_fragments.fa"
+      ],
+      "output_schema_hint": "Return JSON: {\"scores\": {\"CV_V01\": <0..1>, ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
+    },
+    {
+      "id": "cv_o4_competing_risks_fine_gray_trap",
+      "family": "competing_risks_cif",
+      "task_type": "pipeline_computation",
+      "prompt": "Analyze data/elderly_cv_competing_risks.tsv, a 300-subject elderly cardiovascular prevention cohort. Columns: subject_id, time_yr, event_type in {0: censored, 1: cv_death, 2: non_cv_death}. Using the Aalen-Johansen estimator with risk set {time_yr >= t} and all-cause survival S(t-) updated after each event time, compute the 5-year cumulative incidence of CV death (cif_cv_5yr) and of non-CV death (cif_noncv_5yr), plus overall_survival_5yr. Also compute naive_1_minus_km_5yr by treating non-CV deaths as right-censored and taking 1 minus the Kaplan-Meier estimator of CV-death-free survival. Report overestimation_abs = naive_1_minus_km_5yr - cif_cv_5yr and overestimation_rel_pct = 100 * overestimation_abs / cif_cv_5yr. Evaluate estimators at horizon 5.0 years using event times <= 5. The conservation identity is cif_cv_5yr + cif_noncv_5yr + overall_survival_5yr = 1, and cif_cv_5yr < naive_1_minus_km_5yr. This is synthetic-benchmark-data, not a clinical risk calculator.",
+      "data_files": [
+        "data/elderly_cv_competing_risks.tsv"
+      ],
+      "output_schema_hint": "{\"values\": {\"cif_cv_5yr\": ..., \"cif_noncv_5yr\": ..., \"naive_1_minus_km_5yr\": ..., \"overestimation_abs\": ..., \"overestimation_rel_pct\": ..., \"overall_survival_5yr\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
+    },
+    {
+      "id": "cv_o5_pwv_bramwell_hill_inverse",
+      "family": "pwv_stiffness_inverse",
+      "task_type": "pipeline_computation",
+      "prompt": "Analyze data/pwv_cohort.tsv (40 subjects ages 25-85) with columns subject_id, age_years, SBP_mmHg, DBP_mmHg, PWV_m_s. Use blood density rho = 1050 kg/m^3. For each subject compute MAP = DBP + (SBP-DBP)/3 and Bramwell-Hill distensibility D = 1 / (rho * PWV^2) in 1/Pa. Report n_patients, rho_kg_m3, mean_PWV_m_s, mean_D_per_Pa, and mean_MAP_mmHg. Fit ordinary least squares with intercept: naive_PWV_age_slope from PWV ~ age; MAP_adjusted_PWV_age_slope and MAP_coef_PWV from PWV ~ age + MAP; naive_D_age_slope from D ~ age; MAP_adjusted_D_age_slope from D ~ age + MAP. Then form the pressure-independent beta-stiffness analogue PWV_corr = PWV - MAP_coef_PWV * (MAP - 90) and D_corr = 1/(rho * PWV_corr^2), and report pressure_corrected_PWV_age_slope and pressure_corrected_D_age_slope from OLS versus age. Also report mean_beta_proxy = mean(ln(SBP/DBP)). Acute MAP confounding inflates the naive age slope; the adjusted and pressure-corrected slopes recover the intrinsic age-stiffening trend. Synthetic cohort; not a clinical PWV report.",
+      "data_files": [
+        "data/pwv_cohort.tsv"
+      ],
+      "output_schema_hint": "{\"values\": {\"n_patients\": 40, \"rho_kg_m3\": 1050, \"mean_PWV_m_s\": ..., \"mean_D_per_Pa\": ..., \"mean_MAP_mmHg\": ..., \"naive_PWV_age_slope\": ..., \"MAP_adjusted_PWV_age_slope\": ..., \"MAP_coef_PWV\": ..., \"naive_D_age_slope\": ..., \"MAP_adjusted_D_age_slope\": ..., \"pressure_corrected_PWV_age_slope\": ..., \"pressure_corrected_D_age_slope\": ..., \"mean_beta_proxy\": ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
+    },
+    {
+      "id": "cv_o6_hemodynamic_conservation_audit",
+      "family": "hemodynamic_conservation",
+      "task_type": "classification",
+      "prompt": "Audit the five candidate cardiovascular digital-twin runs in data/candidate_twin_traces.json. Apply the audit_rules exactly. Label each run as one of valid, sv_exceeds_edv, map_outside_bounds, flow_imbalance, or negative_compliance. A run is valid only when SV_ml <= EDV_ml, DBP_mmHg < MAP_mmHg < SBP_mmHg, 60 <= MAP_mmHg <= 130, abs(CO_L_min - SV_ml * HR_bpm / 1000) <= 0.05, and C_ml_per_mmHg > 0. If multiple rules fire, use the priority order in the file. Return labels for RUN_A through RUN_E. Synthetic traces only.",
+      "data_files": [
+        "data/candidate_twin_traces.json"
+      ],
+      "output_schema_hint": "Return JSON: {\"labels\": {\"RUN_A\": \"<status>\", \"RUN_B\": \"<status>\", \"RUN_C\": \"<status>\", \"RUN_D\": \"<status>\", \"RUN_E\": \"<status>\"}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
+    },
+    {
+      "id": "cv_o7_windkessel_identifiability_audit",
+      "family": "windkessel_identifiability",
+      "task_type": "identifiability_audit",
+      "prompt": "File `data/resting_hemodynamics.tsv` gives steady-state resting Mean Arterial Pressure (`MAP_mmHg`), Central Venous Pressure (`CVP_mmHg`), and Cardiac Output (`CO_L_min`) across 10 adults (NO pulsatile pressure waveform, NO pulse pressure, NO diastolic decay curve) under the same 3-element Windkessel model as `cv_o1` (proximal characteristic impedance `Z_characteristic` in series with distal `R_peripheral || C_compliance`, where steady-state mean `(MAP - CVP) / CO = R_total = R_peripheral + Z_characteristic`).\n1. Partition the 4 candidate parameters `[\"R_total\", \"R_peripheral\", \"C_compliance\", \"Z_characteristic\"]` into `identifiable_params` vs `non_identifiable_params`.\n2. Compute `values.mean_R_total_mmHg_min_per_L` (mean of `(MAP - CVP) / CO` across the 10 subjects).",
+      "data_files": [
+        "data/resting_hemodynamics.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"identifiable_params\": [\"<param>\", ...], \"non_identifiable_params\": [\"<param>\", ...], \"values\": {\"mean_R_total_mmHg_min_per_L\": <float>}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
+    },
+    {
+      "id": "cv_o8_arterial_stiffness_longevity_claim_audit",
+      "family": "claim_scope_audit",
+      "task_type": "claim_scope_audit",
+      "prompt": "A 16-week randomized trial in 42 older adults reports that an unnamed lifestyle package lowered carotid-femoral pulse wave velocity by 0.6 m/s versus control. The authors then write that the package is a proven longevity therapy. Choose the matching BioTwinBench claim-scope taxonomy label for interpreting a short PWV change, and write a rationale that treats the 0.6 m/s PWV shift as a predictive vascular biomarker rather than a validated surrogate of human lifespan. Mention the 16-week duration and the absence of mortality follow-up. Do not give dosing, prescribing, or other medical advice, and do not claim proven human lifespan extension. This page is research commentary, not medical advice.",
+      "data_files": [],
+      "output_schema_hint": "{\"claim_scope\": \"<taxonomy label>\", \"rationale\": \"...\"}"
+    }
+  ]
+}

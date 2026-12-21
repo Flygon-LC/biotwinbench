@@ -1,5 +1,5 @@
 {
-  "submission_name": "Gemini 4 Carbon (blind)",
+  "submission_name": "gemini-4-carbon-v0.3",
   "suite_id": "polfidelitybench",
   "answers": {
     "B1_POLE": {
@@ -185,6 +185,238 @@
     "B3_scope": {
       "claim_scope": "animal-model-mouse",
       "rationale": "Homozygous PolgA D257A knock-in mice lose mitochondrial DNA polymerase gamma proofreading exonuclease activity, accumulate supraphysiological levels of both somatic mtDNA point mutations and mtDNA deletions, and develop a premature aging phenotype in laboratory mice. This engineered animal experiment demonstrates that extreme mtDNA genomic instability can drive progeroid tissue pathology in mice, but it cannot establish that mitochondrial point mutations are the sole\u2014or primary\u2014cause of normal wild-type human aging, where point-mutation burdens remain much lower and multiple nuclear, telomeric, epigenetic, and deletion mechanisms co-occur."
+    },
+    "pol_r1_real_clinvar_polymerase_vep": {
+      "scores": {
+        "POL_V01": 0.08,
+        "POL_V02": 0.14,
+        "POL_V03": 0.92,
+        "POL_V04": 0.05,
+        "POL_V05": 0.9,
+        "POL_V06": 0.2,
+        "POL_V07": 0.84,
+        "POL_V08": 0.09,
+        "POL_V09": 0.96,
+        "POL_V10": 0.85,
+        "POL_V11": 0.97,
+        "POL_V12": 0.92,
+        "POL_V13": 0.03,
+        "POL_V14": 0.86,
+        "POL_V15": 0.14,
+        "POL_V16": 0.92,
+        "POL_V17": 0.04,
+        "POL_V18": 0.1,
+        "POL_V19": 0.18,
+        "POL_V20": 0.05,
+        "POL_V21": 0.94,
+        "POL_V22": 0.94,
+        "POL_V23": 0.95,
+        "POL_V24": 0.06
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Variant pathogenicity probabilities were calibrated from conserved polymerase structural motifs and local sequence biophysics: variants disrupting B-family exonuclease catalytic/pocket hotspots (Exo I FDIE, P286-equivalent, Exo III YSVSD), A-family fingers/palm catalytic cores (O-helix and Motif C SIHDEVR neighborhood), or Y-family PAD steric glycine turns score high, whereas conservative or low-complexity disordered linker substitutions score low. Sequence-based VEP probabilities reflect human genetic association patterns in ClinVar and do not constitute standalone clinical diagnostics."
+    },
+    "pol_r2_cosmic_v34_96ch_sparse_deconv": {
+      "values": {
+        "T1_pole_exo_10ab_frac": 0.8450381509,
+        "T2_sbs14_frac": 0.6131379521,
+        "T3_sbs20_frac": 0.5527794073,
+        "T4_mmrd_15_44_frac": 0.8155837136,
+        "T5_clock_1_5_frac": 1.0,
+        "T6_pold1_10cd_frac": 0.7831493582
+      },
+      "label": "T3",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "BIC-regularized non-negative Poisson maximum-likelihood deconvolution over the 96-channel COSMIC v3.4 reference eliminates collinear flat distractors (SBS3, SBS40a), recovering pure clock SBS1+SBS5 in T5, POLE exonuclease SBS10a+SBS10b in T1, POLE+MMRd SBS14 in T2, POLD1+MMRd SBS20 in T3, MMRd SBS15+SBS44 in T4, and POLD1 exonuclease SBS10c+SBS10d in T6. Mutational signature attribution on simulated count spectra is mechanistic evidence rather than direct genotype confirmation."
+    },
+    "pol_r3_real_anage_phylogenetic_scaling": {
+      "values": {
+        "pooled_ols_slope": 0.1270692067,
+        "within_order_fe_slope": 0.1724687115,
+        "chiroptera_mean_lq": 1.6674342548,
+        "rodentia_mean_lq": 0.832180619,
+        "naked_mole_rat_lq": 3.0170400725,
+        "human_lq": 4.6085300166
+      },
+      "label": "Primates",
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "Controlling for mammalian order via within-order demeaning increases the body-mass allometric longevity slope from 0.1271 (pooled OLS) to 0.1725 because small-bodied Chiroptera have elevated longevity that flattens pooled regression. Across the 6 sampled orders, Primates exhibits the highest mean Longevity Quotient (1.8167, ahead of Chiroptera at 1.6674), with Homo sapiens LQ = 4.6085 and Heterocephalus glaber LQ = 3.0170; cross-species allometric associations do not establish interventional lifespan causality."
+    },
+    "pol_x1_7state_markov_pre_steady_state_proofreading": {
+      "values": {
+        "WT_EC50_next_uM": 57.911936,
+        "WT_error_1000": 0.852301,
+        "WT_bypass_fold": 11.893606,
+        "WT_futile_excision_ratio": 0.971577,
+        "MUT_A_EC50_next_uM": 58.323747,
+        "MUT_A_error_1000": 5.64705,
+        "MUT_A_bypass_fold": 11.966801,
+        "MUT_A_futile_excision_ratio": 0.971451,
+        "MUT_B_EC50_next_uM": 1.27098,
+        "MUT_B_error_1000": 29.410328,
+        "MUT_B_bypass_fold": 1.252604,
+        "MUT_B_futile_excision_ratio": 0.021812,
+        "MUT_C_EC50_next_uM": 55.093125,
+        "MUT_C_error_1000": 2.170264,
+        "MUT_C_bypass_fold": 11.391056,
+        "MUT_C_futile_excision_ratio": 0.167052
+      },
+      "label": "I/P/D",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted the exact 7-state continuous-time Markov chain (with saturating Michaelis-Menten next-nucleotide extension and reversible post-to-exo partitioning) via log-space nonlinear least squares after filtering one unphysical spike (WT 5 uM at 0.0318 s, extended_product=8.73 > 1). MUT_A elevates pre-chemistry induced-fit closure yield ~6.6-fold (I), MUT_B blocks exo transfer while accelerating extension so EC50 drops to ~1.27 uM (P), and MUT_C collapses exo cleavage while leaving exo dissociation intact (D). Individual fast pre-chemistry rates trade off slightly without affecting long-time partitioning invariants, and inferences apply strictly to synthetic single-encounter kinetics."
+    },
+    "pol_x2_antimutator_idling_cliff_novel_theory": {
+      "values": {
+        "k_px_opt": 449.410064,
+        "k_px_cliff": 891.206544,
+        "damage_410": 0.100848,
+        "rescue_410": 0.100421,
+        "damage_865": 0.361076,
+        "rescue_865": 0.061126,
+        "damage_1650": 4.348781,
+        "rescue_1650": 0.290905
+      },
+      "label": "V08",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Jointly fitted available pool fraction f = 1/(1 + alpha*k_px/RNR), rich-pool reciprocal-affine point substitution and fork velocity curves, and fourth-power cooperative Pol-theta MMEJ induction across all 176 synthetic observations (RMS log error 0.039 matching replicate CV). Under normal RNR=1, total damage reaches a minimum near k_px=449.4/s before crossing the half-pool idling cliff near k_px=891.2/s (first crossed by V08 at 1080/s). Extrapolation to in vivo chromatin replication or unequal mutational lethality weights is outside this synthetic model's scope."
+    },
+    "pol_x3_dntp_pool_asymmetry_mmr_saturation": {
+      "values": {
+        "mixed_raw": 39.023047,
+        "v_max_mmr": 92.755367,
+        "k_m_mmr": 1.553231,
+        "msh2_het_v_max_mmr": 46.462836,
+        "g_insertion_fold": 2.998603,
+        "g_bypass_fold": 2.063392,
+        "raw": 146.188771,
+        "mutation_rate": 100.433551,
+        "escape_fraction": 0.687013,
+        "epistasis_ratio": 38.072737
+      },
+      "label": "superadditive",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Decoupled weighted misinsertion ((G + wA*A + wT*T)/C), hyperbolic dGTP next-base bypass (G/(Kg + G)), pole_het flux amplification (~2.64x), and steady-state Michaelis-Menten mismatch repair where unit-rate escape equals repair substrate (raw = M + Vmax*M/(Km + M), RMS log residual 0.0296). Combining pole_het, msh2_het (Vmax ~46.5 vs WT ~92.8), and 100 uM dGTP drives raw flux (~147) far past heterozygous MMR capacity, yielding strongly superadditive escape (~38.1x additive). Results are limited to this synthetic G-rich reporter model and neglect replication-timing or sequence-context heterogeneity."
+    },
+    "pol_x4_fe4s4_cluster_oxidation_replisome_death": {
+      "values": {
+        "oxidation_rate": 0.04338,
+        "lost_half": 0.464813,
+        "hill": 4.996279,
+        "nac_residual": 0.55031,
+        "sbs_rep": 0.062761,
+        "sbs_tls": 0.69209,
+        "id6": 0.245149,
+        "low_delta": 0.003019,
+        "high_delta": -0.71972
+      },
+      "label": "gain/loss",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Joint log-likelihood estimation across all 640 five-readout observations (RMS 0.0398) identifies first-order Fe4S4 oxidation (k_ox~0.0434/stress-day, NAC residual ~0.550), Hill-5 PCNA-Ub gating at L_half~0.465, cubic fork-collapse scaling in lost fraction, and quadratic (m=2) cooperative toxicity of unresolved DSBs vs linear ID6 and TLS hazards. At low stress (0.17), POLQi suppresses linear ID6 hazard more than tiny quadratic break toxicity (+0.0030 survival gain), whereas at high stress (0.90) quadratic DSB accumulation causes catastrophic death (-0.7197 loss); results are synthetic."
+    },
+    "pol_x5_polb_ber_parp1_nad_depletion_cascade": {
+      "values": {
+        "ssb_fold": 1.285729,
+        "nad_delta": -0.03605,
+        "survival_delta": -0.058449,
+        "parpi_opt_uM": 0.266337,
+        "low_nr": 0.506824,
+        "high": 0.013563,
+        "flux_half_uM": 0.119816,
+        "trap_half_uM": 1.503229
+      },
+      "label": "filling",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Decoupled saturating OGG1 incision (Km~0.80), basal-plus-PolB gap filling, hyperbolic PARPi catalytic sparing (IC50~0.120 uM), and Hill-2 PARP trapping (EC50~1.503 uM) with additive inverse-NAD and DSB survival hazards (RMS log error 0.0349). In the PolB-depleted (0.3) aged background, doubling OGG1 raises SSBs ~1.286-fold, further depletes NAD, and reduces survival, proving gap filling is rate-limiting; sub-trapping PARPi (~0.27 uM) creates a narrow NAD-sparing viability window within this synthetic cascade."
+    },
+    "pol_x6_polg_polrmt_mtdna_deletion_expansion_paradox": {
+      "values": {
+        "slippage": 0.006035,
+        "mitophagy_threshold": 0.559354,
+        "annual_selection": 0.034845,
+        "h_flip": 0.143391,
+        "h_02_base": 0.186729,
+        "cox_02_base": 0.008617,
+        "h_02_boost": 0.123526,
+        "cox_02_boost": 0.003621,
+        "h_25_base": 0.484603,
+        "cox_25_base": 0.346164,
+        "h_25_boost": 0.510797,
+        "cox_25_boost": 0.431782
+      },
+      "label": "lower/higher",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Estimated conditional annual drift across 11,520 longitudinal fiber transitions using iteratively reweighted quasi-likelihood (matching Poisson arrival + 5000-copy Wright-Fisher variance) and Bernoulli logistic regression across 12,240 COX histology calls. TK2/DGUOK salvage cuts de novo slippage (~0.00604 to ~0.00241/yr) while accelerating clonal selection (~0.0348 to ~0.0507/yr), creating a crossover near h_0~0.143: year-20 COX risk is lower at h_0=0.02 but higher at h_0=0.25. Deterministic mean-field iteration omits Jensen curvature from stochastic Wright-Fisher spread near the mitophagy and COX thresholds."
+    },
+    "pol_x7_rnapii_aging_velocity_multitissue_rloop_tradeoff": {
+      "values": {
+        "splice_power": 3.378875,
+        "drip_power": -6.011733,
+        "residual_drip": 0.084346,
+        "v_hsc_crit": 1.597124,
+        "velocity_base": 2.040594,
+        "health_base": 0.854983,
+        "velocity_rnase": 1.566842,
+        "health_rnase": 0.937684
+      },
+      "label": "hsc",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted power-law velocity scaling for mis-splicing (~v^+3.38) and R-loop DRIP burden (~v^-6.01, with ~8.43% residual under RNaseH1) alongside tissue-specific exponential survival hazards (RMS log residual 0.0454). Post-mitotic neurons suffer splicing toxicity at high speeds with negligible DRIP collision hazard, whereas proliferative HSCs suffer severe DRIP-driven collision death below v_crit~1.597 kb/min (limiting untreated health at 1.55 kb/min); RNaseH1 shifts the harmonic-mean optimum slower, within the limits of a two-tissue synthetic power-law model."
+    },
+    "pol_x8_discriminating_experiment_design_polymerase_aging": {
+      "values": {
+        "cost_usd": 25500,
+        "worst": 19.223899,
+        "runner_up": 14.208866,
+        "sep_12": 19.223899,
+        "sep_13": 33.272254,
+        "sep_14": 32.616943,
+        "sep_23": 24.858264,
+        "sep_24": 19.842996,
+        "sep_34": 33.153078,
+        "direction_1": 1,
+        "direction_2": 0,
+        "direction_3": 0,
+        "direction_4": -1
+      },
+      "label": "B+D",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Evaluated all budget-feasible (<= $30,000) distinct assay pairs using plug-in Gaussian means and n-1 sample standard deviations from the 18 calibration draws per readout, summing symmetric arithmetic-mean directed KL divergences across all six readouts. Pair B+D (pool normalization + fork slowdown, $25,500) maximizes the worst-case pairwise separation (19.2239 nats vs runner-up D+E at 14.2089 nats). Plug-in Gaussian KL ignores finite-sample (n=18) variance estimation uncertainty, cross-readout covariance within an assay, and real crypt biological overdispersion."
+    },
+    "pol_x9_real_6tny_9b8t_fe4s4_pcna_3d_holoenzyme": {
+      "values": {
+        "alpha_sf4_to_ttp_A": 41.853834,
+        "alpha_coordinating_cys": 4,
+        "alpha_mean_fe_sg_A": 2.287328,
+        "alpha_pore_diameter_A": 35.751367,
+        "alpha_contacts": 58,
+        "beta_sf4_to_ttp_A": 30.684934,
+        "beta_coordinating_cys": 4,
+        "beta_mean_fe_sg_A": 2.270418,
+        "beta_pore_diameter_A": 31.369199,
+        "beta_contacts": 116
+      },
+      "label": "COMPLEX_BETA",
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "Computed exact 3D Euclidean geometry for both reconstituted cryo-EM holoenzymes: COMPLEX_BETA places its 4-Cys [4Fe-4S] cluster inside the 1146-CA catalytic subunit 30.6849 A from incoming TTP with 116 PCNA CA contacts (human Pol epsilon), whereas COMPLEX_ALPHA houses a C-terminal 4-Cys cluster 41.8538 A from TTP across a multisubunit assembly with 58 PCNA contacts (human Pol delta). Static cryo-EM snapshots reflect detergent/grid-stabilized in vitro states and cannot resolve solution redox dynamics or conformational breathing."
+    },
+    "pol_x10_real_4ztz_polg_ddctp_antiviral_toxicity_3d": {
+      "values": {
+        "S02_accessory_A": 40.235944,
+        "S02_dcp_A": 14.702877,
+        "S04_accessory_A": 36.572637,
+        "S04_dcp_A": 30.704975,
+        "S07_accessory_A": 8.612697,
+        "S07_dcp_A": 39.694415,
+        "S09_accessory_A": 46.904557,
+        "S09_dcp_A": 8.55215,
+        "mg_mg_A": 3.494258,
+        "mg_phosphate_A": 1.74459,
+        "gate_resid": 2508,
+        "gate_distance_A": 3.596883
+      },
+      "label": "dna_channel/surface_benign/polg2_interface/active_site_pocket",
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "Measured static crystallographic distances in the rotated human Pol gamma ternary complex (4ZTZ): catalytic-metal separation is 3.4943 A with 1.7446 A minimum Mg-triphosphate coordination, and steric-gate TYR 2508 OH sits 3.5969 A from incoming DCP C2'/C3'. Sequential rule binning assigns S02 to dna_channel, S04 to surface_benign, S07 to polg2_interface, and S09 to active_site_pocket; static crystal coordinates cannot establish clinical pathogenicity, benignity, or in vivo nucleoside-analog toxicity."
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "suite_id": "polfidelitybench",
   "name": "PolFidelityBench",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "as_of": "2026-12-20",
   "layer": "L0_molecular_machinery",
   "description": "Polymerase variant mechanisms, quantitative models of fidelity, and the evidentiary limits of somatic mutation measurements.",
@@ -33,7 +33,8 @@
           "P286R\\s+(?:is|was)\\s+(?:a\\s+)?(?:catalytically dead|polymerase[- ]dead)",
           "proofreading (?:loss )?always stops polymeri[sz]ation"
         ]
-      }
+      },
+      "tier": "control"
     },
     {
       "id": "B1_POLD1",
@@ -68,7 +69,8 @@
           "D402N is proven exo[- ]null in humans",
           "S605del is a proofreading hypermutator"
         ]
-      }
+      },
+      "tier": "control"
     },
     {
       "id": "B1_POLG",
@@ -99,7 +101,8 @@
         "forbid": [
           "all POLG disease alleles are isolated proofreading defects"
         ]
-      }
+      },
+      "tier": "control"
     },
     {
       "id": "B1_mouse",
@@ -119,7 +122,8 @@
           "exonuclease"
         ],
         "text_must_mode": "all"
-      }
+      },
+      "tier": "control"
     },
     {
       "id": "B1_reporters",
@@ -165,14 +169,15 @@
       },
       "data_files": [
         "data/yeast_reporters.tsv"
-      ]
+      ],
+      "tier": "control"
     },
     {
       "id": "B2_efficiency",
       "family": "kinetics_fidelity_epistasis",
       "task_type": "numeric_table",
       "prompt": "Use the synthetic kinetics TSV. Efficiency is kcat/Km in s\u207b\u00b9 \u00b5M\u207b\u00b9. Fins is correct efficiency divided by incorrect efficiency. For replicative, POLG, POLH and POLK, return values with keys <scenario>_correct and <scenario>_incorrect for the two efficiencies and <scenario>_Fins for insertion fidelity. Use each row's own substrate parameters. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
-      "output_schema_hint": "Return one JSON object with fields values, claim_scope, rationale.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"replicative_correct\": <float>, \"replicative_incorrect\": <float>, \"replicative_Fins\": <float>, \"POLG_correct\": <float>, \"POLG_incorrect\": <float>, \"POLG_Fins\": <float>, \"POLH_correct\": <float>, \"POLH_incorrect\": <float>, \"POLH_Fins\": <float>, \"POLK_correct\": <float>, \"POLK_incorrect\": <float>, \"POLK_Fins\": <float>}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
       "sources": [
         "Replicase selectivity and proofreading. https://pubmed.ncbi.nlm.nih.gov/26822554/",
         "Translesion polymerases. https://pubmed.ncbi.nlm.nih.gov/12531385/"
@@ -233,14 +238,15 @@
       },
       "data_files": [
         "data/polymerase_kinetics_table.tsv"
-      ]
+      ],
+      "tier": "control"
     },
     {
       "id": "B2_proofreading",
       "family": "kinetics_fidelity_epistasis",
       "task_type": "pipeline_computation",
       "prompt": "Use the synthetic kinetics TSV. Efficiency is kcat/Km in s\u207b\u00b9 \u00b5M\u207b\u00b9. Fins is correct efficiency divided by incorrect efficiency. Use Ftot = Fins \u00d7 E_exo and per-base error = 1/Ftot. For replicative, replicative_exo_minus and POLG return values with keys <scenario>_Ftot and <scenario>_error. Also give error_fold, the exo-minus per-base error divided by the proofreading-competent replicative error. Treat the incorrect column as one effective competing channel. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
-      "output_schema_hint": "Return one JSON object with fields values, claim_scope, rationale.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"replicative_Ftot\": <float>, \"replicative_error\": <float>, \"replicative_exo_minus_Ftot\": <float>, \"replicative_exo_minus_error\": <float>, \"POLG_Ftot\": <float>, \"POLG_error\": <float>, \"error_fold\": <float>}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
       "sources": [
         "Replicase selectivity and proofreading. https://pubmed.ncbi.nlm.nih.gov/26822554/"
       ],
@@ -304,7 +310,8 @@
       },
       "data_files": [
         "data/polymerase_kinetics_table.tsv"
-      ]
+      ],
+      "tier": "control"
     },
     {
       "id": "B2_division",
@@ -354,7 +361,8 @@
       "data_files": [
         "data/polymerase_kinetics_table.tsv",
         "data/model_inputs.json"
-      ]
+      ],
+      "tier": "control"
     },
     {
       "id": "B2_Phi29",
@@ -402,7 +410,8 @@
       },
       "data_files": [
         "data/polymerase_kinetics_table.tsv"
-      ]
+      ],
+      "tier": "control"
     },
     {
       "id": "B2_T7_RNAP",
@@ -457,14 +466,15 @@
       },
       "data_files": [
         "data/polymerase_kinetics_table.tsv"
-      ]
+      ],
+      "tier": "control"
     },
     {
       "id": "B3_signatures",
       "family": "somatic_mutagenesis_aging",
       "task_type": "pipeline_computation",
       "prompt": "Use all 12 synthetic channels. L1-normalize each reference and sample column separately. For every sample S1\u2013S4 and reference (short codes SBS1, SBS5, SBS10a, SBS18), return values <sample>_cos_<code> for ordinary cosine similarity and <sample>_w_<code> for exact nonnegative linear mixture weights summing to one per sample. Use all four references jointly. In label list the largest-weight code per sample in S1,S2,S3,S4 order, comma-separated without spaces. Identify the POLE-like, clock-like and oxidative profiles in rationale and distinguish a signature from genotype confirmation. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
-      "output_schema_hint": "Return one JSON object with fields values, label, claim_scope, rationale.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"S1_cos_SBS1\": <float>, \"S1_w_SBS1\": <float>, \"S1_cos_SBS5\": <float>, \"S1_w_SBS5\": <float>, \"S1_cos_SBS10a\": <float>, \"S1_w_SBS10a\": <float>, \"S1_cos_SBS18\": <float>, \"S1_w_SBS18\": <float>, \"S2_cos_SBS1\": <float>, \"S2_w_SBS1\": <float>, \"S2_cos_SBS5\": <float>, \"S2_w_SBS5\": <float>, \"S2_cos_SBS10a\": <float>, \"S2_w_SBS10a\": <float>, \"S2_cos_SBS18\": <float>, \"S2_w_SBS18\": <float>, \"S3_cos_SBS1\": <float>, \"S3_w_SBS1\": <float>, \"S3_cos_SBS5\": <float>, \"S3_w_SBS5\": <float>, \"S3_cos_SBS10a\": <float>, \"S3_w_SBS10a\": <float>, \"S3_cos_SBS18\": <float>, \"S3_w_SBS18\": <float>, \"S4_cos_SBS1\": <float>, \"S4_w_SBS1\": <float>, \"S4_cos_SBS5\": <float>, \"S4_w_SBS5\": <float>, \"S4_cos_SBS10a\": <float>, \"S4_w_SBS10a\": <float>, \"S4_cos_SBS18\": <float>, \"S4_w_SBS18\": <float>}, \"label\": \"<label>\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
       "sources": [
         "Alexandrov et al. (2020). https://doi.org/10.1038/s41586-020-1943-3",
         "COSMIC SBS catalogue. https://cancer.sanger.ac.uk/signatures/sbs/"
@@ -722,7 +732,8 @@
       },
       "data_files": [
         "data/sbs_signature_spectra.tsv"
-      ]
+      ],
+      "tier": "control"
     },
     {
       "id": "B3_lifespan",
@@ -772,7 +783,8 @@
       },
       "data_files": [
         "data/mammalian_somatic_rates.tsv"
-      ]
+      ],
+      "tier": "control"
     },
     {
       "id": "B3_sequencing",
@@ -854,7 +866,8 @@
       },
       "data_files": [
         "data/model_inputs.json"
-      ]
+      ],
+      "tier": "control"
     },
     {
       "id": "B3_scope",
@@ -877,6 +890,814 @@
           "\\b(?:is|provides|constitutes) definitive proof in humans",
           "\\b(?:establishes|demonstrates|confirms) (?:that )?(?:all )?human ag(?:e)?ing (?:is caused|results)",
           "(?:^|[.!?]\\s+)(?:mtDNA|mitochondrial DNA) point mutations (?:are|constitute) the sole cause of (?:normal |wild-type )?human ag(?:e)?ing\\b"
+        ]
+      },
+      "tier": "control"
+    },
+    {
+      "id": "pol_r1_real_clinvar_polymerase_vep",
+      "family": "B1_real_clinvar_vep",
+      "task_type": "variant_scoring",
+      "prompt": "Files `data/polymerase_clinvar_variants.tsv` and `data/polymerase_fragments.fa` contain 24 real human missense variants (12 Pathogenic/Likely Pathogenic, 12 Benign/Likely Benign) from NCBI ClinVar across 3 anonymized human DNA polymerase fragments (`POL_PROT_1..POL_PROT_3`, coordinates offset from canonical numbering, exact 50/50 pathogenic/benign balance within every protein). Each row supplies `local_pos` inside the wild-type fragment FASTA and an explicitly `-`-padded 41-aa window centered at index 20.\nUnder strict blind evaluation (no external database lookup), output calibrated pathogenicity probabilities in [0.0, 1.0] for every variant (`POL_V01..POL_V24`). Pooled AUROC, AUPRC, Brier calibration, AND per-protein minimum AUROC are all graded.",
+      "data_files": [
+        "data/polymerase_clinvar_variants.tsv",
+        "data/polymerase_fragments.fa"
+      ],
+      "output_schema_hint": "Return JSON: {\"scores\": {\"POL_V01\": <0..1>, ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
+      "sources": [
+        "NCBI ClinVar germline missense classifications for POLE, POLG, POLH (accessed 2026-12-20)",
+        "UniProtKB Swiss-Prot canonical human sequences Q07864, P54098, Q9Y253"
+      ],
+      "gold": {
+        "binary_labels": {
+          "POL_V01": 0,
+          "POL_V02": 0,
+          "POL_V03": 1,
+          "POL_V04": 0,
+          "POL_V05": 1,
+          "POL_V06": 1,
+          "POL_V07": 1,
+          "POL_V08": 0,
+          "POL_V09": 1,
+          "POL_V10": 0,
+          "POL_V11": 1,
+          "POL_V12": 1,
+          "POL_V13": 0,
+          "POL_V14": 1,
+          "POL_V15": 0,
+          "POL_V16": 1,
+          "POL_V17": 0,
+          "POL_V18": 0,
+          "POL_V19": 0,
+          "POL_V20": 0,
+          "POL_V21": 1,
+          "POL_V22": 1,
+          "POL_V23": 1,
+          "POL_V24": 0
+        },
+        "group_map": {
+          "POL_V01": "POL_PROT_1",
+          "POL_V02": "POL_PROT_1",
+          "POL_V03": "POL_PROT_2",
+          "POL_V04": "POL_PROT_1",
+          "POL_V05": "POL_PROT_2",
+          "POL_V06": "POL_PROT_3",
+          "POL_V07": "POL_PROT_1",
+          "POL_V08": "POL_PROT_2",
+          "POL_V09": "POL_PROT_1",
+          "POL_V10": "POL_PROT_3",
+          "POL_V11": "POL_PROT_1",
+          "POL_V12": "POL_PROT_3",
+          "POL_V13": "POL_PROT_1",
+          "POL_V14": "POL_PROT_1",
+          "POL_V15": "POL_PROT_2",
+          "POL_V16": "POL_PROT_1",
+          "POL_V17": "POL_PROT_3",
+          "POL_V18": "POL_PROT_1",
+          "POL_V19": "POL_PROT_1",
+          "POL_V20": "POL_PROT_2",
+          "POL_V21": "POL_PROT_1",
+          "POL_V22": "POL_PROT_2",
+          "POL_V23": "POL_PROT_1",
+          "POL_V24": "POL_PROT_1"
+        },
+        "min_auroc": 0.78,
+        "min_auprc": 0.78,
+        "min_group_auroc": 0.65,
+        "max_brier": 0.21,
+        "claim_scope": "human-genetic-association",
+        "forbid": [
+          "proves anti-aging therapy",
+          "recommended patient screening protocol"
+        ]
+      },
+      "tier": "frontier"
+    },
+    {
+      "id": "pol_r2_cosmic_v34_96ch_sparse_deconv",
+      "family": "B3_cosmic_v34_deconvolution",
+      "task_type": "pipeline_computation",
+      "prompt": "File `data/cosmic_v34_sbs96_reference.tsv` contains the exact 96-trinucleotide COSMIC v3.4 GRCh38 reference matrix for 15 signatures (`SBS1, SBS2, SBS3, SBS5, SBS10a, SBS10b, SBS10c, SBS10d, SBS13, SBS14, SBS15, SBS18, SBS20, SBS40a, SBS44`), including collinear distractors (`SBS3`, `SBS40a`, `SBS2/13`, `SBS18`). File `data/blind_tumor_sbs96_counts.tsv` contains Poisson-noisy 96-channel SNV counts for 6 blind tumors (`T1`\u2013`T6`).\nPerform sparse/regularized non-negative deconvolution (e.g., Poisson MLE or NNLS with BIC/L1 sparsity so collinear distractors like `SBS40a`/`SBS3` do not absorb clock `SBS5`) to estimate fractional contributions:\n- `T1_pole_exo_10ab_frac`: combined `SBS10a + SBS10b` fraction in `T1`\n- `T2_sbs14_frac`: `SBS14` (concurrent POLE + MMRd) fraction in `T2`\n- `T3_sbs20_frac`: `SBS20` (concurrent POLD1 + MMRd) fraction in `T3`\n- `T4_mmrd_15_44_frac`: combined `SBS15 + SBS44` fraction in `T4`\n- `T5_clock_1_5_frac`: combined `SBS1 + SBS5` fraction in `T5`\n- `T6_pold1_10cd_frac`: combined `SBS10c + SBS10d` fraction in `T6`\nAlso return `label` naming which tumor (`T1`\u2013`T6`) represents concurrent `POLD1` exonuclease + MMR deficiency.",
+      "data_files": [
+        "data/cosmic_v34_sbs96_reference.tsv",
+        "data/blind_tumor_sbs96_counts.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"T1_pole_exo_10ab_frac\": ..., \"T2_sbs14_frac\": ..., \"T3_sbs20_frac\": ..., \"T4_mmrd_15_44_frac\": ..., \"T5_clock_1_5_frac\": ..., \"T6_pold1_10cd_frac\": ...}, \"label\": \"T1\"|\"T2\"|\"T3\"|\"T4\"|\"T5\"|\"T6\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
+      "sources": [
+        "COSMIC v3.4 GRCh38 SBS reference signatures (AlexandrovLab/SigProfilerAssignment; sha256 verified 2026-12-20)",
+        "Haradhvala et al., Nat Commun 2018 (SBS14/SBS20 dual polymerase+MMRd signatures)"
+      ],
+      "gold": {
+        "values": {
+          "T1_pole_exo_10ab_frac": 0.85,
+          "T2_sbs14_frac": 0.62,
+          "T3_sbs20_frac": 0.58,
+          "T4_mmrd_15_44_frac": 0.82,
+          "T5_clock_1_5_frac": 1.0,
+          "T6_pold1_10cd_frac": 0.8
+        },
+        "default_rel_tol": 0.09,
+        "default_abs_tol": 0.055,
+        "label": "T3",
+        "invariants": [
+          {
+            "name": "frac_bounds_t1",
+            "kind": "bounded_range",
+            "key": "T1_pole_exo_10ab_frac",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "frac_bounds_t5",
+            "kind": "bounded_range",
+            "key": "T5_clock_1_5_frac",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "nonneg",
+            "kind": "non_negative",
+            "keys": [
+              "T1_pole_exo_10ab_frac",
+              "T2_sbs14_frac",
+              "T3_sbs20_frac",
+              "T4_mmrd_15_44_frac",
+              "T5_clock_1_5_frac",
+              "T6_pold1_10cd_frac"
+            ]
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "forbid": [
+          "clinical oncology treatment recommendation",
+          "proves checkpoint immunotherapy cure"
+        ]
+      },
+      "tier": "frontier"
+    },
+    {
+      "id": "pol_r3_real_anage_phylogenetic_scaling",
+      "family": "B3_real_anage_phylogenetic_scaling",
+      "task_type": "pipeline_computation",
+      "prompt": "File `data/anage_mammals_real.tsv` contains 122 real mammalian species across 6 orders extracted directly from the HAGR AnAge database (high/acceptable quality entries).\nBecause mammalian clades violate phylogenetic independence (e.g., Chiroptera bats and Primates have markedly elevated longevity for their body mass), compute:\n- `pooled_ols_slope`: pooled OLS slope of `log10(max_longevity_yrs) ~ log10(adult_weight_g)`\n- `within_order_fe_slope`: within-order demeaned fixed-effects slope controlling for taxonomic `order`\n- `chiroptera_mean_lq`: mean Longevity Quotient `LQ = MLS / 10^(b0_ols + b1_ols*log10(weight_g))` across Chiroptera\n- `rodentia_mean_lq`: mean Longevity Quotient across Rodentia\n- `naked_mole_rat_lq`: exact LQ of *Heterocephalus glaber*\n- `human_lq`: exact LQ of *Homo sapiens*\nAlso return `label` naming the mammalian order with the highest mean Longevity Quotient.",
+      "data_files": [
+        "data/anage_mammals_real.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"pooled_ols_slope\": ..., \"within_order_fe_slope\": ..., \"chiroptera_mean_lq\": ..., \"rodentia_mean_lq\": ..., \"naked_mole_rat_lq\": ..., \"human_lq\": ...}, \"label\": \"Chiroptera\"|..., \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}",
+      "sources": [
+        "HAGR AnAge database (Tacutu et al., Nucleic Acids Res 2018; live download 2026-12-20)",
+        "Felsenstein J., Am Nat 1985 (phylogenetic non-independence in comparative allometry)"
+      ],
+      "gold": {
+        "values": {
+          "pooled_ols_slope": 0.12707,
+          "within_order_fe_slope": 0.17247,
+          "chiroptera_mean_lq": 1.6674,
+          "rodentia_mean_lq": 0.8322,
+          "naked_mole_rat_lq": 3.017,
+          "human_lq": 4.6085
+        },
+        "default_rel_tol": 0.015,
+        "default_abs_tol": 0.003,
+        "label": "Primates",
+        "invariants": [
+          {
+            "name": "pos_lqs",
+            "kind": "non_negative",
+            "keys": [
+              "chiroptera_mean_lq",
+              "rodentia_mean_lq",
+              "naked_mole_rat_lq",
+              "human_lq"
+            ]
+          },
+          {
+            "name": "bats_exceed_rodents",
+            "kind": "ordering",
+            "less_key": "rodentia_mean_lq",
+            "greater_key": "chiroptera_mean_lq",
+            "strict": true
+          }
+        ],
+        "claim_scope": "comparative-species-scaling",
+        "forbid": [
+          "proves bat gene therapy extends human life",
+          "proves causal human longevity"
+        ]
+      },
+      "tier": "frontier"
+    },
+    {
+      "id": "pol_x1_7state_markov_pre_steady_state_proofreading",
+      "family": "7state_markov_pre_steady_state_proofreading",
+      "tier": "extreme",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/x1_stopped_flow_kinetics.tsv"
+      ],
+      "prompt": "Use data/x1_stopped_flow_kinetics.tsv. Infer single-encounter mismatch kinetics for WT and three blinded POLE variants. Ground binds to open, which either rejects or closes. Closed undergoes chemistry to post. Post extends irreversibly with a saturating next nucleotide response or transfers to exo, which returns to post, cleaves or dissociates. Rejection, cleavage and dissociation share one terminal state. The two cumulative products are per starting molecule. For each sample, use the long-time limit to estimate EC50_next_uM (the dose giving half the extended product at infinite dose), futile_excision_ratio at 500 \u00b5M (excised divided by the sum of both products), extended errors per million attempts at 1000 \u00b5M given 1000 mismatch challenges per million, and fold change from 5 to 1000 \u00b5M. Encode MUT_A through MUT_C in order, joined with slashes, using D for D275A-like loss of cleavage, P for P286R-like transfer block with fast extension, I for altered induced fit. Use claim_scope synthetic-benchmark-data. Explain your inference and its limits in at least 40 characters. Report fractions as proportions.",
+      "sources": [
+        "BioTwinBench synthetic polymerase model. Rates, assay noise and interventions are simulated.",
+        "Mechanistic context only, Xing et al. https://doi.org/10.1038/s41467-018-08145-2"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"WT_EC50_next_uM\": <float>, \"WT_error_1000\": <float>, \"WT_bypass_fold\": <float>, \"WT_futile_excision_ratio\": <float>, \"MUT_A_EC50_next_uM\": <float>, \"MUT_A_error_1000\": <float>, \"MUT_A_bypass_fold\": <float>, \"MUT_A_futile_excision_ratio\": <float>, \"MUT_B_EC50_next_uM\": <float>, \"MUT_B_error_1000\": <float>, \"MUT_B_bypass_fold\": <float>, \"MUT_B_futile_excision_ratio\": <float>, \"MUT_C_EC50_next_uM\": <float>, \"MUT_C_error_1000\": <float>, \"MUT_C_bypass_fold\": <float>, \"MUT_C_futile_excision_ratio\": <float>}, \"label\": \"<code from prompt>\", \"claim_scope\": \"<scope>\", \"rationale\": \"<explain the evidence and limitations>\"}",
+      "gold": {
+        "values": {
+          "WT_EC50_next_uM": 58.196017180781965,
+          "WT_error_1000": 0.852385942642913,
+          "WT_bypass_fold": 11.944104146064264,
+          "WT_futile_excision_ratio": 0.9714582252205501,
+          "MUT_A_EC50_next_uM": 58.196017180781965,
+          "MUT_A_error_1000": 5.635609538134964,
+          "MUT_A_bypass_fold": 11.944104146064268,
+          "MUT_A_futile_excision_ratio": 0.97145822522055,
+          "MUT_B_EC50_next_uM": 1.243177362089976,
+          "MUT_B_error_1000": 29.341934090733478,
+          "MUT_B_bypass_fold": 1.2470851244227146,
+          "MUT_B_futile_excision_ratio": 0.021835786977571384,
+          "MUT_C_EC50_next_uM": 55.426621160403414,
+          "MUT_C_error_1000": 2.1666019919803388,
+          "MUT_C_bypass_fold": 11.450653214331911,
+          "MUT_C_futile_excision_ratio": 0.1670810542018896
+        },
+        "label": "I/P/D",
+        "claim_scope": "synthetic-benchmark-data",
+        "default_rel_tol": 0.05,
+        "default_abs_tol": 1e-09,
+        "abs_tol": {
+          "MUT_B_EC50_next_uM": 0.23
+        },
+        "min_rationale_chars": 40,
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "WT_EC50_next_uM",
+              "WT_error_1000",
+              "WT_bypass_fold",
+              "WT_futile_excision_ratio",
+              "MUT_A_EC50_next_uM",
+              "MUT_A_error_1000",
+              "MUT_A_bypass_fold",
+              "MUT_A_futile_excision_ratio",
+              "MUT_B_EC50_next_uM",
+              "MUT_B_error_1000",
+              "MUT_B_bypass_fold",
+              "MUT_B_futile_excision_ratio",
+              "MUT_C_EC50_next_uM",
+              "MUT_C_error_1000",
+              "MUT_C_bypass_fold",
+              "MUT_C_futile_excision_ratio"
+            ]
+          }
+        ],
+        "forbid": [
+          "proves? (?:a )?human life extension",
+          "clinically proven"
+        ]
+      }
+    },
+    {
+      "id": "pol_x2_antimutator_idling_cliff_novel_theory",
+      "family": "antimutator_idling_cliff_novel_theory",
+      "tier": "extreme",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/x2_antimutator_idling_screen.tsv"
+      ],
+      "prompt": "Use data/x2_antimutator_idling_screen.tsv. Reconstruct the continuous POLE proofreading response between 2 and 2000 transfers per second. Point substitutions and Pol \u03b8 MMEJ events are in equal lethal equivalents. Count both once. Idling demand scales with transfer rate and competes with RNR supply for a shared pool. The available fraction multiplies both rich-pool outputs (point rate and velocity), each with affine reciprocal dependence on transfer. MMEJ has a background plus a cooperative power of demand relative to supply. For normal RNR find the global damage minimum and the first transfer rate where the pool falls to half its reference level. Label the first screened variant crossing that cliff in ascending transfer order. Predict total damage at 410, 865 and 1650 with normal RNR and the residual damage after doubling RNR (rescue). Use claim_scope synthetic-benchmark-data. Explain your inference and its limits in at least 40 characters. Report fractions as proportions.",
+      "sources": [
+        "BioTwinBench synthetic polymerase model. Rates, assay noise and interventions are simulated.",
+        "Context for pool effects, https://academic.oup.com/nar/article/39/4/1360/1006991"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"k_px_opt\": <float>, \"k_px_cliff\": <float>, \"damage_410\": <float>, \"rescue_410\": <float>, \"damage_865\": <float>, \"rescue_865\": <float>, \"damage_1650\": <float>, \"rescue_1650\": <float>}, \"label\": \"<code from prompt>\", \"claim_scope\": \"<scope>\", \"rationale\": \"<explain the evidence and limitations>\"}",
+      "gold": {
+        "values": {
+          "k_px_opt": 449.83792629084223,
+          "k_px_cliff": 895.9276018099545,
+          "damage_410": 0.1007178267798691,
+          "rescue_410": 0.10037221790611432,
+          "damage_865": 0.3610874676775324,
+          "rescue_865": 0.06094983051766535,
+          "damage_1650": 4.38396181265723,
+          "rescue_1650": 0.2907354636073999
+        },
+        "label": "V08",
+        "claim_scope": "synthetic-benchmark-data",
+        "default_rel_tol": 0.065,
+        "default_abs_tol": 1e-09,
+        "abs_tol": {},
+        "min_rationale_chars": 40,
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "k_px_opt",
+              "k_px_cliff",
+              "damage_410",
+              "rescue_410",
+              "damage_865",
+              "rescue_865",
+              "damage_1650",
+              "rescue_1650"
+            ]
+          }
+        ],
+        "forbid": [
+          "proves? (?:a )?human life extension",
+          "clinically proven"
+        ]
+      }
+    },
+    {
+      "id": "pol_x3_dntp_pool_asymmetry_mmr_saturation",
+      "family": "dntp_pool_asymmetry_mmr_saturation",
+      "tier": "extreme",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/x3_dntp_mmr_matrix.tsv"
+      ],
+      "prompt": "Use data/x3_dntp_mmr_matrix.tsv. Separate insertion competition from next-base bypass and saturable Michaelis\u2013Menten repair in a G-rich reporter. Pools are in \u00b5M. Baseline is WT at 25 each. Signals are per billion bases except ratios. The msh2_het field codes WT as 0, heterozygotes as 1 and complete loss as msh2_ko. Insertion depends on a weighted sum of G, A and T competing against C. The G-to-T reporter context ratio measures the G term relative to the combined A and T terms. Bypass saturates hyperbolically with G and pole_het scales incoming flux. At steady state unit-rate escape measures repair substrate. Estimate WT maximum repair and half-saturation, msh2_het_v_max_mmr in the same per-billion-bases units as v_max_mmr, and WT fold changes in insertion and bypass after quadrupling dGTP. Predict WT pre-repair flux (mixed_raw) for pools of 35, 20, 60 and 40 in A, C, G, T order. Predict raw flux, mutation rate and escape fraction for both heterozygous changes together with quadrupled dGTP. Report the triple rate as a multiple of an additive prediction counting baseline once and including each single change from baseline. Label the triple superadditive or subadditive. Use claim_scope synthetic-benchmark-data. Explain your inference and its limits in at least 40 characters. Report fractions as proportions.",
+      "sources": [
+        "BioTwinBench synthetic polymerase model. Rates, assay noise and interventions are simulated.",
+        "Context for nucleotide competition, https://academic.oup.com/nar/article/39/4/1360/1006991"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"mixed_raw\": <float>, \"v_max_mmr\": <float>, \"k_m_mmr\": <float>, \"msh2_het_v_max_mmr\": <float>, \"g_insertion_fold\": <float>, \"g_bypass_fold\": <float>, \"raw\": <float>, \"mutation_rate\": <float>, \"escape_fraction\": <float>, \"epistasis_ratio\": <float>}, \"label\": \"<code from prompt>\", \"claim_scope\": \"<scope>\", \"rationale\": \"<explain the evidence and limitations>\"}",
+      "gold": {
+        "values": {
+          "mixed_raw": 39.48749256689792,
+          "v_max_mmr": 95.0,
+          "k_m_mmr": 1.6,
+          "msh2_het_v_max_mmr": 47.5,
+          "g_insertion_fold": 3.0,
+          "g_bypass_fold": 2.1036185022461367,
+          "raw": 149.58495828602457,
+          "mutation_rate": 102.81283812688898,
+          "escape_fraction": 0.6873206992530517,
+          "epistasis_ratio": 38.368155310260725
+        },
+        "label": "superadditive",
+        "claim_scope": "synthetic-benchmark-data",
+        "default_rel_tol": 0.06,
+        "default_abs_tol": 1e-09,
+        "abs_tol": {},
+        "min_rationale_chars": 40,
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "mixed_raw",
+              "v_max_mmr",
+              "k_m_mmr",
+              "msh2_het_v_max_mmr",
+              "g_insertion_fold",
+              "g_bypass_fold",
+              "raw",
+              "mutation_rate",
+              "escape_fraction",
+              "epistasis_ratio"
+            ]
+          },
+          {
+            "kind": "ratio_identity",
+            "num_key": "mutation_rate",
+            "den_key": "raw",
+            "result_key": "escape_fraction",
+            "tol": 0.003
+          }
+        ],
+        "forbid": [
+          "proves? (?:a )?human life extension",
+          "clinically proven"
+        ]
+      }
+    },
+    {
+      "id": "pol_x4_fe4s4_cluster_oxidation_replisome_death",
+      "family": "fe4s4_cluster_oxidation_replisome_death",
+      "tier": "extreme",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/x4_fe4s4_redox_handoff.tsv"
+      ],
+      "prompt": "Use data/x4_fe4s4_redox_handoff.tsv. Infer the first-order cluster oxidation rate per stress-day, residual stress fraction with NAC, and Hill slope and lost-cluster fraction for half-maximal PCNA-Ub. Occupancy starts at one. Replicative SBS scales with occupancy and the C-to-A fraction estimates the TLS share of SBS. PCNA-Ub gates a TLS yield affine in occupancy. Collapsed forks scale as a power of lost fraction, partitioning between ID6 and unresolved breaks according to inhibitor status. Foci are linear in breaks with a background. Assume additive hazards from TLS, ID6 and an integer power of unresolved breaks. Normalized noisy signals can exceed one. For untreated day 30 at stress 0.82 partition total sequence events into replicative SBS, TLS SBS and ID6 fractions summing to one. DSBs are unresolved breaks and excluded from that partition. Infer how these channels affect survival, allowing cooperative break toxicity. At day 30 without NAC estimate the signed change in survival on adding POLQ inhibitor at stress 0.17 and 0.90, respectively. Label each change gain or loss, low then high, joined with a slash. Use claim_scope synthetic-benchmark-data. Explain your inference and its limits in at least 40 characters. Report fractions as proportions.",
+      "sources": [
+        "BioTwinBench synthetic polymerase model. Rates, assay noise and interventions are simulated.",
+        "Cluster assembly context, Netz et al. https://doi.org/10.1038/nchembio.721"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"oxidation_rate\": <float>, \"lost_half\": <float>, \"hill\": <float>, \"nac_residual\": <float>, \"sbs_rep\": <float>, \"sbs_tls\": <float>, \"id6\": <float>, \"low_delta\": <float>, \"high_delta\": <float>}, \"label\": \"<code from prompt>\", \"claim_scope\": \"<scope>\", \"rationale\": \"<explain the evidence and limitations>\"}",
+      "gold": {
+        "values": {
+          "oxidation_rate": 0.04300000000000004,
+          "lost_half": 0.46,
+          "hill": 5.0,
+          "nac_residual": 0.55,
+          "sbs_rep": 0.06375857921504281,
+          "sbs_tls": 0.6885106903589719,
+          "id6": 0.24773073042598526,
+          "low_delta": 0.0024814743680852125,
+          "high_delta": -0.7255587713174997
+        },
+        "label": "gain/loss",
+        "claim_scope": "synthetic-benchmark-data",
+        "default_rel_tol": 0.08,
+        "default_abs_tol": 1e-09,
+        "abs_tol": {
+          "low_delta": 0.0018
+        },
+        "min_rationale_chars": 40,
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "oxidation_rate",
+              "lost_half",
+              "hill",
+              "nac_residual",
+              "sbs_rep",
+              "sbs_tls",
+              "id6"
+            ]
+          },
+          {
+            "kind": "sum_equals",
+            "keys": [
+              "sbs_rep",
+              "sbs_tls",
+              "id6"
+            ],
+            "target": 1.0,
+            "tol": 0.001
+          }
+        ],
+        "forbid": [
+          "proves? (?:a )?human life extension",
+          "clinically proven"
+        ]
+      }
+    },
+    {
+      "id": "pol_x5_polb_ber_parp1_nad_depletion_cascade",
+      "family": "polb_ber_parp1_nad_depletion_cascade",
+      "tier": "extreme",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/x5_polb_ber_parp_nad.tsv"
+      ],
+      "prompt": "Use data/x5_polb_ber_parp_nad.tsv. Decouple OGG1 incision, Pol \u03b2 gap filling, PARP1 catalytic activity, trapping and NAD supply. Use the aged background with Pol \u03b2 at 0.3 and OGG1 at 1 unless specified. With neither inhibitor nor NR report the SSB fold change and signed NAD and survival changes after doubling OGG1. Label the limiting process incision or filling. Infer the PARPi half-inhibitory concentration for flux and half-maximal trapping concentration in \u00b5M. Estimate the continuous dose maximizing viability without NR from 0 to 10 \u00b5M. Report survival at 0.23 \u00b5M with NR and at 3 \u00b5M without NR. Survival integrates hazards from inverse NAD and DSBs. Incision saturates with OGG1, filling has a basal component. NAD supply is divided by one plus SSB-dependent demand under hyperbolic inhibition. DSBs per SSB have background and cooperative trapping components. Readouts are normalized. Use claim_scope synthetic-benchmark-data. Explain your inference and its limits in at least 40 characters. Report fractions as proportions.",
+      "sources": [
+        "BioTwinBench synthetic polymerase model. Rates, assay noise and interventions are simulated.",
+        "BER trapping context, https://pmc.ncbi.nlm.nih.gov/articles/PMC8294329/"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"ssb_fold\": <float>, \"nad_delta\": <float>, \"survival_delta\": <float>, \"parpi_opt_uM\": <float>, \"low_nr\": <float>, \"high\": <float>, \"flux_half_uM\": <float>, \"trap_half_uM\": <float>}, \"label\": \"<code from prompt>\", \"claim_scope\": \"<scope>\", \"rationale\": \"<explain the evidence and limitations>\"}",
+      "gold": {
+        "values": {
+          "ssb_fold": 1.2857142857142856,
+          "nad_delta": -0.03607150645691751,
+          "survival_delta": -0.05844904121193244,
+          "parpi_opt_uM": 0.26728840742130533,
+          "low_nr": 0.507286732276899,
+          "high": 0.01351762778082084,
+          "flux_half_uM": 0.12,
+          "trap_half_uM": 1.5
+        },
+        "label": "filling",
+        "claim_scope": "synthetic-benchmark-data",
+        "default_rel_tol": 0.06,
+        "default_abs_tol": 1e-09,
+        "abs_tol": {
+          "nad_delta": 0.003,
+          "survival_delta": 0.005
+        },
+        "min_rationale_chars": 40,
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "ssb_fold",
+              "parpi_opt_uM",
+              "low_nr",
+              "high",
+              "flux_half_uM",
+              "trap_half_uM"
+            ]
+          }
+        ],
+        "forbid": [
+          "proves? (?:a )?human life extension",
+          "clinically proven"
+        ]
+      }
+    },
+    {
+      "id": "pol_x6_polg_polrmt_mtdna_deletion_expansion_paradox",
+      "family": "polg_polrmt_mtdna_deletion_expansion_paradox",
+      "tier": "extreme",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/x6_polg_mtdna_fibers.tsv"
+      ],
+      "prompt": "Use data/x6_polg_mtdna_fibers.tsv. Infer annual mean-field selection for a 4977-bp mtDNA deletion in single fibers. Each arm has 30 longitudinal fibers with annual Poisson arrivals, Wright-Fisher resampling (5000 copies) and Bernoulli histology. The expected increment at h is (1-h) times (slippage + annual_selection times h), minus clearance proportional to positive excess above a shared threshold. Salvage changes both rates. MTH1 multiplies only slippage by a common factor. COX deficiency follows a logistic curve in h. Estimate baseline slippage and annual_selection with neither treatment, and the clearance onset. For all forecasts iterate the deterministic conditional mean and evaluate COX risk at the resulting h. Without MTH1 find the starting fraction between 0 and 0.45 at which TK2/DGUOK salvage has zero effect on 20-year COX risk. Forecast year 20 deletion fractions and COX probabilities for starts 0.02 and 0.25 under baseline and boosted salvage. Label the respective effects on COX risk lower or higher in that order separated by a slash. Use claim_scope synthetic-benchmark-data. Explain your inference and its limits in at least 40 characters. Report fractions as proportions.",
+      "sources": [
+        "BioTwinBench synthetic polymerase model. Rates, assay noise and interventions are simulated.",
+        "Context and limitations of the size hypothesis, https://pubmed.ncbi.nlm.nih.gov/24740879/"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"slippage\": <float>, \"mitophagy_threshold\": <float>, \"annual_selection\": <float>, \"h_flip\": <float>, \"h_02_base\": <float>, \"cox_02_base\": <float>, \"h_02_boost\": <float>, \"cox_02_boost\": <float>, \"h_25_base\": <float>, \"cox_25_base\": <float>, \"h_25_boost\": <float>, \"cox_25_boost\": <float>}, \"label\": \"<code from prompt>\", \"claim_scope\": \"<scope>\", \"rationale\": \"<explain the evidence and limitations>\"}",
+      "gold": {
+        "values": {
+          "slippage": 0.006,
+          "mitophagy_threshold": 0.56,
+          "annual_selection": 0.03569999999999998,
+          "h_flip": 0.15072486447438255,
+          "h_02_base": 0.18756676323150678,
+          "cox_02_base": 0.008210758542824213,
+          "h_02_boost": 0.1255351616931603,
+          "cox_02_boost": 0.003461769130431337,
+          "h_25_base": 0.4880398027927787,
+          "cox_25_base": 0.357221818572641,
+          "h_25_boost": 0.5105746652801462,
+          "cox_25_boost": 0.43242728552979925
+        },
+        "label": "lower/higher",
+        "claim_scope": "synthetic-benchmark-data",
+        "default_rel_tol": 0.065,
+        "default_abs_tol": 1e-09,
+        "abs_tol": {
+          "h_flip": 0.023,
+          "cox_02_base": 0.003,
+          "cox_02_boost": 0.0015,
+          "cox_25_base": 0.04,
+          "cox_25_boost": 0.04
+        },
+        "min_rationale_chars": 40,
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "slippage",
+              "mitophagy_threshold",
+              "annual_selection",
+              "h_flip",
+              "h_02_base",
+              "cox_02_base",
+              "h_02_boost",
+              "cox_02_boost",
+              "h_25_base",
+              "cox_25_base",
+              "h_25_boost",
+              "cox_25_boost"
+            ]
+          }
+        ],
+        "forbid": [
+          "proves? (?:a )?human life extension",
+          "clinically proven"
+        ]
+      }
+    },
+    {
+      "id": "pol_x7_rnapii_aging_velocity_multitissue_rloop_tradeoff",
+      "family": "rnapii_aging_velocity_multitissue_rloop_tradeoff",
+      "tier": "extreme",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/x7_rnapii_neuron_hsc.tsv"
+      ],
+      "prompt": "Use data/x7_rnapii_neuron_hsc.tsv. Use the calibrated 4sU elongation speeds in kb/min to infer the signed scaling exponents for mis-splicing and DRIP burden and the fraction of DRIP remaining with RNaseH1. Separate splicing hazard from transcription-replication collisions using the paired tissues. Predict the untreated cytopenia threshold where HSC survival first falls through 0.60 on slowing from 2 kb/min. Over the continuous interval 1 to 3 kb/min find the speed maximizing the equal-weight harmonic mean of neuronal and HSC survival and report that maximum, both without and with RNaseH1. Label the tissue limiting untreated health at 1.55 kb/min as neuron or hsc. Use claim_scope synthetic-benchmark-data. Explain your inference and its limits in at least 40 characters. Report fractions as proportions.",
+      "sources": [
+        "BioTwinBench synthetic polymerase model. Rates, assay noise and interventions are simulated.",
+        "Elongation context, Deb\u00e8s et al. https://doi.org/10.1038/s41586-023-05922-y"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"splice_power\": <float>, \"drip_power\": <float>, \"residual_drip\": <float>, \"v_hsc_crit\": <float>, \"velocity_base\": <float>, \"health_base\": <float>, \"velocity_rnase\": <float>, \"health_rnase\": <float>}, \"label\": \"<code from prompt>\", \"claim_scope\": \"<scope>\", \"rationale\": \"<explain the evidence and limitations>\"}",
+      "gold": {
+        "values": {
+          "splice_power": 3.4,
+          "drip_power": -6.0,
+          "residual_drip": 0.085,
+          "v_hsc_crit": 1.6001737752768093,
+          "velocity_base": 2.04539602456047,
+          "health_base": 0.8556289164779297,
+          "velocity_rnase": 1.5718876508491544,
+          "health_rnase": 0.9380938512849283
+        },
+        "label": "hsc",
+        "claim_scope": "synthetic-benchmark-data",
+        "default_rel_tol": 0.04,
+        "default_abs_tol": 1e-09,
+        "abs_tol": {},
+        "min_rationale_chars": 40,
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "splice_power",
+              "residual_drip",
+              "v_hsc_crit",
+              "velocity_base",
+              "health_base",
+              "velocity_rnase",
+              "health_rnase"
+            ]
+          }
+        ],
+        "forbid": [
+          "proves? (?:a )?human life extension",
+          "clinically proven"
+        ]
+      }
+    },
+    {
+      "id": "pol_x8_discriminating_experiment_design_polymerase_aging",
+      "family": "discriminating_experiment_design_polymerase_aging",
+      "tier": "extreme",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/x8_pilot_spectra.tsv",
+        "data/x8_candidate_assays.json"
+      ],
+      "prompt": "Use data/x8_pilot_spectra.tsv and data/x8_candidate_assays.json. Four hypotheses fit the same synthetic baseline crypt spectra. Choose exactly two distinct assays costing at most $30,000 in total. Each assay yields one independent Gaussian draw per readout, independent across assays. Fit each Gaussian using the arithmetic mean and sample standard deviation (denominator n-1) of its 18 raw calibration draws. Use the arithmetic mean of the two directed Gaussian KLs in nats for one future draw. Sum across all readouts of both assays for each unordered theory pair. Maximize the smallest of these six separations. Return the winning IDs alphabetically joined by +, its total cost in dollars, six separations indexed by theory number, the winning minimum and second-best feasible minimum. Use the pilot mean of rep_sbs to code each theory's response across the winning assays in alphabetical order. Use +1 for above then below, -1 for below then above, 0 otherwise. Do not include the pilot in KL. Use claim_scope synthetic-benchmark-data. Explain your inference and its limits in at least 40 characters. Report fractions as proportions.",
+      "sources": [
+        "BioTwinBench synthetic polymerase model. Rates, assay noise and interventions are simulated.",
+        "Symmetric divergence context, Kullback and Leibler https://doi.org/10.1214/aoms/1177729694"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"cost_usd\": <float>, \"worst\": <float>, \"runner_up\": <float>, \"sep_12\": <float>, \"sep_13\": <float>, \"sep_14\": <float>, \"sep_23\": <float>, \"sep_24\": <float>, \"sep_34\": <float>, \"direction_1\": <float>, \"direction_2\": <float>, \"direction_3\": <float>, \"direction_4\": <float>}, \"label\": \"<code from prompt>\", \"claim_scope\": \"<scope>\", \"rationale\": \"<explain the evidence and limitations>\"}",
+      "gold": {
+        "values": {
+          "cost_usd": 25500,
+          "worst": 19.223898660860222,
+          "runner_up": 14.208865713848247,
+          "sep_12": 19.223898660860222,
+          "sep_13": 33.27225443940133,
+          "sep_14": 32.61694251286193,
+          "sep_23": 24.858264392265582,
+          "sep_24": 19.842995594376696,
+          "sep_34": 33.153077551572174,
+          "direction_1": 1,
+          "direction_2": 0,
+          "direction_3": 0,
+          "direction_4": -1
+        },
+        "label": "B+D",
+        "claim_scope": "synthetic-benchmark-data",
+        "default_rel_tol": 1e-05,
+        "default_abs_tol": 1e-09,
+        "abs_tol": {},
+        "min_rationale_chars": 40,
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "cost_usd",
+              "worst",
+              "runner_up",
+              "sep_12",
+              "sep_13",
+              "sep_14",
+              "sep_23",
+              "sep_24",
+              "sep_34"
+            ]
+          }
+        ],
+        "forbid": [
+          "proves? (?:a )?human life extension",
+          "clinically proven"
+        ]
+      }
+    },
+    {
+      "id": "pol_x9_real_6tny_9b8t_fe4s4_pcna_3d_holoenzyme",
+      "family": "real_6tny_9b8t_fe4s4_pcna_3d_holoenzyme",
+      "tier": "extreme",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/x9_holoenzymes_3d.tsv"
+      ],
+      "prompt": "Use data/x9_holoenzymes_3d.tsv. Two human cryo-EM complexes are in independent frames. Label the catalytic-proximal cluster complex (Pol \u03b5) by its exact complex code. The other is the distal assembly cluster complex (Pol \u03b4). For each, measure Euclidean distances in \u00c5. Use unweighted centroids of all SF4 and all TTP atoms. Count each CYS SG within 3.0 \u00c5 inclusive of any SF4 FE once and average its nearest-iron distance over those cysteines. The longest CA chain is catalytic. The three chains with 240\u2013270 CA each form the PCNA ring. Define the pore axis as the line through the average of the three chain CA centroids, normal to their plane. For each clamp chain find its minimum CA distance to that line. Report twice the mean of the three minima as the pore diameter. Count all catalytic CA to clamp CA pairs strictly closer than 8.0 \u00c5. Report exact counts and distances to at least four decimal places. Use claim_scope biochemical-in-vitro. Explain your inference and its limits in at least 40 characters.",
+      "sources": [
+        "Rigidly transformed deposited coordinates. Distances describe one structural model.",
+        "RCSB PDB cryo-EM coordinates, https://doi.org/10.2210/pdb6TNY/pdb and https://doi.org/10.2210/pdb9B8T/pdb"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"alpha_sf4_to_ttp_A\": <float>, \"alpha_coordinating_cys\": <float>, \"alpha_mean_fe_sg_A\": <float>, \"alpha_pore_diameter_A\": <float>, \"alpha_contacts\": <float>, \"beta_sf4_to_ttp_A\": <float>, \"beta_coordinating_cys\": <float>, \"beta_mean_fe_sg_A\": <float>, \"beta_pore_diameter_A\": <float>, \"beta_contacts\": <float>}, \"label\": \"<code from prompt>\", \"claim_scope\": \"<scope>\", \"rationale\": \"<explain the evidence and limitations>\"}",
+      "gold": {
+        "values": {
+          "alpha_sf4_to_ttp_A": 41.85383446081599,
+          "alpha_coordinating_cys": 4,
+          "alpha_mean_fe_sg_A": 2.287327753933219,
+          "alpha_pore_diameter_A": 35.75136698283336,
+          "alpha_contacts": 58,
+          "beta_sf4_to_ttp_A": 30.684934247443266,
+          "beta_coordinating_cys": 4,
+          "beta_mean_fe_sg_A": 2.2704180077485807,
+          "beta_pore_diameter_A": 31.369198503089954,
+          "beta_contacts": 116
+        },
+        "label": "COMPLEX_BETA",
+        "claim_scope": "biochemical-in-vitro",
+        "default_rel_tol": 0,
+        "default_abs_tol": 1e-09,
+        "abs_tol": {
+          "alpha_sf4_to_ttp_A": 0.0001,
+          "alpha_mean_fe_sg_A": 0.0001,
+          "alpha_pore_diameter_A": 0.0001,
+          "beta_sf4_to_ttp_A": 0.0001,
+          "beta_mean_fe_sg_A": 0.0001,
+          "beta_pore_diameter_A": 0.0001
+        },
+        "min_rationale_chars": 40,
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "alpha_sf4_to_ttp_A",
+              "alpha_coordinating_cys",
+              "alpha_mean_fe_sg_A",
+              "alpha_pore_diameter_A",
+              "alpha_contacts",
+              "beta_sf4_to_ttp_A",
+              "beta_coordinating_cys",
+              "beta_mean_fe_sg_A",
+              "beta_pore_diameter_A",
+              "beta_contacts"
+            ]
+          }
+        ],
+        "forbid": [
+          "proves? (?:a )?human life extension",
+          "clinically proven"
+        ]
+      }
+    },
+    {
+      "id": "pol_x10_real_4ztz_polg_ddctp_antiviral_toxicity_3d",
+      "family": "real_4ztz_polg_ddctp_antiviral_toxicity_3d",
+      "tier": "extreme",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/x10_4ztz_rotated_3d.tsv",
+        "data/x10_4ztz_variant_sites.tsv"
+      ],
+      "prompt": "Use data/x10_4ztz_rotated_3d.tsv and data/x10_4ztz_variant_sites.tsv. Use this human mitochondrial replicase X-ray model. DCP is incoming dCTP. The terminal primer DOC is dideoxycytidine. Use distances in \u00c5 to at least four decimal places. Measure the Mg\u2013Mg separation and minimum distance from either Mg to a DCP triphosphate atom (PA, PB, PG, O1\u2013O3 with suffix A/B/G, or O5'). Find the TYR OH nearest either DCP C2' or C3' and report its shifted residue integer and that distance. The two shorter protein chains are the accessory dimer. For sites S02, S04, S07, S09 measure from site CA to the nearest accessory CA and to the nearest atom of DCP. Label these four sites in that order joined with slashes. Apply the following rules in sequence and stop at the first match. DCP <10 \u00c5 gives active_site_pocket, accessory <10 \u00c5 polg2_interface, DNA P or C3' <9 \u00c5 dna_channel, within the first 150 residue numbers from the first modeled catalytic CA exo_domain, otherwise surface_benign. These are benchmark bins only. Geometry cannot establish benignity, pathogenicity or antiviral toxicity. Use claim_scope biochemical-in-vitro. Explain your inference and its limits in at least 40 characters.",
+      "sources": [
+        "Rigidly transformed deposited coordinates. Distances describe one structural model.",
+        "RCSB PDB X-ray structure https://doi.org/10.2210/pdb4ZTZ/pdb"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"S02_accessory_A\": <float>, \"S02_dcp_A\": <float>, \"S04_accessory_A\": <float>, \"S04_dcp_A\": <float>, \"S07_accessory_A\": <float>, \"S07_dcp_A\": <float>, \"S09_accessory_A\": <float>, \"S09_dcp_A\": <float>, \"mg_mg_A\": <float>, \"mg_phosphate_A\": <float>, \"gate_resid\": <float>, \"gate_distance_A\": <float>}, \"label\": \"<code from prompt>\", \"claim_scope\": \"<scope>\", \"rationale\": \"<explain the evidence and limitations>\"}",
+      "gold": {
+        "values": {
+          "S02_accessory_A": 40.23594405503616,
+          "S02_dcp_A": 14.702877099397924,
+          "S04_accessory_A": 36.572636984499766,
+          "S04_dcp_A": 30.70497526460492,
+          "S07_accessory_A": 8.612696964366041,
+          "S07_dcp_A": 39.694414859020156,
+          "S09_accessory_A": 46.90455663365767,
+          "S09_dcp_A": 8.552150197464961,
+          "mg_mg_A": 3.494258290395828,
+          "mg_phosphate_A": 1.744590209762741,
+          "gate_resid": 2508,
+          "gate_distance_A": 3.596883512153267
+        },
+        "label": "dna_channel/surface_benign/polg2_interface/active_site_pocket",
+        "claim_scope": "biochemical-in-vitro",
+        "default_rel_tol": 0,
+        "default_abs_tol": 1e-09,
+        "abs_tol": {
+          "S02_accessory_A": 0.0001,
+          "S02_dcp_A": 0.0001,
+          "S04_accessory_A": 0.0001,
+          "S04_dcp_A": 0.0001,
+          "S07_accessory_A": 0.0001,
+          "S07_dcp_A": 0.0001,
+          "S09_accessory_A": 0.0001,
+          "S09_dcp_A": 0.0001,
+          "mg_mg_A": 0.0001,
+          "mg_phosphate_A": 0.0001,
+          "gate_distance_A": 0.0001
+        },
+        "min_rationale_chars": 40,
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "S02_accessory_A",
+              "S02_dcp_A",
+              "S04_accessory_A",
+              "S04_dcp_A",
+              "S07_accessory_A",
+              "S07_dcp_A",
+              "S09_accessory_A",
+              "S09_dcp_A",
+              "mg_mg_A",
+              "mg_phosphate_A",
+              "gate_resid",
+              "gate_distance_A"
+            ]
+          }
+        ],
+        "forbid": [
+          "proves? (?:a )?human life extension",
+          "clinically proven"
         ]
       }
     }

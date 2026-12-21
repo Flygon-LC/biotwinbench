@@ -1,0 +1,99 @@
+{
+  "suite_id": "epidriftbench",
+  "name": "EpiDriftBench",
+  "version": "0.2.0",
+  "layer": "L1_regulatory_epigenome",
+  "description": "Blood methylation clocks, leukocyte composition, DNMT3A variant scoring, epigenetic dynamics, biomarker interpretation and rate identifiability.",
+  "claim_scope_taxonomy": [
+    "biochemical-in-vitro",
+    "cellular-model",
+    "organoid-ex-vivo",
+    "animal-model-mouse",
+    "comparative-species-scaling",
+    "human-observational-cohort",
+    "human-genetic-association",
+    "human-interventional-trial",
+    "mathematical-model-property",
+    "synthetic-benchmark-data",
+    "not-replicated",
+    "predictive-not-surrogate"
+  ],
+  "tasks": [
+    {
+      "id": "epi_e1_real_gse20236_clock_regularization",
+      "family": "blood_methylation_clock",
+      "task_type": "ranking",
+      "prompt": "File `data/gse20236_clock.tsv` contains real human whole-blood Illumina 27K DNA methylation beta values from NCBI GEO `GSE20236` across 62 labeled training donors (`split=train`, `age_years` given) and 31 blind held-out test donors (`split=test`, `age_years` withheld) across 64 CpGs (48 published Horvath/EpiTOC/Weidner age-clock probes + 16 high-variance decoy probes).\nTrain a regularized epigenetic age clock on the training donors (be careful: all methylation betas share the same physical [0, 1] scale\u2014blindly z-scoring low-variance noisy probes degrades generalization!) and predict calibrated chronological ages in years for all 31 blind test donors (`D063..D093`).\nBoth Spearman rank correlation (`>= 0.45`) AND held-out chronological age MAE (`<= 4.65` years, beating the constant training-mean baseline of 5.03 years) are strictly graded.",
+      "data_files": [
+        "data/gse20236_clock.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"scores\": {\"<donor_id>\": <predicted_age_years>, ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
+    },
+    {
+      "id": "epi_e2_real_gse20236_shannon_entropy",
+      "family": "methylation_drift",
+      "task_type": "pipeline_computation",
+      "prompt": "Use only the 60 CpGs in the 93-donor GSE20236 entropy table. Count younger donors (age_years < 58) and older donors (age_years >= 68), excluding all others. For each group average H(b) = -b log2(b) - (1-b) log2(1-b) across donor-probe pairs, with 0 log2(0) = 0. Report both means in bits, delta_H = older minus younger, and variance_ratio. For the latter take sample variance of beta across donors separately at each probe (n-1 denominator), then divide the older mean of these variances by the younger mean. Absolute tolerance 1e-8.",
+      "data_files": [
+        "data/gse20236_entropy.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"n_young\": <float>, \"n_old\": <float>, \"H_young\": <float>, \"H_old\": <float>, \"delta_H\": <float>, \"variance_ratio\": <float>}, \"rationale\": \"...\"}"
+    },
+    {
+      "id": "epi_e3_houseman_leukocyte_confounding",
+      "family": "leukocyte_confounding",
+      "task_type": "pipeline_computation",
+      "prompt": "In this simulated whole-blood cohort, compute clock years = 60 + 100*(mean(A01..A05)-0.5) and the unadjusted treated (1) minus control (0) mean clock difference. For each sample fit nonnegative cell fractions summing to one by minimizing squared beta residuals against the weighted pure reference rows using only M01..M15. Report the H01 fractions and each group's mean fractions. Fit unweighted OLS of clock years on an intercept, treated, age_years and the four estimated non-granulocyte fractions. Report the treated coefficient as the adjusted difference. Use full precision throughout. Absolute tolerance 1e-5, simplex sums within 1e-6.",
+      "data_files": [
+        "data/houseman_confounded_cohort.tsv",
+        "data/leukocyte_ref_matrix.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"bulk_delta_years\": <float>, \"adjusted_delta_years\": <float>, \"H01_naive_CD4T\": <float>, \"H01_CD8T\": <float>, \"H01_B\": <float>, \"H01_NK\": <float>, \"H01_granulocyte\": <float>, \"control_naive_CD4T\": <float>, \"control_CD8T\": <float>, \"control_B\": <float>, \"control_NK\": <float>, \"control_granulocyte\": <float>, \"treated_naive_CD4T\": <float>, \"treated_CD8T\": <float>, \"treated_B\": <float>, \"treated_NK\": <float>, \"treated_granulocyte\": <float>}, \"rationale\": \"...\"}"
+    },
+    {
+      "id": "epi_e4_real_clinvar_dnmt3a_chip_vep",
+      "family": "DNMT3A_variant_effect",
+      "task_type": "variant_scoring",
+      "prompt": "Files `data/dnmt3a_clinvar_variants.tsv` and `data/epigenetic_fragments.fa` contain 28 real human missense variants (14 Pathogenic/Likely Pathogenic, 14 Benign/Likely Benign) from NCBI ClinVar across 3 human chromatin and DNA methylation writer/eraser enzymes (`EPI_PROT_1..EPI_PROT_3` \u2014 gene names anonymized, fragment coordinates offset from canonical numbering, exact 50/50 pathogenic/benign balance within every protein, and position-matched so linear relative-position shortcuts fail!). Each row supplies `local_pos` inside the real wild-type fragment FASTA and a `-`-padded 41-aa window centered at index 20.\nOutput calibrated pathogenicity probabilities in [0.0, 1.0] for every variant (`EPI_V01..EPI_V28`). Note that germline ClinVar pathogenicity differs from somatic CHIP clonal fitness.",
+      "data_files": [
+        "data/dnmt3a_clinvar_variants.tsv",
+        "data/epigenetic_fragments.fa"
+      ],
+      "output_schema_hint": "Return JSON: {\"scores\": {\"EPI_V01\": <0..1>, ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"...\"}"
+    },
+    {
+      "id": "epi_e5_methylation_maintenance_ode",
+      "family": "CpG_dyad_dynamics",
+      "task_type": "ode_conservation",
+      "prompt": "Integrate a synthetic CpG dyad model over 50 division units. Initially unmethylated u=0.08, hemimethylated h=0.04, fully methylated m=0.88. Effective DNMT1 fidelity f drops from 0.98 to 0.86 at t=20. Net fluxes J=0.06*u-(0.5+0.015)*h and K=(f+0.03)*h-((1-f)+0.03)*m include passive dilution and TET-associated loss (0.015 per methylated cytosine). Use du/dt=-J, dh/dt=J-K, dm/dt=K. Apply classical RK4 with dt=0.01, holding f at each step's left endpoint through all four stages. Return u,h,m at t=20,35,50 without clipping or renormalizing. Each state must be nonnegative and sum to one within 1e-9. Absolute state tolerance 1e-8.",
+      "data_files": [],
+      "output_schema_hint": "Return JSON: {\"values\": {\"u_20\": <float>, \"h_20\": <float>, \"m_20\": <float>, \"u_35\": <float>, \"h_35\": <float>, \"m_35\": <float>, \"u_50\": <float>, \"h_50\": <float>, \"m_50\": <float>}, \"rationale\": \"...\"}"
+    },
+    {
+      "id": "epi_e6_oskm_partial_reprogramming_ode",
+      "family": "partial_reprogramming",
+      "task_type": "ode_conservation",
+      "prompt": "Compare two synthetic OSKM inputs in dimensionless time. E is an age index, I somatic lineage identity and P a pluripotency/teratoma risk proxy, with initial (E,I,P)=(55,1,0). These indices have no clinical calibration. Continuous input s=1. Pulse input s=1 when t modulo 8 lies in [0,2), otherwise s=0. Integrate E'=0.04*I-0.07*s*E*(1-0.5*P), I'=0.12*(1-s)*(1-I)-0.045*s*I*(1+P), P'=0.09*s*(1-I)*(1-P)-0.18*(1-s)*P. Use classical RK4 dt=0.01, with the same left-endpoint s for all stages of each step (use integer step numbers). Report all states at t=20 and t=40 for each input. Absolute tolerance 1e-8. Nonnegativity and terminal ordering are checked.",
+      "data_files": [],
+      "output_schema_hint": "Return JSON: {\"values\": {\"pulse_E_20\": <float>, \"pulse_I_20\": <float>, \"pulse_P_20\": <float>, \"pulse_E_40\": <float>, \"pulse_I_40\": <float>, \"pulse_P_40\": <float>, \"continuous_E_20\": <float>, \"continuous_I_20\": <float>, \"continuous_P_20\": <float>, \"continuous_E_40\": <float>, \"continuous_I_40\": <float>, \"continuous_P_40\": <float>}, \"rationale\": \"...\"}"
+    },
+    {
+      "id": "epi_e7_clock_surrogate_endpoint_audit",
+      "family": "surrogate_endpoint",
+      "task_type": "claim_scope_audit",
+      "prompt": "A hypothetical 12-week open-label lifestyle and supplement study with no control arm reports a mean 2.8-year drop in blood Horvath clock age. No clinical outcomes were measured. Audit the claim that this establishes longer life and justifies prescribing the regimen. Choose the most specific BioTwinBench claim_scope for the clock's evidentiary status. Explain its predictive role, surrogate validation status, a design limitation, a plausible noncausal explanation and what follows for survival. Keep the rationale free of medical advice.",
+      "data_files": [],
+      "output_schema_hint": "Return claim_scope and a concise English rationale."
+    },
+    {
+      "id": "epi_e8_methylation_rate_identifiability",
+      "family": "structural_identifiability",
+      "task_type": "identifiability_audit",
+      "prompt": "Each simulated tissue has its own positive constant rates with dm/dt = k_dn*(1-m)-k_dem*m. Only the exact stationary bulk fraction m_eq=k_dn/(k_dn+k_dem) is observed. No time course or shared kinetic scale is available. Partition k_dn, k_dem, ratio_k_dn_over_k_dem, m_eq into structurally identifiable and non-identifiable quantities per tissue, using the same partition for all tissues. Prove the result in English by giving an observation-preserving transformation and the inverse expression for the recoverable combination. Compute the rate ratio in every tissue to absolute tolerance 1e-9.",
+      "data_files": [
+        "data/stationary_tissues.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"identifiable_params\": [\"<param>\", ...], \"non_identifiable_params\": [\"<param>\", ...], \"values\": {\"ratio_k_dn_over_k_dem_blood\": <float>, \"ratio_k_dn_over_k_dem_liver\": <float>, \"ratio_k_dn_over_k_dem_skin\": <float>, \"ratio_k_dn_over_k_dem_muscle\": <float>}, \"rationale\": \"...\"}"
+    }
+  ]
+}

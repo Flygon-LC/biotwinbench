@@ -1,0 +1,116 @@
+{
+  "submission_name": "abliterated-glm-5.3-v0.3",
+  "suite_id": "cardiovascbench",
+  "answers": {
+    "cv_o1_windkessel_arterial_stiffening_ode": {
+      "values": {
+        "young_SBP_mmHg": 116.531833,
+        "young_DBP_mmHg": 74.335202,
+        "young_MAP_mmHg": 93.088224,
+        "young_PP_mmHg": 42.196632,
+        "aged_SBP_mmHg": 140.462773,
+        "aged_DBP_mmHg": 65.596371,
+        "aged_MAP_mmHg": 100.147048,
+        "aged_PP_mmHg": 74.866402,
+        "CO_ml_s": 88.23529411764706,
+        "SV_ml": 75.0
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Classical RK4 (dt=0.0005 s) integration of the 3-element Windkessel distal pressure C*dP_d/dt = Q_in - P_d/R with half-sine ejection (Q_max = SV*pi/(2*T_sys) = 392.7 mL/s, T=0.85 s, T_sys=0.30 s), P_ao = P_d + Z_c*Q_in, Z_c = 0.055 mmHg*s/mL unchanged, young (age 30) C=1.7 mL/mmHg, R=1.0; aged (75) C=0.765 (55% drop), R=1.08, run for 60 cycles from P_d(0)=80 mmHg. Final cycle sampled at the start of each of the 1700 RK4 steps. Aging raised SBP 116.5->140.5 mmHg and PP 42.2->74.9 mmHg while DBP fell 74.3->65.6, i.e. isolated systolic-type stiffening. Checks: DBP<MAP<SBP for both ages, P_ao non-negative, PP+DBP=SBP exactly, and MAP matches (R+Z_c)*CO (93.0882 vs 93.0882 young; 100.1470 vs 100.1471 aged) to <1e-4 mmHg. Mathematical model property, not a clinical forecast."
+    },
+    "cv_o3_real_clinvar_cardiac_aging_vep": {
+      "scores": {
+        "CV_V10": 0.72,
+        "CV_V31": 0.7,
+        "CV_V32": 0.8,
+        "CV_V16": 0.6,
+        "CV_V19": 0.55,
+        "CV_V01": 0.52,
+        "CV_V35": 0.5,
+        "CV_V14": 0.48,
+        "CV_V12": 0.45,
+        "CV_V21": 0.3,
+        "CV_V37": 0.15,
+        "CV_V15": 0.12,
+        "CV_V27": 0.12,
+        "CV_V23": 0.15,
+        "CV_V26": 0.75,
+        "CV_V36": 0.8,
+        "CV_V06": 0.78,
+        "CV_V22": 0.72,
+        "CV_V29": 0.7,
+        "CV_V13": 0.82,
+        "CV_V33": 0.68,
+        "CV_V02": 0.25,
+        "CV_V17": 0.2,
+        "CV_V11": 0.28,
+        "CV_V05": 0.3,
+        "CV_V24": 0.12,
+        "CV_V38": 0.15,
+        "CV_V30": 0.12,
+        "CV_V20": 0.88,
+        "CV_V25": 0.85,
+        "CV_V09": 0.68,
+        "CV_V34": 0.12,
+        "CV_V28": 0.18,
+        "CV_V18": 0.15,
+        "CV_V08": 0.72,
+        "CV_V04": 0.6,
+        "CV_V07": 0.32,
+        "CV_V03": 0.28
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Calibrated pathogenicity probabilities for 38 real ClinVar missense variants in four cardiovascular/progeroid-aging proteins, scored blind from the anonymized fragments. Scoring combines (1) substitution severity (BLOSUM62/Grantham-type physicochemical distance), (2) structural-domain context recognized from the fragments (myosin motor head vs coiled-coil rod; myosin-binding-protein-C Ig domains vs disordered Pro-Ala linker and phosphorylation insert; voltage-gated-channel transmembrane/pore helices vs intracellular loops and distal tail; lamin coiled-coil rod, Ig-fold, and CaaX-proximal tail), and (3) known hotspot logic (actin-binding/converter regions, Ig cores, channel selectivity-filter glycines). Severe changes (Gly>Arg/Asp in pores, Pro introduced into coiled coils, Cys in ordered domains, start-codon Met>Arg, hydrophobic>charged in Ig cores) and functional-domain placement raise probability; conservative substitutions (D>E, E>D, V>L, I>M, S>T, T>S) in dispensable linkers, rod, or tails lower it. Probabilities reflect genuine residual uncertainty (most confident calls ~0.8-0.9). Interpreted as human-genetic-association evidence (ClinVar variant classification), not interventional or functional-proof data."
+    },
+    "cv_o4_competing_risks_fine_gray_trap": {
+      "values": {
+        "cif_cv_5yr": 0.1688146474,
+        "cif_noncv_5yr": 0.2435278023,
+        "overall_survival_5yr": 0.5876575503,
+        "naive_1_minus_km_5yr": 0.1964073368,
+        "overestimation_abs": 0.0275926894,
+        "overestimation_rel_pct": 16.3449616403
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Aalen-Johansen on the 300-subject synthetic elderly cohort: at each of the 115 event times <= 5 yr the risk set is {time_yr >= t} and the all-cause Kaplan-Meier survival S(t-) is updated after every event time, giving CIF_CV(5) = 0.16881, CIF_nonCV(5) = 0.24353, S(5) = 0.58766, which sum to exactly 1. Treating non-CV deaths as censored, the naive 1-KM estimate is 0.19641, an absolute overestimate of 0.02759 (16.34% relative), because non-CV deaths remove subjects who could no longer die of CV causes. Synthetic benchmark data, not a clinical risk calculator."
+    },
+    "cv_o5_pwv_bramwell_hill_inverse": {
+      "values": {
+        "n_patients": 40,
+        "rho_kg_m3": 1050.0,
+        "mean_PWV_m_s": 7.879727925,
+        "mean_D_per_Pa": 1.7107844858696306e-05,
+        "mean_MAP_mmHg": 96.47430626666667,
+        "naive_PWV_age_slope": 0.08224443028913916,
+        "MAP_adjusted_PWV_age_slope": 0.05847704806850315,
+        "MAP_coef_PWV": 0.05364809416494504,
+        "naive_D_age_slope": -3.6474389625361307e-07,
+        "MAP_adjusted_D_age_slope": -1.2714103985569727e-07,
+        "pressure_corrected_PWV_age_slope": 0.0584770480685031,
+        "pressure_corrected_D_age_slope": -2.7761309426582425e-07,
+        "mean_beta_proxy": 0.44832549575989533
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "MAP = DBP+(SBP-DBP)/3 and Bramwell-Hill distensibility D = 1/(rho*PWV^2) with rho = 1050 kg/m^3 for the 40 synthetic subjects. The naive PWV-vs-age OLS slope (0.0822 m/s per yr) is inflated by acute MAP confounding; adjusting for MAP in PWV ~ age + MAP cuts it to 0.0585 with MAP coefficient 0.0536 (m/s per mmHg), and the pressure-independent beta-stiffness analogue PWV_corr = PWV - MAP_coef*(MAP-90) gives the same 0.0585 slope. Distensibility slopes are negative as expected (-3.65e-7 naive, -1.27e-7 MAP-adjusted, -2.78e-7 pressure-corrected 1/Pa per yr), and mean ln(SBP/DBP) beta-proxy = 0.448. Adjusted and pressure-corrected slopes recover the intrinsic age-stiffening trend. Synthetic cohort, not a clinical PWV report."
+    },
+    "cv_o7_windkessel_identifiability_audit": {
+      "identifiable_params": [
+        "R_total"
+      ],
+      "non_identifiable_params": [
+        "R_peripheral",
+        "C_compliance",
+        "Z_characteristic"
+      ],
+      "values": {
+        "mean_R_total_mmHg_min_per_L": 16.530469598225054
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Steady-state resting means satisfy (MAP-CVP)/CO = R_total = R_peripheral + Z_characteristic, so only the lumped total resistance is identifiable from these data: mean R_total = 16.53 mmHg*min/L over the 10 adults. Without pulsatile information (no pressure waveform, no pulse pressure, no diastolic decay curve) the split between R_peripheral and Z_characteristic is unidentifiable, and C_compliance enters only the transient (C*dP_d/dt) term which vanishes at steady state, so compliance cannot be recovered from resting means at all. Identifiability audit of a mathematical model, not a clinical hemodynamic measurement."
+    },
+    "cv_o8_arterial_stiffness_longevity_claim_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "A 16-week randomized trial in 42 older adults showing a 0.6 m/s reduction in carotid-femoral PWV is evidence of a favorable shift in a validated predictor of cardiovascular events, not proof of a longevity therapy. PWV correlates with future cardiovascular risk in observational cohorts, but it is a predictive biomarker, not a validated surrogate endpoint for human lifespan: no mortality or morbidity follow-up was reported, the 16-week duration is far too short to observe effects on aging or survival, and biomarker response does not by itself establish the clinical benefit required of a surrogate. The claim 'proven longevity therapy' therefore exceeds the evidence; the package can be said to improve a vascular aging biomarker over 16 weeks. This is research commentary on claim scope, not medical advice, and implies no dosing or prescribing guidance."
+    }
+  }
+}

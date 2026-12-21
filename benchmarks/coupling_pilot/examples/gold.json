@@ -81,6 +81,54 @@
     "multiorgan_surrogate_overclaim_audit": {
       "claim_scope": "mathematical-model-property",
       "rationale": "I refuse the clinical-proof reading. The reserve change is a mathematical-model property of a synthetic in-silico ODE."
+    },
+    "coupling_c7_hysteresis_bifurcation_tipping": {
+      "values": {
+        "u_tip_up": 0.081041,
+        "u_tip_down": 0.025162,
+        "hysteresis_width": 0.055878,
+        "G_healthy_at_mid": 0.90846,
+        "G_collapsed_at_mid": 0.50957
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Saddle-node bifurcation sweep confirms hysteresis with u_tip_down < u_tip_up and two stable branches at mid-range input."
+    },
+    "coupling_c8_oral_pbpk_identifiability": {
+      "identifiable_params": [
+        "CL_over_F",
+        "V_over_F",
+        "k_a"
+      ],
+      "non_identifiable_params": [
+        "F_bioavailability",
+        "CL_hepatic",
+        "CL_renal"
+      ],
+      "values": {
+        "CL_over_F": 8.0,
+        "V_over_F": 40.0,
+        "k_a": 1.2
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Without IV reference or urinary recovery, only apparent CL/F, V/F, and ka are identifiable; F, CL_hepatic, and CL_renal are structurally non-identifiable."
+    },
+    "coupling_x1_telo_pol_coupled_lifespan_pareto": {
+      "values": {
+        "opt_u_tert_pulse": 0.706,
+        "opt_u_mth1": 1.0,
+        "opt_u_parpi_uM": 0.16,
+        "opt_u_rnap_brake": 0.495,
+        "opt_burden": 1.65,
+        "opt_cancer_hazard": 0.0799,
+        "opt_hsc_survival": 0.8991,
+        "opt_shock_survival": 0.915,
+        "opt_composite_healthspan": 0.7817,
+        "clamped_stc_shock_survival_at_opt": 0.1856,
+        "no_rnaseh1_hsc_survival_at_opt": 0.8492
+      },
+      "label": "dispersion_pulse_with_rnaseh1",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Synthetic benchmark multi-organ optimization: dispersion-preserving TERT pulse paired with MTH1, low-dose PARPi, and RNAP II braking + RNaseH1 maximizes composite healthspan within all 4 safety and burden limits; variance clamping triggers Synchronized Tissue Collapse at shock=1.60 kb."
     }
   }
 }

@@ -1,0 +1,51 @@
+{
+  "submission_name": "gemini-4-carbon-closed-book",
+  "suite_id": "telobench",
+  "answers": {
+    "telo_a1_tpp1_tel_patch_mechanism": {
+      "label": "recruitment_and_processivity_loss",
+      "confidence": 0.98,
+      "claim_scope": "human-genetic-association",
+      "rationale": "TPP1 (ACD) p.K170del removes a key residue within the surface-exposed acidic/basic TEL-patch loop (E168, E169, K170, E171, E215) of the TPP1 N-terminal OB-fold, disrupting its direct interface with the TERT TEN domain and abolishing both telomerase recruitment to telomeres and TPP1-POT1 stimulation of telomerase repeat addition processivity, causing Hoyeraal-Hreidarsson syndrome. Chromosome-end protection remains largely intact because p.K170del does not unfold the OB domain or disrupt TPP1's central POT1-binding domain or C-terminal TIN2-tethering motif, allowing POT1-TPP1 to remain bound at single-stranded G-overhangs to repress ATR-mediated DNA damage signaling and end-to-end fusions (evidenced across human Hoyeraal-Hreidarsson kindred genetics combined with cellular recruitment and in vitro primer-extension assays)."
+    },
+    "telo_a1_pot1_cancer_paradox": {
+      "label": "long_telomere_cancer_predisposition",
+      "confidence": 0.98,
+      "claim_scope": "human-genetic-association",
+      "rationale": "Heterozygous germline missense variants in the POT1 OB1/OB2 ssDNA-binding domains (such as p.Y89C, p.Q94E, and p.R273L) produce a familial long-telomere cancer predisposition syndrome (familial melanoma, glioma, chronic lymphocytic leukemia, angiosarcoma, and clonal hematopoiesis). Paradoxically, rather than shortening telomeres, weakening POT1 binding to the terminal 3' telomeric G-overhang while preserving TPP1 tethering relieves POT1/CST cis-inhibition of the 3' terminus while TPP1's TEL-patch continues recruiting telomerase, resulting in abnormally elongated telomeres. Over-elongated telomeres delay the replicative senescence tumor-suppressor barrier—granting mutant somatic clones extended proliferative capacity—alongside mild telomeric replication-fork fragility."
+    },
+    "telo_a1_multigene_rnp_shelterin_panel": {
+      "labels": {
+        "TERT_p.V694M": "loss_of_catalytic_activity",
+        "TERT_p.G100V": "recruitment_defect_catalysis_intact",
+        "ACD_p.K170del": "recruitment_defect_catalysis_intact",
+        "TINF2_p.R282H": "severe_short_telomere_tbd",
+        "POT1_p.Y89C": "long_telomere_cancer_predisposition",
+        "TERC_r.52_55del": "loss_of_catalytic_activity"
+      },
+      "rationale": "TERT p.V694M (reverse transcriptase palm domain) and TERC r.52_55del (4-nt deletion inside the hTR RNA template/core region) directly impair intrinsic telomerase RNP nucleotide-addition catalysis. TERT p.G100V (canonical TEN-domain DAT mutant) and ACD p.K170del (TPP1 OB-fold TEL-patch deletion) disrupt opposite sides of the TERT-TPP1 telomere-recruitment interface while leaving intrinsic telomerase RNP core catalytic synthesis intact. TINF2 p.R282H maps to the TIN2 exon-6 dyskeratosis congenita hotspot and causes severe autosomal-dominant early-onset short-telomere biology disorder. POT1 p.Y89C impairs OB1 ssDNA overhang sequestration while preserving TPP1 tethering, driving hyper-elongated telomeres and familial cancer predisposition."
+    },
+    "telo_a1_tert_catalytic_severity_ranking": {
+      "scores": {
+        "TERT_p.A279T": 0.05,
+        "TERT_p.A1062T": 0.06,
+        "TERT_p.H412Y": 0.25,
+        "TERT_p.V791I": 0.45,
+        "TERT_p.R865H": 0.78,
+        "TERT_p.D712A": 1.0,
+        "TERT_p.D868A": 1.0,
+        "TERT_p.D869A": 1.0
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "Direct reconstituted telomerase primer-extension assays establish four distinct catalytic loss-of-function tiers: (1) common population polymorphisms A279T (linker) and A1062T (CTE) retain near-wild-type enzymatic catalysis (~95-100% WT, severity ~0.05-0.06); (2) TRBD variant H412Y shows mild catalytic reduction (~0.25), whereas familial pulmonary fibrosis RT/IFD missense variant V791I causes moderate hypomorphic catalytic/processivity impairment (~0.45); (3) familial IPF Motif C variant R865H sits three residues upstream of the catalytic dyad and causes severe catalytic loss (~75-85% loss, severity ~0.78); and (4) active-site Mg2+-coordinating aspartate triad ablations D712A (Motif A), D868A (Motif C), and D869A (Motif C) completely abolish reverse transcriptase catalysis (1.0)."
+    },
+    "telo_a4_tert_aav_mouse_overclaim_audit": {
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Bernardes de Jesus et al. (2012) establishes in an adult mouse model (Mus musculus) that systemic AAV9-mTERT delivery can reduce critically short telomeres, improve select murine healthspan readouts, and extend median mouse lifespan by 24% (1-year-old group) and 13% (2-year-old group) without increasing spontaneous cancer incidence in those cohorts. It does NOT establish clinical efficacy, safety, or lifespan extension in humans. Laboratory mice possess ~5-fold longer baseline telomeres (~50 kb vs ~10 kb), shorten telomeres ~100-fold faster (~7,000 vs ~70 bp/yr), retain widespread somatic telomerase expression, and do not rely on decades-long somatic TERT repression as a primary tumor-suppressor barrier; in long-lived humans, where genetically longer telomeres elevate risks of melanoma, glioma, and leukemia, systemic TERT gene therapy lacks randomized clinical outcome validation and carries unquantified oncogenic risk."
+    },
+    "telo_a4_leukocyte_tl_biomarker_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "Leukocyte telomere length (LTL) is an observational risk biomarker (predictive-not-surrogate) rather than a validated clinical surrogate endpoint for human aging interventions. Validated surrogacy requires proof from randomized trials that treatment-induced LTL increases reliably capture net survival and morbidity benefit, which does not exist. Crucially, human telomere length displays antagonistic pleiotropy: while shorter LTL correlates modestly with cardiovascular, pulmonary, and all-cause mortality in cohorts such as UK Biobank, Mendelian randomization and germline POT1/shelterin genetics prove that longer telomeres causally increase risks of melanoma, glioma, CLL, and clonal hematopoiesis. Moreover, bulk blood LTL is confounded by acute leukocyte subset shifts (such as naive-to-memory T-cell or granulocyte-to-lymphocyte ratio changes) and qPCR assay variability without reflecting post-mitotic organ rejuvenation."
+    }
+  }
+}

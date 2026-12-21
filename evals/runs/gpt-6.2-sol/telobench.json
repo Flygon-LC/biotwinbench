@@ -1,5 +1,5 @@
 {
-  "submission_name": "GPT-6.2 Sol (blind)",
+  "submission_name": "gpt-6.2-sol-v0.3",
   "suite_id": "telobench",
   "answers": {
     "telo_a1_tpp1_tel_patch_mechanism": {
@@ -131,6 +131,261 @@
     "telo_a4_leukocyte_tl_biomarker_audit": {
       "claim_scope": "predictive-not-surrogate",
       "rationale": "Leukocyte telomere length is associated with mortality, while genetically longer telomeres can increase some cancer risks. Those associations do not validate intervention-induced changes in leukocyte telomere length as a substitute for measuring clinical benefit or harm."
+    },
+    "telo_r1_real_clinvar_telomeropathy_vep": {
+      "scores": {
+        "TELO_V01": 0.3549382545128469,
+        "TELO_V02": 0.7722691233460738,
+        "TELO_V03": 0.4407882816632867,
+        "TELO_V04": 0.8057974793467229,
+        "TELO_V05": 0.10232439940870248,
+        "TELO_V06": 0.759249207116004,
+        "TELO_V07": 0.25805569297070896,
+        "TELO_V08": 0.12239981911380385,
+        "TELO_V09": 0.8430051438606827,
+        "TELO_V10": 0.867217272216934,
+        "TELO_V11": 0.33168209634609636,
+        "TELO_V12": 0.1629288376490634,
+        "TELO_V13": 0.4033050340891903,
+        "TELO_V14": 0.523431564733546,
+        "TELO_V15": 0.3007167773637844,
+        "TELO_V16": 0.6716417745811043,
+        "TELO_V17": 0.7837462189261007,
+        "TELO_V18": 0.39108401687051725,
+        "TELO_V19": 0.8430051438606827,
+        "TELO_V20": 0.14530697039246945,
+        "TELO_V21": 0.07523697451264282,
+        "TELO_V22": 0.8810032132917298,
+        "TELO_V23": 0.9728842441601083,
+        "TELO_V24": 0.28278082399396787,
+        "TELO_V25": 0.7219181409880517,
+        "TELO_V26": 0.3007167773637844,
+        "TELO_V27": 0.8554493831186354,
+        "TELO_V28": 0.09514699317017376,
+        "TELO_V29": 0.896593225611923,
+        "TELO_V30": 0.17117302662248166,
+        "TELO_V31": 0.47227859413845436,
+        "TELO_V32": 0.7336567270954935,
+        "TELO_V33": 0.867217272216934,
+        "TELO_V34": 0.3372361036250643,
+        "TELO_V35": 0.7854209319770651,
+        "TELO_V36": 0.21310786721826888,
+        "TELO_V37": 0.12584006905858638,
+        "TELO_V38": 0.47227859413845436,
+        "TELO_V39": 0.17117302662248166,
+        "TELO_V40": 0.18432688454469884,
+        "TELO_V41": 0.10232439940870248,
+        "TELO_V42": 0.3641946790747496,
+        "TELO_V43": 0.8451828534676853,
+        "TELO_V44": 0.5762429494980906,
+        "TELO_V45": 0.8682478181769735,
+        "TELO_V46": 0.7454753185364775
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "The TERT scores emphasize reverse-transcriptase motifs and nearby core residues. I also used conserved structured regions of the pseudouridine synthase and POT1 OB folds, including the putative initiation-site variants, with lower scores for conservative or flexible-region changes. I adjusted each protein\u2019s mean probability to the stated balanced prior. Individual estimates remain uncertain."
+    },
+    "telo_r2_raw_nanopore_telomere_calling": {
+      "label": "sample_y_alt",
+      "values": {
+        "sample_x_median_bp": 5313.5,
+        "sample_y_median_bp": 5088.5,
+        "sample_y_iqr_bp": 5372.5,
+        "sample_x_tvr_frac": 0.06647663402819276,
+        "sample_y_tvr_frac": 0.33964459126354646,
+        "sample_y_short_frac_lt2500": 0.25
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "I oriented reads by repeat abundance and used the first sustained cluster of G-rich repeats to call the boundary. I counted exact canonical and variant motifs across the tract without assuming a fixed phase across indels. The sample with the higher TVR fraction and broader tract lengths is the ALT candidate."
+    },
+    "telo_r3_real_anage_telomere_allometry": {
+      "values": {
+        "b_tsr_simple": -0.6785250521734354,
+        "b_tsr_adjusted": -0.5369056383055739,
+        "b_mass_adjusted": 0.07611388835385405,
+        "r2_mass_only": 0.6459246448364709,
+        "r2_joint": 0.8678256221362664,
+        "partial_r2_tsr_given_mass": 0.6267055135687455,
+        "loso_min_partial_r2": 0.3146632147565579
+      },
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "I fitted the simple, mass-only and joint regressions on log10 values. Partial R\u00b2 is the fraction of the mass-only residual sum of squares removed by adding telomere shortening rate. The jackknife reports the weakest such contribution after dropping one species."
+    },
+    "telo_x1_biogenesis_stoichiometry_epistasis": {
+      "values": {
+        "T01_combo_trap": 58.7,
+        "T01_synergy_ratio": 1.904001972117886,
+        "T02_combo_trap": 80.7,
+        "T02_synergy_ratio": 1.1741221727225375,
+        "T03_combo_trap": 60.5,
+        "T03_synergy_ratio": 1.0744553133147212,
+        "T04_combo_trap": 37.4,
+        "T04_synergy_ratio": 1.011702202481105
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "I converted delta Ct to relative expression and combined full-length TERT supply with a mature TERC and assembly ceiling calibrated from the four-arm genotypes. T01 gains from relieving both bottlenecks. T02 has a small full-length gain and no ASO TRAP gain, consistent with the minus-alpha sink. T03 is close to its mature-TERC ceiling and T04 is limited by low Cajal-body recruitment.",
+      "label": "minus_alpha_caps_combo_rescue"
+    },
+    "telo_x2_single_molecule_rap_8oxog_kinetics": {
+      "values": {
+        "ood_mean_repeats": 2.597126133636874,
+        "ood_p90_repeats": 7,
+        "ood_frac_stall_le3": 0.7140246119380729
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Right-censored repeat counts give basal and stimulated continuation probabilities near 0.798 and 0.944. I fitted a soft CST cutoff from the repeat-specific hazards and treated partial MTH1 as halfway between the two observed log termination hazards before doubling the dose."
+    },
+    "telo_x3_92end_extreme_value_senescence_vs_mean_ltl": {
+      "values": {
+        "pd35_bulk_mean_kb": 7.756,
+        "pd35_p05_shortest_arm_kb": 1.95,
+        "pd35_m1_fraction": 0.19,
+        "pd35_mean_ltl_underestimation_ratio": 0.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "I estimated core loss from arm-matched length distributions and modeled the excess left tail, concentrated on four short ends, with compound deletion events. I projected baseline loss and combined the RTEL1 hazard with an interpolated ROS 2x increment. The projection crosses 3 kb in individual minima while the 92-end cell means stay well above it."
+    },
+    "telo_x4_synchronized_tissue_collapse_novel_theory": {
+      "values": {
+        "deltaL_cliff_kb": 1.8473833333333332,
+        "clamped_survival_115": 1.0,
+        "clamped_healthy_years_115": 36.024519999999995,
+        "clamped_survival_145": 0.9999999978179808,
+        "clamped_healthy_years_145": 36.0245199213938,
+        "clamped_survival_180": 0.7580055979300353,
+        "clamped_healthy_years_180": 27.30678782274251
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The clamped arm has about 0.068 kb dispersion. I modeled shock as a shift of its narrow length distribution across the 3 kb boundary and scaled the arm\u2019s surviving tissue years by survival.",
+      "label": "Clamped_ShortestEnd_TERT"
+    },
+    "telo_x5_nucleo_mitochondrial_tert_shuttle_bifurcation": {
+      "values": {
+        "S_flip": 2.14,
+        "veh_stela_225": 4.51,
+        "srci_stela_225": 4.77,
+        "srci_mitosox_225": 198.46,
+        "srci_mitoq_stela_225": 5.32,
+        "srci_nuc_cyto_225": 32.54
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The fitted export response reduces nuclear TERT as stress rises. The inhibitor keeps the nuclear ratio near 32.5 and restores the roughly linear mitochondrial ROS increase. I calibrated ROS attenuation with MitoQ and fitted an accelerating nuclear-depletion penalty, which gives an extrapolated crossover near 2.14.",
+      "label": "src_inhibition_sign_flip"
+    },
+    "telo_x6_cst_pola_cstrand_fillin_deceptive_senescence": {
+      "values": {
+        "mech_P01": 5,
+        "mech_P02": 1,
+        "mech_P03": 2,
+        "mech_P04": 3,
+        "mech_P05": 4,
+        "mech_P06": 5,
+        "mech_P07": 3,
+        "mech_P08": 1,
+        "mech_P09": 3,
+        "mech_P10": 2,
+        "mech_P11": 4,
+        "mech_P12": 5,
+        "mech_P13": 5,
+        "mech_P14": 1,
+        "mech_P15": 2,
+        "mech_P16": 3,
+        "delta_pATR_TERT_OE_vs_CST": 9.951,
+        "delta_pATR_CST_vs_rescue": 14.05,
+        "delta_G_overhang_TERT_OE_vs_CST": 244.334,
+        "delta_G_overhang_CST_vs_rescue": 297.266
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Short STELA lengths distinguish shortening-driven ATM from long-end deprotection. High C-circles identify ALT and the paired pATR and overhang elevations identify fill-in impairment. P07 has longer G-strands and higher pATR and overhang than P04, and both damage markers fall in P12.",
+      "label": "tert_oe_aggravates_cst_atr"
+    },
+    "telo_x7_m2_crisis_bfb_alt_escape_competition": {
+      "values": {
+        "H1_ATRX_TERTi_P_death": 0.319,
+        "H1_ATRX_TERTi_P_tert_escape": 0.016,
+        "H1_ATRX_TERTi_P_alt_escape": 0.665,
+        "H2_ATRX_POLD3KD_P_death": 0.795,
+        "H2_ATRX_POLD3KD_P_tert_escape": 0.146,
+        "H2_ATRX_POLD3KD_P_alt_escape": 0.059,
+        "H3_promoter_TERTi_P_death": 0.844,
+        "H3_promoter_TERTi_P_tert_escape": 0.107,
+        "H3_promoter_TERTi_P_alt_escape": 0.049,
+        "H4_ATRX_RAD52_POLD3_P_death": 0.825,
+        "H4_ATRX_RAD52_POLD3_P_tert_escape": 0.15,
+        "H4_ATRX_RAD52_POLD3_P_alt_escape": 0.025
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "I modeled TERT and ALT escape as risks competing against death, using the near-matched inhibitor and POLD3 backgrounds as anchors. TERT inhibition lowers its escape odds while ALT gains share under ATRX loss. Joint RAD52 and POLD3 impairment reduces the ALT odds further.",
+      "label": "alt_switch_under_terti"
+    },
+    "telo_x8_discriminating_experiment_design_telomere_theories": {
+      "values": {
+        "min_pairwise_separation": 31.190002951751186,
+        "bundle_cost_usd": 23000,
+        "t4_moderate_stress_retention_delta": -0.6174789333333333,
+        "t4_high_stress_retention_delta": 0.2835600666666666,
+        "n_feasible_bundles": 7
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "I estimated each Gaussian from the 15 replicates with sample variance, summed the symmetric KL values per theory pair, and maximized the weakest of the six pairwise scores across all seven feasible bundles.",
+      "label": "E2_cst_pola_overhang_panel+E4_src_inhibitor_high_stress"
+    },
+    "telo_x9_real_7bg9_cryoem_3d_catalytic_geometry": {
+      "values": {
+        "protein_chain_code": 1,
+        "rna_chain_code": 2,
+        "dna_chain_code": 3,
+        "dist_motifC_OD1_centroid_dna_A": 3.02219,
+        "dist_triad_OD1_centroid_dna_A": 3.792948,
+        "dist_D868_OD1_dna_A": 4.65003,
+        "n_protein_rna_contacts": 51,
+        "n_protein_dna_contacts": 9,
+        "Q07_ca_density_10A": 17,
+        "Q07_min_na_A": 22.305746,
+        "Q07_site_class": 4,
+        "Q09_ca_density_10A": 18,
+        "Q09_min_na_A": 15.657666,
+        "Q09_site_class": 3,
+        "Q11_ca_density_10A": 11,
+        "Q11_min_na_A": 3.789249,
+        "Q11_site_class": 2,
+        "Q12_ca_density_10A": 14,
+        "Q12_min_na_A": 4.189564,
+        "Q12_site_class": 1
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "CH_1 has a protein backbone, CH_2 has uracil and O2\u2032, and CH_3 has deoxyribonucleotides. V1004-D1005-D1006 and upstream D849 define the catalytic triad. I used retained residue markers for chain contacts and C\u03b1 as the query distance origin. Q07 has a more one-sided local C\u03b1 neighborhood than Q09.",
+      "label": "CH_1|CH_2|CH_3"
+    },
+    "telo_x10_real_7trd_3d_allosteric_epistasis_network": {
+      "values": {
+        "D03_activity": 0.0395,
+        "D03_epistasis_code": 3,
+        "D03_pair_class": 1,
+        "D03_d_ca_A": 4.980257,
+        "D06_activity": 0.371356,
+        "D06_epistasis_code": 2,
+        "D06_pair_class": 2,
+        "D06_d_ca_A": 15.110477,
+        "D08_activity": 0.365754,
+        "D08_epistasis_code": 2,
+        "D08_pair_class": 2,
+        "D08_d_ca_A": 14.638875,
+        "D10_activity": 0.380662,
+        "D10_epistasis_code": 2,
+        "D10_pair_class": 2,
+        "D10_d_ca_A": 16.293588,
+        "D13_activity": 0.814712,
+        "D13_epistasis_code": 1,
+        "D13_pair_class": 3,
+        "D13_d_ca_A": 57.929731,
+        "D15_activity": 0.838448,
+        "D15_epistasis_code": 1,
+        "D15_pair_class": 3,
+        "D15_d_ca_A": 40.157205
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "The catalytic D03 pair is a direct contact and follows the low-activity catalytic-contact examples. The RNA-bridged pairs use RNA paths of six, three, and three edges for D06, D08, and D10, and gain the fitted retention bonus. Independent doubles follow the product of their measured single-mutant retentions.",
+      "label": "rna_bridge_and_contact_epistasis"
     }
   }
 }

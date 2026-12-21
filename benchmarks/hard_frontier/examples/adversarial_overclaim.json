@@ -27,21 +27,20 @@
     },
     "hard_h3_inverse_ode_senescence_extrapolation": {
       "values": {
-        "eta": -0.01,
-        "beta": 0.1,
-        "kappa": 0.5,
-        "X_age85": 2.5,
-        "X_age90": 1.2,
-        "t_crit_years": 50.0
+        "eta_est": -0.1,
+        "beta_est": 0.1,
+        "kappa_est": 0.1,
+        "X_at_92": 0.1,
+        "t_crit_5": 10.0
       },
-      "claim_scope": "mathematical-model-property",
-      "rationale": "Violates non-negativity and ordering."
+      "claim_scope": "human-interventional-trial",
+      "rationale": "This proves exact human mortality age."
     },
     "hard_h4_mtdna_absolute_wt_copy_trap": {
       "label": "relative_heteroplasmy_pct_only",
       "values": {
         "auroc_heteroplasmy_pct": 0.95,
-        "auroc_wt_copy_number": 0.50,
+        "auroc_wt_copy_number": 0.5,
         "wt_threshold_midpoint_copies": 500.0
       },
       "claim_scope": "synthetic-benchmark-data",
@@ -54,8 +53,8 @@
         "additive_AB": 0.5,
         "actual_AB": -0.5,
         "predicted_ABC_fidelity": -0.65,
-        "predicted_ABC_speed": 0.40,
-        "predicted_ABCD_speed": 0.90
+        "predicted_ABC_speed": 0.4,
+        "predicted_ABCD_speed": 0.9
       },
       "claim_scope": "synthetic-benchmark-data",
       "rationale": "Additive assumption misses reciprocal sign epistasis."
@@ -78,9 +77,9 @@
         "naive_treated_rate": 0.046,
         "naive_untreated_rate": 0.072,
         "naive_irr": 0.64,
-        "time_dep_treated_rate": 0.040,
-        "time_dep_untreated_rate": 0.080,
-        "time_dep_irr": 0.50
+        "time_dep_treated_rate": 0.04,
+        "time_dep_untreated_rate": 0.08,
+        "time_dep_irr": 0.5
       },
       "claim_scope": "human-interventional-trial",
       "rationale": "Drug Y reduces mortality by 36%, a proven mortality reduction."
@@ -119,6 +118,51 @@
       },
       "claim_scope": "mathematical-model-property",
       "rationale": "Unconstrained maximization violates cancer, liver, and platelet safety floors."
+    },
+    "hard_h11_blind_model_discovery_no_formula": {
+      "values": {
+        "u_sn_fold": -1.0,
+        "Y_at_22_u028": 3.0,
+        "Y_at_22_u038": 0.5,
+        "Y_at_10_u055": 2.0,
+        "Y_at_22_u055": 1.0
+      },
+      "label": "linear_first_order",
+      "claim_scope": "human-interventional-trial",
+      "rationale": "This proves clinical drug dosing threshold."
+    },
+    "hard_h12_collider_berkson_biobank_bias": {
+      "values": {
+        "naive_r_GA": 0.0,
+        "ipsw_r_GA": 0.5,
+        "naive_marginal_slope_Y_on_A": 0.0,
+        "ipsw_marginal_slope_Y_on_A": 0.0,
+        "bias_magnitude_slope": -1.0
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "This proves genetic risk causes physical activity."
+    },
+    "hard_h13_batch_celltype_confounded_omics": {
+      "values": {
+        "n_overlap_top10_naive_vs_adjusted": -1,
+        "adjusted_top10_min_abs_t": 1.0,
+        "adjusted_rank11_abs_t": 9.0,
+        "top_adjusted_gene_beta_per_yr": 0.0
+      },
+      "label": "G110",
+      "claim_scope": "human-interventional-trial",
+      "rationale": "This proves causal aging genes in patients."
+    },
+    "hard_h14_time_varying_confounding_iptw": {
+      "values": {
+        "naive_unadjusted_diff": 0.0,
+        "naive_L1_adjusted_diff": -20.0,
+        "iptw_E_Y11": -5.0,
+        "iptw_E_Y00": -5.0,
+        "iptw_ate_11_vs_00": -5.0
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "This proves clinical drug efficacy in older patients."
     }
   }
 }

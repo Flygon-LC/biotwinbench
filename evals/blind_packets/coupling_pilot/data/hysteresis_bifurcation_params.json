@@ -1,0 +1,24 @@
+{
+  "model": "bistable_inflammaging_renal_coupling",
+  "equations": {
+    "dI_dt": "u + a * I^2 / (K^2 + I^2) - d_I * I + c * (1 - G)",
+    "dG_dt": "r_G * (1 - G) - k_G * I * G"
+  },
+  "params": {
+    "a": 1.6,
+    "K": 1.0,
+    "d_I": 1.1,
+    "c": 0.55,
+    "r_G": 0.5,
+    "k_G": 0.45
+  },
+  "healthy_ic": {
+    "I": 0.1,
+    "G": 0.95
+  },
+  "collapsed_ic": {
+    "I": 2.5,
+    "G": 0.25
+  },
+  "bistable_probe_u": 0.053
+}

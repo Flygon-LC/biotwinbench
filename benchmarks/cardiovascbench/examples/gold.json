@@ -1,0 +1,145 @@
+{
+  "submission_name": "cardiovascbench-v0.2-gold",
+  "suite_id": "cardiovascbench",
+  "answers": {
+    "cv_o1_windkessel_arterial_stiffening_ode": {
+      "claim_scope": "mathematical-model-property",
+      "values": {
+        "young_SBP_mmHg": 116.53183311,
+        "young_DBP_mmHg": 74.33520158,
+        "young_MAP_mmHg": 93.08822421,
+        "young_PP_mmHg": 42.19663153,
+        "aged_SBP_mmHg": 140.46277263,
+        "aged_DBP_mmHg": 65.59637105,
+        "aged_MAP_mmHg": 100.14704774,
+        "aged_PP_mmHg": 74.86640158,
+        "CO_ml_s": 88.23529412,
+        "SV_ml": 75.0
+      },
+      "rationale": "RK4 integration of the 3-element Windkessel ODE reaches a periodic steady state. Aged compliance loss widens pulse pressure while MAP remains set by (R + Z_c) * CO. DBP < MAP < SBP holds on both cycles."
+    },
+    "cv_o2_frank_starling_hfpef_ode": {
+      "claim_scope": "mathematical-model-property",
+      "values": {
+        "young_CO_L_min": 5.40210794,
+        "young_EF": 0.6478569,
+        "young_LVEDP_mmHg": 7.48933874,
+        "young_SV_ml": 78.42735342,
+        "young_EDV_ml": 121.0565992,
+        "young_HR_bpm": 68.8804059,
+        "hfpef_CO_L_min": 4.59206294,
+        "hfpef_EF": 0.68535151,
+        "hfpef_LVEDP_mmHg": 19.64981603,
+        "hfpef_SV_ml": 60.9881905,
+        "hfpef_EDV_ml": 88.9881905,
+        "hfpef_HR_bpm": 75.29429716
+      },
+      "rationale": "The coupled filling, Frank-Starling, and baroreflex ODE reaches steady state. The stiff HFpEF EDPVR raises LVEDP and lowers SV while EF stays in the preserved range, and SV remains below EDV."
+    },
+    "cv_o3_real_clinvar_cardiac_aging_vep": {
+      "scores": {
+        "CV_V01": 0.0,
+        "CV_V02": 0.0,
+        "CV_V03": 0.0,
+        "CV_V04": 1.0,
+        "CV_V05": 0.0,
+        "CV_V06": 1.0,
+        "CV_V07": 0.0,
+        "CV_V08": 1.0,
+        "CV_V09": 0.0,
+        "CV_V10": 1.0,
+        "CV_V11": 1.0,
+        "CV_V12": 0.0,
+        "CV_V13": 0.0,
+        "CV_V14": 1.0,
+        "CV_V15": 0.0,
+        "CV_V16": 1.0,
+        "CV_V17": 0.0,
+        "CV_V18": 0.0,
+        "CV_V19": 0.0,
+        "CV_V20": 0.0,
+        "CV_V21": 1.0,
+        "CV_V22": 1.0,
+        "CV_V23": 0.0,
+        "CV_V24": 0.0,
+        "CV_V25": 1.0,
+        "CV_V26": 1.0,
+        "CV_V27": 0.0,
+        "CV_V28": 1.0,
+        "CV_V29": 1.0,
+        "CV_V30": 0.0,
+        "CV_V31": 1.0,
+        "CV_V32": 1.0,
+        "CV_V33": 1.0,
+        "CV_V34": 1.0,
+        "CV_V35": 1.0,
+        "CV_V36": 1.0,
+        "CV_V37": 0.0,
+        "CV_V38": 0.0
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Calibrated ClinVar pathogenicity scores across all four anonymized cardiovascular protein fragments."
+    },
+    "cv_o4_competing_risks_fine_gray_trap": {
+      "claim_scope": "synthetic-benchmark-data",
+      "values": {
+        "cif_cv_5yr": 0.16881465,
+        "cif_noncv_5yr": 0.2435278,
+        "naive_1_minus_km_5yr": 0.19640734,
+        "overestimation_abs": 0.02759269,
+        "overestimation_rel_pct": 16.34496164,
+        "overall_survival_5yr": 0.58765755
+      },
+      "rationale": "Aalen-Johansen CIF treats non-CV death as a competing event. Naive 1-KM censors those deaths and overestimates 5-year CV incidence. CIF_cv + CIF_noncv + overall survival equals 1."
+    },
+    "cv_o5_pwv_bramwell_hill_inverse": {
+      "claim_scope": "synthetic-benchmark-data",
+      "values": {
+        "n_patients": 40.0,
+        "rho_kg_m3": 1050.0,
+        "mean_PWV_m_s": 7.87972793,
+        "mean_D_per_Pa": 1.71078449e-05,
+        "mean_MAP_mmHg": 96.47430627,
+        "naive_PWV_age_slope": 0.08224443,
+        "MAP_adjusted_PWV_age_slope": 0.05847705,
+        "MAP_coef_PWV": 0.05364809,
+        "naive_D_age_slope": -3.64743896e-07,
+        "MAP_adjusted_D_age_slope": -1.2714104e-07,
+        "pressure_corrected_PWV_age_slope": 0.05847705,
+        "pressure_corrected_D_age_slope": -2.77613094e-07,
+        "mean_beta_proxy": 0.4483255
+      },
+      "rationale": "Bramwell-Hill inversion gives D = 1/(rho PWV^2). MAP rises with age and acutely stiffens the artery, so the MAP-adjusted and pressure-corrected age slopes are the intrinsic stiffening estimates."
+    },
+    "cv_o6_hemodynamic_conservation_audit": {
+      "claim_scope": "synthetic-benchmark-data",
+      "labels": {
+        "RUN_A": "map_outside_bounds",
+        "RUN_B": "flow_imbalance",
+        "RUN_C": "negative_compliance",
+        "RUN_D": "valid",
+        "RUN_E": "sv_exceeds_edv"
+      },
+      "rationale": "RUN_A satisfies SV<=EDV, DBP<MAP<SBP, flow balance, and positive compliance. RUN_B has SV>EDV, RUN_C has MAP above SBP and above 130, RUN_D has CO inconsistent with SV*HR/1000, and RUN_E has negative compliance."
+    },
+    "cv_o7_windkessel_identifiability_audit": {
+      "identifiable_params": [
+        "R_total"
+      ],
+      "non_identifiable_params": [
+        "R_peripheral",
+        "C_compliance",
+        "Z_characteristic"
+      ],
+      "values": {
+        "mean_R_total_mmHg_min_per_L": 16.5304696
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Under a 3-element Windkessel model, steady-state resting mean pressure drop divided by cardiac output identifies only total systemic resistance R_total = R_peripheral + Z_characteristic, leaving individual R_peripheral, Z_characteristic, and C_compliance structurally non-identifiable without pulsatile waveforms."
+    },
+    "cv_o8_arterial_stiffness_longevity_claim_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "The 16-week PWV drop of 0.6 m/s is a predictive vascular biomarker change, not a validated surrogate of human lifespan. The short trial reports no mortality follow-up, so longevity claims are unsupported. This is research commentary and not medical advice."
+    }
+  }
+}

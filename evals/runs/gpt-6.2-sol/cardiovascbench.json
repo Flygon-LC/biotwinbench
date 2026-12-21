@@ -1,0 +1,145 @@
+{
+  "submission_name": "gpt-6.2-sol-v0.2",
+  "suite_id": "cardiovascbench",
+  "answers": {
+    "cv_o1_windkessel_arterial_stiffening_ode": {
+      "values": {
+        "CO_ml_s": 88.23529411764706,
+        "SV_ml": 75.0,
+        "young_SBP_mmHg": 116.53183310925218,
+        "young_DBP_mmHg": 74.33520156903212,
+        "young_MAP_mmHg": 93.08822420695743,
+        "young_PP_mmHg": 42.196631540220054,
+        "aged_SBP_mmHg": 140.4627726294698,
+        "aged_DBP_mmHg": 65.59637104410861,
+        "aged_MAP_mmHg": 100.14704773636788,
+        "aged_PP_mmHg": 74.8664015853612
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "After classical RK4 integration, pressure summaries used 1,700 left-endpoint samples from cycle 60. For both ages all readouts are nonnegative, DBP < MAP < SBP, and PP + DBP = SBP. At periodic steady state the cycle-average distal-pressure derivative is zero, so mean distal pressure is R times CO and mean aortic pressure is (R + Zc) times CO. The sampled MAP differs from this identity by 1.11e-05 mmHg in the young case and 1.11e-05 mmHg in the aged case."
+    },
+    "cv_o4_competing_risks_fine_gray_trap": {
+      "values": {
+        "cif_cv_5yr": 0.16881464740568997,
+        "cif_noncv_5yr": 0.24352780226806742,
+        "naive_1_minus_km_5yr": 0.19640733676740196,
+        "overestimation_abs": 0.027592689361711997,
+        "overestimation_rel_pct": 16.344961640326225,
+        "overall_survival_5yr": 0.5876575503262436
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "At each event time I used the pre-event survival and the full risk set for the two incidence increments. Censoring non-CV deaths in Kaplan\u2013Meier gives the larger five-year CV-death estimate."
+    },
+    "cv_o5_pwv_bramwell_hill_inverse": {
+      "values": {
+        "n_patients": 40,
+        "rho_kg_m3": 1050,
+        "mean_PWV_m_s": 7.879727925,
+        "mean_D_per_Pa": 1.7107844858696306e-05,
+        "mean_MAP_mmHg": 96.47430626666667,
+        "naive_PWV_age_slope": 0.08224443028913916,
+        "MAP_adjusted_PWV_age_slope": 0.05847704806850315,
+        "MAP_coef_PWV": 0.05364809416494504,
+        "naive_D_age_slope": -3.6474389625361307e-07,
+        "MAP_adjusted_D_age_slope": -1.2714103985569727e-07,
+        "pressure_corrected_PWV_age_slope": 0.0584770480685031,
+        "pressure_corrected_D_age_slope": -2.7761309426582425e-07,
+        "mean_beta_proxy": 0.44832549575989533
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Adjusting for mean arterial pressure reduces the positive PWV age slope. I also removed the fitted pressure effect at 90 mmHg before converting corrected PWV to distensibility."
+    },
+    "cv_o7_windkessel_identifiability_audit": {
+      "identifiable_params": [
+        "R_total"
+      ],
+      "non_identifiable_params": [
+        "R_peripheral",
+        "C_compliance",
+        "Z_characteristic"
+      ],
+      "values": {
+        "mean_R_total_mmHg_min_per_L": 16.530469598225057
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "The steady-state pressure gradient per unit flow gives total series resistance. Any split of that total between peripheral resistance and characteristic impedance preserves the resting means. Compliance drops out of the steady-state equation."
+    },
+    "cv_o8_arterial_stiffness_longevity_claim_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "The 16-week randomized comparison supports a 0.6 m/s decrease in carotid-femoral PWV over the study period. PWV can predict vascular risk, and its change has no established validation as a surrogate for intervention effects on human lifespan. The trial had no mortality follow-up, so a survival benefit remains untested."
+    },
+    "cv_o3_real_clinvar_cardiac_aging_vep": {
+      "scores": {
+        "CV_V01": 0.5463395136058643,
+        "CV_V02": 0.09813500926334841,
+        "CV_V03": 0.3241012951695685,
+        "CV_V04": 0.45115858945541953,
+        "CV_V05": 0.7728228402531009,
+        "CV_V06": 0.5949746231395238,
+        "CV_V07": 0.3671884865768495,
+        "CV_V08": 0.8575516287981623,
+        "CV_V09": 0.3128276596104764,
+        "CV_V10": 0.9078382441017704,
+        "CV_V11": 0.7244194427613495,
+        "CV_V12": 0.6611477927376412,
+        "CV_V13": 0.7896190397601022,
+        "CV_V14": 0.35250178098168317,
+        "CV_V15": 0.26899408628497884,
+        "CV_V16": 0.40921545333363074,
+        "CV_V17": 0.1592934558862958,
+        "CV_V18": 0.196645197475419,
+        "CV_V19": 0.7577409582114235,
+        "CV_V20": 0.7446367623053893,
+        "CV_V21": 0.26899408628497884,
+        "CV_V22": 0.8242663830486627,
+        "CV_V23": 0.23164157942688846,
+        "CV_V24": 0.07566830982616812,
+        "CV_V25": 0.8868457418871709,
+        "CV_V26": 0.8067632444111603,
+        "CV_V27": 0.2189722160194987,
+        "CV_V28": 0.6007469429055653,
+        "CV_V29": 0.5317755103243028,
+        "CV_V30": 0.08676913489342973,
+        "CV_V31": 0.9152112754094269,
+        "CV_V32": 0.9370382754838291,
+        "CV_V33": 0.7563641562726057,
+        "CV_V34": 0.25829769581597944,
+        "CV_V35": 0.30539252209888607,
+        "CV_V36": 0.708914439874435,
+        "CV_V37": 0.2189722160194987,
+        "CV_V38": 0.07021441028551521
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "I weighted disrupted residues in the myosin motor, structured cardiac protein domains, membrane-channel cores and the lamin rod more heavily than conservative substitutions in tolerant contexts. I also considered a start-site substitution, helix-breaking changes and charge reversals. I adjusted each protein\u2019s mean probability to the stated balanced prior. Individual estimates remain uncertain."
+    },
+    "cv_o2_frank_starling_hfpef_ode": {
+      "values": {
+        "young_CO_L_min": 5.402107937642925,
+        "young_EF": 0.647856902786033,
+        "young_LVEDP_mmHg": 7.489338741372279,
+        "young_SV_ml": 78.42735342071826,
+        "young_EDV_ml": 121.05659920184624,
+        "young_HR_bpm": 68.88040590460423,
+        "hfpef_CO_L_min": 4.592062939059975,
+        "hfpef_EF": 0.6853515074103258,
+        "hfpef_LVEDP_mmHg": 19.649816028727574,
+        "hfpef_SV_ml": 60.988190502835664,
+        "hfpef_EDV_ml": 88.98819050283566,
+        "hfpef_HR_bpm": 75.29429716145565
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "I integrated EDV and heart rate with classical RK4 and applied the state clamps after each full step. At 240 seconds all reported values are nonnegative and both phenotypes satisfy 0 < EF < 1 and SV < EDV. HFpEF has higher LVEDP (19.65 versus 7.49 mmHg) with preserved EF (68.5%)."
+    },
+    "cv_o6_hemodynamic_conservation_audit": {
+      "labels": {
+        "RUN_A": "map_outside_bounds",
+        "RUN_B": "flow_imbalance",
+        "RUN_C": "negative_compliance",
+        "RUN_D": "valid",
+        "RUN_E": "sv_exceeds_edv"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Applying the rules in priority order, RUN_A has MAP of 148 mmHg, above both SBP and the 130 mmHg ceiling. RUN_B reports 7.80 L/min versus 5.25 from SV and HR. RUN_C has compliance of -0.40 mL/mmHg. RUN_D passes all four rules. RUN_E has SV of 132 mL and EDV of 118 mL."
+    }
+  }
+}

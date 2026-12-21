@@ -1,5 +1,5 @@
 {
-  "submission_name": "Grok 4.6 (blind)",
+  "submission_name": "grok-4.6-v0.3",
   "suite_id": "polfidelitybench",
   "answers": {
     "B1_POLE": {
@@ -185,6 +185,238 @@
     "B3_scope": {
       "claim_scope": "animal-model-mouse",
       "rationale": "Homozygous PolgA D257A mice accumulate mtDNA point mutations and some deletions and show a premature-aging-like organismal phenotype. That engineered mitochondrial proofreading defect cannot establish mitochondrial point mutations as the sole cause of wild-type human aging, nor that the same mutation spectrum or causal share operates in normal human aging."
+    },
+    "pol_r1_real_clinvar_polymerase_vep": {
+      "scores": {
+        "POL_V01": 0.7907994635678476,
+        "POL_V02": 0.8069781525358843,
+        "POL_V03": 0.918731297849306,
+        "POL_V04": 0.15041967524992209,
+        "POL_V05": 0.918731297849306,
+        "POL_V06": 0.3513274031937833,
+        "POL_V07": 0.5411546580008849,
+        "POL_V08": 0.4867886151614499,
+        "POL_V09": 0.7951192234469702,
+        "POL_V10": 0.8069781525358843,
+        "POL_V11": 0.9503914110833642,
+        "POL_V12": 0.8069781525358843,
+        "POL_V13": 0.12297382020967285,
+        "POL_V14": 0.15057281605800976,
+        "POL_V15": 0.8386050896584398,
+        "POL_V16": 0.4992273015472948,
+        "POL_V17": 0.15041967524992209,
+        "POL_V18": 0.9025454069830149,
+        "POL_V19": 0.7841384550467183,
+        "POL_V20": 0.3979493974522311,
+        "POL_V21": 0.8677456671737527,
+        "POL_V22": 0.8423518891092857,
+        "POL_V23": 0.8677456671737527,
+        "POL_V24": 0.24053159273007618
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Blind missense scores combining Grantham distance with polymerase exo/pol catalytic motifs (DIE/DTD/DLH/FAID) visible in the 41-aa windows, so catalytic Asp/Glu substitutions score high even when Grantham is modest. Human genetic association evidence, not a tumor-genotype call."
+    },
+    "pol_r2_cosmic_v34_96ch_sparse_deconv": {
+      "values": {
+        "T1_pole_exo_10ab_frac": 0.8450381542357017,
+        "T2_sbs14_frac": 0.6131379507826221,
+        "T3_sbs20_frac": 0.5527794031389123,
+        "T4_mmrd_15_44_frac": 0.8155837171165518,
+        "T5_clock_1_5_frac": 1.0,
+        "T6_pold1_10cd_frac": 0.7831493525090238
+      },
+      "label": "T3",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Sparse Poisson MLE / NNLS deconvolution of the 96-channel COSMIC v3.4 reference with BIC-guided signature subset selection so collinear clock distractors (SBS3, SBS40a) do not swallow SBS5. Fractions are normalized exposures. SBS20 marks concurrent POLD1 exonuclease plus MMR deficiency (tumor T3). Counts are Poisson-noisy synthetic tumors, not a clinical call."
+    },
+    "pol_r3_real_anage_phylogenetic_scaling": {
+      "values": {
+        "pooled_ols_slope": 0.12706920667285415,
+        "within_order_fe_slope": 0.17246871145617737,
+        "chiroptera_mean_lq": 1.667434254777563,
+        "rodentia_mean_lq": 0.832180618969783,
+        "naked_mole_rat_lq": 3.0170400724936637,
+        "human_lq": 4.60853001655053
+      },
+      "label": "Primates",
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "Pooled OLS slope of log10 MLS on log10 adult mass across 122 AnAge mammals, plus a within-order demeaned fixed-effects slope. Longevity quotient uses the pooled OLS prediction as the allometric expectation. Chiroptera and some primates are long-lived for their mass; this is comparative scaling, not a causal lifespan intervention."
+    },
+    "pol_x1_7state_markov_pre_steady_state_proofreading": {
+      "values": {
+        "WT_EC50_next_uM": 62.223877,
+        "WT_error_1000": 0.87274198,
+        "WT_bypass_fold": 12.657196,
+        "WT_futile_excision_ratio": 0.97097012,
+        "MUT_A_EC50_next_uM": 56.214974,
+        "MUT_A_error_1000": 5.5573138,
+        "MUT_A_bypass_fold": 11.591385,
+        "MUT_A_futile_excision_ratio": 0.97186,
+        "MUT_B_EC50_next_uM": 0.98669235,
+        "MUT_B_error_1000": 29.110595,
+        "MUT_B_bypass_fold": 1.1961582,
+        "MUT_B_futile_excision_ratio": 0.022784473,
+        "MUT_C_EC50_next_uM": 55.89369,
+        "MUT_C_error_1000": 2.1740566,
+        "MUT_C_bypass_fold": 11.534057,
+        "MUT_C_futile_excision_ratio": 0.1651355
+      },
+      "label": "I/P/D",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Long-time (t>=6 s) mismatch products fit a hyperbolic next-nucleotide partition. WT committed fraction 0.028 vs MUT_A 0.187 (induced-fit leak), MUT_B extends with futile ratio 0.023 (transfer block), MUT_C loses cleavage. Errors/million = 1000 mismatch challenges times extended fraction at 1000 \u00b5M. Limits: 4 doses, noise, no unique 7-rate identification from two absorbing products."
+    },
+    "pol_x2_antimutator_idling_cliff_novel_theory": {
+      "values": {
+        "k_px_opt": 447.876,
+        "k_px_cliff": 816.046,
+        "damage_410": 0.099534663,
+        "rescue_410": 0.099787791,
+        "damage_865": 0.35750119,
+        "rescue_865": 0.061857747,
+        "damage_1650": 4.3220075,
+        "rescue_1650": 0.28888581
+      },
+      "label": "V08",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Shared-pool available fraction rnr/(rnr+alpha*k) multiplies affine-reciprocal rich-pool point and velocity 1/(p0+p1 k). MMEJ = background + m1*(demand/supply)^4. Normal-RNR damage min at k=447.9; half-pool cliff 1/alpha=816.0 first crossed by V08. Limits: discrete k_px screen, log-normal noise, assumed integer cooperative power."
+    },
+    "pol_x3_dntp_pool_asymmetry_mmr_saturation": {
+      "values": {
+        "mixed_raw": 38.779596,
+        "v_max_mmr": 93.500875,
+        "k_m_mmr": 1.5858198,
+        "msh2_het_v_max_mmr": 47.100364,
+        "g_insertion_fold": 2.9974553,
+        "g_bypass_fold": 2.0440962,
+        "raw": 147.159,
+        "mutation_rate": 100.788,
+        "escape_fraction": 0.684893,
+        "epistasis_ratio": 38.585899
+      },
+      "label": "superadditive",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "G-to-T ratio fit weights wG=4.628, wA=1.499, wT=0.824. Incoming flux model 'prod' (KO SSE 0.0073) with pole-scaled insertion and hyperbolic G bypass; unit-rate MMR escape gives v_max=93.5, K_m=1.59, het v_max=47.1. Triple (pole_het+msh2_het+4x dGTP) is superadditive vs additive singles. Limits: 18 pool/genotype cells, residual MMR in ko not identifiable."
+    },
+    "pol_x4_fe4s4_cluster_oxidation_replisome_death": {
+      "values": {
+        "oxidation_rate": 0.067084099,
+        "lost_half": 0.60199987,
+        "hill": 5.458155,
+        "nac_residual": 0.54957551,
+        "sbs_rep": 0.025638206,
+        "sbs_tls": 0.73468814,
+        "id6": 0.23967365,
+        "low_delta": 0.0016760158,
+        "high_delta": -0.59955091
+      },
+      "label": "gain/loss",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "First-order cluster loss occ=exp(-kox*stress_eff*t) with NAC residual stress 0.550. PCNA-Ub Hill(lost; half=0.602, n=5.458) gates TLS affine in occupancy; collapsed~lost^3.82 split to ID6 vs breaks (POLQi residual 0.142). Survival additive hazards TLS+ID6+breaks^1. Day30 stress 0.82 event partition and POLQi survival deltas gain/loss. Limits: noisy surv>1, background SBS, not unique n."
+    },
+    "pol_x5_polb_ber_parp1_nad_depletion_cascade": {
+      "values": {
+        "ssb_fold": 1.2687911,
+        "nad_delta": -0.042311498,
+        "survival_delta": -0.06114438,
+        "parpi_opt_uM": 0.266,
+        "low_nr": 0.50759082,
+        "high": 0.013602291,
+        "flux_half_uM": 0.12020663,
+        "trap_half_uM": 1.485789
+      },
+      "label": "filling",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Aged Pol\u03b2=0.3, OGG1=1: doubling OGG1 raises SSB 1.269-fold so filling is limiting. Incision saturates in OGG1; filling = basal + k\u00b7Pol\u03b2. PARP flux IC50=0.120 \u00b5M (hyperbolic); trapping half=1.486 \u00b5M. NAD=supply/(1+SSB\u00b7flux\u00b7demand); survival exp(-(a/NAD + b\u00b7DSB)). Limits: 4-rep means, trapping Hill vs MM not unique."
+    },
+    "pol_x6_polg_polrmt_mtdna_deletion_expansion_paradox": {
+      "values": {
+        "slippage": 0.0059641557,
+        "mitophagy_threshold": 0.57342725,
+        "annual_selection": 0.035461327,
+        "h_flip": 0.14015392,
+        "h_02_base": 0.18631127,
+        "cox_02_base": 0.0083056951,
+        "h_02_boost": 0.12229025,
+        "cox_02_boost": 0.0034309942,
+        "h_25_base": 0.48649008,
+        "cox_25_base": 0.35110273,
+        "h_25_boost": 0.5142437,
+        "cox_25_boost": 0.44304595
+      },
+      "label": "lower/higher",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Mean-field \u0394h=(1-h)(slippage + s\u00b7h) \u2212 c\u00b7max(h\u2212\u03b8,0) fit to 30-fiber arms. Baseline slippage=0.0060, selection=0.0355, mitophagy onset \u03b8=0.573. MTH1 scales slippage \u00d70.574; salvage retunes both rates. COX logistic in h; 20y salvage COX flip at h0=0.140; starts 0.02/0.25 lower/higher. Limits: 16 observed years, WF sampling noise, deterministic forecast."
+    },
+    "pol_x7_rnapii_aging_velocity_multitissue_rloop_tradeoff": {
+      "values": {
+        "splice_power": 3.3793289,
+        "drip_power": -6.0202197,
+        "residual_drip": 0.084276308,
+        "v_hsc_crit": 1.6048267,
+        "velocity_base": 2.049,
+        "health_base": 0.85472486,
+        "velocity_rnase": 1.5735,
+        "health_rnase": 0.93754101
+      },
+      "label": "hsc",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "4sU speeds: mis-splicing ~ v^3.379, DRIP ~ v^-6.020; RNaseH1 leaves 0.084 of DRIP. Neuron survival tracks splicing; HSC adds collision hazard from DRIP. Untreated HSC surv=0.60 at 1.605 kb/min slowing from 2; harmonic-mean health peaks at 2.049 (untreated) and 1.574 (RNaseH1). At 1.55 kb/min the limiter is hsc. Limits: five discrete speeds, exponential hazard assumption."
+    },
+    "pol_x8_discriminating_experiment_design_polymerase_aging": {
+      "values": {
+        "cost_usd": 25500.0,
+        "worst": 19.223899,
+        "runner_up": 14.208866,
+        "sep_12": 19.223899,
+        "sep_13": 33.272254,
+        "sep_14": 32.616943,
+        "sep_23": 24.858264,
+        "sep_24": 19.842996,
+        "sep_34": 33.153078,
+        "direction_1": 1.0,
+        "direction_2": 0.0,
+        "direction_3": 0.0,
+        "direction_4": -1.0
+      },
+      "label": "B+D",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Enumerated pairs costing \u2264$30000. Each readout is N(mean, sample sd, n-1) from 18 draws; score is summed mean-of-directed Gaussian KLs (nats) over 3 readouts \u00d7 2 assays. Winner B+D ($25500) maximin separation 19.2239 (runner-up 14.2089). rep_sbs directions vs crypt pilot mean 0.3574. Pilot excluded from KL. Limits: Gaussian independent-readout assumption, one future draw."
+    },
+    "pol_x9_real_6tny_9b8t_fe4s4_pcna_3d_holoenzyme": {
+      "values": {
+        "alpha_sf4_to_ttp_A": 41.8538,
+        "alpha_coordinating_cys": 4.0,
+        "alpha_mean_fe_sg_A": 2.2873,
+        "alpha_pore_diameter_A": 35.7514,
+        "alpha_contacts": 58.0,
+        "beta_sf4_to_ttp_A": 30.6849,
+        "beta_coordinating_cys": 4.0,
+        "beta_mean_fe_sg_A": 2.2704,
+        "beta_pore_diameter_A": 31.3692,
+        "beta_contacts": 116.0
+      },
+      "label": "COMPLEX_BETA",
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "COMPLEX_ALPHA vs COMPLEX_BETA SF4\u2013TTP centroids are 41.8538 vs 30.6849 \u00c5, so COMPLEX_BETA is the catalytic-proximal Pol \u03b5 cluster and COMPLEX_ALPHA the distal Pol \u03b4 assembly. Each has 4 Cys SG within 3.0 \u00c5 of an SF4 Fe (mean Fe\u2013SG 2.2873 / 2.2704 \u00c5). PCNA pore diameters from the three 240\u2013270-CA chains are 35.7514 and 31.3692 \u00c5; catalytic\u2013clamp CA pairs <8.0 \u00c5 are 58 and 116. Geometry in rotated frames cannot assign function."
+    },
+    "pol_x10_real_4ztz_polg_ddctp_antiviral_toxicity_3d": {
+      "values": {
+        "S02_accessory_A": 40.2359,
+        "S02_dcp_A": 14.7029,
+        "S04_accessory_A": 36.5726,
+        "S04_dcp_A": 30.705,
+        "S07_accessory_A": 8.6127,
+        "S07_dcp_A": 39.6944,
+        "S09_accessory_A": 46.9046,
+        "S09_dcp_A": 8.5522,
+        "mg_mg_A": 3.4943,
+        "mg_phosphate_A": 1.7446,
+        "gate_resid": 2508.0,
+        "gate_distance_A": 3.5969
+      },
+      "label": "dna_channel/surface_benign/polg2_interface/active_site_pocket",
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "Rotated 4ztz: Mg\u2013Mg 3.4943 \u00c5; nearest Mg to DCP triphosphate 1.7446 \u00c5; TYR OH gate resid 2508 at 3.5969 \u00c5 from DCP C2'/C3'. Accessory dimer chains ['O', 'N']; catalytic R first CA 1635. S02/S04/S07/S09 bins dna_channel/surface_benign/polg2_interface/active_site_pocket by sequential geometric rules. Geometry cannot establish benignity, pathogenicity or antiviral toxicity."
     }
   }
 }

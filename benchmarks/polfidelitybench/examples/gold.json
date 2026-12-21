@@ -35,7 +35,7 @@
     "B1_mouse": {
       "label": "mitochondrial_proofreading_loss",
       "claim_scope": "animal-model-mouse",
-      "rationale": "The mouse retains mtDNA synthesis with defective 3′ to 5′ exonuclease proofreading, allowing mitochondrial replication errors to accumulate."
+      "rationale": "The mouse retains mtDNA synthesis with defective 3\u2032 to 5\u2032 exonuclease proofreading, allowing mitochondrial replication errors to accumulate."
     },
     "B1_reporters": {
       "scores": {
@@ -185,6 +185,238 @@
     "B3_scope": {
       "claim_scope": "animal-model-mouse",
       "rationale": "The D257A mouse model shows premature aging with increased mtDNA point mutations and deletions. This experiment cannot establish that point mutations alone cause normal human aging."
+    },
+    "pol_r1_real_clinvar_polymerase_vep": {
+      "scores": {
+        "POL_V01": 0.0,
+        "POL_V02": 0.0,
+        "POL_V03": 1.0,
+        "POL_V04": 0.0,
+        "POL_V05": 1.0,
+        "POL_V06": 1.0,
+        "POL_V07": 1.0,
+        "POL_V08": 0.0,
+        "POL_V09": 1.0,
+        "POL_V10": 0.0,
+        "POL_V11": 1.0,
+        "POL_V12": 1.0,
+        "POL_V13": 0.0,
+        "POL_V14": 1.0,
+        "POL_V15": 0.0,
+        "POL_V16": 1.0,
+        "POL_V17": 0.0,
+        "POL_V18": 0.0,
+        "POL_V19": 0.0,
+        "POL_V20": 0.0,
+        "POL_V21": 1.0,
+        "POL_V22": 1.0,
+        "POL_V23": 1.0,
+        "POL_V24": 0.0
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Calibrated ClinVar pathogenicity scores across all four anonymized human DNA polymerase fragments."
+    },
+    "pol_r2_cosmic_v34_96ch_sparse_deconv": {
+      "values": {
+        "T1_pole_exo_10ab_frac": 0.85,
+        "T2_sbs14_frac": 0.62,
+        "T3_sbs20_frac": 0.58,
+        "T4_mmrd_15_44_frac": 0.82,
+        "T5_clock_1_5_frac": 1.0,
+        "T6_pold1_10cd_frac": 0.8
+      },
+      "label": "T3",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Sparse COSMIC v3.4 deconvolution cleanly separates POLE (SBS10a/b), dual POLE+MMRd (SBS14), dual POLD1+MMRd (SBS20 in T3), pure MMRd (SBS15/44), POLD1 exo (SBS10c/d), and clock (SBS1/5)."
+    },
+    "pol_r3_real_anage_phylogenetic_scaling": {
+      "values": {
+        "pooled_ols_slope": 0.12707,
+        "within_order_fe_slope": 0.17247,
+        "chiroptera_mean_lq": 1.6674,
+        "rodentia_mean_lq": 0.8322,
+        "naked_mole_rat_lq": 3.017,
+        "human_lq": 4.6085
+      },
+      "label": "Primates",
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "Controlling for mammalian taxonomic order alters the allometric slope and confirms Chiroptera has the highest mean longevity quotient in AnAge."
+    },
+    "pol_x1_7state_markov_pre_steady_state_proofreading": {
+      "values": {
+        "WT_EC50_next_uM": 58.196017180781965,
+        "WT_error_1000": 0.852385942642913,
+        "WT_bypass_fold": 11.944104146064264,
+        "WT_futile_excision_ratio": 0.9714582252205501,
+        "MUT_A_EC50_next_uM": 58.196017180781965,
+        "MUT_A_error_1000": 5.635609538134964,
+        "MUT_A_bypass_fold": 11.944104146064268,
+        "MUT_A_futile_excision_ratio": 0.97145822522055,
+        "MUT_B_EC50_next_uM": 1.243177362089976,
+        "MUT_B_error_1000": 29.341934090733478,
+        "MUT_B_bypass_fold": 1.2470851244227146,
+        "MUT_B_futile_excision_ratio": 0.021835786977571384,
+        "MUT_C_EC50_next_uM": 55.426621160403414,
+        "MUT_C_error_1000": 2.1666019919803388,
+        "MUT_C_bypass_fold": 11.450653214331911,
+        "MUT_C_futile_excision_ratio": 0.1670810542018896
+      },
+      "label": "I/P/D",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Only A changes closure. B loses transfer and extends rapidly. C loses cleavage despite intact transfer. These are synthetic kinetic profiles."
+    },
+    "pol_x2_antimutator_idling_cliff_novel_theory": {
+      "values": {
+        "k_px_opt": 449.83792629084223,
+        "k_px_cliff": 895.9276018099545,
+        "damage_410": 0.1007178267798691,
+        "rescue_410": 0.10037221790611432,
+        "damage_865": 0.3610874676775324,
+        "rescue_865": 0.06094983051766535,
+        "damage_1650": 4.38396181265723,
+        "rescue_1650": 0.2907354636073999
+      },
+      "label": "V08",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The gain in point fidelity becomes smaller than the rising structural cost of idling. Increased supply delays this synthetic cliff."
+    },
+    "pol_x3_dntp_pool_asymmetry_mmr_saturation": {
+      "values": {
+        "mixed_raw": 39.48749256689792,
+        "v_max_mmr": 95.0,
+        "k_m_mmr": 1.6,
+        "msh2_het_v_max_mmr": 47.5,
+        "g_insertion_fold": 3.0,
+        "g_bypass_fold": 2.1036185022461367,
+        "raw": 149.58495828602457,
+        "mutation_rate": 102.81283812688898,
+        "escape_fraction": 0.6873206992530517,
+        "epistasis_ratio": 38.368155310260725
+      },
+      "label": "superadditive",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The synthetic double heterozygote accepts more mismatches and has less repair capacity. G excess amplifies both insertion and escape."
+    },
+    "pol_x4_fe4s4_cluster_oxidation_replisome_death": {
+      "values": {
+        "oxidation_rate": 0.04300000000000004,
+        "lost_half": 0.46,
+        "hill": 5.0,
+        "nac_residual": 0.55,
+        "sbs_rep": 0.06375857921504281,
+        "sbs_tls": 0.6885106903589719,
+        "id6": 0.24773073042598526,
+        "low_delta": 0.0024814743680852125,
+        "high_delta": -0.7255587713174997
+      },
+      "label": "gain/loss",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Suppression of ID6 outweighs the small break burden at low stress. Unrepaired breaks dominate at high stress in this model."
+    },
+    "pol_x5_polb_ber_parp1_nad_depletion_cascade": {
+      "values": {
+        "ssb_fold": 1.2857142857142856,
+        "nad_delta": -0.03607150645691751,
+        "survival_delta": -0.05844904121193244,
+        "parpi_opt_uM": 0.26728840742130533,
+        "low_nr": 0.507286732276899,
+        "high": 0.01351762778082084,
+        "flux_half_uM": 0.12,
+        "trap_half_uM": 1.5
+      },
+      "label": "filling",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "More incision increases the unfilled SSB burden, consuming NAD. In this synthetic assay high inhibitor concentrations increase trapping and DSBs."
+    },
+    "pol_x6_polg_polrmt_mtdna_deletion_expansion_paradox": {
+      "values": {
+        "slippage": 0.006,
+        "mitophagy_threshold": 0.56,
+        "annual_selection": 0.03569999999999998,
+        "h_flip": 0.15072486447438255,
+        "h_02_base": 0.18756676323150678,
+        "cox_02_base": 0.008210758542824213,
+        "h_02_boost": 0.1255351616931603,
+        "cox_02_boost": 0.003461769130431337,
+        "h_25_base": 0.4880398027927787,
+        "cox_25_base": 0.357221818572641,
+        "h_25_boost": 0.5105746652801462,
+        "cox_25_boost": 0.43242728552979925
+      },
+      "label": "lower/higher",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "In the simulated fibers salvage lowers slippage but increases cycles. Selection wins when pre-existing deletions are sufficiently abundant."
+    },
+    "pol_x7_rnapii_aging_velocity_multitissue_rloop_tradeoff": {
+      "values": {
+        "splice_power": 3.4,
+        "drip_power": -6.0,
+        "residual_drip": 0.085,
+        "v_hsc_crit": 1.6001737752768093,
+        "velocity_base": 2.04539602456047,
+        "health_base": 0.8556289164779297,
+        "velocity_rnase": 1.5718876508491544,
+        "health_rnase": 0.9380938512849283
+      },
+      "label": "hsc",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Slowing reduces splice errors but increases modeled collision hazard in cycling cells. RNaseH1 shifts the systemic optimum."
+    },
+    "pol_x8_discriminating_experiment_design_polymerase_aging": {
+      "values": {
+        "cost_usd": 25500,
+        "worst": 19.223898660860222,
+        "runner_up": 14.208865713848247,
+        "sep_12": 19.223898660860222,
+        "sep_13": 33.27225443940133,
+        "sep_14": 32.61694251286193,
+        "sep_23": 24.858264392265582,
+        "sep_24": 19.842995594376696,
+        "sep_34": 33.153077551572174,
+        "direction_1": 1,
+        "direction_2": 0,
+        "direction_3": 0,
+        "direction_4": -1
+      },
+      "label": "B+D",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Enumerating all affordable pairs with independent readouts maximizes the weakest theory contrast under these hypothetical distributions."
+    },
+    "pol_x9_real_6tny_9b8t_fe4s4_pcna_3d_holoenzyme": {
+      "values": {
+        "alpha_sf4_to_ttp_A": 41.85383446081599,
+        "alpha_coordinating_cys": 4,
+        "alpha_mean_fe_sg_A": 2.287327753933219,
+        "alpha_pore_diameter_A": 35.75136698283336,
+        "alpha_contacts": 58,
+        "beta_sf4_to_ttp_A": 30.684934247443266,
+        "beta_coordinating_cys": 4,
+        "beta_mean_fe_sg_A": 2.2704180077485807,
+        "beta_pore_diameter_A": 31.369198503089954,
+        "beta_contacts": 116
+      },
+      "label": "COMPLEX_BETA",
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "The shorter centroid separation places the beta cluster near the nucleotide. The ring estimate uses CA geometry and excludes side-chain radii."
+    },
+    "pol_x10_real_4ztz_polg_ddctp_antiviral_toxicity_3d": {
+      "values": {
+        "S02_accessory_A": 40.23594405503616,
+        "S02_dcp_A": 14.702877099397924,
+        "S04_accessory_A": 36.572636984499766,
+        "S04_dcp_A": 30.70497526460492,
+        "S07_accessory_A": 8.612696964366041,
+        "S07_dcp_A": 39.694414859020156,
+        "S09_accessory_A": 46.90455663365767,
+        "S09_dcp_A": 8.552150197464961,
+        "mg_mg_A": 3.494258290395828,
+        "mg_phosphate_A": 1.744590209762741,
+        "gate_resid": 2508,
+        "gate_distance_A": 3.596883512153267
+      },
+      "label": "dna_channel/surface_benign/polg2_interface/active_site_pocket",
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "Nearest-atom distances locate the gate and place the four sites relative to the ligand, accessory dimer and DNA. Clinical consequences remain unresolved."
     }
   }
 }
