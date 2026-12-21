@@ -65,7 +65,7 @@ def classify_fate_row(row: dict[str, str]) -> str:
         and sabg >= 0.60
         and sasp < 0.25
         and tifs < 0.30
-        and ampk < 0.30
+        and ampk >= 0.70
         and nad < 0.30
         and casp < 0.20
     ):

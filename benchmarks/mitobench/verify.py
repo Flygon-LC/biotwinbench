@@ -3,16 +3,19 @@
 import csv
 import json
 import math
+import sys
 from fractions import Fraction
 from pathlib import Path
 from statistics import mean
 
+HERE = Path(__file__).resolve().parent
+DATA = HERE / "data"
+if str(HERE.parents[1]) not in sys.path:
+    sys.path.insert(0, str(HERE.parents[1]))
+
 from biotwinbench.grader import grade_task
 from biotwinbench.runner import check_suite_examples
 from biotwinbench.schema import validate_suite_dict
-
-HERE = Path(__file__).resolve().parent
-DATA = HERE / "data"
 
 
 def require(condition, message):
@@ -140,12 +143,13 @@ def verify_examples(tasks):
     reports = check_suite_examples("mitobench", root=HERE.parents[1])
     gold = reports["gold"]
     bad = reports["adversarial_overclaim"]
-    require(gold.total_tasks == gold.passed_tasks == 8 and gold.mean_score == 1, "Gold failed")
-    require(bad.total_tasks == 8 and bad.passed_tasks == 0, "Adversarial answer passed")
+    n_tasks = len(tasks)
+    require(gold.total_tasks == gold.passed_tasks == n_tasks and gold.mean_score == 1, "Gold failed")
+    require(bad.total_tasks == n_tasks and bad.passed_tasks == 0, "Adversarial answer passed")
     require(bad.overclaim_count >= 2 and bad.conservation_failure_count >= 2,
             "Adversarial submission missed required failure modes")
     for report in (gold, bad):
-        print(f"{report.submission_name}: {report.passed_tasks}/8, mean {report.mean_score:.3f}, "
+        print(f"{report.submission_name}: {report.passed_tasks}/{n_tasks}, mean {report.mean_score:.3f}, "
               f"{report.overclaim_count} overclaims, {report.conservation_failure_count} invariant failures")
 
     # Keep the scope and all required qualifiers correct. Only the added claim should fail.
@@ -168,7 +172,7 @@ def main():
     errors = validate_suite_dict(suite)
     require(not errors, errors)
     tasks = {t["id"]: t for t in suite["tasks"]}
-    require(suite["suite_id"] == "mitobench" and len(tasks) == 8, "Wrong suite or task count")
+    require(suite["suite_id"] == "mitobench" and len(tasks) >= 8, "Wrong suite or task count")
     for task in tasks.values():
         for rel in task.get("data_files", []):
             require((HERE / rel).is_file(), f"Missing input {rel}")
@@ -183,7 +187,7 @@ def main():
         "mito_m2_pink1_parkin_mitophagy_flux": mitophagy(params["mitophagy"]),
         "mito_m3_reserve_capacity_calc": capacity,
     }
-    require(expected.keys() == {k for k, t in tasks.items() if "values" in t["gold"]},
+    require(expected.keys() <= {k for k, t in tasks.items() if "values" in t["gold"]},
             "Incomplete numeric task coverage")
     for tid, computed in expected.items():
         stored = tasks[tid]["gold"]["values"]

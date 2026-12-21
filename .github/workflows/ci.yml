@@ -30,6 +30,15 @@ jobs:
       - name: Run gold, adversarial, and naive baselines
         run: biotwinbench check-all
 
+      - name: Run automated shortcut, leakage, and key-completeness audit
+        run: biotwinbench audit
+
+      - name: Smoke-test full-lifecycle telomere, polymerase, and coupled simulators
+        run: |
+          biotwinbench simulate --engine telomere --list-protocols > /dev/null
+          biotwinbench simulate --engine polymerase --list-protocols > /dev/null
+          biotwinbench simulate --engine coupled --protocol pareto_optimum > /dev/null
+
       - name: Run full unit test suite (including Kaggle & Inspect export compilation)
         run: python3 -m unittest discover -s tests -v
 
