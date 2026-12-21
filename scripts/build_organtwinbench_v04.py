@@ -497,9 +497,9 @@ def build_org_01() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
             "data/org01_gtex_brain_test.tsv",
         ],
         "prompt": (
-            "File `data/org01_gtex_train_liver_kidney.tsv` contains 288 real primary human GTEx v8 donor RNA-seq profiles "
-            "(`log2(TPM + 1)`) across 80 conserved pan-cellular aging genes from two visceral training organs (`liver`, n=213; "
-            "`kidney_cortex`, n=75), annotated with `sex`, Hardy post-mortem death-classification scale `dthhrdy` "
+            f"File `data/org01_gtex_train_liver_kidney.tsv` contains {len(train_rows)} real primary human GTEx v8 donor RNA-seq profiles "
+            f"(`log2(TPM + 1)`) across 80 conserved pan-cellular aging genes from two visceral training organs (`liver`, n={sum(1 for r in train_rows if r['organ'] == 'liver')}; "
+            f"`kidney_cortex`, n={sum(1 for r in train_rows if r['organ'] == 'kidney_cortex')}), annotated with `sex`, Hardy post-mortem death-classification scale `dthhrdy` "
             "(0=ventilator case, 1=violent/fast death, 2=fast death of natural causes, 3=intermediate death, 4=slow illness death), "
             "and true donor decade `age_midpoint` (`25, 35, 45, 55, 65, 75`). File `data/org01_gtex_brain_test.tsv` provides "
             "45 strictly donor-disjoint held-out human `brain_cortex` profiles (`BRN_01..BRN_45`) on the exact same 80 genes; "
@@ -2761,7 +2761,7 @@ def build_org_11() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
                         ["opt_u_gut", -0.50],
                     ],
                     "target": 0.0,
-                    "tol": 0.01,
+                    "tol": 0.002,
                 },
                 {
                     "name": "lsec_fibrosis_complement_identity",
@@ -2966,7 +2966,7 @@ def build_org_12() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
                 "immortal_person_months": 0.0,
             },
             "abs_tol": {
-                "immortal_person_months": 0.5,
+                "immortal_person_months": 0.0,
             },
             "invariants": [
                 {"name": "nonneg_audit", "kind": "non_negative", "keys": list(gold_vals.keys())},

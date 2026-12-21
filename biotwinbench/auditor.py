@@ -251,12 +251,17 @@ def audit_suite(suite_id: str, root: Path | None = None, seed: int = 2026) -> di
                                 for k in kd41_vals
                             }
 
-                # Variant-ID numeric-suffix & block-modulo permutation leak detectors (Round 4 Judge #1)
+                # Variant-ID numeric-suffix, direct block-modulo & row-to-ID double-permutation leak detectors (Round 4 Judge #1)
                 id_nums: dict[str, int] = {}
+                id_by_num: dict[int, str] = {}
+                row_nums: list[int] = []
                 for r in matched_rows:
                     m_num = re.search(r"(\d+)$", r[id_col])
                     if m_num:
-                        id_nums[r[id_col]] = int(m_num.group(1))
+                        num_val = int(m_num.group(1))
+                        id_nums[r[id_col]] = num_val
+                        id_by_num[num_val] = r[id_col]
+                        row_nums.append(num_val)
                 if len(id_nums) == n:
                     max_id = max(id_nums.values()) or 1
                     controls["id_numeric_asc"] = {k: (v - 0.5) / max_id for k, v in id_nums.items()}
@@ -270,6 +275,15 @@ def audit_suite(suite_id: str, root: Path | None = None, seed: int = 2026) -> di
                             controls[f"id_mod{blk}_secondhalf"] = {
                                 k: (0.05 if ((v - 1) % blk) < half else 0.95) for k, v in id_nums.items()
                             }
+                            if len(id_by_num) == n and set(id_by_num.keys()) == set(range(1, n + 1)):
+                                controls[f"row_to_id_mod{blk}_firsthalf"] = {
+                                    id_by_num[i + 1]: (0.95 if ((row_nums[i] - 1) % blk) < half else 0.05)
+                                    for i in range(n)
+                                }
+                                controls[f"row_to_id_mod{blk}_secondhalf"] = {
+                                    id_by_num[i + 1]: (0.05 if ((row_nums[i] - 1) % blk) < half else 0.95)
+                                    for i in range(n)
+                                }
 
                 # Duplicate-entity check on gene panels (catches sen_r2 duplicate CellAge symbols!)
                 if "gene_symbol" in matched_rows[0]:

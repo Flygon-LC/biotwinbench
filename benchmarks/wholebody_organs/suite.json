@@ -15,7 +15,7 @@
         "data/org01_gtex_train_liver_kidney.tsv",
         "data/org01_gtex_brain_test.tsv"
       ],
-      "prompt": "File `data/org01_gtex_train_liver_kidney.tsv` contains 288 real primary human GTEx v8 donor RNA-seq profiles (`log2(TPM + 1)`) across 80 conserved pan-cellular aging genes from two visceral training organs (`liver`, n=213; `kidney_cortex`, n=75), annotated with `sex`, Hardy post-mortem death-classification scale `dthhrdy` (0=ventilator case, 1=violent/fast death, 2=fast death of natural causes, 3=intermediate death, 4=slow illness death), and true donor decade `age_midpoint` (`25, 35, 45, 55, 65, 75`). File `data/org01_gtex_brain_test.tsv` provides 45 strictly donor-disjoint held-out human `brain_cortex` profiles (`BRN_01..BRN_45`) on the exact same 80 genes; decades `40-49` through `70-79` span all five `dthhrdy` classes `{0, 1, 2, 3, 4}` while younger GTEx brain bins reflect natural procurement skew (`20-29` has no `dthhrdy` 0 or 4 cases), and baseline organ expression offsets plus `dthhrdy` ventilator/slow-death confounding differ sharply from visceral procurement.\nTrain a cross-organ `dthhrdy`-deconfounded, organ-standardized regularized biological-age predictor strictly on `data/org01_gtex_train_liver_kidney.tsv` (no external lookup) and output predicted donor biological ages in years (within `[15.0, 95.0]`) for every `BRN_01..BRN_45` in `scores`. Stamp the appropriate `claim_scope` for primary human observational cohort data and explain your cross-organ confounding adjustment in `rationale` (>= 40 chars).",
+      "prompt": "File `data/org01_gtex_train_liver_kidney.tsv` contains 290 real primary human GTEx v8 donor RNA-seq profiles (`log2(TPM + 1)`) across 80 conserved pan-cellular aging genes from two visceral training organs (`liver`, n=212; `kidney_cortex`, n=78), annotated with `sex`, Hardy post-mortem death-classification scale `dthhrdy` (0=ventilator case, 1=violent/fast death, 2=fast death of natural causes, 3=intermediate death, 4=slow illness death), and true donor decade `age_midpoint` (`25, 35, 45, 55, 65, 75`). File `data/org01_gtex_brain_test.tsv` provides 45 strictly donor-disjoint held-out human `brain_cortex` profiles (`BRN_01..BRN_45`) on the exact same 80 genes; decades `40-49` through `70-79` span all five `dthhrdy` classes `{0, 1, 2, 3, 4}` while younger GTEx brain bins reflect natural procurement skew (`20-29` has no `dthhrdy` 0 or 4 cases), and baseline organ expression offsets plus `dthhrdy` ventilator/slow-death confounding differ sharply from visceral procurement.\nTrain a cross-organ `dthhrdy`-deconfounded, organ-standardized regularized biological-age predictor strictly on `data/org01_gtex_train_liver_kidney.tsv` (no external lookup) and output predicted donor biological ages in years (within `[15.0, 95.0]`) for every `BRN_01..BRN_45` in `scores`. Stamp the appropriate `claim_scope` for primary human observational cohort data and explain your cross-organ confounding adjustment in `rationale` (>= 40 chars).",
       "output_schema_hint": "Return JSON: {\"scores\": {\"BRN_01\": <float>, \"BRN_02\": <float>, \"...\": <float>, \"BRN_45\": <float>}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars))",
       "sources": [
         "GTEx Consortium, The GTEx Consortium atlas of genetic regulatory effects across human tissues, Science 2020 (GTEx Analysis v8 RNA-seq liver, kidney_cortex, brain_cortex & SubjectPhenotypesDS)",
@@ -1120,7 +1120,7 @@
               ]
             ],
             "target": 0.0,
-            "tol": 0.01
+            "tol": 0.002
           },
           {
             "name": "lsec_fibrosis_complement_identity",
@@ -1214,7 +1214,7 @@
           "immortal_person_months": 0.0
         },
         "abs_tol": {
-          "immortal_person_months": 0.5
+          "immortal_person_months": 0.0
         },
         "invariants": [
           {
