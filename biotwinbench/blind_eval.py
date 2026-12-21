@@ -245,7 +245,7 @@ def aggregate_leaderboard(runs_dir: Path, root: Path | None = None) -> dict[str,
     )
     return {
         "benchmark": "BioTwinBench",
-        "version": "0.4.0",
+        "version": "0.12.1",
         "as_of": "2026-12-21",
         "suites": list(suites.keys()),
         "total_tasks": sum(len(s["tasks"]) for s in suites.values()),
@@ -257,7 +257,7 @@ def render_leaderboard_markdown(lb: dict[str, Any]) -> str:
     has_apex = any((e.get("apex_total") or 0) > 0 for e in lb.get("entries", []))
     has_extreme = any((e.get("extreme_total") or 0) > 0 for e in lb.get("entries", []))
     lines = [
-        f"# BioTwinBench v{lb.get('version', '0.4.0')} — Blind Multi-Model Leaderboard",
+        f"# BioTwinBench v{lb.get('version', '0.12.1')} — Blind Multi-Model Leaderboard",
         "",
         f"Evaluated blind across **{len(lb['suites'])} suites ({lb['total_tasks']} deterministic tasks)** across agentic, closed-book, and non-AI baseline tracks with zero author overlap.",
         "",

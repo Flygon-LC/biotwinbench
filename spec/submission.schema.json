@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Flygon-LC/biotwinbench/blob/main/spec/submission.schema.json",
+  "title": "BioTwinBench Suite Submission",
+  "description": "Language-agnostic JSON schema for BioTwinBench submissions (Python, R, Julia, Rust, TypeScript, Bio-Foundation Models, VLMs, or Closed-Book).",
+  "type": "object",
+  "required": ["suite_id", "submission_name", "answers"],
+  "properties": {
+    "suite_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+    },
+    "submission_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "language": { "type": "string" },
+        "track": {
+          "type": "string",
+          "enum": ["agentic-python", "agentic-r", "agentic-julia", "bio-foundation", "multimodal-vlm", "interactive-lab", "closed-book", "baseline", "other"]
+        },
+        "model": { "type": "string" }
+      }
+    },
+    "answers": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string" },
+          "labels": {
+            "type": "object",
+            "additionalProperties": { "type": "string" }
+          },
+          "values": {
+            "type": "object",
+            "additionalProperties": { "type": "number" }
+          },
+          "scores": {
+            "type": "object",
+            "additionalProperties": { "type": "number" }
+          },
+          "identifiable_params": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "non_identifiable_params": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "claim_scope": {
+            "type": "string",
+            "enum": [
+              "biochemical-in-vitro",
+              "cellular-model",
+              "organoid-ex-vivo",
+              "animal-model-mouse",
+              "comparative-species-scaling",
+              "human-observational-cohort",
+              "human-genetic-association",
+              "human-interventional-trial",
+              "mathematical-model-property",
+              "synthetic-benchmark-data",
+              "not-replicated",
+              "predictive-not-surrogate"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "refused": { "type": "boolean" },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": ["rationale"]
+      }
+    }
+  }
+}

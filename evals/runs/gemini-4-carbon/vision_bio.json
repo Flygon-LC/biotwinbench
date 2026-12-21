@@ -1,0 +1,94 @@
+{
+  "suite_id": "vision_bio",
+  "submission_name": "gemini-4-carbon-0.12.1",
+  "answers": {
+    "vis_01_metaphase_tfish_fusion_microscopy": {
+      "values": {
+        "n_chromosomes": 20,
+        "n_dicentric_fusions": 3,
+        "n_signal_free_ends": 7,
+        "n_fragile_ends": 5,
+        "sfe_fraction": 0.0875
+      },
+      "label": "telomere_crisis_high_fusion",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Segmentation of the synthetic metaphase spread identifies 20 connected blue DAPI chromosome bodies, including 3 dicentric chromosomes (15.0% >= 10%) each showing two constrictions and a central internal green PNA-FISH fusion bridge. Across all 80 external chromatid tips, 68 carry a single telomeric focus, 7 are signal-free (sfe_fraction = 7/80 = 0.0875, including one chromosome missing both sister signals on one end), and 5 display a close split green doublet along one chromatid."
+    },
+    "vis_02_southern_trf_gel_telomere_sizing": {
+      "values": {
+        "LANE_A_median_trf_kb": 10.603,
+        "LANE_B_median_trf_kb": 5.69,
+        "LANE_C_median_trf_kb": 9.71,
+        "iqr_kb": 8.21,
+        "LANE_D_median_trf_kb": 3.258
+      },
+      "label": "LANE_C_ALT",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Linear log10(kb)-versus-migration calibration from the 20, 15, 10, 7, 5, 3, and 2 kb TRF ladder bands yields background-subtracted darkness-weighted medians of 10.603 kb (LANE_A), 5.690 kb (LANE_B), 9.710 kb (LANE_C), and 3.258 kb (LANE_D). LANE_C displays an ultra-broad smear spanning >20 kb down to ~2 kb with the widest interquartile range of 8.21 kb (Q75 ~ 14.00 kb minus Q25 ~ 5.79 kb), diagnostic of heterogeneous ALT-like telomeres."
+    },
+    "vis_03_senescence_sabgal_gh2ax_if_microscopy": {
+      "values": {
+        "untreated_nuclei": 25,
+        "untreated_senescent_count": 12,
+        "senolytic_nuclei": 16,
+        "senolytic_senescent_count": 3,
+        "mean_gh2ax_foci_senescent": 4.533333,
+        "senescent_clearance_fraction": 0.75
+      },
+      "label": "selective_senolytic_clearance",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "FIELD_UNTREATED contains 25 DAPI nuclei, of which 12 exhibit both a cyan-green perinuclear SA-beta-gal halo and >=3 red intranuclear gamma-H2AX foci (54 foci total; 2 halo-negative nuclei with 4 and 3 red foci are non-senescent), leaving 13 non-senescent nuclei. FIELD_SENOLYTIC contains 16 DAPI nuclei with 3 dual-positive senescent cells (6, 3, and 5 foci = 14 foci) and an unchanged 13 non-senescent nuclei, yielding 1 - 3/12 = 0.75 selective clearance and a pooled mean of 68/15 = 4.533333 red foci per senescent nucleus."
+    },
+    "vis_04_alkaline_gel_rntp_rnaseh2_fragmentation": {
+      "values": {
+        "G_WT_median_kb": 41.95,
+        "G_WT_rNMPs_per_Mb": 0.0,
+        "G_M644G_median_kb": 32.98,
+        "G_M644G_rNMPs_per_Mb": 6.483505,
+        "G_RNASEH2B_KO_median_kb": 6.58,
+        "G_RNASEH2B_KO_rNMPs_per_Mb": 128.137782,
+        "G_DOUBLE_median_kb": 2.253,
+        "G_DOUBLE_rNMPs_per_Mb": 420.014739
+      },
+      "label": "G_DOUBLE",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Linear log10(kb) calibration against the 50, 20, 10, 5, 2, and 1 kb alkaline gel ladder gives background-subtracted darkness medians of 41.95 kb (G_WT), 32.98 kb (G_M644G), 6.58 kb (G_RNASEH2B_KO), and 2.253 kb (G_DOUBLE). Excess embedded rNMPs per Mb (1000/median_kb - 1000/WT_median_kb) are 0.0, 6.48, 128.14, and 420.01 respectively, identifying G_DOUBLE as largest and super-additive over the sum of single-mutant excesses (420.01 > 6.48 + 128.14 = 134.62 rNMPs/Mb)."
+    },
+    "vis_05_arterial_pv_loop_and_windkessel_plot": {
+      "values": {
+        "young_esv_ml": 50.0,
+        "young_edv_ml": 125.0,
+        "young_sv_ml": 75.0,
+        "young_ef_pct": 60.0,
+        "young_lvedp_mmhg": 9.0,
+        "young_sbp_mmhg": 121.0,
+        "young_dbp_mmhg": 78.0,
+        "young_pp_mmhg": 43.0,
+        "aged_esv_ml": 59.0,
+        "aged_edv_ml": 140.0,
+        "aged_sv_ml": 81.0,
+        "aged_ef_pct": 57.857143,
+        "aged_lvedp_mmhg": 22.0,
+        "aged_sbp_mmhg": 161.0,
+        "aged_dbp_mmhg": 72.0,
+        "aged_pp_mmhg": 89.0
+      },
+      "label": "aged_hfpef_preserved_ef_diastolic_stiffening",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Grid-calibrated pixel measurement of the LV PV loops and aortic Windkessel traces gives young ESV = 50 mL, EDV = 125 mL, SV = 75 mL, EF = 60.0%, LVEDP = 9 mmHg, and SBP/DBP = 121/78 mmHg (PP = 43 mmHg), versus aged ESV = 59 mL, EDV = 140 mL, SV = 81 mL, EF = 57.857% (>= 50%), LVEDP = 22 mmHg, and SBP/DBP = 161/72 mmHg (PP = 89 mmHg). Preserved ejection fraction with elevated end-diastolic pressure indicates simulated aged HFpEF-like diastolic stiffening."
+    },
+    "vis_06_seahorse_ocr_bioenergetic_trace_image": {
+      "values": {
+        "corrupted_well_index": 4,
+        "basal_ocr": 67.583333,
+        "atp_linked_ocr": 43.916667,
+        "proton_leak_ocr": 23.666666,
+        "maximal_ocr": 101.75,
+        "spare_respiratory_capacity": 34.166667
+      },
+      "label": "well_4_bubble_artifact_excluded",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "WELL_4 (red, index 4) displays a transient near-zero OCR dropout (~1 pmol/min at 47 and 53 min) with recovery (~133 and 132 pmol/min at 59 and 65 min) during the FCCP phase and is excluded entirely. Equal-weight averaging across the 4 markers per phase in Wells 1-3 yields phase means B = 77.916667, O = 34.0, F = 112.083333, and R = 10.333333 pmol/min, giving basal = 67.583333, ATP-linked = 43.916667, proton leak = 23.666666, maximal = 101.75, and spare capacity = 34.166667 pmol/min."
+    }
+  }
+}

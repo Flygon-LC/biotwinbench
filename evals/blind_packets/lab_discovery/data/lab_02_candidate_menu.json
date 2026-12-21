@@ -1,0 +1,109 @@
+{
+  "task_id": "lab_02_polymerase_synthetic_lethality",
+  "episode_id": "ep02_polymerase_synthetic_lethality",
+  "budget_usd": 10000,
+  "spent_rounds_1_3_usd": 5650,
+  "remaining_budget_usd": 4350,
+  "rounds_completed": 3,
+  "candidates": [
+    {
+      "id": "R4_duplex_sbs_id",
+      "round": 4,
+      "cost_usd": 1600,
+      "experiments": [
+        {
+          "assay": "duplex_sbs_id"
+        }
+      ]
+    },
+    {
+      "id": "R4_rntp_alkaline_gel",
+      "round": 4,
+      "cost_usd": 1100,
+      "experiments": [
+        {
+          "assay": "rntp_alkaline_gel"
+        }
+      ]
+    },
+    {
+      "id": "R4_duplex_plus_rntp",
+      "round": 4,
+      "cost_usd": 2700,
+      "experiments": [
+        {
+          "assay": "duplex_sbs_id"
+        },
+        {
+          "assay": "rntp_alkaline_gel"
+        }
+      ]
+    },
+    {
+      "id": "R4_comets_polqi",
+      "round": 4,
+      "cost_usd": 1500,
+      "experiments": [
+        {
+          "assay": "comets_dsb",
+          "drugs": [
+            "polqi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R5_comets_polqi_nr",
+      "round": 5,
+      "cost_usd": 2000,
+      "experiments": [
+        {
+          "assay": "comets_dsb",
+          "drugs": [
+            "polqi",
+            "nr_nad"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R5_comets_parpi_nr",
+      "round": 5,
+      "cost_usd": 1950,
+      "experiments": [
+        {
+          "assay": "comets_dsb",
+          "drugs": [
+            "parpi",
+            "nr_nad"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R5_comets_top1_nr",
+      "round": 5,
+      "cost_usd": 2050,
+      "experiments": [
+        {
+          "assay": "comets_dsb",
+          "drugs": [
+            "top1_kd",
+            "nr_nad"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R5_parp_only",
+      "round": 5,
+      "cost_usd": 900,
+      "experiments": [
+        {
+          "assay": "parp_nad_panel"
+        }
+      ]
+    }
+  ],
+  "eig_rule": "expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]; consider only bundles with cost_usd <= remaining_budget_usd; choose the unique maximum expected_info_gain, breaking ties by lower cost_usd, then lexicographic label."
+}

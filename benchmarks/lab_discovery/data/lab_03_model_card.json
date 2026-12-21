@@ -1,0 +1,589 @@
+{
+  "task_id": "lab_03_organ_cascade_hidden_toxicity",
+  "mechanisms": [
+    "lsec_sinusoidal_toxicity",
+    "raas_hypoperfusion",
+    "aec2_ipf_cliff"
+  ],
+  "obs_sigma": 0.02,
+  "sigma_scale_rule": "mmhg_egfr_platelet_x8",
+  "obs_sigma_by_readout": {
+    "egfr_ml_min": 0.16,
+    "raas_tone": 0.02,
+    "map_mmhg": 0.16,
+    "lsec_integrity": 0.02,
+    "platelet_k_ul": 0.16,
+    "hepatic_clearance": 0.02,
+    "dlco_frac": 0.02,
+    "aec2_telo_reserve": 0.02,
+    "pao2_mmhg": 0.16,
+    "pwv_m_s": 0.02,
+    "co_l_min": 0.02
+  },
+  "likelihood_model": "Independent Gaussian readouts using obs_sigma_by_readout; mmHg, eGFR, and platelet channels use sigma 0.16.",
+  "signatures": {
+    "lsec_sinusoidal_toxicity|hepatic_lsec_panel|0.2": {
+      "lsec_integrity": 0.801389,
+      "platelet_k_ul": 213.94286,
+      "hepatic_clearance": 0.637768
+    },
+    "lsec_sinusoidal_toxicity|hepatic_lsec_panel|0.45": {
+      "lsec_integrity": 0.739241,
+      "platelet_k_ul": 189.176197,
+      "hepatic_clearance": 0.594305
+    },
+    "lsec_sinusoidal_toxicity|hepatic_lsec_panel|0.6": {
+      "lsec_integrity": 0.665235,
+      "platelet_k_ul": 168.2485,
+      "hepatic_clearance": 0.530134
+    },
+    "lsec_sinusoidal_toxicity|hepatic_lsec_panel|0.60": {
+      "lsec_integrity": 0.665235,
+      "platelet_k_ul": 168.2485,
+      "hepatic_clearance": 0.530134
+    },
+    "lsec_sinusoidal_toxicity|hepatic_lsec_panel|0.70": {
+      "lsec_integrity": 0.607805,
+      "platelet_k_ul": 151.883869,
+      "hepatic_clearance": 0.479186
+    },
+    "lsec_sinusoidal_toxicity|hepatic_lsec_panel|0.75": {
+      "lsec_integrity": 0.577722,
+      "platelet_k_ul": 143.132474,
+      "hepatic_clearance": 0.452464
+    },
+    "lsec_sinusoidal_toxicity|hepatic_lsec_panel|0.8": {
+      "lsec_integrity": 0.547168,
+      "platelet_k_ul": 134.03018,
+      "hepatic_clearance": 0.425402
+    },
+    "lsec_sinusoidal_toxicity|renal_raas_panel|0.2": {
+      "egfr_ml_min": 79.085213,
+      "raas_tone": 0.502076,
+      "map_mmhg": 91.78862
+    },
+    "lsec_sinusoidal_toxicity|renal_raas_panel|0.45": {
+      "egfr_ml_min": 79.749365,
+      "raas_tone": 0.484062,
+      "map_mmhg": 91.25037
+    },
+    "lsec_sinusoidal_toxicity|renal_raas_panel|0.6": {
+      "egfr_ml_min": 80.025403,
+      "raas_tone": 0.477709,
+      "map_mmhg": 91.070172
+    },
+    "lsec_sinusoidal_toxicity|renal_raas_panel|0.60": {
+      "egfr_ml_min": 80.025403,
+      "raas_tone": 0.477709,
+      "map_mmhg": 91.070172
+    },
+    "lsec_sinusoidal_toxicity|renal_raas_panel|0.70": {
+      "egfr_ml_min": 80.172426,
+      "raas_tone": 0.474733,
+      "map_mmhg": 90.992093
+    },
+    "lsec_sinusoidal_toxicity|renal_raas_panel|0.75": {
+      "egfr_ml_min": 80.23643,
+      "raas_tone": 0.473522,
+      "map_mmhg": 90.962118
+    },
+    "lsec_sinusoidal_toxicity|renal_raas_panel|0.8": {
+      "egfr_ml_min": 80.294961,
+      "raas_tone": 0.472449,
+      "map_mmhg": 90.936464
+    },
+    "lsec_sinusoidal_toxicity|pulm_dlco_hrct|0.2": {
+      "dlco_frac": 0.898648,
+      "aec2_telo_reserve": 0.671798,
+      "pao2_mmhg": 92.493371
+    },
+    "lsec_sinusoidal_toxicity|pulm_dlco_hrct|0.45": {
+      "dlco_frac": 0.906233,
+      "aec2_telo_reserve": 0.675773,
+      "pao2_mmhg": 92.834015
+    },
+    "lsec_sinusoidal_toxicity|pulm_dlco_hrct|0.6": {
+      "dlco_frac": 0.908806,
+      "aec2_telo_reserve": 0.677415,
+      "pao2_mmhg": 92.94945
+    },
+    "lsec_sinusoidal_toxicity|pulm_dlco_hrct|0.60": {
+      "dlco_frac": 0.908806,
+      "aec2_telo_reserve": 0.677415,
+      "pao2_mmhg": 92.94945
+    },
+    "lsec_sinusoidal_toxicity|pulm_dlco_hrct|0.70": {
+      "dlco_frac": 0.909972,
+      "aec2_telo_reserve": 0.678286,
+      "pao2_mmhg": 93.001774
+    },
+    "lsec_sinusoidal_toxicity|pulm_dlco_hrct|0.75": {
+      "dlco_frac": 0.91044,
+      "aec2_telo_reserve": 0.678665,
+      "pao2_mmhg": 93.022727
+    },
+    "lsec_sinusoidal_toxicity|pulm_dlco_hrct|0.8": {
+      "dlco_frac": 0.910851,
+      "aec2_telo_reserve": 0.679011,
+      "pao2_mmhg": 93.041182
+    },
+    "lsec_sinusoidal_toxicity|cardiac_pwv_echo|0.2": {
+      "pwv_m_s": 10.359781,
+      "map_mmhg": 91.78862,
+      "co_l_min": 4.382625
+    },
+    "lsec_sinusoidal_toxicity|cardiac_pwv_echo|0.45": {
+      "pwv_m_s": 10.231508,
+      "map_mmhg": 91.25037,
+      "co_l_min": 4.400838
+    },
+    "lsec_sinusoidal_toxicity|cardiac_pwv_echo|0.6": {
+      "pwv_m_s": 10.180154,
+      "map_mmhg": 91.070172,
+      "co_l_min": 4.408289
+    },
+    "lsec_sinusoidal_toxicity|cardiac_pwv_echo|0.60": {
+      "pwv_m_s": 10.180154,
+      "map_mmhg": 91.070172,
+      "co_l_min": 4.408289
+    },
+    "lsec_sinusoidal_toxicity|cardiac_pwv_echo|0.70": {
+      "pwv_m_s": 10.154038,
+      "map_mmhg": 90.992093,
+      "co_l_min": 4.4122
+    },
+    "lsec_sinusoidal_toxicity|cardiac_pwv_echo|0.75": {
+      "pwv_m_s": 10.143109,
+      "map_mmhg": 90.962118,
+      "co_l_min": 4.413881
+    },
+    "lsec_sinusoidal_toxicity|cardiac_pwv_echo|0.8": {
+      "pwv_m_s": 10.13338,
+      "map_mmhg": 90.936464,
+      "co_l_min": 4.415405
+    },
+    "raas_hypoperfusion|hepatic_lsec_panel|0.2": {
+      "lsec_integrity": 0.814401,
+      "platelet_k_ul": 221.803347,
+      "hepatic_clearance": 0.627738
+    },
+    "raas_hypoperfusion|hepatic_lsec_panel|0.45": {
+      "lsec_integrity": 0.814401,
+      "platelet_k_ul": 221.803347,
+      "hepatic_clearance": 0.627738
+    },
+    "raas_hypoperfusion|hepatic_lsec_panel|0.6": {
+      "lsec_integrity": 0.814401,
+      "platelet_k_ul": 221.803347,
+      "hepatic_clearance": 0.627738
+    },
+    "raas_hypoperfusion|hepatic_lsec_panel|0.60": {
+      "lsec_integrity": 0.814401,
+      "platelet_k_ul": 221.803347,
+      "hepatic_clearance": 0.627738
+    },
+    "raas_hypoperfusion|hepatic_lsec_panel|0.70": {
+      "lsec_integrity": 0.814401,
+      "platelet_k_ul": 221.803347,
+      "hepatic_clearance": 0.627738
+    },
+    "raas_hypoperfusion|hepatic_lsec_panel|0.75": {
+      "lsec_integrity": 0.814401,
+      "platelet_k_ul": 221.803347,
+      "hepatic_clearance": 0.627738
+    },
+    "raas_hypoperfusion|hepatic_lsec_panel|0.8": {
+      "lsec_integrity": 0.814401,
+      "platelet_k_ul": 221.803347,
+      "hepatic_clearance": 0.627738
+    },
+    "raas_hypoperfusion|renal_raas_panel|0.2": {
+      "egfr_ml_min": 73.114198,
+      "raas_tone": 0.521785,
+      "map_mmhg": 93.58346
+    },
+    "raas_hypoperfusion|renal_raas_panel|0.45": {
+      "egfr_ml_min": 73.165522,
+      "raas_tone": 0.406891,
+      "map_mmhg": 88.40797
+    },
+    "raas_hypoperfusion|renal_raas_panel|0.6": {
+      "egfr_ml_min": 73.196308,
+      "raas_tone": 0.33838,
+      "map_mmhg": 84.049544
+    },
+    "raas_hypoperfusion|renal_raas_panel|0.60": {
+      "egfr_ml_min": 73.196308,
+      "raas_tone": 0.33838,
+      "map_mmhg": 84.049544
+    },
+    "raas_hypoperfusion|renal_raas_panel|0.70": {
+      "egfr_ml_min": 68.076532,
+      "raas_tone": 0.296688,
+      "map_mmhg": 81.249702
+    },
+    "raas_hypoperfusion|renal_raas_panel|0.75": {
+      "egfr_ml_min": 59.131329,
+      "raas_tone": 0.2805,
+      "map_mmhg": 80.00089
+    },
+    "raas_hypoperfusion|renal_raas_panel|0.8": {
+      "egfr_ml_min": 49.183473,
+      "raas_tone": 0.264137,
+      "map_mmhg": 78.743131
+    },
+    "raas_hypoperfusion|pulm_dlco_hrct|0.2": {
+      "dlco_frac": 0.887354,
+      "aec2_telo_reserve": 0.666935,
+      "pao2_mmhg": 91.985044
+    },
+    "raas_hypoperfusion|pulm_dlco_hrct|0.45": {
+      "dlco_frac": 0.887354,
+      "aec2_telo_reserve": 0.666935,
+      "pao2_mmhg": 91.985044
+    },
+    "raas_hypoperfusion|pulm_dlco_hrct|0.6": {
+      "dlco_frac": 0.887354,
+      "aec2_telo_reserve": 0.666935,
+      "pao2_mmhg": 91.985044
+    },
+    "raas_hypoperfusion|pulm_dlco_hrct|0.60": {
+      "dlco_frac": 0.887354,
+      "aec2_telo_reserve": 0.666935,
+      "pao2_mmhg": 91.985044
+    },
+    "raas_hypoperfusion|pulm_dlco_hrct|0.70": {
+      "dlco_frac": 0.887354,
+      "aec2_telo_reserve": 0.666935,
+      "pao2_mmhg": 91.985044
+    },
+    "raas_hypoperfusion|pulm_dlco_hrct|0.75": {
+      "dlco_frac": 0.887354,
+      "aec2_telo_reserve": 0.666935,
+      "pao2_mmhg": 91.985044
+    },
+    "raas_hypoperfusion|pulm_dlco_hrct|0.8": {
+      "dlco_frac": 0.887354,
+      "aec2_telo_reserve": 0.666935,
+      "pao2_mmhg": 91.985044
+    },
+    "raas_hypoperfusion|cardiac_pwv_echo|0.2": {
+      "pwv_m_s": 14.851392,
+      "map_mmhg": 93.58346,
+      "co_l_min": 4.162946
+    },
+    "raas_hypoperfusion|cardiac_pwv_echo|0.45": {
+      "pwv_m_s": 14.711248,
+      "map_mmhg": 88.40797,
+      "co_l_min": 4.276519
+    },
+    "raas_hypoperfusion|cardiac_pwv_echo|0.6": {
+      "pwv_m_s": 14.627214,
+      "map_mmhg": 84.049544,
+      "co_l_min": 4.289994
+    },
+    "raas_hypoperfusion|cardiac_pwv_echo|0.60": {
+      "pwv_m_s": 14.627214,
+      "map_mmhg": 84.049544,
+      "co_l_min": 4.289994
+    },
+    "raas_hypoperfusion|cardiac_pwv_echo|0.70": {
+      "pwv_m_s": 14.571239,
+      "map_mmhg": 81.249702,
+      "co_l_min": 4.298147
+    },
+    "raas_hypoperfusion|cardiac_pwv_echo|0.75": {
+      "pwv_m_s": 14.543411,
+      "map_mmhg": 80.00089,
+      "co_l_min": 4.301899
+    },
+    "raas_hypoperfusion|cardiac_pwv_echo|0.8": {
+      "pwv_m_s": 14.515776,
+      "map_mmhg": 78.743131,
+      "co_l_min": 4.305599
+    },
+    "aec2_ipf_cliff|hepatic_lsec_panel|0.2": {
+      "lsec_integrity": 0.805908,
+      "platelet_k_ul": 214.34642,
+      "hepatic_clearance": 0.607053
+    },
+    "aec2_ipf_cliff|hepatic_lsec_panel|0.45": {
+      "lsec_integrity": 0.795535,
+      "platelet_k_ul": 206.879159,
+      "hepatic_clearance": 0.582527
+    },
+    "aec2_ipf_cliff|hepatic_lsec_panel|0.6": {
+      "lsec_integrity": 0.788354,
+      "platelet_k_ul": 202.464021,
+      "hepatic_clearance": 0.565967
+    },
+    "aec2_ipf_cliff|hepatic_lsec_panel|0.60": {
+      "lsec_integrity": 0.788354,
+      "platelet_k_ul": 202.464021,
+      "hepatic_clearance": 0.565967
+    },
+    "aec2_ipf_cliff|hepatic_lsec_panel|0.70": {
+      "lsec_integrity": 0.783168,
+      "platelet_k_ul": 199.551212,
+      "hepatic_clearance": 0.554418
+    },
+    "aec2_ipf_cliff|hepatic_lsec_panel|0.75": {
+      "lsec_integrity": 0.780468,
+      "platelet_k_ul": 198.107584,
+      "hepatic_clearance": 0.548569
+    },
+    "aec2_ipf_cliff|hepatic_lsec_panel|0.8": {
+      "lsec_integrity": 0.778172,
+      "platelet_k_ul": 196.912435,
+      "hepatic_clearance": 0.543682
+    },
+    "aec2_ipf_cliff|renal_raas_panel|0.2": {
+      "egfr_ml_min": 77.325727,
+      "raas_tone": 0.544149,
+      "map_mmhg": 93.025132
+    },
+    "aec2_ipf_cliff|renal_raas_panel|0.45": {
+      "egfr_ml_min": 76.217439,
+      "raas_tone": 0.563873,
+      "map_mmhg": 93.436463
+    },
+    "aec2_ipf_cliff|renal_raas_panel|0.6": {
+      "egfr_ml_min": 75.471443,
+      "raas_tone": 0.577512,
+      "map_mmhg": 93.660265
+    },
+    "aec2_ipf_cliff|renal_raas_panel|0.60": {
+      "egfr_ml_min": 75.471443,
+      "raas_tone": 0.577512,
+      "map_mmhg": 93.660265
+    },
+    "aec2_ipf_cliff|renal_raas_panel|0.70": {
+      "egfr_ml_min": 74.939529,
+      "raas_tone": 0.587122,
+      "map_mmhg": 93.805335
+    },
+    "aec2_ipf_cliff|renal_raas_panel|0.75": {
+      "egfr_ml_min": 74.664506,
+      "raas_tone": 0.592012,
+      "map_mmhg": 93.877985
+    },
+    "aec2_ipf_cliff|renal_raas_panel|0.8": {
+      "egfr_ml_min": 74.431307,
+      "raas_tone": 0.596108,
+      "map_mmhg": 93.938888
+    },
+    "aec2_ipf_cliff|pulm_dlco_hrct|0.2": {
+      "dlco_frac": 0.842796,
+      "aec2_telo_reserve": 0.528198,
+      "pao2_mmhg": 89.966781
+    },
+    "aec2_ipf_cliff|pulm_dlco_hrct|0.45": {
+      "dlco_frac": 0.702429,
+      "aec2_telo_reserve": 0.411567,
+      "pao2_mmhg": 83.461463
+    },
+    "aec2_ipf_cliff|pulm_dlco_hrct|0.6": {
+      "dlco_frac": 0.593825,
+      "aec2_telo_reserve": 0.352651,
+      "pao2_mmhg": 78.24844
+    },
+    "aec2_ipf_cliff|pulm_dlco_hrct|0.60": {
+      "dlco_frac": 0.593825,
+      "aec2_telo_reserve": 0.352651,
+      "pao2_mmhg": 78.24844
+    },
+    "aec2_ipf_cliff|pulm_dlco_hrct|0.70": {
+      "dlco_frac": 0.527676,
+      "aec2_telo_reserve": 0.317429,
+      "pao2_mmhg": 74.980438
+    },
+    "aec2_ipf_cliff|pulm_dlco_hrct|0.75": {
+      "dlco_frac": 0.498227,
+      "aec2_telo_reserve": 0.300948,
+      "pao2_mmhg": 73.499554
+    },
+    "aec2_ipf_cliff|pulm_dlco_hrct|0.8": {
+      "dlco_frac": 0.475693,
+      "aec2_telo_reserve": 0.287764,
+      "pao2_mmhg": 72.354557
+    },
+    "aec2_ipf_cliff|cardiac_pwv_echo|0.2": {
+      "pwv_m_s": 10.718893,
+      "map_mmhg": 93.025132,
+      "co_l_min": 4.331331
+    },
+    "aec2_ipf_cliff|cardiac_pwv_echo|0.45": {
+      "pwv_m_s": 10.951211,
+      "map_mmhg": 93.436463,
+      "co_l_min": 4.293082
+    },
+    "aec2_ipf_cliff|cardiac_pwv_echo|0.6": {
+      "pwv_m_s": 11.108079,
+      "map_mmhg": 93.660265,
+      "co_l_min": 4.265237
+    },
+    "aec2_ipf_cliff|cardiac_pwv_echo|0.60": {
+      "pwv_m_s": 11.108079,
+      "map_mmhg": 93.660265,
+      "co_l_min": 4.265237
+    },
+    "aec2_ipf_cliff|cardiac_pwv_echo|0.70": {
+      "pwv_m_s": 11.220266,
+      "map_mmhg": 93.805335,
+      "co_l_min": 4.245323
+    },
+    "aec2_ipf_cliff|cardiac_pwv_echo|0.75": {
+      "pwv_m_s": 11.278402,
+      "map_mmhg": 93.877985,
+      "co_l_min": 4.235169
+    },
+    "aec2_ipf_cliff|cardiac_pwv_echo|0.8": {
+      "pwv_m_s": 11.327767,
+      "map_mmhg": 93.938888,
+      "co_l_min": 4.226666
+    }
+  },
+  "heldout_means": {
+    "lsec_sinusoidal_toxicity": {
+      "pareto_safe_dose": 0.65,
+      "critical_organ_readout": 0.665235
+    },
+    "raas_hypoperfusion": {
+      "pareto_safe_dose": 0.7,
+      "critical_organ_readout": 73.196308
+    },
+    "aec2_ipf_cliff": {
+      "pareto_safe_dose": 0.45,
+      "critical_organ_readout": 0.593825
+    }
+  },
+  "candidate_experiments": {
+    "R4_hepatic_dose_0.60": [
+      {
+        "assay": "hepatic_lsec_panel",
+        "dose": 0.6
+      }
+    ],
+    "R4_renal_dose_0.60": [
+      {
+        "assay": "renal_raas_panel",
+        "dose": 0.6
+      }
+    ],
+    "R4_pulm_dose_0.60": [
+      {
+        "assay": "pulm_dlco_hrct",
+        "dose": 0.6
+      }
+    ],
+    "R4_three_organ_dose_0.60": [
+      {
+        "assay": "hepatic_lsec_panel",
+        "dose": 0.6
+      },
+      {
+        "assay": "renal_raas_panel",
+        "dose": 0.6
+      },
+      {
+        "assay": "pulm_dlco_hrct",
+        "dose": 0.6
+      }
+    ],
+    "R5_pulm_dose_0.45": [
+      {
+        "assay": "pulm_dlco_hrct",
+        "dose": 0.45
+      }
+    ],
+    "R5_hepatic_dose_0.70": [
+      {
+        "assay": "hepatic_lsec_panel",
+        "dose": 0.7
+      }
+    ],
+    "R5_renal_dose_0.75": [
+      {
+        "assay": "renal_raas_panel",
+        "dose": 0.75
+      }
+    ],
+    "R5_cardiac_dose_0.60": [
+      {
+        "assay": "cardiac_pwv_echo",
+        "dose": 0.6
+      }
+    ]
+  },
+  "eig_under_h": {
+    "lsec_sinusoidal_toxicity": {
+      "R4_hepatic_dose_0.60": 11.969642,
+      "R4_hepatic_dose_0.60+R5_pulm_dose_0.45": 11.993047,
+      "R4_hepatic_dose_0.60+R5_hepatic_dose_0.70": 11.969642,
+      "R4_hepatic_dose_0.60+R5_renal_dose_0.75": 12.109859,
+      "R4_hepatic_dose_0.60+R5_cardiac_dose_0.60": 12.263186,
+      "R4_renal_dose_0.60": 8.495701,
+      "R4_renal_dose_0.60+R5_pulm_dose_0.45": 9.063314,
+      "R4_renal_dose_0.60+R5_hepatic_dose_0.70": 8.495701,
+      "R4_renal_dose_0.60+R5_renal_dose_0.75": 10.263241,
+      "R4_renal_dose_0.60+R5_cardiac_dose_0.60": 10.981229,
+      "R4_pulm_dose_0.60": 9.104162,
+      "R4_pulm_dose_0.60+R5_pulm_dose_0.45": 9.451848,
+      "R4_pulm_dose_0.60+R5_hepatic_dose_0.70": 9.104162,
+      "R4_pulm_dose_0.60+R5_renal_dose_0.75": 10.396917,
+      "R4_pulm_dose_0.60+R5_cardiac_dose_0.60": 11.04866,
+      "R5_pulm_dose_0.45": 8.226848,
+      "R5_hepatic_dose_0.70": 0.0,
+      "R5_renal_dose_0.75": 10.076047,
+      "R5_cardiac_dose_0.60": 10.894292
+    },
+    "raas_hypoperfusion": {
+      "R4_hepatic_dose_0.60": 11.749873,
+      "R4_hepatic_dose_0.60+R5_pulm_dose_0.45": 11.774159,
+      "R4_hepatic_dose_0.60+R5_hepatic_dose_0.70": 11.749873,
+      "R4_hepatic_dose_0.60+R5_renal_dose_0.75": 12.020425,
+      "R4_hepatic_dose_0.60+R5_cardiac_dose_0.60": 12.26768,
+      "R4_renal_dose_0.60": 8.955427,
+      "R4_renal_dose_0.60+R5_pulm_dose_0.45": 9.293352,
+      "R4_renal_dose_0.60+R5_hepatic_dose_0.70": 8.955427,
+      "R4_renal_dose_0.60+R5_renal_dose_0.75": 10.760574,
+      "R4_renal_dose_0.60+R5_cardiac_dose_0.60": 11.448082,
+      "R4_pulm_dose_0.60": 8.971063,
+      "R4_pulm_dose_0.60+R5_pulm_dose_0.45": 9.304529,
+      "R4_pulm_dose_0.60+R5_hepatic_dose_0.70": 8.971063,
+      "R4_pulm_dose_0.60+R5_renal_dose_0.75": 10.763162,
+      "R4_pulm_dose_0.60+R5_cardiac_dose_0.60": 11.449384,
+      "R5_pulm_dose_0.45": 8.044534,
+      "R5_hepatic_dose_0.70": 0.0,
+      "R5_renal_dose_0.75": 10.580934,
+      "R5_cardiac_dose_0.60": 11.361783
+    },
+    "aec2_ipf_cliff": {
+      "R4_hepatic_dose_0.60": 11.008639,
+      "R4_hepatic_dose_0.60+R5_pulm_dose_0.45": 11.115278,
+      "R4_hepatic_dose_0.60+R5_hepatic_dose_0.70": 11.008639,
+      "R4_hepatic_dose_0.60+R5_renal_dose_0.75": 11.279272,
+      "R4_hepatic_dose_0.60+R5_cardiac_dose_0.60": 11.486888,
+      "R4_renal_dose_0.60": 8.527393,
+      "R4_renal_dose_0.60+R5_pulm_dose_0.45": 9.379874,
+      "R4_renal_dose_0.60+R5_hepatic_dose_0.70": 8.527393,
+      "R4_renal_dose_0.60+R5_renal_dose_0.75": 10.078332,
+      "R4_renal_dose_0.60+R5_cardiac_dose_0.60": 10.647505,
+      "R4_pulm_dose_0.60": 9.728425,
+      "R4_pulm_dose_0.60+R5_pulm_dose_0.45": 10.068339,
+      "R4_pulm_dose_0.60+R5_hepatic_dose_0.70": 9.728425,
+      "R4_pulm_dose_0.60+R5_renal_dose_0.75": 10.478922,
+      "R4_pulm_dose_0.60+R5_cardiac_dose_0.60": 10.89348,
+      "R5_pulm_dose_0.45": 8.824275,
+      "R5_hepatic_dose_0.70": 0.0,
+      "R5_renal_dose_0.75": 9.840066,
+      "R5_cardiac_dose_0.60": 10.519678
+    }
+  },
+  "bundle_score_rule": {
+    "formula": "expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]",
+    "feasibility": "cost_usd <= remaining_budget_usd",
+    "tie_break": "maximum expected_info_gain, then lower cost_usd, then lexicographic label",
+    "statement": "expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]; consider only bundles with cost_usd <= remaining_budget_usd; choose the unique maximum expected_info_gain, breaking ties by lower cost_usd, then lexicographic label."
+  }
+}

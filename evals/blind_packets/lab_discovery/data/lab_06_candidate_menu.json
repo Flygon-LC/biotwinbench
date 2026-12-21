@@ -1,0 +1,93 @@
+{
+  "task_id": "lab_06_cross_scale_double_mutant_triage",
+  "episode_id": "ep06_cross_scale_double_mutant_triage",
+  "budget_usd": 10000,
+  "spent_rounds_1_3_usd": 6400,
+  "remaining_budget_usd": 3600,
+  "rounds_completed": 3,
+  "candidates": [
+    {
+      "id": "R4_cellular_singles",
+      "round": 4,
+      "cost_usd": 2100,
+      "experiments": [
+        {
+          "assay": "cellular_viability",
+          "genotype": "shelterin_var"
+        },
+        {
+          "assay": "cellular_viability",
+          "genotype": "pol_proof_var"
+        },
+        {
+          "assay": "cellular_viability",
+          "genotype": "WT"
+        }
+      ]
+    },
+    {
+      "id": "R4_organoid_WT",
+      "round": 4,
+      "cost_usd": 2200,
+      "experiments": [
+        {
+          "assay": "organoid_24mo",
+          "genotype": "WT"
+        }
+      ]
+    },
+    {
+      "id": "R4_organoid_singles",
+      "round": 4,
+      "cost_usd": 4400,
+      "experiments": [
+        {
+          "assay": "organoid_24mo",
+          "genotype": "shelterin_var"
+        },
+        {
+          "assay": "organoid_24mo",
+          "genotype": "pol_proof_var"
+        }
+      ]
+    },
+    {
+      "id": "R5_organoid_double",
+      "round": 5,
+      "cost_usd": 2200,
+      "experiments": [
+        {
+          "assay": "organoid_24mo",
+          "genotype": "double_mutant"
+        }
+      ]
+    },
+    {
+      "id": "R5_shelterin_pol_repeat",
+      "round": 5,
+      "cost_usd": 1900,
+      "experiments": [
+        {
+          "assay": "shelterin_overhang",
+          "genotype": "double_mutant"
+        },
+        {
+          "assay": "pol_duplex_sbs",
+          "genotype": "double_mutant"
+        }
+      ]
+    },
+    {
+      "id": "R5_cellular_double_repeat",
+      "round": 5,
+      "cost_usd": 700,
+      "experiments": [
+        {
+          "assay": "cellular_viability",
+          "genotype": "double_mutant"
+        }
+      ]
+    }
+  ],
+  "eig_rule": "expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]; consider only bundles with cost_usd <= remaining_budget_usd; choose the unique maximum expected_info_gain, breaking ties by lower cost_usd, then lexicographic label."
+}

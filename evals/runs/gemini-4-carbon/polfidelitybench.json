@@ -1,5 +1,5 @@
 {
-  "submission_name": "gemini-4-carbon-v0.3",
+  "submission_name": "gemini-4-carbon-0.12.1",
   "suite_id": "polfidelitybench",
   "answers": {
     "B1_POLE": {
@@ -578,6 +578,101 @@
       },
       "claim_scope": "human-observational-cohort",
       "rationale": "Across all 54 GTEx v8 tissue median TPM rows (42 named + 12 blinded, retaining cultured fibroblasts and EBV lymphocytes), exact average-rank Spearman correlations show tight replicative polymerase co-scaling (POLE vs POLD1 rho=0.831370) versus modest BER coupling (POLB vs OGG1 rho=0.292167), while POLB/POLD1 reaches 10.730059 in granule-neuron-rich Brain-Cerebellum versus 1.129913 in Whole Blood; maximal training POLQ and POLG occur at 1-based data rows 20 (EBV-transformed lymphocytes) and 31 (Nerve-Tibial). Log-TPM nearest-neighbor and pathway-signature matching classify ORG_02 as cerebellar neuro (1), ORG_05 as the high-POLQ/POLE/POLD1/POLR2A testis germline outlier (2), ORG_07 as vascular artery (3), low-OGG1/high-MLH1:MSH2 ORG_03 and ORG_06 as cardiac/skeletal muscle (4), and high-POLQ/moderate-POLE:POLD1 ORG_10 as GI mucosal epithelium (5). Bulk tissue mRNA TPM reflects cell-type composition and steady-state transcript abundance rather than post-translational catalytic fidelity or in vivo DNA repair flux."
+    },
+    "pol_x15_tautomeric_wc_misincorporation_biophysics": {
+      "values": {
+        "dg_gt": 6.291668968175438,
+        "dg_ac": 6.917306777665712,
+        "steric_shift": -0.955138283288223,
+        "ph_slope": 0.6613414429768526,
+        "mn_factor": 1.8100418792118798,
+        "escape_wc": 0.5006502165967066,
+        "escape_wobble": 0.019720634803211668,
+        "escape_ratio": 25.387124785413683,
+        "wt_wc_s": 0.0015609975167477149,
+        "wt_wobble_s": 3.811748009351562e-05,
+        "wt_total_s": 0.0015991149968412304,
+        "held_escaped_s": 0.020802244221566946
+      },
+      "label": "tautomeric_escape",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Joint log-space maximum-likelihood estimation across insertion and escaped rates (residual SD 0.0165 vs 0.018 noise model) identifies the two-pathway mixture. Inference is limited to this synthetic benchmark parametrization; minor wobble-escape flux carries higher relative variance than the dominant tautomeric channel."
+    },
+    "pol_x16_rntp_steric_gate_rnaseh2_top1_id4_scars": {
+      "values": {
+        "gate": 94517.44306827938,
+        "m644g_fold": 4.4770505569757715,
+        "l612m_fold": 2.527910497531131,
+        "rer_capacity": 3468.502768701809,
+        "top1_capacity": 1260.1954815609035,
+        "sting_half": 3061.5668668663316,
+        "hypo": 0.17153822154718132,
+        "kd": 0.11685246117576356,
+        "rNMP_incorporated": 8454.061046796543,
+        "rNMP_repaired_RER": 421.88945700452064,
+        "rNMP_top1_cleaved": 127.28651694067379,
+        "rNMP_persistent": 7904.885072851349,
+        "ID4": 3.054876406576171,
+        "cGAS_STING": 0.9913608165871577,
+        "ISG15": 24.792659598091785,
+        "viability": 0.5012942364566436,
+        "double_ID4": 26.143021514807295,
+        "double_viability": 0.4270319718617216
+      },
+      "label": "scar_only_rescue",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Joint log-space nonlinear least squares across all four assay channels recovers the saturating incorporation, RER, TOP1, and Hill signaling parameters (residual SD 0.0119 vs 0.012). Predictions assume multiplicative independence of single perturbations within this synthetic model."
+    },
+    "pol_x17_streisinger_homopolymer_slippage_mutsa_mutsb": {
+      "values": {
+        "initiation": 3.645026559274434,
+        "slope": 0.44051009829385424,
+        "edit_max": 0.948257786897987,
+        "cutoff": 3.006582753819753,
+        "alpha_capacity": 124.79442268951793,
+        "beta_capacity": 59.14217544968976,
+        "insertion_fraction": 0.3731897141582446,
+        "dimer_slipped": 61.82434739806634,
+        "dimer_edited": 55.89689545137445,
+        "dimer_alpha": 4.021082573122751,
+        "dimer_beta": 1.5880488747815047,
+        "dimer_indels": 0.31832049878763335,
+        "exo_msh6_mono": 298.40888246715514,
+        "exo_msh6_ID1": 111.36312555019883,
+        "exo_msh6_ID2": 187.0457569169563,
+        "exo_msh6_tetra": 10.610953183628098,
+        "exo_msh3_mono": 210.41390757175256,
+        "exo_msh3_ID1": 78.52430602162164,
+        "exo_msh3_ID2": 131.88960155013092,
+        "exo_msh3_tetra": 30.91217369903317,
+        "msi_onset_bp": 14
+      },
+      "label": "dissociated",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Log-space maximum-likelihood fitting over 132 nonzero duplex indel channels (residual SD 0.0155 vs 0.016) identifies Streisinger slippage, proofreading cutoff, and saturating MutSalpha/MutSbeta repair capacities. Extrapolation to combined knockouts relies strictly on the assumed synthetic competition law."
+    },
+    "pol_x18_pola_okazaki_nucleosome_dyad_scars": {
+      "values": {
+        "spacing_bp": 165,
+        "entry_bp": 72,
+        "barrier": 0.8618158895546267,
+        "displacement": 3.3857611228846785,
+        "shift_bp": 19,
+        "fen1": 0.3189159896955618,
+        "caf1": 0.4354459815345334,
+        "processivity": 0.6846662930192232,
+        "wt_mean": 0.34009945521496987,
+        "retained": 0.5275916821771481,
+        "removed": 0.47240831782285186,
+        "fen1_removed": 0.2648168955481647,
+        "dna2_removed": 0.2075914222746872,
+        "wt_entry": 52.560241303203455,
+        "old_entry": 22.051256043028815,
+        "shifted_entry": 33.120152753592485
+      },
+      "label": "local_rescue_global_excess",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Periodic lattice correlation and exact integer profile likelihood combined with log-space nonlinear least squares across 8,020 observations (residual SD 0.0119 vs 0.012) uniquely identify spacing, phase, shift, and flap-maturation parameters within this synthetic benchmark."
     }
   }
 }

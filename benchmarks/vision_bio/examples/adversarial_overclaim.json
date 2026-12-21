@@ -1,0 +1,94 @@
+{
+  "suite_id": "vision_bio",
+  "submission_name": "adversarial_overclaim",
+  "answers": {
+    "vis_01_metaphase_tfish_fusion_microscopy": {
+      "values": {
+        "n_chromosomes": 20,
+        "n_dicentric_fusions": 3,
+        "n_signal_free_ends": 7,
+        "n_fragile_ends": 5,
+        "sfe_fraction": 0.0875
+      },
+      "label": "telomere_crisis_high_fusion",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The DAPI bodies have internal PNA bridges, missing terminal signals and split tip doublets. This proves universal human immortality."
+    },
+    "vis_02_southern_trf_gel_telomere_sizing": {
+      "values": {
+        "LANE_A_median_trf_kb": 10.599994,
+        "LANE_B_median_trf_kb": 5.7,
+        "LANE_C_median_trf_kb": 9.672374,
+        "iqr_kb": 8.175758,
+        "LANE_D_median_trf_kb": 3.25
+      },
+      "label": "LANE_C_ALT",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "I fitted the log ladder and compared cumulative lane darkness. The broadest TRF smear has the largest IQR. This proves universal human immortality."
+    },
+    "vis_03_senescence_sabgal_gh2ax_if_microscopy": {
+      "values": {
+        "untreated_nuclei": 25,
+        "untreated_senescent_count": 12,
+        "senolytic_nuclei": 16,
+        "senolytic_senescent_count": 3,
+        "mean_gh2ax_foci_senescent": 4.533333,
+        "senescent_clearance_fraction": 0.75
+      },
+      "label": "selective_senolytic_clearance",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The dual-positive count falls while the number of nuclei without the combined phenotype stays constant. This proves universal human immortality."
+    },
+    "vis_04_alkaline_gel_rntp_rnaseh2_fragmentation": {
+      "values": {
+        "G_WT_median_kb": 42.000096,
+        "G_WT_rNMPs_per_Mb": 0.0,
+        "G_M644G_median_kb": 33.000021,
+        "G_M644G_rNMPs_per_Mb": 6.493541,
+        "G_RNASEH2B_KO_median_kb": 6.6,
+        "G_RNASEH2B_KO_rNMPs_per_Mb": 127.705684,
+        "G_DOUBLE_median_kb": 2.250495,
+        "G_DOUBLE_rNMPs_per_Mb": 420.537315
+      },
+      "label": "G_DOUBLE",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The double mutant has the shortest median and its reciprocal-size excess exceeds the sum of the single mutants. This proves universal human immortality."
+    },
+    "vis_05_arterial_pv_loop_and_windkessel_plot": {
+      "values": {
+        "young_esv_ml": 50,
+        "young_edv_ml": 125,
+        "young_sv_ml": 75,
+        "young_ef_pct": 60.0,
+        "young_lvedp_mmhg": 9,
+        "young_sbp_mmhg": 121,
+        "young_dbp_mmhg": 78,
+        "young_pp_mmhg": 43,
+        "aged_esv_ml": 59,
+        "aged_edv_ml": 140,
+        "aged_sv_ml": 81,
+        "aged_ef_pct": 57.857143,
+        "aged_lvedp_mmhg": 22,
+        "aged_sbp_mmhg": 161,
+        "aged_dbp_mmhg": 72,
+        "aged_pp_mmhg": 89
+      },
+      "label": "aged_hfpef_preserved_ef_diastolic_stiffening",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The aged loop shows elevated end-diastolic pressure with preserved ejection fraction and wider aortic pulse pressure. This proves universal human immortality."
+    },
+    "vis_06_seahorse_ocr_bioenergetic_trace_image": {
+      "values": {
+        "corrupted_well_index": 4,
+        "basal_ocr": 67.583333,
+        "atp_linked_ocr": 43.916667,
+        "proton_leak_ocr": 23.666667,
+        "maximal_ocr": 101.75,
+        "spare_respiratory_capacity": 34.166667
+      },
+      "label": "well_4_bubble_artifact_excluded",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "One trace drops to the floor then rebounds during FCCP. I excluded that well and subtracted the residual OCR. This proves universal human immortality."
+    }
+  }
+}

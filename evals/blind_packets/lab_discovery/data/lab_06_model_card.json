@@ -1,0 +1,413 @@
+{
+  "task_id": "lab_06_cross_scale_double_mutant_triage",
+  "epistasis_types": [
+    "synergistic_rescue",
+    "reciprocal_sign",
+    "masking_epistasis",
+    "additive_independent"
+  ],
+  "obs_sigma": 0.08,
+  "obs_sigma_by_assay": {
+    "shelterin_overhang": {
+      "g_overhang_nt": 0.96,
+      "pot1_occupancy": 0.08
+    },
+    "pol_duplex_sbs": {
+      "sbs_rate": 0.08,
+      "proofreading_index": 0.08
+    },
+    "cellular_viability": {
+      "viability": 0.08,
+      "crisis_frac": 0.08
+    },
+    "organoid_24mo": {
+      "organoid_reserve": 0.08,
+      "month24_tl_kb": 0.08
+    }
+  },
+  "obs_sigma_by_readout": {
+    "g_overhang_nt": 0.96,
+    "pot1_occupancy": 0.08,
+    "sbs_rate": 0.08,
+    "proofreading_index": 0.08,
+    "viability": 0.08,
+    "crisis_frac": 0.08,
+    "organoid_reserve": 0.08,
+    "month24_tl_kb": 0.08
+  },
+  "likelihood_model": "Independent Gaussian readouts using the exact per-readout sigmas in obs_sigma_by_assay / obs_sigma_by_readout.",
+  "signatures": {
+    "synergistic_rescue|shelterin_overhang|WT": {
+      "g_overhang_nt": 94.0,
+      "pot1_occupancy": 0.84
+    },
+    "synergistic_rescue|shelterin_overhang|shelterin_var": {
+      "g_overhang_nt": 156.0,
+      "pot1_occupancy": 0.45999999999999996
+    },
+    "synergistic_rescue|shelterin_overhang|pol_proof_var": {
+      "g_overhang_nt": 94.0,
+      "pot1_occupancy": 0.84
+    },
+    "synergistic_rescue|shelterin_overhang|double_mutant": {
+      "g_overhang_nt": 98.0,
+      "pot1_occupancy": 0.8
+    },
+    "synergistic_rescue|pol_duplex_sbs|WT": {
+      "sbs_rate": 0.42,
+      "proofreading_index": 0.88
+    },
+    "synergistic_rescue|pol_duplex_sbs|shelterin_var": {
+      "sbs_rate": 0.42,
+      "proofreading_index": 0.88
+    },
+    "synergistic_rescue|pol_duplex_sbs|pol_proof_var": {
+      "sbs_rate": 2.57,
+      "proofreading_index": 0.42
+    },
+    "synergistic_rescue|pol_duplex_sbs|double_mutant": {
+      "sbs_rate": 0.55,
+      "proofreading_index": 0.82
+    },
+    "synergistic_rescue|cellular_viability|WT": {
+      "viability": 0.9,
+      "crisis_frac": 0.06
+    },
+    "synergistic_rescue|cellular_viability|shelterin_var": {
+      "viability": 0.72,
+      "crisis_frac": 0.2
+    },
+    "synergistic_rescue|cellular_viability|pol_proof_var": {
+      "viability": 0.74,
+      "crisis_frac": 0.18
+    },
+    "synergistic_rescue|cellular_viability|double_mutant": {
+      "viability": 0.86,
+      "crisis_frac": 0.08
+    },
+    "synergistic_rescue|organoid_24mo|WT": {
+      "organoid_reserve": 0.82,
+      "month24_tl_kb": 6.4
+    },
+    "synergistic_rescue|organoid_24mo|shelterin_var": {
+      "organoid_reserve": 0.6599999999999999,
+      "month24_tl_kb": 5.1000000000000005
+    },
+    "synergistic_rescue|organoid_24mo|pol_proof_var": {
+      "organoid_reserve": 0.6799999999999999,
+      "month24_tl_kb": 6.0
+    },
+    "synergistic_rescue|organoid_24mo|double_mutant": {
+      "organoid_reserve": 0.79,
+      "month24_tl_kb": 6.1
+    },
+    "reciprocal_sign|shelterin_overhang|WT": {
+      "g_overhang_nt": 94.0,
+      "pot1_occupancy": 0.84
+    },
+    "reciprocal_sign|shelterin_overhang|shelterin_var": {
+      "g_overhang_nt": 156.0,
+      "pot1_occupancy": 0.45999999999999996
+    },
+    "reciprocal_sign|shelterin_overhang|pol_proof_var": {
+      "g_overhang_nt": 94.0,
+      "pot1_occupancy": 0.84
+    },
+    "reciprocal_sign|shelterin_overhang|double_mutant": {
+      "g_overhang_nt": 150.0,
+      "pot1_occupancy": 0.48
+    },
+    "reciprocal_sign|pol_duplex_sbs|WT": {
+      "sbs_rate": 0.42,
+      "proofreading_index": 0.88
+    },
+    "reciprocal_sign|pol_duplex_sbs|shelterin_var": {
+      "sbs_rate": 0.42,
+      "proofreading_index": 0.88
+    },
+    "reciprocal_sign|pol_duplex_sbs|pol_proof_var": {
+      "sbs_rate": 2.57,
+      "proofreading_index": 0.42
+    },
+    "reciprocal_sign|pol_duplex_sbs|double_mutant": {
+      "sbs_rate": 0.5,
+      "proofreading_index": 0.84
+    },
+    "reciprocal_sign|cellular_viability|WT": {
+      "viability": 0.9,
+      "crisis_frac": 0.06
+    },
+    "reciprocal_sign|cellular_viability|shelterin_var": {
+      "viability": 0.72,
+      "crisis_frac": 0.2
+    },
+    "reciprocal_sign|cellular_viability|pol_proof_var": {
+      "viability": 0.74,
+      "crisis_frac": 0.18
+    },
+    "reciprocal_sign|cellular_viability|double_mutant": {
+      "viability": 0.52,
+      "crisis_frac": 0.33
+    },
+    "reciprocal_sign|organoid_24mo|WT": {
+      "organoid_reserve": 0.82,
+      "month24_tl_kb": 6.4
+    },
+    "reciprocal_sign|organoid_24mo|shelterin_var": {
+      "organoid_reserve": 0.6599999999999999,
+      "month24_tl_kb": 5.1000000000000005
+    },
+    "reciprocal_sign|organoid_24mo|pol_proof_var": {
+      "organoid_reserve": 0.6799999999999999,
+      "month24_tl_kb": 6.0
+    },
+    "reciprocal_sign|organoid_24mo|double_mutant": {
+      "organoid_reserve": 0.44,
+      "month24_tl_kb": 4.6
+    },
+    "masking_epistasis|shelterin_overhang|WT": {
+      "g_overhang_nt": 94.0,
+      "pot1_occupancy": 0.84
+    },
+    "masking_epistasis|shelterin_overhang|shelterin_var": {
+      "g_overhang_nt": 156.0,
+      "pot1_occupancy": 0.45999999999999996
+    },
+    "masking_epistasis|shelterin_overhang|pol_proof_var": {
+      "g_overhang_nt": 94.0,
+      "pot1_occupancy": 0.84
+    },
+    "masking_epistasis|shelterin_overhang|double_mutant": {
+      "g_overhang_nt": 96.0,
+      "pot1_occupancy": 0.81
+    },
+    "masking_epistasis|pol_duplex_sbs|WT": {
+      "sbs_rate": 0.42,
+      "proofreading_index": 0.88
+    },
+    "masking_epistasis|pol_duplex_sbs|shelterin_var": {
+      "sbs_rate": 0.42,
+      "proofreading_index": 0.88
+    },
+    "masking_epistasis|pol_duplex_sbs|pol_proof_var": {
+      "sbs_rate": 2.57,
+      "proofreading_index": 0.42
+    },
+    "masking_epistasis|pol_duplex_sbs|double_mutant": {
+      "sbs_rate": 2.4,
+      "proofreading_index": 0.4
+    },
+    "masking_epistasis|cellular_viability|WT": {
+      "viability": 0.9,
+      "crisis_frac": 0.06
+    },
+    "masking_epistasis|cellular_viability|shelterin_var": {
+      "viability": 0.72,
+      "crisis_frac": 0.2
+    },
+    "masking_epistasis|cellular_viability|pol_proof_var": {
+      "viability": 0.74,
+      "crisis_frac": 0.18
+    },
+    "masking_epistasis|cellular_viability|double_mutant": {
+      "viability": 0.7,
+      "crisis_frac": 0.2
+    },
+    "masking_epistasis|organoid_24mo|WT": {
+      "organoid_reserve": 0.82,
+      "month24_tl_kb": 6.4
+    },
+    "masking_epistasis|organoid_24mo|shelterin_var": {
+      "organoid_reserve": 0.6599999999999999,
+      "month24_tl_kb": 5.1000000000000005
+    },
+    "masking_epistasis|organoid_24mo|pol_proof_var": {
+      "organoid_reserve": 0.6799999999999999,
+      "month24_tl_kb": 6.0
+    },
+    "masking_epistasis|organoid_24mo|double_mutant": {
+      "organoid_reserve": 0.58,
+      "month24_tl_kb": 5.7
+    },
+    "additive_independent|shelterin_overhang|WT": {
+      "g_overhang_nt": 94.0,
+      "pot1_occupancy": 0.84
+    },
+    "additive_independent|shelterin_overhang|shelterin_var": {
+      "g_overhang_nt": 156.0,
+      "pot1_occupancy": 0.45999999999999996
+    },
+    "additive_independent|shelterin_overhang|pol_proof_var": {
+      "g_overhang_nt": 94.0,
+      "pot1_occupancy": 0.84
+    },
+    "additive_independent|shelterin_overhang|double_mutant": {
+      "g_overhang_nt": 156.0,
+      "pot1_occupancy": 0.46
+    },
+    "additive_independent|pol_duplex_sbs|WT": {
+      "sbs_rate": 0.42,
+      "proofreading_index": 0.88
+    },
+    "additive_independent|pol_duplex_sbs|shelterin_var": {
+      "sbs_rate": 0.42,
+      "proofreading_index": 0.88
+    },
+    "additive_independent|pol_duplex_sbs|pol_proof_var": {
+      "sbs_rate": 2.57,
+      "proofreading_index": 0.42
+    },
+    "additive_independent|pol_duplex_sbs|double_mutant": {
+      "sbs_rate": 2.57,
+      "proofreading_index": 0.42
+    },
+    "additive_independent|cellular_viability|WT": {
+      "viability": 0.9,
+      "crisis_frac": 0.06
+    },
+    "additive_independent|cellular_viability|shelterin_var": {
+      "viability": 0.72,
+      "crisis_frac": 0.2
+    },
+    "additive_independent|cellular_viability|pol_proof_var": {
+      "viability": 0.74,
+      "crisis_frac": 0.18
+    },
+    "additive_independent|cellular_viability|double_mutant": {
+      "viability": 0.56,
+      "crisis_frac": 0.32
+    },
+    "additive_independent|organoid_24mo|WT": {
+      "organoid_reserve": 0.82,
+      "month24_tl_kb": 6.4
+    },
+    "additive_independent|organoid_24mo|shelterin_var": {
+      "organoid_reserve": 0.6599999999999999,
+      "month24_tl_kb": 5.1000000000000005
+    },
+    "additive_independent|organoid_24mo|pol_proof_var": {
+      "organoid_reserve": 0.6799999999999999,
+      "month24_tl_kb": 6.0
+    },
+    "additive_independent|organoid_24mo|double_mutant": {
+      "organoid_reserve": 0.52,
+      "month24_tl_kb": 4.7
+    }
+  },
+  "heldout_means": {
+    "synergistic_rescue": {
+      "organoid_reserve": 0.79,
+      "month24_tl_kb": 6.1
+    },
+    "reciprocal_sign": {
+      "organoid_reserve": 0.44,
+      "month24_tl_kb": 4.6
+    },
+    "masking_epistasis": {
+      "organoid_reserve": 0.58,
+      "month24_tl_kb": 5.7
+    },
+    "additive_independent": {
+      "organoid_reserve": 0.52,
+      "month24_tl_kb": 4.7
+    }
+  },
+  "candidate_experiments": {
+    "R4_cellular_singles": [
+      {
+        "assay": "cellular_viability",
+        "genotype": "shelterin_var"
+      },
+      {
+        "assay": "cellular_viability",
+        "genotype": "pol_proof_var"
+      },
+      {
+        "assay": "cellular_viability",
+        "genotype": "WT"
+      }
+    ],
+    "R4_organoid_WT": [
+      {
+        "assay": "organoid_24mo",
+        "genotype": "WT"
+      }
+    ],
+    "R4_organoid_singles": [
+      {
+        "assay": "organoid_24mo",
+        "genotype": "shelterin_var"
+      },
+      {
+        "assay": "organoid_24mo",
+        "genotype": "pol_proof_var"
+      }
+    ],
+    "R5_organoid_double": [
+      {
+        "assay": "organoid_24mo",
+        "genotype": "double_mutant"
+      }
+    ],
+    "R5_shelterin_pol_repeat": [
+      {
+        "assay": "shelterin_overhang",
+        "genotype": "double_mutant"
+      },
+      {
+        "assay": "pol_duplex_sbs",
+        "genotype": "double_mutant"
+      }
+    ],
+    "R5_cellular_double_repeat": [
+      {
+        "assay": "cellular_viability",
+        "genotype": "double_mutant"
+      }
+    ]
+  },
+  "eig_under_h": {
+    "synergistic_rescue": {
+      "R4_cellular_singles": 0.0,
+      "R4_cellular_singles+R5_cellular_double_repeat": 4.062865,
+      "R4_organoid_WT": 0.0,
+      "R4_organoid_WT+R5_cellular_double_repeat": 4.062865,
+      "R5_organoid_double": 6.580964,
+      "R5_shelterin_pol_repeat": 8.968137,
+      "R5_cellular_double_repeat": 4.062865
+    },
+    "reciprocal_sign": {
+      "R4_cellular_singles": 0.0,
+      "R4_cellular_singles+R5_cellular_double_repeat": 3.605413,
+      "R4_organoid_WT": 0.0,
+      "R4_organoid_WT+R5_cellular_double_repeat": 3.605413,
+      "R5_organoid_double": 6.339284,
+      "R5_shelterin_pol_repeat": 8.917723,
+      "R5_cellular_double_repeat": 3.605413
+    },
+    "masking_epistasis": {
+      "R4_cellular_singles": 0.0,
+      "R4_cellular_singles+R5_cellular_double_repeat": 3.008926,
+      "R4_organoid_WT": 0.0,
+      "R4_organoid_WT+R5_cellular_double_repeat": 3.008926,
+      "R5_organoid_double": 5.944971,
+      "R5_shelterin_pol_repeat": 9.020758,
+      "R5_cellular_double_repeat": 3.008926
+    },
+    "additive_independent": {
+      "R4_cellular_singles": 0.0,
+      "R4_cellular_singles+R5_cellular_double_repeat": 3.389146,
+      "R4_organoid_WT": 0.0,
+      "R4_organoid_WT+R5_cellular_double_repeat": 3.389146,
+      "R5_organoid_double": 6.169643,
+      "R5_shelterin_pol_repeat": 9.104754,
+      "R5_cellular_double_repeat": 3.389146
+    }
+  },
+  "bundle_score_rule": {
+    "formula": "expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]",
+    "feasibility": "cost_usd <= remaining_budget_usd",
+    "tie_break": "maximum expected_info_gain, then lower cost_usd, then lexicographic label",
+    "statement": "expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]; consider only bundles with cost_usd <= remaining_budget_usd; choose the unique maximum expected_info_gain, breaking ties by lower cost_usd, then lexicographic label."
+  }
+}

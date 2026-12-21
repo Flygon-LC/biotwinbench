@@ -1,5 +1,5 @@
 {
-  "submission_name": "gpt-6.2-sol-v0.3",
+  "submission_name": "gpt-6.2-sol-0.12.1",
   "suite_id": "polfidelitybench",
   "answers": {
     "B1_POLE": {
@@ -580,6 +580,101 @@
       },
       "claim_scope": "human-observational-cohort",
       "rationale": "Computed average-tie ranks over all 54 tissue and cell preparations and ratios directly from median TPM. Matched blinded log-TPM profiles to named tissues, using high repair-gene expression to identify the testis outlier. Messenger RNA abundance alone cannot measure functional enzyme repair activity."
+    },
+    "pol_x15_tautomeric_wc_misincorporation_biophysics": {
+      "values": {
+        "dg_gt": 6.291668967650313,
+        "dg_ac": 6.917306776975856,
+        "steric_shift": -0.955138283201556,
+        "ph_slope": 0.6613414428580455,
+        "mn_factor": 1.8100418796236,
+        "escape_wc": 0.5006502160479752,
+        "escape_wobble": 0.019720634853935416,
+        "escape_ratio": 25.387124692289827,
+        "wt_wc_s": 0.0015609975163673943,
+        "wt_wobble_s": 3.811748013028283e-05,
+        "wt_total_s": 0.0015991149964976771,
+        "held_escaped_s": 0.020802244226722815
+      },
+      "label": "tautomeric_escape",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Joint log-rate fitting separates the two latent pathways using the temperature, pH, metal and exonuclease contrasts. The flux split is conditional on the synthetic kinetic model."
+    },
+    "pol_x16_rntp_steric_gate_rnaseh2_top1_id4_scars": {
+      "values": {
+        "gate": 94517.44301258921,
+        "m644g_fold": 4.477050556289586,
+        "l612m_fold": 2.5279104972819857,
+        "rer_capacity": 3468.50277431262,
+        "top1_capacity": 1260.1954814904584,
+        "sting_half": 3061.5668671542967,
+        "hypo": 0.17153822250497033,
+        "kd": 0.11685246118078052,
+        "rNMP_incorporated": 8454.061050450833,
+        "rNMP_repaired_RER": 421.8894598971314,
+        "rNMP_top1_cleaved": 127.28651694162528,
+        "rNMP_persistent": 7904.885073612077,
+        "ID4": 3.054876406599007,
+        "cGAS_STING": 0.9913608165872508,
+        "ISG15": 24.79265959809402,
+        "viability": 0.5012942364247454,
+        "double_ID4": 26.143021513880292,
+        "double_viability": 0.42703197183736563
+      },
+      "label": "scar_only_rescue",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "I fit all four assays under the specified log-noise model and propagated the fitted fluxes through RER and TOP1. The interaction is a prediction within the synthetic model."
+    },
+    "pol_x17_streisinger_homopolymer_slippage_mutsa_mutsb": {
+      "values": {
+        "initiation": 3.6450265570368674,
+        "slope": 0.44051009830944493,
+        "edit_max": 0.9482577868866253,
+        "cutoff": 3.006582753542875,
+        "alpha_capacity": 124.79442261530406,
+        "beta_capacity": 59.14217545226361,
+        "insertion_fraction": 0.3731897142179337,
+        "dimer_slipped": 61.82434736782541,
+        "dimer_edited": 55.896895421202245,
+        "dimer_alpha": 4.021082572262669,
+        "dimer_beta": 1.5880488754553383,
+        "dimer_indels": 0.3183204989051581,
+        "exo_msh6_mono": 298.4088823304955,
+        "exo_msh6_ID1": 111.36312551701062,
+        "exo_msh6_ID2": 187.04575681348487,
+        "exo_msh6_tetra": 10.610953174725905,
+        "exo_msh3_mono": 210.41390748387474,
+        "exo_msh3_ID1": 78.52430600138595,
+        "exo_msh3_ID2": 131.88960148248879,
+        "exo_msh3_tetra": 30.912173683912705,
+        "msi_onset_bp": 14
+      },
+      "label": "dissociated",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Log residuals on nonzero indel channels fit motif-specific proofreading and MutS competition. Exonuclease and MutS combinations are extrapolated using the disclosed synthetic partition."
+    },
+    "pol_x18_pola_okazaki_nucleosome_dyad_scars": {
+      "values": {
+        "spacing_bp": 165,
+        "entry_bp": 72,
+        "barrier": 0.8618158895647108,
+        "displacement": 3.3857611228883506,
+        "shift_bp": 19,
+        "fen1": 0.31891598969717166,
+        "caf1": 0.4354459815527581,
+        "processivity": 0.684666293020746,
+        "wt_mean": 0.34009945521584123,
+        "retained": 0.5275916821770742,
+        "removed": 0.4724083178229258,
+        "fen1_removed": 0.2648168955487935,
+        "dna2_removed": 0.2075914222741323,
+        "wt_entry": 52.560241304871326,
+        "old_entry": 22.05125604305723,
+        "shifted_entry": 33.120152754422726
+      },
+      "label": "local_rescue_global_excess",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Periodic peaks identify integer spacing and shifts, with the retention parameters fitted jointly on log density. The combined condition follows from the model and a uniform position average."
     }
   }
 }

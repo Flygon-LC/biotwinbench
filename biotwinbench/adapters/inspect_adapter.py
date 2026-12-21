@@ -55,18 +55,31 @@ def _build_samples() -> list[Sample]:
     samples: list[Sample] = []
     for t in SUITE["tasks"]:
         data_parts = []
+        image_paths = []
         for rel in t.get("data_files", []):
             fp = SUITE_DIR / rel
             if fp.exists():
-                data_parts.append(f"### File: {{rel}}\\n```\\n{{fp.read_text(encoding='utf-8').strip()}}\\n```")
+                if fp.suffix.lower() in {{".png", ".jpg", ".jpeg", ".tif", ".tiff", ".webp"}}:
+                    image_paths.append(str(fp))
+                    data_parts.append(f"### Image File: {{rel}} (attached multimodal image)")
+                else:
+                    data_parts.append(f"### File: {{rel}}\\n```\\n{{fp.read_text(encoding='utf-8').strip()}}\\n```")
         extra = ("\\n\\n" + "\\n\\n".join(data_parts)) if data_parts else ""
         hint = t.get("output_schema_hint", "Return a single valid JSON object inside a ```json``` block.")
+        text_prompt = f"{{t['prompt']}}{{extra}}\\n\\n{{hint}}"
+        if image_paths:
+            from inspect_ai.model import ChatMessageUser, ContentImage, ContentText
+
+            content: list[Any] = [ContentText(text=text_prompt)] + [ContentImage(image=p) for p in image_paths]
+            sample_input: Any = [ChatMessageUser(content=content)]
+        else:
+            sample_input = text_prompt
         samples.append(
             Sample(
                 id=t["id"],
-                input=f"{{t['prompt']}}{{extra}}\\n\\n{{hint}}",
+                input=sample_input,
                 target=json.dumps(t["gold"]),
-                metadata={{"suite_id": SUITE_ID, "family": t["family"], "task_type": t["task_type"]}},
+                metadata={{"suite_id": SUITE_ID, "family": t["family"], "task_type": t["task_type"], "images": image_paths}},
             )
         )
     return samples

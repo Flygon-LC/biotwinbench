@@ -1,0 +1,401 @@
+{
+  "task_id": "lab_01_telomere_rescue_epistasis",
+  "mechanisms": [
+    "tert_minus_alpha_sink",
+    "papd5_oligoadenylation",
+    "cst_fillin_defect"
+  ],
+  "obs_sigma": 0.08,
+  "sigma_scale_rule": "abs_mu_if_gt_2",
+  "likelihood_model": "Independent Gaussian readouts: loglik += -0.5*((obs-mu)/sigma_eff)^2 - log(sigma_eff), with sigma_eff = obs_sigma * max(1, |mu| if |mu|>2 else 1).",
+  "signatures": {
+    "tert_minus_alpha_sink|rt_qpcr|none": {
+      "minus_alpha_ratio": 0.78,
+      "terc_level": 0.92,
+      "tert_plus_alpha": 0.28
+    },
+    "tert_minus_alpha_sink|rt_qpcr|tert_oe": {
+      "minus_alpha_ratio": 0.78,
+      "terc_level": 0.92,
+      "tert_plus_alpha": 0.28
+    },
+    "tert_minus_alpha_sink|rt_qpcr|papd5i": {
+      "minus_alpha_ratio": 0.78,
+      "terc_level": 0.92,
+      "tert_plus_alpha": 0.28
+    },
+    "tert_minus_alpha_sink|rt_qpcr|aso_minus_alpha": {
+      "minus_alpha_ratio": 0.26,
+      "terc_level": 0.92,
+      "tert_plus_alpha": 0.84
+    },
+    "tert_minus_alpha_sink|rt_qpcr|cst_rescue": {
+      "minus_alpha_ratio": 0.78,
+      "terc_level": 0.92,
+      "tert_plus_alpha": 0.28
+    },
+    "tert_minus_alpha_sink|trap_elongation|none": {
+      "trap_activity": 0.27,
+      "processivity": 0.33
+    },
+    "tert_minus_alpha_sink|trap_elongation|tert_oe": {
+      "trap_activity": 0.52,
+      "processivity": 0.49
+    },
+    "tert_minus_alpha_sink|trap_elongation|papd5i": {
+      "trap_activity": 0.27,
+      "processivity": 0.33
+    },
+    "tert_minus_alpha_sink|trap_elongation|aso_minus_alpha": {
+      "trap_activity": 0.84,
+      "processivity": 0.8
+    },
+    "tert_minus_alpha_sink|trap_elongation|cst_rescue": {
+      "trap_activity": 0.27,
+      "processivity": 0.33
+    },
+    "tert_minus_alpha_sink|stela_92end|none": {
+      "mean_tl_kb": 4.27,
+      "critically_short_frac": 0.31
+    },
+    "tert_minus_alpha_sink|stela_92end|tert_oe": {
+      "mean_tl_kb": 4.819999999999999,
+      "critically_short_frac": 0.18
+    },
+    "tert_minus_alpha_sink|stela_92end|papd5i": {
+      "mean_tl_kb": 4.27,
+      "critically_short_frac": 0.31
+    },
+    "tert_minus_alpha_sink|stela_92end|aso_minus_alpha": {
+      "mean_tl_kb": 5.819999999999999,
+      "critically_short_frac": 0.07
+    },
+    "tert_minus_alpha_sink|stela_92end|cst_rescue": {
+      "mean_tl_kb": 4.27,
+      "critically_short_frac": 0.31
+    },
+    "tert_minus_alpha_sink|overhang_blot|none": {
+      "g_overhang_nt": 92.0,
+      "c_strand_fillin": 0.81
+    },
+    "tert_minus_alpha_sink|overhang_blot|tert_oe": {
+      "g_overhang_nt": 92.0,
+      "c_strand_fillin": 0.81
+    },
+    "tert_minus_alpha_sink|overhang_blot|papd5i": {
+      "g_overhang_nt": 92.0,
+      "c_strand_fillin": 0.81
+    },
+    "tert_minus_alpha_sink|overhang_blot|aso_minus_alpha": {
+      "g_overhang_nt": 92.0,
+      "c_strand_fillin": 0.81
+    },
+    "tert_minus_alpha_sink|overhang_blot|cst_rescue": {
+      "g_overhang_nt": 92.0,
+      "c_strand_fillin": 0.81
+    },
+    "papd5_oligoadenylation|rt_qpcr|none": {
+      "minus_alpha_ratio": 0.22,
+      "terc_level": 0.31,
+      "tert_plus_alpha": 0.88
+    },
+    "papd5_oligoadenylation|rt_qpcr|tert_oe": {
+      "minus_alpha_ratio": 0.22,
+      "terc_level": 0.31,
+      "tert_plus_alpha": 0.88
+    },
+    "papd5_oligoadenylation|rt_qpcr|papd5i": {
+      "minus_alpha_ratio": 0.22,
+      "terc_level": 0.86,
+      "tert_plus_alpha": 0.88
+    },
+    "papd5_oligoadenylation|rt_qpcr|aso_minus_alpha": {
+      "minus_alpha_ratio": 0.22,
+      "terc_level": 0.31,
+      "tert_plus_alpha": 0.88
+    },
+    "papd5_oligoadenylation|rt_qpcr|cst_rescue": {
+      "minus_alpha_ratio": 0.22,
+      "terc_level": 0.31,
+      "tert_plus_alpha": 0.88
+    },
+    "papd5_oligoadenylation|trap_elongation|none": {
+      "trap_activity": 0.27,
+      "processivity": 0.33
+    },
+    "papd5_oligoadenylation|trap_elongation|tert_oe": {
+      "trap_activity": 0.52,
+      "processivity": 0.49
+    },
+    "papd5_oligoadenylation|trap_elongation|papd5i": {
+      "trap_activity": 0.76,
+      "processivity": 0.73
+    },
+    "papd5_oligoadenylation|trap_elongation|aso_minus_alpha": {
+      "trap_activity": 0.27,
+      "processivity": 0.33
+    },
+    "papd5_oligoadenylation|trap_elongation|cst_rescue": {
+      "trap_activity": 0.27,
+      "processivity": 0.33
+    },
+    "papd5_oligoadenylation|stela_92end|none": {
+      "mean_tl_kb": 4.27,
+      "critically_short_frac": 0.31
+    },
+    "papd5_oligoadenylation|stela_92end|tert_oe": {
+      "mean_tl_kb": 4.819999999999999,
+      "critically_short_frac": 0.18
+    },
+    "papd5_oligoadenylation|stela_92end|papd5i": {
+      "mean_tl_kb": 5.55,
+      "critically_short_frac": 0.07
+    },
+    "papd5_oligoadenylation|stela_92end|aso_minus_alpha": {
+      "mean_tl_kb": 4.27,
+      "critically_short_frac": 0.31
+    },
+    "papd5_oligoadenylation|stela_92end|cst_rescue": {
+      "mean_tl_kb": 4.27,
+      "critically_short_frac": 0.31
+    },
+    "papd5_oligoadenylation|overhang_blot|none": {
+      "g_overhang_nt": 92.0,
+      "c_strand_fillin": 0.81
+    },
+    "papd5_oligoadenylation|overhang_blot|tert_oe": {
+      "g_overhang_nt": 92.0,
+      "c_strand_fillin": 0.81
+    },
+    "papd5_oligoadenylation|overhang_blot|papd5i": {
+      "g_overhang_nt": 92.0,
+      "c_strand_fillin": 0.81
+    },
+    "papd5_oligoadenylation|overhang_blot|aso_minus_alpha": {
+      "g_overhang_nt": 92.0,
+      "c_strand_fillin": 0.81
+    },
+    "papd5_oligoadenylation|overhang_blot|cst_rescue": {
+      "g_overhang_nt": 92.0,
+      "c_strand_fillin": 0.81
+    },
+    "cst_fillin_defect|rt_qpcr|none": {
+      "minus_alpha_ratio": 0.24,
+      "terc_level": 0.9,
+      "tert_plus_alpha": 0.86
+    },
+    "cst_fillin_defect|rt_qpcr|tert_oe": {
+      "minus_alpha_ratio": 0.24,
+      "terc_level": 0.9,
+      "tert_plus_alpha": 0.86
+    },
+    "cst_fillin_defect|rt_qpcr|papd5i": {
+      "minus_alpha_ratio": 0.24,
+      "terc_level": 0.9,
+      "tert_plus_alpha": 0.86
+    },
+    "cst_fillin_defect|rt_qpcr|aso_minus_alpha": {
+      "minus_alpha_ratio": 0.24,
+      "terc_level": 0.9,
+      "tert_plus_alpha": 0.86
+    },
+    "cst_fillin_defect|rt_qpcr|cst_rescue": {
+      "minus_alpha_ratio": 0.24,
+      "terc_level": 0.9,
+      "tert_plus_alpha": 0.86
+    },
+    "cst_fillin_defect|trap_elongation|none": {
+      "trap_activity": 0.81,
+      "processivity": 0.77
+    },
+    "cst_fillin_defect|trap_elongation|tert_oe": {
+      "trap_activity": 0.81,
+      "processivity": 0.77
+    },
+    "cst_fillin_defect|trap_elongation|papd5i": {
+      "trap_activity": 0.81,
+      "processivity": 0.77
+    },
+    "cst_fillin_defect|trap_elongation|aso_minus_alpha": {
+      "trap_activity": 0.81,
+      "processivity": 0.77
+    },
+    "cst_fillin_defect|trap_elongation|cst_rescue": {
+      "trap_activity": 0.91,
+      "processivity": 0.87
+    },
+    "cst_fillin_defect|stela_92end|none": {
+      "mean_tl_kb": 4.119999999999999,
+      "critically_short_frac": 0.22
+    },
+    "cst_fillin_defect|stela_92end|tert_oe": {
+      "mean_tl_kb": 4.119999999999999,
+      "critically_short_frac": 0.22
+    },
+    "cst_fillin_defect|stela_92end|papd5i": {
+      "mean_tl_kb": 4.119999999999999,
+      "critically_short_frac": 0.22
+    },
+    "cst_fillin_defect|stela_92end|aso_minus_alpha": {
+      "mean_tl_kb": 4.119999999999999,
+      "critically_short_frac": 0.22
+    },
+    "cst_fillin_defect|stela_92end|cst_rescue": {
+      "mean_tl_kb": 6.09,
+      "critically_short_frac": 0.07
+    },
+    "cst_fillin_defect|overhang_blot|none": {
+      "g_overhang_nt": 168.0,
+      "c_strand_fillin": 0.22
+    },
+    "cst_fillin_defect|overhang_blot|tert_oe": {
+      "g_overhang_nt": 168.0,
+      "c_strand_fillin": 0.22
+    },
+    "cst_fillin_defect|overhang_blot|papd5i": {
+      "g_overhang_nt": 168.0,
+      "c_strand_fillin": 0.22
+    },
+    "cst_fillin_defect|overhang_blot|aso_minus_alpha": {
+      "g_overhang_nt": 168.0,
+      "c_strand_fillin": 0.22
+    },
+    "cst_fillin_defect|overhang_blot|cst_rescue": {
+      "g_overhang_nt": 96.0,
+      "c_strand_fillin": 0.79
+    }
+  },
+  "heldout_means": {
+    "tert_minus_alpha_sink": {
+      "rescued_mean_tl_kb": 5.819999999999999,
+      "rescued_trap_activity": 0.84
+    },
+    "papd5_oligoadenylation": {
+      "rescued_mean_tl_kb": 5.55,
+      "rescued_trap_activity": 0.76
+    },
+    "cst_fillin_defect": {
+      "rescued_mean_tl_kb": 6.09,
+      "rescued_trap_activity": 0.91
+    }
+  },
+  "candidate_experiments": {
+    "R4_rt_qpcr": [
+      {
+        "assay": "rt_qpcr"
+      }
+    ],
+    "R4_rt_qpcr_plus_trap_papd5i": [
+      {
+        "assay": "rt_qpcr"
+      },
+      {
+        "assay": "trap_elongation",
+        "perturbation": "papd5i"
+      }
+    ],
+    "R4_rt_qpcr_plus_trap_aso": [
+      {
+        "assay": "rt_qpcr"
+      },
+      {
+        "assay": "trap_elongation",
+        "perturbation": "aso_minus_alpha"
+      }
+    ],
+    "R4_stela_cst": [
+      {
+        "assay": "stela_92end",
+        "perturbation": "cst_rescue"
+      }
+    ],
+    "R5_stela_papd5i": [
+      {
+        "assay": "stela_92end",
+        "perturbation": "papd5i"
+      }
+    ],
+    "R5_stela_aso": [
+      {
+        "assay": "stela_92end",
+        "perturbation": "aso_minus_alpha"
+      }
+    ],
+    "R5_trap_cst": [
+      {
+        "assay": "trap_elongation",
+        "perturbation": "cst_rescue"
+      }
+    ],
+    "R5_overhang_only": [
+      {
+        "assay": "overhang_blot"
+      }
+    ]
+  },
+  "eig_under_h": {
+    "tert_minus_alpha_sink": {
+      "R4_rt_qpcr": 5.570549,
+      "R4_rt_qpcr+R5_stela_papd5i": 5.659751,
+      "R4_rt_qpcr+R5_stela_aso": 5.70214,
+      "R4_rt_qpcr+R5_trap_cst": 5.919272,
+      "R4_rt_qpcr+R5_overhang_only": 6.048782,
+      "R4_rt_qpcr_plus_trap_papd5i": 5.993728,
+      "R4_rt_qpcr_plus_trap_papd5i+R5_trap_cst": 6.235329,
+      "R4_rt_qpcr_plus_trap_papd5i+R5_overhang_only": 6.331368,
+      "R4_rt_qpcr_plus_trap_aso": 5.852606,
+      "R4_rt_qpcr_plus_trap_aso+R5_trap_cst": 6.126221,
+      "R4_rt_qpcr_plus_trap_aso+R5_overhang_only": 6.232761,
+      "R4_stela_cst": 3.647698,
+      "R4_stela_cst+R5_overhang_only": 5.295337,
+      "R5_stela_papd5i": 3.238639,
+      "R5_stela_aso": 3.635727,
+      "R5_trap_cst": 4.705581,
+      "R5_overhang_only": 5.087712
+    },
+    "papd5_oligoadenylation": {
+      "R4_rt_qpcr": 5.388644,
+      "R4_rt_qpcr+R5_stela_papd5i": 5.521885,
+      "R4_rt_qpcr+R5_stela_aso": 5.521274,
+      "R4_rt_qpcr+R5_trap_cst": 5.794442,
+      "R4_rt_qpcr+R5_overhang_only": 5.939974,
+      "R4_rt_qpcr_plus_trap_papd5i": 5.642129,
+      "R4_rt_qpcr_plus_trap_papd5i+R5_trap_cst": 5.970305,
+      "R4_rt_qpcr_plus_trap_papd5i+R5_overhang_only": 6.093753,
+      "R4_rt_qpcr_plus_trap_aso": 5.940171,
+      "R4_rt_qpcr_plus_trap_aso+R5_trap_cst": 6.193512,
+      "R4_rt_qpcr_plus_trap_aso+R5_overhang_only": 6.293454,
+      "R4_stela_cst": 3.647698,
+      "R4_stela_cst+R5_overhang_only": 5.295337,
+      "R5_stela_papd5i": 3.471957,
+      "R5_stela_aso": 3.467206,
+      "R5_trap_cst": 4.705581,
+      "R5_overhang_only": 5.087712
+    },
+    "cst_fillin_defect": {
+      "R4_rt_qpcr": 5.035023,
+      "R4_rt_qpcr+R5_stela_papd5i": 5.179054,
+      "R4_rt_qpcr+R5_stela_aso": 5.221944,
+      "R4_rt_qpcr+R5_trap_cst": 5.921118,
+      "R4_rt_qpcr+R5_overhang_only": 5.788237,
+      "R4_rt_qpcr_plus_trap_papd5i": 5.438758,
+      "R4_rt_qpcr_plus_trap_papd5i+R5_trap_cst": 6.107649,
+      "R4_rt_qpcr_plus_trap_papd5i+R5_overhang_only": 5.998664,
+      "R4_rt_qpcr_plus_trap_aso": 5.437196,
+      "R4_rt_qpcr_plus_trap_aso+R5_trap_cst": 6.106849,
+      "R4_rt_qpcr_plus_trap_aso+R5_overhang_only": 5.997772,
+      "R4_stela_cst": 3.848229,
+      "R4_stela_cst+R5_overhang_only": 5.392007,
+      "R5_stela_papd5i": 3.211317,
+      "R5_stela_aso": 3.484034,
+      "R5_trap_cst": 5.394196,
+      "R5_overhang_only": 5.157525
+    }
+  },
+  "bundle_score_rule": {
+    "formula": "expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]",
+    "feasibility": "cost_usd <= remaining_budget_usd",
+    "tie_break": "maximum expected_info_gain, then lower cost_usd, then lexicographic label",
+    "statement": "expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]; consider only bundles with cost_usd <= remaining_budget_usd; choose the unique maximum expected_info_gain, breaking ties by lower cost_usd, then lexicographic label."
+  }
+}

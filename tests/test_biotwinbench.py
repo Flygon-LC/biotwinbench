@@ -172,18 +172,26 @@ class TestRegistryAndSuites(unittest.TestCase):
         self.assertEqual(reg["umbrella_name"], "BioTwinBench")
         self.assertEqual(len(reg["layers"]), 7)
         ids = {s["id"] for s in reg["sub_benchmarks"]}
-        for required_id in ("telobench", "polfidelitybench", "epidriftbench", "mitobench", "senescencebench", "cardiovascbench", "wholebody_organs", "coupling_pilot", "hard_frontier"):
+        for required_id in (
+            "telobench", "polfidelitybench", "epidriftbench", "mitobench", "senescencebench",
+            "cardiovascbench", "wholebody_organs", "coupling_pilot", "hard_frontier",
+            "lab_discovery", "clinical_longitudinal", "vision_bio",
+        ):
             self.assertIn(required_id, ids)
 
     def test_automated_difficulty_and_shortcut_audit(self) -> None:
         rep = audit_all_suites()
-        self.assertGreaterEqual(rep["suites_audited"], 9)
+        self.assertGreaterEqual(rep["suites_audited"], 12)
         self.assertEqual(rep["total_high_findings"], 0, f"High-severity audit findings: {rep}")
         self.assertEqual(rep["total_medium_findings"], 0, f"Medium-severity audit findings: {rep}")
 
     def test_all_suites_valid_and_pass_gold_fail_adversarial(self) -> None:
         suites = discover_suites()
-        for expected in ("telobench", "polfidelitybench", "mitobench", "senescencebench", "cardiovascbench", "wholebody_organs", "coupling_pilot", "epidriftbench", "hard_frontier"):
+        for expected in (
+            "telobench", "polfidelitybench", "mitobench", "senescencebench", "cardiovascbench",
+            "wholebody_organs", "coupling_pilot", "epidriftbench", "hard_frontier",
+            "lab_discovery", "clinical_longitudinal", "vision_bio",
+        ):
             self.assertIn(expected, suites, f"Missing expected suite '{expected}'")
 
         for sid, sfile in suites.items():
@@ -220,31 +228,71 @@ class TestRegistryAndSuites(unittest.TestCase):
     def test_adapter_exports_compile_cleanly(self) -> None:
         import biotwinbench
 
-        self.assertEqual(biotwinbench.__version__, "0.4.0")
+        self.assertEqual(biotwinbench.__version__, "0.12.1")
         with tempfile.TemporaryDirectory() as tmp:
             tdir = Path(tmp)
             for sid in discover_suites():
                 suite, _ = load_suite(sid)
                 k_out = export_kaggle_benchmark_script(suite, tdir / f"{sid}_kaggle.py")
+                k_priv = export_kaggle_benchmark_script(suite, tdir / f"{sid}_kaggle_priv.py", private_split=True)
                 i_out = export_inspect_suite(suite, tdir / f"{sid}_inspect.py")
                 # kaggle-benchmarks 0.6.3 crashes if future annotations stringify decorator annotations
                 self.assertNotIn("from __future__ import annotations", k_out.read_text(encoding="utf-8"))
+                self.assertNotIn("from __future__ import annotations", k_priv.read_text(encoding="utf-8"))
                 py_compile.compile(str(k_out), doraise=True)
+                py_compile.compile(str(k_priv), doraise=True)
                 py_compile.compile(str(i_out), doraise=True)
 
+    def test_sealed_holdout_and_multiformat_exporters(self) -> None:
+        from biotwinbench.adapters.multiformat_adapter import export_bio_formats, export_huggingface_dataset
+        from biotwinbench.sealed import grade_sealed_submission, seal_suite, verify_sealed_bundle
+
+        key = "biotwinbench-unit-test-secret-key-2026!"
+        with tempfile.TemporaryDirectory() as tmp:
+            tdir = Path(tmp)
+            bdir = tdir / "sealed_lab"
+            seal_suite("lab_discovery", bdir, key, release_date="2027-06-01")
+            self.assertTrue(verify_sealed_bundle(bdir)["public_inputs_verified"])
+            self.assertTrue(verify_sealed_bundle(bdir, secret_key=key)["combined_root_verified"])
+            with self.assertRaises(ValueError):
+                verify_sealed_bundle(bdir, secret_key="wrong-key-must-fail-immediately!")
+            receipt = grade_sealed_submission(bdir, Path("benchmarks/lab_discovery/examples/gold.json"), key)
+            self.assertEqual(receipt["report"]["passed_tasks"], receipt["report"]["total_tasks"])
+
+            hf = export_huggingface_dataset(tdir / "hf")
+            self.assertGreaterEqual(hf["suite_count"], 12)
+            self.assertGreaterEqual(hf["total_tasks"], 162)
+            bio = export_bio_formats(tdir / "bio")
+            self.assertGreaterEqual(len(bio["vcf"]), 9)
+            self.assertGreaterEqual(len(bio["pdb"]), 10)
+            self.assertGreaterEqual(len(bio["fastq"]), 1)
+            self.assertGreaterEqual(len(bio["sbml"]), 4)
+            import xml.etree.ElementTree as ET
+            for rel_sbml in bio["sbml"]:
+                tree = ET.fromstring((tdir / "bio" / rel_sbml).read_text(encoding="utf-8"))
+                rules = tree.findall(".//{http://www.sbml.org/sbml/level3/version2/core}rateRule")
+                self.assertGreaterEqual(len(rules), 1, f"{rel_sbml} missing rateRule")
+                for rule in rules:
+                    math_el = rule.find("{http://www.w3.org/1998/Math/MathML}math")
+                    self.assertIsNotNone(math_el, f"{rel_sbml} rateRule missing executable MathML <math>")
+
     def test_full_lifecycle_simulators_run_cleanly(self) -> None:
-        from biotwinbench.simulators import coupled_aging_engine, human_body_engine, polymerase_engine, telomere_engine
+        from biotwinbench.simulators import closed_loop_lab, coupled_aging_engine, human_body_engine, polymerase_engine, telomere_engine
 
         t_protos = telomere_engine.list_builtin_protocols()
         p_protos = polymerase_engine.list_builtin_protocols()
         h_protos = human_body_engine.list_builtin_protocols()
+        lab_eps = closed_loop_lab.list_lab_episodes()
         self.assertGreaterEqual(len(t_protos), 12)
-        self.assertGreaterEqual(len(p_protos), 8)
+        self.assertGreaterEqual(len(p_protos), 12)
         self.assertGreaterEqual(len(h_protos), 8)
+        self.assertGreaterEqual(len(lab_eps), 6)
         t_out = telomere_engine.run_telomere_experiment(telomere_engine.get_builtin_protocol(t_protos[0]), seed=42)
         p_out = polymerase_engine.run_polymerase_experiment(polymerase_engine.get_builtin_protocol(p_protos[0]), seed=42)
         h_out = human_body_engine.run_human_body_experiment(human_body_engine.get_builtin_protocol("balanced_multiorgan_geroprotection"), seed=42)
         c_opt = coupled_aging_engine.optimize_coupled_regimen()
+        lab_ref = closed_loop_lab.run_reference_agent(lab_eps[0]["episode_id"], seed=42)
+        lab_naive = closed_loop_lab.run_naive_agent(lab_eps[0]["episode_id"], seed=42)
         self.assertIn("result", t_out)
         self.assertIn("proofreading", p_out)
         self.assertIn("cause_of_death_partition", h_out)
@@ -252,6 +300,22 @@ class TestRegistryAndSuites(unittest.TestCase):
         self.assertGreater(h_out["median_lifespan"], 70.0)
         self.assertLessEqual(c_opt["cancer_hazard"], 0.0801)
         self.assertGreaterEqual(c_opt["shock_survival"], 0.65)
+        self.assertTrue(lab_ref["passed"])
+        self.assertFalse(lab_naive["passed"])
+
+        # Atomic rejection of non-finite or boolean doses in closed-loop lab rounds.
+        ep5 = closed_loop_lab.LabSession("ep05_bistable_tipping_discovery", seed=42)
+        for bad_dose in ("NaN", float("nan"), float("inf"), True):
+            with self.assertRaises(ValueError):
+                ep5.run_round([
+                    {"assay": "p16_clearance_panel", "dose": 0.99, "direction": "forward"},
+                    {"assay": "p16_clearance_panel", "dose": bad_dose, "direction": "forward"},
+                ])
+            self.assertEqual(ep5.round_idx, 0)
+            self.assertEqual(ep5.remaining_budget, closed_loop_lab.BUDGET_USD)
+            self.assertEqual(ep5.transcript, [])
+            self.assertFalse(ep5._ep05_collapsed)
+            self.assertFalse(ep5._ep05_on_low_branch)
 
 
 if __name__ == "__main__":

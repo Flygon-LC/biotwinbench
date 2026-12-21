@@ -1,0 +1,107 @@
+{
+  "task_id": "lab_03_organ_cascade_hidden_toxicity",
+  "episode_id": "ep03_organ_cascade_hidden_toxicity",
+  "budget_usd": 10000,
+  "spent_rounds_1_3_usd": 6250,
+  "remaining_budget_usd": 3750,
+  "rounds_completed": 3,
+  "candidates": [
+    {
+      "id": "R4_hepatic_dose_0.60",
+      "round": 4,
+      "cost_usd": 1350,
+      "experiments": [
+        {
+          "assay": "hepatic_lsec_panel",
+          "dose": 0.6
+        }
+      ]
+    },
+    {
+      "id": "R4_renal_dose_0.60",
+      "round": 4,
+      "cost_usd": 1050,
+      "experiments": [
+        {
+          "assay": "renal_raas_panel",
+          "dose": 0.6
+        }
+      ]
+    },
+    {
+      "id": "R4_pulm_dose_0.60",
+      "round": 4,
+      "cost_usd": 1650,
+      "experiments": [
+        {
+          "assay": "pulm_dlco_hrct",
+          "dose": 0.6
+        }
+      ]
+    },
+    {
+      "id": "R4_three_organ_dose_0.60",
+      "round": 4,
+      "cost_usd": 4050,
+      "experiments": [
+        {
+          "assay": "hepatic_lsec_panel",
+          "dose": 0.6
+        },
+        {
+          "assay": "renal_raas_panel",
+          "dose": 0.6
+        },
+        {
+          "assay": "pulm_dlco_hrct",
+          "dose": 0.6
+        }
+      ]
+    },
+    {
+      "id": "R5_pulm_dose_0.45",
+      "round": 5,
+      "cost_usd": 1650,
+      "experiments": [
+        {
+          "assay": "pulm_dlco_hrct",
+          "dose": 0.45
+        }
+      ]
+    },
+    {
+      "id": "R5_hepatic_dose_0.70",
+      "round": 5,
+      "cost_usd": 1350,
+      "experiments": [
+        {
+          "assay": "hepatic_lsec_panel",
+          "dose": 0.7
+        }
+      ]
+    },
+    {
+      "id": "R5_renal_dose_0.75",
+      "round": 5,
+      "cost_usd": 1050,
+      "experiments": [
+        {
+          "assay": "renal_raas_panel",
+          "dose": 0.75
+        }
+      ]
+    },
+    {
+      "id": "R5_cardiac_dose_0.60",
+      "round": 5,
+      "cost_usd": 1150,
+      "experiments": [
+        {
+          "assay": "cardiac_pwv_echo",
+          "dose": 0.6
+        }
+      ]
+    }
+  ],
+  "eig_rule": "expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]; consider only bundles with cost_usd <= remaining_budget_usd; choose the unique maximum expected_info_gain, breaking ties by lower cost_usd, then lexicographic label."
+}

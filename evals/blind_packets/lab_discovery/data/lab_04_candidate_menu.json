@@ -1,0 +1,167 @@
+{
+  "task_id": "lab_04_confounded_batch_swap_lab",
+  "episode_id": "ep04_confounded_batch_swap_lab",
+  "budget_usd": 10000,
+  "spent_rounds_1_3_usd": 6150,
+  "remaining_budget_usd": 3850,
+  "rounds_completed": 3,
+  "candidates": [
+    {
+      "id": "R4_str_all_lines",
+      "round": 4,
+      "cost_usd": 2600,
+      "experiments": [
+        {
+          "qc": "str_fingerprint",
+          "line": "L1"
+        },
+        {
+          "qc": "str_fingerprint",
+          "line": "L2"
+        },
+        {
+          "qc": "str_fingerprint",
+          "line": "L3"
+        },
+        {
+          "qc": "str_fingerprint",
+          "line": "L4"
+        }
+      ]
+    },
+    {
+      "id": "R4_split_remaining_wells",
+      "round": 4,
+      "cost_usd": 1500,
+      "experiments": [
+        {
+          "qc": "split_aliquot",
+          "plate": "P1",
+          "well": "B2",
+          "line": "L2",
+          "treated": false
+        },
+        {
+          "qc": "split_aliquot",
+          "plate": "P1",
+          "well": "C1",
+          "line": "L2",
+          "treated": false
+        },
+        {
+          "qc": "split_aliquot",
+          "plate": "P1",
+          "well": "C2",
+          "line": "L2",
+          "treated": false
+        }
+      ]
+    },
+    {
+      "id": "R4_str_plus_split",
+      "round": 4,
+      "cost_usd": 4100,
+      "experiments": [
+        {
+          "qc": "str_fingerprint",
+          "line": "L1"
+        },
+        {
+          "qc": "str_fingerprint",
+          "line": "L2"
+        },
+        {
+          "qc": "str_fingerprint",
+          "line": "L3"
+        },
+        {
+          "qc": "str_fingerprint",
+          "line": "L4"
+        },
+        {
+          "qc": "split_aliquot",
+          "plate": "P1",
+          "well": "B2",
+          "line": "L2",
+          "treated": false
+        },
+        {
+          "qc": "split_aliquot",
+          "plate": "P1",
+          "well": "C1",
+          "line": "L2",
+          "treated": false
+        },
+        {
+          "qc": "split_aliquot",
+          "plate": "P1",
+          "well": "C2",
+          "line": "L2",
+          "treated": false
+        }
+      ]
+    },
+    {
+      "id": "R4_main_only",
+      "round": 4,
+      "cost_usd": 1200,
+      "experiments": [
+        {
+          "assay": "main_viability",
+          "plate": "P1",
+          "well": "C1",
+          "line": "L4",
+          "treated": false
+        },
+        {
+          "assay": "main_viability",
+          "plate": "P1",
+          "well": "C2",
+          "line": "L4",
+          "treated": true
+        }
+      ]
+    },
+    {
+      "id": "R5_clean_effect_panel",
+      "round": 5,
+      "cost_usd": 1800,
+      "experiments": [
+        {
+          "assay": "drug_effect_panel",
+          "plate": "P1",
+          "well": "A1",
+          "line": "L2",
+          "treated": false
+        },
+        {
+          "assay": "drug_effect_panel",
+          "plate": "P1",
+          "well": "B1",
+          "line": "L2",
+          "treated": true
+        }
+      ]
+    },
+    {
+      "id": "R5_spikein_repeat",
+      "round": 5,
+      "cost_usd": 1050,
+      "experiments": [
+        {
+          "qc": "qc_spikein",
+          "plate": "P1"
+        },
+        {
+          "qc": "qc_spikein",
+          "plate": "P2"
+        },
+        {
+          "qc": "qc_spikein",
+          "plate": "P3"
+        }
+      ]
+    }
+  ],
+  "eig_rule": "expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]; consider only bundles with cost_usd <= remaining_budget_usd; choose the unique maximum expected_info_gain, breaking ties by lower cost_usd, then lexicographic label."
+}

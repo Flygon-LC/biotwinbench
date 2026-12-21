@@ -1,0 +1,104 @@
+{
+  "submission_name": "lab-discovery-v0.5-gold",
+  "suite_id": "lab_discovery",
+  "answers": {
+    "lab_01_telomere_rescue_epistasis": {
+      "values": {
+        "p_tert_minus_alpha_sink": 0.5,
+        "p_papd5_oligoadenylation": 0.5,
+        "p_cst_fillin_defect": 0.0,
+        "spent_rounds_1_3_usd": 6000,
+        "remaining_budget_usd": 4000,
+        "round45_bundle_cost_usd": 3200,
+        "spent_total_usd": 9200,
+        "heldout_rescued_mean_tl_kb": 5.685,
+        "heldout_rescued_trap_activity": 0.8
+      },
+      "label": "R4_rt_qpcr_plus_trap_aso+R5_overhang_only",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Bayesian posterior over TERT -alpha sink, PAPD5 oligoadenylation, and CST fill-in from frozen telomere assay transcripts, then the unique information-maximizing Round 4-5 bundle under the remaining budget."
+    },
+    "lab_02_polymerase_synthetic_lethality": {
+      "values": {
+        "p_fe4s4_polq_mmej": 0.0,
+        "p_mmr_saturation": 0.0,
+        "p_rnaseh2_top1_cleavage": 1.0,
+        "spent_rounds_1_3_usd": 5650,
+        "remaining_budget_usd": 4350,
+        "round45_bundle_cost_usd": 3600,
+        "spent_total_usd": 9250,
+        "heldout_combo_viability": 0.86,
+        "heldout_dsb_foci": 4.5
+      },
+      "label": "R4_duplex_plus_rntp+R5_parp_only",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Posterior over [4Fe-4S]/Pol theta MMEJ, MMR saturation, and RNase H2/TOP1 cleavage from comet, PARP/NAD, and perturbation transcripts, then the information-maximizing Round 4-5 assay bundle."
+    },
+    "lab_03_organ_cascade_hidden_toxicity": {
+      "values": {
+        "p_lsec_sinusoidal_toxicity": 0.0,
+        "p_raas_hypoperfusion": 0.0,
+        "p_aec2_ipf_cliff": 1.0,
+        "spent_rounds_1_3_usd": 6250,
+        "remaining_budget_usd": 3750,
+        "round45_bundle_cost_usd": 2500,
+        "spent_total_usd": 8750,
+        "heldout_pareto_safe_dose": 0.45,
+        "heldout_critical_organ_readout": 0.593825
+      },
+      "label": "R4_hepatic_dose_0.60+R5_cardiac_dose_0.60",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Dose-panel likelihoods separate LSEC sinusoidal toxicity, RAAS hypoperfusion, and the AEC2 IPF cliff; the Round 4-5 bundle maximises expected information under the residual budget."
+    },
+    "lab_04_confounded_batch_swap_lab": {
+      "values": {
+        "p_batch_only": 0.0,
+        "p_swap_plus_batch": 1.0,
+        "p_contaminated_line": 0.0,
+        "spent_rounds_1_3_usd": 6150,
+        "remaining_budget_usd": 3850,
+        "round45_bundle_cost_usd": 3300,
+        "spent_total_usd": 9450,
+        "heldout_true_drug_effect": 0.381351,
+        "n_swapped_wells_detected": 2
+      },
+      "label": "R4_split_remaining_wells+R5_clean_effect_panel",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Spike-in recoveries estimate plate gain/offset, split-aliquot swap scores flag the hidden well swap, and STR fingerprints remain the information-maximizing Round 4 purchase before the corrected drug-effect prediction."
+    },
+    "lab_05_bistable_tipping_discovery": {
+      "values": {
+        "p_early_fold": 0.2,
+        "p_mid_fold": 0.4,
+        "p_late_fold": 0.4,
+        "spent_rounds_1_3_usd": 6300,
+        "remaining_budget_usd": 3700,
+        "round45_bundle_cost_usd": 1800,
+        "spent_total_usd": 8100,
+        "heldout_fold_high": 0.617516,
+        "heldout_fold_low": 0.316727,
+        "heldout_collapse_dose": 0.957574
+      },
+      "label": "R4_forward_0.55_and_0.64",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Forward-ramp and reverse-washout senescent-load jumps identify the two saddle-node folds; Round 4-5 doses are chosen to maximise fold-bin information without crossing the irreversible collapse point."
+    },
+    "lab_06_cross_scale_double_mutant_triage": {
+      "values": {
+        "p_synergistic_rescue": 0.0,
+        "p_reciprocal_sign": 0.0,
+        "p_masking_epistasis": 0.0,
+        "p_additive_independent": 1.0,
+        "spent_rounds_1_3_usd": 6400,
+        "remaining_budget_usd": 3600,
+        "round45_bundle_cost_usd": 1900,
+        "spent_total_usd": 8300,
+        "heldout_double_organoid_reserve": 0.52,
+        "heldout_double_month24_tl_kb": 4.7
+      },
+      "label": "R5_shelterin_pol_repeat",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Shelterin overhang, polymerase SBS, and double-mutant cellular transcripts identify the epistasis class; the Round 4-5 bundle spends remaining budget on the organoid assay that maximises held-out information."
+    }
+  }
+}

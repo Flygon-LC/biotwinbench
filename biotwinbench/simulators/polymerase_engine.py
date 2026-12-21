@@ -365,6 +365,140 @@ def simulate_rnapii_multitissue_rloop(velocity=2.9, rnaseh1=False):
     )
 
 
+def simulate_tautomeric_misincorporation(
+    ph=7.4, temperature_k=310., ion="Mg", variant="WT", pair="GT", *,
+    dg_gt=6.4, dg_ac=7.1, steric_shift=-0.8, ph_slope=0.8,
+    wobble_rate=0.002, mn_factor=2.2, escape_wc=0.42, escape_wobble=0.018,
+):
+    """Two-state G*·T or A·C* equilibrium followed by insertion and editing.
+
+    Energies are synthetic kcal/mol. Escape is extension / (extension + excision)
+    at unit extension rate. D275A eliminates excision for both geometries.
+    """
+    _check(temperature_k, mn_factor, positive=True)
+    _check(dg_gt, dg_ac, ph_slope, wobble_rate)
+    _fraction(escape_wc, escape_wobble)
+    if not 0 <= ph <= 14 or not math.isfinite(steric_shift):
+        raise ValueError("Invalid pH or steric shift")
+    if pair not in ("GT", "AC") or ion not in ("Mg", "Mn") or variant not in ("WT", "D275A", "steric"):
+        raise ValueError("Expected GT/AC, Mg/Mn and WT/D275A/steric")
+    rt = 0.001987204 * temperature_k
+    dg = (dg_gt if pair == "GT" else dg_ac) - 0.012 * (temperature_k - 310)
+    dg -= ph_slope * (ph - 7.4) * (1 if pair == "GT" else -1)
+    env = steric_shift if variant == "steric" else 0.
+    odds = math.exp(-abs(dg + env) / rt)
+    f = (odds if dg + env >= 0 else 1.) / (1 + odds)
+    # Synthetic transition-state barriers relative to the 310 K reference.
+    inv = (1 / 310 - 1 / temperature_k) / 0.001987204
+    wc = f * 85 * math.exp(5 * inv)
+    wobble = (1 - f) * wobble_rate * math.exp(8 * inv)
+    if ion == "Mn":
+        wc *= mn_factor
+        wobble *= mn_factor**2
+    if variant == "D275A":
+        escape_wc = escape_wobble = 1.
+    escaped_wc, escaped_wobble = wc * escape_wc, wobble * escape_wobble
+    return dict(dg_taut=dg, ddg_env=env, tautomer_fraction=f, insertion_s=wc + wobble,
+                escape_wc=escape_wc, escape_wobble=escape_wobble, escaped_wc_s=escaped_wc,
+                escaped_wobble_s=escaped_wobble, escaped_s=escaped_wc + escaped_wobble)
+
+
+def simulate_rntp_rnaseh2_excision_scars(
+    rntp_dntp=180., variant="WT", rnaseh2=1., top1=1., *, rnr_flux=1.,
+    gate=85000., m644g_fold=4., l612m_fold=2.3, rer_capacity=3700.,
+    top1_capacity=1450., sting_half=2800., repeat_bp=3,
+):
+    """Expected rNMP fates per Mb. RNASEH2B hypomorphism reduces RER capacity.
+
+    Residual rNMPs drive a synthetic cytosolic signal with cooperative cGAS-STING
+    activation. TOP1-associated ID4 events are a subset of cleavages.
+    """
+    _fraction(rnaseh2, top1)
+    _check(rntp_dntp, rer_capacity, top1_capacity)
+    _check(gate, m644g_fold, l612m_fold, rnr_flux, sting_half, positive=True)
+    folds = {"WT": 1., "M644G": m644g_fold, "L612M": l612m_fold}
+    if variant not in folds or type(repeat_bp) is not int or repeat_bp < 1:
+        raise ValueError("Expected WT, M644G or L612M and a positive integer repeat length")
+    ratio = rntp_dntp / rnr_flux
+    incorporated = 1e6 * ratio / (ratio + gate / folds[variant])
+    rer = incorporated * (rnaseh2 * rer_capacity / (rer_capacity + incorporated)) if incorporated else 0.
+    available = incorporated - rer
+    cleaved = available * (top1 * top1_capacity / (top1_capacity + available)) if available else 0.
+    persistent = available - cleaved
+    id4 = cleaved * {2: .032, 3: .024, 4: .016, 5: .008}.get(repeat_bp, 0.)
+    signal = persistent**5 / (persistent**5 + sting_half**5)
+    return dict(rNMP_incorporated=rer + cleaved + persistent, rNMP_repaired_RER=rer,
+                rNMP_top1_cleaved=cleaved, rNMP_persistent=persistent, ID4=id4,
+                cGAS_STING=signal, ISG15=1 + 24 * signal,
+                viability=math.exp(-persistent / 12000 - cleaved / 4000))
+
+
+def simulate_homopolymer_strand_slippage(
+    length_bp=12, motif_bp=1, *, loop_bp=None, pole_exo=False, msh6=1., msh3=1.,
+    initiation=3., slope=.46, edit_max=.95, cutoff=3., alpha_capacity=105., beta_capacity=56.,
+    insertion_fraction=.38,
+):
+    """Streisinger loop flux per million tracts, with competing MutS pathways.
+
+    One repeat slips by default. Longer slips may span multiple repeat units.
+    ID1 and ID2 partition monobase scars. EMAST records tetranucleotide scars.
+    """
+    loop = motif_bp if loop_bp is None else loop_bp
+    _fraction(msh6, msh3, edit_max, insertion_fraction)
+    _check(initiation, slope, cutoff, alpha_capacity, beta_capacity)
+    if (any(type(k) is not int for k in (length_bp, motif_bp, loop))
+            or not 4 <= length_bp <= 18 or motif_bp not in (1, 2, 4)
+            or not 1 <= loop <= min(8, length_bp) or loop % motif_bp):
+        raise ValueError("Expected a 4..18 bp tract and a 1..8 bp whole-repeat slip")
+    slipped = initiation * math.exp(slope * (length_bp - 4)) / loop
+    edited = 0. if pole_exo else slipped * edit_max / (1 + math.exp(3 * (loop - cutoff)))
+    load = slipped - edited
+    alpha = msh6 * alpha_capacity * {1: 1., 2: .6}.get(loop, 0.)
+    beta = msh3 * beta_capacity * (.5 if loop == 2 else float(loop >= 3))
+    scale = load / (load + alpha + beta) if load else 0.
+    scars = load * scale
+    insertions = insertion_fraction * scars if loop == 1 else 0.
+    return dict(slipped=slipped, proofread=edited, MutSa=alpha * scale, MutSb=beta * scale,
+                indels=scars, ID1=insertions, ID2=scars - insertions if loop == 1 else 0.,
+                EMAST=scars if motif_bp == 4 else 0.)
+
+
+def simulate_pola_nucleosome_scars(
+    dyad_bp=0, junction_bp=0, *, patch_nt=26, spacing_bp=165, entry_bp=68,
+    fen1=1., dna2=1., caf1=1., shift_bp=0, processivity=1., displacement=4., barrier=.85,
+):
+    """Lagging-strand error at one position in a Pol alpha DNA patch.
+
+    junction_bp counts from the displaced end, dyad_bp is signed along synthesis.
+    The entry barrier repeats with linker spacing. Early CAF-1 deposition raises
+    the probability that Pol delta encounters an occupied histone entry site.
+    """
+    _fraction(fen1, dna2, caf1, barrier)
+    _check(spacing_bp, positive=True)
+    _check(processivity, displacement)
+    if (type(patch_nt) is not int or not 22 <= patch_nt <= 30
+            or type(junction_bp) is not int or not 0 <= junction_bp < patch_nt
+            or not all(map(math.isfinite, (dyad_bp, shift_bp, entry_bp)))):
+        raise ValueError("Expected finite coordinates and a position within a 22..30 nt patch")
+    distance = math.remainder(dyad_bp + entry_bp - shift_bp, spacing_bp)
+    stall = caf1 * barrier * math.exp(-.5 * (distance / 11)**2)
+    fen, dna = .8 * fen1, .2 * dna2
+    reach = displacement * processivity * (1 - stall) * (1 - (junction_bp + .5) / patch_nt)
+    retained = math.exp(-reach * (fen + dna))
+    fen_removed = (1 - retained) * (fen / (fen + dna)) if fen + dna else 0.
+    return dict(stall_fraction=stall, retained_fraction=retained, removed_fraction=1 - retained,
+                fen1_removed=fen_removed, dna2_removed=1 - retained - fen_removed,
+                mutation_density=2 + 80 * retained)
+
+
+_ASSAYS = {
+    "tautomeric_misincorporation": simulate_tautomeric_misincorporation,
+    "rntp_rnaseh2_excision_scars": simulate_rntp_rnaseh2_excision_scars,
+    "homopolymer_strand_slippage": simulate_homopolymer_strand_slippage,
+    "pola_nucleosome_scars": simulate_pola_nucleosome_scars,
+}
+
+
 @dataclass(frozen=True)
 class PolymeraseProtocol:
     """Interventions held fixed from start_age until death or the horizon.
@@ -400,6 +534,8 @@ class PolymeraseProtocol:
     copies: int | None = None
     velocity: float | None = None
     rnaseh1: bool = False
+    assay: str | None = None
+    assay_parameters: tuple[tuple[str, object], ...] = ()
 
 
 _BUILTINS = {
@@ -414,6 +550,7 @@ _BUILTINS = {
     "salvage": dict(salvage=True),
     "slow_rnap": dict(velocity=1.45),
     "slow_rnap_rnaseh1": dict(velocity=1.45, rnaseh1=True),
+    **{name: dict(assay=name) for name in _ASSAYS},
 }
 
 
@@ -428,15 +565,22 @@ def get_builtin_protocol(name: str) -> PolymeraseProtocol:
     return PolymeraseProtocol(name=name, **_BUILTINS[name])
 
 
-def run_polymerase_experiment(protocol: PolymeraseProtocol, seed: int = 42) -> dict:
+def run_polymerase_experiment(protocol: PolymeraseProtocol | str, seed: int = 42) -> dict:
     """Simulate annual stress, mutation accumulation and first mortality event.
 
-    Also accepts a builtin name. A shared seed couples mortality draws across
-    arms. Mortality is illustrative, in arbitrary synthetic hazard units.
+    Biophysical protocols instead return a deterministic single-assay result
+    using assay_parameters as keyword pairs. Also accepts a builtin name.
+    A shared seed couples mortality draws across arms. Mortality is illustrative,
+    in arbitrary synthetic hazard units.
     """
     if isinstance(protocol, str):
         protocol = get_builtin_protocol(protocol)
     p = protocol
+    if p.assay is not None:
+        if p.assay not in _ASSAYS:
+            raise ValueError(f"Unknown polymerase assay {p.assay!r}")
+        result = _ASSAYS[p.assay](**dict(p.assay_parameters))
+        return dict(protocol=p.name, seed=seed, result=result)
     _check(p.start_age, p.stress)
     _check(p.e2f, p.pcna, p.rnr_flux, p.years, positive=True)
     if not isinstance(p.years, int):

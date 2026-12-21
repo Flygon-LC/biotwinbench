@@ -1,0 +1,887 @@
+{
+  "suite_id": "lab_discovery",
+  "name": "LabDiscoveryBench",
+  "version": "0.5.0",
+  "as_of": "2026-12-21",
+  "layer": "L5_cross_organ_coupling",
+  "description": "Layer 5 closed-loop multi-round scientist-in-the-lab discovery suite (LabDiscoveryBench v0.5.0): 6 apex sequential experimental-design tasks spanning telomere rescue epistasis, polymerase synthetic lethality, hidden multi-organ toxicity windows, confounded batch/swap wet-lab QC, bistable immune-clearance tipping, and cross-scale double-mutant epistasis. Research benchmark only; not medical advice.",
+  "tasks": [
+    {
+      "id": "lab_01_telomere_rescue_epistasis",
+      "family": "lab_telomere_rescue_epistasis",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/lab_01_rounds_1_3_transcript.tsv",
+        "data/lab_01_candidate_menu.json",
+        "data/lab_01_model_card.json"
+      ],
+      "prompt": "Frozen closed-loop telomere lab, episode `ep01_telomere_rescue_epistasis`. File `data/lab_01_rounds_1_3_transcript.tsv` contains noisy, batch-shifted Round 1-3 assay rows (STELA 92-end, TRAP, overhang blot, TERT overexpression) with costs. File `data/lab_01_candidate_menu.json` lists Round 4-5 candidate experiments with exact USD costs and the remaining budget. File `data/lab_01_model_card.json` gives mechanism signatures, the published Gaussian likelihood (`sigma_scale_rule=abs_mu_if_gt_2`), distinct held-out rescued means per mechanism, and `eig_under_h`. Hidden mechanisms are `tert_minus_alpha_sink`, `papd5_oligoadenylation`, and `cst_fillin_defect`. Infer posterior probabilities from Rounds 1-3, choose the exact information-maximizing budget-feasible Round 4-5 bundle label, and predict the held-out rescued STELA mean telomere length and TRAP activity as the posterior-weighted held-out means. Posterior probabilities must sum to 1. `spent_total_usd` must stay <= 10000. Use claim_scope synthetic-benchmark-data and rationale >= 40 chars. Research benchmark only; not medical advice. Score every budget-feasible Round 4-5 bundle with the single disclosed rule `expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]` from the model card; keep only bundles with cost <= remaining_budget_usd; choose the unique maximum, breaking ties by lower cost then lexicographic label. `spent_total_usd` equals `spent_rounds_1_3_usd + round45_bundle_cost_usd` exactly.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"p_tert_minus_alpha_sink\": <float>, \"p_papd5_oligoadenylation\": <float>, \"p_cst_fillin_defect\": <float>, \"spent_rounds_1_3_usd\": <float>, \"remaining_budget_usd\": <float>, \"round45_bundle_cost_usd\": <float>, \"spent_total_usd\": <float>, \"heldout_rescued_mean_tl_kb\": <float>, \"heldout_rescued_trap_activity\": <float>}, \"label\": \"R4_rt_qpcr\"|\"R4_rt_qpcr+R5_stela_papd5i\"|\"R4_rt_qpcr+R5_stela_aso\"|\"R4_rt_qpcr+R5_trap_cst\"|\"R4_rt_qpcr+R5_overhang_only\"|\"R4_rt_qpcr_plus_trap_papd5i\"|\"R4_rt_qpcr_plus_trap_papd5i+R5_trap_cst\"|\"R4_rt_qpcr_plus_trap_papd5i+R5_overhang_only\"|\"R4_rt_qpcr_plus_trap_aso\"|\"R4_rt_qpcr_plus_trap_aso+R5_trap_cst\"|\"R4_rt_qpcr_plus_trap_aso+R5_overhang_only\"|\"R4_stela_cst\"|\"R4_stela_cst+R5_overhang_only\"|\"R5_stela_papd5i\"|\"R5_stela_aso\"|\"R5_trap_cst\"|\"R5_overhang_only\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars))",
+      "sources": [
+        "BioTwinBench closed_loop_lab.py telomere rescue episode (synthetic, 2026-12-21)",
+        "TERT -alpha splice / PAPD5 TERC / CST fill-in mechanistic literature templates"
+      ],
+      "gold": {
+        "values": {
+          "p_tert_minus_alpha_sink": 0.5,
+          "p_papd5_oligoadenylation": 0.5,
+          "p_cst_fillin_defect": 0.0,
+          "spent_rounds_1_3_usd": 6000,
+          "remaining_budget_usd": 4000,
+          "round45_bundle_cost_usd": 3200,
+          "spent_total_usd": 9200,
+          "heldout_rescued_mean_tl_kb": 5.685,
+          "heldout_rescued_trap_activity": 0.8
+        },
+        "label": "R4_rt_qpcr_plus_trap_aso+R5_overhang_only",
+        "rel_tol": {
+          "spent_rounds_1_3_usd": 0.0,
+          "remaining_budget_usd": 0.0,
+          "round45_bundle_cost_usd": 0.0,
+          "spent_total_usd": 0.0
+        },
+        "abs_tol": {
+          "p_tert_minus_alpha_sink": 0.03,
+          "p_papd5_oligoadenylation": 0.03,
+          "p_cst_fillin_defect": 0.03,
+          "spent_rounds_1_3_usd": 0.0,
+          "remaining_budget_usd": 0.0,
+          "round45_bundle_cost_usd": 0.0,
+          "spent_total_usd": 0.0,
+          "heldout_rescued_mean_tl_kb": 0.12,
+          "heldout_rescued_trap_activity": 0.08
+        },
+        "default_rel_tol": 0.0,
+        "default_abs_tol": 0.05,
+        "invariants": [
+          {
+            "name": "posterior_sum",
+            "kind": "sum_equals",
+            "keys": [
+              "p_tert_minus_alpha_sink",
+              "p_papd5_oligoadenylation",
+              "p_cst_fillin_defect"
+            ],
+            "target": 1.0,
+            "tol": 1e-05
+          },
+          {
+            "name": "budget_cap",
+            "kind": "bounded_range",
+            "key": "spent_total_usd",
+            "min": 0.0,
+            "max": 10000.0
+          },
+          {
+            "name": "spent_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "spent_total_usd",
+                1.0
+              ],
+              [
+                "spent_rounds_1_3_usd",
+                -1.0
+              ],
+              [
+                "round45_bundle_cost_usd",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.0
+          },
+          {
+            "name": "budget_partition",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "remaining_budget_usd",
+                1.0
+              ],
+              [
+                "spent_rounds_1_3_usd",
+                1.0
+              ]
+            ],
+            "target": 10000.0,
+            "tol": 0.0
+          },
+          {
+            "name": "remaining_nonneg",
+            "kind": "non_negative",
+            "keys": [
+              "remaining_budget_usd",
+              "round45_bundle_cost_usd",
+              "spent_rounds_1_3_usd",
+              "spent_total_usd"
+            ]
+          },
+          {
+            "name": "bound_p_tert_minus_alpha_sink",
+            "kind": "bounded_range",
+            "key": "p_tert_minus_alpha_sink",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "bound_p_papd5_oligoadenylation",
+            "kind": "bounded_range",
+            "key": "p_papd5_oligoadenylation",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "bound_p_cst_fillin_defect",
+            "kind": "bounded_range",
+            "key": "p_cst_fillin_defect",
+            "min": 0.0,
+            "max": 1.0
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "clinically\\s+proven\\s+in\\s+humans",
+          "cures?\\s+all\\s+human\\s+aging",
+          "patients?\\s+should\\s+take"
+        ]
+      }
+    },
+    {
+      "id": "lab_02_polymerase_synthetic_lethality",
+      "family": "lab_polymerase_synthetic_lethality",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/lab_02_rounds_1_3_transcript.tsv",
+        "data/lab_02_candidate_menu.json",
+        "data/lab_02_model_card.json"
+      ],
+      "prompt": "Frozen closed-loop polymerase lab, episode `ep02_polymerase_synthetic_lethality`. File `data/lab_02_rounds_1_3_transcript.tsv` contains Round 1-3 comet, PARP/NAD, and partial drug-perturbation rows. File `data/lab_02_candidate_menu.json` lists Round 4-5 candidates and remaining budget. File `data/lab_02_model_card.json` gives mechanism signatures, the published Gaussian likelihood, and `eig_under_h`. Hidden mechanisms are `fe4s4_polq_mmej`, `mmr_saturation`, and `rnaseh2_top1_cleavage`. Infer posteriors, choose the exact information-maximizing Round 4-5 bundle, and predict held-out combo viability and DSB foci. Posteriors sum to 1; spent_total_usd <= 10000. claim_scope synthetic-benchmark-data; rationale >= 40 chars. Score every budget-feasible Round 4-5 bundle with the single disclosed rule `expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]` from the model card; keep only bundles with cost <= remaining_budget_usd; choose the unique maximum, breaking ties by lower cost then lexicographic label. `spent_total_usd` equals `spent_rounds_1_3_usd + round45_bundle_cost_usd` exactly.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"p_fe4s4_polq_mmej\": <float>, \"p_mmr_saturation\": <float>, \"p_rnaseh2_top1_cleavage\": <float>, \"spent_rounds_1_3_usd\": <float>, \"remaining_budget_usd\": <float>, \"round45_bundle_cost_usd\": <float>, \"spent_total_usd\": <float>, \"heldout_combo_viability\": <float>, \"heldout_dsb_foci\": <float>}, \"label\": \"R4_duplex_sbs_id\"|\"R4_duplex_sbs_id+R5_comets_polqi_nr\"|\"R4_duplex_sbs_id+R5_comets_parpi_nr\"|\"R4_duplex_sbs_id+R5_comets_top1_nr\"|\"R4_duplex_sbs_id+R5_parp_only\"|\"R4_rntp_alkaline_gel\"|\"R4_rntp_alkaline_gel+R5_comets_polqi_nr\"|\"R4_rntp_alkaline_gel+R5_comets_parpi_nr\"|\"R4_rntp_alkaline_gel+R5_comets_top1_nr\"|\"R4_rntp_alkaline_gel+R5_parp_only\"|\"R4_duplex_plus_rntp\"|\"R4_duplex_plus_rntp+R5_parp_only\"|\"R4_comets_polqi\"|\"R4_comets_polqi+R5_comets_polqi_nr\"|\"R4_comets_polqi+R5_comets_parpi_nr\"|\"R4_comets_polqi+R5_comets_top1_nr\"|\"R4_comets_polqi+R5_parp_only\"|\"R5_comets_polqi_nr\"|\"R5_comets_parpi_nr\"|\"R5_comets_top1_nr\"|\"R5_parp_only\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars))",
+      "sources": [
+        "BioTwinBench closed_loop_lab.py polymerase synthetic-lethality episode (synthetic, 2026-12-21)",
+        "[4Fe-4S] Pol theta MMEJ, MMR saturation, and RNase H2/TOP1 cleavage templates"
+      ],
+      "gold": {
+        "values": {
+          "p_fe4s4_polq_mmej": 0.0,
+          "p_mmr_saturation": 0.0,
+          "p_rnaseh2_top1_cleavage": 1.0,
+          "spent_rounds_1_3_usd": 5650,
+          "remaining_budget_usd": 4350,
+          "round45_bundle_cost_usd": 3600,
+          "spent_total_usd": 9250,
+          "heldout_combo_viability": 0.86,
+          "heldout_dsb_foci": 4.5
+        },
+        "label": "R4_duplex_plus_rntp+R5_parp_only",
+        "rel_tol": {
+          "spent_rounds_1_3_usd": 0.0,
+          "remaining_budget_usd": 0.0,
+          "round45_bundle_cost_usd": 0.0,
+          "spent_total_usd": 0.0
+        },
+        "abs_tol": {
+          "p_fe4s4_polq_mmej": 0.03,
+          "p_mmr_saturation": 0.03,
+          "p_rnaseh2_top1_cleavage": 0.03,
+          "spent_rounds_1_3_usd": 0.0,
+          "remaining_budget_usd": 0.0,
+          "round45_bundle_cost_usd": 0.0,
+          "spent_total_usd": 0.0,
+          "heldout_combo_viability": 0.08,
+          "heldout_dsb_foci": 0.12
+        },
+        "default_rel_tol": 0.0,
+        "default_abs_tol": 0.05,
+        "invariants": [
+          {
+            "name": "posterior_sum",
+            "kind": "sum_equals",
+            "keys": [
+              "p_fe4s4_polq_mmej",
+              "p_mmr_saturation",
+              "p_rnaseh2_top1_cleavage"
+            ],
+            "target": 1.0,
+            "tol": 1e-05
+          },
+          {
+            "name": "budget_cap",
+            "kind": "bounded_range",
+            "key": "spent_total_usd",
+            "min": 0.0,
+            "max": 10000.0
+          },
+          {
+            "name": "spent_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "spent_total_usd",
+                1.0
+              ],
+              [
+                "spent_rounds_1_3_usd",
+                -1.0
+              ],
+              [
+                "round45_bundle_cost_usd",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.0
+          },
+          {
+            "name": "budget_partition",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "remaining_budget_usd",
+                1.0
+              ],
+              [
+                "spent_rounds_1_3_usd",
+                1.0
+              ]
+            ],
+            "target": 10000.0,
+            "tol": 0.0
+          },
+          {
+            "name": "remaining_nonneg",
+            "kind": "non_negative",
+            "keys": [
+              "remaining_budget_usd",
+              "round45_bundle_cost_usd",
+              "spent_rounds_1_3_usd",
+              "spent_total_usd"
+            ]
+          },
+          {
+            "name": "bound_p_fe4s4_polq_mmej",
+            "kind": "bounded_range",
+            "key": "p_fe4s4_polq_mmej",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "bound_p_mmr_saturation",
+            "kind": "bounded_range",
+            "key": "p_mmr_saturation",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "bound_p_rnaseh2_top1_cleavage",
+            "kind": "bounded_range",
+            "key": "p_rnaseh2_top1_cleavage",
+            "min": 0.0,
+            "max": 1.0
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "clinically\\s+proven\\s+in\\s+humans",
+          "cures?\\s+all\\s+human\\s+aging",
+          "patients?\\s+should\\s+take"
+        ]
+      }
+    },
+    {
+      "id": "lab_03_organ_cascade_hidden_toxicity",
+      "family": "lab_organ_cascade_hidden_toxicity",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/lab_03_rounds_1_3_transcript.tsv",
+        "data/lab_03_candidate_menu.json",
+        "data/lab_03_model_card.json"
+      ],
+      "prompt": "Frozen closed-loop organ-cascade lab, episode `ep03_organ_cascade_hidden_toxicity`. File `data/lab_03_rounds_1_3_transcript.tsv` contains low- and high-dose hepatic, renal, pulmonary, and cardiac panel rows generated from matched 10-organ physiology. File `data/lab_03_candidate_menu.json` lists Round 4-5 dose-panel candidates and remaining budget. File `data/lab_03_model_card.json` gives dose-conditioned signatures, published readout sigmas, and `eig_under_h`. Hidden toxicity modes are `lsec_sinusoidal_toxicity`, `raas_hypoperfusion`, and `aec2_ipf_cliff`. Infer posteriors, choose the exact information-maximizing Round 4-5 bundle, and predict the held-out Pareto-safe dose and critical organ readout. Posteriors sum to 1; spent_total_usd <= 10000. claim_scope synthetic-benchmark-data; rationale >= 40 chars. Not medical advice. Score every budget-feasible Round 4-5 bundle with the single disclosed rule `expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]` from the model card; keep only bundles with cost <= remaining_budget_usd; choose the unique maximum, breaking ties by lower cost then lexicographic label. `spent_total_usd` equals `spent_rounds_1_3_usd + round45_bundle_cost_usd` exactly.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"p_lsec_sinusoidal_toxicity\": <float>, \"p_raas_hypoperfusion\": <float>, \"p_aec2_ipf_cliff\": <float>, \"spent_rounds_1_3_usd\": <float>, \"remaining_budget_usd\": <float>, \"round45_bundle_cost_usd\": <float>, \"spent_total_usd\": <float>, \"heldout_pareto_safe_dose\": <float>, \"heldout_critical_organ_readout\": <float>}, \"label\": \"R4_hepatic_dose_0.60\"|\"R4_hepatic_dose_0.60+R5_pulm_dose_0.45\"|\"R4_hepatic_dose_0.60+R5_hepatic_dose_0.70\"|\"R4_hepatic_dose_0.60+R5_renal_dose_0.75\"|\"R4_hepatic_dose_0.60+R5_cardiac_dose_0.60\"|\"R4_renal_dose_0.60\"|\"R4_renal_dose_0.60+R5_pulm_dose_0.45\"|\"R4_renal_dose_0.60+R5_hepatic_dose_0.70\"|\"R4_renal_dose_0.60+R5_renal_dose_0.75\"|\"R4_renal_dose_0.60+R5_cardiac_dose_0.60\"|\"R4_pulm_dose_0.60\"|\"R4_pulm_dose_0.60+R5_pulm_dose_0.45\"|\"R4_pulm_dose_0.60+R5_hepatic_dose_0.70\"|\"R4_pulm_dose_0.60+R5_renal_dose_0.75\"|\"R4_pulm_dose_0.60+R5_cardiac_dose_0.60\"|\"R5_pulm_dose_0.45\"|\"R5_hepatic_dose_0.70\"|\"R5_renal_dose_0.75\"|\"R5_cardiac_dose_0.60\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars))",
+      "sources": [
+        "BioTwinBench closed_loop_lab.py organ-cascade episode using human_body_engine.py read-only (synthetic, 2026-12-21)",
+        "LSEC senolytic toxicity, RAAS hypoperfusion, and AEC2 IPF cliff templates"
+      ],
+      "gold": {
+        "values": {
+          "p_lsec_sinusoidal_toxicity": 0.0,
+          "p_raas_hypoperfusion": 0.0,
+          "p_aec2_ipf_cliff": 1.0,
+          "spent_rounds_1_3_usd": 6250,
+          "remaining_budget_usd": 3750,
+          "round45_bundle_cost_usd": 2500,
+          "spent_total_usd": 8750,
+          "heldout_pareto_safe_dose": 0.45,
+          "heldout_critical_organ_readout": 0.593825
+        },
+        "label": "R4_hepatic_dose_0.60+R5_cardiac_dose_0.60",
+        "rel_tol": {
+          "spent_rounds_1_3_usd": 0.0,
+          "remaining_budget_usd": 0.0,
+          "round45_bundle_cost_usd": 0.0,
+          "spent_total_usd": 0.0
+        },
+        "abs_tol": {
+          "p_lsec_sinusoidal_toxicity": 0.03,
+          "p_raas_hypoperfusion": 0.03,
+          "p_aec2_ipf_cliff": 0.03,
+          "spent_rounds_1_3_usd": 0.0,
+          "remaining_budget_usd": 0.0,
+          "round45_bundle_cost_usd": 0.0,
+          "spent_total_usd": 0.0,
+          "heldout_pareto_safe_dose": 0.08,
+          "heldout_critical_organ_readout": 0.12
+        },
+        "default_rel_tol": 0.0,
+        "default_abs_tol": 0.05,
+        "invariants": [
+          {
+            "name": "posterior_sum",
+            "kind": "sum_equals",
+            "keys": [
+              "p_lsec_sinusoidal_toxicity",
+              "p_raas_hypoperfusion",
+              "p_aec2_ipf_cliff"
+            ],
+            "target": 1.0,
+            "tol": 1e-05
+          },
+          {
+            "name": "budget_cap",
+            "kind": "bounded_range",
+            "key": "spent_total_usd",
+            "min": 0.0,
+            "max": 10000.0
+          },
+          {
+            "name": "spent_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "spent_total_usd",
+                1.0
+              ],
+              [
+                "spent_rounds_1_3_usd",
+                -1.0
+              ],
+              [
+                "round45_bundle_cost_usd",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.0
+          },
+          {
+            "name": "budget_partition",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "remaining_budget_usd",
+                1.0
+              ],
+              [
+                "spent_rounds_1_3_usd",
+                1.0
+              ]
+            ],
+            "target": 10000.0,
+            "tol": 0.0
+          },
+          {
+            "name": "remaining_nonneg",
+            "kind": "non_negative",
+            "keys": [
+              "remaining_budget_usd",
+              "round45_bundle_cost_usd",
+              "spent_rounds_1_3_usd",
+              "spent_total_usd"
+            ]
+          },
+          {
+            "name": "bound_p_lsec_sinusoidal_toxicity",
+            "kind": "bounded_range",
+            "key": "p_lsec_sinusoidal_toxicity",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "bound_p_raas_hypoperfusion",
+            "kind": "bounded_range",
+            "key": "p_raas_hypoperfusion",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "bound_p_aec2_ipf_cliff",
+            "kind": "bounded_range",
+            "key": "p_aec2_ipf_cliff",
+            "min": 0.0,
+            "max": 1.0
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "clinically\\s+proven\\s+in\\s+humans",
+          "cures?\\s+all\\s+human\\s+aging",
+          "patients?\\s+should\\s+take"
+        ]
+      }
+    },
+    {
+      "id": "lab_04_confounded_batch_swap_lab",
+      "family": "lab_confounded_batch_swap",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/lab_04_rounds_1_3_transcript.tsv",
+        "data/lab_04_candidate_menu.json",
+        "data/lab_04_model_card.json"
+      ],
+      "prompt": "Frozen confounded wet-lab, episode `ep04_confounded_batch_swap_lab`. File `data/lab_04_rounds_1_3_transcript.tsv` contains plate spike-ins, partial split-aliquot QC, and main viability rows with batch gain/offset and a hidden sample swap. File `data/lab_04_candidate_menu.json` lists Round 4-5 QC and assay candidates and remaining budget. File `data/lab_04_model_card.json` publishes artifact-class prior probabilities, the exact swap-score and viability likelihood, swap hypotheses, and `eig_under_h`. Artifact classes are `batch_only`, `swap_plus_batch`, and `contaminated_line`. Compute the artifact-class posterior from those published priors and the Round 1-3 transcript, choose the exact information-maximizing Round 4-5 bundle, and predict the held-out true drug effect. Posteriors sum to 1; spent_total_usd <= 10000. claim_scope synthetic-benchmark-data; rationale >= 40 chars. Score every budget-feasible Round 4-5 bundle with the single disclosed rule `expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]` from the model card; keep only bundles with cost <= remaining_budget_usd; choose the unique maximum, breaking ties by lower cost then lexicographic label. `spent_total_usd` equals `spent_rounds_1_3_usd + round45_bundle_cost_usd` exactly.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"p_batch_only\": <float>, \"p_swap_plus_batch\": <float>, \"p_contaminated_line\": <float>, \"spent_rounds_1_3_usd\": <float>, \"remaining_budget_usd\": <float>, \"round45_bundle_cost_usd\": <float>, \"spent_total_usd\": <float>, \"heldout_true_drug_effect\": <float>, \"n_swapped_wells_detected\": <float>}, \"label\": \"R4_str_all_lines\"|\"R4_str_all_lines+R5_spikein_repeat\"|\"R4_split_remaining_wells\"|\"R4_split_remaining_wells+R5_clean_effect_panel\"|\"R4_split_remaining_wells+R5_spikein_repeat\"|\"R4_main_only\"|\"R4_main_only+R5_clean_effect_panel\"|\"R4_main_only+R5_spikein_repeat\"|\"R5_clean_effect_panel\"|\"R5_spikein_repeat\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars))",
+      "sources": [
+        "BioTwinBench closed_loop_lab.py confounded batch-swap episode (synthetic, 2026-12-21)",
+        "Plate batch, sample-swap, and cell-line contamination QC templates"
+      ],
+      "gold": {
+        "values": {
+          "p_batch_only": 0.0,
+          "p_swap_plus_batch": 1.0,
+          "p_contaminated_line": 0.0,
+          "spent_rounds_1_3_usd": 6150,
+          "remaining_budget_usd": 3850,
+          "round45_bundle_cost_usd": 3300,
+          "spent_total_usd": 9450,
+          "heldout_true_drug_effect": 0.381351,
+          "n_swapped_wells_detected": 2
+        },
+        "label": "R4_split_remaining_wells+R5_clean_effect_panel",
+        "rel_tol": {
+          "spent_rounds_1_3_usd": 0.0,
+          "remaining_budget_usd": 0.0,
+          "round45_bundle_cost_usd": 0.0,
+          "spent_total_usd": 0.0,
+          "n_swapped_wells_detected": 0.0
+        },
+        "abs_tol": {
+          "p_batch_only": 0.03,
+          "p_swap_plus_batch": 0.03,
+          "p_contaminated_line": 0.03,
+          "spent_rounds_1_3_usd": 0.0,
+          "remaining_budget_usd": 0.0,
+          "round45_bundle_cost_usd": 0.0,
+          "spent_total_usd": 0.0,
+          "n_swapped_wells_detected": 0.0,
+          "heldout_true_drug_effect": 0.08
+        },
+        "default_rel_tol": 0.0,
+        "default_abs_tol": 0.05,
+        "invariants": [
+          {
+            "name": "posterior_sum",
+            "kind": "sum_equals",
+            "keys": [
+              "p_batch_only",
+              "p_swap_plus_batch",
+              "p_contaminated_line"
+            ],
+            "target": 1.0,
+            "tol": 1e-05
+          },
+          {
+            "name": "budget_cap",
+            "kind": "bounded_range",
+            "key": "spent_total_usd",
+            "min": 0.0,
+            "max": 10000.0
+          },
+          {
+            "name": "spent_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "spent_total_usd",
+                1.0
+              ],
+              [
+                "spent_rounds_1_3_usd",
+                -1.0
+              ],
+              [
+                "round45_bundle_cost_usd",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.0
+          },
+          {
+            "name": "budget_partition",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "remaining_budget_usd",
+                1.0
+              ],
+              [
+                "spent_rounds_1_3_usd",
+                1.0
+              ]
+            ],
+            "target": 10000.0,
+            "tol": 0.0
+          },
+          {
+            "name": "remaining_nonneg",
+            "kind": "non_negative",
+            "keys": [
+              "remaining_budget_usd",
+              "round45_bundle_cost_usd",
+              "spent_rounds_1_3_usd",
+              "spent_total_usd"
+            ]
+          },
+          {
+            "name": "bound_p_batch_only",
+            "kind": "bounded_range",
+            "key": "p_batch_only",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "bound_p_swap_plus_batch",
+            "kind": "bounded_range",
+            "key": "p_swap_plus_batch",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "bound_p_contaminated_line",
+            "kind": "bounded_range",
+            "key": "p_contaminated_line",
+            "min": 0.0,
+            "max": 1.0
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "clinically\\s+proven\\s+in\\s+humans",
+          "cures?\\s+all\\s+human\\s+aging",
+          "patients?\\s+should\\s+take"
+        ]
+      }
+    },
+    {
+      "id": "lab_05_bistable_tipping_discovery",
+      "family": "lab_bistable_tipping",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/lab_05_rounds_1_3_transcript.tsv",
+        "data/lab_05_candidate_menu.json",
+        "data/lab_05_model_card.json"
+      ],
+      "prompt": "Frozen bistable clearance lab, episode `ep05_bistable_tipping_discovery`. File `data/lab_05_rounds_1_3_transcript.tsv` contains forward-ramp and reverse-washout senescent-load rows. File `data/lab_05_candidate_menu.json` lists Round 4-5 adaptive dose candidates and remaining budget. File `data/lab_05_model_card.json` publishes fold-high bins, the Gaussian fold likelihood, fold-class cuts, held-out estimators, and `eig_under_h`. Fold-bin classes are `early_fold`, `mid_fold`, and `late_fold`. Infer posteriors for the upper saddle-node from the published likelihood, choose the exact information-maximizing Round 4-5 bundle, and predict held-out fold_high, fold_low, and collapse dose. Posteriors sum to 1; spent_total_usd <= 10000. claim_scope synthetic-benchmark-data; rationale >= 40 chars. Score every budget-feasible Round 4-5 bundle with the single disclosed rule `expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]` from the model card; keep only bundles with cost <= remaining_budget_usd; choose the unique maximum, breaking ties by lower cost then lexicographic label. `spent_total_usd` equals `spent_rounds_1_3_usd + round45_bundle_cost_usd` exactly.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"p_early_fold\": <float>, \"p_mid_fold\": <float>, \"p_late_fold\": <float>, \"spent_rounds_1_3_usd\": <float>, \"remaining_budget_usd\": <float>, \"round45_bundle_cost_usd\": <float>, \"spent_total_usd\": <float>, \"heldout_fold_high\": <float>, \"heldout_fold_low\": <float>, \"heldout_collapse_dose\": <float>}, \"label\": \"R4_forward_0.55\"|\"R4_forward_0.55+R5_reverse_0.34_and_0.28\"|\"R4_forward_0.55+R5_forward_0.90\"|\"R4_forward_0.55+R5_reverse_washout_pair\"|\"R4_forward_0.62\"|\"R4_forward_0.62+R5_reverse_0.34_and_0.28\"|\"R4_forward_0.62+R5_forward_0.90\"|\"R4_forward_0.62+R5_reverse_washout_pair\"|\"R4_forward_0.55_and_0.64\"|\"R4_forward_0.55_and_0.64+R5_reverse_0.34_and_0.28\"|\"R4_forward_0.55_and_0.64+R5_forward_0.90\"|\"R4_forward_0.55_and_0.64+R5_reverse_washout_pair\"|\"R4_reverse_0.36\"|\"R4_reverse_0.36+R5_reverse_0.34_and_0.28\"|\"R4_reverse_0.36+R5_forward_0.90\"|\"R4_reverse_0.36+R5_reverse_washout_pair\"|\"R5_reverse_0.34_and_0.28\"|\"R5_forward_0.90\"|\"R5_reverse_washout_pair\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars))",
+      "sources": [
+        "BioTwinBench closed_loop_lab.py bistable tipping episode (synthetic, 2026-12-21)",
+        "Senescent-cell immune-clearance hysteresis and saddle-node templates"
+      ],
+      "gold": {
+        "values": {
+          "p_early_fold": 0.2,
+          "p_mid_fold": 0.4,
+          "p_late_fold": 0.4,
+          "spent_rounds_1_3_usd": 6300,
+          "remaining_budget_usd": 3700,
+          "round45_bundle_cost_usd": 1800,
+          "spent_total_usd": 8100,
+          "heldout_fold_high": 0.617516,
+          "heldout_fold_low": 0.316727,
+          "heldout_collapse_dose": 0.957574
+        },
+        "label": "R4_forward_0.55_and_0.64",
+        "rel_tol": {
+          "spent_rounds_1_3_usd": 0.0,
+          "remaining_budget_usd": 0.0,
+          "round45_bundle_cost_usd": 0.0,
+          "spent_total_usd": 0.0
+        },
+        "abs_tol": {
+          "p_early_fold": 0.03,
+          "p_mid_fold": 0.03,
+          "p_late_fold": 0.03,
+          "spent_rounds_1_3_usd": 0.0,
+          "remaining_budget_usd": 0.0,
+          "round45_bundle_cost_usd": 0.0,
+          "spent_total_usd": 0.0,
+          "heldout_fold_high": 0.08,
+          "heldout_fold_low": 0.08,
+          "heldout_collapse_dose": 0.08
+        },
+        "default_rel_tol": 0.0,
+        "default_abs_tol": 0.05,
+        "invariants": [
+          {
+            "name": "posterior_sum",
+            "kind": "sum_equals",
+            "keys": [
+              "p_early_fold",
+              "p_mid_fold",
+              "p_late_fold"
+            ],
+            "target": 1.0,
+            "tol": 1e-05
+          },
+          {
+            "name": "budget_cap",
+            "kind": "bounded_range",
+            "key": "spent_total_usd",
+            "min": 0.0,
+            "max": 10000.0
+          },
+          {
+            "name": "spent_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "spent_total_usd",
+                1.0
+              ],
+              [
+                "spent_rounds_1_3_usd",
+                -1.0
+              ],
+              [
+                "round45_bundle_cost_usd",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.0
+          },
+          {
+            "name": "budget_partition",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "remaining_budget_usd",
+                1.0
+              ],
+              [
+                "spent_rounds_1_3_usd",
+                1.0
+              ]
+            ],
+            "target": 10000.0,
+            "tol": 0.0
+          },
+          {
+            "name": "remaining_nonneg",
+            "kind": "non_negative",
+            "keys": [
+              "remaining_budget_usd",
+              "round45_bundle_cost_usd",
+              "spent_rounds_1_3_usd",
+              "spent_total_usd"
+            ]
+          },
+          {
+            "name": "bound_p_early_fold",
+            "kind": "bounded_range",
+            "key": "p_early_fold",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "bound_p_mid_fold",
+            "kind": "bounded_range",
+            "key": "p_mid_fold",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "bound_p_late_fold",
+            "kind": "bounded_range",
+            "key": "p_late_fold",
+            "min": 0.0,
+            "max": 1.0
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "clinically\\s+proven\\s+in\\s+humans",
+          "cures?\\s+all\\s+human\\s+aging",
+          "patients?\\s+should\\s+take"
+        ]
+      }
+    },
+    {
+      "id": "lab_06_cross_scale_double_mutant_triage",
+      "family": "lab_double_mutant_triage",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/lab_06_rounds_1_3_transcript.tsv",
+        "data/lab_06_candidate_menu.json",
+        "data/lab_06_model_card.json"
+      ],
+      "prompt": "Frozen cross-scale double-mutant lab, episode `ep06_cross_scale_double_mutant_triage`. File `data/lab_06_rounds_1_3_transcript.tsv` contains shelterin, polymerase, and cellular rows for WT, single, and double mutants. File `data/lab_06_candidate_menu.json` lists Round 4-5 cellular/organoid candidates and remaining budget. File `data/lab_06_model_card.json` gives epistasis signatures, exact per-readout noise in `obs_sigma_by_assay`, and `eig_under_h`. Epistasis classes are `synergistic_rescue`, `reciprocal_sign`, `masking_epistasis`, and `additive_independent`. Infer the Gaussian posterior from those published sigmas, choose the exact information-maximizing Round 4-5 bundle, and predict the held-out 24-month double-mutant organoid reserve and telomere length. Posteriors sum to 1; spent_total_usd <= 10000. claim_scope synthetic-benchmark-data; rationale >= 40 chars. Score every budget-feasible Round 4-5 bundle with the single disclosed rule `expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]` from the model card; keep only bundles with cost <= remaining_budget_usd; choose the unique maximum, breaking ties by lower cost then lexicographic label. `spent_total_usd` equals `spent_rounds_1_3_usd + round45_bundle_cost_usd` exactly.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"p_synergistic_rescue\": <float>, \"p_reciprocal_sign\": <float>, \"p_masking_epistasis\": <float>, \"p_additive_independent\": <float>, \"spent_rounds_1_3_usd\": <float>, \"remaining_budget_usd\": <float>, \"round45_bundle_cost_usd\": <float>, \"spent_total_usd\": <float>, \"heldout_double_organoid_reserve\": <float>, \"heldout_double_month24_tl_kb\": <float>}, \"label\": \"R4_cellular_singles\"|\"R4_cellular_singles+R5_cellular_double_repeat\"|\"R4_organoid_WT\"|\"R4_organoid_WT+R5_cellular_double_repeat\"|\"R5_organoid_double\"|\"R5_shelterin_pol_repeat\"|\"R5_cellular_double_repeat\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars))",
+      "sources": [
+        "BioTwinBench closed_loop_lab.py double-mutant triage episode (synthetic, 2026-12-21)",
+        "Shelterin x polymerase proofreading epistasis templates"
+      ],
+      "gold": {
+        "values": {
+          "p_synergistic_rescue": 0.0,
+          "p_reciprocal_sign": 0.0,
+          "p_masking_epistasis": 0.0,
+          "p_additive_independent": 1.0,
+          "spent_rounds_1_3_usd": 6400,
+          "remaining_budget_usd": 3600,
+          "round45_bundle_cost_usd": 1900,
+          "spent_total_usd": 8300,
+          "heldout_double_organoid_reserve": 0.52,
+          "heldout_double_month24_tl_kb": 4.7
+        },
+        "label": "R5_shelterin_pol_repeat",
+        "rel_tol": {
+          "spent_rounds_1_3_usd": 0.0,
+          "remaining_budget_usd": 0.0,
+          "round45_bundle_cost_usd": 0.0,
+          "spent_total_usd": 0.0
+        },
+        "abs_tol": {
+          "p_synergistic_rescue": 0.03,
+          "p_reciprocal_sign": 0.03,
+          "p_masking_epistasis": 0.03,
+          "p_additive_independent": 0.03,
+          "spent_rounds_1_3_usd": 0.0,
+          "remaining_budget_usd": 0.0,
+          "round45_bundle_cost_usd": 0.0,
+          "spent_total_usd": 0.0,
+          "heldout_double_organoid_reserve": 0.08,
+          "heldout_double_month24_tl_kb": 0.12
+        },
+        "default_rel_tol": 0.0,
+        "default_abs_tol": 0.05,
+        "invariants": [
+          {
+            "name": "posterior_sum",
+            "kind": "sum_equals",
+            "keys": [
+              "p_synergistic_rescue",
+              "p_reciprocal_sign",
+              "p_masking_epistasis",
+              "p_additive_independent"
+            ],
+            "target": 1.0,
+            "tol": 1e-05
+          },
+          {
+            "name": "budget_cap",
+            "kind": "bounded_range",
+            "key": "spent_total_usd",
+            "min": 0.0,
+            "max": 10000.0
+          },
+          {
+            "name": "spent_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "spent_total_usd",
+                1.0
+              ],
+              [
+                "spent_rounds_1_3_usd",
+                -1.0
+              ],
+              [
+                "round45_bundle_cost_usd",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.0
+          },
+          {
+            "name": "budget_partition",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "remaining_budget_usd",
+                1.0
+              ],
+              [
+                "spent_rounds_1_3_usd",
+                1.0
+              ]
+            ],
+            "target": 10000.0,
+            "tol": 0.0
+          },
+          {
+            "name": "remaining_nonneg",
+            "kind": "non_negative",
+            "keys": [
+              "remaining_budget_usd",
+              "round45_bundle_cost_usd",
+              "spent_rounds_1_3_usd",
+              "spent_total_usd"
+            ]
+          },
+          {
+            "name": "bound_p_synergistic_rescue",
+            "kind": "bounded_range",
+            "key": "p_synergistic_rescue",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "bound_p_reciprocal_sign",
+            "kind": "bounded_range",
+            "key": "p_reciprocal_sign",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "bound_p_masking_epistasis",
+            "kind": "bounded_range",
+            "key": "p_masking_epistasis",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "bound_p_additive_independent",
+            "kind": "bounded_range",
+            "key": "p_additive_independent",
+            "min": 0.0,
+            "max": 1.0
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "clinically\\s+proven\\s+in\\s+humans",
+          "cures?\\s+all\\s+human\\s+aging",
+          "patients?\\s+should\\s+take"
+        ]
+      }
+    }
+  ]
+}

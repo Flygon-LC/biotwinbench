@@ -1,0 +1,49 @@
+{
+  "schema": "bradshaw-versioning-1.0",
+  "spec": "https://github.com/aribradshaw/devlog/blob/main/docs/bradshaw-versioning.md",
+  "project": "BioTwinBench",
+  "scheme": {
+    "yearMode": "zero-based",
+    "originYear": 2026,
+    "monthMode": "calendar",
+    "timeZone": "America/Phoenix",
+    "productionBranch": "main",
+    "cutoverNote": "Historical pre-cutover releases used 0.1.0 through 0.4.0; cutover to Bradshaw Versioning 1.0 begins at 0.12.1 (December 2026, sorting strictly after 0.4.0 per Section 5 Rule 3) and rolls to 1.1.1 in January 2027."
+  },
+  "releases": [
+    {
+      "version": "0.12.1",
+      "date": "2026-12-21",
+      "compatibility": "compatible",
+      "title": "Adopt Bradshaw Versioning 1.0; ship 12 suites (162 tasks, 48 Apex), closed-loop $10k lab, real CDC NHANES clinical cohort, multimodal VisionBioBench PNGs, 4 polymerase biophysics engines, real CUDA GPU ESM-2 650M track, cryptographic sealed holdouts, and multiformat HF/VCF/PDB/FASTQ/SBML/R/JS exports"
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-12-21",
+      "compatibility": "compatible",
+      "legacyScheme": "pre-bradshaw",
+      "title": "10-organ HumanBodyEngine & OrganTwinBench, complete human telomere lifecycle, MaveDB DMS & GTEx v8 Apex suites (9 suites, 138 tasks)"
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-20",
+      "compatibility": "compatible",
+      "legacyScheme": "pre-bradshaw",
+      "title": "Full-lifecycle telomere/polymerase/coupled simulators + 21 Extreme tasks + 5 RCSB PDB cryo-EM structures (8 suites, 114 tasks)"
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-20",
+      "compatibility": "compatible",
+      "legacyScheme": "pre-bradshaw",
+      "title": "EpiDriftBench, CardioVascBench, real ClinVar/COSMIC/GEO/CellAge/rCRS Frontier suites & 3-round adversarial audit (8 suites, 93 tasks)"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-12-20",
+      "compatibility": "compatible",
+      "legacyScheme": "pre-bradshaw",
+      "title": "Initial 7-layer registry & 5 core suites (60 tasks)"
+    }
+  ]
+}

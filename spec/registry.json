@@ -1,6 +1,7 @@
 {
   "umbrella_name": "BioTwinBench",
-  "version": "0.4.0",
+  "version": "0.12.1",
+  "versioning_scheme": "Bradshaw Versioning 1.0 (zero-based year, origin 2026, calendar month 1-12, America/Phoenix)",
   "as_of": "2026-12-21",
   "description": "Machine-readable 7-layer whole-human computational biology benchmark registry. Wrapped external suites are referenced, not rebuilt. Open Aging Bench (github.com/Flygon-LC/open-aging-bench) is the real-data track: its tasks score methods on measured data they never saw, at layers L1-L3.",
   "layers": [
@@ -103,7 +104,7 @@
       "id": "polfidelitybench",
       "name": "PolFidelityBench",
       "layer": "L0_molecular_machinery",
-      "status": "implemented_v0.4",
+      "status": "implemented",
       "domain": "polymerase_fidelity",
       "organ_system": null,
       "interface_outputs": [
@@ -130,7 +131,7 @@
         "RCSB PDB 6TNY (Pol delta), 9B8T (Pol epsilon), 4ZTZ (Pol gamma), 2O8B (MSH2-MSH6 MutSalpha)",
         "GTEx v8 54-tissue polymerase/repair atlas",
         "AnAge 122 mammalian species",
-        "full-lifecycle 7-state Markov polymerase & stochastic crypt clonal-sweep engine",
+        "full-lifecycle 7-state Markov polymerase, stochastic crypt clonal-sweep & chemical error biophysics (tautomerism, rNTP/RNaseH2/TOP1 ID4, Streisinger slippage, Pol alpha nucleosome scars)",
         "SMaHT",
         "SomaMutDB"
       ],
@@ -1354,6 +1355,137 @@
         "epistemic_scope_audit"
       ],
       "anti_duplication_notes": "Constructed specifically after BioTwinBench Core v0.1 blind red-teaming showed 96-100% saturation by agentic frontier models on explicit-formula tasks."
+    },
+    {
+      "id": "lab_discovery",
+      "name": "LabDiscoveryBench (Closed-Loop $10k Lab)",
+      "layer": "L5_cross_organ_coupling",
+      "status": "implemented",
+      "domain": "closed_loop_experimental_discovery",
+      "organ_system": null,
+      "interface_inputs": [
+        "noisy_round_observations",
+        "assay_budget_usd",
+        "candidate_perturbations"
+      ],
+      "interface_outputs": [
+        "optimal_experiment_bundle",
+        "mechanism_posterior",
+        "held_out_perturbation_outcome"
+      ],
+      "simulation_engines": [
+        "biotwinbench.simulators.closed_loop_lab",
+        "deterministic_python_checkers"
+      ],
+      "data_sources": [
+        "6 stateful 5-round $10k-budget hidden-mechanism wet-lab episodes + Rounds 1-3 noisy transcripts with batch/swap artifacts"
+      ],
+      "primary_metrics": [
+        "exact_bundle_selection",
+        "posterior_conservation",
+        "budget_feasibility",
+        "numeric_tolerance",
+        "overclaim_rate"
+      ],
+      "upstream_dependencies": [
+        "telobench",
+        "polfidelitybench",
+        "wholebody_organs"
+      ],
+      "downstream_targets": [
+        "conservation_audit",
+        "epistemic_scope_audit"
+      ],
+      "anti_duplication_notes": "Tests multi-round adaptive experimental design under fixed wet-lab budgets, batch/swap QC noise, and Bayesian posterior updating."
+    },
+    {
+      "id": "clinical_longitudinal",
+      "name": "ClinicalTwinBench (NHANES + Cross-Modal + QC)",
+      "layer": "L5_cross_organ_coupling",
+      "status": "implemented",
+      "domain": "longitudinal_clinical_and_cross_modal_cascades",
+      "organ_system": "all_ten_organs",
+      "interface_inputs": [
+        "multiorgan_clinical_labs",
+        "rotated_3d_atomic_coordinates",
+        "tissue_expression_profiles",
+        "raw_physiological_waveforms"
+      ],
+      "interface_outputs": [
+        "age_matched_mortality_risk",
+        "competing_risk_cif",
+        "cleaned_qc_estimates",
+        "first_failing_organ"
+      ],
+      "simulation_engines": [
+        "biotwinbench.simulators.human_body_engine",
+        "aalen_johansen_and_ipcw_estimators",
+        "deterministic_python_checkers"
+      ],
+      "data_sources": [
+        "CDC NHANES 2011-2012 & 2015-2016 public clinical labs + NCHS 2019 Linked Mortality Files",
+        "GTEx v8 liver/kidney/organ expression + injected sample-swap/sex-mismatch QC traps",
+        "RCSB PDB 9B8T/4ZTZ/7BG9/5H65 rotated coordinates coupled to 10-organ cascades",
+        "MNAR longitudinal eGFR dropout & corrupted 200-Hz arterial waveform / Seahorse traces"
+      ],
+      "primary_metrics": [
+        "age_matched_auroc_auprc_brier",
+        "conservation_invariants",
+        "exact_qc_detection",
+        "claim_scope_accuracy"
+      ],
+      "upstream_dependencies": [
+        "telobench",
+        "polfidelitybench",
+        "wholebody_organs",
+        "cardiovascbench"
+      ],
+      "downstream_targets": [
+        "conservation_audit",
+        "epistemic_scope_audit"
+      ],
+      "anti_duplication_notes": "Combines real longitudinal CDC NHANES multi-organ mortality transfer with cross-modal 3D-to-organ cascades and real-world lab QC corruption traps."
+    },
+    {
+      "id": "vision_bio",
+      "name": "VisionBioBench (Multimodal Microscopy & Gels)",
+      "layer": "L6_physics_epistemic_guardrails",
+      "status": "implemented",
+      "domain": "multimodal_visual_biology_readouts",
+      "organ_system": null,
+      "interface_inputs": [
+        "microscopy_and_gel_png_images"
+      ],
+      "interface_outputs": [
+        "visual_feature_counts",
+        "calibrated_gel_kb_and_rnmp",
+        "waveform_and_ocr_conservation"
+      ],
+      "simulation_engines": [
+        "deterministic_numpy_biophysical_renderer",
+        "deterministic_python_checkers"
+      ],
+      "data_sources": [
+        "6 zero-text-leak PNG assays: metaphase T-FISH microscopy, Southern TRF blot, dual SA-beta-gal/gammaH2AX IF, alkaline rNMP gel, LV PV-loop/aortic waveform, Seahorse OCR stress test"
+      ],
+      "primary_metrics": [
+        "visual_count_accuracy",
+        "numeric_tolerance",
+        "conservation_invariants",
+        "claim_scope_accuracy"
+      ],
+      "upstream_dependencies": [
+        "telobench",
+        "polfidelitybench",
+        "senescencebench",
+        "mitobench",
+        "cardiovascbench"
+      ],
+      "downstream_targets": [
+        "conservation_audit",
+        "epistemic_scope_audit"
+      ],
+      "anti_duplication_notes": "Pure pixel-level multimodal biology benchmark requiring direct reading of microscopy, gels, and physiological plots without pre-extracted CSV tables."
     },
     {
       "id": "oab_epigenome",

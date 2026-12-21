@@ -1,14 +1,17 @@
 FROM python:3.12-slim
 
-WORKDIR /workspace/biotwinbench
+LABEL org.opencontainers.image.title="BioTwinBench"
+LABEL org.opencontainers.image.description="Language-agnostic containerized reference grader, simulators, and multiformat exporters for BioTwinBench"
+LABEL org.opencontainers.image.source="https://github.com/Flygon-LC/biotwinbench"
+LABEL org.opencontainers.image.licenses="Apache-2.0"
 
-COPY pyproject.toml LICENSE README.md ./
+WORKDIR /app
+COPY pyproject.toml setup.py README.md LICENSE ./
 COPY biotwinbench ./biotwinbench
 COPY spec ./spec
 COPY benchmarks ./benchmarks
-COPY tests ./tests
 
-RUN pip install --no-cache-dir -e ".[dev]"
+RUN pip install --no-cache-dir .
 
 ENTRYPOINT ["biotwinbench"]
-CMD ["check-all"]
+CMD ["list"]

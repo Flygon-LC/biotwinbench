@@ -1,0 +1,213 @@
+{
+  "suite_id": "clinical_longitudinal",
+  "name": "ClinicalTwinBench",
+  "version": "0.5.0",
+  "verified_as_of": "2026-12-21",
+  "layer": "L5_cross_organ_coupling",
+  "builder": "scripts/build_clinical_longitudinal_v05.py",
+  "simulator": "biotwinbench/simulators/human_body_engine.py",
+  "nhanes_cohort_summaries": {
+    "clin_01_transfer": {
+      "n_train_2011_2012": 600,
+      "n_train_deaths": 240,
+      "n_test_2015_2016": 180,
+      "n_test_deaths": 90,
+      "test_selection_design": "single_precommitted_sha256_draw_two_phase_5organ_trimean_exposure_contrast",
+      "test_privacy_perturbation": "3.5pct_gaussian_analyzer_cv_jitter_plus_2mmhg_bp_and_1yr_within_decade_matched_age_jitter",
+      "test_mean_age_dead": 66.44,
+      "test_mean_age_surv": 66.44
+    },
+    "clin_02_competing_risks": {
+      "n_total": 450,
+      "n_ckd": 104,
+      "cif_cv_72m": 0.086667,
+      "naive_1mkm_cv_72m": 0.09418,
+      "ckd_vs_preserved_cv_cif_ratio_72m": 3.502024
+    },
+    "clin_08_hscrp_audit": {
+      "n_total": 520,
+      "n_deaths_2019": 110,
+      "n_acute_crp_gt10": 55,
+      "clin01_test_seqn_overlap": 0,
+      "log_or_unadj": 0.16169,
+      "log_or_chronic_adj": 0.05256,
+      "attenuation_fraction": 0.67496
+    }
+  },
+  "anti_reidentification_and_disjointness": {
+    "clin_01_test_draw": "Single pre-committed outcome-independent SHA-256 draw from two-phase baseline 5-organ trimean exposure-contrast screen (zero labeled split optimization across candidate draws).",
+    "clin_01_test_privacy_perturbation": "Task-isolated SHA-256 clinical-analyzer analytical perturbation applied to clin01_nhanes_test_2015_2016.tsv: 3.5% multiplicative Gaussian analyzer CV jitter on continuous labs/pulse, +-2.0 mmHg BP jitter, and +-1 yr within-decade matched age_yr jitter preserving exact (age_yr, sex) balance (0/180 exact raw NHANES matches).",
+    "clin_01_clin_08_seqn_overlap": 0,
+    "clin_06_patient_calibration_overlap": 0
+  },
+  "upstream_primary_sources_sha256": [
+    {
+      "path": "data_cache/v05/nhanes_demo_2011_2012.xpt",
+      "sha256": "eaf0525d1952626885af3e935415a1f66ad62c18698080e7354789c125af252d",
+      "bytes": 3753760
+    },
+    {
+      "path": "data_cache/v05/nhanes_biopro_2011_2012.xpt",
+      "sha256": "8c3a0b1bea79ff79c5600ad6a76c4206a7d689479f94ae81da6360058eda5d05",
+      "bytes": 1997040
+    },
+    {
+      "path": "data_cache/v05/nhanes_cbc_2011_2012.xpt",
+      "sha256": "f5fd08c8f7564d73429579620f3dab4aec48cfdb0a908e450c0ea849d80589c0",
+      "bytes": 1508320
+    },
+    {
+      "path": "data_cache/v05/nhanes_ghb_2011_2012.xpt",
+      "sha256": "8ff7cc95461fdfd47d2c9640b944a2bcd45926a3c0e64c98a09a4cef6c0f88d7",
+      "bytes": 105840
+    },
+    {
+      "path": "data_cache/v05/nhanes_bpx_2011_2012.xpt",
+      "sha256": "1dd66110f41465d601cd54f1e3c6010baafb9375f09fbcaa3aef2536876146fd",
+      "bytes": 2021600
+    },
+    {
+      "path": "data_cache/v05/nhanes_lmf_2011_2012.dat",
+      "sha256": "ff98b6c87172643426b1c6d20f76495592bebd618ea18f742d98a44b84456b30",
+      "bytes": 475574
+    },
+    {
+      "path": "data_cache/v05/nhanes_demo_2015_2016.xpt",
+      "sha256": "c9297c6c37ae8f78f29be9568fa2a03cf3b112616a39afee04030fc775a66a0d",
+      "bytes": 3756480
+    },
+    {
+      "path": "data_cache/v05/nhanes_biopro_2015_2016.xpt",
+      "sha256": "1c6dd63f97db81f50891a0327c2b0f90d889c991518fea5ac2113cbf8e1a94ac",
+      "bytes": 2056320
+    },
+    {
+      "path": "data_cache/v05/nhanes_cbc_2015_2016.xpt",
+      "sha256": "d2605788819fb3507d1a002379d69eba1ed6d3edc2b5413a947f2c2481b21278",
+      "bytes": 1543440
+    },
+    {
+      "path": "data_cache/v05/nhanes_ghb_2015_2016.xpt",
+      "sha256": "e4bc626cd12f6057c7806aef4f85874c9bf1407a7480d6621a4af142260addd2",
+      "bytes": 108960
+    },
+    {
+      "path": "data_cache/v05/nhanes_hscrp_2015_2016.xpt",
+      "sha256": "fe171120e6aa16d1d6fe04232c0d7ba54b25f9b3855783d78516437f173aa396",
+      "bytes": 221200
+    },
+    {
+      "path": "data_cache/v05/nhanes_bpx_2015_2016.xpt",
+      "sha256": "45d5c9fa101ccc6da82241bd45c99611595e699665eed2cfed232e9070b52cc1",
+      "bytes": 1607120
+    },
+    {
+      "path": "data_cache/v05/nhanes_lmf_2015_2016.dat",
+      "sha256": "f392baaf9c20a4c75bc9936775ba956e64528fa5ada5102b08f86f64e41e84a0",
+      "bytes": 484288
+    },
+    {
+      "path": "data_cache/v04/GTEx_Analysis_v8_Annotations_SubjectPhenotypesDS.txt",
+      "sha256": "821bdaff39e7a9a1d166919b3c786724c2b79c2861aeb936a2537a0f59b066f7",
+      "bytes": 20271
+    },
+    {
+      "path": "data_cache/v04/GTEx_v8_gene_median_tpm.gct.gz",
+      "sha256": "ee7201ff2f280b0de5657d4b08e9a240362d9757efed7f7bd5dba35a5f8617b8",
+      "bytes": 6952331
+    },
+    {
+      "path": "data_cache/v04/gene_tpm_2017-06-05_v8_liver.gct.gz",
+      "sha256": "ab29258cb8e6e84752dfb2e56d400a7d2865f6f17d80af74a42c31302de46076",
+      "bytes": 19475291
+    },
+    {
+      "path": "data_cache/v04/gene_tpm_2017-06-05_v8_kidney_cortex.gct.gz",
+      "sha256": "e2c9b0fb8fc7272dc96cf0b0c7c2f88a8bfa260feb8ffa556989a5b46059c7ef",
+      "bytes": 8611517
+    },
+    {
+      "path": "data_cache/pdb/9B8T.cif.gz",
+      "sha256": "effc9154f47b141076b661d48da0eccf29c932f17e3a85cdc12567e01a83e5b5",
+      "bytes": 456103
+    },
+    {
+      "path": "data_cache/pdb/4ZTZ.cif.gz",
+      "sha256": "f29bdfa2f1edc583c7d39cc3807afd2f830099d160288b4f81528b8acac5ca4f",
+      "bytes": 401211
+    },
+    {
+      "path": "data_cache/pdb/7BG9.cif.gz",
+      "sha256": "c7fad9f219b71eb7c5bb16ca1815df5244ea2da76e4b2e302d2658d7a8c3f21b",
+      "bytes": 403997
+    },
+    {
+      "path": "data_cache/pdb/5H65.cif.gz",
+      "sha256": "6ea6d3b14a54fb0e2c1837793212b14a916562e768120c838fea89850cefb889",
+      "bytes": 86548
+    }
+  ],
+  "bundled_data_files_sha256": {
+    "clin01_nhanes_test_2015_2016.tsv": {
+      "sha256": "1e753a651e2f47073b9a1fb322f21c3a5456b0a37b29c979e29806b338697d52",
+      "bytes": 18867
+    },
+    "clin01_nhanes_train_2011_2012.tsv": {
+      "sha256": "92c240e15448e026b7ed595eac5c3776f9682d68c41380b6f96b62e03d7532a3",
+      "bytes": 70485
+    },
+    "clin02_nhanes_competing_risks_2011_2012.tsv": {
+      "sha256": "d5b305d8294046166a122056afdab43bed338eda9bff6249c7537f10a2dcdb37",
+      "bytes": 23685
+    },
+    "clin03_gtex_messy_liver_kidney_tpm.tsv": {
+      "sha256": "80b5347a69661660dae3749c43f730664ba3711b4420a59b701879362938acd8",
+      "bytes": 20081
+    },
+    "clin04_longitudinal_egfr_mnar_trial.tsv": {
+      "sha256": "5bea32fc73c0ff1226523d08204dcc7450d2321719be390c1d511c30a6f70713",
+      "bytes": 84133
+    },
+    "clin05_arterial_waveform_200hz.tsv": {
+      "sha256": "0d066ffb515d55a612ba8574accdf77d2afbfd197735e3c24a7cc98635b153c0",
+      "bytes": 80648
+    },
+    "clin05_seahorse_ocr_wells.tsv": {
+      "sha256": "4b4fc25790028eb059e771b4bbd6770955042a9fd0beb6aadf647d46638f19aa",
+      "bytes": 3478
+    },
+    "clin06_blinded_patient_panel.tsv": {
+      "sha256": "b8bdb4d7cdb41b45dfe4cc242bacfddac1f20ab3bcec7a120820e18b385f3f0e",
+      "bytes": 280
+    },
+    "clin06_gtex_organ_repair_tpm.tsv": {
+      "sha256": "07e9bde4f4770e373ead8f3640585d17c5fffc4d1b1a481438f363a2739e7f0d",
+      "bytes": 313
+    },
+    "clin06_kinetic_3d_calibration.tsv": {
+      "sha256": "d6cb5c96a7ab0ebe19c16113ba1e75ba4c49fc2f98e2c6f5a74805c9cb66e965",
+      "bytes": 746
+    },
+    "clin06_rotated_polymerase_3d.tsv": {
+      "sha256": "951247e598ae70b5230918fe51ce54c9288f481da4bcf2bd7f81817544e29c94",
+      "bytes": 517061
+    },
+    "clin07_10organ_calibration_cohort.tsv": {
+      "sha256": "91963fe9d31646030ac12f85dafb202bb2cf4d1453036ad5698add2597b59e9b",
+      "bytes": 19721
+    },
+    "clin07_patient_variants_and_92end.tsv": {
+      "sha256": "bf8dc4a03523de1fa0a06277a9dc8c737b1eae0b5230d759f5af7d2e256bd0fb",
+      "bytes": 152
+    },
+    "clin07_rotated_telomere_3d.tsv": {
+      "sha256": "a296e9cf821e0d1d18aa513f1d7e3df088c66f0bd668cad86c5e147b05362e29",
+      "bytes": 150501
+    },
+    "clin08_nhanes_2015_2016_hscrp_audit.tsv": {
+      "sha256": "e0a487f3feb791f77f417b11566fe1020d28b088ef78edbf191e58765baad436",
+      "bytes": 33993
+    }
+  },
+  "notes": "Integrates primary U.S. CDC/NCHS NHANES 2011-2012 & 2015-2016 clinical laboratory/examination files (DEMO, BIOPRO, CBC, GHB, HSCRP, BPX) linked to 2019 NCHS Public-Use Mortality follow-up (de-identified, strictly participant-disjoint between clin_01 test and clin_08, with clinical-analyzer privacy/anti-reidentification analytical perturbation on clin_01 test records, and ordered by task-salted SHA-256 digests prior to sequential ID assignment), primary GTEx v8 donor liver/kidney_cortex and 54-tissue median expression matrices, properly rotated SO(3) RCSB PDB structures (9B8T, 4ZTZ, 7BG9, 5H65), and closed-loop 10-organ trajectories from human_body_engine.py."
+}

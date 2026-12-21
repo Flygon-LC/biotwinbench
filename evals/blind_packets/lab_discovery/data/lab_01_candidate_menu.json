@@ -1,0 +1,103 @@
+{
+  "task_id": "lab_01_telomere_rescue_epistasis",
+  "episode_id": "ep01_telomere_rescue_epistasis",
+  "budget_usd": 10000,
+  "spent_rounds_1_3_usd": 6000,
+  "remaining_budget_usd": 4000,
+  "rounds_completed": 3,
+  "candidates": [
+    {
+      "id": "R4_rt_qpcr",
+      "round": 4,
+      "cost_usd": 400,
+      "experiments": [
+        {
+          "assay": "rt_qpcr"
+        }
+      ]
+    },
+    {
+      "id": "R4_rt_qpcr_plus_trap_papd5i",
+      "round": 4,
+      "cost_usd": 2000,
+      "experiments": [
+        {
+          "assay": "rt_qpcr"
+        },
+        {
+          "assay": "trap_elongation",
+          "perturbation": "papd5i"
+        }
+      ]
+    },
+    {
+      "id": "R4_rt_qpcr_plus_trap_aso",
+      "round": 4,
+      "cost_usd": 2100,
+      "experiments": [
+        {
+          "assay": "rt_qpcr"
+        },
+        {
+          "assay": "trap_elongation",
+          "perturbation": "aso_minus_alpha"
+        }
+      ]
+    },
+    {
+      "id": "R4_stela_cst",
+      "round": 4,
+      "cost_usd": 2400,
+      "experiments": [
+        {
+          "assay": "stela_92end",
+          "perturbation": "cst_rescue"
+        }
+      ]
+    },
+    {
+      "id": "R5_stela_papd5i",
+      "round": 5,
+      "cost_usd": 2100,
+      "experiments": [
+        {
+          "assay": "stela_92end",
+          "perturbation": "papd5i"
+        }
+      ]
+    },
+    {
+      "id": "R5_stela_aso",
+      "round": 5,
+      "cost_usd": 2200,
+      "experiments": [
+        {
+          "assay": "stela_92end",
+          "perturbation": "aso_minus_alpha"
+        }
+      ]
+    },
+    {
+      "id": "R5_trap_cst",
+      "round": 5,
+      "cost_usd": 1900,
+      "experiments": [
+        {
+          "assay": "trap_elongation",
+          "perturbation": "cst_rescue"
+        }
+      ]
+    },
+    {
+      "id": "R5_overhang_only",
+      "round": 5,
+      "cost_usd": 1100,
+      "experiments": [
+        {
+          "assay": "overhang_blot"
+        }
+      ]
+    }
+  ],
+  "eig_rule": "expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]; consider only bundles with cost_usd <= remaining_budget_usd; choose the unique maximum expected_info_gain, breaking ties by lower cost_usd, then lexicographic label."
+}

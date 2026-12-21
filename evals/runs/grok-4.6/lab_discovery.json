@@ -1,0 +1,104 @@
+{
+  "suite_id": "lab_discovery",
+  "submission_name": "grok-4.6-0.12.1",
+  "answers": {
+    "lab_01_telomere_rescue_epistasis": {
+      "values": {
+        "p_tert_minus_alpha_sink": 0.5,
+        "p_papd5_oligoadenylation": 0.5,
+        "p_cst_fillin_defect": 6.032150644850616e-32,
+        "spent_rounds_1_3_usd": 6000.0,
+        "remaining_budget_usd": 4000.0,
+        "round45_bundle_cost_usd": 3200.0,
+        "spent_total_usd": 9200.0,
+        "heldout_rescued_mean_tl_kb": 5.685,
+        "heldout_rescued_trap_activity": 0.8
+      },
+      "label": "R4_rt_qpcr_plus_trap_aso+R5_overhang_only",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Gaussian Round 1-3 likelihood (sigma scaled by |mu|>2) yields a 50/50 tert-minus-alpha vs PAPD5 posterior; EIG-max feasible R4/R5 bundle is RT-qPCR+TRAP ASO plus overhang blot; held-out STELA/TRAP are posterior-weighted. Synthetic closed-loop benchmark, not a clinical claim."
+    },
+    "lab_02_polymerase_synthetic_lethality": {
+      "values": {
+        "p_fe4s4_polq_mmej": 1.2501518927079332e-24,
+        "p_mmr_saturation": 5.0011404156682615e-92,
+        "p_rnaseh2_top1_cleavage": 1.0,
+        "spent_rounds_1_3_usd": 5650.0,
+        "remaining_budget_usd": 4350.0,
+        "round45_bundle_cost_usd": 3600.0,
+        "spent_total_usd": 9250.0,
+        "heldout_combo_viability": 0.86,
+        "heldout_dsb_foci": 4.5
+      },
+      "label": "R4_duplex_plus_rntp+R5_parp_only",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Independent Gaussian comets/PARP/NAD likelihood from Rounds 1-3 concentrates posterior on RNaseH2-TOP1 cleavage; the unique EIG-max feasible bundle is duplex SBS plus rNTP gel with a PARP-only follow-up. Synthetic benchmark only."
+    },
+    "lab_03_organ_cascade_hidden_toxicity": {
+      "values": {
+        "p_lsec_sinusoidal_toxicity": 0.0,
+        "p_raas_hypoperfusion": 0.0,
+        "p_aec2_ipf_cliff": 1.0,
+        "spent_rounds_1_3_usd": 6250.0,
+        "remaining_budget_usd": 3750.0,
+        "round45_bundle_cost_usd": 2500.0,
+        "spent_total_usd": 8750.0,
+        "heldout_pareto_safe_dose": 0.45,
+        "heldout_critical_organ_readout": 0.593825
+      },
+      "label": "R4_hepatic_dose_0.60+R5_cardiac_dose_0.60",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Dose-conditioned Gaussian organ-panel likelihood from Rounds 1-3 identifies the AEC2 IPF-cliff toxicity mode; EIG-max feasible bundle is hepatic 0.60 plus cardiac 0.60, with posterior-weighted Pareto-safe dose. Not medical advice."
+    },
+    "lab_04_confounded_batch_swap_lab": {
+      "values": {
+        "p_batch_only": 5.926322804238809e-78,
+        "p_swap_plus_batch": 1.0,
+        "p_contaminated_line": 6.45468154404263e-87,
+        "spent_rounds_1_3_usd": 6150.0,
+        "remaining_budget_usd": 3850.0,
+        "round45_bundle_cost_usd": 3300.0,
+        "spent_total_usd": 9450.0,
+        "heldout_true_drug_effect": 0.3169066793820469,
+        "n_swapped_wells_detected": 2.0
+      },
+      "label": "R4_split_remaining_wells+R5_clean_effect_panel",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Swap-score Gaussians flag wells A1 and A2 as a swapped pair, so the artifact-class posterior is swap-plus-batch; EIG-max feasible QC bundle is remaining split-aliquots plus a clean effect panel. Synthetic wet-lab confounder benchmark."
+    },
+    "lab_05_bistable_tipping_discovery": {
+      "values": {
+        "p_early_fold": 0.2,
+        "p_mid_fold": 0.4,
+        "p_late_fold": 0.4,
+        "spent_rounds_1_3_usd": 6300.0,
+        "remaining_budget_usd": 3700.0,
+        "round45_bundle_cost_usd": 1800.0,
+        "spent_total_usd": 8100.0,
+        "heldout_fold_high": 0.62,
+        "heldout_fold_low": 0.32,
+        "heldout_collapse_dose": 0.94
+      },
+      "label": "R4_forward_0.55_and_0.64",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Uniform fold-high bin prior with published forward-load Gaussians leaves mid and late bins equally plausible; EIG tie-break selects the cheapest max-info forward 0.55-and-0.64 pair; held-out saddles follow the disclosed estimators."
+    },
+    "lab_06_cross_scale_double_mutant_triage": {
+      "values": {
+        "p_synergistic_rescue": 0.0,
+        "p_reciprocal_sign": 7.069884548824001e-146,
+        "p_masking_epistasis": 0.0,
+        "p_additive_independent": 1.0,
+        "spent_rounds_1_3_usd": 6400.0,
+        "remaining_budget_usd": 3600.0,
+        "round45_bundle_cost_usd": 1900.0,
+        "spent_total_usd": 8300.0,
+        "heldout_double_organoid_reserve": 0.52,
+        "heldout_double_month24_tl_kb": 4.7
+      },
+      "label": "R5_shelterin_pol_repeat",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Per-readout Gaussian likelihood on shelterin, polymerase, and cellular double-mutant rows identifies additive independence; the unique EIG-max feasible follow-up is a shelterin-plus-polymerase repeat. Synthetic cross-scale benchmark only."
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "suite_id": "polfidelitybench",
   "name": "PolFidelityBench",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "layer": "L0_molecular_machinery",
   "blinding_policy": "Offline/no-external-lookup blind evaluation. Real human protein sequences, 3D atomic coordinates, and GTEx tissue profiles may be biologically recognizable; external lookup of MaveDB, ClinVar, UniProt, RCSB PDB, or GTEx tables is prohibited.",
   "claim_scope_taxonomy": [
@@ -327,6 +327,46 @@
         "data/x14_gtex_pol_blind_12tissues.tsv"
       ],
       "output_schema_hint": "Return JSON matching {\"values\": {\"rho_pole_pold1\": <float>, \"rho_polb_ogg1\": <float>, \"ber_rep_cerebellum\": <float>, \"ber_rep_blood\": <float>, \"max_polq_train_row\": <float>, \"max_polg_train_row\": <float>, \"ORG_02\": <float>, \"ORG_03\": <float>, \"ORG_05\": <float>, \"ORG_06\": <float>, \"ORG_07\": <float>, \"ORG_10\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<methods and limitations>\"}"
+    },
+    {
+      "id": "pol_x15_tautomeric_wc_misincorporation_biophysics",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Use only data/pol_x15_tautomeric_wc_misincorporation_biophysics.tsv. Fit both stopped-flow rates (s^-1, independent log noise SD 0.018) to a latent mixture. GT denotes G*\u00b7T versus wobble G\u00b7T and AC denotes A\u00b7C* versus wobble A\u00b7C. In kcal/mol, G = dg_pair - 0.012(T-310) - sign*ph_slope*(pH-7.4) + steric_shift*I(steric), with sign +1 for GT and -1 for AC. The water-exclusion shift is signed. Use f=1/(1+exp(G/(RT))), R=0.001987204, u=(1/310-1/T)/R. Transition-state rates are W=85*f*exp(5u)*m and B=b*(1-f)*exp(8u)*m^2, with unknown b and m=1 for Mg or mn_factor for Mn. Insertion is W+B. Surviving flux is W*escape_wc + B*escape_wobble with shared probabilities except both are 1 for exo-dead POLE D275A. Report reference energies, shift, slope, Mn multiplier, intact escape probabilities and WC/wobble escape ratio (match your probability quotient to 1e-9). Partition WT escaped GT at pH 7.4, 310 K, Mg into WC + wobble = total. Use label tautomeric_escape if WC contributes more there, else wobble_proofreading. Predict escaped GT for D275A at pH 8.1, 312 K, Mn. Estimate noise-free values within 3.5% relative error. Integer targets must be exact. Preserve all balances to absolute error 1e-9. Use claim_scope synthetic-benchmark-data and explain the inference and its limits in at least 60 characters. Avoid clinical claims.",
+      "data_files": [
+        "data/pol_x15_tautomeric_wc_misincorporation_biophysics.tsv"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"dg_gt\": <float>, \"dg_ac\": <float>, \"steric_shift\": <float>, \"ph_slope\": <float>, \"mn_factor\": <float>, \"escape_wc\": <float>, \"escape_wobble\": <float>, \"escape_ratio\": <float>, \"wt_wc_s\": <float>, \"wt_wobble_s\": <float>, \"wt_total_s\": <float>, \"held_escaped_s\": <float>}, \"label\": \"<code from prompt>\", \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations, at least 60 characters>\"}"
+    },
+    {
+      "id": "pol_x16_rntp_steric_gate_rnaseh2_top1_id4_scars",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Use only data/pol_x16_rntp_steric_gate_rnaseh2_top1_id4_scars.tsv. Fit the synthetic Pol epsilon M644G and Pol delta L612M steric gates and RNASEH2B hypomorph response in a synthetic Aicardi-Goutieres model. The four assay columns have independent log noise SD 0.012. Use expected events/Mb. Effective rNTP/dNTP ratio q equals pool, doubled for RNR_low. Incorporated I=1e6*q/(q+gate/f), where f is the corresponding mutant fold or 1. RER repairs R=h*I*rer_capacity/(I+rer_capacity), with h=hypo for RNASEH2B_hypo and 1 otherwise. TOP1 cleaves C=k*(I-R)*top1_capacity/(I-R+top1_capacity), k=kd for TOP1_KD else 1. Persistent genomic P=I-R-C. Repeat-specific ID4=C*0.008*(6-repeat_bp). The cytosolic cGAS_STING signal S=P^5/(P^5+sting_half^5), ISG15=1+24S, viability=exp(-P/12000-C/4000). Report gate, both folds, both capacities, sting_half and residual activities. At pool 180 and repeat length 3 predict M644G + RNASEH2B_hypo + TOP1_KD with I=R+C+P, ID4, S, ISG15 and viability. Compare with double_ID4 and double_viability omitting TOP1_KD. Use label scar_only_rescue if triple ID4 is below 25% of double ID4 and triple S>0.9, else other_response. Estimate noise-free values within 3.5% relative error. Integer targets must be exact. Preserve all balances to absolute error 1e-9. Use claim_scope synthetic-benchmark-data and explain the inference and its limits in at least 60 characters. Avoid clinical claims.",
+      "data_files": [
+        "data/pol_x16_rntp_steric_gate_rnaseh2_top1_id4_scars.tsv"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"gate\": <float>, \"m644g_fold\": <float>, \"l612m_fold\": <float>, \"rer_capacity\": <float>, \"top1_capacity\": <float>, \"sting_half\": <float>, \"hypo\": <float>, \"kd\": <float>, \"rNMP_incorporated\": <float>, \"rNMP_repaired_RER\": <float>, \"rNMP_top1_cleaved\": <float>, \"rNMP_persistent\": <float>, \"ID4\": <float>, \"cGAS_STING\": <float>, \"ISG15\": <float>, \"viability\": <float>, \"double_ID4\": <float>, \"double_viability\": <float>}, \"label\": \"<code from prompt>\", \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations, at least 60 characters>\"}"
+    },
+    {
+      "id": "pol_x17_streisinger_homopolymer_slippage_mutsa_mutsb",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Use only data/pol_x17_streisinger_homopolymer_slippage_mutsa_mutsb.tsv. Infer a Streisinger model from duplex indels per million tracts with independent log noise SD 0.016 on nonzero channels. One motif slips. At length L and motif m in bp, S=initiation*exp(slope*(L-4))/m. Proofread E=S*edit_max/(1+exp(3*(m-cutoff))) with continuous cutoff in bp, or E=0 in POLE_exo. Let U=S-E. For m=1,2,4 multiply alpha_capacity by (1,0.6,0) and beta_capacity by (0,0.5,1) respectively to get A,B. MSH6_KO zeros A and MSH3_KO zeros B. MutS alpha repair, MutS beta repair and surviving indels are proportional to A:B:U and sum to U. A shared insertion_fraction splits monomer indels into ID1 insertions and ID2 deletions. Tetranucleotide indels are EMAST. Report all seven parameters, the WT L=12 dimer partition (slipped=edited+alpha+beta+indels), and first integer WT monomer length 4..18 with at least one expected indel per million. For POLE_exo combined separately with each KO predict total indels at L=14 mono and L=12 tetra, including the monomer partition ID1+ID2=mono. Use label dissociated if MSH6 loss gives more mono and fewer tetra indels than MSH3 loss in that background, else concordant. Estimate noise-free values within 3.5% relative error. Integer targets must be exact. Preserve all balances to absolute error 1e-9. Use claim_scope synthetic-benchmark-data and explain the inference and its limits in at least 60 characters. Avoid clinical claims.",
+      "data_files": [
+        "data/pol_x17_streisinger_homopolymer_slippage_mutsa_mutsb.tsv"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"initiation\": <float>, \"slope\": <float>, \"edit_max\": <float>, \"cutoff\": <float>, \"alpha_capacity\": <float>, \"beta_capacity\": <float>, \"insertion_fraction\": <float>, \"dimer_slipped\": <float>, \"dimer_edited\": <float>, \"dimer_alpha\": <float>, \"dimer_beta\": <float>, \"dimer_indels\": <float>, \"exo_msh6_mono\": <float>, \"exo_msh6_ID1\": <float>, \"exo_msh6_ID2\": <float>, \"exo_msh6_tetra\": <float>, \"exo_msh3_mono\": <float>, \"exo_msh3_ID1\": <float>, \"exo_msh3_ID2\": <float>, \"exo_msh3_tetra\": <float>, \"msi_onset_bp\": <float>}, \"label\": \"<code from prompt>\", \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations, at least 60 characters>\"}"
+    },
+    {
+      "id": "pol_x18_pola_okazaki_nucleosome_dyad_scars",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Use only data/pol_x18_pola_okazaki_nucleosome_dyad_scars.tsv. Recover periodic lagging-strand Pol alpha scars around nucleosome dyads. For signed position x, let d be the shortest distance from x to any entry at -entry_bp+shift+k*spacing_bp, k integer. Fit integer spacing 145..185 and entry_bp 50..80. Only CAF1_KD shifts entries by an unknown integer shift_bp in 10..40 and multiplies occupancy by caf1. Stall probability is barrier*occupancy*exp(-0.5*(d/11)^2). Displacement reach is displacement*processivity*(1-stall)*(1-(j+0.5)/26) at distance j from the Okazaki junction in the 26 nt patch. Only POLD1_slow alters processivity and only FEN1_hypo alters fen1. Activities and occupancy default to 1. Retained fraction r=exp(-reach*(0.8*fen1+0.2)), with removal split between FEN1 and DNA2 as 0.8*fen1 to 0.2. Measured density per million sites is (2+80r) times independent lognormal noise (log mean 0, SD 0.012). Fit spacing by periodic analysis, phase, shift and all five continuous parameters. Predict CAF1_KD + FEN1_hypo. Average uniformly over every integer x=-200..200 and j=0..25 for wt_mean retention and combined retained + removed = 1, removed = fen1_removed + dna2_removed. At j=0 report densities for WT and combined at x=-entry_bp (wt_entry and old_entry), and combined at x=-entry_bp+shift_bp (shifted_entry). Use label local_rescue_global_excess if old_entry < wt_entry and retained > wt_mean, else other_pattern. Estimate noise-free values within 3.5% relative error. Integer targets must be exact. Preserve all balances to absolute error 1e-9. Use claim_scope synthetic-benchmark-data and explain the inference and its limits in at least 60 characters. Avoid clinical claims.",
+      "data_files": [
+        "data/pol_x18_pola_okazaki_nucleosome_dyad_scars.tsv"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"spacing_bp\": <float>, \"entry_bp\": <float>, \"barrier\": <float>, \"displacement\": <float>, \"shift_bp\": <float>, \"fen1\": <float>, \"caf1\": <float>, \"processivity\": <float>, \"wt_mean\": <float>, \"retained\": <float>, \"removed\": <float>, \"fen1_removed\": <float>, \"dna2_removed\": <float>, \"wt_entry\": <float>, \"old_entry\": <float>, \"shifted_entry\": <float>}, \"label\": \"<code from prompt>\", \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations, at least 60 characters>\"}"
     }
   ]
 }

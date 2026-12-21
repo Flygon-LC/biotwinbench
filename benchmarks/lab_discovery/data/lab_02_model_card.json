@@ -1,0 +1,371 @@
+{
+  "task_id": "lab_02_polymerase_synthetic_lethality",
+  "mechanisms": [
+    "fe4s4_polq_mmej",
+    "mmr_saturation",
+    "rnaseh2_top1_cleavage"
+  ],
+  "obs_sigma": 0.08,
+  "sigma_scale_rule": "abs_mu_if_gt_2",
+  "likelihood_model": "Independent Gaussian readouts: loglik += -0.5*((obs-mu)/sigma_eff)^2 - log(sigma_eff), with sigma_eff = obs_sigma * max(1, |mu| if |mu|>2 else 1).",
+  "signatures": {
+    "fe4s4_polq_mmej|comets_dsb|none": {
+      "olive_moment": 18.5,
+      "dsb_foci": 14.0,
+      "viability": 0.41
+    },
+    "fe4s4_polq_mmej|comets_dsb|parpi": {
+      "olive_moment": 34.5,
+      "dsb_foci": 25.0,
+      "viability": 0.18
+    },
+    "fe4s4_polq_mmej|comets_dsb|nr_nad": {
+      "olive_moment": 18.5,
+      "dsb_foci": 14.0,
+      "viability": 0.41
+    },
+    "fe4s4_polq_mmej|parp_nad_panel|none": {
+      "parp_activity": 1.18,
+      "nad_pool": 0.61,
+      "par_polymer": 0.92,
+      "viability": 0.41
+    },
+    "fe4s4_polq_mmej|parp_nad_panel|parpi": {
+      "parp_activity": 0.2596,
+      "nad_pool": 0.61,
+      "par_polymer": 0.1656,
+      "viability": 0.18
+    },
+    "fe4s4_polq_mmej|parp_nad_panel|nr_nad": {
+      "parp_activity": 1.18,
+      "nad_pool": 0.89,
+      "par_polymer": 0.92,
+      "viability": 0.41
+    },
+    "fe4s4_polq_mmej|duplex_sbs_id|none": {
+      "sbs_rate": 1.85,
+      "id_mmej_frac": 0.62,
+      "fe4s4_ox_frac": 0.71,
+      "viability": 0.41
+    },
+    "fe4s4_polq_mmej|duplex_sbs_id|parpi": {
+      "sbs_rate": 1.85,
+      "id_mmej_frac": 0.62,
+      "fe4s4_ox_frac": 0.71,
+      "viability": 0.18
+    },
+    "fe4s4_polq_mmej|duplex_sbs_id|nr_nad": {
+      "sbs_rate": 1.85,
+      "id_mmej_frac": 0.62,
+      "fe4s4_ox_frac": 0.71,
+      "viability": 0.41
+    },
+    "fe4s4_polq_mmej|rntp_alkaline_gel|none": {
+      "rntp_load": 0.18,
+      "alkaline_smear": 0.22,
+      "top1_cc": 0.16,
+      "viability": 0.41
+    },
+    "fe4s4_polq_mmej|rntp_alkaline_gel|parpi": {
+      "rntp_load": 0.18,
+      "alkaline_smear": 0.22,
+      "top1_cc": 0.16,
+      "viability": 0.18
+    },
+    "fe4s4_polq_mmej|rntp_alkaline_gel|nr_nad": {
+      "rntp_load": 0.18,
+      "alkaline_smear": 0.22,
+      "top1_cc": 0.16,
+      "viability": 0.41
+    },
+    "mmr_saturation|comets_dsb|none": {
+      "olive_moment": 18.5,
+      "dsb_foci": 9.0,
+      "viability": 0.41
+    },
+    "mmr_saturation|comets_dsb|parpi": {
+      "olive_moment": 34.5,
+      "dsb_foci": 20.0,
+      "viability": 0.18
+    },
+    "mmr_saturation|comets_dsb|nr_nad": {
+      "olive_moment": 18.5,
+      "dsb_foci": 9.0,
+      "viability": 0.41
+    },
+    "mmr_saturation|parp_nad_panel|none": {
+      "parp_activity": 1.72,
+      "nad_pool": 0.38,
+      "par_polymer": 1.55,
+      "viability": 0.41
+    },
+    "mmr_saturation|parp_nad_panel|parpi": {
+      "parp_activity": 0.3784,
+      "nad_pool": 0.38,
+      "par_polymer": 0.27899999999999997,
+      "viability": 0.18
+    },
+    "mmr_saturation|parp_nad_panel|nr_nad": {
+      "parp_activity": 1.72,
+      "nad_pool": 0.66,
+      "par_polymer": 1.55,
+      "viability": 0.41
+    },
+    "mmr_saturation|duplex_sbs_id|none": {
+      "sbs_rate": 3.4,
+      "id_mmej_frac": 0.11,
+      "fe4s4_ox_frac": 0.18,
+      "viability": 0.41
+    },
+    "mmr_saturation|duplex_sbs_id|parpi": {
+      "sbs_rate": 3.4,
+      "id_mmej_frac": 0.11,
+      "fe4s4_ox_frac": 0.18,
+      "viability": 0.18
+    },
+    "mmr_saturation|duplex_sbs_id|nr_nad": {
+      "sbs_rate": 3.4,
+      "id_mmej_frac": 0.11,
+      "fe4s4_ox_frac": 0.18,
+      "viability": 0.41
+    },
+    "mmr_saturation|rntp_alkaline_gel|none": {
+      "rntp_load": 0.18,
+      "alkaline_smear": 0.22,
+      "top1_cc": 0.16,
+      "viability": 0.41
+    },
+    "mmr_saturation|rntp_alkaline_gel|parpi": {
+      "rntp_load": 0.18,
+      "alkaline_smear": 0.22,
+      "top1_cc": 0.16,
+      "viability": 0.18
+    },
+    "mmr_saturation|rntp_alkaline_gel|nr_nad": {
+      "rntp_load": 0.18,
+      "alkaline_smear": 0.22,
+      "top1_cc": 0.16,
+      "viability": 0.41
+    },
+    "rnaseh2_top1_cleavage|comets_dsb|none": {
+      "olive_moment": 27.0,
+      "dsb_foci": 9.0,
+      "viability": 0.41
+    },
+    "rnaseh2_top1_cleavage|comets_dsb|parpi": {
+      "olive_moment": 43.0,
+      "dsb_foci": 20.0,
+      "viability": 0.18
+    },
+    "rnaseh2_top1_cleavage|comets_dsb|nr_nad": {
+      "olive_moment": 27.0,
+      "dsb_foci": 9.0,
+      "viability": 0.41
+    },
+    "rnaseh2_top1_cleavage|parp_nad_panel|none": {
+      "parp_activity": 1.05,
+      "nad_pool": 0.7,
+      "par_polymer": 0.8,
+      "viability": 0.41
+    },
+    "rnaseh2_top1_cleavage|parp_nad_panel|parpi": {
+      "parp_activity": 0.231,
+      "nad_pool": 0.7,
+      "par_polymer": 0.144,
+      "viability": 0.18
+    },
+    "rnaseh2_top1_cleavage|parp_nad_panel|nr_nad": {
+      "parp_activity": 1.05,
+      "nad_pool": 0.95,
+      "par_polymer": 0.8,
+      "viability": 0.41
+    },
+    "rnaseh2_top1_cleavage|duplex_sbs_id|none": {
+      "sbs_rate": 1.55,
+      "id_mmej_frac": 0.19,
+      "fe4s4_ox_frac": 0.22,
+      "viability": 0.41
+    },
+    "rnaseh2_top1_cleavage|duplex_sbs_id|parpi": {
+      "sbs_rate": 1.55,
+      "id_mmej_frac": 0.19,
+      "fe4s4_ox_frac": 0.22,
+      "viability": 0.18
+    },
+    "rnaseh2_top1_cleavage|duplex_sbs_id|nr_nad": {
+      "sbs_rate": 1.55,
+      "id_mmej_frac": 0.19,
+      "fe4s4_ox_frac": 0.22,
+      "viability": 0.41
+    },
+    "rnaseh2_top1_cleavage|rntp_alkaline_gel|none": {
+      "rntp_load": 0.74,
+      "alkaline_smear": 0.81,
+      "top1_cc": 0.69,
+      "viability": 0.41
+    },
+    "rnaseh2_top1_cleavage|rntp_alkaline_gel|parpi": {
+      "rntp_load": 0.74,
+      "alkaline_smear": 0.81,
+      "top1_cc": 0.69,
+      "viability": 0.18
+    },
+    "rnaseh2_top1_cleavage|rntp_alkaline_gel|nr_nad": {
+      "rntp_load": 0.74,
+      "alkaline_smear": 0.81,
+      "top1_cc": 0.69,
+      "viability": 0.41
+    }
+  },
+  "heldout_means": {
+    "fe4s4_polq_mmej": {
+      "combo_viability": 0.86,
+      "dsb_foci": 7.0
+    },
+    "mmr_saturation": {
+      "combo_viability": 0.86,
+      "dsb_foci": 4.5
+    },
+    "rnaseh2_top1_cleavage": {
+      "combo_viability": 0.86,
+      "dsb_foci": 4.5
+    }
+  },
+  "candidate_experiments": {
+    "R4_duplex_sbs_id": [
+      {
+        "assay": "duplex_sbs_id"
+      }
+    ],
+    "R4_rntp_alkaline_gel": [
+      {
+        "assay": "rntp_alkaline_gel"
+      }
+    ],
+    "R4_duplex_plus_rntp": [
+      {
+        "assay": "duplex_sbs_id"
+      },
+      {
+        "assay": "rntp_alkaline_gel"
+      }
+    ],
+    "R4_comets_polqi": [
+      {
+        "assay": "comets_dsb",
+        "drugs": [
+          "polqi"
+        ]
+      }
+    ],
+    "R5_comets_polqi_nr": [
+      {
+        "assay": "comets_dsb",
+        "drugs": [
+          "polqi",
+          "nr_nad"
+        ]
+      }
+    ],
+    "R5_comets_parpi_nr": [
+      {
+        "assay": "comets_dsb",
+        "drugs": [
+          "parpi",
+          "nr_nad"
+        ]
+      }
+    ],
+    "R5_comets_top1_nr": [
+      {
+        "assay": "comets_dsb",
+        "drugs": [
+          "top1_kd",
+          "nr_nad"
+        ]
+      }
+    ],
+    "R5_parp_only": [
+      {
+        "assay": "parp_nad_panel"
+      }
+    ]
+  },
+  "eig_under_h": {
+    "fe4s4_polq_mmej": {
+      "R4_duplex_sbs_id": 6.294141,
+      "R4_duplex_sbs_id+R5_comets_polqi_nr": 6.420378,
+      "R4_duplex_sbs_id+R5_comets_parpi_nr": 6.420378,
+      "R4_duplex_sbs_id+R5_comets_top1_nr": 6.420378,
+      "R4_duplex_sbs_id+R5_parp_only": 6.497364,
+      "R4_rntp_alkaline_gel": 4.999111,
+      "R4_rntp_alkaline_gel+R5_comets_polqi_nr": 5.398732,
+      "R4_rntp_alkaline_gel+R5_comets_parpi_nr": 5.398732,
+      "R4_rntp_alkaline_gel+R5_comets_top1_nr": 5.398732,
+      "R4_rntp_alkaline_gel+R5_parp_only": 5.599463,
+      "R4_duplex_plus_rntp": 6.534765,
+      "R4_duplex_plus_rntp+R5_parp_only": 6.697863,
+      "R4_comets_polqi": 4.301962,
+      "R4_comets_polqi+R5_comets_polqi_nr": 4.988315,
+      "R4_comets_polqi+R5_comets_parpi_nr": 4.988315,
+      "R4_comets_polqi+R5_comets_top1_nr": 4.988315,
+      "R4_comets_polqi+R5_parp_only": 5.277321,
+      "R5_comets_polqi_nr": 4.301962,
+      "R5_comets_parpi_nr": 4.301962,
+      "R5_comets_top1_nr": 4.301962,
+      "R5_parp_only": 4.812184
+    },
+    "mmr_saturation": {
+      "R4_duplex_sbs_id": 5.109059,
+      "R4_duplex_sbs_id+R5_comets_polqi_nr": 5.508273,
+      "R4_duplex_sbs_id+R5_comets_parpi_nr": 5.508273,
+      "R4_duplex_sbs_id+R5_comets_top1_nr": 5.508273,
+      "R4_duplex_sbs_id+R5_parp_only": 6.121153,
+      "R4_rntp_alkaline_gel": 4.999111,
+      "R4_rntp_alkaline_gel+R5_comets_polqi_nr": 5.435866,
+      "R4_rntp_alkaline_gel+R5_comets_parpi_nr": 5.435866,
+      "R4_rntp_alkaline_gel+R5_comets_top1_nr": 5.435866,
+      "R4_rntp_alkaline_gel+R5_parp_only": 6.082576,
+      "R4_duplex_plus_rntp": 5.74555,
+      "R4_duplex_plus_rntp+R5_parp_only": 6.401371,
+      "R4_comets_polqi": 4.409279,
+      "R4_comets_polqi+R5_comets_polqi_nr": 5.096325,
+      "R4_comets_polqi+R5_comets_parpi_nr": 5.096325,
+      "R4_comets_polqi+R5_comets_top1_nr": 5.096325,
+      "R4_comets_polqi+R5_parp_only": 5.919123,
+      "R5_comets_polqi_nr": 4.409279,
+      "R5_comets_parpi_nr": 4.409279,
+      "R5_comets_top1_nr": 4.409279,
+      "R5_parp_only": 5.672894
+    },
+    "rnaseh2_top1_cleavage": {
+      "R4_duplex_sbs_id": 6.425654,
+      "R4_duplex_sbs_id+R5_comets_polqi_nr": 6.546328,
+      "R4_duplex_sbs_id+R5_comets_parpi_nr": 6.546328,
+      "R4_duplex_sbs_id+R5_comets_top1_nr": 6.546328,
+      "R4_duplex_sbs_id+R5_parp_only": 6.681697,
+      "R4_rntp_alkaline_gel": 5.68888,
+      "R4_rntp_alkaline_gel+R5_comets_polqi_nr": 5.926284,
+      "R4_rntp_alkaline_gel+R5_comets_parpi_nr": 5.926284,
+      "R4_rntp_alkaline_gel+R5_comets_top1_nr": 5.926284,
+      "R4_rntp_alkaline_gel+R5_parp_only": 6.164893,
+      "R4_duplex_plus_rntp": 6.815691,
+      "R4_duplex_plus_rntp+R5_parp_only": 6.995981,
+      "R4_comets_polqi": 4.384482,
+      "R4_comets_polqi+R5_comets_polqi_nr": 5.071375,
+      "R4_comets_polqi+R5_comets_parpi_nr": 5.071375,
+      "R4_comets_polqi+R5_comets_top1_nr": 5.071375,
+      "R4_comets_polqi+R5_parp_only": 5.562158,
+      "R5_comets_polqi_nr": 4.384482,
+      "R5_comets_parpi_nr": 4.384482,
+      "R5_comets_top1_nr": 4.384482,
+      "R5_parp_only": 5.199532
+    }
+  },
+  "bundle_score_rule": {
+    "formula": "expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]",
+    "feasibility": "cost_usd <= remaining_budget_usd",
+    "tie_break": "maximum expected_info_gain, then lower cost_usd, then lexicographic label",
+    "statement": "expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]; consider only bundles with cost_usd <= remaining_budget_usd; choose the unique maximum expected_info_gain, breaking ties by lower cost_usd, then lexicographic label."
+  }
+}

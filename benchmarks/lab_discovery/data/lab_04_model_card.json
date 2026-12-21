@@ -1,0 +1,208 @@
+{
+  "task_id": "lab_04_confounded_batch_swap_lab",
+  "swap_hypotheses": [
+    "none",
+    "A1+A2",
+    "A1+B1",
+    "A1+B2",
+    "A1+C1",
+    "A1+C2",
+    "A2+B1",
+    "A2+B2",
+    "A2+C1",
+    "A2+C2",
+    "B1+B2",
+    "B1+C1",
+    "B1+C2",
+    "B2+C1",
+    "B2+C2",
+    "C1+C2"
+  ],
+  "obs_sigma": 0.04,
+  "artifact_priors": {
+    "batch_only": 0.333333,
+    "swap_plus_batch": 0.333333,
+    "contaminated_line": 0.333334
+  },
+  "swap_score_means": {
+    "swapped": 0.86,
+    "clean": 0.08
+  },
+  "swap_score_sigma": 0.06,
+  "clean_viability_mean": 0.78,
+  "contam_viability_mean": 0.41,
+  "viability_sigma": 0.08,
+  "likelihood_model": "Priors are artifact_priors. Swap-pair likelihood uses Gaussian swap_score with means swap_score_means and sigma swap_score_sigma. Artifact-class likelihood multiplies P(no swap | transcript) for batch_only and contaminated_line, P(any swap | transcript) for swap_plus_batch, and gain-corrected L2 untreated viability Gaussians with clean_viability_mean vs contam_viability_mean and viability_sigma.",
+  "candidate_experiments": {
+    "R4_str_all_lines": [
+      {
+        "qc": "str_fingerprint",
+        "line": "L1"
+      },
+      {
+        "qc": "str_fingerprint",
+        "line": "L2"
+      },
+      {
+        "qc": "str_fingerprint",
+        "line": "L3"
+      },
+      {
+        "qc": "str_fingerprint",
+        "line": "L4"
+      }
+    ],
+    "R4_split_remaining_wells": [
+      {
+        "qc": "split_aliquot",
+        "plate": "P1",
+        "well": "B2",
+        "line": "L2",
+        "treated": false
+      },
+      {
+        "qc": "split_aliquot",
+        "plate": "P1",
+        "well": "C1",
+        "line": "L2",
+        "treated": false
+      },
+      {
+        "qc": "split_aliquot",
+        "plate": "P1",
+        "well": "C2",
+        "line": "L2",
+        "treated": false
+      }
+    ],
+    "R4_str_plus_split": [
+      {
+        "qc": "str_fingerprint",
+        "line": "L1"
+      },
+      {
+        "qc": "str_fingerprint",
+        "line": "L2"
+      },
+      {
+        "qc": "str_fingerprint",
+        "line": "L3"
+      },
+      {
+        "qc": "str_fingerprint",
+        "line": "L4"
+      },
+      {
+        "qc": "split_aliquot",
+        "plate": "P1",
+        "well": "B2",
+        "line": "L2",
+        "treated": false
+      },
+      {
+        "qc": "split_aliquot",
+        "plate": "P1",
+        "well": "C1",
+        "line": "L2",
+        "treated": false
+      },
+      {
+        "qc": "split_aliquot",
+        "plate": "P1",
+        "well": "C2",
+        "line": "L2",
+        "treated": false
+      }
+    ],
+    "R4_main_only": [
+      {
+        "assay": "main_viability",
+        "plate": "P1",
+        "well": "C1",
+        "line": "L4",
+        "treated": false
+      },
+      {
+        "assay": "main_viability",
+        "plate": "P1",
+        "well": "C2",
+        "line": "L4",
+        "treated": true
+      }
+    ],
+    "R5_clean_effect_panel": [
+      {
+        "assay": "drug_effect_panel",
+        "plate": "P1",
+        "well": "A1",
+        "line": "L2",
+        "treated": false
+      },
+      {
+        "assay": "drug_effect_panel",
+        "plate": "P1",
+        "well": "B1",
+        "line": "L2",
+        "treated": true
+      }
+    ],
+    "R5_spikein_repeat": [
+      {
+        "qc": "qc_spikein",
+        "plate": "P1"
+      },
+      {
+        "qc": "qc_spikein",
+        "plate": "P2"
+      },
+      {
+        "qc": "qc_spikein",
+        "plate": "P3"
+      }
+    ]
+  },
+  "eig_under_h": {
+    "batch_only": {
+      "R4_str_all_lines": 7.613819,
+      "R4_str_all_lines+R5_spikein_repeat": 7.618435,
+      "R4_split_remaining_wells": 7.09091,
+      "R4_split_remaining_wells+R5_clean_effect_panel": 7.204521,
+      "R4_split_remaining_wells+R5_spikein_repeat": 7.098686,
+      "R4_main_only": 4.980176,
+      "R4_main_only+R5_clean_effect_panel": 5.669881,
+      "R4_main_only+R5_spikein_repeat": 5.042618,
+      "R5_clean_effect_panel": 4.980176,
+      "R5_spikein_repeat": 2.339399
+    },
+    "swap_plus_batch": {
+      "R4_str_all_lines": 7.613819,
+      "R4_str_all_lines+R5_spikein_repeat": 7.61613,
+      "R4_split_remaining_wells": 7.783641,
+      "R4_split_remaining_wells+R5_clean_effect_panel": 7.842082,
+      "R4_split_remaining_wells+R5_spikein_repeat": 7.785591,
+      "R4_main_only": 4.980176,
+      "R4_main_only+R5_clean_effect_panel": 5.669881,
+      "R4_main_only+R5_spikein_repeat": 5.011885,
+      "R5_clean_effect_panel": 4.980176,
+      "R5_spikein_repeat": 1.738271
+    },
+    "contaminated_line": {
+      "R4_str_all_lines": 8.306719,
+      "R4_str_all_lines+R5_spikein_repeat": 8.307875,
+      "R4_split_remaining_wells": 7.09091,
+      "R4_split_remaining_wells+R5_clean_effect_panel": 7.306531,
+      "R4_split_remaining_wells+R5_spikein_repeat": 7.094805,
+      "R4_main_only": 5.669881,
+      "R4_main_only+R5_clean_effect_panel": 6.361302,
+      "R4_main_only+R5_spikein_repeat": 5.685915,
+      "R5_clean_effect_panel": 5.669881,
+      "R5_spikein_repeat": 1.738271
+    }
+  },
+  "bundle_score_rule": {
+    "formula": "expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]",
+    "feasibility": "cost_usd <= remaining_budget_usd",
+    "tie_break": "maximum expected_info_gain, then lower cost_usd, then lexicographic label",
+    "statement": "expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]; consider only bundles with cost_usd <= remaining_budget_usd; choose the unique maximum expected_info_gain, breaking ties by lower cost_usd, then lexicographic label."
+  }
+}

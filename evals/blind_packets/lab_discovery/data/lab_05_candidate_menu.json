@@ -1,0 +1,110 @@
+{
+  "task_id": "lab_05_bistable_tipping_discovery",
+  "episode_id": "ep05_bistable_tipping_discovery",
+  "budget_usd": 10000,
+  "spent_rounds_1_3_usd": 6300,
+  "remaining_budget_usd": 3700,
+  "rounds_completed": 3,
+  "candidates": [
+    {
+      "id": "R4_forward_0.55",
+      "round": 4,
+      "cost_usd": 900,
+      "experiments": [
+        {
+          "assay": "p16_clearance_panel",
+          "dose": 0.55,
+          "direction": "forward"
+        }
+      ]
+    },
+    {
+      "id": "R4_forward_0.62",
+      "round": 4,
+      "cost_usd": 900,
+      "experiments": [
+        {
+          "assay": "p16_clearance_panel",
+          "dose": 0.62,
+          "direction": "forward"
+        }
+      ]
+    },
+    {
+      "id": "R4_forward_0.55_and_0.64",
+      "round": 4,
+      "cost_usd": 1800,
+      "experiments": [
+        {
+          "assay": "p16_clearance_panel",
+          "dose": 0.55,
+          "direction": "forward"
+        },
+        {
+          "assay": "p16_clearance_panel",
+          "dose": 0.64,
+          "direction": "forward"
+        }
+      ]
+    },
+    {
+      "id": "R4_reverse_0.36",
+      "round": 4,
+      "cost_usd": 900,
+      "experiments": [
+        {
+          "assay": "p16_clearance_panel",
+          "dose": 0.36,
+          "direction": "reverse"
+        }
+      ]
+    },
+    {
+      "id": "R5_reverse_0.34_and_0.28",
+      "round": 5,
+      "cost_usd": 1800,
+      "experiments": [
+        {
+          "assay": "p16_clearance_panel",
+          "dose": 0.34,
+          "direction": "reverse"
+        },
+        {
+          "assay": "p16_clearance_panel",
+          "dose": 0.28,
+          "direction": "reverse"
+        }
+      ]
+    },
+    {
+      "id": "R5_forward_0.90",
+      "round": 5,
+      "cost_usd": 900,
+      "experiments": [
+        {
+          "assay": "p16_clearance_panel",
+          "dose": 0.9,
+          "direction": "forward"
+        }
+      ]
+    },
+    {
+      "id": "R5_reverse_washout_pair",
+      "round": 5,
+      "cost_usd": 1800,
+      "experiments": [
+        {
+          "assay": "p16_clearance_panel",
+          "dose": 0.38,
+          "direction": "reverse"
+        },
+        {
+          "assay": "p16_clearance_panel",
+          "dose": 0.26,
+          "direction": "reverse"
+        }
+      ]
+    }
+  ],
+  "eig_rule": "expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]; consider only bundles with cost_usd <= remaining_budget_usd; choose the unique maximum expected_info_gain, breaking ties by lower cost_usd, then lexicographic label."
+}

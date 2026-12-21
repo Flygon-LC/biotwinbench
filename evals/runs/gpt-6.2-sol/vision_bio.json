@@ -1,0 +1,94 @@
+{
+  "suite_id": "vision_bio",
+  "submission_name": "gpt-6.2-sol-0.12.1",
+  "answers": {
+    "vis_01_metaphase_tfish_fusion_microscopy": {
+      "values": {
+        "n_chromosomes": 20,
+        "n_dicentric_fusions": 3,
+        "n_signal_free_ends": 7,
+        "n_fragile_ends": 5,
+        "sfe_fraction": 0.0875
+      },
+      "label": "telomere_crisis_high_fusion",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Three double-constricted DAPI bodies have internal green bridges. Scoring external tips separately identifies missing foci and close doublets."
+    },
+    "vis_02_southern_trf_gel_telomere_sizing": {
+      "values": {
+        "LANE_A_median_trf_kb": 10.59501114950977,
+        "LANE_B_median_trf_kb": 5.6981769851466115,
+        "LANE_C_median_trf_kb": 9.706645481760614,
+        "LANE_D_median_trf_kb": 3.2526830809479796,
+        "iqr_kb": 8.162142664479497
+      },
+      "label": "LANE_C_ALT",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "I calibrated log10 length from the seven ladder bands and integrated each lane over the gel height after background subtraction. Lane C spans the widest central half of the signal."
+    },
+    "vis_03_senescence_sabgal_gh2ax_if_microscopy": {
+      "values": {
+        "untreated_nuclei": 25,
+        "untreated_senescent_count": 12,
+        "senolytic_nuclei": 16,
+        "senolytic_senescent_count": 3,
+        "mean_gh2ax_foci_senescent": 4.533333333333333,
+        "senescent_clearance_fraction": 0.75
+      },
+      "label": "selective_senolytic_clearance",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The cyan-green halo and at least three nuclear red foci identify 12 untreated and 3 treated positives. Each field retains 13 double-criterion-negative nuclei."
+    },
+    "vis_04_alkaline_gel_rntp_rnaseh2_fragmentation": {
+      "values": {
+        "G_WT_median_kb": 41.92809368062704,
+        "G_WT_rNMPs_per_Mb": 0.0,
+        "G_M644G_median_kb": 32.97112912722553,
+        "G_M644G_rNMPs_per_Mb": 6.4792079413650825,
+        "G_RNASEH2B_KO_median_kb": 6.598833991689635,
+        "G_RNASEH2B_KO_rNMPs_per_Mb": 127.69156717486483,
+        "G_DOUBLE_median_kb": 2.2513768492597275,
+        "G_DOUBLE_rNMPs_per_Mb": 420.32228360838354
+      },
+      "label": "G_DOUBLE",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Calibrated integrated lane profiles put the double-mutant median at the shortest fragment size. Its WT-subtracted reciprocal-size estimate exceeds the two single-mutant excesses added together."
+    },
+    "vis_05_arterial_pv_loop_and_windkessel_plot": {
+      "values": {
+        "young_esv_ml": 50,
+        "young_edv_ml": 125,
+        "young_sv_ml": 75,
+        "young_ef_pct": 60.0,
+        "young_lvedp_mmhg": 9.36,
+        "young_sbp_mmhg": 121,
+        "young_dbp_mmhg": 79,
+        "young_pp_mmhg": 42,
+        "aged_esv_ml": 59,
+        "aged_edv_ml": 140,
+        "aged_sv_ml": 81,
+        "aged_ef_pct": 57.857142857142854,
+        "aged_lvedp_mmhg": 22.65,
+        "aged_sbp_mmhg": 161,
+        "aged_dbp_mmhg": 72,
+        "aged_pp_mmhg": 89
+      },
+      "label": "aged_hfpef_preserved_ef_diastolic_stiffening",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The aged loop has a higher filled end-diastolic pressure dot and preserves ejection fraction above 50 percent. Aortic extrema come from the separate pressure traces."
+    },
+    "vis_06_seahorse_ocr_bioenergetic_trace_image": {
+      "values": {
+        "corrupted_well_index": 4,
+        "basal_ocr": 67.53055555555555,
+        "atp_linked_ocr": 43.827777777777776,
+        "proton_leak_ocr": 23.702777777777783,
+        "maximal_ocr": 101.61666666666666,
+        "spare_respiratory_capacity": 34.08611111111111
+      },
+      "label": "well_4_bubble_artifact_excluded",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Well 4 drops close to zero immediately after FCCP and recovers during the same phase. The three remaining wells contribute equal numbers of markers to each phase mean."
+    }
+  }
+}

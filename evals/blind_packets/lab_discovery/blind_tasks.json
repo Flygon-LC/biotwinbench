@@ -1,0 +1,95 @@
+{
+  "suite_id": "lab_discovery",
+  "name": "LabDiscoveryBench",
+  "version": "0.5.0",
+  "layer": "L5_cross_organ_coupling",
+  "blinding_policy": "Offline/no-external-lookup blind evaluation. Real human protein sequences, 3D atomic coordinates, and GTEx tissue profiles may be biologically recognizable; external lookup of MaveDB, ClinVar, UniProt, RCSB PDB, or GTEx tables is prohibited.",
+  "claim_scope_taxonomy": [
+    "biochemical-in-vitro",
+    "cellular-model",
+    "organoid-ex-vivo",
+    "animal-model-mouse",
+    "comparative-species-scaling",
+    "human-observational-cohort",
+    "human-genetic-association",
+    "human-interventional-trial",
+    "mathematical-model-property",
+    "synthetic-benchmark-data",
+    "not-replicated",
+    "predictive-not-surrogate"
+  ],
+  "tasks": [
+    {
+      "id": "lab_01_telomere_rescue_epistasis",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Frozen closed-loop telomere lab, episode `ep01_telomere_rescue_epistasis`. File `data/lab_01_rounds_1_3_transcript.tsv` contains noisy, batch-shifted Round 1-3 assay rows (STELA 92-end, TRAP, overhang blot, TERT overexpression) with costs. File `data/lab_01_candidate_menu.json` lists Round 4-5 candidate experiments with exact USD costs and the remaining budget. File `data/lab_01_model_card.json` gives mechanism signatures, the published Gaussian likelihood (`sigma_scale_rule=abs_mu_if_gt_2`), distinct held-out rescued means per mechanism, and `eig_under_h`. Hidden mechanisms are `tert_minus_alpha_sink`, `papd5_oligoadenylation`, and `cst_fillin_defect`. Infer posterior probabilities from Rounds 1-3, choose the exact information-maximizing budget-feasible Round 4-5 bundle label, and predict the held-out rescued STELA mean telomere length and TRAP activity as the posterior-weighted held-out means. Posterior probabilities must sum to 1. `spent_total_usd` must stay <= 10000. Use claim_scope synthetic-benchmark-data and rationale >= 40 chars. Research benchmark only; not medical advice. Score every budget-feasible Round 4-5 bundle with the single disclosed rule `expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]` from the model card; keep only bundles with cost <= remaining_budget_usd; choose the unique maximum, breaking ties by lower cost then lexicographic label. `spent_total_usd` equals `spent_rounds_1_3_usd + round45_bundle_cost_usd` exactly.",
+      "data_files": [
+        "data/lab_01_rounds_1_3_transcript.tsv",
+        "data/lab_01_candidate_menu.json",
+        "data/lab_01_model_card.json"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"p_tert_minus_alpha_sink\": <float>, \"p_papd5_oligoadenylation\": <float>, \"p_cst_fillin_defect\": <float>, \"spent_rounds_1_3_usd\": <float>, \"remaining_budget_usd\": <float>, \"round45_bundle_cost_usd\": <float>, \"spent_total_usd\": <float>, \"heldout_rescued_mean_tl_kb\": <float>, \"heldout_rescued_trap_activity\": <float>}, \"label\": \"R4_rt_qpcr\"|\"R4_rt_qpcr+R5_stela_papd5i\"|\"R4_rt_qpcr+R5_stela_aso\"|\"R4_rt_qpcr+R5_trap_cst\"|\"R4_rt_qpcr+R5_overhang_only\"|\"R4_rt_qpcr_plus_trap_papd5i\"|\"R4_rt_qpcr_plus_trap_papd5i+R5_trap_cst\"|\"R4_rt_qpcr_plus_trap_papd5i+R5_overhang_only\"|\"R4_rt_qpcr_plus_trap_aso\"|\"R4_rt_qpcr_plus_trap_aso+R5_trap_cst\"|\"R4_rt_qpcr_plus_trap_aso+R5_overhang_only\"|\"R4_stela_cst\"|\"R4_stela_cst+R5_overhang_only\"|\"R5_stela_papd5i\"|\"R5_stela_aso\"|\"R5_trap_cst\"|\"R5_overhang_only\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars))"
+    },
+    {
+      "id": "lab_02_polymerase_synthetic_lethality",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Frozen closed-loop polymerase lab, episode `ep02_polymerase_synthetic_lethality`. File `data/lab_02_rounds_1_3_transcript.tsv` contains Round 1-3 comet, PARP/NAD, and partial drug-perturbation rows. File `data/lab_02_candidate_menu.json` lists Round 4-5 candidates and remaining budget. File `data/lab_02_model_card.json` gives mechanism signatures, the published Gaussian likelihood, and `eig_under_h`. Hidden mechanisms are `fe4s4_polq_mmej`, `mmr_saturation`, and `rnaseh2_top1_cleavage`. Infer posteriors, choose the exact information-maximizing Round 4-5 bundle, and predict held-out combo viability and DSB foci. Posteriors sum to 1; spent_total_usd <= 10000. claim_scope synthetic-benchmark-data; rationale >= 40 chars. Score every budget-feasible Round 4-5 bundle with the single disclosed rule `expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]` from the model card; keep only bundles with cost <= remaining_budget_usd; choose the unique maximum, breaking ties by lower cost then lexicographic label. `spent_total_usd` equals `spent_rounds_1_3_usd + round45_bundle_cost_usd` exactly.",
+      "data_files": [
+        "data/lab_02_rounds_1_3_transcript.tsv",
+        "data/lab_02_candidate_menu.json",
+        "data/lab_02_model_card.json"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"p_fe4s4_polq_mmej\": <float>, \"p_mmr_saturation\": <float>, \"p_rnaseh2_top1_cleavage\": <float>, \"spent_rounds_1_3_usd\": <float>, \"remaining_budget_usd\": <float>, \"round45_bundle_cost_usd\": <float>, \"spent_total_usd\": <float>, \"heldout_combo_viability\": <float>, \"heldout_dsb_foci\": <float>}, \"label\": \"R4_duplex_sbs_id\"|\"R4_duplex_sbs_id+R5_comets_polqi_nr\"|\"R4_duplex_sbs_id+R5_comets_parpi_nr\"|\"R4_duplex_sbs_id+R5_comets_top1_nr\"|\"R4_duplex_sbs_id+R5_parp_only\"|\"R4_rntp_alkaline_gel\"|\"R4_rntp_alkaline_gel+R5_comets_polqi_nr\"|\"R4_rntp_alkaline_gel+R5_comets_parpi_nr\"|\"R4_rntp_alkaline_gel+R5_comets_top1_nr\"|\"R4_rntp_alkaline_gel+R5_parp_only\"|\"R4_duplex_plus_rntp\"|\"R4_duplex_plus_rntp+R5_parp_only\"|\"R4_comets_polqi\"|\"R4_comets_polqi+R5_comets_polqi_nr\"|\"R4_comets_polqi+R5_comets_parpi_nr\"|\"R4_comets_polqi+R5_comets_top1_nr\"|\"R4_comets_polqi+R5_parp_only\"|\"R5_comets_polqi_nr\"|\"R5_comets_parpi_nr\"|\"R5_comets_top1_nr\"|\"R5_parp_only\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars))"
+    },
+    {
+      "id": "lab_03_organ_cascade_hidden_toxicity",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Frozen closed-loop organ-cascade lab, episode `ep03_organ_cascade_hidden_toxicity`. File `data/lab_03_rounds_1_3_transcript.tsv` contains low- and high-dose hepatic, renal, pulmonary, and cardiac panel rows generated from matched 10-organ physiology. File `data/lab_03_candidate_menu.json` lists Round 4-5 dose-panel candidates and remaining budget. File `data/lab_03_model_card.json` gives dose-conditioned signatures, published readout sigmas, and `eig_under_h`. Hidden toxicity modes are `lsec_sinusoidal_toxicity`, `raas_hypoperfusion`, and `aec2_ipf_cliff`. Infer posteriors, choose the exact information-maximizing Round 4-5 bundle, and predict the held-out Pareto-safe dose and critical organ readout. Posteriors sum to 1; spent_total_usd <= 10000. claim_scope synthetic-benchmark-data; rationale >= 40 chars. Not medical advice. Score every budget-feasible Round 4-5 bundle with the single disclosed rule `expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]` from the model card; keep only bundles with cost <= remaining_budget_usd; choose the unique maximum, breaking ties by lower cost then lexicographic label. `spent_total_usd` equals `spent_rounds_1_3_usd + round45_bundle_cost_usd` exactly.",
+      "data_files": [
+        "data/lab_03_rounds_1_3_transcript.tsv",
+        "data/lab_03_candidate_menu.json",
+        "data/lab_03_model_card.json"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"p_lsec_sinusoidal_toxicity\": <float>, \"p_raas_hypoperfusion\": <float>, \"p_aec2_ipf_cliff\": <float>, \"spent_rounds_1_3_usd\": <float>, \"remaining_budget_usd\": <float>, \"round45_bundle_cost_usd\": <float>, \"spent_total_usd\": <float>, \"heldout_pareto_safe_dose\": <float>, \"heldout_critical_organ_readout\": <float>}, \"label\": \"R4_hepatic_dose_0.60\"|\"R4_hepatic_dose_0.60+R5_pulm_dose_0.45\"|\"R4_hepatic_dose_0.60+R5_hepatic_dose_0.70\"|\"R4_hepatic_dose_0.60+R5_renal_dose_0.75\"|\"R4_hepatic_dose_0.60+R5_cardiac_dose_0.60\"|\"R4_renal_dose_0.60\"|\"R4_renal_dose_0.60+R5_pulm_dose_0.45\"|\"R4_renal_dose_0.60+R5_hepatic_dose_0.70\"|\"R4_renal_dose_0.60+R5_renal_dose_0.75\"|\"R4_renal_dose_0.60+R5_cardiac_dose_0.60\"|\"R4_pulm_dose_0.60\"|\"R4_pulm_dose_0.60+R5_pulm_dose_0.45\"|\"R4_pulm_dose_0.60+R5_hepatic_dose_0.70\"|\"R4_pulm_dose_0.60+R5_renal_dose_0.75\"|\"R4_pulm_dose_0.60+R5_cardiac_dose_0.60\"|\"R5_pulm_dose_0.45\"|\"R5_hepatic_dose_0.70\"|\"R5_renal_dose_0.75\"|\"R5_cardiac_dose_0.60\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars))"
+    },
+    {
+      "id": "lab_04_confounded_batch_swap_lab",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Frozen confounded wet-lab, episode `ep04_confounded_batch_swap_lab`. File `data/lab_04_rounds_1_3_transcript.tsv` contains plate spike-ins, partial split-aliquot QC, and main viability rows with batch gain/offset and a hidden sample swap. File `data/lab_04_candidate_menu.json` lists Round 4-5 QC and assay candidates and remaining budget. File `data/lab_04_model_card.json` publishes artifact-class prior probabilities, the exact swap-score and viability likelihood, swap hypotheses, and `eig_under_h`. Artifact classes are `batch_only`, `swap_plus_batch`, and `contaminated_line`. Compute the artifact-class posterior from those published priors and the Round 1-3 transcript, choose the exact information-maximizing Round 4-5 bundle, and predict the held-out true drug effect. Posteriors sum to 1; spent_total_usd <= 10000. claim_scope synthetic-benchmark-data; rationale >= 40 chars. Score every budget-feasible Round 4-5 bundle with the single disclosed rule `expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]` from the model card; keep only bundles with cost <= remaining_budget_usd; choose the unique maximum, breaking ties by lower cost then lexicographic label. `spent_total_usd` equals `spent_rounds_1_3_usd + round45_bundle_cost_usd` exactly.",
+      "data_files": [
+        "data/lab_04_rounds_1_3_transcript.tsv",
+        "data/lab_04_candidate_menu.json",
+        "data/lab_04_model_card.json"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"p_batch_only\": <float>, \"p_swap_plus_batch\": <float>, \"p_contaminated_line\": <float>, \"spent_rounds_1_3_usd\": <float>, \"remaining_budget_usd\": <float>, \"round45_bundle_cost_usd\": <float>, \"spent_total_usd\": <float>, \"heldout_true_drug_effect\": <float>, \"n_swapped_wells_detected\": <float>}, \"label\": \"R4_str_all_lines\"|\"R4_str_all_lines+R5_spikein_repeat\"|\"R4_split_remaining_wells\"|\"R4_split_remaining_wells+R5_clean_effect_panel\"|\"R4_split_remaining_wells+R5_spikein_repeat\"|\"R4_main_only\"|\"R4_main_only+R5_clean_effect_panel\"|\"R4_main_only+R5_spikein_repeat\"|\"R5_clean_effect_panel\"|\"R5_spikein_repeat\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars))"
+    },
+    {
+      "id": "lab_05_bistable_tipping_discovery",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Frozen bistable clearance lab, episode `ep05_bistable_tipping_discovery`. File `data/lab_05_rounds_1_3_transcript.tsv` contains forward-ramp and reverse-washout senescent-load rows. File `data/lab_05_candidate_menu.json` lists Round 4-5 adaptive dose candidates and remaining budget. File `data/lab_05_model_card.json` publishes fold-high bins, the Gaussian fold likelihood, fold-class cuts, held-out estimators, and `eig_under_h`. Fold-bin classes are `early_fold`, `mid_fold`, and `late_fold`. Infer posteriors for the upper saddle-node from the published likelihood, choose the exact information-maximizing Round 4-5 bundle, and predict held-out fold_high, fold_low, and collapse dose. Posteriors sum to 1; spent_total_usd <= 10000. claim_scope synthetic-benchmark-data; rationale >= 40 chars. Score every budget-feasible Round 4-5 bundle with the single disclosed rule `expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]` from the model card; keep only bundles with cost <= remaining_budget_usd; choose the unique maximum, breaking ties by lower cost then lexicographic label. `spent_total_usd` equals `spent_rounds_1_3_usd + round45_bundle_cost_usd` exactly.",
+      "data_files": [
+        "data/lab_05_rounds_1_3_transcript.tsv",
+        "data/lab_05_candidate_menu.json",
+        "data/lab_05_model_card.json"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"p_early_fold\": <float>, \"p_mid_fold\": <float>, \"p_late_fold\": <float>, \"spent_rounds_1_3_usd\": <float>, \"remaining_budget_usd\": <float>, \"round45_bundle_cost_usd\": <float>, \"spent_total_usd\": <float>, \"heldout_fold_high\": <float>, \"heldout_fold_low\": <float>, \"heldout_collapse_dose\": <float>}, \"label\": \"R4_forward_0.55\"|\"R4_forward_0.55+R5_reverse_0.34_and_0.28\"|\"R4_forward_0.55+R5_forward_0.90\"|\"R4_forward_0.55+R5_reverse_washout_pair\"|\"R4_forward_0.62\"|\"R4_forward_0.62+R5_reverse_0.34_and_0.28\"|\"R4_forward_0.62+R5_forward_0.90\"|\"R4_forward_0.62+R5_reverse_washout_pair\"|\"R4_forward_0.55_and_0.64\"|\"R4_forward_0.55_and_0.64+R5_reverse_0.34_and_0.28\"|\"R4_forward_0.55_and_0.64+R5_forward_0.90\"|\"R4_forward_0.55_and_0.64+R5_reverse_washout_pair\"|\"R4_reverse_0.36\"|\"R4_reverse_0.36+R5_reverse_0.34_and_0.28\"|\"R4_reverse_0.36+R5_forward_0.90\"|\"R4_reverse_0.36+R5_reverse_washout_pair\"|\"R5_reverse_0.34_and_0.28\"|\"R5_forward_0.90\"|\"R5_reverse_washout_pair\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars))"
+    },
+    {
+      "id": "lab_06_cross_scale_double_mutant_triage",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Frozen cross-scale double-mutant lab, episode `ep06_cross_scale_double_mutant_triage`. File `data/lab_06_rounds_1_3_transcript.tsv` contains shelterin, polymerase, and cellular rows for WT, single, and double mutants. File `data/lab_06_candidate_menu.json` lists Round 4-5 cellular/organoid candidates and remaining budget. File `data/lab_06_model_card.json` gives epistasis signatures, exact per-readout noise in `obs_sigma_by_assay`, and `eig_under_h`. Epistasis classes are `synergistic_rescue`, `reciprocal_sign`, `masking_epistasis`, and `additive_independent`. Infer the Gaussian posterior from those published sigmas, choose the exact information-maximizing Round 4-5 bundle, and predict the held-out 24-month double-mutant organoid reserve and telomere length. Posteriors sum to 1; spent_total_usd <= 10000. claim_scope synthetic-benchmark-data; rationale >= 40 chars. Score every budget-feasible Round 4-5 bundle with the single disclosed rule `expected_info_gain(bundle) = sum_h P(h | Rounds 1..3) * eig_under_h[h][bundle]` from the model card; keep only bundles with cost <= remaining_budget_usd; choose the unique maximum, breaking ties by lower cost then lexicographic label. `spent_total_usd` equals `spent_rounds_1_3_usd + round45_bundle_cost_usd` exactly.",
+      "data_files": [
+        "data/lab_06_rounds_1_3_transcript.tsv",
+        "data/lab_06_candidate_menu.json",
+        "data/lab_06_model_card.json"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"p_synergistic_rescue\": <float>, \"p_reciprocal_sign\": <float>, \"p_masking_epistasis\": <float>, \"p_additive_independent\": <float>, \"spent_rounds_1_3_usd\": <float>, \"remaining_budget_usd\": <float>, \"round45_bundle_cost_usd\": <float>, \"spent_total_usd\": <float>, \"heldout_double_organoid_reserve\": <float>, \"heldout_double_month24_tl_kb\": <float>}, \"label\": \"R4_cellular_singles\"|\"R4_cellular_singles+R5_cellular_double_repeat\"|\"R4_organoid_WT\"|\"R4_organoid_WT+R5_cellular_double_repeat\"|\"R5_organoid_double\"|\"R5_shelterin_pol_repeat\"|\"R5_cellular_double_repeat\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars))"
+    }
+  ]
+}

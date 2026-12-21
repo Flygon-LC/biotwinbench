@@ -1,5 +1,5 @@
 {
-  "submission_name": "grok-4.6-v0.3",
+  "submission_name": "grok-4.6-0.12.1",
   "suite_id": "polfidelitybench",
   "answers": {
     "B1_POLE": {
@@ -578,6 +578,101 @@
       },
       "claim_scope": "human-observational-cohort",
       "rationale": "Spearman correlations use average ranks over all 54 GTEx median-TPM rows including both cell preparations; blind organs are classed by polymerase/repair expression nearest to named tissues (cerebellum, heart/muscle, testis germline outlier, artery, GI mucosa). mRNA abundance is not functional enzyme activity."
+    },
+    "pol_x15_tautomeric_wc_misincorporation_biophysics": {
+      "values": {
+        "dg_gt": 6.291668967226049,
+        "dg_ac": 6.917306776386222,
+        "steric_shift": -0.955138282862213,
+        "ph_slope": 0.6613414425152845,
+        "mn_factor": 1.810041879812067,
+        "escape_wc": 0.5006502159143175,
+        "escape_wobble": 0.019720634723241096,
+        "escape_ratio": 25.38712485376005,
+        "wt_wc_s": 0.0015609975170256835,
+        "wt_wobble_s": 3.81174798553476e-05,
+        "wt_total_s": 0.001599114996881031,
+        "held_escaped_s": 0.020802244229713853
+      },
+      "label": "tautomeric_escape",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted latent WC/wobble mixture to log insertion and escaped rates; D275A forces unit escape. Synthetic stopped-flow table only; no clinical claim."
+    },
+    "pol_x16_rntp_steric_gate_rnaseh2_top1_id4_scars": {
+      "values": {
+        "gate": 94517.44247900623,
+        "m644g_fold": 4.477050550746968,
+        "l612m_fold": 2.5279104953641216,
+        "rer_capacity": 3468.502828204448,
+        "top1_capacity": 1260.1954812283998,
+        "sting_half": 3061.566870198345,
+        "hypo": 0.17153823008953414,
+        "kd": 0.11685246123060589,
+        "rNMP_incorporated": 8454.06108739569,
+        "rNMP_repaired_RER": 421.88948373543934,
+        "rNMP_top1_cleaved": 127.28651700118759,
+        "rNMP_persistent": 7904.885086659064,
+        "ID4": 3.0548764080285022,
+        "cGAS_STING": 0.9913608166153519,
+        "ISG15": 24.792659598768445,
+        "viability": 0.5012942358722492,
+        "double_ID4": 26.14302151496636,
+        "double_viability": 0.4270319713677352
+      },
+      "label": "scar_only_rescue",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Log-fit of rNMP incorporation, RER, TOP1 cleavage and cGAS-STING Hill signal on synthetic Pol-epsilon/delta steric-gate table; balances I=R+C+P. Not clinical."
+    },
+    "pol_x17_streisinger_homopolymer_slippage_mutsa_mutsb": {
+      "values": {
+        "initiation": 3.6450265669423687,
+        "slope": 0.44051009821766407,
+        "edit_max": 0.9482577869133476,
+        "cutoff": 3.006582753623025,
+        "alpha_capacity": 124.79442310451336,
+        "beta_capacity": 59.14217569289191,
+        "insertion_fraction": 0.37318971414315644,
+        "dimer_slipped": 61.82434749044114,
+        "dimer_edited": 55.89689553426283,
+        "dimer_alpha": 4.021082579083134,
+        "dimer_beta": 1.5880488783848064,
+        "dimer_indels": 0.3183204987103684,
+        "exo_msh6_mono": 298.40888286755086,
+        "exo_msh6_ID1": 111.36312569511996,
+        "exo_msh6_ID2": 187.0457571724309,
+        "exo_msh6_tetra": 10.610953181238509,
+        "exo_msh3_mono": 210.41390773099909,
+        "exo_msh3_ID1": 78.52430607787605,
+        "exo_msh3_ID2": 131.88960165312307,
+        "exo_msh3_tetra": 30.91217374522057,
+        "msi_onset_bp": 14.0
+      },
+      "label": "dissociated",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Streisinger slippage with MutS-alpha/beta motif filters fit on log indel channels; POLE-exo plus MSH6 vs MSH3 predicted at specified tract lengths. Synthetic only."
+    },
+    "pol_x18_pola_okazaki_nucleosome_dyad_scars": {
+      "values": {
+        "spacing_bp": 165.0,
+        "entry_bp": 72.0,
+        "barrier": 0.8618158891123012,
+        "displacement": 3.3857611225496687,
+        "shift_bp": 19.0,
+        "fen1": 0.3189159897975031,
+        "caf1": 0.4354459815589671,
+        "processivity": 0.6846662930928599,
+        "wt_mean": 0.34009945518983264,
+        "retained": 0.527591682144598,
+        "removed": 0.47240831785540205,
+        "fen1_removed": 0.26481689560360855,
+        "dna2_removed": 0.2075914222517935,
+        "wt_entry": 52.56024123123572,
+        "old_entry": 22.05125603963293,
+        "shifted_entry": 33.12015274316627
+      },
+      "label": "local_rescue_global_excess",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Periodic nucleosome-entry stall map recovered by correlation then log-density fit; CAF1 shift and FEN1 hypo jointly predicted. Synthetic Pol-alpha scars only."
     }
   }
 }

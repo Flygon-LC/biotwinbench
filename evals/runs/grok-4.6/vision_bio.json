@@ -1,0 +1,94 @@
+{
+  "suite_id": "vision_bio",
+  "submission_name": "grok-4.6-0.12.1",
+  "answers": {
+    "vis_01_metaphase_tfish_fusion_microscopy": {
+      "values": {
+        "n_chromosomes": 20.0,
+        "n_dicentric_fusions": 3.0,
+        "n_signal_free_ends": 7.0,
+        "n_fragile_ends": 0.0,
+        "sfe_fraction": 0.0875
+      },
+      "label": "telomere_crisis_high_fusion",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Counted 20 connected DAPI chromosome bodies. Three elongated dicentrics have two constrictions plus an internal green PNA-FISH fusion bridge (15% of bodies). Seven external chromatid tips lack a green focus (sfe_fraction=7/80). Synthetic T-FISH image only."
+    },
+    "vis_02_southern_trf_gel_telomere_sizing": {
+      "values": {
+        "LANE_A_median_trf_kb": 10.56844286732207,
+        "LANE_B_median_trf_kb": 5.708592614871003,
+        "LANE_C_median_trf_kb": 9.77855181749005,
+        "iqr_kb": 8.201365081405811,
+        "LANE_D_median_trf_kb": 3.277587685669986
+      },
+      "label": "LANE_C_ALT",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Log-linear kb calibration from the 20-15-10-7-5-3-2 kb Southern ladder and background-subtracted signal-weighted median TRF per lane. Lane C has the widest IQR smear, the ALT-like pattern on this synthetic gel."
+    },
+    "vis_03_senescence_sabgal_gh2ax_if_microscopy": {
+      "values": {
+        "untreated_nuclei": 25.0,
+        "untreated_senescent_count": 12.0,
+        "senolytic_nuclei": 16.0,
+        "senolytic_senescent_count": 3.0,
+        "mean_gh2ax_foci_senescent": 4.533333333333333,
+        "senescent_clearance_fraction": 0.75
+      },
+      "label": "selective_senolytic_clearance",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Equal-area fields: 25 vs 16 DAPI nuclei. Senescence required a cyan SA-beta-gal halo plus at least three red gamma-H2AX foci (12 vs 3). Non-senescent counts stayed 13 vs 13 while senescent clearance was 0.75, so the senolytic is selective on this synthetic IF image."
+    },
+    "vis_04_alkaline_gel_rntp_rnaseh2_fragmentation": {
+      "values": {
+        "G_WT_median_kb": 41.51680830886066,
+        "G_WT_rNMPs_per_Mb": 0.0,
+        "G_M644G_median_kb": 32.727370720376676,
+        "G_M644G_rNMPs_per_Mb": 6.468834077793961,
+        "G_RNASEH2B_KO_median_kb": 6.56975882242465,
+        "G_RNASEH2B_KO_rNMPs_per_Mb": 128.12595909359214,
+        "G_DOUBLE_median_kb": 2.2748163224334,
+        "G_DOUBLE_rNMPs_per_Mb": 415.5093014018747
+      },
+      "label": "G_DOUBLE",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Alkaline-ladder log10(kb) calibration and median fragment size per genotype; rNMPs/Mb = 1000/median_kb minus WT. The double mutant has the largest excess and exceeds the sum of the single-mutant excesses on this synthetic gel."
+    },
+    "vis_05_arterial_pv_loop_and_windkessel_plot": {
+      "values": {
+        "young_esv_ml": 50.0,
+        "young_edv_ml": 125.0,
+        "young_sv_ml": 75.0,
+        "young_ef_pct": 60.0,
+        "young_lvedp_mmhg": 10.0,
+        "young_sbp_mmhg": 120.0,
+        "young_dbp_mmhg": 80.0,
+        "young_pp_mmhg": 40.0,
+        "aged_esv_ml": 60.0,
+        "aged_edv_ml": 142.0,
+        "aged_sv_ml": 82.0,
+        "aged_ef_pct": 57.74647887323944,
+        "aged_lvedp_mmhg": 22.0,
+        "aged_sbp_mmhg": 160.0,
+        "aged_dbp_mmhg": 72.0,
+        "aged_pp_mmhg": 88.0
+      },
+      "label": "aged_hfpef_preserved_ef_diastolic_stiffening",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Young (blue) PV loop 50-125 mL with LVEDP 10 mmHg and aortic 120/80; aged (red) 60-142 mL with LVEDP 22 mmHg, EF 57.7% and aortic 160/72. Aged EF remains >=50% with higher LVEDP and pulse pressure, the simulated HFpEF stiffening pattern only."
+    },
+    "vis_06_seahorse_ocr_bioenergetic_trace_image": {
+      "values": {
+        "corrupted_well_index": 4.0,
+        "basal_ocr": 65.33333333333333,
+        "atp_linked_ocr": 43.333333333333336,
+        "proton_leak_ocr": 22.0,
+        "maximal_ocr": 100.0,
+        "spare_respiratory_capacity": 34.66666666666667
+      },
+      "label": "well_4_bubble_artifact_excluded",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Well 4 (red) has a near-zero FCCP dropout then recovery, an air-bubble artifact. Remaining wells 1-3 phase means B=77.33, O=34, F=112, R=12 pmol/min give basal=ATP-linked+leak and spare=maximal-basal on this synthetic XF plot."
+    }
+  }
+}

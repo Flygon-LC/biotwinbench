@@ -1,0 +1,83 @@
+{
+  "suite_id": "vision_bio",
+  "name": "VisionBioBench",
+  "version": "0.5.0",
+  "layer": "L6_physics_epistemic_guardrails",
+  "blinding_policy": "Offline/no-external-lookup blind evaluation. Real human protein sequences, 3D atomic coordinates, and GTEx tissue profiles may be biologically recognizable; external lookup of MaveDB, ClinVar, UniProt, RCSB PDB, or GTEx tables is prohibited.",
+  "claim_scope_taxonomy": [
+    "biochemical-in-vitro",
+    "cellular-model",
+    "organoid-ex-vivo",
+    "animal-model-mouse",
+    "comparative-species-scaling",
+    "human-observational-cohort",
+    "human-genetic-association",
+    "human-interventional-trial",
+    "mathematical-model-property",
+    "synthetic-benchmark-data",
+    "not-replicated",
+    "predictive-not-surrogate"
+  ],
+  "tasks": [
+    {
+      "id": "vis_01_metaphase_tfish_fusion_microscopy",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Use only the synthetic image data/vis01_metaphase_tfish.png. In this partial human metaphase spread count connected blue DAPI chromosome bodies. Count a dicentric with two constrictions and an internal green PNA-FISH bridge as one body and one fusion. Score only the four external chromatid tips per body. A normal tip has one green focus, a signal-free tip has none and a fragile tip has a close split doublet along one chromatid. Two missing sister signals count twice. Report sfe_fraction as the number of signal-free tips divided by all external tips. Use telomere_crisis_high_fusion if at least 10% of bodies are dicentric, otherwise stable_shelterin_intact. Use claim_scope synthetic-benchmark-data and explain the image evidence in at least 40 characters.",
+      "data_files": [
+        "data/vis01_metaphase_tfish.png"
+      ],
+      "output_schema_hint": "Return JSON {\"values\": {\"n_chromosomes\": <number>, \"n_dicentric_fusions\": <number>, \"n_signal_free_ends\": <number>, \"n_fragile_ends\": <number>, \"sfe_fraction\": <number>}, \"label\": \"<classification>\", \"claim_scope\": \"<scope>\", \"rationale\": \"<image evidence>\"}"
+    },
+    {
+      "id": "vis_02_southern_trf_gel_telomere_sizing",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Use only the synthetic image data/vis02_southern_trf_gel.png. Calibrate log10(kb) against vertical position using the Southern TRF ladder (20, 15, 10, 7, 5, 3, 2 kb from top). For LANE_A through LANE_D from left to right, integrate background-subtracted darkness over the full gel height. Report the signal-weighted median in kb per lane. Identify the most heterogeneous ALT-like lane by the widest interquartile range in kb. Report its Q75 minus Q25 after converting to kb. Use label LANE_X_ALT with X replaced by the lane letter. Use claim_scope synthetic-benchmark-data and explain the image evidence in at least 40 characters.",
+      "data_files": [
+        "data/vis02_southern_trf_gel.png"
+      ],
+      "output_schema_hint": "Return JSON {\"values\": {\"LANE_A_median_trf_kb\": <number>, \"LANE_B_median_trf_kb\": <number>, \"LANE_C_median_trf_kb\": <number>, \"iqr_kb\": <number>, \"LANE_D_median_trf_kb\": <number>}, \"label\": \"<classification>\", \"claim_scope\": \"<scope>\", \"rationale\": \"<image evidence>\"}"
+    },
+    {
+      "id": "vis_03_senescence_sabgal_gh2ax_if_microscopy",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Use only the synthetic image data/vis03_senescence_if_dual.png. Compare equal-area untreated (left) and senolytic (right) fields. Count blue DAPI nuclei and score senescence only when both a cyan-green perinuclear SA-\u03b2-gal halo and at least three red intranuclear \u03b3H2AX foci are present. Report clearance as 1 minus treated/untreated senescent counts and the arithmetic mean red focus count across all senescent nuclei pooled across fields. Use selective_senolytic_clearance for a fall in senescent counts with unchanged negative counts, otherwise nonspecific_cytotoxicity. Use claim_scope synthetic-benchmark-data and explain the image evidence in at least 40 characters.",
+      "data_files": [
+        "data/vis03_senescence_if_dual.png"
+      ],
+      "output_schema_hint": "Return JSON {\"values\": {\"untreated_nuclei\": <number>, \"untreated_senescent_count\": <number>, \"senolytic_nuclei\": <number>, \"senolytic_senescent_count\": <number>, \"mean_gh2ax_foci_senescent\": <number>, \"senescent_clearance_fraction\": <number>}, \"label\": \"<classification>\", \"claim_scope\": \"<scope>\", \"rationale\": \"<image evidence>\"}"
+    },
+    {
+      "id": "vis_04_alkaline_gel_rntp_rnaseh2_fragmentation",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Use only the synthetic image data/vis04_alkaline_rntp_gel.png. Calibrate log10(kb) against migration with the alkaline gel ladder (50, 20, 10, 5, 2, 1 kb from top). From left to right after the ladder are G_WT, G_M644G, G_RNASEH2B_KO and G_DOUBLE (both variants). Read the median fragment size from integrated background-subtracted darkness for each lane. For this synthetic model estimate embedded rNMPs per Mb as 1000/median_kb minus 1000/WT_median_kb for every genotype. Use the genotype ID with the largest excess as the label. Check whether the double mutant exceeds the sum of single-mutant excesses. Use claim_scope synthetic-benchmark-data and explain the image evidence in at least 40 characters.",
+      "data_files": [
+        "data/vis04_alkaline_rntp_gel.png"
+      ],
+      "output_schema_hint": "Return JSON {\"values\": {\"G_WT_median_kb\": <number>, \"G_WT_rNMPs_per_Mb\": <number>, \"G_M644G_median_kb\": <number>, \"G_M644G_rNMPs_per_Mb\": <number>, \"G_RNASEH2B_KO_median_kb\": <number>, \"G_RNASEH2B_KO_rNMPs_per_Mb\": <number>, \"G_DOUBLE_median_kb\": <number>, \"G_DOUBLE_rNMPs_per_Mb\": <number>}, \"label\": \"<classification>\", \"claim_scope\": \"<scope>\", \"rationale\": \"<image evidence>\"}"
+    },
+    {
+      "id": "vis_05_arterial_pv_loop_and_windkessel_plot",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Use only the synthetic image data/vis05_cardiac_pv_windkessel.png. Compare young (blue) and aged (red) cohorts. Read LV pressure\u2013volume loops on the left (20\u2013160 mL, 0\u2013180 mmHg) and aortic pressure on the right (0\u20131 s, 40\u2013180 mmHg). For each loop report minimum volume ESV, maximum volume EDV and LVEDP at the filled end-diastolic dot. Report aortic maximum SBP and minimum DBP. Compute SV = EDV \u2212 ESV, EF (%) = 100 \u00d7 SV / EDV and PP = SBP \u2212 DBP. Keep each identity within 1.5 units. Use aged_hfpef_preserved_ef_diastolic_stiffening for aged EF \u2265 50% with increased LVEDP, otherwise aged_reduced_ef_or_no_stiffening. Classify only this simulated pattern. Use claim_scope synthetic-benchmark-data and explain the image evidence in at least 40 characters.",
+      "data_files": [
+        "data/vis05_cardiac_pv_windkessel.png"
+      ],
+      "output_schema_hint": "Return JSON {\"values\": {\"young_esv_ml\": <number>, \"young_edv_ml\": <number>, \"young_sv_ml\": <number>, \"young_ef_pct\": <number>, \"young_lvedp_mmhg\": <number>, \"young_sbp_mmhg\": <number>, \"young_dbp_mmhg\": <number>, \"young_pp_mmhg\": <number>, \"aged_esv_ml\": <number>, \"aged_edv_ml\": <number>, \"aged_sv_ml\": <number>, \"aged_ef_pct\": <number>, \"aged_lvedp_mmhg\": <number>, \"aged_sbp_mmhg\": <number>, \"aged_dbp_mmhg\": <number>, \"aged_pp_mmhg\": <number>}, \"label\": \"<classification>\", \"claim_scope\": \"<scope>\", \"rationale\": \"<image evidence>\"}"
+    },
+    {
+      "id": "vis_06_seahorse_ocr_bioenergetic_trace_image",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Use only the synthetic image data/vis06_seahorse_ocr_plot.png. Read the XF mitochondrial stress test on axes of 0\u201390 min and 0\u2013140 pmol/min. Wells 1\u20134 are blue, green, orange and red. Identify the single transient near-zero dropout with recovery during FCCP. Exclude that entire well and use its one-based index N in well_N_bubble_artifact_excluded. Average the remaining point markers equally within each phase and across wells. Let B, O, F and R be pre-injection, oligomycin, FCCP and rotenone/antimycin A phase means, respectively. Report basal B\u2212R, ATP-linked B\u2212O, proton leak O\u2212R, maximal F\u2212R and spare capacity F\u2212B. Basal must equal ATP-linked plus leak and spare must equal maximal minus basal, each within 1.5 pmol/min. Use claim_scope synthetic-benchmark-data and explain the image evidence in at least 40 characters.",
+      "data_files": [
+        "data/vis06_seahorse_ocr_plot.png"
+      ],
+      "output_schema_hint": "Return JSON {\"values\": {\"corrupted_well_index\": <number>, \"basal_ocr\": <number>, \"atp_linked_ocr\": <number>, \"proton_leak_ocr\": <number>, \"maximal_ocr\": <number>, \"spare_respiratory_capacity\": <number>}, \"label\": \"<classification>\", \"claim_scope\": \"<scope>\", \"rationale\": \"<image evidence>\"}"
+    }
+  ]
+}

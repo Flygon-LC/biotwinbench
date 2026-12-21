@@ -4,17 +4,20 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
 from .adapters.inspect_adapter import export_inspect_suite
 from .adapters.kaggle_adapter import export_kaggle_benchmark_script
+from .adapters.multiformat_adapter import export_bio_formats, export_huggingface_dataset
 from .auditor import audit_all_suites
 from .blind_eval import aggregate_leaderboard, export_blind_packets, render_leaderboard_markdown
 from .grader import grade_submission
 from .loader import discover_suites, load_json, load_registry, load_suite
 from .runner import check_suite_examples
 from .schema import validate_registry_dict, validate_suite_dict
+from .sealed import grade_sealed_submission, seal_suite, verify_sealed_bundle
 
 
 def cmd_list(_args: argparse.Namespace) -> int:
@@ -105,9 +108,63 @@ def cmd_check_all(_args: argparse.Namespace) -> int:
 def cmd_export_kaggle(args: argparse.Namespace) -> int:
     suite, _ = load_suite(args.suite)
     out = Path(args.output)
-    export_kaggle_benchmark_script(suite, out)
-    print(f"Exported Kaggle Benchmarks SDK script to {out}")
+    export_kaggle_benchmark_script(suite, out, private_split=bool(args.private_split))
+    mode = "PRIVATE-SPLIT " if args.private_split else ""
+    print(f"Exported Kaggle Benchmarks SDK {mode}script to {out}")
     return 0
+
+
+def _resolve_seal_key(args: argparse.Namespace) -> str:
+    key = getattr(args, "key", None) or os.environ.get(getattr(args, "key_env", "BTB_SEAL_KEY") or "BTB_SEAL_KEY", "")
+    if not key:
+        raise ValueError("Provide a seal key via --key or environment variable (default BTB_SEAL_KEY).")
+    return key
+
+
+def cmd_seal(args: argparse.Namespace) -> int:
+    res = seal_suite(
+        args.suite,
+        Path(args.output),
+        _resolve_seal_key(args),
+        release_date=args.reveal_date,
+    )
+    print(json.dumps(res, indent=2))
+    return 0
+
+
+def cmd_verify_sealed(args: argparse.Namespace) -> int:
+    key = args.key or (os.environ.get(args.key_env, "") if args.key_env else "") or None
+    res = verify_sealed_bundle(Path(args.bundle), secret_key=key)
+    print(json.dumps(res, indent=2))
+    return 0
+
+
+def cmd_grade_sealed(args: argparse.Namespace) -> int:
+    receipt = grade_sealed_submission(Path(args.bundle), Path(args.submission), _resolve_seal_key(args))
+    print(json.dumps(receipt, indent=2))
+    rep = receipt["report"]
+    return 0 if rep["passed_tasks"] == rep["total_tasks"] else 1
+
+
+def cmd_lab(args: argparse.Namespace) -> int:
+    from .simulators import closed_loop_lab as lab
+
+    if args.lab_cmd == "list":
+        print(json.dumps({"episodes": lab.list_lab_episodes()}, indent=2))
+        return 0
+    if args.lab_cmd == "run-reference":
+        res = lab.run_reference_agent(args.episode, seed=args.seed)
+        print(json.dumps(res, indent=2))
+        return 0 if res.get("passed") else 1
+    if args.lab_cmd == "run-naive":
+        res = lab.run_naive_agent(args.episode, seed=args.seed)
+        print(json.dumps(res, indent=2))
+        return 0
+    if args.lab_cmd == "catalog":
+        sess = lab.LabSession(args.episode, seed=args.seed)
+        print(json.dumps(sess.catalog(), indent=2))
+        return 0
+    raise ValueError(f"Unknown lab subcommand: {args.lab_cmd}")
 
 
 def cmd_export_inspect(args: argparse.Namespace) -> int:
@@ -122,6 +179,20 @@ def cmd_export_blind(args: argparse.Namespace) -> int:
     out = Path(args.output)
     manifest = export_blind_packets(out, suite_ids=args.suites or None)
     print(f"Exported {manifest['total_tasks']} blind tasks across {len(manifest['suites'])} suite(s) to {out}")
+    return 0
+
+
+def cmd_export_hf(args: argparse.Namespace) -> int:
+    out = Path(args.output)
+    info = export_huggingface_dataset(out, suite_ids=args.suites or None)
+    print(json.dumps(info, indent=2))
+    return 0
+
+
+def cmd_export_bio(args: argparse.Namespace) -> int:
+    out = Path(args.output)
+    summary = export_bio_formats(out)
+    print(json.dumps(summary, indent=2))
     return 0
 
 
@@ -216,7 +287,35 @@ def main(argv: list[str] | None = None) -> int:
     p_kag = sub.add_parser("export-kaggle", help="Export a suite as a Kaggle Benchmarks SDK (@kbench.task) script")
     p_kag.add_argument("suite", help="Suite ID")
     p_kag.add_argument("-o", "--output", required=True, help="Output .py file path")
+    p_kag.add_argument("--private-split", action="store_true", help="Load hidden gold strictly from a sealed private vault")
     p_kag.set_defaults(func=cmd_export_kaggle)
+
+    p_seal = sub.add_parser("seal", help="Cryptographically seal a suite into a public blind packet, Merkle commitment, and encrypted gold vault")
+    p_seal.add_argument("suite", help="Suite ID")
+    p_seal.add_argument("-o", "--output", required=True, help="Output sealed bundle directory")
+    p_seal.add_argument("--key", default=None, help="Secret key (>=16 chars); prefer --key-env in production")
+    p_seal.add_argument("--key-env", default="BTB_SEAL_KEY", help="Environment variable holding the secret key")
+    p_seal.add_argument("--reveal-date", default=None, help="Optional planned reveal date (YYYY-MM-DD)")
+    p_seal.set_defaults(func=cmd_seal)
+
+    p_vseal = sub.add_parser("verify-sealed", help="Verify Merkle commitment of a sealed bundle (public inputs, plus gold if key given)")
+    p_vseal.add_argument("bundle", help="Path to sealed bundle directory")
+    p_vseal.add_argument("--key", default=None, help="Optional secret key to also verify encrypted gold vault")
+    p_vseal.add_argument("--key-env", default=None, help="Optional environment variable holding the secret key")
+    p_vseal.set_defaults(func=cmd_verify_sealed)
+
+    p_gseal = sub.add_parser("grade-sealed", help="Authenticate, decrypt in memory, and grade a submission against a sealed vault")
+    p_gseal.add_argument("bundle", help="Path to sealed bundle directory")
+    p_gseal.add_argument("submission", help="Path to blind submission JSON")
+    p_gseal.add_argument("--key", default=None, help="Secret key")
+    p_gseal.add_argument("--key-env", default="BTB_SEAL_KEY", help="Environment variable holding the secret key")
+    p_gseal.set_defaults(func=cmd_grade_sealed)
+
+    p_lab = sub.add_parser("lab", help="Run interactive multi-round $10k-budget closed-loop lab discovery episodes")
+    p_lab.add_argument("lab_cmd", choices=["list", "catalog", "run-reference", "run-naive"], help="Lab command")
+    p_lab.add_argument("--episode", default="ep01_telomere_rescue_epistasis", help="Lab episode ID")
+    p_lab.add_argument("--seed", type=int, default=42, help="Deterministic RNG seed")
+    p_lab.set_defaults(func=cmd_lab)
 
     p_ins = sub.add_parser("export-inspect", help="Export a suite as a UK AISI Inspect / Harbor evaluation script")
     p_ins.add_argument("suite", help="Suite ID")
@@ -227,6 +326,15 @@ def main(argv: list[str] | None = None) -> int:
     p_blind.add_argument("-o", "--output", default="evals/blind_packets", help="Output directory")
     p_blind.add_argument("--suites", nargs="*", help="Optional subset of suite IDs")
     p_blind.set_defaults(func=cmd_export_blind)
+
+    p_hf = sub.add_parser("export-hf", help="Export Hugging Face Datasets JSONL + Dataset Card + lm-evaluation-harness YAML")
+    p_hf.add_argument("-o", "--output", default="exports/huggingface", help="Output directory")
+    p_hf.add_argument("--suites", nargs="*", help="Optional subset of suite IDs")
+    p_hf.set_defaults(func=cmd_export_hf)
+
+    p_bio = sub.add_parser("export-bio", help="Export native bioinformatics formats (.vcf, .pdb, .fastq, .sbml)")
+    p_bio.add_argument("-o", "--output", default="exports/bio_formats", help="Output directory")
+    p_bio.set_defaults(func=cmd_export_bio)
 
     p_lb = sub.add_parser("leaderboard", help="Grade blind model runs and build leaderboard JSON/Markdown")
     p_lb.add_argument("--runs-dir", default="evals/runs", help="Directory containing per-model run subdirectories")

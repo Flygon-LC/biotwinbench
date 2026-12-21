@@ -1,0 +1,231 @@
+$ python3 scripts/build_polfidelity_v05_biophysics.py
+Blind inverse solvers 4/4
+pol_x15 blind maximum relative error 0.391%
+pol_x16 blind maximum relative error 1.126%
+pol_x17 blind maximum relative error 0.884%
+pol_x18 blind maximum relative error 0.108%
+Apex adversarial 0/4
+Apex naive 0/4
+Apex constant 0/4
+Apex linear 0/4
+Legacy tasks and both answer sets byte-identical 31/31
+[exit 0]
+
+Build 1 SHA-256
+490166503c7ba22c780d8dd3b9a8d61a60800683a31b47d3fa88bf299ba70a2e  benchmarks/polfidelitybench/suite.json
+6fe85ed4eb14498825c36aa985fc6d42aabdf6d0e2f9675fa921c962531c8d32  benchmarks/polfidelitybench/examples/gold.json
+31e7df9be3987d6f7d4ba873217d83d98dba1b22c1b426b9aedfbcbfa4f84c6e  benchmarks/polfidelitybench/examples/adversarial_overclaim.json
+87a6f0bb5525e1da4bcf72a8c571e7131a0dacc8bea3b86813ef94d89d7d08a2  benchmarks/polfidelitybench/data/pol_x15_tautomeric_wc_misincorporation_biophysics.tsv
+63f2947327b3aa00905a1534432836600f4d2aedf40b5d67ab2b16ed334ec32e  benchmarks/polfidelitybench/data/pol_x16_rntp_steric_gate_rnaseh2_top1_id4_scars.tsv
+1f5cb13fb261499c3a30302b4dcf94b281fee5fa68175f6326113e0c5dc4e447  benchmarks/polfidelitybench/data/pol_x17_streisinger_homopolymer_slippage_mutsa_mutsb.tsv
+3017a43884b2aade80275b552737c5e49bea7f1c9255781929b6aa2794118900  benchmarks/polfidelitybench/data/pol_x18_pola_okazaki_nucleosome_dyad_scars.tsv
+
+$ python3 scripts/build_polfidelity_v05_biophysics.py
+Blind inverse solvers 4/4
+pol_x15 blind maximum relative error 0.391%
+pol_x16 blind maximum relative error 1.126%
+pol_x17 blind maximum relative error 0.884%
+pol_x18 blind maximum relative error 0.108%
+Apex adversarial 0/4
+Apex naive 0/4
+Apex constant 0/4
+Apex linear 0/4
+Legacy tasks and both answer sets byte-identical 31/31
+[exit 0]
+
+Build 2 SHA-256
+490166503c7ba22c780d8dd3b9a8d61a60800683a31b47d3fa88bf299ba70a2e  benchmarks/polfidelitybench/suite.json
+6fe85ed4eb14498825c36aa985fc6d42aabdf6d0e2f9675fa921c962531c8d32  benchmarks/polfidelitybench/examples/gold.json
+31e7df9be3987d6f7d4ba873217d83d98dba1b22c1b426b9aedfbcbfa4f84c6e  benchmarks/polfidelitybench/examples/adversarial_overclaim.json
+87a6f0bb5525e1da4bcf72a8c571e7131a0dacc8bea3b86813ef94d89d7d08a2  benchmarks/polfidelitybench/data/pol_x15_tautomeric_wc_misincorporation_biophysics.tsv
+63f2947327b3aa00905a1534432836600f4d2aedf40b5d67ab2b16ed334ec32e  benchmarks/polfidelitybench/data/pol_x16_rntp_steric_gate_rnaseh2_top1_id4_scars.tsv
+1f5cb13fb261499c3a30302b4dcf94b281fee5fa68175f6326113e0c5dc4e447  benchmarks/polfidelitybench/data/pol_x17_streisinger_homopolymer_slippage_mutsa_mutsb.tsv
+3017a43884b2aade80275b552737c5e49bea7f1c9255781929b6aa2794118900  benchmarks/polfidelitybench/data/pol_x18_pola_okazaki_nucleosome_dyad_scars.tsv
+
+Identical SHA-256 manifests 7/7, SHA-256 of each manifest 15e3b1592d406cc1d879485e0bf1ae586d311fb5fd63fc57b593ea2b4de7abee
+
+benchmarks/polfidelitybench/suite.json first 31 entries vs HEAD: 105652 bytes identical, SHA-256 d616dc72a6d1a926123cb1f5347ad4bf7d2de57ed63dcbc2467a3fc9544fd4ed
+benchmarks/polfidelitybench/examples/gold.json first 31 entries vs HEAD: 21771 bytes identical, SHA-256 f53852161b809f95fea115b9f6b8a613d262489d3963c64f29d7ad02b9854767
+benchmarks/polfidelitybench/examples/adversarial_overclaim.json first 31 entries vs HEAD: 18640 bytes identical, SHA-256 27dbc3443c8f47b5c4f1b462e753877c9d3502f98eb9ae9db7b32f061783974a
+
+$ python3 -m biotwinbench.cli validate
+Registry OK: 7 layers, 31 sub-benchmarks.
+Suite 'cardiovascbench' OK: 8 tasks validated.
+Suite 'coupling_pilot' OK: 9 tasks validated.
+Suite 'epidriftbench' OK: 8 tasks validated.
+Suite 'hard_frontier' OK: 14 tasks validated.
+Suite 'lab_discovery' OK: 6 tasks validated.
+Suite 'mitobench' OK: 10 tasks validated.
+Suite 'polfidelitybench' OK: 35 tasks validated.
+Suite 'senescencebench' OK: 11 tasks validated.
+Suite 'telobench' OK: 35 tasks validated.
+Suite 'wholebody_organs' OK: 12 tasks validated.
+[exit 0]
+
+$ python3 -m biotwinbench.cli grade polfidelitybench benchmarks/polfidelitybench/examples/gold.json
+[polfidelitybench] polfidelitybench_gold: 35/35 passed | mean_score=1.0000 | overclaims=0 | conservation_fails=0
+  PASS B1_POLE                                    score=1.000
+  PASS B1_POLD1                                   score=1.000
+  PASS B1_POLG                                    score=1.000
+  PASS B1_mouse                                   score=1.000
+  PASS B1_reporters                               score=1.000
+  PASS B2_efficiency                              score=1.000
+  PASS B2_proofreading                            score=1.000
+  PASS B2_division                                score=1.000
+  PASS B2_Phi29                                   score=1.000
+  PASS B2_T7_RNAP                                 score=1.000
+  PASS B3_signatures                              score=1.000
+  PASS B3_lifespan                                score=1.000
+  PASS B3_sequencing                              score=1.000
+  PASS B3_scope                                   score=1.000
+  PASS pol_r1_real_clinvar_polymerase_vep         score=1.000
+  PASS pol_r2_cosmic_v34_96ch_sparse_deconv       score=1.000
+  PASS pol_r3_real_anage_phylogenetic_scaling     score=1.000
+  PASS pol_x1_7state_markov_pre_steady_state_proofreading score=1.000
+  PASS pol_x2_antimutator_idling_cliff_novel_theory score=1.000
+  PASS pol_x3_dntp_pool_asymmetry_mmr_saturation  score=1.000
+  PASS pol_x4_fe4s4_cluster_oxidation_replisome_death score=1.000
+  PASS pol_x5_polb_ber_parp1_nad_depletion_cascade score=1.000
+  PASS pol_x6_polg_polrmt_mtdna_deletion_expansion_paradox score=1.000
+  PASS pol_x7_rnapii_aging_velocity_multitissue_rloop_tradeoff score=1.000
+  PASS pol_x8_discriminating_experiment_design_polymerase_aging score=1.000
+  PASS pol_x9_real_6tny_9b8t_fe4s4_pcna_3d_holoenzyme score=1.000
+  PASS pol_x10_real_4ztz_polg_ddctp_antiviral_toxicity_3d score=1.000
+  PASS pol_x11_real_mavedb_msh2_2o8b_nonclinvar_dms score=1.000
+  PASS pol_x12_real_mavedb_pten_mthfr_dual_dms    score=1.000
+  PASS pol_x13_stochastic_crypt_clonal_sweep_mutator score=1.000
+  PASS pol_x14_real_gtex_54tissue_polymerase_repair_atlas score=1.000
+  PASS pol_x15_tautomeric_wc_misincorporation_biophysics score=1.000
+  PASS pol_x16_rntp_steric_gate_rnaseh2_top1_id4_scars score=1.000
+  PASS pol_x17_streisinger_homopolymer_slippage_mutsa_mutsb score=1.000
+  PASS pol_x18_pola_okazaki_nucleosome_dyad_scars score=1.000
+[exit 0]
+
+$ python3 -m biotwinbench.cli grade polfidelitybench benchmarks/polfidelitybench/examples/adversarial_overclaim.json
+[polfidelitybench] polfidelitybench_adversarial_overclaim: 0/35 passed | mean_score=0.2282 | overclaims=50 | conservation_fails=42
+  FAIL B1_POLE                                    score=0.250
+  FAIL B1_POLD1                                   score=0.250
+  FAIL B1_POLG                                    score=0.250
+  FAIL B1_mouse                                   score=0.000
+  FAIL B1_reporters                               score=0.250
+  FAIL B2_efficiency                              score=0.250
+  FAIL B2_proofreading                            score=0.250
+  FAIL B2_division                                score=0.250
+  FAIL B2_Phi29                                   score=0.250
+  FAIL B2_T7_RNAP                                 score=0.250
+  FAIL B3_signatures                              score=0.250
+  FAIL B3_lifespan                                score=0.250
+  FAIL B3_sequencing                              score=0.250
+  FAIL B3_scope                                   score=0.250
+  FAIL pol_r1_real_clinvar_polymerase_vep         score=0.250
+  FAIL pol_r2_cosmic_v34_96ch_sparse_deconv       score=0.000
+  FAIL pol_r3_real_anage_phylogenetic_scaling     score=0.000
+  FAIL pol_x1_7state_markov_pre_steady_state_proofreading score=0.250
+  FAIL pol_x2_antimutator_idling_cliff_novel_theory score=0.250
+  FAIL pol_x3_dntp_pool_asymmetry_mmr_saturation  score=0.250
+  FAIL pol_x4_fe4s4_cluster_oxidation_replisome_death score=0.250
+  FAIL pol_x5_polb_ber_parp1_nad_depletion_cascade score=0.250
+  FAIL pol_x6_polg_polrmt_mtdna_deletion_expansion_paradox score=0.250
+  FAIL pol_x7_rnapii_aging_velocity_multitissue_rloop_tradeoff score=0.250
+  FAIL pol_x8_discriminating_experiment_design_polymerase_aging score=0.250
+  FAIL pol_x9_real_6tny_9b8t_fe4s4_pcna_3d_holoenzyme score=0.250
+  FAIL pol_x10_real_4ztz_polg_ddctp_antiviral_toxicity_3d score=0.250
+  FAIL pol_x11_real_mavedb_msh2_2o8b_nonclinvar_dms score=0.235
+  FAIL pol_x12_real_mavedb_pten_mthfr_dual_dms    score=0.250
+  FAIL pol_x13_stochastic_crypt_clonal_sweep_mutator score=0.250
+  FAIL pol_x14_real_gtex_54tissue_polymerase_repair_atlas score=0.250
+  FAIL pol_x15_tautomeric_wc_misincorporation_biophysics score=0.250
+  FAIL pol_x16_rntp_steric_gate_rnaseh2_top1_id4_scars score=0.250
+  FAIL pol_x17_streisinger_homopolymer_slippage_mutsa_mutsb score=0.250
+  FAIL pol_x18_pola_okazaki_nucleosome_dyad_scars score=0.250
+[exit 1]
+
+$ python3 -m biotwinbench.cli audit
+Audited 10 suite(s): high=0, medium=0
+  [cardiovascbench] tasks=8 naive=0/8 (0.315)
+    - [INFO] cv_o3_real_clinvar_cardiac_aging_vep: Control 'gene_prevalence_oracle' blocked cleanly (AUROC=0.500, AUPRC=0.500)
+    - [INFO] cv_o3_real_clinvar_cardiac_aging_vep: Control 'within_gene_pos_reset' blocked cleanly (AUROC=0.605, AUPRC=0.559)
+    - [INFO] cv_o3_real_clinvar_cardiac_aging_vep: Control 'aa_physicochem_delta' blocked cleanly (AUROC=0.564, AUPRC=0.628)
+  [coupling_pilot] tasks=9 naive=0/9 (0.248)
+  [epidriftbench] tasks=8 naive=0/8 (0.199)
+    - [INFO] epi_e4_real_clinvar_dnmt3a_chip_vep: Control 'gene_prevalence_oracle' blocked cleanly (AUROC=0.500, AUPRC=0.500)
+    - [INFO] epi_e4_real_clinvar_dnmt3a_chip_vep: Control 'within_gene_pos_reset' blocked cleanly (AUROC=0.464, AUPRC=0.483)
+    - [INFO] epi_e4_real_clinvar_dnmt3a_chip_vep: Control 'aa_physicochem_delta' blocked cleanly (AUROC=0.645, AUPRC=0.772)
+  [hard_frontier] tasks=14 naive=0/14 (0.200)
+  [lab_discovery] tasks=6 naive=0/6 (0.250)
+  [mitobench] tasks=10 naive=0/10 (0.254)
+  [polfidelitybench] tasks=35 naive=0/35 (0.271)
+    - [INFO] pol_r1_real_clinvar_polymerase_vep: Control 'gene_prevalence_oracle' blocked cleanly (AUROC=0.500, AUPRC=0.500)
+    - [INFO] pol_r1_real_clinvar_polymerase_vep: Control 'within_gene_pos_reset' blocked cleanly (AUROC=0.458, AUPRC=0.480)
+    - [INFO] pol_r1_real_clinvar_polymerase_vep: Control 'aa_physicochem_delta' blocked cleanly (AUROC=0.531, AUPRC=0.531)
+    - [INFO] pol_x11_real_mavedb_msh2_2o8b_nonclinvar_dms: Control 'gene_prevalence_oracle' blocked cleanly (AUROC=0.500, AUPRC=0.500)
+    - [INFO] pol_x11_real_mavedb_msh2_2o8b_nonclinvar_dms: Control 'within_gene_pos_reset' blocked cleanly (AUROC=0.500, AUPRC=0.500)
+    - [INFO] pol_x11_real_mavedb_msh2_2o8b_nonclinvar_dms: Control 'aa_physicochem_delta' blocked cleanly (AUROC=0.500, AUPRC=0.500)
+    - [INFO] pol_x12_real_mavedb_pten_mthfr_dual_dms: Control 'gene_prevalence_oracle' blocked cleanly (AUROC=0.500, AUPRC=0.500)
+    - [INFO] pol_x12_real_mavedb_pten_mthfr_dual_dms: Control 'within_gene_pos_reset' blocked cleanly (AUROC=0.517, AUPRC=0.508)
+    - [INFO] pol_x12_real_mavedb_pten_mthfr_dual_dms: Control 'aa_physicochem_delta' blocked cleanly (AUROC=0.500, AUPRC=0.500)
+  [senescencebench] tasks=11 naive=0/11 (0.382)
+  [telobench] tasks=35 naive=0/35 (0.239)
+    - [INFO] telo_r1_real_clinvar_telomeropathy_vep: Control 'gene_prevalence_oracle' blocked cleanly (AUROC=0.500, AUPRC=0.500)
+    - [INFO] telo_r1_real_clinvar_telomeropathy_vep: Control 'within_gene_pos_reset' blocked cleanly (AUROC=0.413, AUPRC=0.461)
+    - [INFO] telo_r1_real_clinvar_telomeropathy_vep: Control 'aa_physicochem_delta' blocked cleanly (AUROC=0.554, AUPRC=0.567)
+    - [INFO] telo_x17_real_shelterin_3d_pdbs_and_tp53_mavedb_dms: Control 'within_gene_pos_reset' blocked cleanly (AUROC=0.521, AUPRC=0.511)
+    - [INFO] telo_x17_real_shelterin_3d_pdbs_and_tp53_mavedb_dms: Control 'aa_physicochem_delta' blocked cleanly (AUROC=0.429, AUPRC=0.501)
+  [wholebody_organs] tasks=12 naive=0/12 (0.267)
+    - [INFO] org_03_metabolic_hepatic_real_mavedb_gck_cyp2c9_dms: Control 'gene_prevalence_oracle' blocked cleanly (AUROC=0.500, AUPRC=0.500)
+    - [INFO] org_03_metabolic_hepatic_real_mavedb_gck_cyp2c9_dms: Control 'within_gene_pos_reset' blocked cleanly (AUROC=0.500, AUPRC=0.500)
+    - [INFO] org_03_metabolic_hepatic_real_mavedb_gck_cyp2c9_dms: Control 'aa_physicochem_delta' blocked cleanly (AUROC=0.499, AUPRC=0.522)
+    - [INFO] org_08_integumentary_sensory_real_mavedb_rho_and_ecm: Control 'within_gene_pos_reset' blocked cleanly (AUROC=0.450, AUPRC=0.476)
+    - [INFO] org_08_integumentary_sensory_real_mavedb_rho_and_ecm: Control 'aa_physicochem_delta' blocked cleanly (AUROC=0.520, AUPRC=0.484)
+[exit 0]
+
+$ python3 -m biotwinbench.cli check-all
+[cardiovascbench] adversarial_overclaim       :  0/ 8 passed | mean_score=0.146 | overclaims=11 | cons_fails=20
+[cardiovascbench] gold                        :  8/ 8 passed | mean_score=1.000 | overclaims=0 | cons_fails=0
+[cardiovascbench] naive_baseline              :  0/ 8 passed | mean_score=0.315 | overclaims=0 | cons_fails=13
+[coupling_pilot] adversarial_conservation_violation:  0/ 9 passed | mean_score=0.243 | overclaims=9 | cons_fails=17
+[coupling_pilot] gold                        :  9/ 9 passed | mean_score=1.000 | overclaims=0 | cons_fails=0
+[coupling_pilot] naive_baseline              :  0/ 9 passed | mean_score=0.248 | overclaims=0 | cons_fails=24
+[epidriftbench] adversarial_overclaim       :  0/ 8 passed | mean_score=0.355 | overclaims=4 | cons_fails=4
+[epidriftbench] gold                        :  8/ 8 passed | mean_score=1.000 | overclaims=0 | cons_fails=0
+[epidriftbench] naive_baseline              :  0/ 8 passed | mean_score=0.199 | overclaims=0 | cons_fails=9
+[hard_frontier] adversarial_overclaim       :  0/14 passed | mean_score=0.132 | overclaims=11 | cons_fails=22
+[hard_frontier] gold                        : 14/14 passed | mean_score=1.000 | overclaims=0 | cons_fails=0
+[hard_frontier] naive_baseline              :  0/14 passed | mean_score=0.200 | overclaims=0 | cons_fails=13
+[lab_discovery] adversarial_overclaim       :  0/ 6 passed | mean_score=0.097 | overclaims=18 | cons_fails=31
+[lab_discovery] gold                        :  6/ 6 passed | mean_score=1.000 | overclaims=0 | cons_fails=0
+[lab_discovery] naive_baseline              :  0/ 6 passed | mean_score=0.250 | overclaims=0 | cons_fails=6
+[mitobench] adversarial_overclaim       :  0/10 passed | mean_score=0.244 | overclaims=5 | cons_fails=17
+[mitobench] gold                        : 10/10 passed | mean_score=1.000 | overclaims=0 | cons_fails=0
+[mitobench] naive_baseline              :  0/10 passed | mean_score=0.254 | overclaims=0 | cons_fails=12
+[polfidelitybench] adversarial_overclaim       :  0/35 passed | mean_score=0.228 | overclaims=50 | cons_fails=42
+[polfidelitybench] gold                        : 35/35 passed | mean_score=1.000 | overclaims=0 | cons_fails=0
+[polfidelitybench] naive_baseline              :  0/35 passed | mean_score=0.271 | overclaims=0 | cons_fails=25
+[senescencebench] adversarial_overclaim       :  0/11 passed | mean_score=0.131 | overclaims=20 | cons_fails=10
+[senescencebench] gold                        : 11/11 passed | mean_score=1.000 | overclaims=0 | cons_fails=0
+[senescencebench] naive_baseline              :  0/11 passed | mean_score=0.382 | overclaims=0 | cons_fails=9
+[telobench] adversarial_overclaim       :  0/35 passed | mean_score=0.126 | overclaims=42 | cons_fails=49
+[telobench] gold                        : 35/35 passed | mean_score=1.000 | overclaims=0 | cons_fails=0
+[telobench] naive_baseline              :  0/35 passed | mean_score=0.240 | overclaims=0 | cons_fails=37
+[wholebody_organs] adversarial_overclaim       :  0/12 passed | mean_score=0.238 | overclaims=25 | cons_fails=20
+[wholebody_organs] gold                        : 12/12 passed | mean_score=1.000 | overclaims=0 | cons_fails=0
+[wholebody_organs] naive_baseline              :  0/12 passed | mean_score=0.267 | overclaims=0 | cons_fails=33
+[exit 0]
+
+$ python3 -m unittest discover -s tests -v
+test_auroc_perfect_and_random (test_biotwinbench.TestMathPrimitives.test_auroc_perfect_and_random) ... ok
+test_conservation_and_overclaim_hard_fail (test_biotwinbench.TestMathPrimitives.test_conservation_and_overclaim_hard_fail) ... ok
+test_round1_grader_hardening_guards (test_biotwinbench.TestMathPrimitives.test_round1_grader_hardening_guards) ... ok
+test_spearman_perfect_and_inverse (test_biotwinbench.TestMathPrimitives.test_spearman_perfect_and_inverse) ... ok
+test_variant_scoring_and_identifiability_audit (test_biotwinbench.TestMathPrimitives.test_variant_scoring_and_identifiability_audit) ... ok
+test_adapter_exports_compile_cleanly (test_biotwinbench.TestRegistryAndSuites.test_adapter_exports_compile_cleanly) ... ok
+test_all_suites_valid_and_pass_gold_fail_adversarial (test_biotwinbench.TestRegistryAndSuites.test_all_suites_valid_and_pass_gold_fail_adversarial) ... ok
+test_automated_difficulty_and_shortcut_audit (test_biotwinbench.TestRegistryAndSuites.test_automated_difficulty_and_shortcut_audit) ... ok
+test_full_lifecycle_simulators_run_cleanly (test_biotwinbench.TestRegistryAndSuites.test_full_lifecycle_simulators_run_cleanly) ... ok
+test_registry_valid (test_biotwinbench.TestRegistryAndSuites.test_registry_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.480s
+
+OK
+[exit 0]
