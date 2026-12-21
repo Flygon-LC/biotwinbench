@@ -2,7 +2,7 @@
   "umbrella_name": "BioTwinBench",
   "version": "0.4.0",
   "as_of": "2026-12-21",
-  "description": "Machine-readable 7-layer whole-human computational biology benchmark registry. Wrapped external suites are referenced, not rebuilt.",
+  "description": "Machine-readable 7-layer whole-human computational biology benchmark registry. Wrapped external suites are referenced, not rebuilt. Open Aging Bench (github.com/Flygon-LC/open-aging-bench) is the real-data track: its tasks score methods on measured data they never saw, at layers L1-L3.",
   "layers": [
     {
       "id": "L0_molecular_machinery",
@@ -1354,6 +1354,124 @@
         "epistemic_scope_audit"
       ],
       "anti_duplication_notes": "Constructed specifically after BioTwinBench Core v0.1 blind red-teaming showed 96-100% saturation by agentic frontier models on explicit-formula tasks."
+    },
+    {
+      "id": "oab_epigenome",
+      "name": "Open Aging Bench: epigenome (real held-out data)",
+      "layer": "L1_regulatory_epigenome",
+      "status": "wrapped_external",
+      "domain": "held_out_epigenetic_response",
+      "organ_system": null,
+      "interface_outputs": [
+        "held_out_prediction_score"
+      ],
+      "interface_inputs": [
+        "public_training_split"
+      ],
+      "simulation_engines": [
+        "open_aging_bench_sandbox_checker"
+      ],
+      "data_sources": [
+        "GEO GSE165177 (Gill et al. 2022, transient reprogramming)",
+        "GEO GSE41037 and GSE20236 (blood DNA methylation)"
+      ],
+      "primary_metrics": [
+        "mean_pearson_residual",
+        "median_ae_years"
+      ],
+      "upstream_dependencies": [],
+      "downstream_targets": [
+        "epidriftbench"
+      ],
+      "external_url": "https://github.com/Flygon-LC/open-aging-bench",
+      "open_aging_bench_tasks": [
+        "reprogramming-response",
+        "methylation-age"
+      ],
+      "anti_duplication_notes": "BioTwinBench's real-data track. Scored in the Open Aging Bench repository, where a method is one file run in a sandbox and scored on measured data it never saw. Referenced here, not re-hosted, so simulator-scored suites at this layer can be checked against real measurements."
+    },
+    {
+      "id": "oab_organelles",
+      "name": "Open Aging Bench: organelles (real held-out data)",
+      "layer": "L2_organelles_bioenergetics",
+      "status": "wrapped_external",
+      "domain": "held_out_organelle_response",
+      "organ_system": null,
+      "interface_outputs": [
+        "held_out_prediction_score"
+      ],
+      "interface_inputs": [
+        "public_training_split"
+      ],
+      "simulation_engines": [
+        "open_aging_bench_sandbox_checker"
+      ],
+      "data_sources": [
+        "GEO GSE179848 (Sturm et al. 2022, mitochondrial stress)",
+        "GEO GSE56158 (Picard et al. 2014, m.3243A>G cybrids)",
+        "GEO GSE106928 (Samarani et al. 2018, sucrose loading)"
+      ],
+      "primary_metrics": [
+        "mean_pearson_lfc",
+        "mean_pearson_residual"
+      ],
+      "upstream_dependencies": [],
+      "downstream_targets": [
+        "mitobench",
+        "lysosome_er_bench"
+      ],
+      "external_url": "https://github.com/Flygon-LC/open-aging-bench",
+      "open_aging_bench_tasks": [
+        "mito-stress-response",
+        "mtdna-heteroplasmy",
+        "lysosomal-storage-response"
+      ],
+      "anti_duplication_notes": "BioTwinBench's real-data track. Scored in the Open Aging Bench repository, where a method is one file run in a sandbox and scored on measured data it never saw. Referenced here, not re-hosted, so simulator-scored suites at this layer can be checked against real measurements."
+    },
+    {
+      "id": "oab_cell_fate",
+      "name": "Open Aging Bench: cell fate (real held-out data)",
+      "layer": "L3_cellular_fate_ecm",
+      "status": "wrapped_external",
+      "domain": "held_out_senescence_and_cell_loss",
+      "organ_system": null,
+      "interface_outputs": [
+        "held_out_prediction_score"
+      ],
+      "interface_inputs": [
+        "public_training_split"
+      ],
+      "simulation_engines": [
+        "open_aging_bench_sandbox_checker"
+      ],
+      "data_sources": [
+        "GEO GSE130727 (Casella et al. 2019)",
+        "GEO GSE63577 (Marthandan et al. 2016)",
+        "GEO GSE226225 (single-cell senescence onset)",
+        "GEO GSE179848 (Sturm et al. 2022, culture aging)",
+        "myofiber and senescent-cell screen datasets named in each task brief"
+      ],
+      "primary_metrics": [
+        "mean_pearson_lfc",
+        "mean_pearson_residual",
+        "mae",
+        "balanced_error"
+      ],
+      "upstream_dependencies": [],
+      "downstream_targets": [
+        "senescencebench",
+        "stemnichebench"
+      ],
+      "external_url": "https://github.com/Flygon-LC/open-aging-bench",
+      "open_aging_bench_tasks": [
+        "senescence-transfer",
+        "senescence-cross-study",
+        "senescence-onset",
+        "culture-aging-trajectory",
+        "senescent-cells-screen",
+        "cell-loss-fibers"
+      ],
+      "anti_duplication_notes": "BioTwinBench's real-data track. Scored in the Open Aging Bench repository, where a method is one file run in a sandbox and scored on measured data it never saw. Referenced here, not re-hosted, so simulator-scored suites at this layer can be checked against real measurements."
     }
   ]
 }

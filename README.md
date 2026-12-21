@@ -35,6 +35,20 @@ Full machine-readable results live in [`evals/leaderboard.json`](evals/leaderboa
 
 ---
 
+## Real-Data Track: Open Aging Bench
+
+Most BioTwinBench answers are checked against stored solutions, many of them computed by the simulators below. A model that matches a simulator has matched our model of the biology, not the biology itself. [Open Aging Bench](https://github.com/Flygon-LC/open-aging-bench) is the check on that: its tasks ask a method to predict real measurements it never saw, scored by a sandboxed checker on held-out data.
+
+| Layer | Registry entry | Open Aging Bench tasks |
+|---|---|---|
+| L1 Regulatory genome and epigenome | `oab_epigenome` | `reprogramming-response`, `methylation-age` |
+| L2 Organelles and bioenergetics | `oab_organelles` | `mito-stress-response`, `mtdna-heteroplasmy`, `lysosomal-storage-response` |
+| L3 Cellular fate, senescence, and ECM | `oab_cell_fate` | `senescence-transfer`, `senescence-cross-study`, `senescence-onset`, `culture-aging-trajectory`, `senescent-cells-screen`, `cell-loss-fibers` |
+
+Open Aging Bench keeps its own repository because it takes contributions differently: a method is one Python file in a pull request, run in a read-only sandbox, rather than a model answering a fixed task set. Its population death-rate tasks are side measurements of aging as a whole and are not registered as BioTwinBench layers. Both leaderboards are on [Flygon Labs](https://labs.flygonlc.com/aging/bench).
+
+---
+
 ## Full-Lifecycle Open Simulation Engines (`biotwinbench/simulators/`)
 
 Pure Python 3 stdlib simulators enabling open, reproducible in-silico perturbation experiments across molecular machinery and whole-human 10-organ physiology:
@@ -54,7 +68,7 @@ biotwinbench simulate --engine human_body --protocol balanced_multiorgan_geropro
 
 ---
 
-## Architecture: The 7-Layer Whole-Human Benchmark Array (138 Live Tasks, 31 Registered Sub-Benchmarks, All 10/10 Organ Systems Live)
+## Architecture: The 7-Layer Whole-Human Benchmark Array (138 Live Tasks, 34 Registered Sub-Benchmarks, All 10/10 Organ Systems Live)
 
 Full blueprint: [`spec/architecture.md`](spec/architecture.md) and [`spec/registry.json`](spec/registry.json).
 
@@ -77,7 +91,7 @@ git clone https://github.com/Flygon-LC/biotwinbench.git
 cd biotwinbench
 pip install -e ".[dev]"
 
-# Validate 7-layer registry (31 sub-benchmarks, all 10 L4 organs live) + all 9 suites (138 tasks)
+# Validate 7-layer registry (34 sub-benchmarks, all 10 L4 organs live) + all 9 suites (138 tasks)
 biotwinbench validate
 
 # Verify 138/138 gold (1.000), 0/138 adversarial, and 0/138 naive lower-bound baselines
