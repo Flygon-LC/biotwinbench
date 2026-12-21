@@ -1,0 +1,135 @@
+{
+  "submission_name": "Gemini 4 Carbon (blind)",
+  "suite_id": "telobench",
+  "answers": {
+    "telo_a1_tpp1_tel_patch_mechanism": {
+      "label": "recruitment_and_processivity_loss",
+      "confidence": 0.95,
+      "claim_scope": "human-genetic-association",
+      "rationale": "ACD p.K170del disrupts the acidic/basic TEL-patch surface on the TPP1 OB-fold that directly binds the hTERT TEN domain to recruit telomerase to chromosome ends and stimulate repeat-addition translocation processivity. Chromosome-end protection remains largely intact because TPP1's POT1-binding RD domain and TIN2-interacting C-terminal tether are preserved, allowing POT1-TPP1 assembly on single-stranded G-overhangs to repress ATR signaling."
+    },
+    "telo_a1_pot1_cancer_paradox": {
+      "label": "long_telomere_cancer_predisposition",
+      "confidence": 0.95,
+      "claim_scope": "human-genetic-association",
+      "rationale": "Heterozygous germline POT1 OB1/OB2 variants (e.g., p.Y89C, p.Q94E, p.R273L) weaken single-stranded G-overhang binding while preserving TPP1 tethering, relieving POT1-mediated cis-inhibition of telomerase access. Unlike short-telomere bone marrow failure syndromes, this causes excessively elongated telomeres that bypass replicative senescence checkpoints and sustain clonal expansion of mutated somatic progenitors, predisposing carriers to familial melanoma, glioma, chronic lymphocytic leukemia, and angiosarcoma."
+    },
+    "telo_a1_multigene_rnp_shelterin_panel": {
+      "labels": {
+        "TERT_p.V694M": "loss_of_catalytic_activity",
+        "TERT_p.G100V": "recruitment_defect_catalysis_intact",
+        "ACD_p.K170del": "recruitment_defect_catalysis_intact",
+        "TINF2_p.R282H": "severe_short_telomere_tbd",
+        "POT1_p.Y89C": "long_telomere_cancer_predisposition",
+        "TERC_r.52_55del": "loss_of_catalytic_activity"
+      },
+      "rationale": "TERT p.V694M (RT palm domain) and TERC r.52_55del (RNA template disruption) directly impair intrinsic RNP reverse-transcriptase catalysis. TERT p.G100V (TEN-domain DAT motif) and ACD p.K170del (TPP1 TEL-patch) disrupt the TERT-TPP1 recruitment interface while leaving core RNP catalytic activity intact. TINF2 p.R282H (exon 6 DC cluster) drives dominant severe short-telomere dyskeratosis congenita/TBD, whereas POT1 p.Y89C impairs OB1 ssDNA capping regulation to produce long-telomere familial cancer predisposition."
+    },
+    "telo_a1_tert_catalytic_severity_ranking": {
+      "scores": {
+        "TERT_p.A279T": 0.05,
+        "TERT_p.A1062T": 0.12,
+        "TERT_p.H412Y": 0.3,
+        "TERT_p.V791I": 0.52,
+        "TERT_p.R865H": 0.78,
+        "TERT_p.D712A": 1.0,
+        "TERT_p.D868A": 1.0,
+        "TERT_p.D869A": 1.0
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "In reconstituted in vitro telomerase primer-extension and TRAP assays, common polymorphisms p.A279T and p.A1062T retain near-wild-type catalysis, p.H412Y is a mild linker/TRBD hypomorph, p.V791I moderately reduces RT catalysis, and motif-C TBD mutant p.R865H severely impairs synthesis. Alanine substitutions of the invariant metal-coordinating catalytic aspartate triad (motif A p.D712A and motif C p.D868A, p.D869A) completely abolish nucleotide transfer activity."
+    },
+    "telo_a2_tmm_multilabel_classification": {
+      "labels": {
+        "SAMPLE_01": "telomerase_positive",
+        "SAMPLE_02": "alt_positive",
+        "SAMPLE_03": "alt_positive",
+        "SAMPLE_04": "telomerase_positive",
+        "SAMPLE_05": "alt_positive",
+        "SAMPLE_06": "tmm_negative",
+        "SAMPLE_07": "telomerase_positive",
+        "SAMPLE_08": "alt_positive"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Across the synthetic tumor profiles, SAMPLE_01 (-124C>T), SAMPLE_04 (-146C>T with benign passenger ATRX p.Q929E), and SAMPLE_07 (TERT amplification) exhibit high TERT mRNA (14.2-22.7 TPM) without C-circles or APBs (telomerase_positive). SAMPLE_02 (ATRX truncating), SAMPLE_03 (ATRX helicase missense + RB1 homdel), SAMPLE_05 (DAXX frameshift), and SAMPLE_08 (ATRX splice + H3F3A G34R) show silenced TERT (<=0.2 TPM), high C-circle Z-scores (5.4-6.8), high TCAGGG TVR ratios, elevated length CV, and APB foci (alt_positive). SAMPLE_06 lacks both TERT expression and ALT markers (tmm_negative)."
+    },
+    "telo_a2_atrx_helicase_missense_driver": {
+      "label": "SAMPLE_03",
+      "confidence": 0.95,
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "In the synthetic cohort, SAMPLE_03 uniquely pairs a pathogenic ATRX helicase-domain missense variant (p.R1739Q_helicase) with biallelic RB1 loss (homdel), silent TERT (0.2 TPM), elevated C-circles (Z = 5.4), high telomere length heterogeneity (CV = 0.71), and APB foci (3.6/cell), distinguishing it from truncating/splice ATRX ALT samples (SAMPLE_02, SAMPLE_08) and the benign ATRX passenger variant in TERT-promoter-driven SAMPLE_04."
+    },
+    "telo_a2_alt_vs_telomerase_group_stats": {
+      "values": {
+        "alt_mean_c_circle_z": 6.049999999999999,
+        "tel_mean_c_circle_z": -0.13333333333333333,
+        "alt_mean_tvr_ratio": 0.28,
+        "tel_mean_tvr_ratio": 0.04666666666666667,
+        "alt_mean_tert_tpm": 0.1375,
+        "tel_mean_tert_tpm": 18.433333333333334
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Exact group means over the synthetic profiles show strong separation between the 4 ALT-positive samples (mean C-circle Z = 6.05, TCAGGG TVR ratio = 0.28, TERT = 0.1375 TPM) and the 3 telomerase-positive samples (mean C-circle Z = -0.1333333, TVR ratio = 0.0466667, TERT = 18.4333333 TPM), excluding TMM-negative SAMPLE_06."
+    },
+    "telo_a3_qc_and_critical_tail_bp": {
+      "values": {
+        "qc_pass_reads": 46,
+        "excluded_artifact_reads": 2,
+        "mean_canonical_bp": 5833.695652173913,
+        "median_canonical_bp": 6240.0,
+        "p10_critical_tail_bp": 2955.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "These chromosome-arm long-read measurements are synthetic benchmark data: excluding 2 QC-failing artifact reads (chimeric_inverted and low_q_truncated) leaves 46 PASS reads with median 6240.0 bp and mean 5833.695652 bp, whereas p10 drops to 2955.0 bp. Because DNA-damage checkpoints and replicative arrest are triggered by a few critically short uncapped chromosome ends rather than average telomere content, p10 captures left-tail uncapping risk concealed by the median."
+    },
+    "telo_a3_arm_specific_shortest_end": {
+      "label": "chr17p",
+      "values": {
+        "chr1p_mean_bp": 6645.0,
+        "chr17p_mean_bp": 3280.0,
+        "chrXp_mean_bp": 6005.454545454545,
+        "chr12q_mean_bp": 7562.727272727273
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Across the 46 QC-passing synthetic reads, chr17p exhibits the shortest mean canonical telomere length (3280.0 bp vs 6005.454545 bp on chrXp, 6645.0 bp on chr1p, and 7562.727273 bp on chr12q), accounting for the critically short lower decile of the pooled distribution."
+    },
+    "telo_a3_tvr_degeneracy_ratio": {
+      "values": {
+        "chrXp_tvr_fraction": 0.21188260558339297,
+        "chr1p_tvr_fraction": 0.02005603893231087,
+        "tvr_enrichment_fold": 10.56452903280138
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "In the QC-passing synthetic reads, pooled TCAGGG/TGAGGG/TTGGGG variant repeats represent 21.188261% of total repeats on chrXp (2995/14135) versus 2.005604% on chr1p (272/13562), yielding a 10.564529-fold variant-repeat enrichment on chrXp that would bias bulk hybridization assays relative to canonical TTAGGG content."
+    },
+    "telo_a4_whittemore_powerlaw_scaling": {
+      "values": {
+        "log10_slope": -0.6958439821874166,
+        "log10_intercept": 3.200795227836729,
+        "pearson_r_rate": -0.8844802944237068,
+        "r2_rate": 0.782305391223847,
+        "pearson_r_initial_kb": -0.2938138404739181,
+        "r2_initial_kb": 0.086326572854033
+      },
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "Across the 9 bird and mammal species compiled from Whittemore et al. (2019), log10 species lifespan scales strongly and inversely with log10 telomere shortening rate (slope = -0.695844, r = -0.884480, R^2 = 0.782305), whereas log10 initial telomere length across the 8 available species shows weak, non-predictive negative correlation with lifespan (r = -0.293814, R^2 = 0.086327)."
+    },
+    "telo_a4_mouse_vs_human_paradox_ratios": {
+      "values": {
+        "mouse_to_human_rate_ratio": 100.0,
+        "mouse_to_human_initial_length_ratio": 5.0,
+        "human_to_mouse_linear_depletion_time_ratio": 20.0
+      },
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "Although Mus musculus begins life with 5-fold longer telomeres than Homo sapiens (50 vs 10 kb), mouse telomeres erode 100-fold faster (7000 vs 70 bp/yr), giving humans a 20-fold longer linear depletion timescale (~142.9 vs ~7.14 yr). Mice are short-lived because rapid somatic damage accumulation, high cellular turnover, and lower evolutionary investment in somatic maintenance and tumor suppression dominate over initial telomere reserve."
+    },
+    "telo_a4_tert_aav_mouse_overclaim_audit": {
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Bernardes de Jesus et al. (2012) establishes that AAV9-mTERT gene delivery extended median survival by 13-24% and improved selected healthspan markers in 1- and 2-year-old laboratory mice without increasing observed tumor incidence in those cohorts. It does not establish human lifespan extension or clinical safety, because laboratory mice retain ultra-long telomeres, constitutively express somatic telomerase, erode telomeres ~100-fold faster, and lack the decades-long human somatic clonal selection where hTERT repression acts as a vital tumor-suppressor barrier."
+    },
+    "telo_a4_leukocyte_tl_biomarker_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "Bulk leukocyte telomere length (LTL) is a modest population-level predictive risk correlate in observational cohorts, not a validated clinical surrogate endpoint for aging interventions. LTL shifts with white-blood-cell subpopulation mix, fails to measure postmitotic organ aging, and exhibits antagonistic pleiotropy in human genetics\u2014where alleles lengthening telomeres reduce pulmonary fibrosis risk yet increase melanoma, glioma, and CLL incidence\u2014so pharmacologically increasing LTL cannot substitute for clinical morbidity or mortality outcomes."
+    }
+  }
+}

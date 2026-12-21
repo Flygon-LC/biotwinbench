@@ -1,0 +1,87 @@
+{
+  "submission_name": "Gemini 4 Carbon (blind)",
+  "suite_id": "senescencebench",
+  "answers": {
+    "sen_s1_fate_state_classification": {
+      "labels": {
+        "FIB_01": "proliferating",
+        "FIB_02": "reversible_quiescence",
+        "FIB_03": "early_p21_senescence",
+        "FIB_04": "deep_p16_sasp_senescence",
+        "FIB_05": "mitochondrial_dysfunction_senescence",
+        "FIB_06": "apoptosis"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "In the synthetic fibroblast panel: FIB_01 is actively cycling (Ki67 0.92, LMNB1 0.88); FIB_02 is in reversible_quiescence (low Ki67 0.06 but preserved LMNB1 0.82 and serum re-entry 0.86); FIB_03 represents early_p21_senescence (high p21 0.86, low LMNB1 0.22, moderate TIFs/SASP, incomplete p16 0.24); FIB_04 represents deep_p16_sasp_senescence (p16 0.91, TIFs 0.84, IL-6/IL-8 SASP 0.93); FIB_05 represents mitochondrial_dysfunction_senescence (p21 0.82, SA-beta-gal 0.80, low LMNB1, but low TIFs 0.14, low IL-6/IL-8 SASP 0.11, and depleted NAD+/AMPK markers); and FIB_06 undergoes apoptosis (cleaved caspase-3 0.94)."
+    },
+    "sen_s1_midas_vs_classical_sasp": {
+      "label": "FIB_05",
+      "confidence": 0.95,
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "In the synthetic benchmark panel, FIB_05 uniquely displays stable cell-cycle arrest (Ki67 0.04, reentry 0.08, p21 0.82, SA-beta-gal 0.80, LMNB1 0.18) without telomeric DNA-damage TIFs (0.14) or canonical IL-6/IL-8 SASP (0.11), paired with severe energetic depletion (NAD_plus_relative 0.14, AMPK_activity 0.16). Unlike genotoxic DDR senescence that activates NF-kB/IL-1alpha-driven inflammatory cytokines, mitochondrial dysfunction rewires metabolic/p53 signaling to enforce p21 growth arrest while suppressing the pro-inflammatory IL-1/IL-6/IL-8 SASP arm."
+    },
+    "sen_s2_karin_sr_turnover_saturation_ode": {
+      "values": {
+        "X_baseline_age30": 0.33638331830395907,
+        "X_baseline_age60": 0.9373119533146516,
+        "X_baseline_age80": 1.659592745353546,
+        "removal_rate_age30": 1.562110165742624,
+        "removal_rate_age60": 1.1229058052466128,
+        "removal_rate_age80": 0.8392803499378285,
+        "half_life_age30_years": 0.4437249022257176,
+        "half_life_age60_years": 0.6172798976738002,
+        "half_life_age80_years": 0.8258827704131184,
+        "X_pulsed_age60": 0.46283166870092884,
+        "X_pulsed_age80": 0.7864996022829781,
+        "burden_reduction_age80": 0.8730931430705678
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Classical RK4 integration (dt = 0.005 yr) of the saturating-removal ODE shows rising production eta*t progressively saturates clearance beta*X/(kappa+X), slowing the effective removal rate from 1.562110 yr^-1 at age 30 (half-life 0.443725 yr) to 0.839280 yr^-1 at age 80 (half-life 0.825883 yr) and accelerating baseline X from 0.336383 to 1.659593. Five-year 50% pulses from age 50 lower X(80) to 0.786500 (reduction 0.873093); scoped strictly as a synthetic mathematical-model property."
+    },
+    "sen_s2_paracrine_bystander_tipping_point": {
+      "values": {
+        "S_intact_age60": 0.0291760156297117,
+        "I_intact_age60": 0.0441253606032004,
+        "S_intact_age80": 0.05293793835781317,
+        "I_intact_age80": 0.07949551908981091,
+        "S_impaired_age60": 0.05783582596887935,
+        "I_impaired_age60": 0.08544252629510175,
+        "S_impaired_age80": 0.8106467403764186,
+        "I_impaired_age80": 1.1618743268700706,
+        "S_ratio_impaired_over_intact_age80": 15.313152826186219,
+        "critical_clearance_threshold": 0.09
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Classical RK4 integration (dt = 0.01 yr) demonstrates a cooperative Hill-feedback tipping point: intact immune clearance (c = 0.18 yr^-1) keeps SASP below the Hill half-saturation K = 0.35 so S(80) stays low at 0.052938, whereas impaired clearance (c = 0.08 yr^-1) crosses the self-sustaining bystander threshold and drives S(80) to 0.810647 (15.313153-fold higher), with critical_clearance_threshold = 0.09 yr^-1 on the 0.01 grid. Scoped as a synthetic ODE property."
+    },
+    "sen_s3_senolytic_selectivity_ranking": {
+      "scores": {
+        "CMPD_01": 1.25,
+        "CMPD_02": 20.0,
+        "CMPD_03": 8.0,
+        "CMPD_04": 8.0,
+        "CMPD_05": 1.3333333333333335,
+        "CMPD_06": 90.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Accounting for dose-limiting thrombocytopenia via true SI = min(IC50_proliferating, IC50_platelet) / IC50_senescent ranks CMPD_06 highest (90.0), followed by CMPD_02 (20.0), tied CMPD_03 and CMPD_04 (8.0), CMPD_05 (1.3333333), and CMPD_01 (1.25). Navitoclax-like compounds CMPD_01 and CMPD_05 appear highly selective on proliferating fibroblasts (apparent SI = 150.0) but collapse once platelet BCL-xL toxicity is included."
+    },
+    "sen_s3_selectivity_metrics_pipeline": {
+      "values": {
+        "best_compound_selectivity_index": 90.0,
+        "platelet_toxic_compound_si": 1.25,
+        "apparent_vs_true_si_ratio": 120.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Across the synthetic dose-response table, CMPD_06 achieves the highest true selectivity index (90.0), whereas navitoclax-like CMPD_01 exhibits the largest platelet-driven window collapse: its apparent fibroblast SI of 150.0 (6.00 / 0.040 uM) drops 120.0-fold to a true SI of 1.25 once its 0.050 uM platelet IC50 is incorporated."
+    },
+    "sen_s4_dq_human_trials_claim_audit": {
+      "claim_scope": "human-interventional-trial",
+      "rationale": "Early-phase human interventional trials of dasatinib plus quercetin (D+Q) show mixed, disease-specific outcomes rather than systemic anti-aging efficacy: a 60-woman phase 2 postmenopausal osteoporosis trial (Farr et al., 2024) missed its primary bone-resorption endpoint, while a 31-participant phase 2 fibrotic fatty-liver trial (2026) met a histological endpoint alongside higher adverse-event rates. No clinical trial has evaluated or established D+Q for human lifespan extension or generalized reversal of human aging."
+    },
+    "sen_s4_senescence_wound_healing_tradeoff_audit": {
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Mouse genetic ablation studies demonstrate that cellular senescence plays essential physiological roles alongside pathological ones: transient senescent cells accelerate cutaneous wound repair (Demaria et al., 2014), and p16-high liver sinusoidal endothelial cells maintain vascular integrity whose indiscriminate elimination in mice induces perivascular fibrosis and barrier disruption (Grosse et al., 2020). Consequently, senescent cells are heterogeneous in vivo and indiscriminate 100% eradication carries serious tissue-damage trade-offs."
+    }
+  }
+}

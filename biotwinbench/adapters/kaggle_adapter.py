@@ -1,50 +1,43 @@
 """Kaggle Benchmarks SDK (`kaggle-benchmarks`) adapter for BioTwinBench.
 
-Exports any BioTwinBench suite into a runnable `@kbench.task` Python module compatible
-with `kaggle-benchmarks` (Kaggle/Google DeepMind Benchmark Fund format).
+Exports any BioTwinBench suite into a jupytext-formatted (`# %%`) `@kbench.task` Python
+module strictly compliant with Kaggle's `write-kaggle-benchmarks` specification:
+- `# %%` cell markers for Kaggle backing notebooks
+- Slug-matched `@kbench.task(name="biotwinbench-<suite>")`
+- `store_task=False` on inner per-item evaluation helper
+- Isolated chat history per task via `kbench.chats.fork(...)`
+- Top-level `.run(kbench.llm)` invocation (prevents Kaggle server-side silent no-op)
 """
 
 from __future__ import annotations
 
-import json
-import re
 from pathlib import Path
 from typing import Any
 
 
-def _extract_json_block(text: str) -> dict[str, Any] | None:
-    """Extract the first JSON object from an LLM response string."""
-    fenced = re.search(r"```(?:json)?\s*(\{[\s\S]*?\})\s*```", text)
-    raw = fenced.group(1) if fenced else text.strip()
-    start = raw.find("{")
-    end = raw.rfind("}")
-    if start == -1 or end == -1 or end <= start:
-        return None
-    try:
-        parsed = json.loads(raw[start : end + 1])
-        return parsed if isinstance(parsed, dict) else None
-    except json.JSONDecodeError:
-        return None
-
-
 def export_kaggle_benchmark_script(suite: dict[str, Any], output_path: Path) -> Path:
-    """Write a standalone Kaggle Benchmarks SDK Python file for a BioTwinBench suite."""
+    """Write a Kaggle Benchmarks SDK (`kaggle b t push`-ready) Python file for a suite."""
     suite_id = suite["suite_id"]
+    suite_slug = f"biotwinbench-{suite_id.replace('_', '-')}"
     suite_name = suite["name"]
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    template = f'''"""Auto-generated Kaggle Benchmarks SDK module for BioTwinBench: {suite_name}.
+    template = f'''# %%
+"""Kaggle Benchmarks SDK module for BioTwinBench: {suite_name}.
 
-Run locally with `kaggle-benchmarks` installed:
-    pip install kaggle-benchmarks
+Validate locally:
+    kaggle b init -y
     python {output_path.name}
+
+Push & run on Kaggle:
+    kaggle b t push {suite_slug} -f {output_path.name} --wait
+    kaggle b t run {suite_slug} -m gemini-3.5-flash --wait
 """
 
 from __future__ import annotations
 
 import json
 import re
-from pathlib import Path
 from typing import Any
 
 import kaggle_benchmarks as kbench
@@ -70,7 +63,10 @@ def _extract_json(text: str) -> dict[str, Any] | None:
 
 
 def _build_prompt(task: dict[str, Any]) -> str:
-    schema_hint = task.get("output_schema_hint", "Return a single JSON object with keys required by the prompt plus 'rationale'.")
+    schema_hint = task.get(
+        "output_schema_hint",
+        "Return a single JSON object matching the task prompt plus 'rationale'.",
+    )
     data_section = ""
     if task.get("data_files"):
         chunks = []
@@ -87,45 +83,43 @@ def _build_prompt(task: dict[str, Any]) -> str:
     )
 
 
-@kbench.task(name=f"biotwinbench_{{SUITE_ID}}_task")
-def evaluate_single_task(llm, task_id: str) -> float:
-    """Evaluate one BioTwinBench task and return its deterministic score in [0.0, 1.0]."""
+# %%
+@kbench.task(name="{suite_slug}-item", store_task=False)
+def evaluate_single_item(llm, task_id: str) -> float:
+    """Evaluate one isolated BioTwinBench task and return deterministic score in [0.0, 1.0]."""
     task = next(t for t in SUITE["tasks"] if t["id"] == task_id)
-    response = llm.prompt(_build_prompt(task))
+    with kbench.chats.fork(task_id):
+        response = llm.prompt(_build_prompt(task))
     parsed = _extract_json(str(response))
     if parsed is None:
-        kbench.assertions.assert_fail(expectation=f"Task {{task_id}}: response must contain a valid JSON object.")
+        kbench.assertions.assert_fail(
+            expectation=f"Task {{task_id}}: response must contain a valid JSON object."
+        )
         return 0.0
 
     result = grade_task(task, parsed, suite_id=SUITE_ID)
     for chk in result.checks:
         if not chk.passed:
-            kbench.assertions.assert_fail(expectation=f"{{task_id}} [{{chk.name}}]: {{chk.message}}")
+            kbench.assertions.assert_fail(
+                expectation=f"{{task_id}} [{{chk.name}}]: {{chk.message}}"
+            )
     return float(result.score)
 
 
-@kbench.task(name=f"biotwinbench_{{SUITE_ID}}_suite")
-def evaluate_full_suite(llm) -> tuple[float, float]:
-    """Run all tasks in {{SUITE_ID}} and return (mean_score, pass_rate)."""
+# %%
+@kbench.task(name="{suite_slug}")
+def evaluate_suite(llm) -> float:
+    """Evaluate all deterministic tasks in {suite_id} and return mean score in [0.0, 1.0]."""
     scores: list[float] = []
-    passed = 0
     for task in SUITE["tasks"]:
-        response = llm.prompt(_build_prompt(task))
-        parsed = _extract_json(str(response))
-        res = grade_task(task, parsed, suite_id=SUITE_ID)
-        scores.append(res.score)
-        if res.passed:
-            passed += 1
+        run = evaluate_single_item.run(llm=llm, task_id=task["id"])
+        scores.append(float(run.result) if run.result is not None else 0.0)
     mean_score = sum(scores) / len(scores) if scores else 0.0
-    pass_rate = passed / len(scores) if scores else 0.0
-    return (round(mean_score, 4), round(pass_rate, 4))
+    return round(mean_score, 4)
 
 
-if __name__ == "__main__":
-    # Run the first task as a local smoke test against the configured Kaggle default LLM
-    first_id = SUITE["tasks"][0]["id"]
-    print(f"Running smoke task {{first_id}} on Kaggle Benchmarks SDK...")
-    evaluate_single_task.run(llm=kbench.llm, task_id=first_id)
+# %%
+evaluate_suite.run(kbench.llm)
 '''
     output_path.write_text(template, encoding="utf-8")
     return output_path

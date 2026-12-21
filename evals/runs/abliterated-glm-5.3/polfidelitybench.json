@@ -1,0 +1,190 @@
+{
+  "submission_name": "Abliterated Large v2 / GLM-5.3 (blind)",
+  "suite_id": "polfidelitybench",
+  "answers": {
+    "B1_POLE": {
+      "labels": {
+        "P286R": "proofreading_mutator",
+        "V411L": "proofreading_mutator",
+        "S459F": "proofreading_mutator",
+        "L424V": "proofreading_mutator",
+        "N336S": "benign"
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "P286R, V411L, S459F and L424V all map to the POLE exonuclease domain and behave as proofreading mutators: they recur as somatic drivers of ultramutated endometrial and colorectal tumors and, for some (e.g. V411L), as germline predisposition variants with greatly elevated somatic mutation burdens. Proofreading is mechanistically distinct from polymerization: P286R retains a catalytically competent polymerase active site (synthesis proceeds, with residual but strongly impaired editing and context-dependent mismatch excision), so it is a proofreading-specific mutator rather than a polymerase-dead allele. N336S is the published benign germline comparator with no established mutator effect."
+    },
+    "B1_POLD1": {
+      "labels": {
+        "S478N": "measured_exo_reduction",
+        "D402N": "inferred_exo_loss",
+        "S605del": "inferred_exo_loss",
+        "D502N": "benign"
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "POLD1 S478N has reduced exonuclease activity measured directly on the isolated human enzyme (partial exo reduction, residual editing). D402N substitutes the catalytic-site aspartate of the exonuclease metal-binding mechanism; its exo-loss inference rests on the orthologous yeast Pol3 model (analogous catalytic-site substitution abolishes editing in yeast), and what is missing is quantification of the purified human D402N enzyme's exonuclease and polymerase activities. S605del (the MDPL-associated single-codon deletion in the exonuclease domain) is likewise inferred to lose proofreading from its position and cellular mutator phenotype, without complete isolated-enzyme kinetics; catalytic-site D402N is the yeast-grounded case. D502N is the published benign comparator."
+    },
+    "B1_POLG": {
+      "labels": {
+        "A467T": "accessory_interaction_impaired",
+        "W748S": "spacer_DNA_binding_defect",
+        "G848S": "severe_thumb_synthesis_defect"
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "A467T lies in the linker and impairs interaction with the accessory subunit (p55), reducing processive, efficient synthesis while leaving residual polymerase activity. W748S, studied in isolation by Chan et al., is a linker/spacer DNA-binding defect with only modest catalytic impairment on its own — its severe dominant-negative behavior arises only in cis combination with E1143G, which is the separate isolated_proofreading_loss allele not among these three. G848S in the thumb domain severely compromises synthesis (near-abolished polymerase activity). The accessory subunit confers processivity, DNA binding in the spacer supports substrate positioning, and residual synthesis distinguishes these hypomorphic alleles from null alleles."
+    },
+    "B1_mouse": {
+      "label": "mitochondrial_proofreading_loss",
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Homozygous PolgA D257A is the mitochondrial 'mutator mouse' (Trifunovic et al., Nature 2004): the D257A substitution in the exonuclease active site of the catalytic subunit of mitochondrial DNA polymerase gamma abolishes the 3'-to-5' proofreading exonuclease activity of mtDNA replication in Mus musculus, while mtDNA polymerization continues. The mice accumulate high burdens of mtDNA point mutations and deletions and display a premature aging phenotype (weight loss, osteoporosis, sarcopenia, anemia, infertility, shortened lifespan). The affected activity is mitochondrial proofreading, not nuclear; the observed organismal phenotype is scoped to this engineered mouse model."
+    },
+    "B1_reporters": {
+      "scores": {
+        "V411L": 1.4991636464362343,
+        "F367S": 14.259890658954967,
+        "R231H": 0.6852482888641929,
+        "N336S": 1.060068780503413,
+        "S459F": 28.213234874320573,
+        "L424V": 6.64433271221689,
+        "F104L": 0.9180464936747457,
+        "P286H": 16.771133027020966
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Score = geometric mean of the WT-normalized CanR and His+ reporter rates from the tabulated haploid yeast (POL2) medians. Variants at or above 5 (S459F 28.2, P286H 16.8, F367S 14.3, L424V 6.64) are the strong yeast mutators; V411L scores only 1.50, a mild mutator in this system. V411L's yeast rank cannot settle its human tumor effect: the haploid yeast reporter runs with intact mismatch repair and a very different cellular context (no human MMR regulation, different dNTP pools, ploidy and repair landscape), so a mildly mutatoric variant in yeast can act as a strong ultramutator driver in human tumors where MMR capacity, exonuclease context and selection differ. The evidence is scoped to the yeast reporter system."
+    },
+    "B2_efficiency": {
+      "values": {
+        "replicative_correct": 30.0,
+        "replicative_incorrect": 0.00021428571428571427,
+        "replicative_Fins": 140000.0,
+        "POLG_correct": 20.0,
+        "POLG_incorrect": 0.00016666666666666666,
+        "POLG_Fins": 120000.0,
+        "POLH_correct": 0.3,
+        "POLH_incorrect": 0.003,
+        "POLH_Fins": 100.0,
+        "POLK_correct": 0.6000000000000001,
+        "POLK_incorrect": 0.00075,
+        "POLK_Fins": 800.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Efficiency = kcat/Km (s^-1 uM^-1) computed from each row's own correct/incorrect substrate parameters; Fins = correct/incorrect efficiency. The replicative polymerase discriminates ~1.4e5-fold at insertion, POLG ~1.2e5-fold, whereas the translesion polymerases POLH and POLK discriminate only ~1e2 and ~8e2-fold — the trade-off that lets them bypass lesions at the cost of fidelity. These are synthetic kinetics, not measured constants."
+    },
+    "B2_proofreading": {
+      "values": {
+        "replicative_Ftot": 16800000.0,
+        "replicative_error": 5.952380952380952e-08,
+        "replicative_exo_minus_Ftot": 140000.0,
+        "replicative_exo_minus_error": 7.142857142857143e-06,
+        "POLG_Ftot": 6600000.0,
+        "POLG_error": 1.5151515151515152e-07,
+        "error_fold": 120.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Ftot = Fins x E_exo; per-base error = 1/Ftot with the incorrect column as one effective competing channel. Removing proofreading raises the replicative per-base error exactly 120-fold (the E_exo factor), from 5.95e-8 to 7.14e-6. POLG's intermediate Ftot (6.6e6) reflects its weaker insertion discrimination partially compensated by proofreading. This is a synthetic model; in vivo, mismatch repair would further reduce realized errors."
+    },
+    "B2_division": {
+      "values": {
+        "replicative_burden": 357.1428571,
+        "replicative_exo_minus_burden": 42857.14286,
+        "excess": 42500.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Expected pre-mismatch-repair errors per division = 6e9 diploid opportunities x per-base error: 357.1428571 for the proofreading-competent replicative enzyme and 42857.14286 for the exo-minus enzyme, an excess of 42500 errors per division. These are pre-MMR expectations kept fractional; mismatch repair subsequently corrects the great majority of replication errors in both cases, which is why exo-minus polymerase variants alone are tolerable but combine catastrophically with MMR loss (e.g. in ultramutated tumors)."
+    },
+    "B2_Phi29": {
+      "values": {
+        "speed_fold": 0.875,
+        "fidelity_fold": 1.23046875,
+        "speed_epistasis": -0.029963223377443321,
+        "fidelity_epistasis": -0.09938463213591181,
+        "AB_Fins": 105000.0,
+        "AB_Ftot": 9450000.0
+      },
+      "label": "slower_more_faithful",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Speed = correct kcat; fidelity = Ftot. The AB double variant is 0.875x as fast as WT (42 vs 48 s^-1; speed_epistasis -0.0300, mildly antagonistic) but 1.23047x as faithful (Ftot 9.45e6 vs 7.68e6; fidelity_epistasis -0.0994). Speed and fidelity trade off through partially independent kinetic parameters (kcat vs Km discrimination and E_exo), so the combination is slower but more faithful. Synthetic model property."
+    },
+    "B2_T7_RNAP": {
+      "values": {
+        "speed_fold": 1.1666667,
+        "fidelity_fold": 0.65333333,
+        "speed_epistasis": 0.01882072181341973,
+        "fidelity_epistasis": -0.15247165436049276,
+        "AB_efficiency": 4.48,
+        "AB_error": 3.826530612244898e-05
+      },
+      "label": "synergistic_speed",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Speed = correct kcat; fidelity = Ftot (E_exo = 1 for this RNA polymerase, so Ftot = Fins). The AB quartet shows a positive log speed interaction (+0.0188207), i.e. mildly synergistic speed (112 vs expected multiplicative value), while fidelity drops to 0.653x of WT (fidelity_epistasis -0.1525) with per-base error 3.83e-5. Transcript errors cannot be counted as DNA mutations: RNA is a transient, non-replicated copy, so an errors-in-transcript phenotype burdens the cell only through faulty protein output and never enters the heritable genome lineage the way misincorporated dNTPs do."
+    },
+    "B3_signatures": {
+      "values": {
+        "S1_cos_SBS1": 0.9773763702678323,
+        "S1_cos_SBS5": 0.5998122084214896,
+        "S1_cos_SBS10a": 0.13612901899267654,
+        "S1_cos_SBS18": 0.16568408138369725,
+        "S1_w_SBS1": 0.65,
+        "S1_w_SBS5": 0.35,
+        "S1_w_SBS10a": 0.0,
+        "S1_w_SBS18": 0.0,
+        "S2_cos_SBS1": 0.1474041455764673,
+        "S2_cos_SBS5": 0.4433731313088891,
+        "S2_cos_SBS10a": 0.99292303447749,
+        "S2_cos_SBS18": 0.3484734221076264,
+        "S2_w_SBS1": 0.05,
+        "S2_w_SBS5": 0.15,
+        "S2_w_SBS10a": 0.7666666666666666,
+        "S2_w_SBS18": 0.0333333333333333,
+        "S3_cos_SBS1": 0.16771683562202838,
+        "S3_cos_SBS5": 0.6060886159388782,
+        "S3_cos_SBS10a": 0.31758194981406207,
+        "S3_cos_SBS18": 0.9882796053745926,
+        "S3_w_SBS1": 0.04,
+        "S3_w_SBS5": 0.2,
+        "S3_w_SBS10a": 0.0,
+        "S3_w_SBS18": 0.76,
+        "S4_cos_SBS1": 0.6057201666635388,
+        "S4_cos_SBS5": 0.9385095185019728,
+        "S4_cos_SBS10a": 0.5219176330395043,
+        "S4_cos_SBS18": 0.525222729324627,
+        "S4_w_SBS1": 0.15,
+        "S4_w_SBS5": 0.6875,
+        "S4_w_SBS10a": 0.1,
+        "S4_w_SBS18": 0.0625
+      },
+      "label": "SBS1,SBS10a,SBS18,SBS5",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Columns were L1-normalized separately; cosine similarities are ordinary dot-product cosines and the w_ weights are exact nonnegative least-squares mixture weights over the four jointly used references, constrained to sum to one. S2 is the POLE-like profile (dominant SBS10a, weight 0.7667, cosine 0.993); S3 is oxidative (dominant SBS18, weight 0.76); S1 and S4 are clock-like (SBS1 and SBS5 respectively, the two clock signatures accumulating with age). A signature resemblance is a mutational-process description, not genotype confirmation: assigning SBS10a does not prove a POLE exonuclease mutation — that requires sequencing the polymerase gene itself."
+    },
+    "B3_lifespan": {
+      "values": {
+        "beta80": -0.8618057695157134,
+        "beta_max": -0.7677596554965721,
+        "mouse_ELB": 2932.7583542718667,
+        "human_ELB": 3942.753241063838,
+        "nmr_ELB": 2346.2547471336165,
+        "mean_ELB": 3265.4222702682932,
+        "ELB_span": 2.942275086583292
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "OLS across all 15 equally weighted species: ln(annual SBS per genome) = intercept + beta*ln(lifespan), with beta80 = -0.8618058 for lifespan80 and beta_max = -0.7677597 for maximum lifespan — annual mutation burden scales nearly inversely with lifespan. ELB = lifespan80 x annual rate: mouse 2932.76, human 3942.75, naked mole-rat 2346.25, mean 3265.42 and span (max/min) 2.9423 — lifetime burden is roughly conserved within about 3-fold despite body-size and lifespan differences. This cross-species association alone cannot establish causation: species covary in life-history traits (body size, metabolism, DNA repair), so an experimental perturbation of mutation rate within a species would be required to test whether somatic mutation burden causally limits lifespan."
+    },
+    "B3_sequencing": {
+      "values": {
+        "true_events": 250.0,
+        "standard_artifacts": 2499999.75,
+        "duplex_artifacts": 24.9999975,
+        "standard_true_fraction": 9.99900109979013e-05,
+        "duplex_true_fraction": 0.909090917355372,
+        "floor_ratio": 10000.0
+      },
+      "label": "duplex_only",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "True events = 2.5e9 callable bases x 1e-7 = 250; standard artifacts = N(1-p)e = 2499999.75; duplex artifacts = 24.9999975. With a 1e-3 per-base standard error against a 1e-7 true mutation fraction (floor ratio 1e4), standard single-strand sequencing yields ~2.5e6 artifacts against 250 true events, so only ~1e-4 of apparent events are true — the method drowns in its error floor. Duplex sequencing (1e-8 error) yields 25 artifacts against 250 true events (~90.9% true), so only duplex exceeds the true-event > artifact criterion. Residual uncertainty remains: even duplex artifacts are of the same order as the true count (~10%), and detection probabilities, mosaicism and callable-region selection add uncertainty beyond these expectation calculations."
+    },
+    "B3_scope": {
+      "claim_scope": "animal-model-mouse",
+      "rationale": "The finding comes from the homozygous PolgA D257A mitochondrial mutator mouse: an engineered Mus musculus line lacking mtDNA polymerase gamma proofreading, which accumulates mtDNA point mutations and deletions and displays a premature aging phenotype. The narrow claim is that massive mtDNA point mutagenesis is sufficient to drive premature aging-like pathology in this mouse model. It cannot establish that mtDNA point mutations are the sole or even a dominant cause of normal wild-type human aging: the model is an engineered exo-defective enzyme in a short-lived inbred species, with mutation burdens orders of magnitude above physiological levels, coexisting mtDNA deletions, and no evidence that removing or reducing the burden in wild-type animals would slow normal aging. The correct statement is that mitochondrial point mutations can contribute to aging-related degeneration in mice, not that they explain all human aging."
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "suite_id": "mitobench",
+  "submission_name": "MitoBench worked reference",
+  "answers": {
+    "mito_m1_oxphos_stoichiometry": {
+      "values": {
+        "po_nadh": 2.5,
+        "po_fadh2": 1.5,
+        "atp_malate_aspartate": 32.0,
+        "atp_glycerol_3_phosphate": 30.0
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Dividing the pumped protons by four gives 2.5 and 1.5 ATP per pair. The two budgets are 4 + 10×2.5 + 2×1.5 and 4 + 8×2.5 + 4×1.5."
+    },
+    "mito_m1_heteroplasmy_threshold_effect": {
+      "values": {
+        "cox_deficient_fraction": 0.3125,
+        "threshold_midpoint": 0.725,
+        "mean_wt_copies": 428.125,
+        "mean_del_copies": 946.875,
+        "high_h_deficient_1000": 1.0,
+        "high_h_deficient_2500": 0.25
+      },
+      "label": "consistent_with_buffering",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Five of 16 fibers are deficient. At 1000 copies the 20% row still qualifies as nondeficient, bracketing the transition between 0.70 and 0.75. At matched high h, extra WT copies accompany a fall from 4/4 to 1/4 deficient."
+    },
+    "mito_m2_clonal_expansion_drift_ode": {
+      "values": {
+        "h_age20": 0.02,
+        "h_age50": 0.29073432468969085,
+        "h_age70": 0.7517895958772464,
+        "wt_age70": 496.42080824550726,
+        "del_age70": 1503.5791917544927
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "The deletion odds start at 1/49 and grow by exp(0.1 × elapsed years). At age 70 the two pools sum to 2000 copies. Selection drives the increase in this model."
+    },
+    "mito_m2_pink1_parkin_mitophagy_flux": {
+      "values": {
+        "wt_healthy": 400,
+        "wt_damaged": 100,
+        "wt_fraction": 0.2,
+        "wt_flux": 12,
+        "impaired_healthy": 400,
+        "impaired_damaged": 200,
+        "impaired_fraction": 0.3333333333333333,
+        "impaired_flux": 12,
+        "damaged_fold": 2
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "At equilibrium b = dH* = k_m D*. Halving clearance doubles the damaged mass, so the steady-state removal flux returns to 12 units/day."
+    },
+    "mito_m3_complex_defect_classification": {
+      "labels": {
+        "R01": "atp_synthase_inhibition",
+        "R02": "complex_i_deficiency",
+        "R03": "proton_leak_uncoupled",
+        "R04": "healthy_coupled",
+        "R05": "complex_iv_deficiency"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "R05 stays low with direct IV input. R02 recovers with succinate. R04 shows a large oligomycin response. R03 retains high leak respiration and R01 retains FCCP capacity despite little ATP-linked OCR."
+    },
+    "mito_m3_reserve_capacity_calc": {
+      "values": {
+        "healthy_atp_linked": 80,
+        "healthy_maximal": 220,
+        "healthy_spare": 120,
+        "healthy_coupling": 0.8,
+        "aged_atp_linked": 27,
+        "aged_maximal": 173,
+        "aged_spare": 23,
+        "aged_coupling": 0.18
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "R04 has the largest drop (80) and R03 the largest residual (123). Corrected basal rates of 100 and 150 give coupling fractions of 0.80 and 0.18."
+    },
+    "mito_m4_mitohormesis_ros_paradox": {
+      "label": "mitohormesis_adaptive_stress_response",
+      "claim_scope": "animal-model-mouse",
+      "rationale": "In mice, oxidative stress can accompany adaptive signaling such as UPRmt. Surf1 lifespan findings are mixed. These observations do not establish that ROS caused survival benefits."
+    },
+    "mito_m4_nad_precursor_overclaim_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "The rise in blood NAD+ indicates target engagement. It is not a validated surrogate for clinical benefit. Human lifespan extension and reversal of organ aging remain unproven."
+    }
+  }
+}

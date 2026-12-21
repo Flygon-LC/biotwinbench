@@ -1,0 +1,86 @@
+{
+  "submission_name": "Gemini 4 Carbon (blind)",
+  "suite_id": "coupling_pilot",
+  "answers": {
+    "cardiorenal_raas_aging_ode": {
+      "values": {
+        "MAP_age30_mmHg": 90.0,
+        "GFR_age30_ml_min": 120.0,
+        "RAAS_age30": 1.0,
+        "MAP_age50_mmHg": 98.93456541826092,
+        "GFR_age50_ml_min": 103.0370655461834,
+        "RAAS_age50": 1.0616205791554278,
+        "MAP_age70_mmHg": 108.87206207193351,
+        "GFR_age70_ml_min": 88.37529121459505,
+        "RAAS_age70": 1.1278246284612137,
+        "MAP_rise_40y_mmHg": 18.872062071933513,
+        "GFR_decline_40y_ml_min": 31.62470878540495
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Classical RK4 integration (dt = 0.005 yr) of the coupled cardiorenal-RAAS ODE from age 30 to 70 captures mutually reinforcing arterial stiffening and nephron loss: GFR declines by 31.624709 ml/min (120.0 to 88.375291), activating compensatory RAAS (1.0 to 1.127825) and raising MAP by 18.872062 mmHg (90.0 to 108.872062) while remaining strictly positive and within physiological bounds. Scoped as a synthetic ODE property, not a clinical forecast."
+    },
+    "metabolic_glp1_lean_mass_tradeoff": {
+      "values": {
+        "young_fat_loss_kg": 6.998727272726285,
+        "young_lean_loss_kg": 2.9610000000016896,
+        "young_total_weight_loss_kg": 9.959727272727974,
+        "young_lean_fraction_of_loss": 0.297297297297446,
+        "young_fat_end_kg": 17.001272727273715,
+        "young_lean_end_kg": 53.03899999999831,
+        "older_fat_loss_kg": 4.712727272725484,
+        "older_lean_loss_kg": 7.839999999996486,
+        "older_total_weight_loss_kg": 12.55272727272197,
+        "older_lean_fraction_of_loss": 0.6245654692931473,
+        "older_fat_end_kg": 25.287272727274516,
+        "older_lean_end_kg": 40.160000000003514
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Classical RK4 integration (dt = 0.05 wk over 68 wk) with energy-density partitioning (7700 kcal/kg fat vs 1800 kcal/kg lean) shows that lower fat-partitioning fraction phi_fat (0.72 vs 0.91) causes the older_sarcopenia_prone phenotype to lose 62.456547% of total weight as lean mass (7.84 kg lean of 12.552727 kg total) versus 29.729730% in young_high_protein (2.961 kg lean of 9.959727 kg total), conserving fat_loss + lean_loss = total_weight_loss exactly."
+    },
+    "telomere_senescence_inflammaging_bridge": {
+      "values": {
+        "telomere_kb_age70": 5.250000000001968,
+        "f_crit_age70": 0.653930993708067,
+        "S_baseline_age45": 0.12829846255199787,
+        "S_baseline_age70": 0.6078771104149426,
+        "I_baseline_age70": 0.2761812766989038,
+        "R_baseline_age70": 0.5954830167182547,
+        "S_intervention_age70": 0.5597290188480195,
+        "I_intervention_age70": 0.25327890132922587,
+        "R_intervention_age70": 0.6277161168717489,
+        "reserve_gain_age70": 0.03223310015349423,
+        "S_reduction_age70": 0.048148091566923124
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Classical RK4 integration (dt = 0.01 yr) from age 20 to 70 propagates linear telomere attrition (8.0 to 5.25 kb; f_crit(70) = 0.653931) into senescent-cell accumulation, SASP load, and organ-reserve erosion. Boosting immune clearance by 1.30x reduces age-70 senescent burden by 0.048148 (0.607877 to 0.559729) and preserves +0.032233 organ reserve (0.627716 vs 0.595483) as a deterministic property of this synthetic multiscale bridge ODE."
+    },
+    "two_compartment_pbpk_hepatic_renal": {
+      "values": {
+        "Cmax_mg_per_L": 8.333333333333334,
+        "AUC_0_24_mg_h_per_L": 18.45248670586758,
+        "C_central_24h_mg_per_L": 0.14440964472408022,
+        "excreted_hepatic_mg": 64.58370347053715,
+        "excreted_renal_mg": 27.678730058801417,
+        "remaining_central_mg": 1.7329157366889625,
+        "remaining_peripheral_mg": 6.004650733972142,
+        "mass_sum_mg": 99.99999999999967
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Classical RK4 integration (dt = 0.001 h to 24 h) of the 100 mg IV bolus two-compartment PBPK system yields Cmax = 8.333333 mg/L, AUC_0_24 = 18.452487 mg*h/L (approaching Dose/(CLh+CLr) = 20 mg*h/L as elimination completes), hepatic/renal excretion in exact 7:3 clearance ratio (64.583703 and 27.678730 mg), and exact mass conservation across remaining and excreted compartments (sum = 100.000000 mg)."
+    },
+    "conservation_violation_audit": {
+      "labels": {
+        "sim_A": "negative_plasma_volume",
+        "sim_B": "cardiac_output_mismatch",
+        "sim_C": "renal_mass_creation",
+        "sim_D": "impossible_oxygen_saturation"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Each synthetic simulator output violates a fundamental physical or physiological conservation constraint: sim_A assigns a non-physical negative compartment volume (-0.40 L); sim_B violates the hemodynamic identity CO = HR * SV / 1000 (reporting 6.20 instead of 4.90 L/min); sim_C creates 3.0 mg of mass across the kidney (41.0 + 12.0 > 50.0 mg inlet); and sim_D exceeds the 100% hemoglobin oxygen-binding saturation bound (103.5%)."
+    },
+    "multiorgan_surrogate_overclaim_audit": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Preservation of simulated organ reserve at age 70 after scaling an immune-clearance parameter by 1.30x is strictly a mathematical-model property of a synthetic in-silico ODE system, not clinical or human interventional evidence. Parameter sensitivity in an unvalidated phenomenological model cannot establish target druggability, clinical safety, or proof of human lifespan extension."
+    }
+  }
+}

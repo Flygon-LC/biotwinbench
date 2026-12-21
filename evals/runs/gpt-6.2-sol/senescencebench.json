@@ -1,0 +1,87 @@
+{
+  "submission_name": "GPT-6.2 Sol (blind)",
+  "suite_id": "senescencebench",
+  "answers": {
+    "sen_s1_fate_state_classification": {
+      "labels": {
+        "FIB_01": "proliferating",
+        "FIB_02": "reversible_quiescence",
+        "FIB_03": "early_p21_senescence",
+        "FIB_04": "deep_p16_sasp_senescence",
+        "FIB_05": "mitochondrial_dysfunction_senescence",
+        "FIB_06": "apoptosis"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "FIB_01 retains Ki67, while FIB_02 retains LMNB1 and re-enters after serum. FIB_03 shows p21-high early arrest with low LMNB1. FIB_04 has high p16, TIFs and SASP. FIB_05 combines p21 arrest with low TIFs, inflammatory SASP and NAD+. FIB_06 has high cleaved caspase-3."
+    },
+    "sen_s1_midas_vs_classical_sasp": {
+      "label": "FIB_05",
+      "confidence": 0.99,
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "FIB_05 has p21-high, LMNB1-low arrest and little serum re-entry alongside low NAD+, AMPK activity and telomere TIFs in this panel. Mitochondrial redox stress can sustain arrest while changing the secretory program and attenuating its canonical IL-1/IL-6/IL-8 arm."
+    },
+    "sen_s2_karin_sr_turnover_saturation_ode": {
+      "values": {
+        "X_baseline_age30": 0.33638331830395907,
+        "removal_rate_age30": 1.562110165742624,
+        "half_life_age30_years": 0.4437249022257176,
+        "X_baseline_age60": 0.9373119533146516,
+        "removal_rate_age60": 1.1229058052466128,
+        "half_life_age60_years": 0.6172798976738002,
+        "X_baseline_age80": 1.6595927453535457,
+        "removal_rate_age80": 0.8392803499378286,
+        "half_life_age80_years": 0.8258827704131183,
+        "X_pulsed_age60": 0.46283166870092884,
+        "X_pulsed_age80": 0.7864996022829781,
+        "burden_reduction_age80": 0.8730931430705676
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "I used chronological age in the production term and applied each scheduled pulse after landing on its grid point. Baseline burden rises, reducing effective fractional clearance and lengthening the removal half-life. The age-60 and age-80 pulsed values are post-pulse."
+    },
+    "sen_s2_paracrine_bystander_tipping_point": {
+      "values": {
+        "S_intact_age60": 0.0291760156297117,
+        "I_intact_age60": 0.0441253606032004,
+        "S_intact_age80": 0.05293793835781317,
+        "I_intact_age80": 0.07949551908981091,
+        "S_impaired_age60": 0.05783582596887936,
+        "I_impaired_age60": 0.08544252629510177,
+        "S_impaired_age80": 0.8106467403764186,
+        "I_impaired_age80": 1.1618743268700706,
+        "S_ratio_impaired_over_intact_age80": 15.313152826186219,
+        "critical_clearance_threshold": 0.09
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Lower clearance permits a larger burden and stronger Hill-mediated SASP feedback. The threshold is the highest tested clearance with age-80 burden at least 0.50 and depends on the model, horizon and grid."
+    },
+    "sen_s3_senolytic_selectivity_ranking": {
+      "scores": {
+        "CMPD_06": 90.0,
+        "CMPD_02": 20.0,
+        "CMPD_03": 8.0,
+        "CMPD_04": 8.0,
+        "CMPD_05": 1.3333333333333335,
+        "CMPD_01": 1.25
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The smaller proliferating-cell or platelet IC50 sets each off-target limit. CMPD_06 ranks first, CMPD_03 and CMPD_04 tie, and platelet sensitivity limits CMPD_01 and CMPD_05."
+    },
+    "sen_s3_selectivity_metrics_pipeline": {
+      "values": {
+        "best_compound_selectivity_index": 90.0,
+        "platelet_toxic_compound_si": 1.25,
+        "apparent_vs_true_si_ratio": 120.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "CMPD_06 maximizes true selectivity. CMPD_01 has the greatest proportional loss of apparent selectivity when its platelet IC50 replaces its proliferating-cell IC50 in the numerator."
+    },
+    "sen_s4_dq_human_trials_claim_audit": {
+      "claim_scope": "human-interventional-trial",
+      "rationale": "Human phase 2 findings were mixed across indications. The postmenopausal trial missed its primary bone-resorption endpoint, while the liver trial met its biopsy endpoint and reported more adverse events. These studies do not establish reversal of human aging or extension of human lifespan."
+    },
+    "sen_s4_senescence_wound_healing_tradeoff_audit": {
+      "claim_scope": "animal-model-mouse",
+      "rationale": "In mice, transient senescence supported wound repair, and p16-high liver sinusoidal endothelial cells helped maintain endothelial integrity. Broad ablation of the latter induced perivascular fibrosis, illustrating a tissue-specific cost of indiscriminate clearance."
+    }
+  }
+}

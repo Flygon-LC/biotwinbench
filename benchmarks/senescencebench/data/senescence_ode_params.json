@@ -1,0 +1,63 @@
+{
+  "suite_id": "senescencebench",
+  "version": "0.1.0",
+  "as_of": "2026-12-20",
+  "integrator": {
+    "method": "classical_rk4",
+    "notes": "Gold trajectories use classical 4th-order Runge-Kutta with the step sizes listed on each task. Do not substitute Euler or an adaptive solver when matching gold values."
+  },
+  "sen_s2_karin_sr_turnover_saturation_ode": {
+    "citation": "Karin et al., Nature Communications 2019 saturating-removal (SR) senescent-cell dynamics, reparameterized as a synthetic benchmark ODE",
+    "age_start_years": 20.0,
+    "age_end_years": 80.0,
+    "dt_years": 0.005,
+    "X0": 0.35,
+    "eta_per_year2": 0.018,
+    "beta_per_year": 2.4,
+    "kappa": 1.2,
+    "equation": "dX/dt = eta_per_year2 * t - beta_per_year * X / (kappa + X)",
+    "time_variable": "t is chronological age in years",
+    "pulse": {
+      "start_age_years": 50.0,
+      "interval_years": 5.0,
+      "fraction_removed": 0.50,
+      "pulse_ages_years": [50.0, 55.0, 60.0, 65.0, 70.0, 75.0, 80.0],
+      "readout_rule": "At each pulse age, X is multiplied by (1 - fraction_removed) immediately after the RK4 step that lands on that age. Age-30/60/80 readouts are taken after any pulse scheduled at that age."
+    },
+    "derived": {
+      "effective_removal_rate": "beta_per_year / (kappa + X)",
+      "half_life_years": "ln(2) / effective_removal_rate"
+    }
+  },
+  "sen_s2_paracrine_bystander_tipping_point": {
+    "age_start_years": 40.0,
+    "age_end_years": 80.0,
+    "dt_years": 0.01,
+    "initial_state": {
+      "S": 0.02,
+      "I": 0.01
+    },
+    "state_order": ["S", "I"],
+    "p0_per_year": 0.0035,
+    "k_age_per_year": 0.028,
+    "k_para_per_year": 0.45,
+    "hill_K": 0.35,
+    "hill_n": 4,
+    "q_sasp_per_year": 1.1,
+    "d_sasp_per_year": 0.70,
+    "c_intact_per_year": 0.18,
+    "c_impaired_per_year": 0.08,
+    "clearance_sweep": {
+      "c_min_per_year": 0.06,
+      "c_max_per_year": 0.25,
+      "c_step_per_year": 0.01,
+      "threshold_rule": "critical_clearance_threshold is the largest clearance rate on this grid for which S(age 80) >= 0.50"
+    },
+    "equations": {
+      "primary_damage": "p(t) = p0_per_year * exp(k_age_per_year * (t - age_start_years))",
+      "hill_sasp": "H(I) = I^hill_n / (hill_K^hill_n + I^hill_n)",
+      "dS_dt": "p(t) * (1 - S) + k_para_per_year * H(I) * (1 - S) - c * S",
+      "dI_dt": "q_sasp_per_year * S - d_sasp_per_year * I"
+    }
+  }
+}

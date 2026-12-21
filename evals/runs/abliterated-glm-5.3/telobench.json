@@ -1,0 +1,136 @@
+{
+  "submission_name": "Abliterated Large v2 / GLM-5.3 (blind)",
+  "suite_id": "telobench",
+  "answers": {
+    "telo_a1_tpp1_tel_patch_mechanism": {
+      "label": "recruitment_and_processivity_loss",
+      "confidence": 0.95,
+      "claim_scope": "human-genetic-association",
+      "rationale": "The TPP1 TEL-patch (E168/E169/K170/E171/E215) on the OB-fold is the surface that recruits telomerase by binding the TERT TEN domain; p.K170del removes a core TEL-patch lysine, impairing telomerase recruitment to chromosome ends and reducing TPP1-mediated processivity stimulation, producing critically short telomeres and Hoyeraal-Hreidarsson/severe telomere biology disorder. Chromosome-end protection remains largely intact because the TEL patch is not required for shelterin assembly, POT1 tethering to single-stranded overhangs, or TRF1/TRF2 binding to duplex telomeric DNA, so a pure end-protection collapse is not the primary defect."
+    },
+    "telo_a1_pot1_cancer_paradox": {
+      "label": "long_telomere_cancer_predisposition",
+      "confidence": 0.95,
+      "claim_scope": "human-genetic-association",
+      "rationale": "Germline POT1 OB1/OB2 missense variants (e.g., p.Y89C, p.Q94E, p.R273L) weaken G-overhang binding while leaving TPP1 tethering intact. The paradox is that impaired POT1 binding does not shorten telomeres: POT1 normally applies negative regulation of telomerase at the overhang, and losing it releases telomerase to over-elongate telomeres. The resulting long telomeres provide more substrate and delay replicative senescence, predisposing to familial melanoma, glioma, CLL and other cancers rather than bone-marrow failure."
+    },
+    "telo_a1_multigene_rnp_shelterin_panel": {
+      "labels": {
+        "TERT_p.V694M": "loss_of_catalytic_activity",
+        "TERT_p.G100V": "recruitment_defect_catalysis_intact",
+        "ACD_p.K170del": "recruitment_defect_catalysis_intact",
+        "TINF2_p.R282H": "severe_short_telomere_tbd",
+        "POT1_p.Y89C": "long_telomere_cancer_predisposition",
+        "TERC_r.52_55del": "loss_of_catalytic_activity"
+      },
+      "rationale": "TERT V694M lies in the reverse-transcriptase palm motifs and directly impairs catalytic extension; TERC r.52_55del disrupts the RNA template/core pseudoknot, abolishing catalytic activity of the RNP. TERT G100V (TEN-domain DAT motif) and ACD K170del (TPP1 TEL-patch) are recruitment/processivity defects with catalytically competent enzyme. TINF2 R282H in the exon-6 dyskeratosis congenita hotspot cluster causes severe short-telomere TBD. POT1 Y89C impairs overhang binding, releasing telomerase repression and yielding long-telomere cancer predisposition.",
+      "claim_scope": "human-genetic-association"
+    },
+    "telo_a1_tert_catalytic_severity_ranking": {
+      "scores": {
+        "TERT_p.A279T": 0.05,
+        "TERT_p.A1062T": 0.1,
+        "TERT_p.H412Y": 0.35,
+        "TERT_p.V791I": 0.55,
+        "TERT_p.R865H": 0.9,
+        "TERT_p.D712A": 1.0,
+        "TERT_p.D868A": 1.0,
+        "TERT_p.D869A": 1.0
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "D712A (motif A) and D868A/D869A (motif C) remove carboxylate ligands of the two-metal-ion catalytic mechanism, abolishing polymerization (1.0). R865H in motif C is a pathogenic TBD variant with near-complete loss of activity. V791I is a moderate RT-domain hypomorph and H412Y a mild partial hypomorph in the linker/TRBD region, while A279T and A1062T are common benign/mild polymorphisms with essentially wild-type-like activity."
+    },
+    "telo_a2_tmm_multilabel_classification": {
+      "labels": {
+        "SAMPLE_01": "telomerase_positive",
+        "SAMPLE_02": "alt_positive",
+        "SAMPLE_03": "alt_positive",
+        "SAMPLE_04": "telomerase_positive",
+        "SAMPLE_05": "alt_positive",
+        "SAMPLE_06": "tmm_negative",
+        "SAMPLE_07": "telomerase_positive",
+        "SAMPLE_08": "alt_positive"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Telomerase-positive: SAMPLE_01 (-124C>T TERT promoter, high TERT mRNA), SAMPLE_04 (-146C>T promoter mutation, high TERT mRNA, benign ATRX passenger), SAMPLE_07 (TERT copy-number amplification, highest TERT TPM), all with low C-circle Z, low TVR ratio, low length CV and no APB foci. ALT-positive: SAMPLE_02 (ATRX truncation), SAMPLE_03 (ATRX helicase missense with RB1 homozygous deletion), SAMPLE_05 (DAXX frameshift), SAMPLE_08 (ATRX splice mutation, H3F3A G34R, RB1 het loss) — all with high C-circle Z-scores, high TCAGGG variant repeat ratios, high telomere-length CV and APB foci. SAMPLE_06 shows wild-type features across every column and is TMM-negative. Each class was assigned from the joint feature pattern, not any single marker."
+    },
+    "telo_a2_atrx_helicase_missense_driver": {
+      "label": "SAMPLE_03",
+      "confidence": 0.95,
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "SAMPLE_03 carries a pathogenic ATRX helicase-domain missense variant (p.R1739Q) paired with RB1 biallelic loss (homozygous deletion), together with the full ALT feature set (C-circle Z 5.4, TVR 0.25, length CV 0.71, APB 3.6). SAMPLE_02 and SAMPLE_08 have ATRX truncating/splice mutations rather than helicase-domain missense; SAMPLE_04 carries a benign ATRX passenger missense with TERT promoter reactivation."
+    },
+    "telo_a2_alt_vs_telomerase_group_stats": {
+      "values": {
+        "alt_mean_c_circle_z": 6.05,
+        "tel_mean_c_circle_z": -0.13333333333333333,
+        "alt_mean_tvr_ratio": 0.28,
+        "tel_mean_tvr_ratio": 0.04666666666666667,
+        "alt_mean_tert_tpm": 0.1375,
+        "tel_mean_tert_tpm": 18.433333333333334
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Group means computed over the four ALT samples (SAMPLE_02, 03, 05, 08) and three telomerase-positive samples (SAMPLE_01, 04, 07), excluding the TMM-negative SAMPLE_06. ALT samples average high C-circle activity (6.05 vs -0.13) and high TCAGGG variant-repeat ratios (0.28 vs 0.047) with near-zero TERT expression (0.14 vs 18.4 TPM), an inverse pattern consistent with mutually exclusive telomere maintenance mechanisms."
+    },
+    "telo_a3_qc_and_critical_tail_bp": {
+      "values": {
+        "qc_pass_reads": 46,
+        "excluded_artifact_reads": 2,
+        "mean_canonical_bp": 5833.695652173913,
+        "median_canonical_bp": 6240.0,
+        "p10_critical_tail_bp": 2955.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Rows with read_qc_flag != PASS were excluded (2 artifacts), leaving 46 QC-passing reads; canonical length = canonical_ttaggg_repeats * 6; the p10 uses linear interpolation at index 0.10*(n-1) over the sorted lengths. These reads are synthetic Telogator/TECAT-style outputs. The p10 of 2955 bp lies far below the 6240 bp median: the shortest-tail decile captures chromosome ends nearest the critical uncapping threshold, where a single critically short telomere can trigger a DDR and replicative senescence that the median — dominated by bulk long arms — completely hides."
+    },
+    "telo_a3_arm_specific_shortest_end": {
+      "label": "chr17p",
+      "values": {
+        "chr1p_mean_bp": 6645.0,
+        "chr17p_mean_bp": 3280.0,
+        "chrXp_mean_bp": 6005.454545454545,
+        "chr12q_mean_bp": 7562.727272727273
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Computed as the arithmetic mean of canonical_ttaggg_repeats * 6 over QC-passing reads per arm. chr17p has by far the shortest mean telomere (3280 bp, roughly half of chr1p and chr12q), consistent with the known tendency of 17p to carry critically short telomeres; on this synthetic data it is the arm at greatest uncapping risk."
+    },
+    "telo_a3_tvr_degeneracy_ratio": {
+      "values": {
+        "chrXp_tvr_fraction": 0.21188260558339297,
+        "chr1p_tvr_fraction": 0.02005603893231087,
+        "tvr_enrichment_fold": 10.56452903280138
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Pooled variant-repeat fraction = sum(TCAGGG + TGAGGG + TTGGGG repeats) / sum(all telomeric repeats) over QC-passing reads per arm. chrXp is enriched ~10.6-fold for degenerate variant repeats relative to chr1p, mirroring the known accumulation of TVRs on the Xq/Xp pseudoautosomal-adjacent ends; high TVR burden can perturb shelterin binding, though here it is a property of the synthetic read set."
+    },
+    "telo_a4_whittemore_powerlaw_scaling": {
+      "values": {
+        "log10_slope": -0.6958439821874164,
+        "log10_intercept": 3.2007952278367267,
+        "pearson_r_rate": -0.8844802944237068,
+        "r2_rate": 0.782305391223847,
+        "pearson_r_initial_kb": -0.2938138404739181,
+        "r2_initial_kb": 0.086326572854033
+      },
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "OLS in log10 space across all 9 species gives log10(lifespan) = 3.2008 - 0.6958 * log10(shortening rate): telomere shortening rate scales roughly as lifespan^-0.70 (r = -0.884, r^2 = 0.78). In contrast, initial telomere length is essentially uncorrelated with lifespan across the 8 species with non-NA values (r = -0.294, r^2 = 0.086). It is the attrition rate, not the starting length, that tracks lifespan in this comparative dataset — an association across species, not a causal demonstration within any one species."
+    },
+    "telo_a4_mouse_vs_human_paradox_ratios": {
+      "values": {
+        "mouse_to_human_rate_ratio": 100.0,
+        "mouse_to_human_initial_length_ratio": 5.0,
+        "human_to_mouse_linear_depletion_time_ratio": 20.0
+      },
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "The mouse shortens telomeres 100x faster (7000 vs 70 bp/yr) despite starting 5x longer (50 vs 10 kb); on a naive linear depletion model a human telomere would still last 20x longer ((10,000/70)/(50,000/7000) = 20). Mice are short-lived despite 5x longer initial telomeres because their per-year attrition rate is two orders of magnitude higher — consistent with somatic turnover rates set by body-size life-history scaling rather than by starting telomere length (Whittemore et al., PNAS 2019). Linear depletion is an oversimplification: real attrition is cell-division- and damage-driven, so these ratios are comparative scaling descriptors, not mechanistic predictions."
+    },
+    "telo_a4_tert_aav_mouse_overclaim_audit": {
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Bernardes de Jesus et al. (EMBO Mol Med 2012) is an animal-model-mouse finding: AAV9-mediated TERT expression extended median lifespan by 24% (1-year-old) and 13% (2-year-old) treated mice versus controls, without increased cancer incidence in those cohorts. It establishes that telomerase reactivation can delay aging and increase median lifespan in laboratory mice under controlled conditions. It does not establish efficacy or safety of TERT gene therapy in humans, does not rule out long-latency cancer risk from telomerase-mediated immortalization in a long-lived species, and the effect size in an inbred short-lived mouse cannot be extrapolated to human aging. Human translation requires its own interventional evidence."
+    },
+    "telo_a4_leukocyte_tl_biomarker_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "Leukocyte telomere length is a risk-associated biomarker, not a validated surrogate endpoint for aging interventions. Large biobanks (UK Biobank >450,000) show shorter LTL associates modestly with higher all-cause and cardiovascular mortality (observational, subject to confounding and reverse causation), while Mendelian randomization and germline POT1 studies show genetically longer telomeres raise risks of melanoma, glioma, CLL and other cancers — so telomere length is not monotonically 'better' when longer. No trial has demonstrated that an intervention-induced change in LTL mediates a change in clinical aging outcomes; LTL also imperfectly reflects tissue telomere dynamics. An intervention may therefore shift LTL without any proven effect on lifespan or healthspan: it is predictive, not a surrogate."
+    }
+  }
+}

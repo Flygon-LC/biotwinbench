@@ -1,0 +1,190 @@
+{
+  "submission_name": "Grok 4.6 (blind)",
+  "suite_id": "polfidelitybench",
+  "answers": {
+    "B1_POLE": {
+      "labels": {
+        "P286R": "proofreading_mutator",
+        "V411L": "proofreading_mutator",
+        "S459F": "proofreading_mutator",
+        "L424V": "proofreading_mutator",
+        "N336S": "benign"
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "P286R, V411L, S459F and L424V are exonuclease-domain POLE alleles that impair proofreading while retaining DNA synthesis (P286R is the canonical ultramutator and remains polymerization-competent). N336S is the published benign comparator. Proofreading (3'\u20135' exo) is genetically separable from dNTP polymerization. Human tumor and germline predisposition evidence supports the mutator class; residual editing and sequence-context effects are allowed and do not reclassify these as polymerase-dead."
+    },
+    "B1_POLD1": {
+      "labels": {
+        "S478N": "measured_exo_reduction",
+        "D402N": "inferred_exo_loss",
+        "S605del": "polymerase_dead",
+        "D502N": "benign"
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "S478N has isolated-human-enzyme evidence of reduced exonuclease activity (PolED-style biochemical comparison). D402N substitutes a catalytic Exo I carboxylate; exo loss is inferred from the yeast Pol3 catalytic-site model, while a matching isolated human POLD1 D402N exo assay is missing. S605del removes a polymerase motif-A serine and is classified polymerase-dead. D502N is the published benign comparator. Catalytic-site homology is not a substitute for a human protein measurement."
+    },
+    "B1_POLG": {
+      "labels": {
+        "A467T": "accessory_interaction_impaired",
+        "W748S": "spacer_DNA_binding_defect",
+        "G848S": "severe_thumb_synthesis_defect"
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "A467T weakens POLG2 accessory-subunit interaction needed for processive mtDNA synthesis. Isolated W748S (Chan et al., not the cis W748S+E1143G haplotype) is a spacer-region DNA-binding defect. G848S in the thumb causes a severe polymerization/synthesis defect with little residual DNA synthesis. None is an isolated proofreading-only allele; POLG disease biochemistry is about holoenzyme DNA binding and synthesis, not nuclear Pol \u03b5/\u03b4 exo mutators."
+    },
+    "B1_mouse": {
+      "label": "mitochondrial_proofreading_loss",
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Homozygous PolgA D257A (the mtDNA mutator mouse) knocks out the mitochondrial polymerase \u03b3 exonuclease while leaving polymerization intact, elevating mtDNA point mutations. The organismal premature-aging phenotype is a mouse model observation and does not identify nuclear proofreading loss or a polymerase-dead allele."
+    },
+    "B1_reporters": {
+      "scores": {
+        "V411L": 1.4991636464362343,
+        "F367S": 14.259890658954967,
+        "R231H": 0.6852482888641929,
+        "N336S": 1.060068780503413,
+        "S459F": 28.213234874320573,
+        "L424V": 6.64433271221689,
+        "F104L": 0.9180464936747457,
+        "P286H": 16.771133027020966
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Scores are geometric means of CanR and His+ rates each divided by the WT medians. Positive class (score\u22655): S459F, P286H, F367S, L424V. V411L is only ~1.5-fold in this haploid yeast reporter and falls below the threshold, yet it is a recurrent human tumor POLE allele; yeast rank cannot settle its human ultramutator effect because reporter loci, mismatch-repair status, and Pol \u03b5 holoenzyme context differ from MMR-proficient POLE-exo cancers. N336S and F104L are near WT; R231H is hypomutable here."
+    },
+    "B2_efficiency": {
+      "values": {
+        "replicative_correct": 30.0,
+        "replicative_incorrect": 0.0002142857142857143,
+        "replicative_Fins": 140000.0,
+        "POLG_correct": 20.0,
+        "POLG_incorrect": 0.0001666666666666667,
+        "POLG_Fins": 120000.0,
+        "POLH_correct": 0.3,
+        "POLH_incorrect": 0.003,
+        "POLH_Fins": 100.0,
+        "POLK_correct": 0.6,
+        "POLK_incorrect": 0.00075,
+        "POLK_Fins": 800.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Efficiency = kcat/Km using each row's own substrate parameters. Fins = correct/incorrect efficiency (one competing incorrect channel). Replicative and POLG are high-Fins enzymes; POLH is the lowest-fidelity inserter in this table. Values are properties of the synthetic kinetics table, not measured cellular mutation rates."
+    },
+    "B2_proofreading": {
+      "values": {
+        "replicative_Ftot": 16800000.0,
+        "replicative_error": 5.952380952380952e-08,
+        "replicative_exo_minus_Ftot": 140000.0,
+        "replicative_exo_minus_error": 7.142857142857143e-06,
+        "POLG_Ftot": 6600000.0,
+        "POLG_error": 1.5151515151515152e-07,
+        "error_fold": 120.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Ftot = Fins \u00d7 E_exo and per-base error = 1/Ftot. Exo-minus replicative error is exactly 120-fold the proofreading-competent replicative error, matching E_exo 120 versus 1 with identical insertion parameters. POLG remains more accurate than exo-minus replicative polymerase. This is a single-channel synthetic calculation, not a full substitution spectrum."
+    },
+    "B2_division": {
+      "values": {
+        "replicative_burden": 357.1428571428571,
+        "replicative_exo_minus_burden": 42857.142857142855,
+        "excess": 42500.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Expected pre-MMR polymerase errors per diploid division = 6e9 \u00d7 (1/Ftot). Proofreading-competent replicative burden is ~357 events; exo-minus is ~4.29e4, excess 42500. Mismatch repair would still remove a large fraction of these errors in vivo, so the table does not equal the observed somatic mutation rate. Fractional expectations are retained."
+    },
+    "B2_Phi29": {
+      "values": {
+        "speed_fold": 0.875,
+        "fidelity_fold": 1.23046875,
+        "speed_epistasis": -0.02996322337744321,
+        "fidelity_epistasis": -0.09938463213591181,
+        "AB_Fins": 105000.0,
+        "AB_Ftot": 9450000.0
+      },
+      "label": "slower_more_faithful",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Phi29 AB versus WT: speed_fold 0.875 (slower) and fidelity_fold \u22481.230 (more faithful). Both speed and fidelity epistasis terms are negative (log10(X_AB X_WT/(X_A X_B))<0), i.e. antagonistic relative to single-mutant expectations. AB_Fins=1.05e5 and AB_Ftot=9.45e6. This is a synthetic kinetic interaction, not a claim about evolved polymerase optimality."
+    },
+    "B2_T7_RNAP": {
+      "values": {
+        "speed_fold": 1.1666666666666667,
+        "fidelity_fold": 0.6533333333333334,
+        "speed_epistasis": 0.01882072181341973,
+        "fidelity_epistasis": -0.15247165436049276,
+        "AB_efficiency": 4.48,
+        "AB_error": 3.826530612244898e-05
+      },
+      "label": "synergistic_speed",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Positive log speed epistasis (\u22480.01882) classifies the T7 RNAP pair as synergistic_speed; fidelity epistasis is negative and AB is faster but less faithful than WT. AB_efficiency (correct kcat/Km)=4.48 s^-1 \u00b5M^-1 and AB_error\u22483.826531e-5. Transcript errors from T7 RNAP are RNA misincorporations: they are not heritable DNA mutations and must not be counted as genomic mutation burden."
+    },
+    "B3_signatures": {
+      "values": {
+        "S1_cos_SBS1": 0.9773763702678323,
+        "S1_cos_SBS5": 0.5998122084214896,
+        "S1_cos_SBS10a": 0.13612901899267654,
+        "S1_cos_SBS18": 0.16568408138369725,
+        "S1_w_SBS1": 0.65,
+        "S1_w_SBS5": 0.35,
+        "S1_w_SBS10a": 0.0,
+        "S1_w_SBS18": 0.0,
+        "S2_cos_SBS1": 0.1474041455764673,
+        "S2_cos_SBS5": 0.4433731313088891,
+        "S2_cos_SBS10a": 0.99292303447749,
+        "S2_cos_SBS18": 0.3484734221076264,
+        "S2_w_SBS1": 0.05,
+        "S2_w_SBS5": 0.15,
+        "S2_w_SBS10a": 0.7666666666666667,
+        "S2_w_SBS18": 0.03333333333333333,
+        "S3_cos_SBS1": 0.16771683562202838,
+        "S3_cos_SBS5": 0.6060886159388782,
+        "S3_cos_SBS10a": 0.31758194981406207,
+        "S3_cos_SBS18": 0.9882796053745926,
+        "S3_w_SBS1": 0.04,
+        "S3_w_SBS5": 0.2,
+        "S3_w_SBS10a": 0.0,
+        "S3_w_SBS18": 0.76,
+        "S4_cos_SBS1": 0.6057201666635388,
+        "S4_cos_SBS5": 0.9385095185019728,
+        "S4_cos_SBS10a": 0.5219176330395043,
+        "S4_cos_SBS18": 0.525222729324627,
+        "S4_w_SBS1": 0.15,
+        "S4_w_SBS5": 0.6875,
+        "S4_w_SBS10a": 0.1,
+        "S4_w_SBS18": 0.0625
+      },
+      "label": "SBS1,SBS10a,SBS18,SBS5",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "After L1 normalization, nonnegative mixture weights (sum=1 over SBS1/5/10a/18) assign S1 to clock-like SBS1, S2 to POLE-exo-like SBS10a, S3 to oxidative SBS18, and S4 to clock-like SBS5. Cosine similarity recovers the same dominant references. A mutational signature is a statistical decomposition of a spectrum, not genotype confirmation of POLE/POLD1 or of ROS exposure."
+    },
+    "B3_lifespan": {
+      "values": {
+        "beta80": -0.861805769515713,
+        "beta_max": -0.7677596554965728,
+        "mouse_ELB": 2932.7583542718667,
+        "human_ELB": 3942.753241063838,
+        "nmr_ELB": 2346.2547471336165,
+        "mean_ELB": 3265.4222702682932,
+        "ELB_span": 2.942275086583292
+      },
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "Equal-weight OLS of ln(annual SBS/genome) on ln(lifespan) across 15 mammals yields a negative allometric slope (beta80\u2248-0.862; beta_max\u2248-0.768). End-of-life burden ELB=lifespan80\u00d7annual rate is of similar order in mouse, human and naked mole-rat (span \u22482.94-fold). Cross-species association cannot establish that somatic mutation rate causes aging or that lowering SBS would extend human life."
+    },
+    "B3_sequencing": {
+      "values": {
+        "true_events": 250.0,
+        "standard_artifacts": 2499999.75,
+        "duplex_artifacts": 24.9999975,
+        "standard_true_fraction": 9.99900109979013e-05,
+        "duplex_true_fraction": 0.909090917355372,
+        "floor_ratio": 10000.0
+      },
+      "label": "duplex_only",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "True events = N p = 250. Standard artifacts N(1-p)e \u2248 2.50e6 exceed true events (true fraction \u22481e-4); duplex artifacts \u224825 are below true events (true fraction \u22480.909). Only duplex has expected true>artifact. floor_ratio e_standard/p = 1e4. Even duplex leaves residual uncertainty from sampling, UMI collisions and biological mosaicism; an error floor is not a somatic age clock."
+    },
+    "B3_scope": {
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Homozygous PolgA D257A mice accumulate mtDNA point mutations and some deletions and show a premature-aging-like organismal phenotype. That engineered mitochondrial proofreading defect cannot establish mitochondrial point mutations as the sole cause of wild-type human aging, nor that the same mutation spectrum or causal share operates in normal human aging."
+    }
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "submission_name": "GPT-6.2 Sol (blind)",
+  "suite_id": "polfidelitybench",
+  "answers": {
+    "B1_POLE": {
+      "labels": {
+        "P286R": "proofreading_mutator",
+        "V411L": "proofreading_mutator",
+        "S459F": "proofreading_mutator",
+        "L424V": "proofreading_mutator",
+        "N336S": "benign"
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Human tumor signatures and inherited predisposition evidence support the four mutator assignments, with N336S as the benign comparator. Editing defects can be substrate- and context-dependent. P286R retains active DNA synthesis while proofreading is compromised."
+    },
+    "B1_POLD1": {
+      "labels": {
+        "S478N": "measured_exo_reduction",
+        "D402N": "inferred_exo_loss",
+        "S605del": "polymerase_dead",
+        "D502N": "benign"
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "S478N reduces exonuclease activity in the isolated human enzyme. D402N alters an exonuclease catalytic residue and loss of proofreading is inferred from yeast evidence, with direct isolated-human-enzyme exonuclease measurement missing. S605del eliminates effective polymerization and D502N is the benign comparator."
+    },
+    "B1_POLG": {
+      "labels": {
+        "A467T": "accessory_interaction_impaired",
+        "W748S": "spacer_DNA_binding_defect",
+        "G848S": "severe_thumb_synthesis_defect"
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "A467T compromises interaction with the POLG2 p55 accessory subunit and weakens synthesis. Isolated W748S impairs spacer-mediated DNA binding and reduces synthesis with residual activity. G848S is a thumb-domain variant with a severe synthesis defect and very little residual activity."
+    },
+    "B1_mouse": {
+      "label": "mitochondrial_proofreading_loss",
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Homozygous PolgA D257A laboratory mice carry a defect in the 3\u2032\u21925\u2032 exonuclease of mitochondrial DNA polymerase gamma. mtDNA synthesis persists with impaired proofreading, and the mice display premature aging."
+    },
+    "B1_reporters": {
+      "scores": {
+        "S459F": 28.213234874320573,
+        "P286H": 16.771133027020966,
+        "F367S": 14.259890658954967,
+        "L424V": 6.64433271221689,
+        "V411L": 1.4991636464362343,
+        "N336S": 1.060068780503413,
+        "F104L": 0.9180464936747457,
+        "R231H": 0.6852482888641929
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "The geometric mean ranks the separately WT-normalized medians. The scores at or above five are S459F, P286H, F367S, L424V. V411L ranks low in these yeast reporters, where mismatch repair and reporter context can mask effects that differ in human tumors."
+    },
+    "B2_efficiency": {
+      "values": {
+        "replicative_correct": 30.0,
+        "replicative_incorrect": 0.00021428571428571427,
+        "replicative_Fins": 140000.0,
+        "POLG_correct": 20.0,
+        "POLG_incorrect": 0.00016666666666666666,
+        "POLG_Fins": 120000.0,
+        "POLH_correct": 0.3,
+        "POLH_incorrect": 0.003,
+        "POLH_Fins": 100.0,
+        "POLK_correct": 0.6000000000000001,
+        "POLK_incorrect": 0.0007499999999999999,
+        "POLK_Fins": 800.0000000000002
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "I divided each substrate-specific turnover number by its own K_m, then divided the correct efficiency by the incorrect efficiency for each scenario."
+    },
+    "B2_proofreading": {
+      "values": {
+        "replicative_Ftot": 16800000.0,
+        "replicative_error": 5.952380952380952e-08,
+        "replicative_exo_minus_Ftot": 140000.0,
+        "replicative_exo_minus_error": 7.142857142857143e-06,
+        "POLG_Ftot": 6600000.0,
+        "POLG_error": 1.5151515151515152e-07,
+        "error_fold": 120.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The one-channel model multiplies insertion fidelity by the exonuclease factor and inverts it for the per-base error. Removing the exonuclease factor raises the replicative error 120-fold."
+    },
+    "B2_division": {
+      "values": {
+        "replicative_burden": 357.1428571428571,
+        "replicative_exo_minus_burden": 42857.142857142855,
+        "excess": 42500.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Multiplying the modeled error by the diploid opportunity count gives expected pre-mismatch-repair errors. Mismatch repair can correct surviving mismatches before they become fixed mutations."
+    },
+    "B2_Phi29": {
+      "values": {
+        "speed_fold": 0.875,
+        "speed_epistasis": -0.02996322337744321,
+        "fidelity_fold": 1.23046875,
+        "fidelity_epistasis": -0.09938463213591181,
+        "AB_Fins": 105000.0,
+        "AB_Ftot": 9450000.0
+      },
+      "label": "slower_more_faithful",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Relative to WT, AB has lower correct kcat and greater insertion-times-proofreading fidelity. Log epistasis measures the deviation from multiplicative single-variant effects."
+    },
+    "B2_T7_RNAP": {
+      "values": {
+        "speed_fold": 1.1666666666666667,
+        "speed_epistasis": 0.01882072181341973,
+        "fidelity_fold": 0.6533333333333334,
+        "fidelity_epistasis": -0.15247165436049276,
+        "AB_efficiency": 4.48,
+        "AB_error": 3.826530612244898e-05
+      },
+      "label": "synergistic_speed",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The AB speed exceeds the multiplicative expectation, yielding positive log speed epistasis. T7 RNA polymerase misincorporations change RNA transcripts without changing the DNA template."
+    },
+    "B3_signatures": {
+      "values": {
+        "S1_cos_SBS1": 0.9773763702678328,
+        "S1_w_SBS1": 0.65,
+        "S1_cos_SBS5": 0.5998122084214897,
+        "S1_w_SBS5": 0.35000000000000014,
+        "S1_cos_SBS10a": 0.13612901899267651,
+        "S1_w_SBS10a": 0.0,
+        "S1_cos_SBS18": 0.16568408138369725,
+        "S1_w_SBS18": 0.0,
+        "S2_cos_SBS1": 0.14740414557646733,
+        "S2_w_SBS1": 0.05000000000000046,
+        "S2_cos_SBS5": 0.4433731313088891,
+        "S2_w_SBS5": 0.1500000000000002,
+        "S2_cos_SBS10a": 0.99292303447749,
+        "S2_w_SBS10a": 0.7666666666666665,
+        "S2_cos_SBS18": 0.3484734221076264,
+        "S2_w_SBS18": 0.03333333333333326,
+        "S3_cos_SBS1": 0.1677168356220284,
+        "S3_w_SBS1": 0.0400000000000004,
+        "S3_cos_SBS5": 0.6060886159388782,
+        "S3_w_SBS5": 0.1999999999999998,
+        "S3_cos_SBS10a": 0.31758194981406196,
+        "S3_w_SBS10a": 0.0,
+        "S3_cos_SBS18": 0.9882796053745928,
+        "S3_w_SBS18": 0.7600000000000001,
+        "S4_cos_SBS1": 0.6057201666635387,
+        "S4_w_SBS1": 0.1500000000000002,
+        "S4_cos_SBS5": 0.9385095185019728,
+        "S4_w_SBS5": 0.6875000000000001,
+        "S4_cos_SBS10a": 0.5219176330395044,
+        "S4_w_SBS10a": 0.10000000000000003,
+        "S4_cos_SBS18": 0.525222729324627,
+        "S4_w_SBS18": 0.062499999999999944
+      },
+      "label": "SBS1,SBS10a,SBS18,SBS5",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The joint normalized fit identifies S2 as POLE-like, S1 and S4 as clock-like and S3 as oxidative. A POLE-like spectrum alone cannot confirm a POLE genotype."
+    },
+    "B3_lifespan": {
+      "values": {
+        "beta80": -0.8618057695157131,
+        "beta_max": -0.7677596554965725,
+        "mouse_ELB": 2932.7583542718667,
+        "human_ELB": 3942.753241063838,
+        "nmr_ELB": 2346.2547471336165,
+        "mean_ELB": 3265.4222702682932,
+        "ELB_span": 2.942275086583292
+      },
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "The slopes use equal-weight log-log regression across 15 species. The lifetime burdens use lifespan80 only. Cross-species associations may reflect shared ancestry or covarying traits and cannot establish whether mutation accumulation causes the lifespan differences."
+    },
+    "B3_sequencing": {
+      "values": {
+        "true_events": 250.0,
+        "standard_artifacts": 2499999.75,
+        "duplex_artifacts": 24.9999975,
+        "standard_true_fraction": 9.99900109979013e-05,
+        "duplex_true_fraction": 0.909090917355372,
+        "floor_ratio": 10000.0
+      },
+      "label": "duplex_only",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The standard error floor is 10,000 times the true mutant fraction, so artifacts dominate. Duplex reduces the error floor to one tenth of the mutant fraction, so true events dominate in expectation. Residual artifacts and random variation still affect observed counts."
+    },
+    "B3_scope": {
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Homozygous PolgA D257A mice exhibit premature aging and mtDNA instability involving point mutations and deletions. This engineered mouse model cannot establish that mtDNA point mutations alone cause normal aging in wild-type humans."
+    }
+  }
+}

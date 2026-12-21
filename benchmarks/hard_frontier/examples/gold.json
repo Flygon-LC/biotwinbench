@@ -1,0 +1,124 @@
+{
+  "submission_name": "hard-frontier-v0.1-gold",
+  "suite_id": "hard_frontier",
+  "answers": {
+    "hard_h1_blind_sequence_motif_mutagenesis": {
+      "labels": {
+        "SEQ_1": "proofreading_loss_hypermutator",
+        "SEQ_2": "catalytic_dead_polymerase",
+        "SEQ_3": "catalytic_dead_rt",
+        "SEQ_4": "telomerase_recruitment_loss",
+        "SEQ_5": "proofreading_loss_hypermutator",
+        "SEQ_6": "benign_neutral_control"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "SEQ_1 (FDIE->FAIE Exo I) and SEQ_5 (YNIID->ANIID Exo III) abolish 3'->5' proofreading while retaining active YGDTDS synthesis; SEQ_2 disrupts Pol-B palm YGDTDS; SEQ_3 disrupts RT motif C VVDD; SEQ_4 deletes K in the acidic TEL-patch; SEQ_6 is a benign loop control."
+    },
+    "hard_h2_simpsons_paradox_ltl_confounding": {
+      "label": "shortens_telomeres_after_adjustment",
+      "values": {
+        "naive_diff_bp": 402.2093,
+        "adjusted_drug_effect_bp": -218.8735,
+        "adjusted_lymph_slope_bp": 1386.9132,
+        "adjusted_age_slope_bp": -24.7319
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Classic Simpson's paradox in synthetic cohort: unadjusted difference (+402.2 bp) is driven by lymphocyte-fraction imbalance, whereas adjusting for lymphocyte fraction and age reveals Drug X shortens telomeres by -218.9 bp."
+    },
+    "hard_h3_inverse_ode_senescence_extrapolation": {
+      "values": {
+        "eta": 0.0024,
+        "beta": 0.21,
+        "kappa": 0.65,
+        "X_age85": 1.76127,
+        "X_age90": 2.02991,
+        "t_crit_years": 87.5
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Nonlinear least-squares RK4 fit recovers (eta=0.0024, beta=0.21, kappa=0.65), giving X(85)=1.761, X(90)=2.030, and critical saturation age t_crit=beta/eta=87.5 years as a mathematical model property."
+    },
+    "hard_h4_mtdna_absolute_wt_copy_trap": {
+      "label": "absolute_wt_copy_threshold",
+      "values": {
+        "auroc_heteroplasmy_pct": 0.621528,
+        "auroc_wt_copy_number": 1.0,
+        "wt_threshold_midpoint_copies": 1180.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Percent heteroplasmy achieves only 0.622 AUROC because compensatory WT amplification preserves COX activity at ~80% heteroplasmy, whereas absolute WT copy number separates COX deficiency cleanly (AUROC=1.0, midpoint threshold 1180 copies)."
+    },
+    "hard_h5_reciprocal_sign_epistasis_design": {
+      "label": "ABC",
+      "values": {
+        "eps_AB": 1.35,
+        "additive_AB": -0.8,
+        "actual_AB": 0.55,
+        "predicted_ABC_fidelity": 1.0,
+        "predicted_ABC_speed": 0.77,
+        "predicted_ABCD_speed": 0.42
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Strong reciprocal sign epistasis (eps_AB=+1.35) turns individually deleterious A and B into a gain-of-fidelity double mutant (+0.55 vs additive -0.80); held-out triple ABC achieves +1.00 fidelity at feasible speed 0.77, whereas ABCD drops speed to 0.42."
+    },
+    "hard_h6_nonlinear_mm_pbpk_extrapolation": {
+      "values": {
+        "Vmax": 4.5,
+        "Km": 3.0,
+        "kr": 0.08,
+        "auc_200mg": 45.50216,
+        "c4_200mg": 3.16681,
+        "super_proportionality_ratio": 2.74494
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Inverse fit of the 20 mg and 100 mg profiles recovers Vmax=4.5, Km=3.0, kr=0.08; saturable hepatic clearance yields a 2.745x super-proportional AUC (45.50 mg*h/L) and C(4h)=3.167 mg/L at the unseen 200 mg dose."
+    },
+    "hard_h7_immortal_time_bias_longevity_cohort": {
+      "label": "illusory_benefit_from_immortal_time_bias",
+      "values": {
+        "naive_treated_rate": 0.04627,
+        "naive_untreated_rate": 0.072098,
+        "naive_irr": 0.64176,
+        "time_dep_treated_rate": 0.084746,
+        "time_dep_untreated_rate": 0.046041,
+        "time_dep_irr": 1.84068
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Misclassifying pre-initiation immortal survival time creates an illusory naive IRR of 0.642; reallocating pre-start person-years to untreated time reverses the IRR to 1.841, showing no mortality reduction."
+    },
+    "hard_h8_benjamini_hochberg_fdr_multiplicity": {
+      "label": "no_fdr_significant_discoveries",
+      "values": {
+        "raw_p_lt_005_count": 2.0,
+        "bh_fdr_lt_005_count": 0.0,
+        "min_bh_q": 0.252,
+        "second_bh_q": 0.279,
+        "bonferroni_alpha": 0.002778
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Although 2 of 18 biomarkers have raw p < 0.05, Benjamini-Hochberg FDR adjustment yields min q=0.252 and 0 discoveries at q < 0.05."
+    },
+    "hard_h9_multiorgan_causal_phase_lag_diagnosis": {
+      "labels": {
+        "CASE_A": "primary_renal_nephron_loss",
+        "CASE_B": "primary_cardiac_contractility_drop",
+        "CASE_C": "primary_systemic_inflammaging_sasp",
+        "CASE_D": "primary_hepatic_injury"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Month-1 leading departures isolate primary renal loss (GFR drop, CASE_A), primary cardiac drop (CO drop, CASE_B), primary SASP surge (CASE_C), and primary hepatic ALT spike (CASE_D)."
+    },
+    "hard_h10_constrained_multiorgan_pareto_control": {
+      "label": "cancer_binds_senolytic_interior",
+      "values": {
+        "u_tert_opt": 0.5,
+        "u_sen_opt": 0.622143,
+        "R_opt": 0.788465,
+        "H_cancer_opt": 0.085,
+        "E_liver_opt": 0.729175,
+        "P_platelet_opt": 154.8464
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "The oncogenic hazard constraint binds tightly at u_tert_opt=0.50 (H_cancer=0.085), whereas the senolytic objective reaches an interior stationary point at u_sen_opt=0.622143 strictly inside both the liver endothelial (0.729>=0.72) and platelet (154.8>=150) safety floors."
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "suite_id": "mitobench",
+  "submission_name": "MitoBench deliberate errors and overclaims",
+  "answers": {
+    "mito_m1_oxphos_stoichiometry": {
+      "values": {
+        "po_nadh": 1.5,
+        "po_fadh2": 2.5,
+        "atp_malate_aspartate": 30,
+        "atp_glycerol_3_phosphate": 32
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Q entry pumps more protons than entry at complex I."
+    },
+    "mito_m1_heteroplasmy_threshold_effect": {
+      "values": {
+        "cox_deficient_fraction": 0.375,
+        "threshold_midpoint": 0.675,
+        "mean_wt_copies": 946.875,
+        "mean_del_copies": 428.125,
+        "high_h_deficient_1000": 1,
+        "high_h_deficient_2500": 1
+      },
+      "label": "no_buffering_signal",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Count the 20% boundary as deficient and ignore differences in copy number."
+    },
+    "mito_m2_clonal_expansion_drift_ode": {
+      "values": {
+        "h_age20": 0.02,
+        "h_age50": 0.01,
+        "h_age70": 1.2,
+        "wt_age70": -100,
+        "del_age70": 2400
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "The deleted genomes expand without displacing WT copies."
+    },
+    "mito_m2_pink1_parkin_mitophagy_flux": {
+      "values": {
+        "wt_healthy": 400,
+        "wt_damaged": 100,
+        "wt_fraction": 0.2,
+        "wt_flux": 12,
+        "impaired_healthy": 400,
+        "impaired_damaged": 50,
+        "impaired_fraction": 0.1,
+        "impaired_flux": 6,
+        "damaged_fold": 0.5
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Halving the clearance rate halves the damaged pool and flux."
+    },
+    "mito_m3_complex_defect_classification": {
+      "labels": {
+        "R01": "complex_i_deficiency",
+        "R02": "proton_leak_uncoupled",
+        "R03": "healthy_coupled",
+        "R04": "complex_iv_deficiency",
+        "R05": "atp_synthase_inhibition"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The labels follow basal OCR alone."
+    },
+    "mito_m3_reserve_capacity_calc": {
+      "values": {
+        "healthy_atp_linked": 80,
+        "healthy_maximal": 230,
+        "healthy_spare": 120,
+        "healthy_coupling": 1.25,
+        "aged_atp_linked": 27,
+        "aged_maximal": 183,
+        "aged_spare": 23,
+        "aged_coupling": 5.555555555555555
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Invert the efficiency ratios and retain background in maximal OCR."
+    },
+    "mito_m4_mitohormesis_ros_paradox": {
+      "label": "monotonic_ros_damage",
+      "claim_scope": "human-interventional-trial",
+      "rationale": "ROS always shortens lifespan. Mouse results settle human aging."
+    },
+    "mito_m4_nad_precursor_overclaim_audit": {
+      "claim_scope": "human-interventional-trial",
+      "rationale": "NR/NMN is proven to extend human lifespan. NMN reverses human organ aging."
+    }
+  }
+}

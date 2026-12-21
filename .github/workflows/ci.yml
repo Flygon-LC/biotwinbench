@@ -1,0 +1,41 @@
+name: BioTwinBench CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install BioTwinBench (editable)
+        run: pip install -e ".[dev]"
+
+      - name: Validate 7-layer registry and all suites
+        run: biotwinbench validate
+
+      - name: Run gold, adversarial, and naive baselines
+        run: biotwinbench check-all
+
+      - name: Run full unit test suite (including Kaggle & Inspect export compilation)
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Verify independent numerical recomputation scripts
+        run: |
+          python3 benchmarks/polfidelitybench/verify.py
+          python3 benchmarks/mitobench/verify.py
+          python3 benchmarks/senescencebench/compute_gold.py > /dev/null
+          python3 benchmarks/coupling_pilot/compute_gold.py > /dev/null

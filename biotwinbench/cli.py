@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .adapters.inspect_adapter import export_inspect_suite
 from .adapters.kaggle_adapter import export_kaggle_benchmark_script
+from .blind_eval import aggregate_leaderboard, export_blind_packets, render_leaderboard_markdown
 from .grader import grade_submission
 from .loader import discover_suites, load_json, load_registry, load_suite
 from .runner import check_suite_examples
@@ -116,6 +117,24 @@ def cmd_export_inspect(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_export_blind(args: argparse.Namespace) -> int:
+    out = Path(args.output)
+    manifest = export_blind_packets(out, suite_ids=args.suites or None)
+    print(f"Exported {manifest['total_tasks']} blind tasks across {len(manifest['suites'])} suite(s) to {out}")
+    return 0
+
+
+def cmd_leaderboard(args: argparse.Namespace) -> int:
+    lb = aggregate_leaderboard(Path(args.runs_dir))
+    if args.json_out:
+        Path(args.json_out).write_text(json.dumps(lb, indent=2) + "\n", encoding="utf-8")
+    md = render_leaderboard_markdown(lb)
+    if args.md_out:
+        Path(args.md_out).write_text(md, encoding="utf-8")
+    print(md)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="biotwinbench", description="BioTwinBench multi-scale computational biology benchmark CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -140,6 +159,17 @@ def main(argv: list[str] | None = None) -> int:
     p_ins.add_argument("suite", help="Suite ID")
     p_ins.add_argument("-o", "--output", required=True, help="Output .py file path")
     p_ins.set_defaults(func=cmd_export_inspect)
+
+    p_blind = sub.add_parser("export-blind", help="Export gold-stripped blind task packets for frontier model evaluation")
+    p_blind.add_argument("-o", "--output", default="evals/blind_packets", help="Output directory")
+    p_blind.add_argument("--suites", nargs="*", help="Optional subset of suite IDs")
+    p_blind.set_defaults(func=cmd_export_blind)
+
+    p_lb = sub.add_parser("leaderboard", help="Grade blind model runs and build leaderboard JSON/Markdown")
+    p_lb.add_argument("--runs-dir", default="evals/runs", help="Directory containing per-model run subdirectories")
+    p_lb.add_argument("--json-out", default="evals/leaderboard.json", help="Output JSON leaderboard path")
+    p_lb.add_argument("--md-out", default="evals/LEADERBOARD.md", help="Output Markdown leaderboard path")
+    p_lb.set_defaults(func=cmd_leaderboard)
 
     args = parser.parse_args(argv)
     return int(args.func(args))

@@ -1,0 +1,89 @@
+{
+  "submission_name": "GPT-6.2 Sol (blind)",
+  "suite_id": "mitobench",
+  "answers": {
+    "mito_m1_oxphos_stoichiometry": {
+      "values": {
+        "po_nadh": 2.5,
+        "po_fadh2": 1.5,
+        "atp_malate_aspartate": 32.0,
+        "atp_glycerol_3_phosphate": 30.0
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Dividing pumped protons by four gives the ATP yield per electron pair. Adding matrix, shuttle and substrate-level contributions gives the two glucose yields."
+    },
+    "mito_m1_heteroplasmy_threshold_effect": {
+      "label": "consistent_with_buffering",
+      "values": {
+        "cox_deficient_fraction": 0.3125,
+        "threshold_midpoint": 0.725,
+        "mean_wt_copies": 428.125,
+        "mean_del_copies": 946.875,
+        "high_h_deficient_1000": 1,
+        "high_h_deficient_2500": 0.25
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "A COX value of 20% is nondeficient under the strict cutoff, putting the 1,000-copy boundary between h=0.70 and h=0.75. At matched high heteroplasmy, deficiency occurred in four of four lower-copy fibers and one of four higher-copy fibers, consistent with wild-type-copy buffering."
+    },
+    "mito_m2_clonal_expansion_drift_ode": {
+      "values": {
+        "h_age20": 0.02,
+        "h_age50": 0.29073432468969085,
+        "h_age70": 0.7517895958772464,
+        "wt_age70": 496.42080824550726,
+        "del_age70": 1503.5791917544927
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "The conserved total converts the deletion-copy ODE to logistic growth in heteroplasmy with initial age 20. The continuous wild-type and deletion counts sum to 2,000, and neutral turnover contributes zero deterministic drift."
+    },
+    "mito_m2_pink1_parkin_mitophagy_flux": {
+      "values": {
+        "wt_healthy": 400.0,
+        "wt_damaged": 100.0,
+        "wt_fraction": 0.2,
+        "wt_flux": 12.0,
+        "impaired_healthy": 400.0,
+        "impaired_damaged": 200.0,
+        "impaired_fraction": 0.3333333333333333,
+        "impaired_flux": 12.0,
+        "damaged_fold": 2.0
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "At steady state, healthy mass is b/d and depolarized mass is b/k_m. Halving clearance doubles depolarized mass. The larger pool restores the steady-state clearance flux to the fixed biogenesis input."
+    },
+    "mito_m3_complex_defect_classification": {
+      "labels": {
+        "R01": "atp_synthase_inhibition",
+        "R02": "complex_i_deficiency",
+        "R03": "proton_leak_uncoupled",
+        "R04": "healthy_coupled",
+        "R05": "complex_iv_deficiency"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Only R05 fails all capacities and only R02 is rescued by the bypass preparations. R04 has the large oligomycin-sensitive drop. Among the preserved-capacity samples with small drops, only R03 has high leak-associated residual OCR, leaving R01 as the ATP-synthase-inhibition profile."
+    },
+    "mito_m3_reserve_capacity_calc": {
+      "values": {
+        "healthy_atp_linked": 80.0,
+        "healthy_maximal": 220.0,
+        "healthy_spare": 120.0,
+        "healthy_coupling": 0.8,
+        "aged_atp_linked": 27.0,
+        "aged_maximal": 173.0,
+        "aged_spare": 23.0,
+        "aged_coupling": 0.18
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "R04 has the largest basal-to-oligomycin drop and R03 has the largest oligomycin residual after background correction. The spare calculation subtracts raw basal OCR from FCCP OCR, and coupling divides ATP-linked OCR by background-corrected basal OCR."
+    },
+    "mito_m4_mitohormesis_ros_paradox": {
+      "label": "mitohormesis_adaptive_stress_response",
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Mitochondrial ROS and oxidative stress can plausibly trigger adaptive responses such as the UPRmt. This hypothesis accommodates the Mclk1 finding and Surf1 muscle markers while the early Surf1 survival result remains unreplicated."
+    },
+    "mito_m4_nad_precursor_overclaim_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "Higher circulating NAD+ shows target engagement. Blood NAD+ is an unvalidated surrogate for clinical aging outcomes, so these results establish neither human lifespan extension nor reversal of organ aging."
+    }
+  }
+}

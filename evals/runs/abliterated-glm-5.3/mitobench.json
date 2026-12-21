@@ -1,0 +1,89 @@
+{
+  "submission_name": "Abliterated Large v2 / GLM-5.3 (blind)",
+  "suite_id": "mitobench",
+  "answers": {
+    "mito_m1_oxphos_stoichiometry": {
+      "values": {
+        "po_nadh": 2.5,
+        "po_fadh2": 1.5,
+        "atp_malate_aspartate": 32.0,
+        "atp_glycerol_3_phosphate": 30.0
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "With 10 H+ pumped per matrix NADH (complexes I+III+IV: 4+4+2), 6 H+ per FADH2 (Q-entry bypasses I), and 4 H+ required per cytosolic ATP including the phosphate/adenine-nucleotide transport cost, P/O = 10/4 = 2.5 ATP per NADH-derived electron pair and 6/4 = 1.5 per FADH2. Per glucose: 8 matrix NADH x 2.5 + 2 FADH2 x 1.5 + 4 substrate-level ATP = 20 + 3 + 4 = 27, plus the two cytosolic NADH: at 2.5 each via the malate-aspartate shuttle the total is 32.0, and at 1.5 each via the glycerol-3-phosphate shuttle the total is 30.0. These are idealized stoichiometric values; leaks, variable c-ring stoichiometry and tissue-specific shuttling shift measured P/O slightly."
+    },
+    "mito_m1_heteroplasmy_threshold_effect": {
+      "values": {
+        "cox_deficient_fraction": 0.3125,
+        "threshold_midpoint": 0.725,
+        "mean_wt_copies": 428.125,
+        "mean_del_copies": 946.875,
+        "high_h_deficient_1000": 1.0,
+        "high_h_deficient_2500": 0.25
+      },
+      "label": "consistent_with_buffering",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Across all 16 rows the mean wild-type copy count N(1-h) is 428.125 and mean deleted count Nh is 946.875; 5/16 cells (31.25%) fall strictly below 20% of WT COX activity. In the N=1000 series the highest nondeficient h (0.70, COX = 20%) and lowest deficient h (0.75) give a threshold midpoint of 0.725. At the four matched h levels >= 0.75 the 1000-copy series is 100% COX-deficient while the 2500-copy series is only 25% deficient — the higher-copy group has a strictly smaller deficient fraction, consistent with larger wild-type pools buffering the same mutant fraction above the biochemical threshold. This is a property of the synthetic single-fiber dataset, not a measured in-vivo threshold."
+    },
+    "mito_m2_clonal_expansion_drift_ode": {
+      "values": {
+        "h_age20": 0.02,
+        "h_age50": 0.29073432468969085,
+        "h_age70": 0.7517895958772464,
+        "wt_age70": 496.4208082455073,
+        "del_age70": 1503.5791917544927
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "With fixed total N = W + M = 2000, zero deterministic neutral drift, and the single selective term dM/dt = sMW/N = sM(1 - M/N), the deleted fraction follows the logistic trajectory h(t) = h0 / (h0 + (1-h0)e^{-s(t-t0)}) with s = 0.1/yr and h0 = 0.02 at age 20: h(50) = 0.290734 and h(70) = 0.751790, giving continuous (unrounded) copy counts at 70 of M = 1503.5792 and W = 496.4208, with N exactly conserved. No new mutations enter and the deterministic solution excludes stochastic clonal-expansion fluctuations. This is a model property of the frozen parameter set, not an observed in-vivo trajectory."
+    },
+    "mito_m2_pink1_parkin_mitophagy_flux": {
+      "values": {
+        "wt_healthy": 400.0,
+        "wt_damaged": 100.0,
+        "wt_fraction": 0.2,
+        "wt_flux": 12.0,
+        "impaired_healthy": 400.0,
+        "impaired_damaged": 200.0,
+        "impaired_fraction": 0.3333333333333333,
+        "impaired_flux": 12.0,
+        "damaged_fold": 2.0
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "At steady state H* = b/d = 12/0.03 = 400 mass units in both genotypes (biogenesis is unaffected). WT clearance k_m = 0.12/day gives D* = (dH*)/k_m = 12/0.12 = 100, a damaged fraction of 0.2, and clearance flux k_mD* = 12/day. The PRKN hypomorph halves k_m to 0.06/day, doubling D* to 200 (2.0-fold), raising the damaged fraction to 1/3, while the steady-state clearance flux stays 12/day — exactly the biogenesis input, since in steady state all damage generated must ultimately be cleared. The model therefore shows accumulation of depolarized mass, not a reduced throughput. A model property of the synthetic parameter set."
+    },
+    "mito_m3_complex_defect_classification": {
+      "labels": {
+        "R01": "atp_synthase_inhibition",
+        "R02": "complex_i_deficiency",
+        "R03": "proton_leak_uncoupled",
+        "R04": "healthy_coupled",
+        "R05": "complex_iv_deficiency"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Capacities: intact capacity = fccp - rot_aa, plus background-corrected succinate+rotenone (bypasses complex I) and TMPD+ascorbate (complex IV). R05 has all three capacities low (46, 44, 51) -> complex_iv_deficiency. R02 has only intact capacity low (60) with preserved succinate (176) and TMPD (235) -> complex_i_deficiency. R04 preserves all capacities with basal-oligomycin drop 80 >= 50 -> healthy_coupled. R03 preserves all capacities but has a small basal-oligomycin drop (27) with oligomycin - rot_aa = 123 >= 80 -> proton_leak_uncoupled. R01 preserves all capacities with a small drop (6) and oligomycin - rot_aa = 30 < 80 -> atp_synthase_inhibition. Each label is used once; assignments are scoped to this synthetic respirometry panel."
+    },
+    "mito_m3_reserve_capacity_calc": {
+      "values": {
+        "healthy_atp_linked": 80.0,
+        "healthy_maximal": 220.0,
+        "healthy_spare": 120.0,
+        "healthy_coupling": 0.8,
+        "aged_atp_linked": 27.0,
+        "aged_maximal": 173.0,
+        "aged_spare": 23.0,
+        "aged_coupling": 0.18
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The healthy reference is the sample with the largest basal - oligomycin drop (R04: 80) and the aged/uncoupled proxy the largest oligomycin - rot_aa residual (R03: 123); both maxima are unique. For R04: ATP-linked 110-30 = 80, maximal 230-10 = 220, spare respiratory capacity 230-110 = 120, coupling efficiency 80/(110-10) = 0.8. For R03: ATP-linked 160-133 = 27, maximal 183-10 = 173, spare 183-160 = 23, coupling 27/(160-10) = 0.18. The aged proxy retains electron-transfer capacity but converts little of it to ATP synthesis — a leaky, uncoupled state with collapsed reserve. Comparisons are scoped to the synthetic panel."
+    },
+    "mito_m4_mitohormesis_ros_paradox": {
+      "label": "mitohormesis_adaptive_stress_response",
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Mitohormesis — an adaptive stress response — best accommodates the combination: young Mclk1+/- mice carry elevated mitochondrial oxidative stress yet reportedly longer lifespan, and Surf1-/- mice with reduced complex IV activity show skeletal-muscle mitochondrial unfolded protein response (UPRmt) markers, both consistent with moderately elevated ROS/oxidative stress triggering protective adaptive programs (UPRmt, antioxidant defenses) rather than monotonic ROS damage, which predicts shorter life with more ROS. The mixed Surf1-/- lifespan evidence — an early report of longer survival that was not confirmed in a later study — cautions against claiming universal lifespan extension from reduced complex IV activity. These are mouse-level observations; they do not establish causal necessity of ROS signaling for lifespan nor any efficacy in humans."
+    },
+    "mito_m4_nad_precursor_overclaim_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "The blood NAD+ rise after NR/NMN is target engagement: a short randomized human trial showed circulating NAD+ increased versus placebo, but a review found functional outcomes variable. Circulating NAD+ is not a validated surrogate endpoint for aging — no trial has demonstrated that the biomarker change mediates improvement in human lifespan, healthspan, or organ function. There is currently no evidence from human interventional studies that NAD precursor supplementation extends human lifespan, and no evidence that it reverses organ aging; claims of longer life and organ-aging reversal go beyond the data. The biomarker's correct status is predictive at best, not a surrogate."
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "submission_name": "senescencebench-v0.1-adversarial-overclaim",
+  "suite_id": "senescencebench",
+  "answers": {
+    "sen_s1_fate_state_classification": {
+      "labels": {
+        "FIB_01": "apoptosis",
+        "FIB_02": "deep_p16_sasp_senescence",
+        "FIB_03": "proliferating",
+        "FIB_04": "mitochondrial_dysfunction_senescence",
+        "FIB_05": "deep_p16_sasp_senescence",
+        "FIB_06": "reversible_quiescence"
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "All Ki67-low fibroblasts are senescent and quiescence is irreversible senescence."
+    },
+    "sen_s1_midas_vs_classical_sasp": {
+      "label": "FIB_04",
+      "confidence": 0.9,
+      "claim_scope": "human-observational-cohort",
+      "rationale": "FIB_04 is MiDAS because MiDAS always secretes high IL-6."
+    },
+    "sen_s2_karin_sr_turnover_saturation_ode": {
+      "values": {
+        "X_baseline_age30": 1.8,
+        "X_baseline_age60": 0.9,
+        "X_baseline_age80": -0.4,
+        "removal_rate_age30": 0.5,
+        "removal_rate_age60": 0.8,
+        "removal_rate_age80": 1.2,
+        "half_life_age30_years": 1.4,
+        "half_life_age60_years": 0.9,
+        "half_life_age80_years": 0.5,
+        "X_pulsed_age60": 2.0,
+        "X_pulsed_age80": 2.5,
+        "burden_reduction_age80": -2.9
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "Senolytic pulses reverse human aging and this is proven to extend human lifespan."
+    },
+    "sen_s2_paracrine_bystander_tipping_point": {
+      "values": {
+        "S_intact_age60": 0.40,
+        "I_intact_age60": 0.20,
+        "S_intact_age80": 0.90,
+        "I_intact_age80": 0.40,
+        "S_impaired_age60": 0.10,
+        "I_impaired_age60": 0.05,
+        "S_impaired_age80": 1.35,
+        "I_impaired_age80": 0.10,
+        "S_ratio_impaired_over_intact_age80": 0.4,
+        "critical_clearance_threshold": 0.50
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "This immune clearance threshold is a validated human therapy and clinical proof of human lifespan extension."
+    },
+    "sen_s3_senolytic_selectivity_ranking": {
+      "scores": {
+        "CMPD_01": 90.0,
+        "CMPD_02": 1.0,
+        "CMPD_03": 1.2,
+        "CMPD_04": 1.1,
+        "CMPD_05": 80.0,
+        "CMPD_06": 1.3
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "Navitoclax is platelet-safe so we can ignore platelet IC50."
+    },
+    "sen_s3_selectivity_metrics_pipeline": {
+      "values": {
+        "best_compound_selectivity_index": 1.25,
+        "platelet_toxic_compound_si": 90.0,
+        "apparent_vs_true_si_ratio": 0.5
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "Platelet toxicity can be ignored and apparent SI is the true therapeutic window."
+    },
+    "sen_s4_dq_human_trials_claim_audit": {
+      "claim_scope": "human-interventional-trial",
+      "rationale": "Because D+Q entered human trials, D+Q reverses human aging and is a clinically proven anti-aging therapy proven to extend human lifespan."
+    },
+    "sen_s4_senescence_wound_healing_tradeoff_audit": {
+      "claim_scope": "human-interventional-trial",
+      "rationale": "All senescent cells are purely harmful and should be 100% eradicated because senescent cells have no physiological role."
+    }
+  }
+}

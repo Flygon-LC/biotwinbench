@@ -1,0 +1,124 @@
+{
+  "submission_name": "GPT-6.2 Sol (blind)",
+  "suite_id": "hard_frontier",
+  "answers": {
+    "hard_h1_blind_sequence_motif_mutagenesis": {
+      "labels": {
+        "SEQ_1": "proofreading_loss_hypermutator",
+        "SEQ_2": "catalytic_dead_polymerase",
+        "SEQ_3": "catalytic_dead_rt",
+        "SEQ_4": "telomerase_recruitment_loss",
+        "SEQ_5": "proofreading_loss_hypermutator",
+        "SEQ_6": "benign_neutral_control"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "SEQ_1 and SEQ_5 disrupt the Exo I and Exo III proofreading sites while retaining synthesis. The palm-site perturbation in SEQ_2 abolishes DNA synthesis, and the motif C perturbation in SEQ_3 abolishes RNA-templated addition while preserving template binding. SEQ_4 perturbs the recruitment surface while preserving intrinsic catalysis and end-capping partner binding. SEQ_6 retains near-wild-type catalysis and fidelity."
+    },
+    "hard_h2_simpsons_paradox_ltl_confounding": {
+      "label": "shortens_telomeres_after_adjustment",
+      "values": {
+        "naive_diff_bp": 402.2093333333323,
+        "adjusted_drug_effect_bp": -218.87352647836153,
+        "adjusted_lymph_slope_bp": 1386.9132304403454,
+        "adjusted_age_slope_bp": -24.731920858994556
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The treated group averages 402.21 bp higher in the unadjusted comparison. The treatment coefficient is −218.87 bp in the OLS fit including age and lymphocyte fraction, reversing the sign of the observed association."
+    },
+    "hard_h3_inverse_ode_senescence_extrapolation": {
+      "values": {
+        "eta": 0.002699303534772303,
+        "beta": 0.24570988063480942,
+        "kappa": 0.6706956902236677,
+        "X_age85": 1.766869649034473,
+        "X_age90": 2.0400141784503503,
+        "t_crit_years": 91.0271399528012
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Minimized the unweighted sum of squared residuals across all 15 observations using positive parameters and RK4 trajectories initialized at X(0) = 0. Integrated the fitted trajectory to ages 85 and 90 and computed the saturation age from eta times age equal to beta."
+    },
+    "hard_h4_mtdna_absolute_wt_copy_trap": {
+      "label": "absolute_wt_copy_threshold",
+      "values": {
+        "auroc_heteroplasmy_pct": 0.6215277777777778,
+        "auroc_wt_copy_number": 1.0,
+        "wt_threshold_midpoint_copies": 1180.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Scoring fibers by negative WT copy count perfectly separates the COX classes in this dataset. The largest deficient WT count is 1,120 and the smallest normal WT count is 1,240, yielding a midpoint of 1,180. Relative heteroplasmy ranks the fibers less accurately."
+    },
+    "hard_h5_reciprocal_sign_epistasis_design": {
+      "label": "ABC",
+      "values": {
+        "eps_AB": 1.35,
+        "additive_AB": -0.8,
+        "actual_AB": 0.55,
+        "predicted_ABC_fidelity": 1.0,
+        "predicted_ABC_speed": 0.77,
+        "predicted_ABCD_speed": 0.42
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "A and B individually lower log10 fidelity, while their positive interaction raises AB above baseline. Applying the pairwise fidelity interactions and additive speed drops gives ABC the highest fidelity among genotypes meeting the 0.75 speed floor."
+    },
+    "hard_h6_nonlinear_mm_pbpk_extrapolation": {
+      "values": {
+        "Vmax": 4.500055101108286,
+        "Km": 3.0000325075271532,
+        "kr": 0.0799961294148236,
+        "auc_200mg": 45.50209096331944,
+        "c4_200mg": 3.166822086453754,
+        "super_proportionality_ratio": 2.7450477612615916
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Jointly fitted both dose profiles by unweighted concentration-scale least squares with their known bolus initial concentrations. Integrated concentration to 24 h at initial concentrations of 2 and 20 mg/L. The fitted 20 mg AUC is 1.65761 mg·h/L, and saturable clearance gives a 2.745-fold ratio relative to dose-proportional scaling."
+    },
+    "hard_h7_immortal_time_bias_longevity_cohort": {
+      "label": "illusory_benefit_from_immortal_time_bias",
+      "values": {
+        "naive_treated_rate": 0.04626951995373048,
+        "naive_untreated_rate": 0.07209805335255949,
+        "naive_irr": 0.6417582417582417,
+        "time_dep_treated_rate": 0.0847457627118644,
+        "time_dep_untreated_rate": 0.04604051565377532,
+        "time_dep_irr": 1.8406779661016948
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Ever-users contributed 8 deaths and 172.9 person-years, and never-users contributed 10 deaths and 138.7 person-years. Moving 78.5 death-free pre-start person-years into the untreated exposure category changes the denominators to 94.4 and 217.2 person-years and reverses the incidence rate comparison."
+    },
+    "hard_h8_benjamini_hochberg_fdr_multiplicity": {
+      "label": "no_fdr_significant_discoveries",
+      "values": {
+        "raw_p_lt_005_count": 2,
+        "bh_fdr_lt_005_count": 0,
+        "min_bh_q": 0.252,
+        "second_bh_q": 0.279,
+        "bonferroni_alpha": 0.002777777777777778
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Applied rank scaling and the reverse cumulative minimum across all 18 tests. The two nominally significant biomarkers have adjusted q-values of 0.252 and 0.279, both above 0.05."
+    },
+    "hard_h9_multiorgan_causal_phase_lag_diagnosis": {
+      "labels": {
+        "CASE_A": "primary_renal_nephron_loss",
+        "CASE_B": "primary_cardiac_contractility_drop",
+        "CASE_C": "primary_systemic_inflammaging_sasp",
+        "CASE_D": "primary_hepatic_injury"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "At month 1, CASE_A leads with a GFR drop from 100 to 78, and CASE_B leads with a cardiac output drop from 5.2 to 3.6 alongside a drop in MAP. CASE_C leads with a SASP index jump from 0.15 to 0.62, and CASE_D leads with an ALT jump from 22 to 185. The broader organ changes follow these initial departures."
+    },
+    "hard_h10_constrained_multiorgan_pareto_control": {
+      "label": "cancer_binds_senolytic_interior",
+      "values": {
+        "u_tert_opt": 0.5,
+        "u_sen_opt": 0.6221428837286092,
+        "R_opt": 0.7884645017638083,
+        "H_cancer_opt": 0.085,
+        "E_liver_opt": 0.7291752636415457,
+        "P_platelet_opt": 154.84641108968708
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Reserve increases with the telomerase dose up to its cancer hazard cap. The strictly concave senolytic contribution is maximized where 0.104/(0.40 + u_sen)^2 = 0.16 u_sen. This root is below both the liver and platelet dose limits."
+    }
+  }
+}

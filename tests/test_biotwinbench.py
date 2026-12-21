@@ -66,12 +66,12 @@ class TestRegistryAndSuites(unittest.TestCase):
         self.assertEqual(reg["umbrella_name"], "BioTwinBench")
         self.assertEqual(len(reg["layers"]), 7)
         ids = {s["id"] for s in reg["sub_benchmarks"]}
-        for required_id in ("telobench", "polfidelitybench", "coupling_pilot"):
+        for required_id in ("telobench", "polfidelitybench", "mitobench", "senescencebench", "coupling_pilot"):
             self.assertIn(required_id, ids)
 
     def test_all_suites_valid_and_pass_gold_fail_adversarial(self) -> None:
         suites = discover_suites()
-        for expected in ("telobench", "polfidelitybench", "coupling_pilot"):
+        for expected in ("telobench", "polfidelitybench", "mitobench", "senescencebench", "coupling_pilot"):
             self.assertIn(expected, suites, f"Missing expected suite '{expected}'")
 
         for sid, sfile in suites.items():

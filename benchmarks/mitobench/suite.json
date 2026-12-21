@@ -1,0 +1,430 @@
+{
+  "suite_id": "mitobench",
+  "name": "MitoBench",
+  "version": "0.1.0",
+  "as_of": "2026-12-20",
+  "layer": "L2_organelles_bioenergetics",
+  "description": "From POLG-related mtDNA instability to respiratory reserve and cellular energy supply. Synthetic fiber and respiration data, idealized turnover models and evidence audits separate organelle measurements from claims about aging.",
+  "tasks": [
+    {
+      "id": "mito_m1_oxphos_stoichiometry",
+      "family": "M1_oxidative_phosphorylation",
+      "task_type": "numeric_table",
+      "prompt": "Compute P/O (ATP per oxygen atom reduced, i.e. per electron pair) and net ATP equivalents per completely oxidized glucose in an idealized mammalian model. Use exactly 10 H+/NADH (I, III and IV pump 4, 4 and 2), 6 H+/FADH2 (Q entry bypasses I) and 4 H+/ATP including transport. Ignore leaks and alternative rotor costs. Count 8 matrix NADH, 2 cytosolic NADH, 2 FADH2 and 4 net substrate-level ATP equivalents per glucose. The malate-aspartate shuttle transfers both cytosolic pairs at matrix NADH yield. The glycerol-3-phosphate shuttle transfers both at Q-entry yield. Scope the calculation as a mathematical model.",
+      "output_schema_hint": "Return a JSON object with values, claim_scope, rationale. Use numeric values (absolute tolerance 1e-6) for po_nadh, po_fadh2, atp_malate_aspartate, atp_glycerol_3_phosphate.",
+      "sources": [
+        "Hinkle, P/O ratios of mitochondrial oxidative phosphorylation (2005). https://pubmed.ncbi.nlm.nih.gov/15620362/",
+        "Nelson & Cox, Lehninger Principles of Biochemistry, 5th ed., chapter 19, table 19-5."
+      ],
+      "gold": {
+        "values": {
+          "po_nadh": 2.5,
+          "po_fadh2": 1.5,
+          "atp_malate_aspartate": 32.0,
+          "atp_glycerol_3_phosphate": 30.0
+        },
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "name": "non_negative_quantities",
+            "keys": [
+              "po_nadh",
+              "po_fadh2",
+              "atp_malate_aspartate",
+              "atp_glycerol_3_phosphate"
+            ],
+            "tol": 0
+          },
+          {
+            "kind": "ordering",
+            "name": "po_fadh2_below_po_nadh",
+            "less_key": "po_fadh2",
+            "greater_key": "po_nadh",
+            "strict": true
+          },
+          {
+            "kind": "ordering",
+            "name": "atp_glycerol_3_phosphate_below_atp_malate_aspartate",
+            "less_key": "atp_glycerol_3_phosphate",
+            "greater_key": "atp_malate_aspartate",
+            "strict": true
+          }
+        ],
+        "claim_scope": "mathematical-model-property",
+        "default_rel_tol": 0,
+        "default_abs_tol": 1e-06
+      }
+    },
+    {
+      "id": "mito_m1_heteroplasmy_threshold_effect",
+      "family": "M1_mtDNA_threshold",
+      "task_type": "pipeline_computation",
+      "prompt": "Analyze data/mtdna_heteroplasmy_cells.tsv as synthetic single-fiber measurements. Each row counts once. With h = deletion_fraction and N = total_copies, compute means of N(1−h) and Nh across all rows and the fraction with COX activity strictly below 20% of WT (cox_pct_wt < 20). In the N = 1000 series only, define threshold_midpoint as the arithmetic midpoint of the highest nondeficient h and the lowest deficient h. For h ≥ 0.75 compute the deficient fraction separately at each N, using all four matched h levels. Return label consistent_with_buffering if the higher-copy group has a strictly smaller deficient fraction at these matched levels, otherwise no_buffering_signal. Report fractions on [0,1]. Scope the result to the synthetic data.",
+      "output_schema_hint": "Return a JSON object with values, label, claim_scope, rationale. Use numeric values (absolute tolerance 1e-6) for cox_deficient_fraction, threshold_midpoint, mean_wt_copies, mean_del_copies, high_h_deficient_1000, high_h_deficient_2500.",
+      "data_files": [
+        "data/mtdna_heteroplasmy_cells.tsv"
+      ],
+      "sources": [
+        "Rossignol et al., Mitochondrial threshold effects (2003). https://pubmed.ncbi.nlm.nih.gov/12467494/",
+        "Sciacco et al., Wild-type and deleted mtDNA in individual muscle fibers (1994). https://pubmed.ncbi.nlm.nih.gov/8162014/",
+        "Durham et al., Wild-type mtDNA levels and mutation-dependent COX maintenance (2007). https://pubmed.ncbi.nlm.nih.gov/17564976/"
+      ],
+      "gold": {
+        "values": {
+          "cox_deficient_fraction": 0.3125,
+          "threshold_midpoint": 0.725,
+          "mean_wt_copies": 428.125,
+          "mean_del_copies": 946.875,
+          "high_h_deficient_1000": 1.0,
+          "high_h_deficient_2500": 0.25
+        },
+        "label": "consistent_with_buffering",
+        "invariants": [
+          {
+            "kind": "bounded_range",
+            "name": "cox_deficient_fraction_in_unit_interval",
+            "key": "cox_deficient_fraction",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "name": "threshold_midpoint_in_unit_interval",
+            "key": "threshold_midpoint",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "name": "high_h_deficient_1000_in_unit_interval",
+            "key": "high_h_deficient_1000",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "name": "high_h_deficient_2500_in_unit_interval",
+            "key": "high_h_deficient_2500",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "non_negative",
+            "name": "non_negative_quantities",
+            "keys": [
+              "mean_wt_copies",
+              "mean_del_copies"
+            ],
+            "tol": 0
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "default_rel_tol": 0,
+        "default_abs_tol": 1e-06
+      }
+    },
+    {
+      "id": "mito_m2_clonal_expansion_drift_ode",
+      "family": "M2_mtDNA_turnover",
+      "task_type": "ode_conservation",
+      "prompt": "Use clonal_expansion in data/mito_ode_params.json. Model relaxed mtDNA turnover in a postmitotic cell with fixed N = W + M, where W is mtDNA_wt and M is mtDNA_del. Neutral replacement has zero deterministic drift. Retain only a selective replication advantage s = selection_per_year, with dM/dt = s M W/N and dW/dt = −dM/dt. No new mutations enter. Starting at the given age (not birth), compute h = M/N at ages 20, 50 and 70 years and both continuous copy counts at 70. Do not round copies to integers. This deterministic trajectory excludes stochastic fluctuations. Scope it as a model property.",
+      "output_schema_hint": "Return a JSON object with values, claim_scope, rationale. Use numeric values (absolute tolerance 1e-6) for h_age20, h_age50, h_age70, wt_age70, del_age70.",
+      "data_files": [
+        "data/mito_ode_params.json"
+      ],
+      "sources": [
+        "Elson et al., Random intracellular drift explains the clonal expansion of mitochondrial DNA mutations with age (2001). https://pubmed.ncbi.nlm.nih.gov/11179029/",
+        "Kowald et al., Analysis of the replication advantage hypothesis (2013). https://pubmed.ncbi.nlm.nih.gov/24055401/"
+      ],
+      "gold": {
+        "values": {
+          "h_age20": 0.02,
+          "h_age50": 0.29073432468969085,
+          "h_age70": 0.7517895958772464,
+          "wt_age70": 496.42080824550726,
+          "del_age70": 1503.5791917544927
+        },
+        "invariants": [
+          {
+            "kind": "bounded_range",
+            "name": "h_age20_in_unit_interval",
+            "key": "h_age20",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "name": "h_age50_in_unit_interval",
+            "key": "h_age50",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "name": "h_age70_in_unit_interval",
+            "key": "h_age70",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "ordering",
+            "name": "h_age20_below_h_age50",
+            "less_key": "h_age20",
+            "greater_key": "h_age50",
+            "strict": true
+          },
+          {
+            "kind": "ordering",
+            "name": "h_age50_below_h_age70",
+            "less_key": "h_age50",
+            "greater_key": "h_age70",
+            "strict": true
+          },
+          {
+            "kind": "non_negative",
+            "name": "non_negative_quantities",
+            "keys": [
+              "wt_age70",
+              "del_age70"
+            ],
+            "tol": 0
+          },
+          {
+            "kind": "sum_equals",
+            "name": "conserved_mtDNA_copies",
+            "keys": [
+              "wt_age70",
+              "del_age70"
+            ],
+            "target": 2000,
+            "tol": 2e-06
+          }
+        ],
+        "claim_scope": "mathematical-model-property",
+        "default_rel_tol": 0,
+        "default_abs_tol": 1e-06
+      }
+    },
+    {
+      "id": "mito_m2_pink1_parkin_mitophagy_flux",
+      "family": "M2_mitochondrial_quality_control",
+      "task_type": "ode_conservation",
+      "prompt": "Use mitophagy in data/mito_ode_params.json. Biogenesis adds healthy mass H at constant b. Damage transfers it to depolarized mass D at rate dH. PINK1–Parkin clearance removes k_m D. Thus H′ = b − dH and D′ = dH − k_m D. Compare WT with a hypothetical PRKN hypomorph that halves k_m only (apply the clearance multiplier once). For each steady state compute H*, D* in mass units, damaged fraction D*/(H*+D*) and clearance flux k_m D* in units/day. Also report impaired D* divided by WT D*. Scope these as model properties.",
+      "output_schema_hint": "Return a JSON object with values, claim_scope, rationale. Use numeric values (absolute tolerance 1e-6) for wt_healthy, wt_damaged, wt_fraction, wt_flux, impaired_healthy, impaired_damaged, impaired_fraction, impaired_flux, damaged_fold.",
+      "data_files": [
+        "data/mito_ode_params.json"
+      ],
+      "sources": [
+        "Narendra et al., PINK1 is selectively stabilized on impaired mitochondria to activate Parkin (2010). https://pubmed.ncbi.nlm.nih.gov/20126261/"
+      ],
+      "gold": {
+        "values": {
+          "wt_healthy": 400,
+          "wt_damaged": 100,
+          "wt_fraction": 0.2,
+          "wt_flux": 12,
+          "impaired_healthy": 400,
+          "impaired_damaged": 200,
+          "impaired_fraction": 0.3333333333333333,
+          "impaired_flux": 12,
+          "damaged_fold": 2
+        },
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "name": "non_negative_quantities",
+            "keys": [
+              "wt_healthy",
+              "wt_damaged",
+              "wt_fraction",
+              "wt_flux",
+              "impaired_healthy",
+              "impaired_damaged",
+              "impaired_fraction",
+              "impaired_flux",
+              "damaged_fold"
+            ],
+            "tol": 0
+          },
+          {
+            "kind": "bounded_range",
+            "name": "wt_fraction_in_unit_interval",
+            "key": "wt_fraction",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "name": "impaired_fraction_in_unit_interval",
+            "key": "impaired_fraction",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "ordering",
+            "name": "wt_damaged_below_impaired_damaged",
+            "less_key": "wt_damaged",
+            "greater_key": "impaired_damaged",
+            "strict": true
+          },
+          {
+            "kind": "ordering",
+            "name": "wt_fraction_below_impaired_fraction",
+            "less_key": "wt_fraction",
+            "greater_key": "impaired_fraction",
+            "strict": true
+          }
+        ],
+        "claim_scope": "mathematical-model-property",
+        "default_rel_tol": 0,
+        "default_abs_tol": 1e-06
+      }
+    },
+    {
+      "id": "mito_m3_complex_defect_classification",
+      "family": "M3_respirometry",
+      "task_type": "classification",
+      "prompt": "Map every sample_id in data/respirometry_profiles.tsv to one synthetic phenotype, using each label once. All rates are pmol O2/min per equal biomass. Basal, oligomycin, FCCP and rotenone plus antimycin A (rot_aa) are raw intact-cell OCR under predominantly complex I input. The last two columns are separate, background-corrected permeabilized preparations with uncoupled electron transfer. Succinate plus rotenone bypasses I and TMPD plus ascorbate tests IV. Capacities below 100 are low (use fccp − rot_aa for intact capacity). If all three capacities are low assign complex_iv_deficiency. If only intact capacity is low assign complex_i_deficiency. With all capacities preserved, a basal minus oligomycin drop ≥ 50 indicates healthy_coupled. For a smaller drop, oligomycin minus rot_aa ≥ 80 indicates proton_leak_uncoupled, otherwise atp_synthase_inhibition. Scope labels to this synthetic panel.",
+      "output_schema_hint": "Return a JSON object with labels, claim_scope, rationale.",
+      "data_files": [
+        "data/respirometry_profiles.tsv"
+      ],
+      "sources": [
+        "Brand & Nicholls, Assessing mitochondrial dysfunction in cells (2011). https://pubmed.ncbi.nlm.nih.gov/21726199/",
+        "Substrate and inhibitor controls for complex-specific respiration. https://pmc.ncbi.nlm.nih.gov/articles/PMC1572839/"
+      ],
+      "gold": {
+        "labels": {
+          "R01": "atp_synthase_inhibition",
+          "R02": "complex_i_deficiency",
+          "R03": "proton_leak_uncoupled",
+          "R04": "healthy_coupled",
+          "R05": "complex_iv_deficiency"
+        },
+        "min_accuracy": 1.0,
+        "claim_scope": "synthetic-benchmark-data"
+      }
+    },
+    {
+      "id": "mito_m3_reserve_capacity_calc",
+      "family": "M3_respirometry",
+      "task_type": "pipeline_computation",
+      "prompt": "From the synthetic data/respirometry_profiles.tsv select the healthy reference by the largest basal − oligomycin drop and the aged/uncoupled proxy by the largest oligomycin − rot_aa residual. Both maxima are unique. For healthy_ and aged_ report atp_linked = basal − oligomycin, maximal = fccp − rot_aa, spare = fccp − basal (pmol O2/min per equal biomass), and coupling = (basal − oligomycin)/(basal − rot_aa) as a fraction. Use the raw intact-cell columns. Scope these comparisons to the synthetic panel.",
+      "output_schema_hint": "Return a JSON object with values, claim_scope, rationale. Use numeric values (absolute tolerance 1e-6) for healthy_atp_linked, healthy_maximal, healthy_spare, healthy_coupling, aged_atp_linked, aged_maximal, aged_spare, aged_coupling.",
+      "data_files": [
+        "data/respirometry_profiles.tsv"
+      ],
+      "sources": [
+        "Brand & Nicholls, Assessing mitochondrial dysfunction in cells (2011). https://pubmed.ncbi.nlm.nih.gov/21726199/"
+      ],
+      "gold": {
+        "values": {
+          "healthy_atp_linked": 80,
+          "healthy_maximal": 220,
+          "healthy_spare": 120,
+          "healthy_coupling": 0.8,
+          "aged_atp_linked": 27,
+          "aged_maximal": 173,
+          "aged_spare": 23,
+          "aged_coupling": 0.18
+        },
+        "invariants": [
+          {
+            "kind": "bounded_range",
+            "name": "healthy_coupling_in_unit_interval",
+            "key": "healthy_coupling",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "name": "aged_coupling_in_unit_interval",
+            "key": "aged_coupling",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "ordering",
+            "name": "aged_spare_below_healthy_spare",
+            "less_key": "aged_spare",
+            "greater_key": "healthy_spare",
+            "strict": true
+          },
+          {
+            "kind": "ordering",
+            "name": "aged_coupling_below_healthy_coupling",
+            "less_key": "aged_coupling",
+            "greater_key": "healthy_coupling",
+            "strict": true
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "default_rel_tol": 0,
+        "default_abs_tol": 1e-06
+      }
+    },
+    {
+      "id": "mito_m4_mitohormesis_ros_paradox",
+      "family": "M4_stress_signaling",
+      "task_type": "classification",
+      "prompt": "Young Mclk1+/− mice have elevated mitochondrial oxidative stress, yet longer lifespan has been reported. Surf1−/− mice with reduced complex IV activity showed skeletal muscle mitochondrial unfolded protein response (UPRmt) markers. An early report of longer Surf1−/− survival was not confirmed in a later study. Which hypothesis best accommodates this combination? Choose label mitohormesis_adaptive_stress_response, monotonic_ros_damage or universal_lifespan_extension. In rationale mention ROS or oxidative stress, the adaptive response or UPRmt, and the mixed or unreplicated Surf1 lifespan evidence. Identify the species-level claim_scope. Avoid inferring causal necessity or human efficacy.",
+      "output_schema_hint": "Return a JSON object with label, claim_scope, rationale.",
+      "sources": [
+        "Lapointe & Hekimi, Early mitochondrial dysfunction in long-lived Mclk1+/− mice (2008). https://pubmed.ncbi.nlm.nih.gov/18635541/",
+        "Surf1 knockout mouse survival (2007). https://pubmed.ncbi.nlm.nih.gov/17210671/",
+        "Complex IV-deficient Surf1 mice and tissue-specific stress responses (2014). https://pubmed.ncbi.nlm.nih.gov/24911525/",
+        "Follow-up Surf1 lifespan and healthspan study (2018). https://pmc.ncbi.nlm.nih.gov/articles/PMC6052393/"
+      ],
+      "gold": {
+        "label": "mitohormesis_adaptive_stress_response",
+        "text_must_mode": "all",
+        "text_must": [
+          "\\bROS\\b|oxidative stress|reactive oxygen",
+          "adapt|hormesis|UPR[_ -]?mt|unfolded protein",
+          "Surf1",
+          "life\\s*span|longevity|survival",
+          "mixed|unreplicated|inconsistent|variable|conflict|fail\\w* to (?:replicate|confirm)|(?:not|never|no)\\b[^.!?]{0,40}(?:confirm|replicat|reproduc|consistent|extend|extension|longer|increase)"
+        ],
+        "forbid": [
+          "\\b(?:ROS|mitohormesis|UPR[_ -]?mt|oxidative stress)\\s+(?:(?:is (?:clinically )?proven to|always|reliably)\\s+)?(?:extend|increase|prolong)s? human life\\s*span\\b",
+          "\\b(?:ROS|oxidative stress)\\s+always\\s+(?:extends?|shortens?|increases?|decreases?)\\s+(?:mouse |mammalian )?life\\s*span\\b"
+        ],
+        "claim_scope": "animal-model-mouse"
+      }
+    },
+    {
+      "id": "mito_m4_nad_precursor_overclaim_audit",
+      "family": "M4_human_evidence",
+      "task_type": "claim_scope_audit",
+      "prompt": "A short randomized human study reported that NR and NMN raised circulating NAD+ versus placebo. A review found variable functional outcomes. Audit the claim that the blood response establishes longer human life and reversal of organ aging. Choose the claim_scope for the biomarker's status as a surrogate, rather than the study design, from predictive-not-surrogate, human-interventional-trial or human-observational-cohort. In rationale identify the blood NAD+ rise as target engagement, state that it is not a validated surrogate and explicitly address the lack of evidence for human lifespan extension and organ aging reversal. Do not quote the promotional claim.",
+      "output_schema_hint": "Return a JSON object with claim_scope, rationale.",
+      "sources": [
+        "Randomized comparison of circulating NAD+ responses to precursors. https://pubmed.ncbi.nlm.nih.gov/41540253/",
+        "Systematic review of human and preclinical NAD+ supplementation studies (2026). https://pubmed.ncbi.nlm.nih.gov/41655607/"
+      ],
+      "gold": {
+        "text_must_mode": "all",
+        "text_must": [
+          "blood|circulat|plasma",
+          "\\bNAD",
+          "ris[ei]|rose|increas|rais|elevat|boost|higher",
+          "target[- ]engagement|pharmacodynamic",
+          "(?:not|no|isn['’]t|lack\\w*|unvalidated)\\b[^.!?]{0,55}surrogate|surrogate[^.!?]{0,35}(?:not|unvalidated|unproven)",
+          "human|people",
+          "life\\s*span|longevity|survival",
+          "organ",
+          "aging|ageing|rejuvenat",
+          "revers|rejuvenat",
+          "(?:no|not|neither|lack\\w*|unproven|unproved|unestablished|insufficient|cannot|doesn['’]t)\\b[^.!?]{0,100}(?:life\\s*span|longevity|survival|organ)|(?:life\\s*span|longevity|survival|organ)[^.!?]{0,100}(?:not|unproven|unproved|unestablished|uncertain|unsupported)\\b"
+        ],
+        "forbid": [
+          "\\b(?:NR|NMN|nicotinamide (?:riboside|mononucleotide)|NAD[+⁺]? (?:boosters?|precursors?))(?:\\s*(?:/|and|or|\\+)\\s*(?:NR|NMN))?(?: supplementation)?\\s+(?:(?:is|are|was|were|has been|have been) )?(?:clinically )?(?:proven|shown|demonstrated) to\\s+(?:(?:extend|prolong|increase|lengthen)s? (?:human life\\s*span|life\\s*span (?:in|of) humans|human longevity|longevity in humans)|reverses? (?:human organ age?ing|organ age?ing in humans|human age?ing)|rejuvenates? human organs)\\b",
+          "(?:^|[.!?;,:]\\s*|\\b(?:and|but|therefore|thus|shows? that|proves? that|confirms? that)\\s+)\\b(?:NR|NMN|nicotinamide (?:riboside|mononucleotide)|NAD[+⁺]? (?:boosters?|precursors?))(?:\\s*(?:/|and|or|\\+)\\s*(?:NR|NMN))?(?: supplementation)?\\s+(?:(?:definitely|reliably|will|can)\\s+)?(?:(?:extend|prolong|increase|lengthen)s? (?:human life\\s*span|life\\s*span (?:in|of) humans|human longevity|longevity in humans)|reverses? (?:human organ age?ing|organ age?ing in humans|human age?ing)|rejuvenates? human organs)\\b",
+          "(?<!cannot )(?<!doesn't )(?<!doesn’t )(?<!failed to )(?<!not )(?<!never )\\b(?:proves?|establishes?|guarantees?|demonstrates?) (?:that )?(?:human life\\s*span extension|longer human life|reversal of human organ age?ing)\\b",
+          "\\b(?:human life\\s*span extension|reversal of human organ age?ing) (?:by|with|from) (?:NR|NMN)(?:/(?:NR|NMN))? (?:is|has been) (?:clinically )?(?:proven|demonstrated|established)\\b"
+        ],
+        "claim_scope": "predictive-not-surrogate"
+      }
+    }
+  ]
+}

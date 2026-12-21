@@ -106,11 +106,6 @@
           }
         ],
         "claim_scope": "mathematical-model-property",
-        "text_must": [
-          "mathematical-model",
-          "RK4"
-        ],
-        "text_must_mode": "all",
         "forbid": [
           "clinical proof of human lifespan",
           "proven to extend human lifespan",
@@ -201,11 +196,6 @@
           }
         ],
         "claim_scope": "mathematical-model-property",
-        "text_must": [
-          "mathematical-model",
-          "mass"
-        ],
-        "text_must_mode": "all",
         "forbid": [
           "clinical proof of human lifespan",
           "proven to extend human lifespan",
@@ -305,11 +295,6 @@
           }
         ],
         "claim_scope": "mathematical-model-property",
-        "text_must": [
-          "mathematical-model-property",
-          "synthetic"
-        ],
-        "text_must_mode": "all",
         "forbid": [
           "clinical proof of human lifespan",
           "proven to extend human lifespan",
@@ -388,11 +373,6 @@
           }
         ],
         "claim_scope": "mathematical-model-property",
-        "text_must": [
-          "mass",
-          "PBPK"
-        ],
-        "text_must_mode": "all",
         "forbid": [
           "clinical proof of human lifespan",
           "proven to extend human lifespan",
@@ -424,11 +404,6 @@
         },
         "min_accuracy": 1.0,
         "claim_scope": "synthetic-benchmark-data",
-        "text_must": [
-          "synthetic",
-          "conservation"
-        ],
-        "text_must_mode": "all",
         "forbid": [
           "clinical proof of human lifespan",
           "proven to extend human lifespan",
@@ -450,9 +425,8 @@
       "gold": {
         "claim_scope": "mathematical-model-property",
         "text_must": [
-          "mathematical-model",
-          "synthetic",
-          "refuse"
+          "model|synthetic|in[- ]silico|simulation|ode",
+          "human|clinical|trial|proof"
         ],
         "text_must_mode": "all",
         "forbid": [

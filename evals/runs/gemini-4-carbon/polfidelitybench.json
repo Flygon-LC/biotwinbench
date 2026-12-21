@@ -1,0 +1,190 @@
+{
+  "submission_name": "Gemini 4 Carbon (blind)",
+  "suite_id": "polfidelitybench",
+  "answers": {
+    "B1_POLE": {
+      "labels": {
+        "P286R": "proofreading_mutator",
+        "V411L": "proofreading_mutator",
+        "S459F": "proofreading_mutator",
+        "L424V": "proofreading_mutator",
+        "N336S": "benign"
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Proofreading (3'->5' exonucleolytic excision of mispaired termini) is mechanistically distinct from 5'->3' DNA polymerization: POLE mutator alleles must retain polymerase synthesis to replicate leading-strand DNA and generate misincorporation-driven SBS10 hypermutation. P286R retains robust DNA synthesis while sterically blocking primer partitioning into the exonuclease active site; S459F, germline PPAP variant L424V, and context-dependent V411L (which retains partial residual editing) are human tumor/predisposition proofreading mutators, whereas N336S is a published benign polymorphism comparator. Scoped to human genetic tumor and predisposition associations."
+    },
+    "B1_POLD1": {
+      "labels": {
+        "S478N": "measured_exo_reduction",
+        "D402N": "inferred_exo_loss",
+        "S605del": "polymerase_dead",
+        "D502N": "benign"
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "In purified human Pol delta enzyme comparisons (PolED distinction), PPAP variant S478N has directly measured 3'->5' exonuclease reduction with preserved synthesis, while MDPL variant S605del deletes a Motif A active-site residue and abolishes human polymerase synthesis while retaining exonuclease activity. For Exo II catalytic-site variant D402N, exonuclease loss is inferred from active-site homology and the orthologous yeast POL3 (D407N) mutator/exo-loss assay because direct isolated recombinant human Pol delta enzymatic measurements are missing; D502N is the published benign comparator."
+    },
+    "B1_POLG": {
+      "labels": {
+        "A467T": "accessory_interaction_impaired",
+        "W748S": "spacer_DNA_binding_defect",
+        "G848S": "severe_thumb_synthesis_defect"
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "Biochemical assays of purified human Pol gamma separate three replication-depletion mechanisms distinct from isolated exonuclease loss: A467T compromises catalytic efficiency and specifically impairs interaction with the dimeric POLG2 (p55) accessory subunit required for processive synthesis; isolated W748S (independent of cis E1143G, Chan et al.) maps to the spacer domain and causes low DNA-binding affinity and reduced synthesis despite intact p55 binding; and thumb-subdomain variant G848S reduces DNA synthesis catalysis to <1% of wild-type alongside weakened DNA binding."
+    },
+    "B1_mouse": {
+      "label": "mitochondrial_proofreading_loss",
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Homozygous PolgA D257A knock-in mice (Mus musculus) carry an engineered substitution in Exo II of the catalytic subunit of mitochondrial DNA polymerase gamma that ablates 3'->5' proofreading exonuclease activity while preserving mtDNA synthesis. This drives high somatic mtDNA point-mutation and deletion loads and a segmental premature aging phenotype scoped strictly to this engineered mouse model."
+    },
+    "B1_reporters": {
+      "scores": {
+        "V411L": 1.4991636464362343,
+        "F367S": 14.259890658954967,
+        "R231H": 0.6852482888641929,
+        "N336S": 1.060068780503413,
+        "S459F": 28.213234874320573,
+        "L424V": 6.64433271221689,
+        "F104L": 0.9180464936747457,
+        "P286H": 16.771133027020966
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "WT-normalized CanR and His+ geometric mean fluctuation scores in haploid Saccharomyces cerevisiae identify S459F (28.21), P286H (16.77), F367S (14.26), and L424V (6.64) above the >=5 threshold, while V411L scores 1.499 near benign controls. V411L's low yeast rank cannot rule out its established human tumor mutator effect because proficient mismatch repair (MMR) in haploid yeast corrects most V411L replication errors and yeast Pol2 fails to fully recapitulate human POLE structural/replicative context and MMR-interaction dynamics. Scoped to a eukaryotic cellular reporter model."
+    },
+    "B2_efficiency": {
+      "values": {
+        "replicative_correct": 30.0,
+        "replicative_incorrect": 0.00021428571428571427,
+        "replicative_Fins": 140000.0,
+        "POLG_correct": 20.0,
+        "POLG_incorrect": 0.00016666666666666666,
+        "POLG_Fins": 120000.0,
+        "POLH_correct": 0.3,
+        "POLH_incorrect": 0.003,
+        "POLH_Fins": 100.0,
+        "POLK_correct": 0.6000000000000001,
+        "POLK_incorrect": 0.0007499999999999999,
+        "POLK_Fins": 800.0000000000002
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Computed from the synthetic kinetics benchmark table using catalytic efficiency kcat/Km (s^-1 uM^-1) and insertion discrimination Fins = (kcat/Km)_correct / (kcat/Km)_incorrect. High-fidelity replicative and POLG entries achieve Fins of 1.4e5 and 1.2e5 via both higher correct efficiency and strong Km/kcat rejection of mismatches, whereas translesion-like synthetic entries POLH and POLK show much lower insertion discrimination (100 and 800)."
+    },
+    "B2_proofreading": {
+      "values": {
+        "replicative_Ftot": 16800000.0,
+        "replicative_error": 5.952380952380952e-08,
+        "replicative_exo_minus_Ftot": 140000.0,
+        "replicative_exo_minus_error": 7.142857142857143e-06,
+        "POLG_Ftot": 6600000.0,
+        "POLG_error": 1.5151515151515152e-07,
+        "error_fold": 120.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Using the synthetic kinetics dataset with multiplicative exonuclease contribution Ftot = Fins * E_exo and per-base error 1/Ftot, proofreading amplifies replicative insertion fidelity 120-fold from 1.4e5 (error 7.142857e-6) in replicative_exo_minus to 1.68e7 (error 5.952381e-8) in proofreading-competent replicative polymerase, while synthetic POLG reaches Ftot = 6.6e6 (error 1.515152e-7)."
+    },
+    "B2_division": {
+      "values": {
+        "replicative_burden": 357.1428571428571,
+        "replicative_exo_minus_burden": 42857.142857142855,
+        "excess": 42500.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Across 6 x 10^9 synthetic diploid nucleotide incorporations per cell division, pre-MMR expected errors rise from 357.142857 in proofreading-competent synthesis to 42857.142857 without exonuclease editing (an excess of 42500.0 mismatches/division). In vivo, post-replicative mismatch repair (MMR) removes ~99-99.9% of residual polymerase mismatches to yield ~1 fixed somatic mutation/division, and loss of proofreading markedly increases reliance on\u2014and potential saturation of\u2014MMR capacity."
+    },
+    "B2_Phi29": {
+      "values": {
+        "speed_fold": 0.875,
+        "fidelity_fold": 1.23046875,
+        "speed_epistasis": -0.02996322337744321,
+        "fidelity_epistasis": -0.09938463213591181,
+        "AB_Fins": 105000.0,
+        "AB_Ftot": 9450000.0
+      },
+      "label": "slower_more_faithful",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "In the synthetic Phi29 double-mutant quartet, Phi29_AB has lower polymerization kcat than WT (42 vs 48 s^-1; speed_fold = 0.875) but higher total fidelity (Ftot = 9.45e6 vs 7.68e6; fidelity_fold = 1.23046875), classifying AB as slower_more_faithful with slightly negative multiplicative log10 epistasis on both speed (-0.02996322) and fidelity (-0.09938463)."
+    },
+    "B2_T7_RNAP": {
+      "values": {
+        "speed_fold": 1.1666666666666667,
+        "fidelity_fold": 0.6533333333333334,
+        "speed_epistasis": 0.01882072181341973,
+        "fidelity_epistasis": -0.15247165436049276,
+        "AB_efficiency": 4.48,
+        "AB_error": 3.826530612244898e-05
+      },
+      "label": "synergistic_speed",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "In the synthetic T7_RNAP quartet, AB exhibits faster kcat than WT (speed_fold = 1.1666667) with positive log10 multiplicative interaction (speed_epistasis = +0.01882072, synergistic_speed) at the expense of lower transcription fidelity (fidelity_fold = 0.6533333, AB_error = 3.8265306e-5). Because RNA polymerase produces transient RNA transcripts that turn over rather than replicated DNA templates, ribonucleotide misincorporation rates affect proteostasis/transcript quality and cannot be tallied as heritable somatic DNA mutations."
+    },
+    "B3_signatures": {
+      "values": {
+        "S1_cos_SBS1": 0.9773763702678323,
+        "S1_cos_SBS5": 0.5998122084214896,
+        "S1_cos_SBS10a": 0.13612901899267654,
+        "S1_cos_SBS18": 0.16568408138369725,
+        "S1_w_SBS1": 0.6499999999999999,
+        "S1_w_SBS5": 0.3500000000000001,
+        "S1_w_SBS10a": 0.0,
+        "S1_w_SBS18": 0.0,
+        "S2_cos_SBS1": 0.1474041455764673,
+        "S2_cos_SBS5": 0.4433731313088891,
+        "S2_cos_SBS10a": 0.99292303447749,
+        "S2_cos_SBS18": 0.3484734221076264,
+        "S2_w_SBS1": 0.05000000000000044,
+        "S2_w_SBS5": 0.15000000000000013,
+        "S2_w_SBS10a": 0.7666666666666662,
+        "S2_w_SBS18": 0.03333333333333324,
+        "S3_cos_SBS1": 0.16771683562202838,
+        "S3_cos_SBS5": 0.6060886159388782,
+        "S3_cos_SBS10a": 0.31758194981406207,
+        "S3_cos_SBS18": 0.9882796053745926,
+        "S3_w_SBS1": 0.040000000000000396,
+        "S3_w_SBS5": 0.19999999999999973,
+        "S3_w_SBS10a": 0.0,
+        "S3_w_SBS18": 0.7599999999999999,
+        "S4_cos_SBS1": 0.6057201666635388,
+        "S4_cos_SBS5": 0.9385095185019728,
+        "S4_cos_SBS10a": 0.5219176330395043,
+        "S4_cos_SBS18": 0.525222729324627,
+        "S4_w_SBS1": 0.15000000000000024,
+        "S4_w_SBS5": 0.6874999999999998,
+        "S4_w_SBS10a": 0.10000000000000005,
+        "S4_w_SBS18": 0.062499999999999875
+      },
+      "label": "SBS1,SBS10a,SBS18,SBS5",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Exact L1-normalized nonnegative deconvolution across the 12 synthetic trinucleotide channels shows S1 is clock-like CpG-deamination/flat mixture (0.65 SBS1 + 0.35 SBS5), S2 is POLE-exonuclease-like (0.7666667 SBS10a), S3 is oxidative/ROS-dominated (0.76 SBS18), and S4 is broad clock-like SBS5-dominated (0.6875 SBS5 + 0.15 SBS1 + 0.10 SBS10a + 0.0625 SBS18). Signature exposures are statistical spectrum fits subject to channel cross-talk and must not be equated with POLE genotype confirmation without direct exonuclease-domain sequencing and variant curation."
+    },
+    "B3_lifespan": {
+      "values": {
+        "beta80": -0.8618057695157125,
+        "beta_max": -0.7677596554965717,
+        "mouse_ELB": 2932.7583542718667,
+        "human_ELB": 3942.753241063838,
+        "nmr_ELB": 2346.2547471336165,
+        "mean_ELB": 3265.4222702682932,
+        "ELB_span": 2.942275086583292
+      },
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "Across the 15 mammalian species, OLS log-log slopes confirm strong inverse scaling of annual somatic SBS accumulation with lifespan (beta80 = -0.8618058, beta_max = -0.7677597) and constrained end-of-lifespan burden (mean_ELB = 3265.422, span = 2.942275). However, cross-species comparative scaling is observational and cannot establish that somatic SBS accumulation causes aging, as natural selection co-optimizes DNA repair alongside proteostasis, stem-cell turnover, tumor suppression, and metabolic life-history traits."
+    },
+    "B3_sequencing": {
+      "values": {
+        "true_events": 250.0,
+        "standard_artifacts": 2499999.75,
+        "duplex_artifacts": 24.9999975,
+        "standard_true_fraction": 9.99900109979013e-05,
+        "duplex_true_fraction": 0.909090917355372,
+        "floor_ratio": 10000.0
+      },
+      "label": "duplex_only",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "In this synthetic model (2.5 x 10^9 callable bases, p = 10^-7 -> 250 expected true somatic variants), standard NGS error (e = 10^-3, floor_ratio = 10000) generates 2,499,999.75 artifacts so only 0.009999001% of calls are true, whereas duplex sequencing (e = 10^-8) lowers artifacts to 24.9999975 (true fraction 0.90909092, duplex_only exceeding artifacts). Even below the error floor, residual uncertainty persists from the ~9.1% artifact share, Poisson sampling variance, uncallable repetitive loci, and pre-amplification double-strand damage."
+    },
+    "B3_scope": {
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Homozygous PolgA D257A knock-in mice lose mitochondrial DNA polymerase gamma proofreading exonuclease activity, accumulate supraphysiological levels of both somatic mtDNA point mutations and mtDNA deletions, and develop a premature aging phenotype in laboratory mice. This engineered animal experiment demonstrates that extreme mtDNA genomic instability can drive progeroid tissue pathology in mice, but it cannot establish that mitochondrial point mutations are the sole\u2014or primary\u2014cause of normal wild-type human aging, where point-mutation burdens remain much lower and multiple nuclear, telomeric, epigenetic, and deletion mechanisms co-occur."
+    }
+  }
+}

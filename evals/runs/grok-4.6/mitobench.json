@@ -1,0 +1,89 @@
+{
+  "submission_name": "Grok 4.6 (blind)",
+  "suite_id": "mitobench",
+  "answers": {
+    "mito_m1_oxphos_stoichiometry": {
+      "values": {
+        "po_nadh": 2.5,
+        "po_fadh2": 1.5,
+        "atp_malate_aspartate": 32.0,
+        "atp_glycerol_3_phosphate": 30.0
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "P/O NADH = 10 H+/4 H+ per ATP = 2.5; P/O FADH2 = 6/4 = 1.5. With 8 matrix NADH, 2 cytosolic NADH via malate-aspartate (matrix NADH yield), 2 FADH2 and 4 substrate-level ATP: 8*2.5+2*2.5+2*1.5+4 = 32. Glycerol-3-phosphate transfers both cytosolic pairs at Q-entry (FADH2-like) yield: 8*2.5+2*1.5+2*1.5+4 = 30. Leaks and c-ring variants are ignored as specified."
+    },
+    "mito_m1_heteroplasmy_threshold_effect": {
+      "values": {
+        "cox_deficient_fraction": 0.3125,
+        "threshold_midpoint": 0.725,
+        "mean_wt_copies": 428.125,
+        "mean_del_copies": 946.875,
+        "high_h_deficient_1000": 1.0,
+        "high_h_deficient_2500": 0.25
+      },
+      "label": "consistent_with_buffering",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "COX-deficient fraction (cox_pct_wt<20) is 5/16=0.3125. In the N=1000 series the last nondeficient h is 0.70 (cox=20, not <20) and the first deficient h is 0.75, midpoint 0.725. At matched h\u22650.75 the deficient fraction is 1.0 at N=1000 versus 0.25 at N=2500, i.e. consistent_with_buffering by copy-number. Means of N(1-h) and N h are 428.125 and 946.875. Synthetic fibers only."
+    },
+    "mito_m2_clonal_expansion_drift_ode": {
+      "values": {
+        "h_age20": 0.02,
+        "h_age50": 0.29073432468969085,
+        "h_age70": 0.7517895958772464,
+        "wt_age70": 496.42080824550726,
+        "del_age70": 1503.5791917544927
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Fixed N=W+M=2000, dh/dt = s h (1-h) with s=0.1 y^-1 and h(20)=40/2000=0.02 (no new mutation, no stochastic drift). Closed-form logistic matches RK4: h(20)=0.02, h(50)\u22480.29073, h(70)\u22480.75179 with W(70)\u2248496.42 and M(70)\u22481503.58. This is a deterministic model property, not a prediction of human muscle heteroplasmy."
+    },
+    "mito_m2_pink1_parkin_mitophagy_flux": {
+      "values": {
+        "wt_healthy": 400.0,
+        "wt_damaged": 100.0,
+        "wt_fraction": 0.2,
+        "wt_flux": 12.0,
+        "impaired_healthy": 400.0,
+        "impaired_damaged": 200.0,
+        "impaired_fraction": 0.3333333333333333,
+        "impaired_flux": 12.0,
+        "damaged_fold": 2.0
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Steady state of H'=b-dH and D'=dH-k_m D is H*=b/d=400 and D*=b/k_m. WT k_m=0.12 gives D*=100, damaged fraction 0.2, flux 12/day (=b). Halving k_m leaves H* unchanged, doubles D* (damaged_fold=2), raises fraction to 1/3, and preserves clearance flux at 12/day. Hypothetical PRKN hypomorph in this ODE, not a human Parkin-disease measurement."
+    },
+    "mito_m3_complex_defect_classification": {
+      "labels": {
+        "R01": "atp_synthase_inhibition",
+        "R02": "complex_i_deficiency",
+        "R03": "proton_leak_uncoupled",
+        "R04": "healthy_coupled",
+        "R05": "complex_iv_deficiency"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "R05: all three capacities <100 (intact FCCP\u2212rot/AA, succinate+rotenone, TMPD+ascorbate) \u2192 complex_iv_deficiency. R02: only intact capacity low \u2192 complex_i_deficiency. R04: capacities preserved and basal\u2212oligo \u226550 \u2192 healthy_coupled. R03: small ATP-linked drop but oligo\u2212rot/AA \u226580 \u2192 proton_leak_uncoupled. R01: small drop and leak residual <80 \u2192 atp_synthase_inhibition. Each label used once on the synthetic panel."
+    },
+    "mito_m3_reserve_capacity_calc": {
+      "values": {
+        "healthy_atp_linked": 80.0,
+        "healthy_maximal": 220.0,
+        "healthy_spare": 120.0,
+        "healthy_coupling": 0.8,
+        "aged_atp_linked": 27.0,
+        "aged_maximal": 173.0,
+        "aged_spare": 23.0,
+        "aged_coupling": 0.18
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Largest basal\u2212oligo identifies healthy R04 (ATP-linked 80, maximal 220, spare 120, coupling 0.80). Largest oligo\u2212rot/AA identifies aged/uncoupled R03 (ATP-linked 27, maximal 173, spare 23, coupling 0.18). Raw intact-cell OCR only; not a clinical VO2 or aging diagnosis."
+    },
+    "mito_m4_mitohormesis_ros_paradox": {
+      "label": "mitohormesis_adaptive_stress_response",
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Elevated mitochondrial ROS in young Mclk1+/- mice with reported longer lifespan, plus Surf1-/- UPRmt markers, fit mitohormesis (adaptive stress response) rather than monotonic ROS damage. Surf1-/- lifespan extension was not confirmed in a later study, so it is mixed/unreplicated and not a universal lifespan mechanism. Mouse observations do not establish causal necessity of ROS or efficacy in humans."
+    },
+    "mito_m4_nad_precursor_overclaim_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "A circulating NAD+ rise after NR/NMN is target engagement in blood, not a validated surrogate of human aging. Variable functional outcomes in short trials do not demonstrate human lifespan extension or reversal of organ aging. Blood NAD+ must not be treated as a surrogate endpoint for those clinical claims."
+    }
+  }
+}

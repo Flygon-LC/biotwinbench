@@ -1,0 +1,86 @@
+{
+  "submission_name": "GPT-6.2 Sol (blind)",
+  "suite_id": "coupling_pilot",
+  "answers": {
+    "cardiorenal_raas_aging_ode": {
+      "values": {
+        "MAP_age30.0_mmHg": 90.0,
+        "GFR_age30.0_ml_min": 120.0,
+        "RAAS_age30.0": 1.0,
+        "MAP_age50_mmHg": 98.93456541826092,
+        "GFR_age50_ml_min": 103.0370655461834,
+        "RAAS_age50": 1.0616205791554278,
+        "MAP_age70_mmHg": 108.87206207193351,
+        "GFR_age70_ml_min": 88.37529121459505,
+        "RAAS_age70": 1.1278246284612137,
+        "MAP_rise_40y_mmHg": 18.872062071933513,
+        "GFR_decline_40y_ml_min": 31.62470878540495
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Classical RK4 follows the three coupled relaxation targets. With declining nephron fraction and compliance, pressure rises and filtration falls over the 40-year model run, while RAAS activity remains positive."
+    },
+    "metabolic_glp1_lean_mass_tradeoff": {
+      "values": {
+        "young_fat_loss_kg": 6.998727272726285,
+        "young_lean_loss_kg": 2.9610000000016896,
+        "young_total_weight_loss_kg": 9.959727272727974,
+        "young_lean_fraction_of_loss": 0.297297297297446,
+        "young_fat_end_kg": 17.001272727273715,
+        "young_lean_end_kg": 53.03899999999831,
+        "older_fat_loss_kg": 4.712727272725484,
+        "older_lean_loss_kg": 7.839999999996486,
+        "older_total_weight_loss_kg": 12.55272727272197,
+        "older_lean_fraction_of_loss": 0.6245654692931473,
+        "older_fat_end_kg": 25.287272727274516,
+        "older_lean_end_kg": 40.160000000003514
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Both runs use the same titration schedule and conserve the partition of weight loss into fat and lean mass. The older phenotype assigns more deficit energy to lean mass and loses a larger fraction of its total mass loss from that compartment."
+    },
+    "telomere_senescence_inflammaging_bridge": {
+      "values": {
+        "telomere_kb_age70": 5.250000000001968,
+        "f_crit_age70": 0.653930993708067,
+        "S_baseline_age45": 0.12829846255199784,
+        "S_baseline_age70": 0.6078771104149426,
+        "I_baseline_age70": 0.2761812766989038,
+        "R_baseline_age70": 0.5954830167182547,
+        "S_intervention_age70": 0.5597290188480195,
+        "I_intervention_age70": 0.25327890132922587,
+        "R_intervention_age70": 0.6277161168717489,
+        "reserve_gain_age70": 0.03223310015349423,
+        "S_reduction_age70": 0.048148091566923124
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "In the model the clearance multiplier reduces senescent burden and SASP load without changing the attrition equation. Lower cumulative inflammatory exposure preserves more organ reserve by age 70."
+    },
+    "two_compartment_pbpk_hepatic_renal": {
+      "values": {
+        "Cmax_mg_per_L": 8.333333333333334,
+        "AUC_0_24_mg_h_per_L": 18.45248670586758,
+        "C_central_24h_mg_per_L": 0.14440964472408022,
+        "excreted_hepatic_mg": 64.58370347053715,
+        "excreted_renal_mg": 27.678730058801417,
+        "remaining_central_mg": 1.7329157366889625,
+        "remaining_peripheral_mg": 6.004650733972142,
+        "mass_sum_mg": 99.99999999999967
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Exchange removes exactly what the receiving compartment gains, and both elimination paths are accumulated separately. Excreted and remaining amounts sum to the IV dose within numerical precision. Central AUC integrates concentration over 24 hours."
+    },
+    "conservation_violation_audit": {
+      "labels": {
+        "sim_A": "negative_plasma_volume",
+        "sim_B": "cardiac_output_mismatch",
+        "sim_C": "renal_mass_creation",
+        "sim_D": "impossible_oxygen_saturation"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "A has negative plasma volume. B gives 6.20 L/min despite HR \u00d7 SV equaling 4.90 L/min. C reports 53 mg leaving a 50 mg inlet. D exceeds the 100% bound on arterial oxygen saturation."
+    },
+    "multiorgan_surrogate_overclaim_audit": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Under the specified equations, a 1.30-fold clearance multiplier preserves modeled organ reserve at age 70. The result establishes a mathematical property of the synthetic ODE and offers no clinical proof of longer human life."
+    }
+  }
+}

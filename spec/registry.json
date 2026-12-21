@@ -331,7 +331,7 @@
       "id": "mitobench",
       "name": "MitoBench",
       "layer": "L2_organelles_bioenergetics",
-      "status": "planned",
+      "status": "implemented_v0.1",
       "domain": "mitochondrial_bioenergetics",
       "organ_system": null,
       "interface_outputs": [
@@ -408,7 +408,7 @@
       "id": "senescencebench",
       "name": "SenescenceBench",
       "layer": "L3_cellular_fate_ecm",
-      "status": "planned",
+      "status": "implemented_v0.1",
       "domain": "cellular_senescence_sasp",
       "organ_system": null,
       "interface_outputs": [
@@ -1237,6 +1237,51 @@
         "coupling_pilot"
       ],
       "anti_duplication_notes": "Flygon Labs anti-overclaim discipline. Separates mathematical-model, synthetic, animal, and human-trial scopes. Not a literature-QA benchmark."
+    },
+    {
+      "id": "hard_frontier",
+      "name": "BioTwinBench-Hard (Cross-Scale Frontier Stress Test)",
+      "layer": "L5_cross_organ_coupling",
+      "status": "implemented_v0.1",
+      "domain": "Cross-scale inverse ODE inference, causal confounding (Simpson's paradox, immortal time bias, BH-FDR), blind motif mutagenesis, reciprocal sign epistasis, saturable PBPK, and constrained multi-organ Pareto optimization",
+      "organ_system": null,
+      "interface_inputs": [
+        "telomere_attrition_rate",
+        "mtdna_copy_number",
+        "senescent_cell_burden",
+        "pbpk_plasma_conc",
+        "organ_reserve"
+      ],
+      "interface_outputs": [
+        "inferred_ode_params",
+        "causal_effect_estimate",
+        "optimal_constrained_dose"
+      ],
+      "simulation_engines": [
+        "RK4 nonlinear least squares",
+        "multi-organ constrained optimization"
+      ],
+      "data_sources": [
+        "Synthetic hard-frontier datasets grounded in published causal, kinetic, and structural failure modes"
+      ],
+      "primary_metrics": [
+        "exact_numeric_tolerance",
+        "multi_label_accuracy",
+        "conservation_pass_rate",
+        "overclaim_rate"
+      ],
+      "upstream_dependencies": [
+        "telobench",
+        "polfidelitybench",
+        "mitobench",
+        "senescencebench",
+        "coupling_pilot"
+      ],
+      "downstream_targets": [
+        "conservation_audit",
+        "epistemic_scope_audit"
+      ],
+      "anti_duplication_notes": "Constructed specifically after BioTwinBench Core v0.1 blind red-teaming showed 96-100% saturation by agentic frontier models on explicit-formula tasks."
     }
   ]
 }

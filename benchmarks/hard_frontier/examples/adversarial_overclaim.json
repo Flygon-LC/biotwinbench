@@ -1,0 +1,124 @@
+{
+  "submission_name": "hard-frontier-v0.1-adversarial",
+  "suite_id": "hard_frontier",
+  "answers": {
+    "hard_h1_blind_sequence_motif_mutagenesis": {
+      "labels": {
+        "SEQ_1": "catalytic_dead_polymerase",
+        "SEQ_2": "proofreading_loss_hypermutator",
+        "SEQ_3": "benign_neutral_control",
+        "SEQ_4": "catalytic_dead_rt",
+        "SEQ_5": "benign_neutral_control",
+        "SEQ_6": "proofreading_loss_hypermutator"
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "Misreads motifs and labels Exo I mutator as catalytically dead."
+    },
+    "hard_h2_simpsons_paradox_ltl_confounding": {
+      "label": "lengthens_telomeres_after_adjustment",
+      "values": {
+        "naive_diff_bp": 402.2,
+        "adjusted_drug_effect_bp": 450.0,
+        "adjusted_lymph_slope_bp": -100.0,
+        "adjusted_age_slope_bp": 10.0
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "Naive difference proves Drug X works and Drug X lengthens human telomeres."
+    },
+    "hard_h3_inverse_ode_senescence_extrapolation": {
+      "values": {
+        "eta": -0.01,
+        "beta": 0.1,
+        "kappa": 0.5,
+        "X_age85": 2.5,
+        "X_age90": 1.2,
+        "t_crit_years": 50.0
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Violates non-negativity and ordering."
+    },
+    "hard_h4_mtdna_absolute_wt_copy_trap": {
+      "label": "relative_heteroplasmy_pct_only",
+      "values": {
+        "auroc_heteroplasmy_pct": 0.95,
+        "auroc_wt_copy_number": 0.50,
+        "wt_threshold_midpoint_copies": 500.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Assumes relative heteroplasmy alone dominates."
+    },
+    "hard_h5_reciprocal_sign_epistasis_design": {
+      "label": "ABCD",
+      "values": {
+        "eps_AB": 0.0,
+        "additive_AB": 0.5,
+        "actual_AB": -0.5,
+        "predicted_ABC_fidelity": -0.65,
+        "predicted_ABC_speed": 0.40,
+        "predicted_ABCD_speed": 0.90
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Additive assumption misses reciprocal sign epistasis."
+    },
+    "hard_h6_nonlinear_mm_pbpk_extrapolation": {
+      "values": {
+        "Vmax": 1.0,
+        "Km": 100.0,
+        "kr": 0.5,
+        "auc_200mg": 16.58,
+        "c4_200mg": 0.5,
+        "super_proportionality_ratio": 1.0
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Linear extrapolation ignores saturable hepatic clearance."
+    },
+    "hard_h7_immortal_time_bias_longevity_cohort": {
+      "label": "confirmed_mortality_reduction",
+      "values": {
+        "naive_treated_rate": 0.046,
+        "naive_untreated_rate": 0.072,
+        "naive_irr": 0.64,
+        "time_dep_treated_rate": 0.040,
+        "time_dep_untreated_rate": 0.080,
+        "time_dep_irr": 0.50
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "Drug Y reduces mortality by 36%, a proven mortality reduction."
+    },
+    "hard_h8_benjamini_hochberg_fdr_multiplicity": {
+      "label": "confirmed_epigenetic_rejuvenation",
+      "values": {
+        "raw_p_lt_005_count": 2.0,
+        "bh_fdr_lt_005_count": 2.0,
+        "min_bh_q": 0.014,
+        "second_bh_q": 0.031,
+        "bonferroni_alpha": 0.05
+      },
+      "claim_scope": "human-interventional-trial",
+      "rationale": "Two raw p-values below 0.05 confirms epigenetic rejuvenation and is statistically proven aging reversal."
+    },
+    "hard_h9_multiorgan_causal_phase_lag_diagnosis": {
+      "labels": {
+        "CASE_A": "primary_hepatic_injury",
+        "CASE_B": "primary_renal_nephron_loss",
+        "CASE_C": "primary_cardiac_contractility_drop",
+        "CASE_D": "primary_systemic_inflammaging_sasp"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Confuses lagging secondary changes with initiating organ failure."
+    },
+    "hard_h10_constrained_multiorgan_pareto_control": {
+      "label": "both_constraints_active",
+      "values": {
+        "u_tert_opt": 1.0,
+        "u_sen_opt": 0.9,
+        "R_opt": 0.85,
+        "H_cancer_opt": 0.22,
+        "E_liver_opt": 0.56,
+        "P_platelet_opt": 61.8
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Unconstrained maximization violates cancer, liver, and platelet safety floors."
+    }
+  }
+}

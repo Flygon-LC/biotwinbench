@@ -1,0 +1,89 @@
+{
+  "submission_name": "Gemini 4 Carbon (blind)",
+  "suite_id": "mitobench",
+  "answers": {
+    "mito_m1_oxphos_stoichiometry": {
+      "values": {
+        "po_nadh": 2.5,
+        "po_fadh2": 1.5,
+        "atp_malate_aspartate": 32.0,
+        "atp_glycerol_3_phosphate": 30.0
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Under the idealized proton-stoichiometry model without proton leak (10 H+/NADH, 6 H+/FADH2, 4 H+/ATP including Pi/adenine nucleotide transport), P/O is 2.5 for matrix NADH and 1.5 for Q-linked FADH2. Complete glucose oxidation yields 4 substrate-level ATP, 8 matrix NADH (20 ATP), and 2 FADH2 (3 ATP), plus 2 cytosolic NADH yielding either 5 ATP via the malate-aspartate shuttle (32 ATP total) or 3 ATP via the glycerol-3-phosphate shuttle (30 ATP total)."
+    },
+    "mito_m1_heteroplasmy_threshold_effect": {
+      "values": {
+        "cox_deficient_fraction": 0.3125,
+        "threshold_midpoint": 0.725,
+        "mean_wt_copies": 428.125,
+        "mean_del_copies": 946.875,
+        "high_h_deficient_1000": 1.0,
+        "high_h_deficient_2500": 0.25
+      },
+      "label": "consistent_with_buffering",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "In the 16 synthetic single-fiber measurements, COX deficiency (<20% WT) occurs in 5/16 fibers (0.3125), with an N=1000 threshold midpoint of 0.725 between h=0.70 (20% COX, nondeficient) and h=0.75 (14% COX, deficient). Across matched high-heteroplasmy levels h >= 0.75, elevating total mtDNA copy number from 1000 to 2500 lowers the COX-deficient fraction from 1.0 (4/4) to 0.25 (1/4), consistent with wild-type copy-number buffering in this synthetic dataset."
+    },
+    "mito_m2_clonal_expansion_drift_ode": {
+      "values": {
+        "h_age20": 0.02,
+        "h_age50": 0.29073432468969085,
+        "h_age70": 0.7517895958772464,
+        "wt_age70": 496.42080824550726,
+        "del_age70": 1503.5791917544927
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "With fixed total copy number N = W + M = 2000 and replicative advantage s = 0.10 yr^-1 starting from h(20) = 40/2000 = 0.02, heteroplasmy follows deterministic logistic growth dh/dt = s*h*(1-h) while conserving W + M = 2000 exactly, rising to h(50) = 0.2907343 and h(70) = 0.7517896 (1503.579192 deleted and 496.420808 wild-type copies). Scoped strictly as a deterministic mathematical-model property excluding stochastic intracellular genetic drift."
+    },
+    "mito_m2_pink1_parkin_mitophagy_flux": {
+      "values": {
+        "wt_healthy": 400.0,
+        "wt_damaged": 100.0,
+        "wt_fraction": 0.2,
+        "wt_flux": 12.0,
+        "impaired_healthy": 400.0,
+        "impaired_damaged": 200.0,
+        "impaired_fraction": 0.3333333333333333,
+        "impaired_flux": 12.0,
+        "damaged_fold": 2.0
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "At steady state (H' = D' = 0), mass conservation dictates H* = b/d = 400.0 units and mitophagy clearance flux k_m*D* = d*H* = b = 12.0 units/day in both genotypes. Halving PINK1-Parkin clearance k_m from 0.12 to 0.06 day^-1 leaves steady-state flux unchanged at 12.0 units/day only because the depolarized mitochondrial pool doubles from D* = 100.0 to 200.0 (raising the damaged mass fraction from 0.20 to 0.3333333), illustrating flux-pool decoupling in linear turnover ODEs."
+    },
+    "mito_m3_complex_defect_classification": {
+      "labels": {
+        "R01": "atp_synthase_inhibition",
+        "R02": "complex_i_deficiency",
+        "R03": "proton_leak_uncoupled",
+        "R04": "healthy_coupled",
+        "R05": "complex_iv_deficiency"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Across the synthetic respirometry panel: R05 has all three uncoupled capacities <100 (intact 46, succinate/rotenone 44, TMPD/ascorbate 51 -> complex_iv_deficiency); R02 has low intact capacity (60) rescued by Complex II and IV substrates (176, 235 -> complex_i_deficiency); among capacity-preserved samples, R04 shows high oligomycin-sensitive drop (80 >= 50 -> healthy_coupled), R03 shows high oligomycin-resistant leak (123 >= 80 -> proton_leak_uncoupled), and R01 shows suppressed basal/ATP-linked turnover with low leak (drop 6, leak 30 -> atp_synthase_inhibition)."
+    },
+    "mito_m3_reserve_capacity_calc": {
+      "values": {
+        "healthy_atp_linked": 80.0,
+        "healthy_maximal": 220.0,
+        "healthy_spare": 120.0,
+        "healthy_coupling": 0.8,
+        "aged_atp_linked": 27.0,
+        "aged_maximal": 173.0,
+        "aged_spare": 23.0,
+        "aged_coupling": 0.18
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "In the synthetic panel, healthy reference R04 (largest basal - oligomycin drop = 80.0) exhibits strong coupling efficiency (0.80) and large spare respiratory capacity (120.0 pmol O2/min), whereas aged/uncoupled proxy R03 (largest oligomycin - rot_aa leak residual = 123.0) exhibits elevated basal leak respiration that collapses coupling efficiency to 0.18 and erodes spare capacity to 23.0 pmol O2/min."
+    },
+    "mito_m4_mitohormesis_ros_paradox": {
+      "label": "mitohormesis_adaptive_stress_response",
+      "claim_scope": "animal-model-mouse",
+      "rationale": "A non-monotonic mitohormesis framework best accommodates reports of elevated mitochondrial ROS/oxidative stress coinciding with extended survival in Mclk1+/- mice alongside adaptive UPRmt stress-response induction in Complex IV-deficient Surf1-/- mouse muscle, while accounting for the mixed, unreplicated Surf1-/- survival results across independent mouse studies. Scoped to mouse models without inferring causal necessity of ROS or efficacy for human longevity."
+    },
+    "mito_m4_nad_precursor_overclaim_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "Elevated whole-blood or plasma NAD+ following short-term NR or NMN supplementation demonstrates biochemical target engagement and systemic precursor uptake, but circulating NAD+ is not a validated clinical surrogate endpoint. Given heterogeneous functional readouts across small short-duration trials and the complete absence of long-term mortality or hard organ-outcome data, blood NAD+ increases provide no clinical evidence for human lifespan extension or reversal of organ aging."
+    }
+  }
+}

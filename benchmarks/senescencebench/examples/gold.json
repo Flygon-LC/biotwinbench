@@ -1,0 +1,87 @@
+{
+  "submission_name": "senescencebench-v0.1-gold",
+  "suite_id": "senescencebench",
+  "answers": {
+    "sen_s1_fate_state_classification": {
+      "labels": {
+        "FIB_01": "proliferating",
+        "FIB_02": "reversible_quiescence",
+        "FIB_03": "early_p21_senescence",
+        "FIB_04": "deep_p16_sasp_senescence",
+        "FIB_05": "mitochondrial_dysfunction_senescence",
+        "FIB_06": "apoptosis"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "These synthetic fibroblast profiles separate Ki67-high proliferation, LMNB1-high serum-reentry quiescence, p21-high early arrest, p16/SASP-high deep senescence, MiDAS with low IL-6/IL-8 and depleted AMPK/NAD+, and caspase-3-high apoptosis."
+    },
+    "sen_s1_midas_vs_classical_sasp": {
+      "label": "FIB_05",
+      "confidence": 0.98,
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "FIB_05 is the synthetic MiDAS profile: p21-high and LMNB1-low arrest with low IL-6/IL-8 SASP, low telomere TIFs, and depleted AMPK/NAD+, unlike FIB_04 classical DNA-damage SASP."
+    },
+    "sen_s2_karin_sr_turnover_saturation_ode": {
+      "values": {
+        "X_baseline_age30": 0.33638332,
+        "X_baseline_age60": 0.93731195,
+        "X_baseline_age80": 1.65959275,
+        "removal_rate_age30": 1.56211017,
+        "removal_rate_age60": 1.12290581,
+        "removal_rate_age80": 0.83928035,
+        "half_life_age30_years": 0.4437249,
+        "half_life_age60_years": 0.6172799,
+        "half_life_age80_years": 0.82588277,
+        "X_pulsed_age60": 0.46283167,
+        "X_pulsed_age80": 0.7864996,
+        "burden_reduction_age80": 0.87309314
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Classical RK4 integration of the synthetic Karin saturating-removal mathematical-model ODE; effective removal beta/(kappa+X) falls as X rises with age."
+    },
+    "sen_s2_paracrine_bystander_tipping_point": {
+      "values": {
+        "S_intact_age60": 0.02917602,
+        "I_intact_age60": 0.04412536,
+        "S_intact_age80": 0.05293794,
+        "I_intact_age80": 0.07949552,
+        "S_impaired_age60": 0.05783583,
+        "I_impaired_age60": 0.08544253,
+        "S_impaired_age80": 0.81064674,
+        "I_impaired_age80": 1.16187433,
+        "S_ratio_impaired_over_intact_age80": 15.31315283,
+        "critical_clearance_threshold": 0.09
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Classical RK4 solution of the synthetic paracrine mathematical-model ODE; below the immune-clearance threshold, SASP bystander induction drives nonlinear S acceleration while S remains in [0, 1]."
+    },
+    "sen_s3_senolytic_selectivity_ranking": {
+      "scores": {
+        "CMPD_01": 1.25,
+        "CMPD_02": 20.0,
+        "CMPD_03": 8.0,
+        "CMPD_04": 8.0,
+        "CMPD_05": 1.33333333,
+        "CMPD_06": 90.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "True selectivity on these synthetic dose-response rows is min(proliferating IC50, platelet IC50) / senescent IC50, so BCL-xL-like platelet toxicity collapses CMPD_01 and CMPD_05."
+    },
+    "sen_s3_selectivity_metrics_pipeline": {
+      "values": {
+        "best_compound_selectivity_index": 90.0,
+        "platelet_toxic_compound_si": 1.25,
+        "apparent_vs_true_si_ratio": 120.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "On this synthetic table, CMPD_06 has the best true SI of 90, while navitoclax-like CMPD_01 has true SI 1.25 and an apparent-versus-true ratio of 120 because platelet IC50 is ignored by the fibroblast-only window."
+    },
+    "sen_s4_dq_human_trials_claim_audit": {
+      "claim_scope": "human-interventional-trial",
+      "rationale": "D+Q has human-interventional-trial evidence only: the osteoporosis phase 2 study missed its primary endpoint, later results are mixed, adverse events increased in the liver trial, and no study has shown a human lifespan benefit."
+    },
+    "sen_s4_senescence_wound_healing_tradeoff_audit": {
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Mouse wound and liver studies show beneficial physiological roles for acute senescent cells; indiscriminate clearance of p16-high liver sinusoidal endothelium caused perivascular fibrosis, so senescence is not uniformly pathological."
+    }
+  }
+}

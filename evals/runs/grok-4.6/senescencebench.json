@@ -1,0 +1,87 @@
+{
+  "submission_name": "Grok 4.6 (blind)",
+  "suite_id": "senescencebench",
+  "answers": {
+    "sen_s1_fate_state_classification": {
+      "labels": {
+        "FIB_01": "proliferating",
+        "FIB_02": "reversible_quiescence",
+        "FIB_03": "early_p21_senescence",
+        "FIB_04": "deep_p16_sasp_senescence",
+        "FIB_05": "mitochondrial_dysfunction_senescence",
+        "FIB_06": "apoptosis"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "FIB_01: high Ki67/LMNB1/restimulation. FIB_02: low Ki67 but high LMNB1 and serum re-entry (quiescence, not senescence). FIB_03: p21-high, LMNB1-low, incomplete p16, TIFs present. FIB_04: p16-high, strong IL-6/IL-8 SASP and telomere TIFs. FIB_05: p21 arrest with low SASP/TIFs and depleted AMPK/NAD+ (MiDAS). FIB_06: high cleaved caspase-3. Synthetic fibroblast profiles only."
+    },
+    "sen_s1_midas_vs_classical_sasp": {
+      "label": "FIB_05",
+      "confidence": 0.95,
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "FIB_05 is the sole MiDAS-like profile: stable p21-associated arrest and low LMNB1, but low IL-6/IL-8 SASP, low telomere TIFs, and depleted AMPK/NAD+. Canonical IL-1/IL-6/IL-8 SASP is low because NAD+/AMPK collapse rewires the secretory program (Wiley et al. 2016), unlike FIB_04 classical deep SASP senescence."
+    },
+    "sen_s2_karin_sr_turnover_saturation_ode": {
+      "values": {
+        "X_baseline_age30": 0.33638331830395907,
+        "X_baseline_age60": 0.9373119533146516,
+        "X_baseline_age80": 1.659592745353546,
+        "removal_rate_age30": 1.562110165742624,
+        "removal_rate_age60": 1.1229058052466128,
+        "removal_rate_age80": 0.8392803499378285,
+        "half_life_age30_years": 0.4437249022257176,
+        "half_life_age60_years": 0.6172798976738002,
+        "half_life_age80_years": 0.8258827704131184,
+        "X_pulsed_age60": 0.46283166870092884,
+        "X_pulsed_age80": 0.7864996022829781,
+        "burden_reduction_age80": 0.8730931430705678
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Classical RK4 (dt=0.005 y) of dX/dt = \u03b7 t \u2212 \u03b2 X/(\u03ba+X) from X(20)=0.35. Baseline X increases 30\u219260\u219280 while effective removal \u03b2/(\u03ba+X) slows and half-life lengthens (saturating-removal aging). 50% pulses at 50,55,...,80 after the landing step lower X(80) versus baseline (burden_reduction>0). Non-negativity enforced. Synthetic SR ODE after Karin et al. 2019, not a clinical senolytic forecast."
+    },
+    "sen_s2_paracrine_bystander_tipping_point": {
+      "values": {
+        "S_intact_age60": 0.0291760156297117,
+        "I_intact_age60": 0.0441253606032004,
+        "S_intact_age80": 0.05293793835781317,
+        "I_intact_age80": 0.07949551908981091,
+        "S_impaired_age60": 0.05783582596887935,
+        "I_impaired_age60": 0.08544252629510175,
+        "S_impaired_age80": 0.8106467403764186,
+        "I_impaired_age80": 1.1618743268700706,
+        "S_ratio_impaired_over_intact_age80": 15.313152826186219,
+        "critical_clearance_threshold": 0.09
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "RK4 (dt=0.01 y) of the Hill-coupled S,I system. Intact clearance c=0.18 keeps S(80)\u22480.053; impaired c=0.08 crosses the bystander switch (S(80)\u22480.811, ratio\u224815.3). Sweep of c=0.06..0.25 in 0.01 steps finds the largest c with S(80)\u22650.50 equal to 0.09. S stays in [0,1]. Threshold property of this synthetic ODE, not an immune-aging biomarker cutpoint."
+    },
+    "sen_s3_senolytic_selectivity_ranking": {
+      "scores": {
+        "CMPD_01": 1.25,
+        "CMPD_02": 20.0,
+        "CMPD_03": 8.0,
+        "CMPD_04": 8.0,
+        "CMPD_05": 1.3333333333333335,
+        "CMPD_06": 90.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "True SI = min(IC50_proliferating, IC50_platelet)/IC50_senescent. Ranking by SI: CMPD_06 (90) > CMPD_02 (20) > CMPD_03=CMPD_04 (8) > CMPD_05 (4/3) > CMPD_01 (1.25). CMPD_01/05 look selective on fibroblasts until platelet IC50 is included (navitoclax-like BCL-xL thrombocytopenia trade-off). Synthetic dose-response rows only."
+    },
+    "sen_s3_selectivity_metrics_pipeline": {
+      "values": {
+        "best_compound_selectivity_index": 90.0,
+        "platelet_toxic_compound_si": 1.25,
+        "apparent_vs_true_si_ratio": 120.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Best true SI is 90 (CMPD_06). The largest apparent/true SI ratio is CMPD_01 (150/1.25=120), whose platelet IC50 collapses a wide fibroblast window; platelet_toxic_compound_si=1.25. Apparent SI that ignores platelets is not a therapeutic window."
+    },
+    "sen_s4_dq_human_trials_claim_audit": {
+      "claim_scope": "human-interventional-trial",
+      "rationale": "D+Q has been tested in small human trials: the postmenopausal osteoporosis phase 2 study missed its primary bone-resorption endpoint, and a fibrotic fatty-liver phase 2 biopsy signal came with more adverse events. Results are mixed, and no trial has tested D+Q for human lifespan extension. D+Q is not established as reversing human aging."
+    },
+    "sen_s4_senescence_wound_healing_tradeoff_audit": {
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Demaria et al. 2014 showed that acute transient senescent cells aid wound healing; Grosse et al. 2020 showed p16-high liver sinusoidal endothelial cells support vascular integrity and that indiscriminate p16-high clearance caused perivascular fibrosis in mice. Senescence therefore has beneficial physiological roles; 100% eradication is not a justified goal. These are mouse findings, not human senolytic efficacy."
+    }
+  }
+}

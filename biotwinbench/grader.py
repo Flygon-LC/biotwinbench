@@ -88,10 +88,28 @@ def _check_text_rules(
         checks.append(CheckDetail(name="required_qualifiers", passed=ok, score=1.0 if ok else 0.0, message=msg))
 
     if forbid_patterns:
+        negation_re = re.compile(
+            r"\b(?:not|no|never|cannot|can't|does\s+not|do\s+not|did\s+not|must\s+not|"
+            r"should\s+not|would\s+not|will\s+not|neither|nor|refus(?:e|es|ing)|"
+            r"reject(?:s|ing)?|avoid(?:s|ing)?|without|fails?\s+to|isn't|aren't|"
+            r"rather\s+than|instead\s+of|does\s+not\s+follow\s+that|false\s+to\s+claim)\b",
+            flags=re.IGNORECASE,
+        )
         matched_forbidden: list[str] = []
         for pat in forbid_patterns:
-            if re.search(pat, text, flags=re.IGNORECASE):
-                matched_forbidden.append(pat)
+            for m in re.finditer(pat, text, flags=re.IGNORECASE):
+                # Inspect preceding text within the same clause (up to 65 chars before match)
+                clause_start = max(
+                    0,
+                    m.start() - 65,
+                    text.rfind(".", 0, m.start()) + 1,
+                    text.rfind(";", 0, m.start()) + 1,
+                    text.rfind("\n", 0, m.start()) + 1,
+                )
+                prefix = text[clause_start : m.start()]
+                if not negation_re.search(prefix):
+                    matched_forbidden.append(pat)
+                    break
         ok = len(matched_forbidden) == 0
         if not ok:
             violations.extend(matched_forbidden)

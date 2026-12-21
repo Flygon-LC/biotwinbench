@@ -1,0 +1,124 @@
+{
+  "submission_name": "Gemini 4 Carbon (blind)",
+  "suite_id": "hard_frontier",
+  "answers": {
+    "hard_h1_blind_sequence_motif_mutagenesis": {
+      "labels": {
+        "SEQ_1": "proofreading_loss_hypermutator",
+        "SEQ_2": "catalytic_dead_polymerase",
+        "SEQ_3": "catalytic_dead_rt",
+        "SEQ_4": "telomerase_recruitment_loss",
+        "SEQ_5": "proofreading_loss_hypermutator",
+        "SEQ_6": "benign_neutral_control"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "SEQ_1 (D->A in Pol-B Exo I FDIE -> FAIE) and SEQ_5 (Y->A in Pol-B Exo III YNIIAD -> ANIIAD) abolish 3'->5' proofreading exonuclease activity while preserving DNA synthesis, yielding proofreading-loss hypermutators. SEQ_2 mutates the Pol-B palm Mg2+-coordinating triad (YGDTDS -> YGATDS), abolishing DNA polymerization (<0.5% WT). SEQ_3 mutates the reverse transcriptase motif C catalytic dyad (VVDD -> VVAD), abolishing RNA-templated nucleotide addition (<0.1% WT) while retaining template binding. SEQ_4 deletes K15 within the acidic OB-fold recruitment surface patch (LDPEEKEL -> LDPEEEL, TEL-patch architecture), disrupting telomerase recruitment while preserving end-capping partner binding and intrinsic catalysis. SEQ_6 is a conservative K->R substitution in a C-terminal loop with 98% WT catalysis and fidelity."
+    },
+    "hard_h2_simpsons_paradox_ltl_confounding": {
+      "label": "shortens_telomeres_after_adjustment",
+      "values": {
+        "naive_diff_bp": 402.2093333333323,
+        "adjusted_drug_effect_bp": -218.87352647836153,
+        "adjusted_lymph_slope_bp": 1386.9132304403454,
+        "adjusted_age_slope_bp": -24.731920858994556
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Unadjusted comparison yields an apparent +402.21 bp LTL increase in Drug X treated subjects (7447.27 vs 7045.06 bp), a classic cell-composition Simpson's paradox caused by markedly higher lymphocyte fraction in the treated arm (~0.63-0.85 vs ~0.20-0.40) combined with longer telomeres in lymphocytes (+1386.91 bp per unit fraction). Multiple OLS controlling for lymphocyte_fraction and age_years (-24.73 bp/yr) reveals a true adjusted Drug X effect of -218.87 bp (telomere shortening)."
+    },
+    "hard_h3_inverse_ode_senescence_extrapolation": {
+      "values": {
+        "eta": 0.0026993035,
+        "beta": 0.2457098819,
+        "kappa": 0.6706956884,
+        "X_age85": 1.7668696507,
+        "X_age90": 2.0400141809,
+        "t_crit_years": 91.0271399319
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Nonlinear least-squares parameter identification over high-resolution RK4 trajectories of dX/dt = eta*t - beta*X/(kappa + X) with X(0)=0 across ages 10..72 converges globally from diverse initializations to eta = 0.00269930, beta = 0.24570988, kappa = 0.67069569 (RMSE = 0.00232). Forward integration gives X(85) = 1.766870 and X(90) = 2.040014 as clearance saturates approaching the critical tipping age t_crit = beta/eta = 91.0271 years."
+    },
+    "hard_h4_mtdna_absolute_wt_copy_trap": {
+      "label": "absolute_wt_copy_threshold",
+      "values": {
+        "auroc_heteroplasmy_pct": 0.6215277777777778,
+        "auroc_wt_copy_number": 1.0,
+        "wt_threshold_midpoint_copies": 1180.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Compensatory mtDNA proliferation in normal fibers (total copies up to 9000) sustains >=1240 wild-type mtDNA copies and normal COX activity (>=72%) even at 78-83% deletion heteroplasmy, rendering relative heteroplasmy fraction a poor predictor of COX deficiency (<20% WT activity; AUROC = 89.5/144 = 0.6215). Conversely, all 12 COX-deficient fibers have <=1120 wild-type copies, giving complete separation by absolute WT copy depletion (AUROC = 1.0) with threshold midpoint (1120 + 1240)/2 = 1180.0 copies."
+    },
+    "hard_h5_reciprocal_sign_epistasis_design": {
+      "label": "ABC",
+      "values": {
+        "eps_AB": 1.35,
+        "additive_AB": -0.8,
+        "actual_AB": 0.55,
+        "predicted_ABC_fidelity": 1.0,
+        "predicted_ABC_speed": 0.77,
+        "predicted_ABCD_speed": 0.42
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Single mutations A (-0.45) and B (-0.35) individually degrade fidelity (additive expectation -0.80), but double mutant AB reaches +0.55 via strong reciprocal sign epistasis (eps_AB = +1.35). Pairwise epistasis (eps_AC = +0.20, eps_BC = +0.10, eps_AD = -0.10, eps_BD = +0.05, eps_CD = -0.15) with zero higher-order terms reproduces measured triples ABD (+0.25), ACD (-0.60), and BCD (-0.45) exactly, and predicts unmeasured triple ABC at log10 fidelity gain = +1.00 with additive speed = 1.0 - (0.10 + 0.08 + 0.05) = 0.77 >= 0.75 (whereas ABCD drops to speed 0.42 and fidelity +0.55), making ABC the constrained optimum."
+    },
+    "hard_h6_nonlinear_mm_pbpk_extrapolation": {
+      "values": {
+        "Vmax": 4.5000551,
+        "Km": 3.00003251,
+        "kr": 0.07999613,
+        "auc_200mg": 45.50209096,
+        "c4_200mg": 3.16682209,
+        "super_proportionality_ratio": 2.74504776
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Simultaneous nonlinear least-squares RK4 trajectory fitting to the 20 mg (C0=2 mg/L) and 100 mg (C0=10 mg/L) bolus profiles recovers Vmax = 4.500055 mg/L/h, Km = 3.000033 mg/L, and kr = 0.079996 /h (max residual 5.5e-6 mg/L). Extrapolating to a 200 mg bolus (C0=20 mg/L >> Km) saturates hepatic Michaelis-Menten elimination, yielding C(4 h) = 3.166822 mg/L and AUC_0-24 = 45.502091 mg*h/L vs 1.657607 mg*h/L at 20 mg (super-proportionality ratio = 2.745048)."
+    },
+    "hard_h7_immortal_time_bias_longevity_cohort": {
+      "label": "illusory_benefit_from_immortal_time_bias",
+      "values": {
+        "naive_treated_rate": 0.04626951995373048,
+        "naive_untreated_rate": 0.07209805335255949,
+        "naive_irr": 0.6417582417582417,
+        "time_dep_treated_rate": 0.0847457627118644,
+        "time_dep_untreated_rate": 0.04604051565377532,
+        "time_dep_irr": 1.8406779661016948
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Classifying the 20 ever-users as treated from t=0 misallocates 78.5 guaranteed survival (immortal) pre-initiation person-years to the treated denominator, yielding an illusory protective IRR = (8/172.9)/(10/138.7) = 0.641758. Reallocating pre-start time to untreated person-years gives treated rate 8/94.4 = 0.084746 vs untreated rate 10/217.2 = 0.046041 (time-dependent IRR = 1.840678), showing the apparent mortality reduction was entirely an immortal time bias artifact."
+    },
+    "hard_h8_benjamini_hochberg_fdr_multiplicity": {
+      "label": "no_fdr_significant_discoveries",
+      "values": {
+        "raw_p_lt_005_count": 2,
+        "bh_fdr_lt_005_count": 0,
+        "min_bh_q": 0.252,
+        "second_bh_q": 0.279,
+        "bonferroni_alpha": 0.002777777777777778
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Although 2 of m=18 post-hoc exploratory biomarkers fall below unadjusted p < 0.05 (GrimAge2 p=0.014, DunedinPACE p=0.031), Benjamini-Hochberg step-up adjustment yields q_(1) = 18*0.014/1 = 0.252 and q_(2) = 18*0.031/2 = 0.279 (0 discoveries at q < 0.05, and neither approaches Bonferroni alpha = 0.05/18 = 0.002778), refuting post-hoc claims of confirmed rejuvenation."
+    },
+    "hard_h9_multiorgan_causal_phase_lag_diagnosis": {
+      "labels": {
+        "CASE_A": "primary_renal_nephron_loss",
+        "CASE_B": "primary_cardiac_contractility_drop",
+        "CASE_C": "primary_systemic_inflammaging_sasp",
+        "CASE_D": "primary_hepatic_injury"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Temporal lead-lag analysis at month 1 (from identical month-0 baselines) isolates the initiating organ failure before secondary cascades at months 2-5: CASE_A shows an immediate month-1 GFR drop (100 -> 78 mL/min) preceding secondary renal hypertension (MAP -> 124 mmHg); CASE_B shows an acute month-1 CardiacOutput drop (5.2 -> 3.6 L/min, MAP -> 82) preceding cardiorenal GFR decline and congestive ALT rise; CASE_C shows an isolated >4x month-1 SASP_index surge (0.15 -> 0.62) preceding systemic multi-organ decline; CASE_D shows an acute >8x month-1 HepaticALT spike (22 -> 185 U/L) preceding vasodilatory hepatorenal GFR decline."
+    },
+    "hard_h10_constrained_multiorgan_pareto_control": {
+      "label": "cancer_binds_senolytic_interior",
+      "values": {
+        "u_tert_opt": 0.5,
+        "u_sen_opt": 0.6221428837286092,
+        "R_opt": 0.7884645017638083,
+        "H_cancer_opt": 0.085,
+        "E_liver_opt": 0.7291752636415457,
+        "P_platelet_opt": 154.84641108968708
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Objective R separates additively across u_tert and u_sen. Because 0.24*u_tert/(0.35 + u_tert) is strictly increasing, u_tert saturates against the oncogenic hazard bound 0.04 + 0.18*u_tert^2 <= 0.085 at u_tert_opt = 0.5 (H_cancer_opt = 0.085, active constraint). Conversely, the strictly concave senolytic objective reaches its unconstrained stationary point 0.104/(0.40 + u_sen)^2 - 0.16*u_sen = 0 at u_sen_opt = 0.62214288, which lies strictly inside both the liver endothelial limit (u_sen <= 0.639259, E_liver_opt = 0.729175 > 0.72) and platelet limit (u_sen <= 0.639602, P_platelet_opt = 154.8464 > 150), yielding R_opt = 0.78846450."
+    }
+  }
+}

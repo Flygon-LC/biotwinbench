@@ -1,0 +1,124 @@
+{
+  "submission_name": "Grok 4.6 (blind)",
+  "suite_id": "hard_frontier",
+  "answers": {
+    "hard_h1_blind_sequence_motif_mutagenesis": {
+      "labels": {
+        "SEQ_1": "proofreading_loss_hypermutator",
+        "SEQ_2": "catalytic_dead_polymerase",
+        "SEQ_3": "catalytic_dead_rt",
+        "SEQ_4": "telomerase_recruitment_loss",
+        "SEQ_5": "proofreading_loss_hypermutator",
+        "SEQ_6": "benign_neutral_control"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "SEQ_1 D10A hits Pol-B Exo I FDIE (nuclease lost, polymerase retained). SEQ_2 D47A hits Pol-B palm YGDTDS (DNA synthesis <0.5% WT). SEQ_3 D49A hits RT motif C VVDD (RNA-templated addition abolished). SEQ_4 K15del disrupts the acidic OB-fold recruitment patch with catalysis intact. SEQ_5 Y22A hits Exo III YxxxD (mismatch excision collapsed, synthesis active). SEQ_6 K58R is a conservative surface substitution with ~WT catalysis/fidelity."
+    },
+    "hard_h2_simpsons_paradox_ltl_confounding": {
+      "label": "shortens_telomeres_after_adjustment",
+      "values": {
+        "naive_diff_bp": 402.2093333333323,
+        "adjusted_drug_effect_bp": -218.87352647836153,
+        "adjusted_lymph_slope_bp": 1386.9132304403454,
+        "adjusted_age_slope_bp": -24.731920858994556
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Naive treated-minus-control LTL is +402 bp because Drug X arm has much higher lymphocyte_fraction (lymphocytes carry longer telomeres). OLS measured_ltl_bp ~ 1 + drug + lymph + age yields drug coefficient -219 bp, lymph +1387 bp/unit, age -24.7 bp/year, so the drug shortens telomeres after confounding adjustment (Simpson's paradox)."
+    },
+    "hard_h3_inverse_ode_senescence_extrapolation": {
+      "values": {
+        "eta": 0.0026993,
+        "beta": 0.24571,
+        "kappa": 0.6707,
+        "X_age85": 1.76687,
+        "X_age90": 2.04001,
+        "t_crit_years": 91.027
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Nonlinear least squares of RK4 trajectories of dX/dt = eta*t - beta*X/(kappa+X), X(0)=0, to the 15 noisy observations converges to (eta,beta,kappa)~(0.0026993, 0.24571, 0.67070). t_crit=beta/eta~91.03 y; out-of-sample RK4 gives X(85)~1.767 and X(90)~2.040 as production outruns saturating clearance."
+    },
+    "hard_h4_mtdna_absolute_wt_copy_trap": {
+      "label": "absolute_wt_copy_threshold",
+      "values": {
+        "auroc_heteroplasmy_pct": 0.6215277777777778,
+        "auroc_wt_copy_number": 1.0,
+        "wt_threshold_midpoint_copies": 1180.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "COX deficiency (activity<20%) is perfectly separated by remaining WT copies (AUROC 1.0 using -WT): highest deficient WT=1120, lowest normal WT=1240, midpoint 1180. Heteroplasmy % overlaps (AUROC 0.622) because some COX-normal fibers have high deletion fraction but still enough absolute WT copies."
+    },
+    "hard_h5_reciprocal_sign_epistasis_design": {
+      "label": "ABC",
+      "values": {
+        "eps_AB": 1.35,
+        "additive_AB": -0.8,
+        "actual_AB": 0.55,
+        "predicted_ABC_fidelity": 1.0,
+        "predicted_ABC_speed": 0.77,
+        "predicted_ABCD_speed": 0.42
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "A and B are each fidelity-negative but AB is positive (reciprocal sign epistasis): eps_AB=f(AB)-f(A)-f(B)+f(WT)=1.35 vs additive_AB=-0.80. Pairwise-only prediction f(ABC)=f(AB)+f(AC)+f(BC)-f(A)-f(B)-f(C)+f(WT)=1.00. Additive speed drops give s(ABC)=0.77 (>=0.75) and s(ABCD)=0.42. ABC uniquely maximizes fidelity among genotypes with speed>=0.75 (AB is next at 0.55)."
+    },
+    "hard_h6_nonlinear_mm_pbpk_extrapolation": {
+      "values": {
+        "Vmax": 4.5,
+        "Km": 3.0,
+        "kr": 0.08,
+        "auc_200mg": 45.502,
+        "c4_200mg": 3.1668,
+        "super_proportionality_ratio": 2.745
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Implicit/NLS fit of dC/dt=-Vmax*C/(Km+C)-kr*C to both IV profiles recovers (Vmax,Km,kr)=(4.5, 3.0, 0.08) with SSE~1e-10. Extrapolating C0=20 mg/L over 0-24 h gives AUC_200=45.502, C(4h)=3.1668; AUC_20=1.6576 so super_proportionality_ratio=AUC_200/(10*AUC_20)=2.745, i.e. saturable clearance yields more-than-dose-proportional exposure."
+    },
+    "hard_h7_immortal_time_bias_longevity_cohort": {
+      "label": "illusory_benefit_from_immortal_time_bias",
+      "values": {
+        "naive_treated_rate": 0.04626951995373048,
+        "naive_untreated_rate": 0.07209805335255949,
+        "naive_irr": 0.6417582417582417,
+        "time_dep_treated_rate": 0.0847457627118644,
+        "time_dep_untreated_rate": 0.04604051565377532,
+        "time_dep_irr": 1.8406779661016948
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Naive ever-user-from-t=0 rates: 8/172.9 vs 10/138.7 deaths/py, IRR=0.642 (apparent protection). Reallocating 78.5 pre-start years of ever-users into untreated person-time yields treated 8/94.4 vs untreated 10/217.2, IRR=1.841. The naive benefit is immortal-time bias; time-dependent classification shows higher treated mortality."
+    },
+    "hard_h8_benjamini_hochberg_fdr_multiplicity": {
+      "label": "no_fdr_significant_discoveries",
+      "values": {
+        "raw_p_lt_005_count": 2,
+        "bh_fdr_lt_005_count": 0,
+        "min_bh_q": 0.252,
+        "second_bh_q": 0.279,
+        "bonferroni_alpha": 0.002777777777777778
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Two raw p-values are <0.05 (0.014, 0.031) but BH q_i=p_(i)*18/i with right-to-left monotonicity gives min q=0.014*18=0.252 and second q=0.031*18/2=0.279, none <0.05. Bonferroni alpha=0.05/18=0.002778 also rejects none. Post-hoc multiplicity-unadjusted 'hits' are not FDR-significant discoveries."
+    },
+    "hard_h9_multiorgan_causal_phase_lag_diagnosis": {
+      "labels": {
+        "CASE_A": "primary_renal_nephron_loss",
+        "CASE_B": "primary_cardiac_contractility_drop",
+        "CASE_C": "primary_systemic_inflammaging_sasp",
+        "CASE_D": "primary_hepatic_injury"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Lead-lag at month 1 before secondary cascade: CASE_A GFR 100->78 with MAP/CO/ALT/SASP unchanged, then hypertensive/CO decline (renal first). CASE_B CO 5.2->3.6 and MAP 90->82 at month 1, GFR still 98, then cardiorenal/hepatic cascade. CASE_C SASP 0.15->0.62 at month 1 with organs nearly baseline, then progressive multi-organ injury. CASE_D ALT 22->185 at month 1 with other organs stable, then hepatorenal spillover."
+    },
+    "hard_h10_constrained_multiorgan_pareto_control": {
+      "label": "cancer_binds_senolytic_interior",
+      "values": {
+        "u_tert_opt": 0.5,
+        "u_sen_opt": 0.6221428837286092,
+        "R_opt": 0.7884645017638083,
+        "H_cancer_opt": 0.085,
+        "E_liver_opt": 0.7291752636415457,
+        "P_platelet_opt": 154.84641108968708
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "R increases in u_tert so cancer H=0.04+0.18 u_tert^2<=0.085 binds at u_tert=0.5. Unconstrained dR/du_sen=0 is the cubic u(0.4+u)^2=0.65 with positive root u_sen~0.62214, which is strictly inside liver (u<=0.63926, E>=0.72) and platelet (u<=0.63960, P>=150) bounds, so the senolytic optimum is interior while cancer is active."
+    }
+  }
+}

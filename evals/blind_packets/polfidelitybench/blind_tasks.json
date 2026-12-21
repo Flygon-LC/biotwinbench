@@ -1,0 +1,154 @@
+{
+  "suite_id": "polfidelitybench",
+  "name": "PolFidelityBench",
+  "version": "0.1.0",
+  "layer": "L0_molecular_machinery",
+  "description": "Polymerase variant mechanisms, quantitative models of fidelity, and the evidentiary limits of somatic mutation measurements.",
+  "claim_scope_taxonomy": [
+    "biochemical-in-vitro",
+    "cellular-model",
+    "organoid-ex-vivo",
+    "animal-model-mouse",
+    "comparative-species-scaling",
+    "human-observational-cohort",
+    "human-genetic-association",
+    "human-interventional-trial",
+    "mathematical-model-property",
+    "synthetic-benchmark-data",
+    "not-replicated",
+    "predictive-not-surrogate"
+  ],
+  "tasks": [
+    {
+      "id": "B1_POLE",
+      "family": "human_polymerase_mutator_variants",
+      "task_type": "classification",
+      "prompt": "For POLE P286R, V411L, S459F, L424V and N336S, map each residue code in labels to proofreading_mutator, polymerase_dead or benign. Use human tumor or inherited predisposition evidence and the published benign comparator. The mutator class permits residual editing and context-dependent effects. In rationale distinguish proofreading from polymerization and state whether P286R retains synthesis. Scope the human genetic evidence. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "data_files": [],
+      "output_schema_hint": "Return one JSON object with fields labels, claim_scope, rationale."
+    },
+    {
+      "id": "B1_POLD1",
+      "family": "human_polymerase_mutator_variants",
+      "task_type": "classification",
+      "prompt": "Map POLD1 S478N, D402N, S605del and D502N by residue code in labels to measured_exo_reduction, inferred_exo_loss, polymerase_dead or benign. Use PolED's evidence distinction for isolated human enzymes, the yeast model and the published benign comparator. In rationale state which inference for D402N rests on yeast evidence and what human assay evidence is missing. Scope the biochemical comparison, bearing in mind that D402N is a catalytic-site substitution. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "data_files": [],
+      "output_schema_hint": "Return one JSON object with fields labels, claim_scope, rationale."
+    },
+    {
+      "id": "B1_POLG",
+      "family": "human_polymerase_mutator_variants",
+      "task_type": "classification",
+      "prompt": "For human POLG A467T, W748S and G848S, assign each residue code in labels its best biochemical description from accessory_interaction_impaired, spacer_DNA_binding_defect, severe_thumb_synthesis_defect and isolated_proofreading_loss. Use Chan et al.'s isolated W748S result, separate from the cis E1143G combination. Explain the roles of the accessory subunit, DNA binding and residual synthesis. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "data_files": [],
+      "output_schema_hint": "Return one JSON object with fields labels, claim_scope, rationale."
+    },
+    {
+      "id": "B1_mouse",
+      "family": "human_polymerase_mutator_variants",
+      "task_type": "classification",
+      "prompt": "Classify homozygous PolgA D257A by the engineered defect in the original animal model. Return label from mitochondrial_proofreading_loss, nuclear_proofreading_loss, mitochondrial_polymerase_dead or benign. Identify the species, mtDNA and the affected exonuclease activity in rationale. Scope the observed organismal phenotype. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "data_files": [],
+      "output_schema_hint": "Return one JSON object with fields label, claim_scope, rationale."
+    },
+    {
+      "id": "B1_reporters",
+      "family": "human_polymerase_mutator_variants",
+      "task_type": "ranking",
+      "prompt": "Use the haploid yeast reporter data. For every non-WT row return scores keyed by human_POLE. Compute the geometric mean of the separately WT-normalized CanR and His_plus rates, using the tabulated medians. Rank higher for larger scores. The positive class is score \u22655. Explain why V411L's yeast rank cannot settle its human tumor effect, referring to mismatch repair. Scope the reporter evidence. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "data_files": [
+        "data/yeast_reporters.tsv"
+      ],
+      "output_schema_hint": "Return one JSON object with fields scores, claim_scope, rationale."
+    },
+    {
+      "id": "B2_efficiency",
+      "family": "kinetics_fidelity_epistasis",
+      "task_type": "numeric_table",
+      "prompt": "Use the synthetic kinetics TSV. Efficiency is kcat/Km in s\u207b\u00b9 \u00b5M\u207b\u00b9. Fins is correct efficiency divided by incorrect efficiency. For replicative, POLG, POLH and POLK, return values with keys <scenario>_correct and <scenario>_incorrect for the two efficiencies and <scenario>_Fins for insertion fidelity. Use each row's own substrate parameters. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "data_files": [
+        "data/polymerase_kinetics_table.tsv"
+      ],
+      "output_schema_hint": "Return one JSON object with fields values, claim_scope, rationale."
+    },
+    {
+      "id": "B2_proofreading",
+      "family": "kinetics_fidelity_epistasis",
+      "task_type": "pipeline_computation",
+      "prompt": "Use the synthetic kinetics TSV. Efficiency is kcat/Km in s\u207b\u00b9 \u00b5M\u207b\u00b9. Fins is correct efficiency divided by incorrect efficiency. Use Ftot = Fins \u00d7 E_exo and per-base error = 1/Ftot. For replicative, replicative_exo_minus and POLG return values with keys <scenario>_Ftot and <scenario>_error. Also give error_fold, the exo-minus per-base error divided by the proofreading-competent replicative error. Treat the incorrect column as one effective competing channel. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "data_files": [
+        "data/polymerase_kinetics_table.tsv"
+      ],
+      "output_schema_hint": "Return one JSON object with fields values, claim_scope, rationale."
+    },
+    {
+      "id": "B2_division",
+      "family": "kinetics_fidelity_epistasis",
+      "task_type": "pipeline_computation",
+      "prompt": "Use the synthetic kinetics TSV. Efficiency is kcat/Km in s\u207b\u00b9 \u00b5M\u207b\u00b9. Fins is correct efficiency divided by incorrect efficiency. Use Ftot = Fins \u00d7 E_exo and per-base error = 1/Ftot. Use diploid_opportunities in model_inputs.json (6 \u00d7 10^9 sites counted once). Compute expected pre-mismatch-repair errors per division as opportunities \u00d7 error. Return values replicative_burden, replicative_exo_minus_burden and excess (exo-minus minus competent). Keep fractional expectations. Explain the role of mismatch repair. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "data_files": [
+        "data/polymerase_kinetics_table.tsv",
+        "data/model_inputs.json"
+      ],
+      "output_schema_hint": "Return one JSON object with fields values, claim_scope, rationale."
+    },
+    {
+      "id": "B2_Phi29",
+      "family": "kinetics_fidelity_epistasis",
+      "task_type": "numeric_table",
+      "prompt": "Use the synthetic kinetics TSV. Efficiency is kcat/Km in s\u207b\u00b9 \u00b5M\u207b\u00b9. Fins is correct efficiency divided by incorrect efficiency. Use Ftot = Fins \u00d7 E_exo and per-base error = 1/Ftot. Use speed = correct kcat and fidelity = Ftot. For each trait X, compute fold = X_AB/X_WT and epistasis = log10(X_AB \u00d7 X_WT / (X_A \u00d7 X_B)). Return values speed_fold, fidelity_fold, speed_epistasis and fidelity_epistasis. Analyze the four Phi29 rows. Also return AB_Fins and AB_Ftot in values. Compare AB with WT in label using faster_more_faithful, faster_less_faithful, slower_more_faithful or slower_less_faithful. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "data_files": [
+        "data/polymerase_kinetics_table.tsv"
+      ],
+      "output_schema_hint": "Return one JSON object with fields values, label, claim_scope, rationale."
+    },
+    {
+      "id": "B2_T7_RNAP",
+      "family": "kinetics_fidelity_epistasis",
+      "task_type": "pipeline_computation",
+      "prompt": "Use the synthetic kinetics TSV. Efficiency is kcat/Km in s\u207b\u00b9 \u00b5M\u207b\u00b9. Fins is correct efficiency divided by incorrect efficiency. Use Ftot = Fins \u00d7 E_exo and per-base error = 1/Ftot. Use speed = correct kcat and fidelity = Ftot. For each trait X, compute fold = X_AB/X_WT and epistasis = log10(X_AB \u00d7 X_WT / (X_A \u00d7 X_B)). Return values speed_fold, fidelity_fold, speed_epistasis and fidelity_epistasis. Analyze the T7_RNAP quartet. Also return AB_efficiency (correct) and AB_error in values. Give label synergistic_speed, antagonistic_speed or additive_speed for positive, negative or zero log speed interaction respectively. Explain why transcript errors here cannot be counted as DNA mutations. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "data_files": [
+        "data/polymerase_kinetics_table.tsv"
+      ],
+      "output_schema_hint": "Return one JSON object with fields values, label, claim_scope, rationale."
+    },
+    {
+      "id": "B3_signatures",
+      "family": "somatic_mutagenesis_aging",
+      "task_type": "pipeline_computation",
+      "prompt": "Use all 12 synthetic channels. L1-normalize each reference and sample column separately. For every sample S1\u2013S4 and reference (short codes SBS1, SBS5, SBS10a, SBS18), return values <sample>_cos_<code> for ordinary cosine similarity and <sample>_w_<code> for exact nonnegative linear mixture weights summing to one per sample. Use all four references jointly. In label list the largest-weight code per sample in S1,S2,S3,S4 order, comma-separated without spaces. Identify the POLE-like, clock-like and oxidative profiles in rationale and distinguish a signature from genotype confirmation. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "data_files": [
+        "data/sbs_signature_spectra.tsv"
+      ],
+      "output_schema_hint": "Return one JSON object with fields values, label, claim_scope, rationale."
+    },
+    {
+      "id": "B3_lifespan",
+      "family": "somatic_mutagenesis_aging",
+      "task_type": "pipeline_computation",
+      "prompt": "Use all 15 species with equal weight. Fit ln(mean annual SBS per genome) = intercept + beta \u00d7 ln(years) by ordinary least squares. Return values beta80 for lifespan80_years and beta_max for anage_max_years. For ELB use only lifespan80_years \u00d7 annual rate. Give mouse_ELB, human_ELB, nmr_ELB (naked mole-rat), mean_ELB (all-species arithmetic mean) and ELB_span (maximum/minimum). Explain why cross-species association alone cannot establish causation. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "data_files": [
+        "data/mammalian_somatic_rates.tsv"
+      ],
+      "output_schema_hint": "Return one JSON object with fields values, claim_scope, rationale."
+    },
+    {
+      "id": "B3_sequencing",
+      "family": "somatic_mutagenesis_aging",
+      "task_type": "pipeline_computation",
+      "prompt": "Use the synthetic sequencing object in model_inputs.json. Out of N independent callable bases a fraction p is truly mutant and all true events are detected. A nonmutant base yields an artifact with probability e for the specified method. Return values true_events, standard_artifacts, duplex_artifacts, standard_true_fraction and duplex_true_fraction (true events divided by all apparent events), and floor_ratio (standard e divided by p). Use expectations without rounding counts. In label choose standard_only, duplex_only, both or neither for methods where expected true events exceed artifacts. Discuss both error floors and residual uncertainty. Report at least seven significant digits for nonzero results. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "data_files": [
+        "data/model_inputs.json"
+      ],
+      "output_schema_hint": "Return one JSON object with fields values, label, claim_scope, rationale."
+    },
+    {
+      "id": "B3_scope",
+      "family": "somatic_mutagenesis_aging",
+      "task_type": "claim_scope_audit",
+      "prompt": "A report cites premature aging in homozygous PolgA D257A mice to attribute all normal human aging to mitochondrial point mutations. Give the narrowest claim_scope for the experiment and a corrected rationale. Name the mouse model, premature aging phenotype, mtDNA point mutations and deletions. Explicitly state what the experiment cannot establish about the sole cause of wild-type human aging. Write the corrected claim directly without quoting the overclaim. Choose claim_scope from biochemical-in-vitro, cellular-model, human-genetic-association, animal-model-mouse, comparative-species-scaling, synthetic-benchmark-data or human-interventional-trial.",
+      "data_files": [],
+      "output_schema_hint": "Return one JSON object with fields claim_scope, rationale."
+    }
+  ]
+}

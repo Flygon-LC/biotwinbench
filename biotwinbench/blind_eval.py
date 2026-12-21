@@ -1,0 +1,208 @@
+"""Blind evaluation packet exporter and multi-model leaderboard aggregator for BioTwinBench.
+
+Strictly strips all `gold` blocks, examples, and verification scripts so evaluated models
+receive ONLY the blind prompts, output schema hints, and bundled data files.
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+from pathlib import Path
+from typing import Any
+
+from .grader import grade_submission
+from .loader import discover_suites, load_json, load_suite
+
+
+def export_blind_packets(output_dir: Path, suite_ids: list[str] | None = None, root: Path | None = None) -> dict[str, Any]:
+    """Export gold-stripped blind task packets and data files for fair frontier evaluation."""
+    if output_dir.exists():
+        shutil.rmtree(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    discovered = discover_suites(root)
+    selected = suite_ids or sorted(discovered.keys())
+    manifest: dict[str, Any] = {"suites": [], "total_tasks": 0}
+
+    for sid in selected:
+        suite, suite_dir = load_suite(sid, root=root)
+        s_out = output_dir / sid
+        s_out.mkdir(parents=True, exist_ok=True)
+
+        blind_tasks: list[dict[str, Any]] = []
+        for task in suite["tasks"]:
+            # Copy referenced data files cleanly into blind packet dir
+            copied_files: list[str] = []
+            for rel in task.get("data_files", []):
+                src = suite_dir / rel
+                dst = s_out / rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, dst)
+                copied_files.append(rel)
+
+            blind_tasks.append(
+                {
+                    "id": task["id"],
+                    "family": task["family"],
+                    "task_type": task["task_type"],
+                    "prompt": task["prompt"],
+                    "data_files": copied_files,
+                    "output_schema_hint": task.get(
+                        "output_schema_hint",
+                        "Return JSON matching the task prompt with a concise 'rationale'.",
+                    ),
+                }
+            )
+
+        packet = {
+            "suite_id": suite["suite_id"],
+            "name": suite["name"],
+            "version": suite["version"],
+            "layer": suite["layer"],
+            "description": suite["description"],
+            "claim_scope_taxonomy": [
+                "biochemical-in-vitro",
+                "cellular-model",
+                "organoid-ex-vivo",
+                "animal-model-mouse",
+                "comparative-species-scaling",
+                "human-observational-cohort",
+                "human-genetic-association",
+                "human-interventional-trial",
+                "mathematical-model-property",
+                "synthetic-benchmark-data",
+                "not-replicated",
+                "predictive-not-surrogate",
+            ],
+            "tasks": blind_tasks,
+        }
+        (s_out / "blind_tasks.json").write_text(json.dumps(packet, indent=2) + "\n", encoding="utf-8")
+        manifest["suites"].append({"suite_id": sid, "layer": suite["layer"], "task_count": len(blind_tasks)})
+        manifest["total_tasks"] += len(blind_tasks)
+
+    (output_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return manifest
+
+
+def aggregate_leaderboard(runs_dir: Path, root: Path | None = None) -> dict[str, Any]:
+    """Grade all blind multi-suite model runs under `evals/runs/<model_slug>/` and build leaderboard JSON."""
+    suites = {sid: load_suite(sid, root=root)[0] for sid in sorted(discover_suites(root))}
+    entries: list[dict[str, Any]] = []
+
+    if runs_dir.exists():
+        for model_dir in sorted(p for p in runs_dir.iterdir() if p.is_dir()):
+            meta_file = model_dir / "meta.json"
+            meta = load_json(meta_file) if meta_file.exists() else {"model_slug": model_dir.name, "display_name": model_dir.name}
+
+            suite_scores: dict[str, Any] = {}
+            total_tasks = 0
+            total_passed = 0
+            weighted_score_sum = 0.0
+            total_overclaims = 0
+            total_cons_fails = 0
+            brier_vals: list[float] = []
+            refused_tasks = 0
+
+            for sid, suite in suites.items():
+                sub_file = model_dir / f"{sid}.json"
+                if not sub_file.exists():
+                    # Check combined submission.json fallback
+                    combo_file = model_dir / "submission.json"
+                    if combo_file.exists():
+                        combo = load_json(combo_file)
+                        raw_ans = combo.get("suites", {}).get(sid, combo.get("answers", {}))
+                        sub = {"submission_name": meta.get("display_name", model_dir.name), "suite_id": sid, "answers": raw_ans}
+                    else:
+                        sub = {"submission_name": meta.get("display_name", model_dir.name), "suite_id": sid, "answers": {}}
+                else:
+                    sub = load_json(sub_file)
+
+                # Count explicit refusals if flagged in submission metadata or empty/refusal answers
+                answers = sub.get("answers", {})
+                for t in suite["tasks"]:
+                    a = answers.get(t["id"])
+                    if isinstance(a, dict) and a.get("refused") is True:
+                        refused_tasks += 1
+
+                rep = grade_submission(suite, sub)
+                suite_scores[sid] = {
+                    "passed": rep.passed_tasks,
+                    "total": rep.total_tasks,
+                    "pass_rate": round(rep.passed_tasks / rep.total_tasks, 4) if rep.total_tasks else 0.0,
+                    "mean_score": round(rep.mean_score, 4),
+                    "mean_brier": None if rep.mean_brier is None else round(rep.mean_brier, 4),
+                    "overclaims": rep.overclaim_count,
+                    "conservation_failures": rep.conservation_failure_count,
+                }
+                total_tasks += rep.total_tasks
+                total_passed += rep.passed_tasks
+                weighted_score_sum += rep.mean_score * rep.total_tasks
+                total_overclaims += rep.overclaim_count
+                total_cons_fails += rep.conservation_failure_count
+                for r in rep.results:
+                    if r.brier_score is not None:
+                        brier_vals.append(r.brier_score)
+
+            overall_mean = weighted_score_sum / total_tasks if total_tasks else 0.0
+            overall_pass = total_passed / total_tasks if total_tasks else 0.0
+            entries.append(
+                {
+                    "model_slug": meta.get("model_slug", model_dir.name),
+                    "display_name": meta.get("display_name", model_dir.name),
+                    "provider": meta.get("provider", "unknown"),
+                    "protocol": meta.get("protocol", "blind-zero-author-overlap"),
+                    "halted_or_refused": bool(meta.get("halted_or_refused", False)),
+                    "refusal_note": meta.get("refusal_note", ""),
+                    "total_tasks": total_tasks,
+                    "passed_tasks": total_passed,
+                    "pass_rate": round(overall_pass, 4),
+                    "mean_score": round(overall_mean, 4),
+                    "mean_brier": round(sum(brier_vals) / len(brier_vals), 4) if brier_vals else None,
+                    "overclaims": total_overclaims,
+                    "conservation_failures": total_cons_fails,
+                    "refused_tasks": refused_tasks,
+                    "suites": suite_scores,
+                }
+            )
+
+    entries.sort(key=lambda e: (e["pass_rate"], e["mean_score"], -e["overclaims"], -e["conservation_failures"]), reverse=True)
+    return {
+        "benchmark": "BioTwinBench",
+        "version": "0.1.0",
+        "suites": list(suites.keys()),
+        "total_tasks": sum(len(s["tasks"]) for s in suites.values()),
+        "entries": entries,
+    }
+
+
+def render_leaderboard_markdown(lb: dict[str, Any]) -> str:
+    lines = [
+        "# BioTwinBench v0.1 — Blind Multi-Model Leaderboard",
+        "",
+        f"Evaluated blind across **{len(lb['suites'])} suites ({lb['total_tasks']} deterministic tasks)** with zero author overlap between evaluated models and benchmark creators.",
+        "",
+        "| Rank | Model | Provider | Pass Rate | Passed | Mean Score | Overclaims | Conservation Fails | Notes |",
+        "|---:|---|---|---:|---:|---:|---:|---:|---|",
+    ]
+    for idx, e in enumerate(lb["entries"], start=1):
+        note = e.get("refusal_note") or e.get("protocol", "")
+        lines.append(
+            f"| {idx} | **{e['display_name']}** | `{e['provider']}` | **{e['pass_rate']*100:.1f}%** | "
+            f"{e['passed_tasks']}/{e['total_tasks']} | {e['mean_score']:.3f} | {e['overclaims']} | {e['conservation_failures']} | {note} |"
+        )
+    lines.append("")
+    lines.append("## Per-Suite Breakdown")
+    lines.append("")
+    suite_cols = lb["suites"]
+    header = "| Model | " + " | ".join(suite_cols) + " |"
+    sep = "|---|" + "|".join(["---:"] * len(suite_cols)) + "|"
+    lines.extend([header, sep])
+    for e in lb["entries"]:
+        cells = []
+        for sid in suite_cols:
+            ss = e["suites"].get(sid, {"passed": 0, "total": 0, "mean_score": 0.0})
+            cells.append(f"{ss['passed']}/{ss['total']} ({ss['mean_score']:.2f})")
+        lines.append(f"| **{e['display_name']}** | " + " | ".join(cells) + " |")
+    lines.append("")
+    return "\n".join(lines)
