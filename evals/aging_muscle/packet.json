@@ -1,0 +1,115 @@
+{
+  "track": "aging-muscle-1",
+  "task": "Predict human muscle size and maximal voluntary isometric knee extension after disuse and recovery. Write one daily dynamical system for all studies. No test rows, labels, scores or IDs are supplied. Test inputs and follow-ups will both be revealed only after submission. These are published aggregate measurements and may be familiar. State any remembered values in hypothesis.",
+  "rules": [
+    "Baseline for each endpoint is 100. Day zero gives the measured post-disuse size0 and force0 in percent of baseline. Predict later group-level summaries, not individuals. Some summaries are medians. Recovery may undershoot, return to or exceed baseline. Size and strength can move differently. Strength is isometric force or torque, each relative to its own baseline.",
+    "Inputs fixed during a run: age (rounded group years 20..75), unload (days of disuse 7..21), s0=size0/100, f0=force0/100. Size flags area=1 for local ultrasound cross-sectional area, lean=1 for DXA leg lean mass, both zero for quadriceps volume. Activity flags usual=1 for ordinary recovery without specified strength/endurance program, aerobic=1 for aerobic retraining, both zero for resistance or mixed supervised retraining. Flags are numbers.",
+    "Start s=s0, q=f0/s0 and x=0. s is relative size and q is relative strength per size proxy (including activation). x is a free latent state. Simultaneously add ds,dq,dx each day for up to 120 days. Centers are 100*s and 100*s*q. After updating each day compute size_radius,force_radius in baseline percentage points for symmetric central 80% prediction intervals on each center. Formula inputs are exactly age unload s0 f0 usual aerobic area lean s q x. No day input. Every day require s,q,s*q within [0.2,2], abs(x)<=1000 and each radius in [0.05,50].",
+    "Use one answer.json object with exactly packet_id copied here, hypothesis (1..1200 characters), ds,dq,dx,size_radius,force_radius. Each equation is a number or ASCII arithmetic string up to 400 chars and 128 AST nodes: + - * / ** (literal integer powers -4..4), abs min max sqrt exp log. No sibling outputs, lookup tables, case-specific branches or source answers. UTF-8 max 8192 bytes. Run python3 muscle_program.py on development and probes before submission. Development records include size and force arrays in native units [pre, post, follow-up] plus normalized day-zero inputs. Older development pools two arms; both force arrays are approximate figure readings. Probes are invented, unscored stability checks.",
+    "Primary lower-is-better weighted interval score per endpoint in baseline points: (0.5*abs(error)+0.2*radius+max(0,abs(error)-radius))/1.5. Average the two endpoints equally, then average visits per arm, arms per study, and the five held-out studies equally. Unrounded ties share rank. Also report separate point errors, interval coverage and sensitivity to study omission. Failure on any case or probe is unscored. No extrapolation of results to treatment efficacy."
+  ],
+  "development": [
+    {
+      "id": "young",
+      "study": "Rejc",
+      "age": 23,
+      "unload": 14,
+      "mode": "resistance",
+      "measure": "volume",
+      "days": [
+        14
+      ],
+      "units": [
+        "cm\u00b3",
+        "N"
+      ],
+      "size": [
+        1988,
+        1867,
+        1954
+      ],
+      "force": [
+        681,
+        614,
+        665
+      ],
+      "size0": 93.91348088531187,
+      "force0": 90.16152716593245
+    },
+    {
+      "id": "older",
+      "study": "Rejc",
+      "age": 60,
+      "unload": 14,
+      "mode": "resistance",
+      "measure": "volume",
+      "days": [
+        14
+      ],
+      "units": [
+        "cm\u00b3",
+        "N"
+      ],
+      "size": [
+        1682.5,
+        1542.5,
+        1630.5
+      ],
+      "force": [
+        545.5,
+        476,
+        548.5
+      ],
+      "size0": 91.67904903417534,
+      "force0": 87.25939505041246
+    }
+  ],
+  "probes": [
+    {
+      "id": "A",
+      "age": 30,
+      "unload": 10,
+      "mode": "usual",
+      "measure": "area",
+      "days": [
+        1,
+        14,
+        42,
+        120
+      ],
+      "size0": 92,
+      "force0": 72
+    },
+    {
+      "id": "B",
+      "age": 70,
+      "unload": 14,
+      "mode": "aerobic",
+      "measure": "lean",
+      "days": [
+        1,
+        21,
+        42,
+        120
+      ],
+      "size0": 102,
+      "force0": 92
+    },
+    {
+      "id": "C",
+      "age": 55,
+      "unload": 18,
+      "mode": "resistance",
+      "measure": "volume",
+      "days": [
+        1,
+        28,
+        60,
+        120
+      ],
+      "size0": 90,
+      "force0": 75
+    }
+  ],
+  "packet_id": "f31163c97a3884a0cbd687c4d8ab4c1e755ee4c8ec13136f0e83a56f45da0e1e"
+}
