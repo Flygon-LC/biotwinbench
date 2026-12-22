@@ -1,3 +1,45 @@
+# BioTwinBench 0.12.8 audit
+
+## What the simulator can distinguish
+
+[Cellular aging](spec/aging.md) now separates senescent site removal from tissue renewal in ten coupled systems. In the [paired comparison](evals/aging.json), the two faster-clearance runs reach similar persistent fractions at 80. The run with limited renewal has fewer functional sites and more vacancies. Each comparison uses the same developmental draw. The clearance multiplier has no treatment costs. This is a result of synthetic rate equations.
+
+The age-only control reproduces every eligible human marker direction. The [measurement notes](spec/aging_evidence.md) retain skipped contrasts, conflicting observations and mismatches in early adult grip strength and filtration. No marker result counts toward an audit pass.
+
+## Software checks
+
+All seven audit checks pass. The largest absolute tissue change when doubling time resolution is below 0.000001 for a renal injury at 80. A separate 40-run stress test reached age 115 on both developmental arms at six steps per year. It covered all twelve scenarios and sixteen complete local injuries at the extremes of the multiplier range. Maximum site-balance error was below 4 × 10⁻¹⁵. All eight older body protocols kept identical output digests.
+
+Fable checked conservation and identified reduced convergence order near piecewise thresholds. Grok tested injuries in all ten systems and found weak remote effects and thresholded outputs. Carbon checked the clearance and renewal comparison on both arms for ten seeds, plus the age-only control. Abliterated reproduced the recovery arithmetic and the normalized organ profiles. Neon found that combined scenarios could open on the wrong run and that settings after the final age could silently do nothing. The corrections include explicit event checks, a selectable reference, a matched injury-only reference for combined runs, and numerical checks for organ outputs. These software checks offer no independent evidence of human efficacy.
+
+The initial Opus review found that temporary injury could slow the underlying loss of organ structure. With the original equations, some injured organs eventually overtook their uninjured peers. The correction uses the stored reserve for proportional loss and effective function for the signals that set the loss rate. A new regression test compares each of ten injured organs to its uninjured peer at every birthday from 50 to 100. The published audit was regenerated after the correction.
+
+All 28 aging tests passed on Python 3.11, 3.12, 3.13 and 3.14. The Python 3.14 suite covered 383 tests with four optional skips. The installed Python 3.11 wheel reproduced the complete audit byte for byte. The packaged explorer was exercised offline in Chromium at widths of 320, 390 and 1,190 pixels.
+
+## Sensitivity to the developmental draw
+
+After the correction we repeated the four clearance and renewal scenarios through age 80 for seeds 0–8 and 42, each on both developmental arms. At the faster clearance setting, limiting renewal lowered the functional share by 3.12 to 4.00 percentage points across these 20 paired comparisons. The persistent share changed by less than 0.003 percentage points. This range describes sensitivity to starting conditions within one set of equations. It provides no uncertainty estimate for humans.
+
+```python
+from statistics import fmean
+from biotwinbench.simulators.aging import simulate
+
+for seed in [*range(9), 42]:
+    for arm in ("original", "reciprocal"):
+        pair = [
+            simulate(name, seed=seed, arm=arm, end_age=80)["trajectory"]
+            for name in ("faster_clearance", "faster_clearance_limited_renewal")
+        ]
+        assert pair[0][:30] == pair[1][:30]
+        for field in ("functional", "persistent"):
+            usual, limited = [
+                fmean(t[field] for t in run[-1]["tissues"].values()) for run in pair
+            ]
+            print(seed, arm, field, 100 * (limited - usual))
+```
+
+---
+
 # BioTwinBench 0.12.7 audit
 
 ## Forecast comparisons

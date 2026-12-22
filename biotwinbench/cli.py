@@ -271,6 +271,74 @@ def cmd_leaderboard(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_aging(args):
+    from .simulators import aging
+
+    options = {
+        "seed": args.seed,
+        "arm": args.arm,
+        "end_age": args.end_age,
+        "steps_per_year": args.steps_per_year,
+        "change_age": args.change_age,
+    }
+    if (args.injury_age is not None or args.injury_fraction is not None) and not (
+        args.injury_organ or args.scenario == "local_injury"
+    ):
+        raise ValueError(
+            "Choose --injury-organ or --scenario local_injury to set injury parameters"
+        )
+    event = {
+        "injury_organ": args.injury_organ,
+        "injury_age": 50 if args.injury_age is None else args.injury_age,
+        "injury_fraction": 0.15
+        if args.injury_fraction is None
+        else args.injury_fraction,
+    }
+    if args.html:
+        from .simulators.aging_view import render
+
+        runs = {"baseline": aging.simulate(**options)}
+        selected = (
+            [args.scenario]
+            if args.scenario
+            else [
+                name
+                for name, settings in aging.SCENARIOS.items()
+                if args.change_age <= args.end_age
+                or settings == aging.SCENARIOS["baseline"]
+            ]
+        )
+        if (
+            not args.scenario
+            and not args.injury_organ
+            and event["injury_age"] > args.end_age
+        ):
+            selected.remove("local_injury")
+        if args.injury_organ or "local_injury" in selected:
+            runs["local_injury"] = aging.simulate("local_injury", **options, **event)
+        for name in selected:
+            if name != "baseline" and name not in runs:
+                runs[name] = aging.simulate(name, **options, **event)
+        initial = args.scenario
+        if initial == "baseline" and args.injury_organ:
+            initial = "local_injury"
+        page = render(runs, selected=initial)
+        args.html.parent.mkdir(parents=True, exist_ok=True)
+        args.html.write_text(page, encoding="utf-8")
+        print(
+            json.dumps(
+                {"html": str(args.html), "scenarios": list(runs), "scope": aging.SCOPE}
+            )
+        )
+        return 0
+
+    result = aging.simulate(args.scenario or "baseline", **options, **event)
+    if not args.full:
+        result = aging.summary(result)
+    print(json.dumps(result, indent=2, allow_nan=False))
+    return 0
+
+
 def cmd_life_course(args):
     from .simulators import virtual_human
 
@@ -314,6 +382,12 @@ def cmd_inquiry(args):
 
 
 def cmd_audit(args: argparse.Namespace) -> int:
+    if getattr(args, "aging", False):
+        from .simulators.aging_audit import audit
+
+        report = audit()
+        print(json.dumps(report, indent=2, allow_nan=False))
+        return int(bool(report["failures"]))
     if getattr(args, "population", False):
         from .simulators.population import audit
 
@@ -360,6 +434,13 @@ def cmd_audit(args: argparse.Namespace) -> int:
 
 
 def cmd_simulate(args: argparse.Namespace) -> int:
+    if args.engine == "aging":
+        from .simulators import aging
+
+        out = ({"engine": "aging", "protocols": list(aging.SCENARIOS)} if args.list_protocols
+               else aging.simulate(args.protocol or "baseline", seed=args.seed))
+        print(json.dumps(out, indent=2, allow_nan=False))
+        return 0
     if args.engine == "lifecourse":
         from .simulators.human_body_engine import list_builtin_protocols
         from .simulators.lifecourse import simulate
@@ -543,6 +624,7 @@ def main(argv: list[str] | None = None) -> int:
     audit_mode = p_aud.add_mutually_exclusive_group()
     audit_mode.add_argument("--challenge", action="store_true", help="Run all procedural controls on 50 seeds")
     audit_mode.add_argument("--biophysics", action="store_true", help="Run the 50-seed biophysics-3 calibration audit")
+    audit_mode.add_argument("--aging", action="store_true", help="Check tissue dynamics, recovery and marker comparisons")
     audit_mode.add_argument("--life-course", action="store_true", help="Compare paired trajectories to population tables")
     audit_mode.add_argument("--inquiry", action="store_true", help="Test all inquiry tracks with 50 episode seeds")
     audit_mode.add_argument("--population", action="store_true", help="Backtest population survival for 2020–2024 and compare 2018–2019 separately")
@@ -561,6 +643,23 @@ def main(argv: list[str] | None = None) -> int:
     p_inq.add_argument("--reference", action="store_true", help="Run the public-input reference and print its grade")
     p_inq.set_defaults(func=cmd_inquiry)
 
+    from .simulators.aging import PROFILES, SCENARIOS
+
+    p_age = sub.add_parser("aging", help="Simulate cellular senescence and whole-body aging")
+    p_age.add_argument("--scenario", choices=SCENARIOS, help="Default baseline in JSON, all scenarios in HTML")
+    p_age.add_argument("--seed", type=int, default=42, help="Developmental seed, default 42")
+    p_age.add_argument("--arm", choices=("original", "reciprocal"), default="original", help="Developmental arm, default original")
+    p_age.add_argument("--end-age", type=int, default=100, help="Final age 20 to 115 inclusive, default 100")
+    p_age.add_argument("--steps-per-year", type=int, choices=(6, 12, 24, 48), default=12, help="Integration steps, default 12")
+    p_age.add_argument("--change-age", type=int, default=50, help="Age when mechanism changes take effect, default 50")
+    p_age.add_argument("--injury-organ", choices=PROFILES, help="Add a single local injury to the selected scenario")
+    p_age.add_argument("--injury-age", type=int, help="Injury age, default 50")
+    p_age.add_argument("--injury-fraction", type=float, help="Fraction of functioning sites affected, default 0.15")
+    output = p_age.add_mutually_exclusive_group()
+    output.add_argument("--full", action="store_true", help="Include annual states and fluxes")
+    output.add_argument("--html", type=Path, help="Write an offline comparison with an uninjured baseline")
+    p_age.set_defaults(func=cmd_aging)
+
     p_life = sub.add_parser("life-course", help="Synthetic paired trajectories from activation through aging")
     p_life.add_argument("--seed", type=int, default=42)
     p_life.add_argument("--protocol", default="wildtype_human_aging", help="Built-in adult protocol")
@@ -572,8 +671,8 @@ def main(argv: list[str] | None = None) -> int:
     view.add_argument("--cohort", type=int, metavar="N", help="Summarize N paired draws, 1 to 256")
     p_life.set_defaults(func=cmd_life_course)
 
-    p_sim = sub.add_parser("simulate", help="Run full-lifecycle telomere, polymerase, DDR, proteostasis, organelle/niche/ECM, coupled, development, lifecourse, or 10-organ human-body protocols")
-    p_sim.add_argument("--engine", choices=["telomere", "polymerase", "ddr", "proteostasis", "organelle_niche_ecm", "coupled", "human_body", "development", "lifecourse"], required=True, help="Biophysical simulation engine")
+    p_sim = sub.add_parser("simulate", help="Run full-lifecycle telomere, polymerase, DDR, proteostasis, organelle/niche/ECM, coupled, development, lifecourse, aging or 10-organ human-body protocols")
+    p_sim.add_argument("--engine", choices=["telomere", "polymerase", "ddr", "proteostasis", "organelle_niche_ecm", "coupled", "human_body", "development", "lifecourse", "aging"], required=True, help="Biophysical simulation engine")
     p_sim.add_argument("--list-protocols", action="store_true", help="List built-in classic & novel-theory protocols")
     p_sim.add_argument("--protocol", help="Protocol name to run")
     p_sim.add_argument("--seed", type=int, default=42, help="Deterministic RNG seed")

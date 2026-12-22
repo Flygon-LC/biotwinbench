@@ -1,0 +1,813 @@
+{
+  "scope": "Synthetic tissue-site balances and organ proxies. No individual, clinical or treatment inference.",
+  "design": "Seed 42, original arm. Equal tissue weights. Mechanism changes at 50 except for the paired recovery controls at 80.",
+  "numerics": {
+    "peak_site_balance_error": 3.552713678800501e-15,
+    "max_annual_tissue_change_12_vs_24_steps": 2.0615915172217392e-07,
+    "max_scaled_organ_change_12_vs_24_steps": 3.062513690560431e-08
+  },
+  "checks": {
+    "no_pre_event_difference": true,
+    "conserved_sites": true,
+    "refinement_within_1e_minus_5": true,
+    "clearance_affects_persistence": true,
+    "regeneration_affects_vacancies": true,
+    "transient_support_affects_recovery": true,
+    "circulation_affects_remote_signal": true
+  },
+  "failures": [],
+  "mean_at_age_80": {
+    "baseline": {
+      "functional": 0.919299204466944,
+      "persistent": 0.011447289291003335,
+      "vacant": 0.022990782393132986,
+      "stem_reserve": 0.661057565577331,
+      "capacity": 0.8963340794790223,
+      "reserve": 0.5497363216390683,
+      "inflammation": 0.1291741937158427
+    },
+    "faster_clearance": {
+      "functional": 0.9294690177381041,
+      "persistent": 0.005661041839372925,
+      "vacant": 0.022093612449116833,
+      "stem_reserve": 0.6667486545641291,
+      "capacity": 0.9060171857299979,
+      "reserve": 0.5589948815541088,
+      "inflammation": 0.06899695749201708
+    },
+    "faster_clearance_limited_renewal": {
+      "functional": 0.8964281212581051,
+      "persistent": 0.005686360974697246,
+      "vacant": 0.05566766315283056,
+      "stem_reserve": 0.6350290303174948,
+      "capacity": 0.8735612489521447,
+      "reserve": 0.5460682456987384,
+      "inflammation": 0.07544804180641397
+    },
+    "impaired_clearance": {
+      "functional": 0.8883206773462208,
+      "persistent": 0.03191967891605603,
+      "vacant": 0.025167956737519086,
+      "stem_reserve": 0.6458475633740315,
+      "capacity": 0.8672242928558628,
+      "reserve": 0.5235334193777402,
+      "inflammation": 0.292292146654276
+    },
+    "impaired_repair": {
+      "functional": 0.8448528999069655,
+      "persistent": 0.025887573990287148,
+      "vacant": 0.0461861961876331,
+      "stem_reserve": 0.6302444606977435,
+      "capacity": 0.8351645769618894,
+      "reserve": 0.5166572975083337,
+      "inflammation": 0.24163484078187145
+    },
+    "impaired_regeneration": {
+      "functional": 0.8855697494669428,
+      "persistent": 0.01147211835347663,
+      "vacant": 0.05736022143900764,
+      "stem_reserve": 0.6292853624461734,
+      "capacity": 0.8632371218157375,
+      "reserve": 0.5364835886595434,
+      "inflammation": 0.13642325595498828
+    },
+    "impaired_autophagy": {
+      "functional": 0.9175608927507548,
+      "persistent": 0.011835132557712352,
+      "vacant": 0.023562341691609427,
+      "stem_reserve": 0.6601550973436116,
+      "capacity": 0.8922589367316268,
+      "reserve": 0.5479421725022492,
+      "inflammation": 0.13277982958544096
+    },
+    "reduced_secretory_signaling": {
+      "functional": 0.9255007415349329,
+      "persistent": 0.010144361582699997,
+      "vacant": 0.021020061183013077,
+      "stem_reserve": 0.6692186811701161,
+      "capacity": 0.9033141511638453,
+      "reserve": 0.558647648938433,
+      "inflammation": 0.0626464972030038
+    },
+    "no_bystander": {
+      "functional": 0.9260324474424706,
+      "persistent": 0.01056882202144365,
+      "vacant": 0.021207748452417307,
+      "stem_reserve": 0.6626679447188513,
+      "capacity": 0.9005922845877237,
+      "reserve": 0.5518459368487412,
+      "inflammation": 0.12218278268457812
+    },
+    "no_circulating_sasp": {
+      "functional": 0.9253007856422725,
+      "persistent": 0.010209980984844106,
+      "vacant": 0.021138654150183834,
+      "stem_reserve": 0.6681172264594991,
+      "capacity": 0.9030144957086945,
+      "reserve": 0.5619018110897314,
+      "inflammation": 0.02805851721640746
+    },
+    "no_transient_support": {
+      "functional": 0.9186490816217457,
+      "persistent": 0.011446847905920137,
+      "vacant": 0.02365562607557835,
+      "stem_reserve": 0.6611384095774857,
+      "capacity": 0.8957042330889333,
+      "reserve": 0.5494983181508479,
+      "inflammation": 0.12928136521472985
+    }
+  },
+  "faster_minus_default_clearance_at_age_80": {
+    "default_renewal": {
+      "functional": 0.010169813271160066,
+      "persistent": -0.005786247451630411,
+      "vacant": -0.0008971699440161532,
+      "stem_reserve": 0.005691088986798154,
+      "capacity": 0.00968310625097557,
+      "reserve": 0.009258559915040543,
+      "inflammation": -0.060177236223825634
+    },
+    "limited_renewal": {
+      "functional": 0.010858371791162336,
+      "persistent": -0.005785757378779384,
+      "vacant": -0.0016925582861770788,
+      "stem_reserve": 0.005743667871321412,
+      "capacity": 0.01032412713640718,
+      "reserve": 0.009584657039194977,
+      "inflammation": -0.060975214148574305
+    }
+  },
+  "renal_injury": {
+    "design": "Transfer 15% of functional sites once. Compare with a same-age, same-settings uninjured peer.",
+    "by_event_age": {
+      "30": {
+        "initial_functional_loss": 0.14686496255859682,
+        "fraction_of_gap_closed_after_one_year": 0.5081091602242062,
+        "fraction_of_gap_closed_after_five_years": 0.9414129358188489,
+        "excess_persistent_after_five_years": 0.0006244232593571357,
+        "excess_lung_signal_after_one_year": 2.701383122981349e-05
+      },
+      "80": {
+        "initial_functional_loss": 0.1379292623330759,
+        "fraction_of_gap_closed_after_one_year": 0.42094964015364134,
+        "fraction_of_gap_closed_after_five_years": 0.8568446302114279,
+        "excess_persistent_after_five_years": 0.0032771802981532653,
+        "excess_lung_signal_after_one_year": 5.734527809461709e-05
+      },
+      "80_no_circulating_sasp": {
+        "initial_functional_loss": 0.1379292623330759,
+        "fraction_of_gap_closed_after_one_year": 0.4208508887087091,
+        "fraction_of_gap_closed_after_five_years": 0.8574866079342345,
+        "excess_persistent_after_five_years": 0.00318146994164235,
+        "excess_lung_signal_after_one_year": 6.476968891416801e-06
+      },
+      "80_no_transient_support": {
+        "initial_functional_loss": 0.1379292623330759,
+        "fraction_of_gap_closed_after_one_year": 0.4169552286995155,
+        "fraction_of_gap_closed_after_five_years": 0.847944307225986,
+        "excess_persistent_after_five_years": 0.003274026169429114,
+        "excess_lung_signal_after_one_year": 5.7360851545368297e-05
+      }
+    }
+  },
+  "markers": {
+    "scope": "Qualitative plausibility only. No calibration, optimization or validation.",
+    "source": {
+      "citation": "Idda et al. (2020), Tables 1\u20132 and Figures 1\u20139",
+      "url": "https://doi.org/10.18632/aging.102903",
+      "measurement": "Cross-sectional percentage of cells staining positive per marker.",
+      "cores_per_tissue_per_age_group": 5,
+      "contrast": "Old versus middle-aged donors within each tissue."
+    },
+    "model": "Direction of persistent + transient site fractions across the two age bands.",
+    "limitations": [
+      "Neither stain identifies a latent state, its duration or secretory activity.",
+      "Tissue samples and model systems differ in cell composition and denominators.",
+      "Small cross-sectional samples cannot establish longitudinal change.",
+      "Missing annotations and nondetection do not establish equality.",
+      "The two skin results reuse one model trajectory.",
+      "All eligible markers rise. A generic increasing curve could show the same pattern."
+    ],
+    "additional_context": [
+      {
+        "citation": "Zhang et al. (2022), Figure 7b\u2013c",
+        "url": "https://doi.org/10.1038/s43587-022-00250-8",
+        "finding": "A separate human skeletal muscle study detected more p16-positive nuclei in older adults despite nondetection in Idda Figure 9A."
+      },
+      {
+        "citation": "Park et al. (2024), Figures 1 and 3 and Supplementary Figure 1",
+        "url": "https://doi.org/10.1038/s12276-024-01354-4",
+        "finding": "Overall tissue p16 staining showed no significant age difference. In colon, CDKN2A transcript differences varied by cell type."
+      }
+    ],
+    "comparisons": [
+      {
+        "panel": "1A",
+        "tissue": "Exocrine pancreas",
+        "marker": "p16",
+        "organ_id": null,
+        "middle_ages": [
+          42,
+          50
+        ],
+        "old_ages": [
+          69,
+          76
+        ],
+        "middle_fold_vs_young": 1.52,
+        "old_fold_vs_young": 2.41,
+        "old_vs_middle_p_less_than": null,
+        "observed_direction": null,
+        "model_direction": null,
+        "status": "not_compared",
+        "reason": "no_pairwise_annotation"
+      },
+      {
+        "panel": "1B",
+        "tissue": "Exocrine pancreas",
+        "marker": "p21",
+        "organ_id": null,
+        "middle_ages": [
+          42,
+          50
+        ],
+        "old_ages": [
+          69,
+          76
+        ],
+        "middle_fold_vs_young": 1.45,
+        "old_fold_vs_young": 7.12,
+        "old_vs_middle_p_less_than": 0.01,
+        "observed_direction": "higher",
+        "model_direction": null,
+        "status": "not_compared",
+        "reason": "unmapped_tissue"
+      },
+      {
+        "panel": "1C",
+        "tissue": "Endocrine pancreas",
+        "marker": "p16",
+        "organ_id": null,
+        "middle_ages": [
+          42,
+          50
+        ],
+        "old_ages": [
+          69,
+          76
+        ],
+        "middle_fold_vs_young": 2.03,
+        "old_fold_vs_young": 1.96,
+        "old_vs_middle_p_less_than": null,
+        "observed_direction": null,
+        "model_direction": null,
+        "status": "not_compared",
+        "reason": "no_pairwise_annotation"
+      },
+      {
+        "panel": "1D",
+        "tissue": "Endocrine pancreas",
+        "marker": "p21",
+        "organ_id": null,
+        "middle_ages": [
+          42,
+          50
+        ],
+        "old_ages": [
+          69,
+          76
+        ],
+        "middle_fold_vs_young": 1.73,
+        "old_fold_vs_young": 0.96,
+        "old_vs_middle_p_less_than": null,
+        "observed_direction": null,
+        "model_direction": null,
+        "status": "not_compared",
+        "reason": "no_pairwise_annotation"
+      },
+      {
+        "panel": "2A",
+        "tissue": "Epidermis",
+        "marker": "p16",
+        "organ_id": "integumentary_sensory",
+        "middle_ages": [
+          41,
+          46
+        ],
+        "old_ages": [
+          70,
+          90
+        ],
+        "middle_fold_vs_young": 0.73,
+        "old_fold_vs_young": 21.41,
+        "old_vs_middle_p_less_than": 0.05,
+        "observed_direction": "higher",
+        "model_direction": "higher",
+        "status": "same_direction",
+        "reason": null
+      },
+      {
+        "panel": "2B",
+        "tissue": "Epidermis",
+        "marker": "p21",
+        "organ_id": "integumentary_sensory",
+        "middle_ages": [
+          41,
+          46
+        ],
+        "old_ages": [
+          70,
+          90
+        ],
+        "middle_fold_vs_young": 3.41,
+        "old_fold_vs_young": 4.8,
+        "old_vs_middle_p_less_than": null,
+        "observed_direction": null,
+        "model_direction": null,
+        "status": "not_compared",
+        "reason": "no_pairwise_annotation"
+      },
+      {
+        "panel": "2C",
+        "tissue": "Dermis",
+        "marker": "p16",
+        "organ_id": "integumentary_sensory",
+        "middle_ages": [
+          41,
+          46
+        ],
+        "old_ages": [
+          70,
+          90
+        ],
+        "middle_fold_vs_young": null,
+        "old_fold_vs_young": null,
+        "old_vs_middle_p_less_than": null,
+        "observed_direction": null,
+        "model_direction": null,
+        "status": "not_compared",
+        "reason": "undetected"
+      },
+      {
+        "panel": "2D",
+        "tissue": "Dermis",
+        "marker": "p21",
+        "organ_id": "integumentary_sensory",
+        "middle_ages": [
+          41,
+          46
+        ],
+        "old_ages": [
+          70,
+          90
+        ],
+        "middle_fold_vs_young": 2.47,
+        "old_fold_vs_young": 7.73,
+        "old_vs_middle_p_less_than": 0.01,
+        "observed_direction": "higher",
+        "model_direction": "higher",
+        "status": "same_direction",
+        "reason": null
+      },
+      {
+        "panel": "3A",
+        "tissue": "Renal cortex",
+        "marker": "p16",
+        "organ_id": "renal",
+        "middle_ages": [
+          41,
+          50
+        ],
+        "old_ages": [
+          71,
+          79
+        ],
+        "middle_fold_vs_young": 2.67,
+        "old_fold_vs_young": 7.21,
+        "old_vs_middle_p_less_than": null,
+        "observed_direction": null,
+        "model_direction": null,
+        "status": "not_compared",
+        "reason": "no_pairwise_annotation"
+      },
+      {
+        "panel": "3B",
+        "tissue": "Renal cortex",
+        "marker": "p21",
+        "organ_id": "renal",
+        "middle_ages": [
+          41,
+          50
+        ],
+        "old_ages": [
+          71,
+          79
+        ],
+        "middle_fold_vs_young": 3.89,
+        "old_fold_vs_young": 10.97,
+        "old_vs_middle_p_less_than": 0.05,
+        "observed_direction": "higher",
+        "model_direction": "higher",
+        "status": "same_direction",
+        "reason": null
+      },
+      {
+        "panel": "4A",
+        "tissue": "Liver",
+        "marker": "p16",
+        "organ_id": "metabolic_hepatic",
+        "middle_ages": [
+          41,
+          54
+        ],
+        "old_ages": [
+          70,
+          84
+        ],
+        "middle_fold_vs_young": 0.37,
+        "old_fold_vs_young": 2.16,
+        "old_vs_middle_p_less_than": 0.01,
+        "observed_direction": "higher",
+        "model_direction": "higher",
+        "status": "same_direction",
+        "reason": null
+      },
+      {
+        "panel": "4B",
+        "tissue": "Liver",
+        "marker": "p21",
+        "organ_id": "metabolic_hepatic",
+        "middle_ages": [
+          41,
+          54
+        ],
+        "old_ages": [
+          70,
+          84
+        ],
+        "middle_fold_vs_young": 0.19,
+        "old_fold_vs_young": 0.99,
+        "old_vs_middle_p_less_than": null,
+        "observed_direction": null,
+        "model_direction": null,
+        "status": "not_compared",
+        "reason": "no_pairwise_annotation"
+      },
+      {
+        "panel": "5A",
+        "tissue": "Colon",
+        "marker": "p16",
+        "organ_id": "gi_microbiome",
+        "middle_ages": [
+          43,
+          59
+        ],
+        "old_ages": [
+          71,
+          77
+        ],
+        "middle_fold_vs_young": 1.67,
+        "old_fold_vs_young": 1.73,
+        "old_vs_middle_p_less_than": null,
+        "observed_direction": null,
+        "model_direction": null,
+        "status": "not_compared",
+        "reason": "no_pairwise_annotation"
+      },
+      {
+        "panel": "5B",
+        "tissue": "Colon",
+        "marker": "p21",
+        "organ_id": "gi_microbiome",
+        "middle_ages": [
+          43,
+          59
+        ],
+        "old_ages": [
+          71,
+          77
+        ],
+        "middle_fold_vs_young": 1.4,
+        "old_fold_vs_young": 1.68,
+        "old_vs_middle_p_less_than": null,
+        "observed_direction": null,
+        "model_direction": null,
+        "status": "not_compared",
+        "reason": "no_pairwise_annotation"
+      },
+      {
+        "panel": "6A",
+        "tissue": "Spleen",
+        "marker": "p16",
+        "organ_id": "immune_hematopoietic",
+        "middle_ages": [
+          41,
+          48
+        ],
+        "old_ages": [
+          70,
+          83
+        ],
+        "middle_fold_vs_young": 0.5,
+        "old_fold_vs_young": 4.17,
+        "old_vs_middle_p_less_than": 0.05,
+        "observed_direction": "higher",
+        "model_direction": "higher",
+        "status": "same_direction",
+        "reason": null
+      },
+      {
+        "panel": "6B",
+        "tissue": "Spleen",
+        "marker": "p21",
+        "organ_id": "immune_hematopoietic",
+        "middle_ages": [
+          41,
+          48
+        ],
+        "old_ages": [
+          70,
+          83
+        ],
+        "middle_fold_vs_young": null,
+        "old_fold_vs_young": null,
+        "old_vs_middle_p_less_than": null,
+        "observed_direction": null,
+        "model_direction": null,
+        "status": "not_compared",
+        "reason": "undetected"
+      },
+      {
+        "panel": "7A",
+        "tissue": "Brain cortex",
+        "marker": "p16",
+        "organ_id": "neuro_brain",
+        "middle_ages": [
+          40,
+          55
+        ],
+        "old_ages": [
+          66,
+          79
+        ],
+        "middle_fold_vs_young": 2.81,
+        "old_fold_vs_young": 3.27,
+        "old_vs_middle_p_less_than": null,
+        "observed_direction": null,
+        "model_direction": null,
+        "status": "not_compared",
+        "reason": "no_pairwise_annotation"
+      },
+      {
+        "panel": "7B",
+        "tissue": "Brain cortex",
+        "marker": "p21",
+        "organ_id": "neuro_brain",
+        "middle_ages": [
+          40,
+          55
+        ],
+        "old_ages": [
+          66,
+          79
+        ],
+        "middle_fold_vs_young": null,
+        "old_fold_vs_young": null,
+        "old_vs_middle_p_less_than": null,
+        "observed_direction": null,
+        "model_direction": null,
+        "status": "not_compared",
+        "reason": "undetected"
+      },
+      {
+        "panel": "8A",
+        "tissue": "Lung",
+        "marker": "p16",
+        "organ_id": "pulmonary",
+        "middle_ages": [
+          51,
+          55
+        ],
+        "old_ages": [
+          74,
+          76
+        ],
+        "middle_fold_vs_young": 1.43,
+        "old_fold_vs_young": 1.37,
+        "old_vs_middle_p_less_than": null,
+        "observed_direction": null,
+        "model_direction": null,
+        "status": "not_compared",
+        "reason": "no_pairwise_annotation"
+      },
+      {
+        "panel": "8B",
+        "tissue": "Lung",
+        "marker": "p21",
+        "organ_id": "pulmonary",
+        "middle_ages": [
+          51,
+          55
+        ],
+        "old_ages": [
+          74,
+          76
+        ],
+        "middle_fold_vs_young": 0.85,
+        "old_fold_vs_young": 0.98,
+        "old_vs_middle_p_less_than": null,
+        "observed_direction": null,
+        "model_direction": null,
+        "status": "not_compared",
+        "reason": "no_pairwise_annotation"
+      },
+      {
+        "panel": "9A",
+        "tissue": "Skeletal muscle",
+        "marker": "p16",
+        "organ_id": "musculoskeletal",
+        "middle_ages": null,
+        "old_ages": null,
+        "middle_fold_vs_young": null,
+        "old_fold_vs_young": null,
+        "old_vs_middle_p_less_than": null,
+        "observed_direction": null,
+        "model_direction": null,
+        "status": "not_compared",
+        "reason": "undetected"
+      },
+      {
+        "panel": "9B",
+        "tissue": "Skeletal muscle",
+        "marker": "p21",
+        "organ_id": "musculoskeletal",
+        "middle_ages": null,
+        "old_ages": null,
+        "middle_fold_vs_young": null,
+        "old_fold_vs_young": null,
+        "old_vs_middle_p_less_than": null,
+        "observed_direction": null,
+        "model_direction": null,
+        "status": "not_compared",
+        "reason": "undetected"
+      },
+      {
+        "panel": "9C",
+        "tissue": "Cardiac muscle",
+        "marker": "p16",
+        "organ_id": "cardiovascular",
+        "middle_ages": null,
+        "old_ages": null,
+        "middle_fold_vs_young": null,
+        "old_fold_vs_young": null,
+        "old_vs_middle_p_less_than": null,
+        "observed_direction": null,
+        "model_direction": null,
+        "status": "not_compared",
+        "reason": "undetected"
+      },
+      {
+        "panel": "9D",
+        "tissue": "Cardiac muscle",
+        "marker": "p21",
+        "organ_id": "cardiovascular",
+        "middle_ages": null,
+        "old_ages": null,
+        "middle_fold_vs_young": null,
+        "old_fold_vs_young": null,
+        "old_vs_middle_p_less_than": null,
+        "observed_direction": null,
+        "model_direction": null,
+        "status": "not_compared",
+        "reason": "undetected"
+      }
+    ],
+    "status_counts": {
+      "not_compared": 19,
+      "same_direction": 5
+    },
+    "age_only_control": {
+      "rule": "All tissues have burden age / 1000.",
+      "status_counts": {
+        "not_compared": 19,
+        "same_direction": 5
+      }
+    }
+  },
+  "organ_profiles": {
+    "scope": "Each series indexed to 100 at age 30. Cross-sectional references. The model has no sex strata. Measured filtration is body-surface indexed, the simulated proxy is not.",
+    "ages": [
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80
+    ],
+    "grip": {
+      "source": "Dodds et al. (2014), Table 2, median kg. https://doi.org/10.1371/journal.pone.0113637",
+      "model": [
+        105.83461469383913,
+        100.0,
+        93.97608210493263,
+        87.13074874414583,
+        78.80243210388763,
+        70.27253153480673,
+        61.441680851693484
+      ],
+      "male": {
+        "reference": [
+          78.43137254901961,
+          100.0,
+          98.0392156862745,
+          94.11764705882352,
+          88.23529411764706,
+          76.47058823529412,
+          62.745098039215684
+        ],
+        "model_minus_reference_points": [
+          27.403242144819515,
+          0.0,
+          -4.063133581341873,
+          -6.986898314677688,
+          -9.432862013759433,
+          -6.198056700487385,
+          -1.3034171875222
+        ]
+      },
+      "female": {
+        "reference": [
+          90.32258064516128,
+          100.0,
+          100.0,
+          93.54838709677419,
+          87.09677419354838,
+          77.41935483870968,
+          61.29032258064516
+        ],
+        "model_minus_reference_points": [
+          15.512034048677847,
+          0.0,
+          -6.02391789506737,
+          -6.417638352628359,
+          -8.29434208966076,
+          -7.1468233039029485,
+          0.15135827104832345
+        ]
+      }
+    },
+    "filtration": {
+      "source": "Fenton et al. (2018), Table 1, mean measured GFR. https://doi.org/10.1186/s12882-018-1126-8",
+      "model": [
+        106.55865080437663,
+        100.0,
+        93.89476411330654,
+        88.04784139475379,
+        82.00717786217852,
+        75.71670275274045,
+        69.05644022228931
+      ],
+      "male": {
+        "reference": [
+          100.0,
+          100.0,
+          96.0,
+          90.0,
+          83.0,
+          77.0,
+          70.0
+        ],
+        "model_minus_reference_points": [
+          6.558650804376626,
+          0.0,
+          -2.105235886693464,
+          -1.9521586052462112,
+          -0.9928221378214772,
+          -1.2832972472595543,
+          -0.9435597777106892
+        ]
+      },
+      "female": {
+        "reference": [
+          100.0,
+          100.0,
+          95.95959595959596,
+          87.87878787878788,
+          79.7979797979798,
+          71.71717171717171,
+          63.63636363636363
+        ],
+        "model_minus_reference_points": [
+          6.558650804376626,
+          0.0,
+          -2.0648318462894224,
+          0.16905351596591345,
+          2.2091980641987163,
+          3.9995310355687366,
+          5.420076585925678
+        ]
+      }
+    }
+  }
+}

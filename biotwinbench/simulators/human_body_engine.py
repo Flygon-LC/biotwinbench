@@ -44,7 +44,7 @@ from .lifecourse import Endowment, adult_reserves
 
 
 def _clamp(x: float, lo: float, hi: float) -> float:
-    return lo if x < lo else (hi if x > hi else x)
+    return lo if x < lo else (min(x, hi))
 
 
 def _sigmoid(x: float) -> float:
@@ -650,9 +650,16 @@ def _evaluate_physiology(age: float, y: list[float], p: HumanBodyProtocol) -> di
     }
 
 
-def _rhs(age: float, y: list[float], p: HumanBodyProtocol) -> list[float]:
-    """Coupled 22-dimensional whole-body ODE right-hand side dS/dt (yr^-1)."""
-    ev = _evaluate_physiology(age, y, p)
+def _rhs(
+    age: float, y: list[float], p: HumanBodyProtocol, *, physiology: dict[str, Any] | None = None
+) -> list[float]:
+    """Apply physiological rates to stored structures at this stage.
+
+    Tissue coupling can change effective function without changing the stock
+    subject to proportional loss. Keep the two separate even when a readout
+    saturates. Legacy runs use their original bounded organ values.
+    """
+    ev = _evaluate_physiology(age, y, p) if physiology is None else physiology
     u = ev["controls"]
     drv = ev["drivers"]
     org = ev["organs"]
@@ -694,6 +701,16 @@ def _rhs(age: float, y: list[float], p: HumanBodyProtocol) -> list[float]:
     crypt = org["gi_microbiome"]["crypt_integrity"]
     follicle = org["reproductive_germline"]["follicle_or_germline_reserve"]
     hormone = org["reproductive_germline"]["gonadal_hormone_index"]
+
+    if physiology is not None:
+        lv_stiff = y[_IDX["lv_stiffness"]]
+        syn = y[_IDX["synaptic_reserve"]]
+        hsc = y[_IDX["hsc_reserve"]]
+        lsec = y[_IDX["lsec_integrity"]]
+        crypt = y[_IDX["crypt_integrity"]]
+        follicle = y[_IDX["follicle_reserve"]]
+    # Fibrosis responds to effective AEC2 function, attrition to stored reserve.
+    aec2_stock = y[_IDX["aec2_telo_reserve"]] if physiology is not None else aec2
 
     inflammaging = sen + 0.35 * min(1.5, lps_spill) + 0.45 * chip
 
@@ -789,7 +806,7 @@ def _rhs(age: float, y: list[float], p: HumanBodyProtocol) -> list[float]:
     # --- 6. Pulmonary (AEC2 telomere exhaustion -> IPF fibrosis cliff!) ---
     dy[_IDX["aec2_telo_reserve"]] = -(
         (0.0056 + 0.0092 * tv + 0.0045 * sen) * (1.0 - 0.36 * u["pulm"])
-    ) * aec2
+    ) * aec2_stock
     # Discontinuous stem-cell exhaustion cliff around aec2 < 0.40 triggers TGF-beta IPF cascade
     ipf_cliff = _sigmoid(15.0 * (0.40 - aec2))
     dy[_IDX["pulm_fibrosis"]] = (
@@ -906,7 +923,7 @@ def run_human_body_experiment(
     if p.end_age <= p.start_age or p.dt_years <= 0.0:
         raise ValueError("Require end_age > start_age and dt_years > 0")
 
-    steps_per_year = max(1, int(round(1.0 / p.dt_years)))
+    steps_per_year = max(1, round(1.0 / p.dt_years))
     dt = 1.0 / steps_per_year
     # Integrate internally out to max(p.end_age, 135) so survival S(T) -> 0 cleanly for exact CIF partition
     sim_end_age = max(int(p.end_age), 135)
