@@ -4,7 +4,7 @@
 
 [![Repo](https://img.shields.io/badge/GitHub-Flygon--LC%2Fbiotwinbench-blue)](https://github.com/Flygon-LC/biotwinbench)
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-Flygon%20Labs-emerald)](https://labs.flygonlc.com/aging/bench#biotwinbench)
-[![Version](https://img.shields.io/badge/Version-0.12.10%20(Bradshaw)-purple)](devlog.json)
+[![Version](https://img.shields.io/badge/Version-0.12.11%20(Bradshaw)-purple)](devlog.json)
 [![License](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
 BioTwinBench is an open-source Python project for studying aging across scales, from molecular damage and cell turnover to organ function. It includes reproducible simulators, model evaluation suites and offline reports. The core package runs on Python 3.11 or later without third-party dependencies.
@@ -12,6 +12,22 @@ BioTwinBench is an open-source Python project for studying aging across scales, 
 *Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 10).*
 
 ---
+
+## Version 0.12.11 · Immune workload, tissue renewal and recovery
+
+**What happens when a tissue struggles to clear and replace cells?** [Two optional feedback mechanisms](spec/aging_feedback.md) track the cost of repeated renewal and sustained demand for immune clearance across ten organ systems. In separate injuries at age 80, the simulated fraction of lost function recovered after five years fell from 88.1% to 83.2% on average.
+
+The new mechanisms showed **no consistent improvement over age alone** against [human blood telomere measurements](spec/aging_telomeres.md). The [comparison](evals/aging_feedback.json) includes both survey directions, held-out RNA and seven organ profiles. The original equations remain the default.
+
+**[Recovery leaderboard · Round 2](evals/aging_recovery_v2/LEADERBOARD.md)** · [Interactive rankings](https://labs.flygonlc.com/aging/bench#recovery) · [Rules and limitations](spec/aging_recovery_v2.md)
+
+Models now receive the difference between the injured tissue and its matched peer at one year, with the separate year-one trajectories hidden. The aging leaderboard command defaults to this new round. The [first pilot](evals/aging_recovery/LEADERBOARD.md) remains reproducible using its explicit archive path. Both rounds score predictions about synthetic cases.
+
+```sh
+biotwinbench aging --feedback combined --scenario impaired_clearance --injury-organ renal --injury-age 80 --html exports/whole_body_feedback.html
+biotwinbench aging-feedback --html exports/aging_feedback.html > comparison.json
+biotwinbench aging-leaderboard --check --html exports/aging_recovery_v2.html
+```
 
 ## Version 0.12.10 · Tissue RNA and senescence
 
@@ -34,7 +50,7 @@ From the repository root, generate both offline reports with an installed copy o
 
 ```sh
 biotwinbench aging-validation --html exports/aging_validation.html > aging_validation.json
-biotwinbench aging-leaderboard --check --html exports/aging_leaderboard.html
+biotwinbench aging-leaderboard --archive evals/aging_recovery --check --html exports/aging_leaderboard.html
 ```
 
 ## Version 0.12.8 · Whole-body aging and cellular senescence
@@ -203,7 +219,7 @@ Full blueprint: [`spec/architecture.md`](spec/architecture.md) and [`spec/regist
 
 ## Universal Multiformat Ecosystem & Cryptographic Sealed Holdouts
 
-BioTwinBench `0.12.10` is language-, platform-, and modality-agnostic:
+BioTwinBench `0.12.11` is language-, platform-, and modality-agnostic:
 
 - **Hugging Face Datasets & `lm-evaluation-harness`:** `biotwinbench export-hf --out exports/hf` emits blind and reference JSONL files with attachments, a Hugging Face Dataset Card (`README.md`), and `lm_eval_biotwinbench.yaml`.
 - **Native Bioinformatics Formats:** `biotwinbench export-bio --out exports/bio` exports **11 VCF v4.2** variant panels (`524` real human variants), **14 atomic PDB** files, **48-read FASTQ** telomeric nanopore reads, and **4 executable SBML Level 3 v2** ODE models with valid W3C MathML `<rateRule>` equations (verified zero `libSBML` errors).
@@ -242,7 +258,7 @@ biotwinbench export-kaggle clinical_longitudinal -o exports/clinical_kaggle.py -
 biotwinbench export-inspect vision_bio -o exports/vision_bio_inspect.py
 
 # Export gold-stripped blind evaluation packets & rebuild leaderboard
-biotwinbench export-blind --out exports/blind-0.12.10
+biotwinbench export-blind --out exports/blind-0.12.11
 biotwinbench leaderboard --runs-dir evals/runs
 ```
 

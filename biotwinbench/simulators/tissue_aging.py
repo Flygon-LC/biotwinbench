@@ -159,6 +159,11 @@ def rates(
     replication=0.0,
 ):
     """Return the local derivative and the instantaneous exchange ledger."""
+    if (
+        workload is not None
+        and (not _is_finite_number(workload) or not 0 <= workload <= 1)
+    ) or (not _is_finite_number(replication) or not 0 <= replication <= 1):
+        raise ValueError("Feedback states must be finite indices in [0, 1]")
     inflammation = 0.62 * t.sasp + 0.38 * env.inflammation
     load = 0.5 * local_strain + 0.5 * env.oxygen_deficit * profile.energy
     damage = (

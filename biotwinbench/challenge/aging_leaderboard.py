@@ -6,7 +6,16 @@ import re
 from pathlib import Path
 from statistics import fmean
 
-from .aging_recovery import CLASSES, controls, digest, generate, grade
+from .aging_recovery import (
+    CLASSES,
+    MEASURES,
+    RESPONSE_RULES,
+    RULES,
+    controls,
+    digest,
+    generate,
+    grade,
+)
 from .rounds import load_object
 
 
@@ -73,6 +82,25 @@ def replay(directory, *, regenerate=False, workers=1):
         or not isinstance(plan["seed"], str)
     ):
         raise ValueError("Invalid recovery plan")
+    version = plan.get("version", 1)
+    if type(version) is not int or version not in (1, 2):
+        raise ValueError("Unknown recovery round")
+    if version == 2:
+        commitment = _read(directory / "commitment.json")
+        locked = {
+            "packet_id",
+            "key_sha256",
+            "models",
+            "version",
+            "controls",
+            "date",
+            "requested_effort",
+            "instructions",
+        }
+        if set(commitment) != locked or any(
+            plan.get(k) != value for k, value in commitment.items()
+        ):
+            raise ValueError("Plan no longer matches the pre-round commitment")
     packet = _read(directory / "packet.json")
     truth = _read(directory / "key.json")
     expected = digest({k: v for k, v in packet.items() if k != "packet_id"})
@@ -83,7 +111,8 @@ def replay(directory, *, regenerate=False, workers=1):
     ):
         raise ValueError("Packet or answer key does not match the pilot plan")
     if (
-        not isinstance(packet.get("test"), list)
+        packet.get("rules") != (RESPONSE_RULES if version == 2 else RULES)
+        or not isinstance(packet.get("test"), list)
         or not isinstance(packet.get("train"), list)
         or not isinstance(packet.get("choices"), dict)
         or not all(
@@ -99,8 +128,18 @@ def replay(directory, *, regenerate=False, workers=1):
         or packet["choices"] != {name: list(spec) for name, spec in CLASSES.items()}
     ):
         raise ValueError("Invalid case inventory")
+    if version == 2:
+        fields = {"id", "organ", "age", "hit_fraction", "before", "delta1"}
+        for split in ("train", "test"):
+            expected_fields = fields | {"answer"} if split == "train" else fields
+            for case in packet[split]:
+                if set(case) != expected_fields or any(
+                    not isinstance(case[k], dict) or set(case[k]) != set(MEASURES)
+                    for k in ("before", "delta1")
+                ):
+                    raise ValueError("Invalid masked recovery observations")
     if regenerate:
-        regenerated, answers = generate(plan["seed"], workers=workers)
+        regenerated, answers = generate(plan["seed"], workers=workers, version=version)
         if regenerated != packet or answers != truth:
             raise ValueError(
                 "Case generation disagrees with the archived observations or labels"
@@ -146,6 +185,7 @@ def replay(directory, *, regenerate=False, workers=1):
         submission = {"packet_id": expected, "answers": answers}
         baselines.append({"model": name, **grade(packet, truth, submission)})
     return {
+        **({"version": version} if version == 2 else {}),
         "packet_id": expected,
         "isolation": plan["isolation"],
         "n": len(truth),
@@ -160,12 +200,19 @@ def replay(directory, *, regenerate=False, workers=1):
 
 def markdown(result):
     n = result["n"]
+    masked = result.get("version") == 2
+    spec = "aging_recovery_v2.md" if masked else "aging_recovery.md"
     lines = [
-        "# Aging recovery leaderboard",
+        "# Aging recovery leaderboard" + (" · Round 2" if masked else ""),
         "",
         (
             f"Each model saw the same 60 labeled examples and {n} held-out synthetic cases. "
             "The task was to infer the changed mechanism and estimate two tissue outcomes five years after injury using the first year of data."
+            + (
+                " The simulator includes immune workload and replicative stress. Only the pre-injury state and the one-year difference from a matched peer were provided. Scores belong to this round alone."
+                if masked
+                else ""
+            )
         ),
         "",
         (
@@ -220,8 +267,12 @@ def markdown(result):
                 (
                     f"The oldest training example was {cutoff}. Of the hidden injuries, "
                     f"{within['n']} occurred by that age and {beyond['n']} occurred later. "
-                    "This exploratory split was added after submissions began. "
-                    "The groups contain different organs and mechanisms. "
+                    + (
+                        "The age split was planned before testing. "
+                        if masked
+                        else "This exploratory split was added after submissions began. "
+                    )
+                    + "The groups contain different organs and mechanisms. "
                     "These errors have no extra weight in the ranking."
                 ),
                 "",
@@ -244,7 +295,7 @@ def markdown(result):
             ),
             "",
             (
-                "[Methods and limitations](../../spec/aging_recovery.md) · [Packet](packet.json) · "
+                f"[Methods and limitations](../../spec/{spec}) · [Packet](packet.json) · "
                 "[Raw responses](submissions/) · [Scores by case](results.json) · [Recorded settings](plan.json)"
             ),
             "",

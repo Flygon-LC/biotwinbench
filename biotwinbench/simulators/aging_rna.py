@@ -147,8 +147,10 @@ def _ordering(reference, predicted):
     }
 
 
-def _reference(panel):
-    run = aging.simulate(seed=42, arm="original", end_age=69, steps_per_year=12)
+def _reference(panel, feedback="original"):
+    run = aging.simulate(
+        seed=42, arm="original", end_age=69, steps_per_year=12, feedback=feedback
+    )
     return _features(run["trajectory"], panel["systems"])
 
 
@@ -156,7 +158,7 @@ def project(run):
     """Apply fixed reference calibration to another uninjured baseline.
 
     Alternative starting conditions are synthetic sensitivity checks. Fitting
-    uses the same default simulation for every call, never the supplied run.
+    uses the default seed and arm for the selected feedback mode.
     """
     if (
         not isinstance(run, dict)
@@ -166,7 +168,7 @@ def project(run):
         raise ValueError("RNA readouts require an uninjured baseline")
     panel = load_panel()
     features = _features(run.get("trajectory"), panel["systems"])
-    reference = _reference(panel)
+    reference = _reference(panel, run.get("feedback", "original"))
     markers = {}
     for gene in GENES:
         _, slopes = _slopes(reference, _expression(panel, gene, "fit"))
@@ -175,7 +177,7 @@ def project(run):
         "bands": panel["bands"],
         "scope": (
             "Synthetic changes in mean log2(1 + TPM) versus ages 20–39. "
-            "Calibrated on the default baseline. Other starting conditions are exploratory. "
+            "Calibrated on the reference baseline for this feedback mode. Other starting conditions are exploratory. "
             "No cell counts or treatment inference."
         ),
         "predicted_changes": markers,

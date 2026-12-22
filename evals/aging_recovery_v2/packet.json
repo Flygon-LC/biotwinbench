@@ -1,0 +1,2692 @@
+{
+  "rules": "Aging recovery v2. Synthetic model only. Every case uses a distinct\ndevelopmental draw and one injured organ system. Two otherwise identical runs\nreceive the SAME hidden change at age A. One also receives an injury at A:\nhit_fraction of then functional sites move 70% to stressed and 30% to vacant.\nbefore is the common uninjured state at A. delta1 is the INJURED value MINUS\nthe uninjured value exactly one year later, not the change since A. Each\ndifference is computed before rounding. We withhold both separate year-one\nstates. Values are rounded to five decimals. The first five site fractions\n(functional, stressed, transient, persistent, vacant) sum to one before rounding,\nso their differences sum to zero. All other measurements are indices. sasp\ndenotes local inflammatory secretion. reserve is organ function. Unobserved\nstates include immune workload and replicative stress. Both influence recovery.\n\nInfer the mechanism from choices. Exactly one multiplier changes from 1 in\neach pair and stays changed. choices lists the multiplier name, lower and upper\nlimits. Strength varies. Infer two continuous results FIVE years after injury.\nLet gap(t) = uninjured functional(t) minus injured functional(t), both at A+t.\ngap(0) = before.functional * hit_fraction. Use recovery_pct = 100*(1-gap(5)/gap(0))\nin percent, and excess_persistent_pp = 100*(injured persistent(5) minus uninjured\npersistent(5)) in percentage points. Neither quantity is an annual rate. Values\nare computed before rounding observations. Use train cases with known answers.\nTest cases can be older. The 24 test cases contain four per class in shuffled order.\n\nReturn a single JSON object with packet_id and answers. answers maps each test id\nto exactly {\"mechanism\": one choice key, \"recovery_pct\": number in [-100,200],\n\"excess_persistent_pp\": number in [-100,100]}. No other fields. All cases required.\nMean case score out of 100. Each gives 40 points for the correct class plus\n30/(1+absolute recovery error/5) plus 30/(1+absolute persistent error/0.10).\nNo medical inference. No internet, source lookup, other contestants or external data.",
+  "choices": {
+    "impaired_repair": [
+      "repair",
+      0.32,
+      0.65
+    ],
+    "impaired_regeneration": [
+      "regeneration",
+      0.2,
+      0.6
+    ],
+    "impaired_clearance": [
+      "clearance",
+      0.24,
+      0.65
+    ],
+    "faster_clearance": [
+      "clearance",
+      1.35,
+      1.95
+    ],
+    "reduced_secretion": [
+      "secretion",
+      0.2,
+      0.6
+    ],
+    "impaired_autophagy": [
+      "autophagy",
+      0.2,
+      0.6
+    ]
+  },
+  "train": [
+    {
+      "id": "train_00",
+      "organ": "renal",
+      "age": 69,
+      "hit_fraction": 0.2065,
+      "before": {
+        "functional": 0.9232,
+        "stressed": 0.03489,
+        "transient": 0.00606,
+        "persistent": 0.00994,
+        "vacant": 0.02592,
+        "stem_reserve": 0.64804,
+        "matrix_damage": 0.12001,
+        "sasp": 0.04736,
+        "reserve": 0.6777
+      },
+      "delta1": {
+        "functional": -0.11186,
+        "stressed": 0.04784,
+        "transient": 0.01027,
+        "persistent": 0.00222,
+        "vacant": 0.05153,
+        "stem_reserve": -0.00223,
+        "matrix_damage": 0.00037,
+        "sasp": 0.00266,
+        "reserve": -0.04029
+      },
+      "answer": {
+        "mechanism": "reduced_secretion",
+        "recovery_pct": 82.944152,
+        "excess_persistent_pp": 0.5978246
+      }
+    },
+    {
+      "id": "train_01",
+      "organ": "cardiovascular",
+      "age": 52,
+      "hit_fraction": 0.2238,
+      "before": {
+        "functional": 0.95553,
+        "stressed": 0.02474,
+        "transient": 0.00308,
+        "persistent": 0.00312,
+        "vacant": 0.01353,
+        "stem_reserve": 0.79299,
+        "matrix_damage": 0.09436,
+        "sasp": 0.01509,
+        "reserve": 0.73711
+      },
+      "delta1": {
+        "functional": -0.11658,
+        "stressed": 0.05219,
+        "transient": 0.00868,
+        "persistent": 0.00154,
+        "vacant": 0.05417,
+        "stem_reserve": -0.00357,
+        "matrix_damage": 0.00018,
+        "sasp": 0.00146,
+        "reserve": -0.01108
+      },
+      "answer": {
+        "mechanism": "reduced_secretion",
+        "recovery_pct": 88.280426,
+        "excess_persistent_pp": 0.3159537
+      }
+    },
+    {
+      "id": "train_02",
+      "organ": "neuro_brain",
+      "age": 50,
+      "hit_fraction": 0.2835,
+      "before": {
+        "functional": 0.94988,
+        "stressed": 0.02299,
+        "transient": 0.0033,
+        "persistent": 0.00444,
+        "vacant": 0.01939,
+        "stem_reserve": 0.79296,
+        "matrix_damage": 0.02704,
+        "sasp": 0.02055,
+        "reserve": 0.81744
+      },
+      "delta1": {
+        "functional": -0.15561,
+        "stressed": 0.06538,
+        "transient": 0.01164,
+        "persistent": 0.00201,
+        "vacant": 0.07658,
+        "stem_reserve": -0.00281,
+        "matrix_damage": 6e-05,
+        "sasp": 0.00126,
+        "reserve": -0.02318
+      },
+      "answer": {
+        "mechanism": "reduced_secretion",
+        "recovery_pct": 80.671951,
+        "excess_persistent_pp": 0.5171472
+      }
+    },
+    {
+      "id": "train_03",
+      "organ": "reproductive_germline",
+      "age": 32,
+      "hit_fraction": 0.2141,
+      "before": {
+        "functional": 0.95447,
+        "stressed": 0.02673,
+        "transient": 0.00266,
+        "persistent": 0.00199,
+        "vacant": 0.01416,
+        "stem_reserve": 0.89922,
+        "matrix_damage": 0.04375,
+        "sasp": 0.00941,
+        "reserve": 0.50286
+      },
+      "delta1": {
+        "functional": -0.12593,
+        "stressed": 0.05178,
+        "transient": 0.00696,
+        "persistent": 0.0011,
+        "vacant": 0.06608,
+        "stem_reserve": -0.00107,
+        "matrix_damage": 0.00014,
+        "sasp": 0.00324,
+        "reserve": -0.02946
+      },
+      "answer": {
+        "mechanism": "impaired_regeneration",
+        "recovery_pct": 69.859358,
+        "excess_persistent_pp": 0.1982381
+      }
+    },
+    {
+      "id": "train_04",
+      "organ": "reproductive_germline",
+      "age": 63,
+      "hit_fraction": 0.2794,
+      "before": {
+        "functional": 0.90133,
+        "stressed": 0.03985,
+        "transient": 0.00701,
+        "persistent": 0.01226,
+        "vacant": 0.03955,
+        "stem_reserve": 0.66105,
+        "matrix_damage": 0.10909,
+        "sasp": 0.05847,
+        "reserve": 0.34273
+      },
+      "delta1": {
+        "functional": -0.15319,
+        "stressed": 0.06399,
+        "transient": 0.01369,
+        "persistent": 0.00288,
+        "vacant": 0.07263,
+        "stem_reserve": -0.0023,
+        "matrix_damage": 0.00013,
+        "sasp": 0.00434,
+        "reserve": -0.0251
+      },
+      "answer": {
+        "mechanism": "reduced_secretion",
+        "recovery_pct": 78.9074578,
+        "excess_persistent_pp": 0.8094761
+      }
+    },
+    {
+      "id": "train_05",
+      "organ": "renal",
+      "age": 56,
+      "hit_fraction": 0.1585,
+      "before": {
+        "functional": 0.95031,
+        "stressed": 0.0264,
+        "transient": 0.00367,
+        "persistent": 0.00431,
+        "vacant": 0.01531,
+        "stem_reserve": 0.74365,
+        "matrix_damage": 0.08202,
+        "sasp": 0.0207,
+        "reserve": 0.78375
+      },
+      "delta1": {
+        "functional": -0.08415,
+        "stressed": 0.03737,
+        "transient": 0.00797,
+        "persistent": 0.00144,
+        "vacant": 0.03738,
+        "stem_reserve": -0.00231,
+        "matrix_damage": 0.00034,
+        "sasp": 0.0039,
+        "reserve": -0.03317
+      },
+      "answer": {
+        "mechanism": "impaired_clearance",
+        "recovery_pct": 85.6127896,
+        "excess_persistent_pp": 0.495005
+      }
+    },
+    {
+      "id": "train_06",
+      "organ": "renal",
+      "age": 56,
+      "hit_fraction": 0.3123,
+      "before": {
+        "functional": 0.95519,
+        "stressed": 0.0246,
+        "transient": 0.00327,
+        "persistent": 0.00362,
+        "vacant": 0.01333,
+        "stem_reserve": 0.77071,
+        "matrix_damage": 0.07821,
+        "sasp": 0.01744,
+        "reserve": 0.79933
+      },
+      "delta1": {
+        "functional": -0.20689,
+        "stressed": 0.11102,
+        "transient": 0.01644,
+        "persistent": 0.00272,
+        "vacant": 0.07671,
+        "stem_reserve": -0.00501,
+        "matrix_damage": 0.00073,
+        "sasp": 0.00753,
+        "reserve": -0.07682
+      },
+      "answer": {
+        "mechanism": "impaired_repair",
+        "recovery_pct": 79.3384183,
+        "excess_persistent_pp": 1.0193642
+      }
+    },
+    {
+      "id": "train_07",
+      "organ": "metabolic_hepatic",
+      "age": 39,
+      "hit_fraction": 0.1915,
+      "before": {
+        "functional": 0.97371,
+        "stressed": 0.01902,
+        "transient": 0.00181,
+        "persistent": 0.00122,
+        "vacant": 0.00424,
+        "stem_reserve": 0.87265,
+        "matrix_damage": 0.04665,
+        "sasp": 0.00598,
+        "reserve": 0.87733
+      },
+      "delta1": {
+        "functional": -0.08239,
+        "stressed": 0.04498,
+        "transient": 0.00614,
+        "persistent": 0.00102,
+        "vacant": 0.03025,
+        "stem_reserve": -0.00665,
+        "matrix_damage": 0.00022,
+        "sasp": 0.00308,
+        "reserve": -0.02701
+      },
+      "answer": {
+        "mechanism": "impaired_autophagy",
+        "recovery_pct": 96.7827893,
+        "excess_persistent_pp": 0.1520219
+      }
+    },
+    {
+      "id": "train_08",
+      "organ": "neuro_brain",
+      "age": 34,
+      "hit_fraction": 0.2591,
+      "before": {
+        "functional": 0.96887,
+        "stressed": 0.01676,
+        "transient": 0.00183,
+        "persistent": 0.00165,
+        "vacant": 0.0109,
+        "stem_reserve": 0.90092,
+        "matrix_damage": 0.0165,
+        "sasp": 0.00753,
+        "reserve": 0.90645
+      },
+      "delta1": {
+        "functional": -0.13913,
+        "stressed": 0.06027,
+        "transient": 0.00975,
+        "persistent": 0.00142,
+        "vacant": 0.06768,
+        "stem_reserve": -0.00335,
+        "matrix_damage": 7e-05,
+        "sasp": 0.00404,
+        "reserve": -0.02259
+      },
+      "answer": {
+        "mechanism": "impaired_clearance",
+        "recovery_pct": 83.532891,
+        "excess_persistent_pp": 0.4103788
+      }
+    },
+    {
+      "id": "train_09",
+      "organ": "pulmonary",
+      "age": 68,
+      "hit_fraction": 0.2647,
+      "before": {
+        "functional": 0.93667,
+        "stressed": 0.03105,
+        "transient": 0.00523,
+        "persistent": 0.00828,
+        "vacant": 0.01876,
+        "stem_reserve": 0.6784,
+        "matrix_damage": 0.13143,
+        "sasp": 0.03992,
+        "reserve": 0.71435
+      },
+      "delta1": {
+        "functional": -0.13815,
+        "stressed": 0.06022,
+        "transient": 0.01416,
+        "persistent": 0.00281,
+        "vacant": 0.06096,
+        "stem_reserve": -0.00362,
+        "matrix_damage": 0.00021,
+        "sasp": 0.00736,
+        "reserve": -0.02003
+      },
+      "answer": {
+        "mechanism": "impaired_clearance",
+        "recovery_pct": 85.8882204,
+        "excess_persistent_pp": 0.954959
+      }
+    },
+    {
+      "id": "train_10",
+      "organ": "renal",
+      "age": 33,
+      "hit_fraction": 0.3039,
+      "before": {
+        "functional": 0.97627,
+        "stressed": 0.01576,
+        "transient": 0.00137,
+        "persistent": 0.00085,
+        "vacant": 0.00574,
+        "stem_reserve": 0.91071,
+        "matrix_damage": 0.0413,
+        "sasp": 0.00406,
+        "reserve": 0.93348
+      },
+      "delta1": {
+        "functional": -0.14945,
+        "stressed": 0.07153,
+        "transient": 0.00701,
+        "persistent": 0.00111,
+        "vacant": 0.06981,
+        "stem_reserve": -0.00697,
+        "matrix_damage": 0.00037,
+        "sasp": 0.00347,
+        "reserve": -0.04666
+      },
+      "answer": {
+        "mechanism": "faster_clearance",
+        "recovery_pct": 92.8281787,
+        "excess_persistent_pp": 0.0906638
+      }
+    },
+    {
+      "id": "train_11",
+      "organ": "gi_microbiome",
+      "age": 58,
+      "hit_fraction": 0.3048,
+      "before": {
+        "functional": 0.94764,
+        "stressed": 0.03057,
+        "transient": 0.00481,
+        "persistent": 0.00626,
+        "vacant": 0.01072,
+        "stem_reserve": 0.70166,
+        "matrix_damage": 0.05363,
+        "sasp": 0.03105,
+        "reserve": 0.69914
+      },
+      "delta1": {
+        "functional": -0.17654,
+        "stressed": 0.0983,
+        "transient": 0.0181,
+        "persistent": 0.00354,
+        "vacant": 0.05659,
+        "stem_reserve": -0.00724,
+        "matrix_damage": 0.00026,
+        "sasp": 0.00954,
+        "reserve": -0.05336
+      },
+      "answer": {
+        "mechanism": "impaired_repair",
+        "recovery_pct": 87.4138919,
+        "excess_persistent_pp": 1.2420181
+      }
+    },
+    {
+      "id": "train_12",
+      "organ": "gi_microbiome",
+      "age": 33,
+      "hit_fraction": 0.1417,
+      "before": {
+        "functional": 0.97398,
+        "stressed": 0.01915,
+        "transient": 0.0018,
+        "persistent": 0.00116,
+        "vacant": 0.00391,
+        "stem_reserve": 0.88727,
+        "matrix_damage": 0.02467,
+        "sasp": 0.00564,
+        "reserve": 0.87116
+      },
+      "delta1": {
+        "functional": -0.05918,
+        "stressed": 0.03331,
+        "transient": 0.0034,
+        "persistent": 0.0006,
+        "vacant": 0.02186,
+        "stem_reserve": -0.00536,
+        "matrix_damage": 0.0001,
+        "sasp": 0.0019,
+        "reserve": -0.02096
+      },
+      "answer": {
+        "mechanism": "faster_clearance",
+        "recovery_pct": 97.8135659,
+        "excess_persistent_pp": 0.0437572
+      }
+    },
+    {
+      "id": "train_13",
+      "organ": "renal",
+      "age": 51,
+      "hit_fraction": 0.2083,
+      "before": {
+        "functional": 0.95801,
+        "stressed": 0.02344,
+        "transient": 0.00298,
+        "persistent": 0.00311,
+        "vacant": 0.01246,
+        "stem_reserve": 0.78049,
+        "matrix_damage": 0.0712,
+        "sasp": 0.01493,
+        "reserve": 0.82301
+      },
+      "delta1": {
+        "functional": -0.1092,
+        "stressed": 0.04937,
+        "transient": 0.00832,
+        "persistent": 0.00151,
+        "vacant": 0.05,
+        "stem_reserve": -0.00341,
+        "matrix_damage": 0.00046,
+        "sasp": 0.00425,
+        "reserve": -0.04478
+      },
+      "answer": {
+        "mechanism": "impaired_autophagy",
+        "recovery_pct": 87.9983057,
+        "excess_persistent_pp": 0.3262054
+      }
+    },
+    {
+      "id": "train_14",
+      "organ": "renal",
+      "age": 53,
+      "hit_fraction": 0.3199,
+      "before": {
+        "functional": 0.95294,
+        "stressed": 0.02543,
+        "transient": 0.00342,
+        "persistent": 0.00382,
+        "vacant": 0.01439,
+        "stem_reserve": 0.7542,
+        "matrix_damage": 0.07691,
+        "sasp": 0.01836,
+        "reserve": 0.79973
+      },
+      "delta1": {
+        "functional": -0.18634,
+        "stressed": 0.0761,
+        "transient": 0.01362,
+        "persistent": 0.00255,
+        "vacant": 0.09406,
+        "stem_reserve": -0.00223,
+        "matrix_damage": 0.00073,
+        "sasp": 0.00705,
+        "reserve": -0.07769
+      },
+      "answer": {
+        "mechanism": "impaired_regeneration",
+        "recovery_pct": 73.825175,
+        "excess_persistent_pp": 0.593563
+      }
+    },
+    {
+      "id": "train_15",
+      "organ": "gi_microbiome",
+      "age": 44,
+      "hit_fraction": 0.1388,
+      "before": {
+        "functional": 0.96464,
+        "stressed": 0.02361,
+        "transient": 0.00287,
+        "persistent": 0.00258,
+        "vacant": 0.0063,
+        "stem_reserve": 0.80363,
+        "matrix_damage": 0.03593,
+        "sasp": 0.01275,
+        "reserve": 0.79682
+      },
+      "delta1": {
+        "functional": -0.07679,
+        "stressed": 0.03233,
+        "transient": 0.00537,
+        "persistent": 0.00101,
+        "vacant": 0.03808,
+        "stem_reserve": -0.00171,
+        "matrix_damage": 0.00012,
+        "sasp": 0.00294,
+        "reserve": -0.02906
+      },
+      "answer": {
+        "mechanism": "impaired_regeneration",
+        "recovery_pct": 82.9831366,
+        "excess_persistent_pp": 0.1770287
+      }
+    },
+    {
+      "id": "train_16",
+      "organ": "integumentary_sensory",
+      "age": 47,
+      "hit_fraction": 0.2627,
+      "before": {
+        "functional": 0.96379,
+        "stressed": 0.0234,
+        "transient": 0.00293,
+        "persistent": 0.00287,
+        "vacant": 0.00702,
+        "stem_reserve": 0.8154,
+        "matrix_damage": 0.07782,
+        "sasp": 0.01395,
+        "reserve": 0.75375
+      },
+      "delta1": {
+        "functional": -0.17177,
+        "stressed": 0.10535,
+        "transient": 0.01431,
+        "persistent": 0.00222,
+        "vacant": 0.04989,
+        "stem_reserve": -0.00725,
+        "matrix_damage": 0.00046,
+        "sasp": 0.00631,
+        "reserve": -0.05848
+      },
+      "answer": {
+        "mechanism": "impaired_repair",
+        "recovery_pct": 83.0970438,
+        "excess_persistent_pp": 0.9145863
+      }
+    },
+    {
+      "id": "train_17",
+      "organ": "reproductive_germline",
+      "age": 36,
+      "hit_fraction": 0.1447,
+      "before": {
+        "functional": 0.94979,
+        "stressed": 0.02817,
+        "transient": 0.00307,
+        "persistent": 0.00259,
+        "vacant": 0.01639,
+        "stem_reserve": 0.87051,
+        "matrix_damage": 0.05206,
+        "sasp": 0.01234,
+        "reserve": 0.48331
+      },
+      "delta1": {
+        "functional": -0.07708,
+        "stressed": 0.03478,
+        "transient": 0.00566,
+        "persistent": 0.00091,
+        "vacant": 0.03573,
+        "stem_reserve": -0.0022,
+        "matrix_damage": 9e-05,
+        "sasp": 0.00259,
+        "reserve": -0.01663
+      },
+      "answer": {
+        "mechanism": "impaired_clearance",
+        "recovery_pct": 86.0120172,
+        "excess_persistent_pp": 0.2349866
+      }
+    },
+    {
+      "id": "train_18",
+      "organ": "musculoskeletal",
+      "age": 41,
+      "hit_fraction": 0.147,
+      "before": {
+        "functional": 0.96893,
+        "stressed": 0.02004,
+        "transient": 0.00222,
+        "persistent": 0.00193,
+        "vacant": 0.00689,
+        "stem_reserve": 0.85586,
+        "matrix_damage": 0.0513,
+        "sasp": 0.00911,
+        "reserve": 0.8374
+      },
+      "delta1": {
+        "functional": -0.0962,
+        "stressed": 0.05686,
+        "transient": 0.00678,
+        "persistent": 0.001,
+        "vacant": 0.03156,
+        "stem_reserve": -0.00358,
+        "matrix_damage": 0.00017,
+        "sasp": 0.00285,
+        "reserve": -0.02489
+      },
+      "answer": {
+        "mechanism": "impaired_repair",
+        "recovery_pct": 84.221414,
+        "excess_persistent_pp": 0.3395824
+      }
+    },
+    {
+      "id": "train_19",
+      "organ": "integumentary_sensory",
+      "age": 65,
+      "hit_fraction": 0.3332,
+      "before": {
+        "functional": 0.93893,
+        "stressed": 0.03295,
+        "transient": 0.00561,
+        "persistent": 0.00866,
+        "vacant": 0.01385,
+        "stem_reserve": 0.69251,
+        "matrix_damage": 0.12459,
+        "sasp": 0.04201,
+        "reserve": 0.60604
+      },
+      "delta1": {
+        "functional": -0.16435,
+        "stressed": 0.07765,
+        "transient": 0.01527,
+        "persistent": 0.00327,
+        "vacant": 0.06817,
+        "stem_reserve": -0.00648,
+        "matrix_damage": 0.00046,
+        "sasp": 0.00874,
+        "reserve": -0.05335
+      },
+      "answer": {
+        "mechanism": "faster_clearance",
+        "recovery_pct": 91.2346229,
+        "excess_persistent_pp": 0.7157753
+      }
+    },
+    {
+      "id": "train_20",
+      "organ": "gi_microbiome",
+      "age": 48,
+      "hit_fraction": 0.2197,
+      "before": {
+        "functional": 0.96026,
+        "stressed": 0.02555,
+        "transient": 0.00337,
+        "persistent": 0.00339,
+        "vacant": 0.00744,
+        "stem_reserve": 0.77165,
+        "matrix_damage": 0.0405,
+        "sasp": 0.01682,
+        "reserve": 0.76815
+      },
+      "delta1": {
+        "functional": -0.10036,
+        "stressed": 0.05115,
+        "transient": 0.01168,
+        "persistent": 0.00212,
+        "vacant": 0.03539,
+        "stem_reserve": -0.00612,
+        "matrix_damage": 0.00017,
+        "sasp": 0.00588,
+        "reserve": -0.03324
+      },
+      "answer": {
+        "mechanism": "impaired_clearance",
+        "recovery_pct": 92.8606002,
+        "excess_persistent_pp": 0.7246596
+      }
+    },
+    {
+      "id": "train_21",
+      "organ": "neuro_brain",
+      "age": 70,
+      "hit_fraction": 0.265,
+      "before": {
+        "functional": 0.91736,
+        "stressed": 0.0321,
+        "transient": 0.0058,
+        "persistent": 0.01137,
+        "vacant": 0.03338,
+        "stem_reserve": 0.69515,
+        "matrix_damage": 0.04503,
+        "sasp": 0.05242,
+        "reserve": 0.70471
+      },
+      "delta1": {
+        "functional": -0.1875,
+        "stressed": 0.09525,
+        "transient": 0.01615,
+        "persistent": 0.00293,
+        "vacant": 0.07317,
+        "stem_reserve": -0.00199,
+        "matrix_damage": 7e-05,
+        "sasp": 0.00736,
+        "reserve": -0.02253
+      },
+      "answer": {
+        "mechanism": "impaired_repair",
+        "recovery_pct": 65.157087,
+        "excess_persistent_pp": 1.4387818
+      }
+    },
+    {
+      "id": "train_22",
+      "organ": "pulmonary",
+      "age": 56,
+      "hit_fraction": 0.1011,
+      "before": {
+        "functional": 0.94744,
+        "stressed": 0.02802,
+        "transient": 0.00416,
+        "persistent": 0.00533,
+        "vacant": 0.01505,
+        "stem_reserve": 0.72506,
+        "matrix_damage": 0.10784,
+        "sasp": 0.02584,
+        "reserve": 0.73299
+      },
+      "delta1": {
+        "functional": -0.05992,
+        "stressed": 0.02316,
+        "transient": 0.00439,
+        "persistent": 0.00087,
+        "vacant": 0.03151,
+        "stem_reserve": -0.0004,
+        "matrix_damage": 8e-05,
+        "sasp": 0.00239,
+        "reserve": -0.00896
+      },
+      "answer": {
+        "mechanism": "impaired_regeneration",
+        "recovery_pct": 67.44963,
+        "excess_persistent_pp": 0.1919111
+      }
+    },
+    {
+      "id": "train_23",
+      "organ": "gi_microbiome",
+      "age": 66,
+      "hit_fraction": 0.2184,
+      "before": {
+        "functional": 0.93533,
+        "stressed": 0.03474,
+        "transient": 0.00619,
+        "persistent": 0.00984,
+        "vacant": 0.0139,
+        "stem_reserve": 0.65228,
+        "matrix_damage": 0.06648,
+        "sasp": 0.04844,
+        "reserve": 0.64431
+      },
+      "delta1": {
+        "functional": -0.10531,
+        "stressed": 0.04997,
+        "transient": 0.01152,
+        "persistent": 0.00262,
+        "vacant": 0.0412,
+        "stem_reserve": -0.00444,
+        "matrix_damage": 0.00018,
+        "sasp": 0.00685,
+        "reserve": -0.03259
+      },
+      "answer": {
+        "mechanism": "impaired_autophagy",
+        "recovery_pct": 91.2962883,
+        "excess_persistent_pp": 0.6914194
+      }
+    },
+    {
+      "id": "train_24",
+      "organ": "reproductive_germline",
+      "age": 45,
+      "hit_fraction": 0.1416,
+      "before": {
+        "functional": 0.93695,
+        "stressed": 0.0317,
+        "transient": 0.00416,
+        "persistent": 0.0046,
+        "vacant": 0.0226,
+        "stem_reserve": 0.79975,
+        "matrix_damage": 0.07029,
+        "sasp": 0.02214,
+        "reserve": 0.43005
+      },
+      "delta1": {
+        "functional": -0.07654,
+        "stressed": 0.03355,
+        "transient": 0.00563,
+        "persistent": 0.00102,
+        "vacant": 0.03634,
+        "stem_reserve": -0.00179,
+        "matrix_damage": 8e-05,
+        "sasp": 0.00287,
+        "reserve": -0.01501
+      },
+      "answer": {
+        "mechanism": "impaired_autophagy",
+        "recovery_pct": 83.9728762,
+        "excess_persistent_pp": 0.228609
+      }
+    },
+    {
+      "id": "train_25",
+      "organ": "pulmonary",
+      "age": 74,
+      "hit_fraction": 0.152,
+      "before": {
+        "functional": 0.91263,
+        "stressed": 0.03756,
+        "transient": 0.00731,
+        "persistent": 0.01457,
+        "vacant": 0.02793,
+        "stem_reserve": 0.60177,
+        "matrix_damage": 0.16817,
+        "sasp": 0.06906,
+        "reserve": 0.6355
+      },
+      "delta1": {
+        "functional": -0.08042,
+        "stressed": 0.03375,
+        "transient": 0.00699,
+        "persistent": 0.00176,
+        "vacant": 0.03791,
+        "stem_reserve": -0.00161,
+        "matrix_damage": 0.00012,
+        "sasp": 0.0044,
+        "reserve": -0.0121
+      },
+      "answer": {
+        "mechanism": "faster_clearance",
+        "recovery_pct": 84.1970488,
+        "excess_persistent_pp": 0.3578491
+      }
+    },
+    {
+      "id": "train_26",
+      "organ": "immune_hematopoietic",
+      "age": 73,
+      "hit_fraction": 0.3204,
+      "before": {
+        "functional": 0.92436,
+        "stressed": 0.03843,
+        "transient": 0.0072,
+        "persistent": 0.01248,
+        "vacant": 0.01753,
+        "stem_reserve": 0.61266,
+        "matrix_damage": 0.05181,
+        "sasp": 0.06108,
+        "reserve": 0.59485
+      },
+      "delta1": {
+        "functional": -0.15719,
+        "stressed": 0.07236,
+        "transient": 0.01789,
+        "persistent": 0.00427,
+        "vacant": 0.06267,
+        "stem_reserve": -0.00558,
+        "matrix_damage": 0.00011,
+        "sasp": 0.00359,
+        "reserve": -0.02718
+      },
+      "answer": {
+        "mechanism": "reduced_secretion",
+        "recovery_pct": 90.3877371,
+        "excess_persistent_pp": 1.1385151
+      }
+    },
+    {
+      "id": "train_27",
+      "organ": "immune_hematopoietic",
+      "age": 68,
+      "hit_fraction": 0.2295,
+      "before": {
+        "functional": 0.93375,
+        "stressed": 0.03558,
+        "transient": 0.00618,
+        "persistent": 0.00946,
+        "vacant": 0.01504,
+        "stem_reserve": 0.64065,
+        "matrix_damage": 0.04521,
+        "sasp": 0.04674,
+        "reserve": 0.62998
+      },
+      "delta1": {
+        "functional": -0.14567,
+        "stressed": 0.08098,
+        "transient": 0.01546,
+        "persistent": 0.00326,
+        "vacant": 0.04596,
+        "stem_reserve": -0.00446,
+        "matrix_damage": 9e-05,
+        "sasp": 0.00841,
+        "reserve": -0.02443
+      },
+      "answer": {
+        "mechanism": "impaired_repair",
+        "recovery_pct": 81.7902526,
+        "excess_persistent_pp": 1.3592496
+      }
+    },
+    {
+      "id": "train_28",
+      "organ": "cardiovascular",
+      "age": 51,
+      "hit_fraction": 0.1731,
+      "before": {
+        "functional": 0.95732,
+        "stressed": 0.02406,
+        "transient": 0.00293,
+        "persistent": 0.00287,
+        "vacant": 0.01282,
+        "stem_reserve": 0.80329,
+        "matrix_damage": 0.09169,
+        "sasp": 0.01389,
+        "reserve": 0.74463
+      },
+      "delta1": {
+        "functional": -0.08996,
+        "stressed": 0.04035,
+        "transient": 0.00744,
+        "persistent": 0.00126,
+        "vacant": 0.0409,
+        "stem_reserve": -0.00282,
+        "matrix_damage": 0.00015,
+        "sasp": 0.00357,
+        "reserve": -0.00852
+      },
+      "answer": {
+        "mechanism": "impaired_clearance",
+        "recovery_pct": 87.826344,
+        "excess_persistent_pp": 0.3503126
+      }
+    },
+    {
+      "id": "train_29",
+      "organ": "immune_hematopoietic",
+      "age": 42,
+      "hit_fraction": 0.2453,
+      "before": {
+        "functional": 0.97033,
+        "stressed": 0.02094,
+        "transient": 0.00214,
+        "persistent": 0.00153,
+        "vacant": 0.00506,
+        "stem_reserve": 0.84578,
+        "matrix_damage": 0.02071,
+        "sasp": 0.00762,
+        "reserve": 0.82341
+      },
+      "delta1": {
+        "functional": -0.10783,
+        "stressed": 0.05717,
+        "transient": 0.01151,
+        "persistent": 0.00185,
+        "vacant": 0.03729,
+        "stem_reserve": -0.00791,
+        "matrix_damage": 8e-05,
+        "sasp": 0.00534,
+        "reserve": -0.02078
+      },
+      "answer": {
+        "mechanism": "impaired_clearance",
+        "recovery_pct": 94.4603579,
+        "excess_persistent_pp": 0.5926635
+      }
+    },
+    {
+      "id": "train_30",
+      "organ": "immune_hematopoietic",
+      "age": 38,
+      "hit_fraction": 0.331,
+      "before": {
+        "functional": 0.97081,
+        "stressed": 0.02078,
+        "transient": 0.00205,
+        "persistent": 0.0014,
+        "vacant": 0.00495,
+        "stem_reserve": 0.85014,
+        "matrix_damage": 0.01852,
+        "sasp": 0.00691,
+        "reserve": 0.84647
+      },
+      "delta1": {
+        "functional": -0.14403,
+        "stressed": 0.07714,
+        "transient": 0.01181,
+        "persistent": 0.00207,
+        "vacant": 0.05301,
+        "stem_reserve": -0.01101,
+        "matrix_damage": 0.0001,
+        "sasp": 0.0061,
+        "reserve": -0.02879
+      },
+      "answer": {
+        "mechanism": "impaired_autophagy",
+        "recovery_pct": 96.3226212,
+        "excess_persistent_pp": 0.3225302
+      }
+    },
+    {
+      "id": "train_31",
+      "organ": "metabolic_hepatic",
+      "age": 52,
+      "hit_fraction": 0.3219,
+      "before": {
+        "functional": 0.96147,
+        "stressed": 0.02499,
+        "transient": 0.00315,
+        "persistent": 0.00307,
+        "vacant": 0.00733,
+        "stem_reserve": 0.7794,
+        "matrix_damage": 0.06683,
+        "sasp": 0.01514,
+        "reserve": 0.79949
+      },
+      "delta1": {
+        "functional": -0.14664,
+        "stressed": 0.07542,
+        "transient": 0.01071,
+        "persistent": 0.00214,
+        "vacant": 0.05837,
+        "stem_reserve": -0.00906,
+        "matrix_damage": 0.00036,
+        "sasp": 0.00628,
+        "reserve": -0.04675
+      },
+      "answer": {
+        "mechanism": "faster_clearance",
+        "recovery_pct": 95.6669447,
+        "excess_persistent_pp": 0.2492927
+      }
+    },
+    {
+      "id": "train_32",
+      "organ": "pulmonary",
+      "age": 58,
+      "hit_fraction": 0.3108,
+      "before": {
+        "functional": 0.94371,
+        "stressed": 0.02922,
+        "transient": 0.0045,
+        "persistent": 0.00612,
+        "vacant": 0.01644,
+        "stem_reserve": 0.70755,
+        "matrix_damage": 0.11422,
+        "sasp": 0.02961,
+        "reserve": 0.71912
+      },
+      "delta1": {
+        "functional": -0.16094,
+        "stressed": 0.07131,
+        "transient": 0.01443,
+        "persistent": 0.00288,
+        "vacant": 0.07232,
+        "stem_reserve": -0.00473,
+        "matrix_damage": 0.00025,
+        "sasp": 0.00778,
+        "reserve": -0.02407
+      },
+      "answer": {
+        "mechanism": "impaired_autophagy",
+        "recovery_pct": 87.7036328,
+        "excess_persistent_pp": 0.7260028
+      }
+    },
+    {
+      "id": "train_33",
+      "organ": "metabolic_hepatic",
+      "age": 41,
+      "hit_fraction": 0.1854,
+      "before": {
+        "functional": 0.97116,
+        "stressed": 0.02035,
+        "transient": 0.00207,
+        "persistent": 0.00153,
+        "vacant": 0.00489,
+        "stem_reserve": 0.8499,
+        "matrix_damage": 0.04984,
+        "sasp": 0.00748,
+        "reserve": 0.86374
+      },
+      "delta1": {
+        "functional": -0.08093,
+        "stressed": 0.04345,
+        "transient": 0.00629,
+        "persistent": 0.00109,
+        "vacant": 0.0301,
+        "stem_reserve": -0.00613,
+        "matrix_damage": 0.00021,
+        "sasp": 0.0019,
+        "reserve": -0.02644
+      },
+      "answer": {
+        "mechanism": "reduced_secretion",
+        "recovery_pct": 96.5076405,
+        "excess_persistent_pp": 0.1685723
+      }
+    },
+    {
+      "id": "train_34",
+      "organ": "metabolic_hepatic",
+      "age": 64,
+      "hit_fraction": 0.1161,
+      "before": {
+        "functional": 0.94824,
+        "stressed": 0.03062,
+        "transient": 0.00463,
+        "persistent": 0.00589,
+        "vacant": 0.01062,
+        "stem_reserve": 0.72017,
+        "matrix_damage": 0.08939,
+        "sasp": 0.02897,
+        "reserve": 0.72896
+      },
+      "delta1": {
+        "functional": -0.06742,
+        "stressed": 0.03773,
+        "transient": 0.00641,
+        "persistent": 0.00124,
+        "vacant": 0.02205,
+        "stem_reserve": -0.00277,
+        "matrix_damage": 0.00014,
+        "sasp": 0.00337,
+        "reserve": -0.01992
+      },
+      "answer": {
+        "mechanism": "impaired_repair",
+        "recovery_pct": 87.9920313,
+        "excess_persistent_pp": 0.4018689
+      }
+    },
+    {
+      "id": "train_35",
+      "organ": "neuro_brain",
+      "age": 56,
+      "hit_fraction": 0.2385,
+      "before": {
+        "functional": 0.93869,
+        "stressed": 0.02638,
+        "transient": 0.00416,
+        "persistent": 0.00642,
+        "vacant": 0.02435,
+        "stem_reserve": 0.74889,
+        "matrix_damage": 0.03232,
+        "sasp": 0.02971,
+        "reserve": 0.78181
+      },
+      "delta1": {
+        "functional": -0.13163,
+        "stressed": 0.05467,
+        "transient": 0.00937,
+        "persistent": 0.0018,
+        "vacant": 0.06578,
+        "stem_reserve": -0.00211,
+        "matrix_damage": 6e-05,
+        "sasp": 0.00484,
+        "reserve": -0.01895
+      },
+      "answer": {
+        "mechanism": "faster_clearance",
+        "recovery_pct": 79.2353816,
+        "excess_persistent_pp": 0.3859374
+      }
+    },
+    {
+      "id": "train_36",
+      "organ": "musculoskeletal",
+      "age": 48,
+      "hit_fraction": 0.1219,
+      "before": {
+        "functional": 0.96169,
+        "stressed": 0.02326,
+        "transient": 0.00293,
+        "persistent": 0.00306,
+        "vacant": 0.00905,
+        "stem_reserve": 0.80893,
+        "matrix_damage": 0.06319,
+        "sasp": 0.01452,
+        "reserve": 0.77898
+      },
+      "delta1": {
+        "functional": -0.0603,
+        "stressed": 0.02862,
+        "transient": 0.00551,
+        "persistent": 0.00092,
+        "vacant": 0.02524,
+        "stem_reserve": -0.00258,
+        "matrix_damage": 0.00012,
+        "sasp": 0.00256,
+        "reserve": -0.01661
+      },
+      "answer": {
+        "mechanism": "impaired_clearance",
+        "recovery_pct": 90.9631814,
+        "excess_persistent_pp": 0.2932536
+      }
+    },
+    {
+      "id": "train_37",
+      "organ": "musculoskeletal",
+      "age": 39,
+      "hit_fraction": 0.2807,
+      "before": {
+        "functional": 0.96982,
+        "stressed": 0.01964,
+        "transient": 0.00212,
+        "persistent": 0.00178,
+        "vacant": 0.00663,
+        "stem_reserve": 0.86263,
+        "matrix_damage": 0.04844,
+        "sasp": 0.00838,
+        "reserve": 0.85058
+      },
+      "delta1": {
+        "functional": -0.13529,
+        "stressed": 0.06617,
+        "transient": 0.00984,
+        "persistent": 0.0016,
+        "vacant": 0.05768,
+        "stem_reserve": -0.00685,
+        "matrix_damage": 0.00028,
+        "sasp": 0.00165,
+        "reserve": -0.03898
+      },
+      "answer": {
+        "mechanism": "reduced_secretion",
+        "recovery_pct": 93.4296275,
+        "excess_persistent_pp": 0.3091201
+      }
+    },
+    {
+      "id": "train_38",
+      "organ": "immune_hematopoietic",
+      "age": 50,
+      "hit_fraction": 0.3286,
+      "before": {
+        "functional": 0.96229,
+        "stressed": 0.02478,
+        "transient": 0.00302,
+        "persistent": 0.00275,
+        "vacant": 0.00716,
+        "stem_reserve": 0.78382,
+        "matrix_damage": 0.02637,
+        "sasp": 0.01372,
+        "reserve": 0.76239
+      },
+      "delta1": {
+        "functional": -0.14831,
+        "stressed": 0.07658,
+        "transient": 0.01038,
+        "persistent": 0.00212,
+        "vacant": 0.05924,
+        "stem_reserve": -0.00946,
+        "matrix_damage": 0.00012,
+        "sasp": 0.00634,
+        "reserve": -0.02685
+      },
+      "answer": {
+        "mechanism": "faster_clearance",
+        "recovery_pct": 96.0786161,
+        "excess_persistent_pp": 0.197813
+      }
+    },
+    {
+      "id": "train_39",
+      "organ": "metabolic_hepatic",
+      "age": 67,
+      "hit_fraction": 0.3441,
+      "before": {
+        "functional": 0.94373,
+        "stressed": 0.03232,
+        "transient": 0.00513,
+        "persistent": 0.00703,
+        "vacant": 0.01178,
+        "stem_reserve": 0.70278,
+        "matrix_damage": 0.09649,
+        "sasp": 0.03451,
+        "reserve": 0.70928
+      },
+      "delta1": {
+        "functional": -0.1987,
+        "stressed": 0.08011,
+        "transient": 0.0169,
+        "persistent": 0.00357,
+        "vacant": 0.09813,
+        "stem_reserve": -0.0027,
+        "matrix_damage": 0.00046,
+        "sasp": 0.00956,
+        "reserve": -0.06785
+      },
+      "answer": {
+        "mechanism": "impaired_regeneration",
+        "recovery_pct": 75.7447555,
+        "excess_persistent_pp": 0.9023909
+      }
+    },
+    {
+      "id": "train_40",
+      "organ": "pulmonary",
+      "age": 58,
+      "hit_fraction": 0.3147,
+      "before": {
+        "functional": 0.94457,
+        "stressed": 0.02893,
+        "transient": 0.00443,
+        "persistent": 0.00597,
+        "vacant": 0.01611,
+        "stem_reserve": 0.71117,
+        "matrix_damage": 0.11315,
+        "sasp": 0.02888,
+        "reserve": 0.72381
+      },
+      "delta1": {
+        "functional": -0.20902,
+        "stressed": 0.11185,
+        "transient": 0.01857,
+        "persistent": 0.00335,
+        "vacant": 0.07525,
+        "stem_reserve": -0.0049,
+        "matrix_damage": 0.00028,
+        "sasp": 0.00896,
+        "reserve": -0.0289
+      },
+      "answer": {
+        "mechanism": "impaired_repair",
+        "recovery_pct": 78.8084354,
+        "excess_persistent_pp": 1.3661224
+      }
+    },
+    {
+      "id": "train_41",
+      "organ": "musculoskeletal",
+      "age": 73,
+      "hit_fraction": 0.3053,
+      "before": {
+        "functional": 0.92386,
+        "stressed": 0.03709,
+        "transient": 0.00668,
+        "persistent": 0.01196,
+        "vacant": 0.02041,
+        "stem_reserve": 0.67692,
+        "matrix_damage": 0.12081,
+        "sasp": 0.05625,
+        "reserve": 0.5681
+      },
+      "delta1": {
+        "functional": -0.17848,
+        "stressed": 0.07062,
+        "transient": 0.01542,
+        "persistent": 0.00328,
+        "vacant": 0.08915,
+        "stem_reserve": -0.00147,
+        "matrix_damage": 0.00029,
+        "sasp": 0.00829,
+        "reserve": -0.04571
+      },
+      "answer": {
+        "mechanism": "impaired_regeneration",
+        "recovery_pct": 69.8338209,
+        "excess_persistent_pp": 0.9721265
+      }
+    },
+    {
+      "id": "train_42",
+      "organ": "integumentary_sensory",
+      "age": 68,
+      "hit_fraction": 0.1585,
+      "before": {
+        "functional": 0.92737,
+        "stressed": 0.03651,
+        "transient": 0.00677,
+        "persistent": 0.01197,
+        "vacant": 0.01737,
+        "stem_reserve": 0.64694,
+        "matrix_damage": 0.14124,
+        "sasp": 0.05756,
+        "reserve": 0.56835
+      },
+      "delta1": {
+        "functional": -0.0861,
+        "stressed": 0.03626,
+        "transient": 0.00828,
+        "persistent": 0.00186,
+        "vacant": 0.0397,
+        "stem_reserve": -0.00175,
+        "matrix_damage": 0.00022,
+        "sasp": 0.00476,
+        "reserve": -0.0277
+      },
+      "answer": {
+        "mechanism": "impaired_regeneration",
+        "recovery_pct": 82.8172246,
+        "excess_persistent_pp": 0.5152893
+      }
+    },
+    {
+      "id": "train_43",
+      "organ": "reproductive_germline",
+      "age": 41,
+      "hit_fraction": 0.1095,
+      "before": {
+        "functional": 0.94474,
+        "stressed": 0.02946,
+        "transient": 0.00352,
+        "persistent": 0.0034,
+        "vacant": 0.01888,
+        "stem_reserve": 0.83763,
+        "matrix_damage": 0.06119,
+        "sasp": 0.01631,
+        "reserve": 0.46804
+      },
+      "delta1": {
+        "functional": -0.07141,
+        "stressed": 0.03722,
+        "transient": 0.00492,
+        "persistent": 0.00078,
+        "vacant": 0.02848,
+        "stem_reserve": -0.00155,
+        "matrix_damage": 7e-05,
+        "sasp": 0.00223,
+        "reserve": -0.01412
+      },
+      "answer": {
+        "mechanism": "impaired_repair",
+        "recovery_pct": 78.9439846,
+        "excess_persistent_pp": 0.2390552
+      }
+    },
+    {
+      "id": "train_44",
+      "organ": "musculoskeletal",
+      "age": 60,
+      "hit_fraction": 0.2485,
+      "before": {
+        "functional": 0.94447,
+        "stressed": 0.03023,
+        "transient": 0.00464,
+        "persistent": 0.0064,
+        "vacant": 0.01427,
+        "stem_reserve": 0.73347,
+        "matrix_damage": 0.08888,
+        "sasp": 0.03041,
+        "reserve": 0.672
+      },
+      "delta1": {
+        "functional": -0.12668,
+        "stressed": 0.0583,
+        "transient": 0.01132,
+        "persistent": 0.00219,
+        "vacant": 0.05488,
+        "stem_reserve": -0.0043,
+        "matrix_damage": 0.00024,
+        "sasp": 0.00587,
+        "reserve": -0.03328
+      },
+      "answer": {
+        "mechanism": "impaired_autophagy",
+        "recovery_pct": 89.176405,
+        "excess_persistent_pp": 0.5849648
+      }
+    },
+    {
+      "id": "train_45",
+      "organ": "reproductive_germline",
+      "age": 64,
+      "hit_fraction": 0.29,
+      "before": {
+        "functional": 0.91654,
+        "stressed": 0.03598,
+        "transient": 0.00596,
+        "persistent": 0.00952,
+        "vacant": 0.03201,
+        "stem_reserve": 0.69836,
+        "matrix_damage": 0.09686,
+        "sasp": 0.04558,
+        "reserve": 0.43001
+      },
+      "delta1": {
+        "functional": -0.15869,
+        "stressed": 0.06727,
+        "transient": 0.01259,
+        "persistent": 0.00259,
+        "vacant": 0.07625,
+        "stem_reserve": -0.00274,
+        "matrix_damage": 0.00017,
+        "sasp": 0.00687,
+        "reserve": -0.0329
+      },
+      "answer": {
+        "mechanism": "faster_clearance",
+        "recovery_pct": 80.5369996,
+        "excess_persistent_pp": 0.5969316
+      }
+    },
+    {
+      "id": "train_46",
+      "organ": "integumentary_sensory",
+      "age": 57,
+      "hit_fraction": 0.2358,
+      "before": {
+        "functional": 0.95223,
+        "stressed": 0.02825,
+        "transient": 0.00419,
+        "persistent": 0.00523,
+        "vacant": 0.0101,
+        "stem_reserve": 0.75075,
+        "matrix_damage": 0.10076,
+        "sasp": 0.0255,
+        "reserve": 0.67412
+      },
+      "delta1": {
+        "functional": -0.11348,
+        "stressed": 0.05539,
+        "transient": 0.01069,
+        "persistent": 0.00204,
+        "vacant": 0.04537,
+        "stem_reserve": -0.00541,
+        "matrix_damage": 0.00035,
+        "sasp": 0.00566,
+        "reserve": -0.03958
+      },
+      "answer": {
+        "mechanism": "impaired_autophagy",
+        "recovery_pct": 92.5321389,
+        "excess_persistent_pp": 0.5026913
+      }
+    },
+    {
+      "id": "train_47",
+      "organ": "metabolic_hepatic",
+      "age": 35,
+      "hit_fraction": 0.1245,
+      "before": {
+        "functional": 0.97666,
+        "stressed": 0.01741,
+        "transient": 0.0015,
+        "persistent": 0.0009,
+        "vacant": 0.00353,
+        "stem_reserve": 0.89897,
+        "matrix_damage": 0.04102,
+        "sasp": 0.00437,
+        "reserve": 0.9008
+      },
+      "delta1": {
+        "functional": -0.05299,
+        "stressed": 0.02926,
+        "transient": 0.00523,
+        "persistent": 0.00077,
+        "vacant": 0.01772,
+        "stem_reserve": -0.0045,
+        "matrix_damage": 0.00014,
+        "sasp": 0.00225,
+        "reserve": -0.01732
+      },
+      "answer": {
+        "mechanism": "impaired_clearance",
+        "recovery_pct": 95.437251,
+        "excess_persistent_pp": 0.2430791
+      }
+    },
+    {
+      "id": "train_48",
+      "organ": "cardiovascular",
+      "age": 37,
+      "hit_fraction": 0.1948,
+      "before": {
+        "functional": 0.9708,
+        "stressed": 0.01859,
+        "transient": 0.00173,
+        "persistent": 0.00119,
+        "vacant": 0.00769,
+        "stem_reserve": 0.88963,
+        "matrix_damage": 0.06228,
+        "sasp": 0.00568,
+        "reserve": 0.83827
+      },
+      "delta1": {
+        "functional": -0.09723,
+        "stressed": 0.04546,
+        "transient": 0.00479,
+        "persistent": 0.00078,
+        "vacant": 0.0462,
+        "stem_reserve": -0.00405,
+        "matrix_damage": 0.00011,
+        "sasp": 0.00244,
+        "reserve": -0.0094
+      },
+      "answer": {
+        "mechanism": "faster_clearance",
+        "recovery_pct": 91.8535533,
+        "excess_persistent_pp": 0.0753967
+      }
+    },
+    {
+      "id": "train_49",
+      "organ": "musculoskeletal",
+      "age": 40,
+      "hit_fraction": 0.3147,
+      "before": {
+        "functional": 0.9725,
+        "stressed": 0.01829,
+        "transient": 0.00189,
+        "persistent": 0.00152,
+        "vacant": 0.0058,
+        "stem_reserve": 0.88115,
+        "matrix_damage": 0.04861,
+        "sasp": 0.00717,
+        "reserve": 0.85899
+      },
+      "delta1": {
+        "functional": -0.14998,
+        "stressed": 0.07437,
+        "transient": 0.00895,
+        "persistent": 0.00143,
+        "vacant": 0.06523,
+        "stem_reserve": -0.00805,
+        "matrix_damage": 0.00032,
+        "sasp": 0.00433,
+        "reserve": -0.04327
+      },
+      "answer": {
+        "mechanism": "faster_clearance",
+        "recovery_pct": 94.2149688,
+        "excess_persistent_pp": 0.1858021
+      }
+    },
+    {
+      "id": "train_50",
+      "organ": "integumentary_sensory",
+      "age": 44,
+      "hit_fraction": 0.3117,
+      "before": {
+        "functional": 0.96518,
+        "stressed": 0.0228,
+        "transient": 0.00277,
+        "persistent": 0.00258,
+        "vacant": 0.00668,
+        "stem_reserve": 0.82372,
+        "matrix_damage": 0.07246,
+        "sasp": 0.0125,
+        "reserve": 0.77337
+      },
+      "delta1": {
+        "functional": -0.14512,
+        "stressed": 0.07369,
+        "transient": 0.01519,
+        "persistent": 0.00249,
+        "vacant": 0.05375,
+        "stem_reserve": -0.00857,
+        "matrix_damage": 0.00051,
+        "sasp": 0.007,
+        "reserve": -0.05545
+      },
+      "answer": {
+        "mechanism": "impaired_clearance",
+        "recovery_pct": 92.8688238,
+        "excess_persistent_pp": 0.8646779
+      }
+    },
+    {
+      "id": "train_51",
+      "organ": "gi_microbiome",
+      "age": 60,
+      "hit_fraction": 0.3135,
+      "before": {
+        "functional": 0.94367,
+        "stressed": 0.032,
+        "transient": 0.00525,
+        "persistent": 0.00729,
+        "vacant": 0.0118,
+        "stem_reserve": 0.68303,
+        "matrix_damage": 0.05727,
+        "sasp": 0.03609,
+        "reserve": 0.68134
+      },
+      "delta1": {
+        "functional": -0.14932,
+        "stressed": 0.07248,
+        "transient": 0.0159,
+        "persistent": 0.0034,
+        "vacant": 0.05754,
+        "stem_reserve": -0.00699,
+        "matrix_damage": 0.00024,
+        "sasp": 0.00384,
+        "reserve": -0.04753
+      },
+      "answer": {
+        "mechanism": "reduced_secretion",
+        "recovery_pct": 92.5429857,
+        "excess_persistent_pp": 0.8367606
+      }
+    },
+    {
+      "id": "train_52",
+      "organ": "integumentary_sensory",
+      "age": 65,
+      "hit_fraction": 0.1313,
+      "before": {
+        "functional": 0.93759,
+        "stressed": 0.03337,
+        "transient": 0.00574,
+        "persistent": 0.00901,
+        "vacant": 0.01429,
+        "stem_reserve": 0.68539,
+        "matrix_damage": 0.126,
+        "sasp": 0.04366,
+        "reserve": 0.60359
+      },
+      "delta1": {
+        "functional": -0.0649,
+        "stressed": 0.03047,
+        "transient": 0.00647,
+        "persistent": 0.00135,
+        "vacant": 0.02662,
+        "stem_reserve": -0.00248,
+        "matrix_damage": 0.00017,
+        "sasp": 0.00116,
+        "reserve": -0.02098
+      },
+      "answer": {
+        "mechanism": "reduced_secretion",
+        "recovery_pct": 91.1203611,
+        "excess_persistent_pp": 0.3454709
+      }
+    },
+    {
+      "id": "train_53",
+      "organ": "neuro_brain",
+      "age": 42,
+      "hit_fraction": 0.3126,
+      "before": {
+        "functional": 0.96441,
+        "stressed": 0.01825,
+        "transient": 0.0022,
+        "persistent": 0.0023,
+        "vacant": 0.01284,
+        "stem_reserve": 0.87107,
+        "matrix_damage": 0.021,
+        "sasp": 0.01062,
+        "reserve": 0.86776
+      },
+      "delta1": {
+        "functional": -0.17743,
+        "stressed": 0.07263,
+        "transient": 0.01118,
+        "persistent": 0.00172,
+        "vacant": 0.0919,
+        "stem_reserve": -0.00217,
+        "matrix_damage": 8e-05,
+        "sasp": 0.00492,
+        "reserve": -0.02838
+      },
+      "answer": {
+        "mechanism": "impaired_regeneration",
+        "recovery_pct": 74.668156,
+        "excess_persistent_pp": 0.407252
+      }
+    },
+    {
+      "id": "train_54",
+      "organ": "cardiovascular",
+      "age": 44,
+      "hit_fraction": 0.1933,
+      "before": {
+        "functional": 0.96141,
+        "stressed": 0.0224,
+        "transient": 0.00253,
+        "persistent": 0.00224,
+        "vacant": 0.01142,
+        "stem_reserve": 0.82223,
+        "matrix_damage": 0.07806,
+        "sasp": 0.01077,
+        "reserve": 0.78761
+      },
+      "delta1": {
+        "functional": -0.09954,
+        "stressed": 0.04498,
+        "transient": 0.00694,
+        "persistent": 0.00122,
+        "vacant": 0.0464,
+        "stem_reserve": -0.00337,
+        "matrix_damage": 0.00017,
+        "sasp": 0.0035,
+        "reserve": -0.00954
+      },
+      "answer": {
+        "mechanism": "impaired_autophagy",
+        "recovery_pct": 89.2070743,
+        "excess_persistent_pp": 0.2247241
+      }
+    },
+    {
+      "id": "train_55",
+      "organ": "cardiovascular",
+      "age": 38,
+      "hit_fraction": 0.1015,
+      "before": {
+        "functional": 0.96772,
+        "stressed": 0.01994,
+        "transient": 0.00198,
+        "persistent": 0.00147,
+        "vacant": 0.00889,
+        "stem_reserve": 0.86765,
+        "matrix_damage": 0.06501,
+        "sasp": 0.00701,
+        "reserve": 0.82898
+      },
+      "delta1": {
+        "functional": -0.06517,
+        "stressed": 0.03588,
+        "transient": 0.00408,
+        "persistent": 0.00061,
+        "vacant": 0.0246,
+        "stem_reserve": -0.00201,
+        "matrix_damage": 6e-05,
+        "sasp": 0.0018,
+        "reserve": -0.00577
+      },
+      "answer": {
+        "mechanism": "impaired_repair",
+        "recovery_pct": 84.4849756,
+        "excess_persistent_pp": 0.1550752
+      }
+    },
+    {
+      "id": "train_56",
+      "organ": "neuro_brain",
+      "age": 39,
+      "hit_fraction": 0.2434,
+      "before": {
+        "functional": 0.96671,
+        "stressed": 0.01748,
+        "transient": 0.00202,
+        "persistent": 0.00197,
+        "vacant": 0.01182,
+        "stem_reserve": 0.88484,
+        "matrix_damage": 0.01927,
+        "sasp": 0.00908,
+        "reserve": 0.88317
+      },
+      "delta1": {
+        "functional": -0.13098,
+        "stressed": 0.05659,
+        "transient": 0.00838,
+        "persistent": 0.00127,
+        "vacant": 0.06474,
+        "stem_reserve": -0.00304,
+        "matrix_damage": 6e-05,
+        "sasp": 0.00366,
+        "reserve": -0.02086
+      },
+      "answer": {
+        "mechanism": "impaired_autophagy",
+        "recovery_pct": 83.4804072,
+        "excess_persistent_pp": 0.2870917
+      }
+    },
+    {
+      "id": "train_57",
+      "organ": "pulmonary",
+      "age": 48,
+      "hit_fraction": 0.214,
+      "before": {
+        "functional": 0.96327,
+        "stressed": 0.02203,
+        "transient": 0.00269,
+        "persistent": 0.00264,
+        "vacant": 0.00937,
+        "stem_reserve": 0.81364,
+        "matrix_damage": 0.08201,
+        "sasp": 0.01278,
+        "reserve": 0.80744
+      },
+      "delta1": {
+        "functional": -0.10642,
+        "stressed": 0.04962,
+        "transient": 0.00815,
+        "persistent": 0.00141,
+        "vacant": 0.04724,
+        "stem_reserve": -0.00436,
+        "matrix_damage": 0.00017,
+        "sasp": 0.00187,
+        "reserve": -0.01705
+      },
+      "answer": {
+        "mechanism": "reduced_secretion",
+        "recovery_pct": 91.6216332,
+        "excess_persistent_pp": 0.2817803
+      }
+    },
+    {
+      "id": "train_58",
+      "organ": "cardiovascular",
+      "age": 45,
+      "hit_fraction": 0.1976,
+      "before": {
+        "functional": 0.96353,
+        "stressed": 0.02157,
+        "transient": 0.00237,
+        "persistent": 0.00203,
+        "vacant": 0.0105,
+        "stem_reserve": 0.83864,
+        "matrix_damage": 0.07877,
+        "sasp": 0.00978,
+        "reserve": 0.78526
+      },
+      "delta1": {
+        "functional": -0.10914,
+        "stressed": 0.04609,
+        "transient": 0.00688,
+        "persistent": 0.00116,
+        "vacant": 0.05501,
+        "stem_reserve": -0.00215,
+        "matrix_damage": 0.00017,
+        "sasp": 0.00339,
+        "reserve": -0.01079
+      },
+      "answer": {
+        "mechanism": "impaired_regeneration",
+        "recovery_pct": 81.4313256,
+        "excess_persistent_pp": 0.2112937
+      }
+    },
+    {
+      "id": "train_59",
+      "organ": "immune_hematopoietic",
+      "age": 67,
+      "hit_fraction": 0.2135,
+      "before": {
+        "functional": 0.94221,
+        "stressed": 0.03272,
+        "transient": 0.0053,
+        "persistent": 0.0073,
+        "vacant": 0.01246,
+        "stem_reserve": 0.68065,
+        "matrix_damage": 0.0412,
+        "sasp": 0.03633,
+        "reserve": 0.65308
+      },
+      "delta1": {
+        "functional": -0.12036,
+        "stressed": 0.04897,
+        "transient": 0.01059,
+        "persistent": 0.00231,
+        "vacant": 0.05849,
+        "stem_reserve": -0.00196,
+        "matrix_damage": 9e-05,
+        "sasp": 0.00623,
+        "reserve": -0.02367
+      },
+      "answer": {
+        "mechanism": "impaired_regeneration",
+        "recovery_pct": 79.3490113,
+        "excess_persistent_pp": 0.5590119
+      }
+    }
+  ],
+  "test": [
+    {
+      "id": "test_00",
+      "organ": "metabolic_hepatic",
+      "age": 53,
+      "hit_fraction": 0.1887,
+      "before": {
+        "functional": 0.96193,
+        "stressed": 0.02477,
+        "transient": 0.00311,
+        "persistent": 0.00303,
+        "vacant": 0.00716,
+        "stem_reserve": 0.78517,
+        "matrix_damage": 0.06762,
+        "sasp": 0.01494,
+        "reserve": 0.79597
+      },
+      "delta1": {
+        "functional": -0.08553,
+        "stressed": 0.04415,
+        "transient": 0.00612,
+        "persistent": 0.00122,
+        "vacant": 0.03404,
+        "stem_reserve": -0.00539,
+        "matrix_damage": 0.00021,
+        "sasp": 0.00361,
+        "reserve": -0.0272
+      }
+    },
+    {
+      "id": "test_01",
+      "organ": "pulmonary",
+      "age": 74,
+      "hit_fraction": 0.2127,
+      "before": {
+        "functional": 0.92477,
+        "stressed": 0.03434,
+        "transient": 0.00631,
+        "persistent": 0.01153,
+        "vacant": 0.02304,
+        "stem_reserve": 0.63868,
+        "matrix_damage": 0.15193,
+        "sasp": 0.05511,
+        "reserve": 0.68331
+      },
+      "delta1": {
+        "functional": -0.11185,
+        "stressed": 0.04787,
+        "transient": 0.01081,
+        "persistent": 0.00235,
+        "vacant": 0.05081,
+        "stem_reserve": -0.00255,
+        "matrix_damage": 0.00015,
+        "sasp": 0.00275,
+        "reserve": -0.01646
+      }
+    },
+    {
+      "id": "test_02",
+      "organ": "neuro_brain",
+      "age": 88,
+      "hit_fraction": 0.1098,
+      "before": {
+        "functional": 0.81757,
+        "stressed": 0.04954,
+        "transient": 0.01216,
+        "persistent": 0.04182,
+        "vacant": 0.0789,
+        "stem_reserve": 0.51406,
+        "matrix_damage": 0.08917,
+        "sasp": 0.1771,
+        "reserve": 0.48063
+      },
+      "delta1": {
+        "functional": -0.06745,
+        "stressed": 0.02981,
+        "transient": 0.00709,
+        "persistent": 0.00186,
+        "vacant": 0.0287,
+        "stem_reserve": -0.0004,
+        "matrix_damage": 3e-05,
+        "sasp": 0.00367,
+        "reserve": -0.00666
+      }
+    },
+    {
+      "id": "test_03",
+      "organ": "integumentary_sensory",
+      "age": 67,
+      "hit_fraction": 0.1623,
+      "before": {
+        "functional": 0.93707,
+        "stressed": 0.03358,
+        "transient": 0.00581,
+        "persistent": 0.00925,
+        "vacant": 0.01429,
+        "stem_reserve": 0.68864,
+        "matrix_damage": 0.1292,
+        "sasp": 0.04483,
+        "reserve": 0.59222
+      },
+      "delta1": {
+        "functional": -0.08018,
+        "stressed": 0.03765,
+        "transient": 0.00808,
+        "persistent": 0.00169,
+        "vacant": 0.03276,
+        "stem_reserve": -0.00309,
+        "matrix_damage": 0.00022,
+        "sasp": 0.00448,
+        "reserve": -0.02549
+      }
+    },
+    {
+      "id": "test_04",
+      "organ": "musculoskeletal",
+      "age": 52,
+      "hit_fraction": 0.1399,
+      "before": {
+        "functional": 0.95543,
+        "stressed": 0.02596,
+        "transient": 0.00354,
+        "persistent": 0.00412,
+        "vacant": 0.01095,
+        "stem_reserve": 0.77632,
+        "matrix_damage": 0.0716,
+        "sasp": 0.01954,
+        "reserve": 0.74098
+      },
+      "delta1": {
+        "functional": -0.07005,
+        "stressed": 0.03284,
+        "transient": 0.00575,
+        "persistent": 0.00106,
+        "vacant": 0.0304,
+        "stem_reserve": -0.00275,
+        "matrix_damage": 0.00014,
+        "sasp": 0.00293,
+        "reserve": -0.01925
+      }
+    },
+    {
+      "id": "test_05",
+      "organ": "reproductive_germline",
+      "age": 51,
+      "hit_fraction": 0.2782,
+      "before": {
+        "functional": 0.9283,
+        "stressed": 0.0339,
+        "transient": 0.0049,
+        "persistent": 0.00624,
+        "vacant": 0.02666,
+        "stem_reserve": 0.75744,
+        "matrix_damage": 0.08137,
+        "sasp": 0.03011,
+        "reserve": 0.40754
+      },
+      "delta1": {
+        "functional": -0.15151,
+        "stressed": 0.06554,
+        "transient": 0.01207,
+        "persistent": 0.00225,
+        "vacant": 0.07164,
+        "stem_reserve": -0.00312,
+        "matrix_damage": 0.00014,
+        "sasp": 0.00239,
+        "reserve": -0.02855
+      }
+    },
+    {
+      "id": "test_06",
+      "organ": "reproductive_germline",
+      "age": 82,
+      "hit_fraction": 0.2208,
+      "before": {
+        "functional": 0.85833,
+        "stressed": 0.04644,
+        "transient": 0.01008,
+        "persistent": 0.02612,
+        "vacant": 0.05902,
+        "stem_reserve": 0.55622,
+        "matrix_damage": 0.15076,
+        "sasp": 0.11897,
+        "reserve": 0.319
+      },
+      "delta1": {
+        "functional": -0.14448,
+        "stressed": 0.06839,
+        "transient": 0.01451,
+        "persistent": 0.00336,
+        "vacant": 0.05822,
+        "stem_reserve": -0.00123,
+        "matrix_damage": 0.00012,
+        "sasp": 0.00751,
+        "reserve": -0.0222
+      }
+    },
+    {
+      "id": "test_07",
+      "organ": "pulmonary",
+      "age": 50,
+      "hit_fraction": 0.1939,
+      "before": {
+        "functional": 0.96191,
+        "stressed": 0.02254,
+        "transient": 0.00283,
+        "persistent": 0.00289,
+        "vacant": 0.00983,
+        "stem_reserve": 0.80385,
+        "matrix_damage": 0.0853,
+        "sasp": 0.014,
+        "reserve": 0.80247
+      },
+      "delta1": {
+        "functional": -0.09695,
+        "stressed": 0.0449,
+        "transient": 0.00837,
+        "persistent": 0.00142,
+        "vacant": 0.04227,
+        "stem_reserve": -0.00383,
+        "matrix_damage": 0.00016,
+        "sasp": 0.00405,
+        "reserve": -0.01547
+      }
+    },
+    {
+      "id": "test_08",
+      "organ": "renal",
+      "age": 55,
+      "hit_fraction": 0.1033,
+      "before": {
+        "functional": 0.94931,
+        "stressed": 0.02675,
+        "transient": 0.00374,
+        "persistent": 0.00441,
+        "vacant": 0.01578,
+        "stem_reserve": 0.73745,
+        "matrix_damage": 0.08178,
+        "sasp": 0.02118,
+        "reserve": 0.78293
+      },
+      "delta1": {
+        "functional": -0.05936,
+        "stressed": 0.02428,
+        "transient": 0.00434,
+        "persistent": 0.00084,
+        "vacant": 0.02989,
+        "stem_reserve": -0.00078,
+        "matrix_damage": 0.00023,
+        "sasp": 0.00233,
+        "reserve": -0.02434
+      }
+    },
+    {
+      "id": "test_09",
+      "organ": "immune_hematopoietic",
+      "age": 63,
+      "hit_fraction": 0.1866,
+      "before": {
+        "functional": 0.94773,
+        "stressed": 0.03077,
+        "transient": 0.00467,
+        "persistent": 0.00583,
+        "vacant": 0.01099,
+        "stem_reserve": 0.70463,
+        "matrix_damage": 0.03717,
+        "sasp": 0.02911,
+        "reserve": 0.6778
+      },
+      "delta1": {
+        "functional": -0.08812,
+        "stressed": 0.04309,
+        "transient": 0.00881,
+        "persistent": 0.00184,
+        "vacant": 0.03439,
+        "stem_reserve": -0.00429,
+        "matrix_damage": 6e-05,
+        "sasp": 0.00143,
+        "reserve": -0.01398
+      }
+    },
+    {
+      "id": "test_10",
+      "organ": "metabolic_hepatic",
+      "age": 71,
+      "hit_fraction": 0.2147,
+      "before": {
+        "functional": 0.92787,
+        "stressed": 0.0378,
+        "transient": 0.00682,
+        "persistent": 0.01125,
+        "vacant": 0.01627,
+        "stem_reserve": 0.64215,
+        "matrix_damage": 0.11594,
+        "sasp": 0.0546,
+        "reserve": 0.66156
+      },
+      "delta1": {
+        "functional": -0.10526,
+        "stressed": 0.04912,
+        "transient": 0.01141,
+        "persistent": 0.0027,
+        "vacant": 0.04203,
+        "stem_reserve": -0.00402,
+        "matrix_damage": 0.00026,
+        "sasp": 0.00686,
+        "reserve": -0.03255
+      }
+    },
+    {
+      "id": "test_11",
+      "organ": "integumentary_sensory",
+      "age": 83,
+      "hit_fraction": 0.1741,
+      "before": {
+        "functional": 0.89384,
+        "stressed": 0.04487,
+        "transient": 0.00999,
+        "persistent": 0.02475,
+        "vacant": 0.02655,
+        "stem_reserve": 0.57678,
+        "matrix_damage": 0.19986,
+        "sasp": 0.11426,
+        "reserve": 0.44463
+      },
+      "delta1": {
+        "functional": -0.102,
+        "stressed": 0.04946,
+        "transient": 0.01159,
+        "persistent": 0.00283,
+        "vacant": 0.03812,
+        "stem_reserve": -0.00222,
+        "matrix_damage": 0.0002,
+        "sasp": 0.00643,
+        "reserve": -0.02532
+      }
+    },
+    {
+      "id": "test_12",
+      "organ": "immune_hematopoietic",
+      "age": 73,
+      "hit_fraction": 0.1808,
+      "before": {
+        "functional": 0.92922,
+        "stressed": 0.03697,
+        "transient": 0.00671,
+        "persistent": 0.01109,
+        "vacant": 0.01602,
+        "stem_reserve": 0.63158,
+        "matrix_damage": 0.04957,
+        "sasp": 0.05449,
+        "reserve": 0.60598
+      },
+      "delta1": {
+        "functional": -0.08806,
+        "stressed": 0.04096,
+        "transient": 0.00967,
+        "persistent": 0.00229,
+        "vacant": 0.03514,
+        "stem_reserve": -0.00335,
+        "matrix_damage": 7e-05,
+        "sasp": 0.00591,
+        "reserve": -0.01563
+      }
+    },
+    {
+      "id": "test_13",
+      "organ": "pulmonary",
+      "age": 54,
+      "hit_fraction": 0.3362,
+      "before": {
+        "functional": 0.95613,
+        "stressed": 0.02479,
+        "transient": 0.00338,
+        "persistent": 0.00386,
+        "vacant": 0.01184,
+        "stem_reserve": 0.7688,
+        "matrix_damage": 0.0955,
+        "sasp": 0.01872,
+        "reserve": 0.77605
+      },
+      "delta1": {
+        "functional": -0.21371,
+        "stressed": 0.11522,
+        "transient": 0.0178,
+        "persistent": 0.00298,
+        "vacant": 0.07772,
+        "stem_reserve": -0.00616,
+        "matrix_damage": 0.00029,
+        "sasp": 0.00827,
+        "reserve": -0.03049
+      }
+    },
+    {
+      "id": "test_14",
+      "organ": "neuro_brain",
+      "age": 67,
+      "hit_fraction": 0.2677,
+      "before": {
+        "functional": 0.91632,
+        "stressed": 0.03219,
+        "transient": 0.00583,
+        "persistent": 0.01136,
+        "vacant": 0.0343,
+        "stem_reserve": 0.68351,
+        "matrix_damage": 0.04385,
+        "sasp": 0.05231,
+        "reserve": 0.7151
+      },
+      "delta1": {
+        "functional": -0.14809,
+        "stressed": 0.06042,
+        "transient": 0.01176,
+        "persistent": 0.00249,
+        "vacant": 0.07342,
+        "stem_reserve": -0.00193,
+        "matrix_damage": 7e-05,
+        "sasp": 0.00631,
+        "reserve": -0.01978
+      }
+    },
+    {
+      "id": "test_15",
+      "organ": "musculoskeletal",
+      "age": 52,
+      "hit_fraction": 0.3411,
+      "before": {
+        "functional": 0.96137,
+        "stressed": 0.02338,
+        "transient": 0.003,
+        "persistent": 0.00323,
+        "vacant": 0.00902,
+        "stem_reserve": 0.81142,
+        "matrix_damage": 0.06766,
+        "sasp": 0.01537,
+        "reserve": 0.76781
+      },
+      "delta1": {
+        "functional": -0.16824,
+        "stressed": 0.08055,
+        "transient": 0.01155,
+        "persistent": 0.00206,
+        "vacant": 0.07407,
+        "stem_reserve": -0.00735,
+        "matrix_damage": 0.00034,
+        "sasp": 0.00596,
+        "reserve": -0.04652
+      }
+    },
+    {
+      "id": "test_16",
+      "organ": "gi_microbiome",
+      "age": 72,
+      "hit_fraction": 0.2969,
+      "before": {
+        "functional": 0.92143,
+        "stressed": 0.03889,
+        "transient": 0.00768,
+        "persistent": 0.01448,
+        "vacant": 0.01753,
+        "stem_reserve": 0.60954,
+        "matrix_damage": 0.07981,
+        "sasp": 0.07027,
+        "reserve": 0.59482
+      },
+      "delta1": {
+        "functional": -0.14573,
+        "stressed": 0.06684,
+        "transient": 0.01852,
+        "persistent": 0.00432,
+        "vacant": 0.05604,
+        "stem_reserve": -0.00521,
+        "matrix_damage": 0.00024,
+        "sasp": 0.01064,
+        "reserve": -0.04287
+      }
+    },
+    {
+      "id": "test_17",
+      "organ": "cardiovascular",
+      "age": 46,
+      "hit_fraction": 0.1161,
+      "before": {
+        "functional": 0.9597,
+        "stressed": 0.02308,
+        "transient": 0.00268,
+        "persistent": 0.00248,
+        "vacant": 0.01206,
+        "stem_reserve": 0.81186,
+        "matrix_damage": 0.08227,
+        "sasp": 0.01192,
+        "reserve": 0.77413
+      },
+      "delta1": {
+        "functional": -0.06,
+        "stressed": 0.02701,
+        "transient": 0.00419,
+        "persistent": 0.00074,
+        "vacant": 0.02806,
+        "stem_reserve": -0.00196,
+        "matrix_damage": 9e-05,
+        "sasp": 0.00101,
+        "reserve": -0.00575
+      }
+    },
+    {
+      "id": "test_18",
+      "organ": "musculoskeletal",
+      "age": 50,
+      "hit_fraction": 0.1778,
+      "before": {
+        "functional": 0.95917,
+        "stressed": 0.02437,
+        "transient": 0.00318,
+        "persistent": 0.00348,
+        "vacant": 0.0098,
+        "stem_reserve": 0.79554,
+        "matrix_damage": 0.06697,
+        "sasp": 0.01652,
+        "reserve": 0.76169
+      },
+      "delta1": {
+        "functional": -0.08809,
+        "stressed": 0.04181,
+        "transient": 0.00584,
+        "persistent": 0.0011,
+        "vacant": 0.03934,
+        "stem_reserve": -0.00371,
+        "matrix_damage": 0.00018,
+        "sasp": 0.00316,
+        "reserve": -0.02452
+      }
+    },
+    {
+      "id": "test_19",
+      "organ": "gi_microbiome",
+      "age": 79,
+      "hit_fraction": 0.344,
+      "before": {
+        "functional": 0.9131,
+        "stressed": 0.04099,
+        "transient": 0.00857,
+        "persistent": 0.01809,
+        "vacant": 0.01925,
+        "stem_reserve": 0.59571,
+        "matrix_damage": 0.09014,
+        "sasp": 0.08669,
+        "reserve": 0.5669
+      },
+      "delta1": {
+        "functional": -0.20281,
+        "stressed": 0.07651,
+        "transient": 0.02007,
+        "persistent": 0.00506,
+        "vacant": 0.10118,
+        "stem_reserve": -0.0015,
+        "matrix_damage": 0.00029,
+        "sasp": 0.01216,
+        "reserve": -0.06376
+      }
+    },
+    {
+      "id": "test_20",
+      "organ": "renal",
+      "age": 74,
+      "hit_fraction": 0.2953,
+      "before": {
+        "functional": 0.91055,
+        "stressed": 0.03818,
+        "transient": 0.00714,
+        "persistent": 0.01324,
+        "vacant": 0.03089,
+        "stem_reserve": 0.61686,
+        "matrix_damage": 0.13784,
+        "sasp": 0.06261,
+        "reserve": 0.63784
+      },
+      "delta1": {
+        "functional": -0.16066,
+        "stressed": 0.06753,
+        "transient": 0.01714,
+        "persistent": 0.00376,
+        "vacant": 0.07224,
+        "stem_reserve": -0.00283,
+        "matrix_damage": 0.00052,
+        "sasp": 0.00924,
+        "reserve": -0.05538
+      }
+    },
+    {
+      "id": "test_21",
+      "organ": "cardiovascular",
+      "age": 62,
+      "hit_fraction": 0.3373,
+      "before": {
+        "functional": 0.9404,
+        "stressed": 0.03011,
+        "transient": 0.00442,
+        "persistent": 0.00566,
+        "vacant": 0.01941,
+        "stem_reserve": 0.72901,
+        "matrix_damage": 0.12125,
+        "sasp": 0.02732,
+        "reserve": 0.66515
+      },
+      "delta1": {
+        "functional": -0.19886,
+        "stressed": 0.0782,
+        "transient": 0.01498,
+        "persistent": 0.00289,
+        "vacant": 0.10279,
+        "stem_reserve": -0.00143,
+        "matrix_damage": 0.0003,
+        "sasp": 0.00788,
+        "reserve": -0.01954
+      }
+    },
+    {
+      "id": "test_22",
+      "organ": "immune_hematopoietic",
+      "age": 47,
+      "hit_fraction": 0.2794,
+      "before": {
+        "functional": 0.96653,
+        "stressed": 0.02277,
+        "transient": 0.00257,
+        "persistent": 0.0021,
+        "vacant": 0.00603,
+        "stem_reserve": 0.81581,
+        "matrix_damage": 0.02393,
+        "sasp": 0.01047,
+        "reserve": 0.7879
+      },
+      "delta1": {
+        "functional": -0.15076,
+        "stressed": 0.0652,
+        "transient": 0.01079,
+        "persistent": 0.00194,
+        "vacant": 0.07284,
+        "stem_reserve": -0.00404,
+        "matrix_damage": 0.00011,
+        "sasp": 0.00571,
+        "reserve": -0.0308
+      }
+    },
+    {
+      "id": "test_23",
+      "organ": "neuro_brain",
+      "age": 87,
+      "hit_fraction": 0.1872,
+      "before": {
+        "functional": 0.85442,
+        "stressed": 0.04485,
+        "transient": 0.01013,
+        "persistent": 0.02971,
+        "vacant": 0.06089,
+        "stem_reserve": 0.57832,
+        "matrix_damage": 0.07513,
+        "sasp": 0.1305,
+        "reserve": 0.53307
+      },
+      "delta1": {
+        "functional": -0.10112,
+        "stressed": 0.03957,
+        "transient": 0.01052,
+        "persistent": 0.00253,
+        "vacant": 0.0485,
+        "stem_reserve": -0.00089,
+        "matrix_damage": 4e-05,
+        "sasp": 0.00549,
+        "reserve": -0.01114
+      }
+    }
+  ],
+  "packet_id": "54fa28cc87e8d61d992c40bd6f0222d2dd3a0eeba15d69a59ed70f334dafc80f"
+}

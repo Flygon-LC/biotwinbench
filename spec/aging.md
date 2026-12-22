@@ -1,6 +1,6 @@
 # Whole-body aging and cellular senescence
 
-This model asks what happens to organ function when damaged tissue accumulates, signals to other organs and competes for repair capacity. It represents ten broad systems with 182 dynamic variables. All rate constants and inter-system weights are hypotheses. A tissue site is an abstract unit of local capacity. It has no fixed conversion to a cell count, sample volume, biomarker or clinical threshold.
+This model asks what happens to organ function when damaged tissue accumulates, signals to other organs and competes for repair capacity. By default it represents ten broad systems with 182 dynamic variables. Use `--feedback combined` to add local immune workload and replicative stress to all ten systems. See [the experimental modes and comparisons with human data](aging_feedback.md). All rate constants and inter-system weights are hypotheses. A tissue site is an abstract unit of local capacity. It has no fixed conversion to a cell count, sample volume, biomarker or clinical threshold.
 
 ## Compare a baseline with human tissue RNA
 

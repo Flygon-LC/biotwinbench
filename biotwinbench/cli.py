@@ -271,6 +271,20 @@ def cmd_leaderboard(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_aging_feedback(args):
+    from .simulators.aging_feedback import validate
+
+    report = validate()
+    if args.html:
+        from .simulators.aging_feedback_view import render
+
+        page = render(report)
+        args.html.parent.mkdir(parents=True, exist_ok=True)
+        args.html.write_text(page, encoding="utf-8")
+    print(json.dumps(report, indent=2, allow_nan=False))
+    return 0
+
+
 def cmd_aging_rna(args):
     from .simulators import aging_rna
 
@@ -311,6 +325,7 @@ def cmd_aging(args):
         "end_age": args.end_age,
         "steps_per_year": args.steps_per_year,
         "change_age": args.change_age,
+        "feedback": args.feedback,
     }
     if (args.injury_age is not None or args.injury_fraction is not None) and not (
         args.injury_organ or args.scenario == "local_injury"
@@ -351,8 +366,15 @@ def cmd_aging(args):
             if name != "baseline" and name not in runs:
                 runs[name] = aging.simulate(name, **options, **event)
         initial = args.scenario
-        if initial == "baseline" and args.injury_organ:
+        if initial in (None, "baseline") and args.injury_organ:
             initial = "local_injury"
+        elif initial is None and len(runs) == 1:
+            # Comparison baselines must not become the selected simulation.
+            initial = "baseline"
+        if args.feedback != "original":
+            for mode in aging.FEEDBACK_MODES:
+                if mode != args.feedback:
+                    runs[mode + "_baseline"] = aging.simulate(**{**options, "feedback": mode})
         page = render(runs, selected=initial)
         args.html.parent.mkdir(parents=True, exist_ok=True)
         args.html.write_text(page, encoding="utf-8")
@@ -651,7 +673,7 @@ def main(argv: list[str] | None = None) -> int:
     from .challenge.aging_leaderboard import command as recovery_leaderboard
 
     p_board = sub.add_parser("aging-leaderboard", help="Replay the retired matched tissue recovery pilot")
-    p_board.add_argument("--archive", type=Path, default=Path("evals/aging_recovery"))
+    p_board.add_argument("--archive", type=Path, default=Path("evals/aging_recovery_v2"), help="Default evals/aging_recovery_v2. Use evals/aging_recovery for the first pilot.")
     p_board.add_argument("--check", action="store_true", help="Require the saved report and scores to match")
     p_board.add_argument("--regenerate", action="store_true", help="Resimulate all cases from the retired seed")
     p_board.add_argument("--workers", type=int, choices=range(1, 9), default=1, help="Workers for regeneration")
@@ -659,6 +681,10 @@ def main(argv: list[str] | None = None) -> int:
     p_board.add_argument("--md-out", type=Path)
     p_board.add_argument("--html", type=Path, help="Write a self-contained interactive leaderboard")
     p_board.set_defaults(func=recovery_leaderboard)
+
+    p_feedback = sub.add_parser("aging-feedback", help="Compare tissue feedback loops against human measurements")
+    p_feedback.add_argument("--html", type=Path, help="Write a self-contained comparison of feedback modes and age")
+    p_feedback.set_defaults(func=cmd_aging_feedback)
 
     p_rna = sub.add_parser("aging-rna", help="Test tissue RNA readouts against held-out GTEx donor groups")
     p_rna.add_argument("--html", type=Path, help="Write a self-contained tissue and age comparison")
@@ -698,9 +724,10 @@ def main(argv: list[str] | None = None) -> int:
     p_inq.add_argument("--reference", action="store_true", help="Run the public-input reference and print its grade")
     p_inq.set_defaults(func=cmd_inquiry)
 
-    from .simulators.aging import PROFILES, SCENARIOS
+    from .simulators.aging import FEEDBACK_MODES, PROFILES, SCENARIOS
 
     p_age = sub.add_parser("aging", help="Simulate cellular senescence and whole-body aging")
+    p_age.add_argument("--feedback", choices=FEEDBACK_MODES, default="original", help="Experimental immune workload and replication feedback from age 20, default original")
     p_age.add_argument("--scenario", choices=SCENARIOS, help="Default baseline in JSON, all scenarios in HTML")
     p_age.add_argument("--seed", type=int, default=42, help="Developmental seed, default 42")
     p_age.add_argument("--arm", choices=("original", "reciprocal"), default="original", help="Developmental arm, default original")

@@ -22,6 +22,8 @@ _TISSUE = (
     "repair_signal",
     "inflammatory_signal",
     "nutrient_stress",
+    "immune_workload",
+    "replicative_stress",
     "capacity",
 )
 
@@ -57,6 +59,7 @@ def render(runs: dict[str, dict], *, selected: str | None = None) -> str:
             raise ValueError(f"{name!r} ages do not match the baseline")
         data[name] = {
             "seed": run.get("seed"),
+            "feedback": run.get("feedback", "original"),
             "arm": run.get("arm"),
             "change_age": run.get("change_age"),
             "mechanisms": run.get("mechanisms", {}),
@@ -70,8 +73,20 @@ def render(runs: dict[str, dict], *, selected: str | None = None) -> str:
                 for s in systems
             },
         }
+    # In a comparison, zero denotes a disabled feedback path. Do not add
+    # unmodeled fields to a historical report containing only original runs.
+    if any(run["feedback"] != "original" for run in data.values()):
+        for run in data.values():
+            if run["feedback"] == "original":
+                for series in run["tissues"].values():
+                    for key in ("immune_workload", "replicative_stress"):
+                        series[key] = [0.0] * len(ages)
     # An injury-only reference isolates the mechanism in a combined run.
-    reference = "baseline"
+    reference = (
+        "original_baseline"
+        if selected == "baseline" and "original_baseline" in data
+        else "baseline"
+    )
     if (
         selected != "local_injury"
         and data[selected]["injury"]
@@ -310,6 +325,10 @@ const changes = r => Object.entries(r.mechanisms).filter(([,factor])=>factor!==1
 function describe(name) {
   const r = runs[name];
   const notes = [];
+  if (r.feedback==="combined") notes.push("Immune workload and replicative stress act from age 20.");
+  if (r.feedback==="immune") notes.push("Immune workload acts from age 20. Replicative stress is disabled and shown as zero.");
+  if (r.feedback==="replication") notes.push("Replicative stress acts from age 20. Immune workload is disabled and shown as zero.");
+  if (r.feedback==="original" && runs.original_baseline) notes.push("Both experimental feedback paths are disabled and shown as zero.");
   if (changes(r).length) {
     const start = r.change_age;
     const timing = start==null ? "" : (Number(age.value)<start ? "Starts at age " : "Active since age ")+start+" · ";
@@ -454,7 +473,8 @@ function update() {
   }
   $("source").textContent = [scenario.value,reference.value].map(name => {
     const run = runs[name];
-    return [label(name),run.seed!=null ? "Seed "+run.seed : "",run.arm ? label(run.arm)+" arm" : ""]
+    return [label(name),run.seed!=null ? "Seed "+run.seed : "",run.arm ? label(run.arm)+" arm" : "",
+            run.feedback!=="original" ? label(run.feedback)+" feedback" : ""]
       .filter(Boolean).join(" · ");
   }).join(" vs. ")+ " · "+ages.length+" annual observations · "+systems.length+" organ systems";
   $("focus").textContent = label(organ.value)+" · Age "+age.value;

@@ -197,7 +197,7 @@ def aggregate_leaderboard(runs_dir: Path, root: Path | None = None) -> dict[str,
             overall_mean = weighted_score_sum / total_tasks if total_tasks else 0.0
             overall_pass = total_passed / total_tasks if total_tasks else 0.0
             layer_pass_rates = []
-            for _lid, bkts in layer_buckets.items():
+            for bkts in layer_buckets.values():
                 lp = sum(x[0] for x in bkts)
                 lt = sum(x[1] for x in bkts)
                 if lt > 0:
@@ -282,6 +282,11 @@ def render_leaderboard_markdown(lb: dict[str, Any]) -> str:
     has_extreme = any((e.get("extreme_total") or 0) > 0 for e in lb.get("entries", []))
     lines = [
         f"# BioTwinBench v{lb.get('version', __version__)} — Blind Multi-Model Leaderboard",
+        "",
+        (
+            "[Aging recovery · Round 2](https://github.com/Flygon-LC/biotwinbench/blob/main/evals/aging_recovery_v2/LEADERBOARD.md) "
+            "ranks models separately on 24 matched synthetic injury cases. [Interactive results](https://labs.flygonlc.com/aging/bench#recovery)"
+        ),
         "",
         f"The release contains **{len(lb['suites'])} suites ({lb['total_tasks']} deterministic tasks)** across multiple tracks. Denominators reflect each evaluation protocol. Compare scores only on shared tasks. Protein models cover 11 panels. Historical runs retain their original scope.",
         "",

@@ -53,8 +53,8 @@ We also remove each organ system in turn and recompute the standings from the re
 From an installed checkout, run the first command to verify the archived inputs, recompute all scores and write an interactive offline report. The second also regenerates all 168 trajectories and checks the public observations and hidden labels.
 
 ```sh
-biotwinbench aging-leaderboard --check --html exports/aging_leaderboard.html
-biotwinbench aging-leaderboard --check --regenerate --workers 4
+biotwinbench aging-leaderboard --archive evals/aging_recovery --check --html exports/aging_leaderboard.html
+biotwinbench aging-leaderboard --archive evals/aging_recovery --check --regenerate --workers 4
 ```
 
 Use `--archive` to point to a copy of [the archive](../evals/aging_recovery/) outside the checkout. The [replay](../biotwinbench/challenge/aging_leaderboard.py) compares every case score and the Markdown table with the saved files under `--check`. The archive contains the contestants' final answers. Replay reproduces grading from those answers. It does not rerun agents or reconstruct their private computations.

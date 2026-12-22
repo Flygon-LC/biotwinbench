@@ -1,0 +1,816 @@
+{
+  "scope": "Exploratory. Mean across ten separate simulated injuries per age, each matched to its own mode. Marker ordering reuses Idda et al. (2020).",
+  "seed": 42,
+  "arm": "original",
+  "steps_per_year": 12,
+  "injury_fraction": 0.15,
+  "years_after_injury": 5,
+  "modes": {
+    "original": {
+      "staining_concordance": {
+        "p16": {
+          "model": 0.9523809523809523,
+          "age_only": 0.9523809523809523,
+          "pooled_age_only": 1.0
+        },
+        "p21": {
+          "model": 0.7,
+          "age_only": 0.7,
+          "pooled_age_only": 0.8
+        }
+      },
+      "injuries": {
+        "30": {
+          "systems": {
+            "cardiovascular": {
+              "recovery_pct": 93.72680738530921,
+              "excess_persistent_pp": 0.060001478861356025,
+              "reserve_gap": 0.0012583921779105722
+            },
+            "neuro_brain": {
+              "recovery_pct": 86.03857268174309,
+              "excess_persistent_pp": 0.09852002408232481,
+              "reserve_gap": 0.0046485876044927155
+            },
+            "immune_hematopoietic": {
+              "recovery_pct": 98.3589057505585,
+              "excess_persistent_pp": 0.051593704714245264,
+              "reserve_gap": 0.0006636968077415872
+            },
+            "metabolic_hepatic": {
+              "recovery_pct": 98.27983686562277,
+              "excess_persistent_pp": 0.05261465678317995,
+              "reserve_gap": 0.0012081965571060227
+            },
+            "renal": {
+              "recovery_pct": 94.1412935818849,
+              "excess_persistent_pp": 0.062442325935713576,
+              "reserve_gap": 0.003767818506947185
+            },
+            "pulmonary": {
+              "recovery_pct": 95.71467886332576,
+              "excess_persistent_pp": 0.06715405286503671,
+              "reserve_gap": 0.0016086354032894823
+            },
+            "musculoskeletal": {
+              "recovery_pct": 96.01451557688083,
+              "excess_persistent_pp": 0.07214048357951548,
+              "reserve_gap": 0.0024657628455194702
+            },
+            "gi_microbiome": {
+              "recovery_pct": 98.30284198861325,
+              "excess_persistent_pp": 0.061446194115148504,
+              "reserve_gap": 0.0011924146897205334
+            },
+            "integumentary_sensory": {
+              "recovery_pct": 97.64777344390436,
+              "excess_persistent_pp": 0.07123414447185071,
+              "reserve_gap": 0.002023424710425936
+            },
+            "reproductive_germline": {
+              "recovery_pct": 89.9845400381222,
+              "excess_persistent_pp": 0.07835627733500283,
+              "reserve_gap": 0.005597086519275818
+            }
+          },
+          "mean": {
+            "recovery_pct": 94.82097661759649,
+            "excess_persistent_pp": 0.06755033427433739,
+            "reserve_gap": 0.0024434015822429322
+          }
+        },
+        "80": {
+          "systems": {
+            "cardiovascular": {
+              "recovery_pct": 84.96683710853854,
+              "excess_persistent_pp": 0.31792759594769965,
+              "reserve_gap": 0.0027036658789284518
+            },
+            "neuro_brain": {
+              "recovery_pct": 77.45912456362737,
+              "excess_persistent_pp": 0.37654449131774637,
+              "reserve_gap": 0.004962693046615452
+            },
+            "immune_hematopoietic": {
+              "recovery_pct": 94.30304992684282,
+              "excess_persistent_pp": 0.31163717337037067,
+              "reserve_gap": 0.001706957477487503
+            },
+            "metabolic_hepatic": {
+              "recovery_pct": 93.85926561834728,
+              "excess_persistent_pp": 0.3168308937390415,
+              "reserve_gap": 0.004121448723396259
+            },
+            "renal": {
+              "recovery_pct": 85.68446302114279,
+              "excess_persistent_pp": 0.32771802981532655,
+              "reserve_gap": 0.00894845657247978
+            },
+            "pulmonary": {
+              "recovery_pct": 88.54320138425751,
+              "excess_persistent_pp": 0.3237320998487999,
+              "reserve_gap": 0.004842426513639864
+            },
+            "musculoskeletal": {
+              "recovery_pct": 89.30039558291689,
+              "excess_persistent_pp": 0.349194182546516,
+              "reserve_gap": 0.005112848395369962
+            },
+            "gi_microbiome": {
+              "recovery_pct": 94.12381982272959,
+              "excess_persistent_pp": 0.3386757227218796,
+              "reserve_gap": 0.003306460723714655
+            },
+            "integumentary_sensory": {
+              "recovery_pct": 92.41583572485284,
+              "excess_persistent_pp": 0.3500741768060242,
+              "reserve_gap": 0.003914656426149243
+            },
+            "reproductive_germline": {
+              "recovery_pct": 80.68408525526552,
+              "excess_persistent_pp": 0.34534798836448954,
+              "reserve_gap": 0.00594956740867747
+            }
+          },
+          "mean": {
+            "recovery_pct": 88.13400780085212,
+            "excess_persistent_pp": 0.33576823544778944,
+            "reserve_gap": 0.004556918116645864
+          }
+        }
+      },
+      "peak_site_error": 2.1094237467877974e-15
+    },
+    "immune": {
+      "staining_concordance": {
+        "p16": {
+          "model": 0.9523809523809523,
+          "age_only": 0.9523809523809523,
+          "pooled_age_only": 1.0
+        },
+        "p21": {
+          "model": 0.7,
+          "age_only": 0.7,
+          "pooled_age_only": 0.8
+        }
+      },
+      "injuries": {
+        "30": {
+          "systems": {
+            "cardiovascular": {
+              "recovery_pct": 93.60029951730908,
+              "excess_persistent_pp": 0.0722571383125373,
+              "reserve_gap": 0.0012814413135961988
+            },
+            "neuro_brain": {
+              "recovery_pct": 85.91591169324002,
+              "excess_persistent_pp": 0.11539087960460494,
+              "reserve_gap": 0.0046804909242772474
+            },
+            "immune_hematopoietic": {
+              "recovery_pct": 98.2374332071246,
+              "excess_persistent_pp": 0.06249751151815244,
+              "reserve_gap": 0.0007134591222872633
+            },
+            "metabolic_hepatic": {
+              "recovery_pct": 98.15694987424577,
+              "excess_persistent_pp": 0.0635933543009612,
+              "reserve_gap": 0.0012983564197146524
+            },
+            "renal": {
+              "recovery_pct": 94.01697663155562,
+              "excess_persistent_pp": 0.07428817812599711,
+              "reserve_gap": 0.003837975039118424
+            },
+            "pulmonary": {
+              "recovery_pct": 95.56848482452435,
+              "excess_persistent_pp": 0.080962045038946,
+              "reserve_gap": 0.0016587400360351667
+            },
+            "musculoskeletal": {
+              "recovery_pct": 95.87140872021219,
+              "excess_persistent_pp": 0.08564734167531936,
+              "reserve_gap": 0.0025447147775180534
+            },
+            "gi_microbiome": {
+              "recovery_pct": 98.15638844025779,
+              "excess_persistent_pp": 0.07492140962165425,
+              "reserve_gap": 0.0012990120784818204
+            },
+            "integumentary_sensory": {
+              "recovery_pct": 97.48552097020409,
+              "excess_persistent_pp": 0.08621082744494588,
+              "reserve_gap": 0.00215965487440295
+            },
+            "reproductive_germline": {
+              "recovery_pct": 89.81400277702586,
+              "excess_persistent_pp": 0.09793138280998295,
+              "reserve_gap": 0.005674287006536716
+            }
+          },
+          "mean": {
+            "recovery_pct": 94.68233766556993,
+            "excess_persistent_pp": 0.08137000684531014,
+            "reserve_gap": 0.002514813159196849
+          }
+        },
+        "80": {
+          "systems": {
+            "cardiovascular": {
+              "recovery_pct": 84.08502346257005,
+              "excess_persistent_pp": 0.46128518467976365,
+              "reserve_gap": 0.0028326509886825724
+            },
+            "neuro_brain": {
+              "recovery_pct": 76.93657327648948,
+              "excess_persistent_pp": 0.4938448688031095,
+              "reserve_gap": 0.005007319689225631
+            },
+            "immune_hematopoietic": {
+              "recovery_pct": 93.11188634725936,
+              "excess_persistent_pp": 0.46044324936397907,
+              "reserve_gap": 0.0020145586488223843
+            },
+            "metabolic_hepatic": {
+              "recovery_pct": 92.62379420453534,
+              "excess_persistent_pp": 0.47100525186297915,
+              "reserve_gap": 0.004738372067552676
+            },
+            "renal": {
+              "recovery_pct": 84.80568749537481,
+              "excess_persistent_pp": 0.4657637049221175,
+              "reserve_gap": 0.00930960151853677
+            },
+            "pulmonary": {
+              "recovery_pct": 87.65088827420271,
+              "excess_persistent_pp": 0.45288067481297,
+              "reserve_gap": 0.005087807036717629
+            },
+            "musculoskeletal": {
+              "recovery_pct": 88.32317120901068,
+              "excess_persistent_pp": 0.49092087787720484,
+              "reserve_gap": 0.005416269502714233
+            },
+            "gi_microbiome": {
+              "recovery_pct": 92.87189169909126,
+              "excess_persistent_pp": 0.49553853207875803,
+              "reserve_gap": 0.0038844187631982274
+            },
+            "integumentary_sensory": {
+              "recovery_pct": 91.27067794427555,
+              "excess_persistent_pp": 0.5000613474176723,
+              "reserve_gap": 0.004378461965524438
+            },
+            "reproductive_germline": {
+              "recovery_pct": 79.91683721355395,
+              "excess_persistent_pp": 0.49345973391063047,
+              "reserve_gap": 0.006073789418565845
+            }
+          },
+          "mean": {
+            "recovery_pct": 87.15964311263632,
+            "excess_persistent_pp": 0.4785203425729184,
+            "reserve_gap": 0.004874324959954041
+          }
+        }
+      },
+      "peak_site_error": 4.107825191113079e-15
+    },
+    "replication": {
+      "staining_concordance": {
+        "p16": {
+          "model": 0.9523809523809523,
+          "age_only": 0.9523809523809523,
+          "pooled_age_only": 0.9523809523809523
+        },
+        "p21": {
+          "model": 0.7,
+          "age_only": 0.7,
+          "pooled_age_only": 0.7
+        }
+      },
+      "injuries": {
+        "30": {
+          "systems": {
+            "cardiovascular": {
+              "recovery_pct": 92.8516518970253,
+              "excess_persistent_pp": 0.0646723510675866,
+              "reserve_gap": 0.0014418654262814412
+            },
+            "neuro_brain": {
+              "recovery_pct": 85.35767159820354,
+              "excess_persistent_pp": 0.10259987341826243,
+              "reserve_gap": 0.004879597797357693
+            },
+            "immune_hematopoietic": {
+              "recovery_pct": 97.89389606282226,
+              "excess_persistent_pp": 0.05844839290745535,
+              "reserve_gap": 0.0008991368173971725
+            },
+            "metabolic_hepatic": {
+              "recovery_pct": 97.86080506873644,
+              "excess_persistent_pp": 0.05858892051402677,
+              "reserve_gap": 0.0015507638790843714
+            },
+            "renal": {
+              "recovery_pct": 93.29303429864713,
+              "excess_persistent_pp": 0.06729706228778877,
+              "reserve_gap": 0.004339402111622093
+            },
+            "pulmonary": {
+              "recovery_pct": 94.86703277835234,
+              "excess_persistent_pp": 0.07347018131060443,
+              "reserve_gap": 0.0019350934297485134
+            },
+            "musculoskeletal": {
+              "recovery_pct": 95.40522843719496,
+              "excess_persistent_pp": 0.07745228988075953,
+              "reserve_gap": 0.0028685617540544772
+            },
+            "gi_microbiome": {
+              "recovery_pct": 97.8317842073177,
+              "excess_persistent_pp": 0.06973530467783025,
+              "reserve_gap": 0.0015980770141744705
+            },
+            "integumentary_sensory": {
+              "recovery_pct": 97.06583190619051,
+              "excess_persistent_pp": 0.07931264760944355,
+              "reserve_gap": 0.0025878985566861745
+            },
+            "reproductive_germline": {
+              "recovery_pct": 88.87568479153025,
+              "excess_persistent_pp": 0.08439741511910115,
+              "reserve_gap": 0.0062430482108302154
+            }
+          },
+          "mean": {
+            "recovery_pct": 94.13026210460205,
+            "excess_persistent_pp": 0.07359744387928588,
+            "reserve_gap": 0.002834344499723662
+          }
+        },
+        "80": {
+          "systems": {
+            "cardiovascular": {
+              "recovery_pct": 80.67495716852777,
+              "excess_persistent_pp": 0.36854008306297303,
+              "reserve_gap": 0.0035113492222751397
+            },
+            "neuro_brain": {
+              "recovery_pct": 74.74594404786605,
+              "excess_persistent_pp": 0.4177951810695621,
+              "reserve_gap": 0.005478182379597074
+            },
+            "immune_hematopoietic": {
+              "recovery_pct": 90.85775690700923,
+              "excess_persistent_pp": 0.3880568603985871,
+              "reserve_gap": 0.002833772286190972
+            },
+            "metabolic_hepatic": {
+              "recovery_pct": 90.6571032220642,
+              "excess_persistent_pp": 0.3846037951723107,
+              "reserve_gap": 0.006101903748223281
+            },
+            "renal": {
+              "recovery_pct": 81.41783000920712,
+              "excess_persistent_pp": 0.38155001321862997,
+              "reserve_gap": 0.011524595001918492
+            },
+            "pulmonary": {
+              "recovery_pct": 84.06649290179497,
+              "excess_persistent_pp": 0.3836231779724461,
+              "reserve_gap": 0.006438179983825121
+            },
+            "musculoskeletal": {
+              "recovery_pct": 85.85836063352535,
+              "excess_persistent_pp": 0.4051898886466992,
+              "reserve_gap": 0.006635107988706923
+            },
+            "gi_microbiome": {
+              "recovery_pct": 90.59422369394153,
+              "excess_persistent_pp": 0.4198608844353819,
+              "reserve_gap": 0.005359666384092243
+            },
+            "integumentary_sensory": {
+              "recovery_pct": 88.44308836004608,
+              "excess_persistent_pp": 0.42482275986684415,
+              "reserve_gap": 0.005955938941433536
+            },
+            "reproductive_germline": {
+              "recovery_pct": 76.22031647395573,
+              "excess_persistent_pp": 0.3981214706629252,
+              "reserve_gap": 0.007226836974045303
+            }
+          },
+          "mean": {
+            "recovery_pct": 84.3536073417938,
+            "excess_persistent_pp": 0.3972164114506359,
+            "reserve_gap": 0.006106553291030809
+          }
+        }
+      },
+      "peak_site_error": 2.886579864025407e-15
+    },
+    "combined": {
+      "staining_concordance": {
+        "p16": {
+          "model": 1.0,
+          "age_only": 0.9523809523809523,
+          "pooled_age_only": 1.0
+        },
+        "p21": {
+          "model": 0.8,
+          "age_only": 0.7,
+          "pooled_age_only": 0.8
+        }
+      },
+      "injuries": {
+        "30": {
+          "systems": {
+            "cardiovascular": {
+              "recovery_pct": 92.7143615353977,
+              "excess_persistent_pp": 0.07841274906865978,
+              "reserve_gap": 0.0014666376904626244
+            },
+            "neuro_brain": {
+              "recovery_pct": 85.2320213422592,
+              "excess_persistent_pp": 0.12048572183004377,
+              "reserve_gap": 0.004911788742474887
+            },
+            "immune_hematopoietic": {
+              "recovery_pct": 97.7444412721937,
+              "excess_persistent_pp": 0.07183957680809856,
+              "reserve_gap": 0.0009601200805047228
+            },
+            "metabolic_hepatic": {
+              "recovery_pct": 97.71496554525913,
+              "excess_persistent_pp": 0.0716108295015126,
+              "reserve_gap": 0.0016572551371055733
+            },
+            "renal": {
+              "recovery_pct": 93.15756363579648,
+              "excess_persistent_pp": 0.08059846328336163,
+              "reserve_gap": 0.004415081791326436
+            },
+            "pulmonary": {
+              "recovery_pct": 94.70288706521205,
+              "excess_persistent_pp": 0.08939658728017699,
+              "reserve_gap": 0.0019909285955453937
+            },
+            "musculoskeletal": {
+              "recovery_pct": 95.24952725931874,
+              "excess_persistent_pp": 0.09244131874110617,
+              "reserve_gap": 0.0029537377659574204
+            },
+            "gi_microbiome": {
+              "recovery_pct": 97.65057306808195,
+              "excess_persistent_pp": 0.08639128641040354,
+              "reserve_gap": 0.0017294857510792294
+            },
+            "integumentary_sensory": {
+              "recovery_pct": 96.87487524984877,
+              "excess_persistent_pp": 0.0971189173727629,
+              "reserve_gap": 0.0027472318037257137
+            },
+            "reproductive_germline": {
+              "recovery_pct": 88.6937922984522,
+              "excess_persistent_pp": 0.10630510842711927,
+              "reserve_gap": 0.006323764306773061
+            }
+          },
+          "mean": {
+            "recovery_pct": 93.973500827182,
+            "excess_persistent_pp": 0.08946005587232451,
+            "reserve_gap": 0.0029156031664955063
+          }
+        },
+        "80": {
+          "systems": {
+            "cardiovascular": {
+              "recovery_pct": 79.69056671452566,
+              "excess_persistent_pp": 0.5523027972870502,
+              "reserve_gap": 0.0036317907494713975
+            },
+            "neuro_brain": {
+              "recovery_pct": 74.18969822968803,
+              "excess_persistent_pp": 0.556520696372358,
+              "reserve_gap": 0.0055037426468941275
+            },
+            "immune_hematopoietic": {
+              "recovery_pct": 89.3307061040026,
+              "excess_persistent_pp": 0.6020938323896954,
+              "reserve_gap": 0.0031960534010978536
+            },
+            "metabolic_hepatic": {
+              "recovery_pct": 89.10460364313796,
+              "excess_persistent_pp": 0.5989039013019282,
+              "reserve_gap": 0.006792756448304127
+            },
+            "renal": {
+              "recovery_pct": 80.4239579780917,
+              "excess_persistent_pp": 0.560055641811966,
+              "reserve_gap": 0.011860978019017088
+            },
+            "pulmonary": {
+              "recovery_pct": 83.02126278380139,
+              "excess_persistent_pp": 0.5561492628474874,
+              "reserve_gap": 0.006708550292496063
+            },
+            "musculoskeletal": {
+              "recovery_pct": 84.74954670401806,
+              "excess_persistent_pp": 0.5847986871309042,
+              "reserve_gap": 0.00693397591316447
+            },
+            "gi_microbiome": {
+              "recovery_pct": 88.99362899874905,
+              "excess_persistent_pp": 0.6450191905896661,
+              "reserve_gap": 0.006025166881613919
+            },
+            "integumentary_sensory": {
+              "recovery_pct": 87.0501722514305,
+              "excess_persistent_pp": 0.6306777220247417,
+              "reserve_gap": 0.006434293298531235
+            },
+            "reproductive_germline": {
+              "recovery_pct": 75.40498875353323,
+              "excess_persistent_pp": 0.5840669208025683,
+              "reserve_gap": 0.007316656995984661
+            }
+          },
+          "mean": {
+            "recovery_pct": 83.19591321609782,
+            "excess_persistent_pp": 0.5870588652558365,
+            "reserve_gap": 0.006440396464657494
+          }
+        }
+      },
+      "peak_site_error": 2.1094237467877974e-15
+    }
+  },
+  "developmental_sensitivity": {
+    "organ": "renal",
+    "injury_age": 80,
+    "draws": [
+      {
+        "seed": 0,
+        "arm": "original",
+        "outcomes": {
+          "original": {
+            "recovery_pct": 86.19922787666884,
+            "excess_persistent_pp": 0.31501900834952495,
+            "reserve_gap": 0.008749604860258109
+          },
+          "immune": {
+            "recovery_pct": 85.36135673736506,
+            "excess_persistent_pp": 0.4441828054168657,
+            "reserve_gap": 0.009107258950900365
+          },
+          "replication": {
+            "recovery_pct": 82.03953975170846,
+            "excess_persistent_pp": 0.36746018782495665,
+            "reserve_gap": 0.011313203674799599
+          },
+          "combined": {
+            "recovery_pct": 81.08367742336466,
+            "excess_persistent_pp": 0.5354335363495419,
+            "reserve_gap": 0.01165629313481431
+          }
+        }
+      },
+      {
+        "seed": 0,
+        "arm": "reciprocal",
+        "outcomes": {
+          "original": {
+            "recovery_pct": 84.80853295134335,
+            "excess_persistent_pp": 0.3499378416671394,
+            "reserve_gap": 0.009264115125671823
+          },
+          "immune": {
+            "recovery_pct": 83.85746675955505,
+            "excess_persistent_pp": 0.5039612973768269,
+            "reserve_gap": 0.009627948153387189
+          },
+          "replication": {
+            "recovery_pct": 80.36429237753255,
+            "excess_persistent_pp": 0.40610703933566145,
+            "reserve_gap": 0.011851595123075542
+          },
+          "combined": {
+            "recovery_pct": 79.3050245342669,
+            "excess_persistent_pp": 0.6032263775298154,
+            "reserve_gap": 0.012170731707203286
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "arm": "original",
+        "outcomes": {
+          "original": {
+            "recovery_pct": 85.35319787089168,
+            "excess_persistent_pp": 0.33595970432625905,
+            "reserve_gap": 0.009071656813094187
+          },
+          "immune": {
+            "recovery_pct": 84.44811618290302,
+            "excess_persistent_pp": 0.47983534097523345,
+            "reserve_gap": 0.00943419868538975
+          },
+          "replication": {
+            "recovery_pct": 81.01913958223071,
+            "excess_persistent_pp": 0.3906634841755335,
+            "reserve_gap": 0.011653533606039934
+          },
+          "combined": {
+            "recovery_pct": 80.00141166469461,
+            "excess_persistent_pp": 0.5760012235294064,
+            "reserve_gap": 0.011984231121072941
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "arm": "reciprocal",
+        "outcomes": {
+          "original": {
+            "recovery_pct": 83.9590141902572,
+            "excess_persistent_pp": 0.3715227402200785,
+            "reserve_gap": 0.009545305902883716
+          },
+          "immune": {
+            "recovery_pct": 82.94161265800741,
+            "excess_persistent_pp": 0.54111968257687,
+            "reserve_gap": 0.009905901259173344
+          },
+          "replication": {
+            "recovery_pct": 79.35274346186506,
+            "excess_persistent_pp": 0.4297173003591292,
+            "reserve_gap": 0.012130633728596019
+          },
+          "combined": {
+            "recovery_pct": 78.2380162423008,
+            "excess_persistent_pp": 0.644404595802783,
+            "reserve_gap": 0.012424697331229417
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "arm": "original",
+        "outcomes": {
+          "original": {
+            "recovery_pct": 85.83699997596335,
+            "excess_persistent_pp": 0.3239389644270544,
+            "reserve_gap": 0.008890389327180892
+          },
+          "immune": {
+            "recovery_pct": 84.97036313497071,
+            "excess_persistent_pp": 0.45932738401138795,
+            "reserve_gap": 0.009250654443899942
+          },
+          "replication": {
+            "recovery_pct": 81.60180414050342,
+            "excess_persistent_pp": 0.3773625596156731,
+            "reserve_gap": 0.011463236732013993
+          },
+          "combined": {
+            "recovery_pct": 80.6191131805247,
+            "excess_persistent_pp": 0.5527318035434201,
+            "reserve_gap": 0.01180186051629517
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "arm": "reciprocal",
+        "outcomes": {
+          "original": {
+            "recovery_pct": 84.44616597581924,
+            "excess_persistent_pp": 0.3590951635700369,
+            "reserve_gap": 0.009386747043929833
+          },
+          "immune": {
+            "recovery_pct": 83.4667209629823,
+            "excess_persistent_pp": 0.5197071452399286,
+            "reserve_gap": 0.009749816267157652
+          },
+          "replication": {
+            "recovery_pct": 79.93183798357994,
+            "excess_persistent_pp": 0.4161490477518157,
+            "reserve_gap": 0.011974681001465926
+          },
+          "combined": {
+            "recovery_pct": 78.84840097068084,
+            "excess_persistent_pp": 0.6207668204906553,
+            "reserve_gap": 0.01228407903576123
+          }
+        }
+      },
+      {
+        "seed": 3,
+        "arm": "original",
+        "outcomes": {
+          "original": {
+            "recovery_pct": 85.93982480485755,
+            "excess_persistent_pp": 0.3213976305597643,
+            "reserve_gap": 0.008850783843461718
+          },
+          "immune": {
+            "recovery_pct": 85.08137286193455,
+            "excess_persistent_pp": 0.45500537621270404,
+            "reserve_gap": 0.009210376302561274
+          },
+          "replication": {
+            "recovery_pct": 81.72594865831098,
+            "excess_persistent_pp": 0.3745440623644375,
+            "reserve_gap": 0.011421191873658754
+          },
+          "combined": {
+            "recovery_pct": 80.75084937192429,
+            "excess_persistent_pp": 0.5478044078499957,
+            "reserve_gap": 0.011761198731173317
+          }
+        }
+      },
+      {
+        "seed": 3,
+        "arm": "reciprocal",
+        "outcomes": {
+          "original": {
+            "recovery_pct": 84.54704459217757,
+            "excess_persistent_pp": 0.35654021522065865,
+            "reserve_gap": 0.009353105618956525
+          },
+          "immune": {
+            "recovery_pct": 83.57547524341817,
+            "excess_persistent_pp": 0.5153110323269858,
+            "reserve_gap": 0.0097164846686294
+          },
+          "replication": {
+            "recovery_pct": 80.05207249792811,
+            "excess_persistent_pp": 0.41335094903605585,
+            "reserve_gap": 0.011941150440593518
+          },
+          "combined": {
+            "recovery_pct": 78.97527345177737,
+            "excess_persistent_pp": 0.6158829338839298,
+            "reserve_gap": 0.012253405616258095
+          }
+        }
+      },
+      {
+        "seed": 4,
+        "arm": "original",
+        "outcomes": {
+          "original": {
+            "recovery_pct": 85.81085518233829,
+            "excess_persistent_pp": 0.3245863054892962,
+            "reserve_gap": 0.008900414873322937
+          },
+          "immune": {
+            "recovery_pct": 84.94213469436437,
+            "excess_persistent_pp": 0.4604291987823375,
+            "reserve_gap": 0.009260842350438447
+          },
+          "replication": {
+            "recovery_pct": 81.57025244811706,
+            "excess_persistent_pp": 0.37808016510255915,
+            "reserve_gap": 0.011473859631051742
+          },
+          "combined": {
+            "recovery_pct": 80.58563452048637,
+            "excess_persistent_pp": 0.5539867873262803,
+            "reserve_gap": 0.011812117062511729
+          }
+        }
+      },
+      {
+        "seed": 4,
+        "arm": "reciprocal",
+        "outcomes": {
+          "original": {
+            "recovery_pct": 84.42078868296304,
+            "excess_persistent_pp": 0.35973854397591754,
+            "reserve_gap": 0.009395147610030907
+          },
+          "immune": {
+            "recovery_pct": 83.43936601215715,
+            "excess_persistent_pp": 0.5208144639283957,
+            "reserve_gap": 0.009758126688377833
+          },
+          "replication": {
+            "recovery_pct": 79.90161057453228,
+            "excess_persistent_pp": 0.416853202492256,
+            "reserve_gap": 0.011983024296180145
+          },
+          "combined": {
+            "recovery_pct": 78.8165150627805,
+            "excess_persistent_pp": 0.6219953678847978,
+            "reserve_gap": 0.01229168576221662
+          }
+        }
+      }
+    ]
+  }
+}

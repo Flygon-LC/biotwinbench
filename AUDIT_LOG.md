@@ -1,3 +1,21 @@
+# BioTwinBench 0.12.11 audit
+
+## Aging dynamics and independent measurements
+
+We [specified two local feedback equations](spec/aging_feedback_plan.md) before extracting the blood telomere outcomes. The combined simulation tracks 202 variables across the adult body and ten tissue systems. In the [paired injury experiment](evals/aging_feedback_pairs.json), it closed less of the five-year functional deficit in every system at age 80. The mean fell from 88.13% to 83.20%. Mean persistent excess rose from 0.336 to 0.587 percentage points. These are consequences of synthetic equations.
+
+The [blood comparison](spec/aging_telomeres.md) covers 7,240 observations in separate NHANES cycles. All five primary regression fits undershoot every held-out decade, making their mean absolute errors identical at 0.04347. Each of 57 survey unit omissions retains that tie. The apparent gain for older adults reverses when the survey roles swap. Previously seen RNA, staining and organ comparisons also fail to show a consistent improvement. The experimental equations remain optional. See the [full results](spec/aging_feedback.md) and [reproducible report](evals/aging_feedback.json).
+
+## Recovery leaderboard
+
+The [second pilot](spec/aging_recovery_v2.md) uses a fresh packet, the combined dynamics and masked year-one responses. The [commitment](evals/aging_recovery_v2/commitment.json) records both digests, instructions and the model panel before testing. The operator kept the answer key and seed off the shared filesystem during collection. Folder boundaries and compute limits relied on participant compliance. The original archive remains unchanged and available by explicit path.
+
+All seven models returned 24 valid predictions each. [GPT-6.3 Astra scored 94.00, Claude Opus 5.6 scored 93.67 and Gemini 4 Neon scored 93.52](evals/aging_recovery_v2/LEADERBOARD.md). Opus led when the musculoskeletal cases were omitted. Astra also administered the round in a separate session. Opus reported multiple threads in an exploratory run. This pilot ranks answer accuracy under unequal compute.
+
+We regenerated the packet and key, independently checked all 168 predictions and verified the site summaries against the archive. Opus reviewed the implementation before scoring. We checked its documentation notes against the final protocol and age counts. An [additional probe](spec/aging_recovery_v2.md#can-the-measurements-distinguish-impaired-autophagy-from-no-change) found that the rounded year-one response to impaired autophagy matched the unchanged control in 19 of 20 simulated pairs. Correct mechanism labels can reflect elimination.
+
+---
+
 # BioTwinBench 0.12.10 audit
 
 ## Tissue-specific aging signals

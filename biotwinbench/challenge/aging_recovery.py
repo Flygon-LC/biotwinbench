@@ -29,17 +29,7 @@ MEASURES = (
     "reserve",
 )
 TARGETS = ("mechanism", "recovery_pct", "excess_persistent_pp")
-RULES = """Aging recovery v1. Synthetic model only. Every case uses a distinct
-developmental draw and one injured organ system. Two otherwise identical runs
-receive the SAME hidden change at age A. One also receives an injury at A:
-hit_fraction of then functional sites move 70% to stressed and 30% to vacant.
-before is the common uninjured state at A. peer1 and hit1 are the uninjured and
-injured states exactly one year later. All measurements are fractions or indices
-in [0,1], rounded to five decimals. The first five site fractions sum to one
-before rounding. sasp denotes local inflammatory secretion. reserve is organ
-function. The observed states do not exhaust the simulator's internal variables.
-
-Infer the mechanism from choices. Exactly one multiplier changes from 1 in
+_TASK = """Infer the mechanism from choices. Exactly one multiplier changes from 1 in
 each pair and stays changed. choices lists the multiplier name, lower and upper
 limits. Strength varies. Infer two continuous results FIVE years after injury.
 Let gap(t) = uninjured functional(t) minus injured functional(t), both at A+t.
@@ -57,7 +47,23 @@ Mean case score out of 100. Each gives 40 points for the correct class plus
 No medical inference. No internet, source lookup, other contestants or external data."""
 
 
-RESPONSE_RULES = """Aging recovery v2. Synthetic model only. Every case uses a distinct
+RULES = (
+    """Aging recovery v1. Synthetic model only. Every case uses a distinct
+developmental draw and one injured organ system. Two otherwise identical runs
+receive the SAME hidden change at age A. One also receives an injury at A:
+hit_fraction of then functional sites move 70% to stressed and 30% to vacant.
+before is the common uninjured state at A. peer1 and hit1 are the uninjured and
+injured states exactly one year later. All measurements are fractions or indices
+in [0,1], rounded to five decimals. The first five site fractions sum to one
+before rounding. sasp denotes local inflammatory secretion. reserve is organ
+function. The observed states do not exhaust the simulator's internal variables.
+
+"""
+    + _TASK
+)
+
+RESPONSE_RULES = (
+    """Aging recovery v2. Synthetic model only. Every case uses a distinct
 developmental draw and one injured organ system. Two otherwise identical runs
 receive the SAME hidden change at age A. One also receives an injury at A:
 hit_fraction of then functional sites move 70% to stressed and 30% to vacant.
@@ -70,7 +76,9 @@ so their differences sum to zero. All other measurements are indices. sasp
 denotes local inflammatory secretion. reserve is organ function. Unobserved
 states include immune workload and replicative stress. Both influence recovery.
 
-""" + RULES[RULES.index("Infer the mechanism") :]
+"""
+    + _TASK
+)
 
 
 def digest(obj):
@@ -133,14 +141,13 @@ def _case(design):
         "age": params["injury_age"],
         "hit_fraction": params["injury_fraction"],
         "before": read(peer, 0),
-        "peer1": read(peer, 1),
-        "hit1": read(hit, 1),
     }
     if params.get("feedback") == "combined":
-        del observation["peer1"], observation["hit1"]
         observation["delta1"] = {
             k: round(sites(hit, 1)[k] - sites(peer, 1)[k], 5) for k in MEASURES
         }
+    else:
+        observation.update(peer1=read(peer, 1), hit1=read(hit, 1))
     answer = {
         "mechanism": name,
         "recovery_pct": round(100 * (1 - gap(5) / gap(0)), 7),

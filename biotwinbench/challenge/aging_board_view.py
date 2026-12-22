@@ -40,7 +40,15 @@ def render(results: dict) -> str:
             data[group].append(public)
     # Prevent data containing a closing script tag from ending the JSON block.
     payload = json.dumps(data, separators=(",", ":"), allow_nan=False)
-    return _HTML.replace("__DATA__", payload.replace("<", r"\u003c"))
+    html = _HTML
+    if results.get("version") == 2:
+        html = html.replace(
+            "Aging recovery leaderboard", "Aging recovery leaderboard · Round 2"
+        ).replace(
+            "Models use one year of observations",
+            "The simulator includes immune workload and replicative stress. Models use the pre-injury state and a one-year difference from a matched peer",
+        )
+    return html.replace("__DATA__", payload.replace("<", r"\u003c"))
 
 
 _HTML = r"""<!doctype html>
