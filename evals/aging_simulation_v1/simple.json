@@ -1,0 +1,46 @@
+{
+  "packet_id": "ea7dc0d2682faf9bdd247b9134651901e06e28fdc858f4ca86a0fbed52253cde",
+  "initial": {
+    "tel": 8,
+    "mut": 400,
+    "healthy": 0.985,
+    "stressed": 0.01,
+    "arrested": 0.004,
+    "vacant": 0.001,
+    "x": 0,
+    "y": 0
+  },
+  "annual": {
+    "loss": 0.04,
+    "extension": 0.01,
+    "errors": 3000,
+    "proof": 0.9,
+    "repair": 0.9,
+    "background": 0,
+    "stress": "healthy*(0.002+0.015*load+0.001/tel+0.000002*mut)",
+    "recover": "0.3*stressed",
+    "arrest": "0.1*stressed",
+    "clear": "0.05*arrested",
+    "replace": "0.4*vacant",
+    "next_x": "x+1",
+    "next_y": 0
+  },
+  "readout": {
+    "grip": "(1-0.006*x)*(1-0.2*load)",
+    "pwv": "1+0.009*x+0.3*load",
+    "rna": "2+5*arrested"
+  },
+  "daily": {
+    "next_gap": "gap*(1-0.02*healthy*(1-load))",
+    "next_z": 0
+  },
+  "radius": {
+    "telomere": 0.5249999999999999,
+    "mutations": 7.5,
+    "rna": 0.18,
+    "grip": 4.5,
+    "artery": 6,
+    "recovery": 13.5
+  },
+  "hypothesis": "Simple constant attrition and constant exponential recovery with modest tissue coupling. Shared slopes may miss differences across tissues."
+}

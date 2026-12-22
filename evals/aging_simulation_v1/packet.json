@@ -1,0 +1,132 @@
+{
+  "track": "aging-simulation-1",
+  "task": "Author a coupled executable mathematical simulation of adult human aging from scratch. Use scientific priors only. No training examples, source lookup or feedback on outcomes. All scored targets are held-back human group summaries. Do not encode tables of answers. This is a computational benchmark only.",
+  "batteries": [
+    {
+      "id": "telomere",
+      "label": "Telomere maintenance",
+      "n": 8,
+      "tolerance": 0.35,
+      "unit": "kb"
+    },
+    {
+      "id": "mutations",
+      "label": "Somatic mutations",
+      "n": 4,
+      "tolerance": 5,
+      "unit": "mutations/year"
+    },
+    {
+      "id": "rna",
+      "label": "Tissue RNA",
+      "n": 24,
+      "tolerance": 0.12,
+      "unit": "log2 contrast"
+    },
+    {
+      "id": "grip",
+      "label": "Grip strength",
+      "n": 12,
+      "tolerance": 3,
+      "unit": "index points"
+    },
+    {
+      "id": "artery",
+      "label": "Arterial stiffness",
+      "n": 12,
+      "tolerance": 4,
+      "unit": "index points"
+    },
+    {
+      "id": "recovery",
+      "label": "Tissue recovery",
+      "n": 15,
+      "tolerance": 9,
+      "unit": "points"
+    }
+  ],
+  "visits": [
+    {
+      "age": 23,
+      "tissue": "muscle",
+      "sexes": [
+        0
+      ],
+      "deficit": 0.06086519114688129,
+      "days": [
+        14
+      ]
+    },
+    {
+      "age": 60,
+      "tissue": "muscle",
+      "sexes": [
+        0
+      ],
+      "deficit": 0.0835838845460012,
+      "days": [
+        14
+      ]
+    },
+    {
+      "age": 38,
+      "tissue": "liver",
+      "sexes": [
+        0,
+        1
+      ],
+      "deficit": 0.69,
+      "days": [
+        11,
+        91,
+        185
+      ]
+    },
+    {
+      "age": 36,
+      "tissue": "liver",
+      "sexes": [
+        1
+      ],
+      "deficit": 0.49,
+      "days": [
+        7,
+        30,
+        90,
+        180,
+        365
+      ]
+    },
+    {
+      "age": 36,
+      "tissue": "liver",
+      "sexes": [
+        0
+      ],
+      "deficit": 0.515,
+      "days": [
+        7,
+        30,
+        90,
+        180,
+        365
+      ]
+    }
+  ],
+  "rules": [
+    "Submit one UTF-8 answer.json up to 32000 bytes with exactly packet_id (copy), initial, annual, readout, daily, radius, hypothesis. The four equation blocks are objects with exactly the expression keys below. Run python3 aging_program.py in this directory to validate your candidate and see your own projections. You may read the two supplied .py files. No labels are in them.",
+    "Each expression is a number or ASCII arithmetic string, Python syntax up to 400 chars, 128 AST nodes, depth 20. Operators + - * / ** (literal integer exponent -4 to 4), min/max of 2 to 6 args, abs sqrt log (natural) exp. No comparisons or conditionals. All math finite, magnitude <=1e12. All expressions in each block run simultaneously on the prior state, never on siblings.",
+    "Static inputs are female=0 or 1 and tissue one-hot indicators blood muscle skin fat colon gut liver aorta spleen lung ovary (gut means small intestine). Initialize all tissues at age 20 for both reference sex settings. All tissues run in parallel with shared load equal to the mean arrested fraction. Treat these as abstract coupled compartments, including when a tissue is only measured in one group.",
+    "initial keys tel (mean length kb, 0<tel<=30), mut (accumulated somatic mutations per cell, 0 to 1e7), healthy stressed arrested vacant (nonnegative cell-site fractions summing to one), x y (your own latent variables). Only static inputs allowed here.",
+    "annual uses static inputs plus the eight state names plus load and age (20..89). Keys loss extension (telomere shortening and effective telomerase gain in kb), errors proof repair background (aggregate copying errors, fractions corrected by proofreading and then repair, additional fixed mutations). The driver adds extension-loss to tel, errors*(1-proof)*(1-repair)+background to mut. All flows nonnegative, fractions <=1. Use effective rates only.",
+    "Other annual keys stress (healthy to stressed), recover (stressed to healthy), arrest (stressed to arrested), clear (arrested to vacant), replace (vacant to healthy). Absolute annual site fractions, each pool may spend at most its starting amount. next_x next_y set next latent states. No supplied rates. Integer snapshots ages 20..90.",
+    "readout keys rna (gene-level log2(1+TPM) CDKN2A proxy), grip (strength), pwv (carotid-femoral pulse wave velocity). Static inputs, eight state names and load only. grip and pwv positive in all compartments. Use cellular state, no direct calendar age here.",
+    "daily keys next_gap next_z for recursive volume recovery. Inputs are the annual inputs frozen at injury including age plus deficit (starting missing volume fraction), gap (current missing fraction initially deficit, always [0,1]), z (your auxiliary scalar initially 0). No day input. Each visit reports 100*(1-gap/deficit) after that many daily steps. Visits give initial relative loss only. Muscle quadriceps MRI after disuse with retraining, liver remnant CT after donation. sexes lists female flags to average.",
+    "Consistency gates in aging_program.py must all pass. Activity required in each flow except background and latent updates, including a step with errors>0 and both proof and repair strictly inside (0,1). Separate age-45 liver probes shorten tel 15%, add 500 to mut, or shift 10% of healthy to arrested. Each molecular probe must affect liver cell fractions, and the arrest pulse must affect liver RNA, muscle grip and aortic pwv by >1e-8 sometime ages 46..65. That pulse must change recovery at day 14 or 90 for BOTH muscle and liver (age 45 deficit 0.2). Additional year-long recovery stress probes at ages 25 and 75. These are accounting and sensitivity checks, no implied treatment effects.",
+    "Scored targets, averaged over sex settings unless specified. Telomere compares mean length at 44 and 40 years of net loss (20 minus 60) for blood leukocytes, muscle, skin, subcutaneous fat. Mutations compares annual somatic accumulation (70 minus 20 divided by 50) to blood stem/progenitor and colon, small intestine, liver stem cell rates. These are distinct proxies within tissue.",
+    "RNA contrasts are means at 40-49,50-59,60-69 minus 20-39 in aorta, spleen, liver, lung, muscle, transverse colon, skin, ovary (female only). Grip compares sex-specific median profiles every 10 years from 20 to 80. Artery compares combined median pwv every 5 years 20..80. Both indexed to own age 30=100, omitting anchor. Recovery scores all listed visits.",
+    "radius is an object keyed by the six battery ids. Give one numeric symmetric nominal 80% interval half-width in the battery's units, greater than 0 and at most twice tolerance per battery. hypothesis is a 40..1500 character statement including your mechanism assumptions, a falsifiable unresolved prediction about aging and uncertainty. Its scientific content is ungraded.",
+    "Invalid programs are unranked. Each battery passes only with mean absolute error <= tolerance, worst absolute error <= twice tolerance and at least 75% of targets covered inclusively by your intervals. Rank by count passed, then lower mean of six MAEs divided by respective tolerances, then alphabetical slug. Report interval score as a separate diagnostic. No score is a percentage of human biology solved."
+  ],
+  "packet_id": "ea7dc0d2682faf9bdd247b9134651901e06e28fdc858f4ca86a0fbed52253cde"
+}

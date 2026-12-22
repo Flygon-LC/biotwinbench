@@ -1,0 +1,25 @@
+{
+  "track": "aging-simulation-1",
+  "date": "2026-12-22",
+  "packet_id": "ea7dc0d2682faf9bdd247b9134651901e06e28fdc858f4ca86a0fbed52253cde",
+  "observations_sha256": "d31ecaa8083e78d7db6f0999b60a2bce311edc17a12248701d0ec33e2ba99ee8",
+  "simple_sha256": "b31f9395a1c0ad2ca4749874b9fdb76cef7c9810cd9d6ff7c84502e591fbbe48",
+  "driver_sha256": {
+    "aging_program.py": "d9ad6271085a968d828be341a839d38a15bbaa3470213ce9c168e5eb6cb5a0ca",
+    "aging_math.py": "8f298ec134deb567a15846c0d4f4bb4e88c21753176184e0e7b5c34e93d3a91f"
+  },
+  "models": {
+    "astra": "GPT-6.3 Astra",
+    "fable": "Claude Fable 5.2",
+    "opus": "Claude Opus 5.6",
+    "neon": "Gemini 4 Neon",
+    "carbon": "Gemini 4 Carbon",
+    "grok": "Grok 4.7",
+    "abliterated": "Abliterated Large v2"
+  },
+  "controls": {
+    "flat": "No change",
+    "simple": "Simple dynamics"
+  },
+  "instructions": "Work ONLY in {folder}. First cd there. Blind mathematical modeling challenge. Read packet.json, aging_program.py, aging_math.py and your own files only. Write your OWN executable equations from scratch in answer.json as specified. Test locally with python3 aging_program.py. Use offline Python 3 stdlib, one process at a time, no parent/sibling access, project files, source lookup, internet, installs, other contestants, git or delegation. Aim for six minutes (soft). Briefly judge challenge quality, limitations and any protocol issues. No clinical advice or biological procedures. Do not claim test scores."
+}
