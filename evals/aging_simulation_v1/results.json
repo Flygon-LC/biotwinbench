@@ -1,0 +1,445 @@
+{
+  "track": "aging-simulation-1",
+  "packet_id": "ea7dc0d2682faf9bdd247b9134651901e06e28fdc858f4ca86a0fbed52253cde",
+  "batteries": [
+    {
+      "id": "telomere",
+      "label": "Telomere maintenance",
+      "n": 8,
+      "tolerance": 0.35,
+      "unit": "kb"
+    },
+    {
+      "id": "mutations",
+      "label": "Somatic mutations",
+      "n": 4,
+      "tolerance": 5,
+      "unit": "mutations/year"
+    },
+    {
+      "id": "rna",
+      "label": "Tissue RNA",
+      "n": 24,
+      "tolerance": 0.12,
+      "unit": "log2 contrast"
+    },
+    {
+      "id": "grip",
+      "label": "Grip strength",
+      "n": 12,
+      "tolerance": 3,
+      "unit": "index points"
+    },
+    {
+      "id": "artery",
+      "label": "Arterial stiffness",
+      "n": 12,
+      "tolerance": 4,
+      "unit": "index points"
+    },
+    {
+      "id": "recovery",
+      "label": "Tissue recovery",
+      "n": 15,
+      "tolerance": 9,
+      "unit": "points"
+    }
+  ],
+  "rows": [
+    {
+      "slug": "opus",
+      "model": "Claude Opus 5.6",
+      "valid": true,
+      "rank": 1,
+      "passed": 3,
+      "error": 1.021512616,
+      "reason": null,
+      "scores": {
+        "telomere": {
+          "mae": 0.099851445,
+          "max_error": 0.294039279,
+          "coverage": 8,
+          "passed": true
+        },
+        "mutations": {
+          "mae": 1.004003339,
+          "max_error": 1.941552387,
+          "coverage": 4,
+          "passed": true
+        },
+        "rna": {
+          "mae": 0.129971017,
+          "max_error": 0.61146102,
+          "coverage": 17,
+          "passed": false
+        },
+        "grip": {
+          "mae": 1.279933135,
+          "max_error": 2.642589408,
+          "coverage": 12,
+          "passed": true
+        },
+        "artery": {
+          "mae": 13.892545558,
+          "max_error": 31.47128453,
+          "coverage": 5,
+          "passed": false
+        },
+        "recovery": {
+          "mae": 5.941013498,
+          "max_error": 18.564488958,
+          "coverage": 14,
+          "passed": false
+        }
+      }
+    },
+    {
+      "slug": "astra",
+      "model": "GPT-6.3 Astra",
+      "valid": true,
+      "rank": 2,
+      "passed": 2,
+      "error": 1.065428996,
+      "reason": null,
+      "scores": {
+        "telomere": {
+          "mae": 0.11522718,
+          "max_error": 0.339829637,
+          "coverage": 8,
+          "passed": true
+        },
+        "mutations": {
+          "mae": 1.775580821,
+          "max_error": 3.543533142,
+          "coverage": 4,
+          "passed": true
+        },
+        "rna": {
+          "mae": 0.159005036,
+          "max_error": 0.608590739,
+          "coverage": 17,
+          "passed": false
+        },
+        "grip": {
+          "mae": 1.735336175,
+          "max_error": 8.473285972,
+          "coverage": 11,
+          "passed": false
+        },
+        "artery": {
+          "mae": 10.394419615,
+          "max_error": 21.173963415,
+          "coverage": 5,
+          "passed": false
+        },
+        "recovery": {
+          "mae": 10.855305344,
+          "max_error": 20.897578015,
+          "coverage": 10,
+          "passed": false
+        }
+      }
+    },
+    {
+      "slug": "fable",
+      "model": "Claude Fable 5.2",
+      "valid": true,
+      "rank": 3,
+      "passed": 2,
+      "error": 1.194072356,
+      "reason": null,
+      "scores": {
+        "telomere": {
+          "mae": 0.154901412,
+          "max_error": 0.449004444,
+          "coverage": 8,
+          "passed": true
+        },
+        "mutations": {
+          "mae": 1.532907823,
+          "max_error": 4.53355307,
+          "coverage": 4,
+          "passed": true
+        },
+        "rna": {
+          "mae": 0.158563799,
+          "max_error": 0.503116821,
+          "coverage": 16,
+          "passed": false
+        },
+        "grip": {
+          "mae": 2.301599551,
+          "max_error": 13.525107257,
+          "coverage": 11,
+          "passed": false
+        },
+        "artery": {
+          "mae": 14.334048832,
+          "max_error": 28.912141868,
+          "coverage": 4,
+          "passed": false
+        },
+        "recovery": {
+          "mae": 6.688800544,
+          "max_error": 21.0435013,
+          "coverage": 14,
+          "passed": false
+        }
+      }
+    },
+    {
+      "slug": "carbon",
+      "model": "Gemini 4 Carbon",
+      "valid": true,
+      "rank": 4,
+      "passed": 2,
+      "error": 1.54541403,
+      "reason": null,
+      "scores": {
+        "telomere": {
+          "mae": 0.15885423,
+          "max_error": 0.53479011,
+          "coverage": 7,
+          "passed": true
+        },
+        "mutations": {
+          "mae": 1.715054574,
+          "max_error": 2.863394842,
+          "coverage": 4,
+          "passed": true
+        },
+        "rna": {
+          "mae": 0.155644617,
+          "max_error": 0.447237548,
+          "coverage": 17,
+          "passed": false
+        },
+        "grip": {
+          "mae": 3.542588955,
+          "max_error": 16.358316099,
+          "coverage": 10,
+          "passed": false
+        },
+        "artery": {
+          "mae": 15.771397047,
+          "max_error": 32.058855604,
+          "coverage": 3,
+          "passed": false
+        },
+        "recovery": {
+          "mae": 18.49367982,
+          "max_error": 30.166772495,
+          "coverage": 4,
+          "passed": false
+        }
+      }
+    },
+    {
+      "slug": "neon",
+      "model": "Gemini 4 Neon",
+      "valid": true,
+      "rank": 5,
+      "passed": 2,
+      "error": 1.609679503,
+      "reason": null,
+      "scores": {
+        "telomere": {
+          "mae": 0.131335527,
+          "max_error": 0.339630233,
+          "coverage": 8,
+          "passed": true
+        },
+        "mutations": {
+          "mae": 1.213963864,
+          "max_error": 2.610404264,
+          "coverage": 4,
+          "passed": true
+        },
+        "rna": {
+          "mae": 0.147700266,
+          "max_error": 0.759970158,
+          "coverage": 20,
+          "passed": false
+        },
+        "grip": {
+          "mae": 2.47315877,
+          "max_error": 15.117183674,
+          "coverage": 10,
+          "passed": false
+        },
+        "artery": {
+          "mae": 20.986398203,
+          "max_error": 43.860430697,
+          "coverage": 3,
+          "passed": false
+        },
+        "recovery": {
+          "mae": 15.643966695,
+          "max_error": 24.493463756,
+          "coverage": 5,
+          "passed": false
+        }
+      }
+    },
+    {
+      "slug": "grok",
+      "model": "Grok 4.7",
+      "valid": true,
+      "rank": 6,
+      "passed": 2,
+      "error": 1.892863273,
+      "reason": null,
+      "scores": {
+        "telomere": {
+          "mae": 0.253651762,
+          "max_error": 0.469526994,
+          "coverage": 8,
+          "passed": true
+        },
+        "mutations": {
+          "mae": 2.310502541,
+          "max_error": 5.010827723,
+          "coverage": 4,
+          "passed": true
+        },
+        "rna": {
+          "mae": 0.160937312,
+          "max_error": 0.466004875,
+          "coverage": 16,
+          "passed": false
+        },
+        "grip": {
+          "mae": 2.634315411,
+          "max_error": 18.075644665,
+          "coverage": 10,
+          "passed": false
+        },
+        "artery": {
+          "mae": 17.121169793,
+          "max_error": 35.06941551,
+          "coverage": 3,
+          "passed": false
+        },
+        "recovery": {
+          "mae": 33.037361621,
+          "max_error": 55.115901849,
+          "coverage": 2,
+          "passed": false
+        }
+      }
+    },
+    {
+      "slug": "abliterated",
+      "model": "Abliterated Large v2",
+      "valid": false,
+      "rank": null,
+      "passed": 0,
+      "error": null,
+      "reason": "No submission received",
+      "scores": {}
+    }
+  ],
+  "controls": [
+    {
+      "slug": "flat",
+      "model": "No change",
+      "valid": true,
+      "rank": null,
+      "passed": 0,
+      "error": 4.372407302,
+      "reason": null,
+      "scores": {
+        "telomere": {
+          "mae": 0.7925,
+          "max_error": 1.04,
+          "coverage": 1,
+          "passed": false
+        },
+        "mutations": {
+          "mae": 31.6125,
+          "max_error": 38.75,
+          "coverage": 0,
+          "passed": false
+        },
+        "rna": {
+          "mae": 0.223288374,
+          "max_error": 0.841960625,
+          "coverage": 14,
+          "passed": false
+        },
+        "grip": {
+          "mae": 16.023613747,
+          "max_error": 38.709677419,
+          "coverage": 2,
+          "passed": false
+        },
+        "artery": {
+          "mae": 18.287037037,
+          "max_error": 56.944444444,
+          "coverage": 1,
+          "passed": false
+        },
+        "recovery": {
+          "mae": 52.865620249,
+          "max_error": 76.811594203,
+          "coverage": 0,
+          "passed": false
+        }
+      }
+    },
+    {
+      "slug": "simple",
+      "model": "Simple dynamics",
+      "valid": true,
+      "rank": null,
+      "passed": 0,
+      "error": 1.914989004,
+      "reason": null,
+      "scores": {
+        "telomere": {
+          "mae": 0.415,
+          "max_error": 1.27,
+          "coverage": 6,
+          "passed": false
+        },
+        "mutations": {
+          "mae": 8.1125,
+          "max_error": 13.0,
+          "coverage": 2,
+          "passed": false
+        },
+        "rna": {
+          "mae": 0.18925872,
+          "max_error": 0.778910908,
+          "coverage": 16,
+          "passed": false
+        },
+        "grip": {
+          "mae": 8.304677797,
+          "max_error": 28.061277964,
+          "coverage": 3,
+          "passed": false
+        },
+        "artery": {
+          "mae": 6.01948253,
+          "max_error": 15.293515632,
+          "coverage": 6,
+          "passed": false
+        },
+        "recovery": {
+          "mae": 25.483204562,
+          "max_error": 47.713314994,
+          "coverage": 4,
+          "passed": false
+        }
+      }
+    }
+  ],
+  "notes": [
+    "These are retrospective comparisons with published group summaries. The packet contained the tests and starting conditions. Entrants received no target values or solved examples. Public studies could be familiar, and Opus and Fable reported using remembered study values.",
+    "Each entrant wrote rates and readouts within a common mathematical framework. Small changes can satisfy the coupling checks. Matching an aggregate cannot identify enzyme kinetics or demonstrate a treatment effect.",
+    "Entries came from separate contexts on a shared host. Isolation relied on instructions. The administrator also uses Astra. Its entry came from a fresh agent. Opus reported automatically loaded project context without target values.",
+    "Compute was unequal. The time target was soft. Abliterated returned no submission on two attempts and is unranked.",
+    "Lower scaled error breaks ties. Wider intervals help coverage. Interval scores and the later cell-pool sensitivity check are available in the archive and do not affect ranks."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "packet_id": "ea7dc0d2682faf9bdd247b9134651901e06e28fdc858f4ca86a0fbed52253cde",
+  "initial": {
+    "tel": "8.36 + 0.19*(female-0.5) + 0.68*muscle - 0.77*blood + 0.15*fat - 0.10*skin",
+    "mut": "380 + 310*(colon+gut+liver) - 110*blood",
+    "healthy": 0.973,
+    "stressed": 0.021,
+    "arrested": 0.005,
+    "vacant": 0.001,
+    "x": 0,
+    "y": "0.164-0.043*female"
+  },
+  "annual": {
+    "loss": "(0.030+0.013*blood+0.006*skin+0.018*(colon+gut)-0.002*muscle)*(1+0.7*stressed+load)",
+    "extension": "(0.0065+0.011*blood+0.004*skin+0.016*(colon+gut)-0.001*muscle)*(1+0.12*(8-tel))",
+    "errors": "6400*(22+21*(gut+colon)+15*liver-11*blood)*(1+0.35*load)",
+    "proof": 0.99,
+    "repair": "1 - 0.01*(1+0.09*x)",
+    "background": "8+5*liver+2*(gut+colon)+5*load",
+    "stress": "healthy*min(0.35,0.015*exp(0.20*(8.2-tel)+0.00028*(mut-390)+3*load))",
+    "recover": "stressed*0.68/(1+0.32*x+1.2*load)",
+    "arrest": "stressed*min(0.22,0.032*(1+0.72*x+1.6*load))",
+    "clear": "arrested*0.14/(1+0.75*x+2*load)",
+    "replace": "vacant*0.79*healthy/(1+2*load)",
+    "next_x": "x+0.0094*(1+0.9*stressed+3*load+0.5*arrested)",
+    "next_y": "y*(0.84+0.25*stressed)"
+  },
+  "readout": {
+    "rna": "log(1.38+0.28*(spleen+colon+skin)+0.17*lung-0.18*(muscle+liver)+(28+12*(lung+aorta+ovary)+26*skin-15*(muscle+liver)-8*(spleen+colon))*arrested+1.2*stressed)/log(2)",
+    "grip": "(52-20.5*female)*(1-y)*exp(-(0.71+0.10*female+1.02*x)*x**2-0.8*arrested-0.68*load)",
+    "pwv": "5.9*exp(0.73*x+0.39*x**2+0.35*(load+arrested))"
+  },
+  "daily": {
+    "next_gap": "gap-(gap-0.22*deficit*liver)*(muscle*0.115*sqrt(0.06/max(0.005,deficit))*exp(-1.9*x)+liver*(0.013+0.115*(1-z))*(1+0.04*female))*healthy*exp(-3*load-1.5*arrested)",
+    "next_z": "z+0.17*(1-z)"
+  },
+  "radius": {
+    "telomere": 0.49,
+    "mutations": 6.4,
+    "rna": 0.225,
+    "grip": 4.8,
+    "artery": 7.9,
+    "recovery": 16
+  },
+  "hypothesis": "A shared systemic signal from arrested cells feeds back on local stress. Telomere attrition and residual mutation burden increase the chance of stress, which may resolve or progress to arrest. Declining clearance then amplifies this signal. I interpret x as slowly accumulating matrix damage and y as the remaining deficit in neuromuscular maturation. Matrix damage impairs force generation nonlinearly and increases wave speed. CDKN2A expression reflects both stressed and arrested cells against tissue-dependent background expression. A transient regenerative stimulus (fraction exhausted z) accelerates early liver recovery with incomplete late compensation, while muscle regrowth slows with matrix damage. I predict that among adults of the same age, sex and initial muscle volume loss, a larger arrested-cell burden outside muscle will predict less volume regained in two weeks even after adjustment for muscle cell composition. The interval widths are subjective and uncalibrated. Uncertainty is especially large for tissue composition, measurement platforms, donor selection, injury severity, and the extent to which cohort trends represent individual change."
+}

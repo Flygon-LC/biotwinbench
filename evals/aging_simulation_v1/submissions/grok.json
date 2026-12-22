@@ -1,0 +1,46 @@
+{
+  "packet_id": "ea7dc0d2682faf9bdd247b9134651901e06e28fdc858f4ca86a0fbed52253cde",
+  "initial": {
+    "tel": "7.38*blood+8.42*muscle+7.72*skin+8.05*fat+7.62*colon+7.88*gut+8.22*liver+7.95*aorta+7.50*spleen+7.90*lung+8.10*ovary+0.18*female",
+    "mut": "320*blood+880*colon+720*gut+640*liver+95*muscle+230*skin+85*fat+115*aorta+185*spleen+125*lung+75*ovary",
+    "healthy": "0.942-0.008*blood-0.005*colon-0.004*gut+0.003*muscle+0.003*fat",
+    "stressed": "0.034+0.004*blood+0.003*colon+0.002*skin",
+    "arrested": "0.016+0.003*blood+0.002*aorta+0.002*lung",
+    "vacant": "1-(0.942-0.008*blood-0.005*colon-0.004*gut+0.003*muscle+0.003*fat)-(0.034+0.004*blood+0.003*colon+0.002*skin)-(0.016+0.003*blood+0.002*aorta+0.002*lung)",
+    "x": "0.90+0.02*muscle",
+    "y": "0.05+0.01*aorta"
+  },
+  "annual": {
+    "loss": "0.0320*blood+0.0144*muscle+0.0240*skin+0.0180*fat+0.0294*colon+0.0276*gut+0.0168*liver+0.0156*aorta+0.0222*spleen+0.0172*lung+0.0140*ovary+0.0034*stressed+0.0026*load+0.0003*female",
+    "extension": "0.0044*blood+0.0018*muscle+0.0040*skin+0.0020*fat+0.0058*colon+0.0056*gut+0.0030*liver+0.0014*aorta+0.0028*spleen+0.0020*lung+0.0016*ovary+0.0007*healthy",
+    "errors": "154*blood+388*colon+318*gut+278*liver+74*muscle+170*skin+66*fat+88*aorta+130*spleen+98*lung+60*ovary+16*stressed+10*load",
+    "proof": "0.848+0.018*blood+0.010*colon+0.008*gut-0.006*liver-0.012*stressed",
+    "repair": "0.236+0.020*liver+0.012*muscle+0.008*fat-0.010*colon-0.008*load",
+    "background": "0.40+0.28*colon+0.20*gut+0.14*liver+0.10*blood",
+    "stress": "healthy*min(0.080,0.0098+0.0072*abs(8.1-tel)/8.1+0.000011*mut+0.040*load+0.00016*(age-20)+0.0000035*(age-20)**2+0.003*blood+0.003*colon+0.006*ovary)",
+    "recover": "stressed*min(0.55,max(0.14,0.430-0.0017*(age-20)-0.000018*(age-20)**2+0.030*liver+0.022*gut+0.016*muscle))",
+    "arrest": "stressed*min(0.28,0.046+0.00115*(age-20)+0.000022*(age-20)**2+0.028*load+0.000008*mut+0.012*abs(8.1-tel)/8.1+0.010*ovary)",
+    "clear": "arrested*min(0.32,max(0.050,0.205+0.030*spleen+0.016*liver-0.00105*(age-20)-0.000012*(age-20)**2))",
+    "replace": "vacant*min(0.68,max(0.14,0.50+0.10*liver+0.07*gut+0.05*colon-0.0016*(age-20)-0.000016*(age-20)**2))",
+    "next_x": "min(1.08,max(0.36,x+0.0070-0.00032*(age-20)-0.082*load-0.034*arrested))",
+    "next_y": "y+0.0150+0.00055*(age-20)+0.040*load+0.008*arrested+0.003*abs(8.0-tel)"
+  },
+  "readout": {
+    "rna": "1.74+0.32*aorta+0.24*spleen+0.16*liver+0.44*lung+0.06*muscle+0.50*colon+0.58*skin+0.72*ovary+2.20*arrested+0.70*stressed+0.000045*mut+0.95*load+0.22*abs(8.1-tel)/8.1+0.18*y",
+    "grip": "(44.2-17.1*female)*(0.28+0.72*healthy)*(0.78+0.22*tel/8.4)*(0.55+0.45*x)*(1-0.55*load)*(1-0.45*arrested)*(1-0.22*vacant)*(0.95+0.05*muscle)",
+    "pwv": "6.12*(1+0.35*y+0.048*y**2+0.40*arrested+0.45*load+0.030*abs(8.0-tel)+0.000012*mut+0.12*stressed)*(0.97+0.03*aorta)"
+  },
+  "daily": {
+    "next_gap": "min(1,max(0,gap*exp(-(0.014+0.040*liver+0.020*muscle+0.014*healthy-0.00017*(age-20)-0.030*arrested-0.018*load+0.012*gap+0.005*female*liver))))",
+    "next_z": "0.82*z+gap"
+  },
+  "radius": {
+    "telomere": 0.55,
+    "mutations": 8.0,
+    "rna": 0.20,
+    "grip": 5.0,
+    "artery": 6.5,
+    "recovery": 15.0
+  },
+  "hypothesis": "Adult tissues are modeled as coupled cell-site compartments whose telomeres shorten with turnover, whose mutations accumulate after incomplete proofreading and repair, and whose healthy-stressed-arrested-vacant pools shift with telomere attrition, mutation burden, age and mean arrested load. A latent reserve x peaks near early adulthood then falls with load and arrest; a latent remodeling state y accumulates faster in later decades. CDKN2A-like RNA rises with local arrest and systemic load; grip tracks muscle reserve, healthy fraction and load; aortic stiffness tracks remodeling and arrest. Recovery is daily exponential gap closure slowed by age, arrest and load, faster in liver than muscle. Unresolved prediction: late-life PWV acceleration will exceed what local aortic arrest alone predicts if systemic load and remodeling keep rising after age 60. Uncertainty is largest for tissue telomere assay scale and early liver remnant regrowth after large deficits."
+}

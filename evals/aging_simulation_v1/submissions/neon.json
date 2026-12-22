@@ -1,0 +1,46 @@
+{
+  "packet_id": "ea7dc0d2682faf9bdd247b9134651901e06e28fdc858f4ca86a0fbed52253cde",
+  "initial": {
+    "tel": "8.10 + 0.87*muscle + 0.44*fat + 0.11*skin - 0.36*blood - 0.15*colon - 0.10*gut + 0.05*liver + 0.08*female",
+    "mut": "450 - 110*blood + 300*colon + 270*gut + 250*liver + 120*skin",
+    "healthy": "0.978",
+    "stressed": "0.016",
+    "arrested": "0.002",
+    "vacant": "0.004",
+    "x": "1.0 - muscle*(0.052 - 0.018*female)",
+    "y": "0.0"
+  },
+  "annual": {
+    "loss": "(0.0315 + 0.0145*blood + 0.0105*skin + 0.014*colon + 0.012*gut + 0.0035*fat - 0.0020*muscle) * (1 + 0.25*stressed + 0.35*load)",
+    "extension": "(0.0080 + 0.0115*blood + 0.0082*skin + 0.0110*colon + 0.0095*gut + 0.0014*female - 0.0025*muscle) / (1 + 1.2*arrested + 0.6*load)",
+    "errors": "6.0e4 + 2.2e4*blood + 2.30e5*colon + 2.10e5*gut + 1.2e4*liver + 8.0e4*skin - 4.0e4*muscle",
+    "proof": "0.990 - 0.001*stressed",
+    "repair": "0.990 - 0.003*arrested - 0.003*load",
+    "background": "9.5 - 1.6*blood + 0.5*colon + 0.5*gut + 20.0*liver",
+    "stress": "healthy * min(0.35, (0.0085 + 0.0080*aorta + 0.0065*spleen + 0.0045*lung + 0.0038*skin + 0.0032*colon - 0.0035*muscle + 0.025*ovary*(1 - x)**2) + 0.0022*exp(0.50*(6.5 - tel)) + 0.0025*(mut/2500) + 0.08*load)",
+    "recover": "stressed * min(0.45, 0.38 / (1 + 2.5*load + 0.006*(age - 20)))",
+    "arrest": "stressed * min(0.40, (0.032 + 0.030*aorta + 0.022*spleen + 0.016*lung + 0.014*skin + 0.011*colon + 0.036*ovary*(1 - x) - 0.012*muscle - 0.006*liver) * (1 + 0.25*exp(0.45*(6.5 - tel)) + 0.18*(mut/2500) + 2.2*load))",
+    "clear": "arrested * min(0.45, (0.17 + 0.04*colon + 0.04*gut + 0.03*liver + 0.03*blood) * exp(-0.026*(age - 20)) / (1 + 4.0*load))",
+    "replace": "vacant * min(0.85, (0.50 + 0.20*blood + 0.20*colon + 0.20*gut + 0.15*liver + 0.12*skin - 0.25*muscle - 0.15*aorta) * max(0.30, x) / (1 + 2.0*load))",
+    "next_x": "max(0.05, x + muscle*(0.014*(1 - 0.25*female)*exp(-0.16*(age - 20)) - x*(0.0000031*(age - 20)**2 + 0.14*arrested + 0.08*load)) - ovary*x*(0.014 + 0.12/(1 + exp(-0.35*(age - 45)))) - (1 - muscle - ovary)*x*(0.002 + 0.05*load))",
+    "next_y": "y + (0.0042 + 0.00016*(age - 20) + 0.000026*(age - 20)**2 + 0.50*arrested + 0.28*load + 0.06*stressed) * (0.35 + 1.00*aorta)"
+  },
+  "readout": {
+    "rna": "log(1 + (16.0 + 18.0*aorta + 14.0*spleen + 11.0*lung + 10.0*skin + 9.0*colon + 6.0*ovary - 3.0*muscle - 1.0*liver) * (0.025 + arrested + 0.05*stressed)) / 0.69314718",
+    "grip": "(51 - 20*female) * x * (healthy + 0.35*stressed) / (1 + 1.0*load + 1.8*arrested + 1.0*vacant)",
+    "pwv": "5.9 * sqrt(1 + 0.60*y + 2.2*arrested + 1.2*load + 0.25*stressed)"
+  },
+  "daily": {
+    "next_gap": "max(0, gap - max(0, gap - liver*deficit*min(0.45, 0.090 + 0.042*female + 0.7*(load + arrested))) * min(0.45, healthy / (1 + 5.5*load + 7.5*arrested + 0.017*(age - 20)) * (0.090*x*muscle + liver*(0.172*(0.75 + 0.5*deficit)*exp(-z) + 0.0066))))",
+    "next_z": "z + 0.115"
+  },
+  "radius": {
+    "telomere": 0.55,
+    "mutations": 7.5,
+    "rna": 0.21,
+    "grip": 4.8,
+    "artery": 6.5,
+    "recovery": 14.0
+  },
+  "hypothesis": "Adult human aging is modeled as a coupled multi-tissue dynamical system linking telomere attrition (replicative plus oxidative loss partially offset by stem-cell telomerase), somatic mutagenesis (replication errors filtered by proofreading and repair plus endogenous background damage), and a four-pool cellular state cycle (healthy, stressed, senescent-arrested, vacant) coupled across eleven organs via mean systemic senescent load. Declining immune clearance and rising damage drive accelerating tissue senescence, CDKN2A log2(1+TPM) induction, Moens-Korteweg aortic ECM stiffening, neuromuscular trophic decline after age 30, ovarian follicular depletion around menopause, and impaired acute muscle/liver regeneration. Falsifiable unresolved prediction: in adults aged 45-65, transient systemic inflammatory/senescent load elevations will slow post-disuse quadriceps volume recovery proportionally more than baseline hepatic remnant hyperplasia due to lower basal myofiber turnover. Key uncertainties include bulk-tissue CDKN2A baseline scaling, cohort differences in reference cfPWV above age 70, and sex-specific long-term liver volume asymptotes."
+}

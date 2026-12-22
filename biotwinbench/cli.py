@@ -684,6 +684,17 @@ def main(argv: list[str] | None = None) -> int:
     _seed_options(p_active)
     p_active.set_defaults(func=cmd_experiment)
 
+    from .challenge.aging_simulation import command as simulation_pilot
+
+    p_pilot = sub.add_parser("aging-simulation", help="Score executable aging equations against the retired human panel")
+    p_pilot.add_argument("--archive", type=Path, default=Path("evals/aging_simulation_v1"))
+    mode = p_pilot.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="Replay and verify the leaderboard and every prediction")
+    mode.add_argument("--write-reports", action="store_true", help="Rebuild the three reports in the archive")
+    mode.add_argument("--submission", type=Path, help="Evaluate one local JSON program without altering the archive")
+    mode.add_argument("--trajectory", type=Path, help="Run one program and export annual tissue states and daily volume recovery as JSON")
+    p_pilot.set_defaults(func=simulation_pilot)
+
     from .challenge.aging_leaderboard import command as recovery_leaderboard
 
     p_board = sub.add_parser("aging-leaderboard", help="Replay a retired tissue recovery round (round 3 by default)")

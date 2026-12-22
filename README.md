@@ -3,15 +3,34 @@
 **Whole-body aging simulation and benchmarks for computational biology**
 
 [![Repo](https://img.shields.io/badge/GitHub-Flygon--LC%2Fbiotwinbench-blue)](https://github.com/Flygon-LC/biotwinbench)
-[![Leaderboard](https://img.shields.io/badge/Leaderboard-Flygon%20Labs-emerald)](https://labs.flygonlc.com/aging/bench#biotwinbench)
-[![Version](https://img.shields.io/badge/Version-0.12.12%20(Bradshaw)-purple)](devlog.json)
+[![Leaderboard](https://img.shields.io/badge/Leaderboard-Flygon%20Labs-emerald)](https://labs.flygonlc.com/aging/bench#simulation)
+[![Version](https://img.shields.io/badge/Version-0.12.13%20(Bradshaw)-purple)](devlog.json)
 [![License](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
 BioTwinBench is an open-source Python project for studying aging across scales, from molecular damage and cell turnover to organ function. It includes reproducible simulators, model evaluation suites and offline reports. The core package runs on Python 3.11 or later without third-party dependencies.
 
-*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 12).*
+*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 13).*
 
 ---
+
+## Version 0.12.13 · Can AI build a simulator of adult aging?
+
+**[Executable simulation leaderboard](evals/aging_simulation_v1/LEADERBOARD.md)** · [Interactive rankings](https://labs.flygonlc.com/aging/bench#simulation) · [Sources and limitations](spec/aging_simulation.md)
+
+Seven models received a common mathematical framework with rules for conserving tissue sites. Each had to write its own starting conditions, dynamics, organ measurements and uncertainty estimates. The [tests](evals/aging_simulation_v1/packet.json) cover 11 tissue compartments, ages 20–90 and daily recovery after tissue loss. We compared their output against 75 human group measurements and derived contrasts.
+
+**Opus passed three of six tests. The other five submitted simulators passed two each.** All six passed telomere length and mutation accumulation. Opus also passed grip strength. No entry passed tissue RNA, arterial stiffness or volume recovery. Abliterated returned no program in two attempts. First-place Opus reported tuning its equations to values it remembered from published studies, possibly including the target studies. Fable also used remembered values. These retrospective results can reward recall.
+
+For arterial stiffness, the simple control had less error than every entrant. Its mean absolute error was 6.02 index points, compared with 10.39 for the closest entrant, Astra. Holding cell fractions at age-20 levels reduced arterial error for five of the six entrants. This post hoc comparison did not affect the rankings.
+
+**What the test can establish.** Programs can match a measured rate for different reasons. In one check we changed telomere loss, maintenance, proofreading and repair while preserving net changes. All 75 predictions still matched the original program to nine decimal places. Neither aggregate accuracy nor the [earlier synthetic recovery scores](evals/aging_recovery_v3/LEADERBOARD.md) measure how much of human aging has been solved.
+
+Run these commands in the repository root to verify every entry and export a simulator's annual and daily states.
+
+```sh
+biotwinbench aging-simulation --check
+biotwinbench aging-simulation --trajectory evals/aging_simulation_v1/submissions/opus.json > states.json
+```
 
 ## Version 0.12.12 · Measuring recovery over time
 

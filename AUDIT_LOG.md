@@ -1,3 +1,17 @@
+# BioTwinBench 0.12.13 audit
+
+## Executable simulation of adult aging
+
+[Commit 2043374](https://github.com/Flygon-LC/biotwinbench/commit/2043374) locked the inputs, framework, thresholds, invited models, controls and observation digest before collection. We rebuilt all 75 comparisons from the transcribed summaries and existing fixtures and reproduced the digest. The six submitted programs passed the numerical and sensitivity gates. We reran each program from its original JSON, reconciled its error and coverage counts with the exported projections and checked the site's ranking against the local archive.
+
+**Opus passed three of six tests. The other five submitted simulators passed two each.** All six passed telomere length and mutation accumulation. Opus also passed grip strength. No entry passed tissue RNA, arterial stiffness or volume recovery. Abliterated returned no program in two attempts. First-place Opus reported tuning its equations to values it remembered from published studies, possibly including the target studies. Fable also used remembered values. These retrospective results can reward recall.
+
+A separate Opus session reviewed the leaderboard and independently reproduced the errors, coverage and ranks. The reviewer was the same model as the winning entrant. We made the recall disclosure prominent and added the comparison with the simple control. Holding cell fractions at age-20 levels reduced arterial error for five of the six entrants.
+
+The [analysis](spec/aging_simulation.md) separates the locked tests from a later sensitivity check that freezes cell fractions. A regression test also demonstrates different molecular rates that give the same measured outputs. The same model family administered the pilot and submitted the Astra entry in a separate context. The public results disclose shared-host isolation, unequal compute and the possibility of prior knowledge. All three historical Recovery rounds retain their existing scores.
+
+---
+
 # BioTwinBench 0.12.12 audit
 
 ## Tissue recovery and senescence

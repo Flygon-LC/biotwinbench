@@ -1,0 +1,46 @@
+{
+  "packet_id": "ea7dc0d2682faf9bdd247b9134651901e06e28fdc858f4ca86a0fbed52253cde",
+  "initial": {
+    "tel": "8.40 + 0.14*female - 0.52*blood + 0.68*muscle + 0.38*fat - 0.38*(colon + gut + spleen)",
+    "mut": "480 - 120*blood + 370*colon + 280*gut + 220*liver - 130*(muscle + fat + aorta + ovary)",
+    "healthy": "0.955 - 0.005*(blood + colon + gut + skin)",
+    "stressed": "0.025 + 0.003*(blood + colon + gut + skin)",
+    "arrested": "0.010 + 0.001*(blood + colon + gut + skin)",
+    "vacant": "0.010 + 0.001*(blood + colon + gut + skin)",
+    "x": "0.10 + 0.015*aorta",
+    "y": "0.896 + 0.019*female"
+  },
+  "annual": {
+    "extension": "healthy * (0.0042 + 0.0008*female + 0.0042*(blood + colon + gut + spleen) + 0.0020*skin)",
+    "loss": "(0.0294 + 0.0098*(blood + colon + gut + spleen) + 0.0030*skin + 0.011*(stressed + load) + 0.018*vacant) * (0.77 + 0.027*tel)",
+    "proof": "0.99 - 0.0004*(stressed + load)",
+    "repair": "0.99 - 0.0006*(stressed + arrested) - 0.00012*max(0, 8.8 - tel)",
+    "errors": "(healthy + stressed + 1.1*vacant) * (150000*blood + 394000*colon + 344000*gut + 296000*liver + 215000*(skin + spleen + lung) + 122000*(muscle + fat + aorta + ovary))",
+    "background": "1.5 + 3.5*liver + 1.0*(colon + gut)",
+    "stress": "healthy * min(0.25, 0.0165 + 0.0035*(aorta + ovary + skin) - 0.0015*(liver + muscle) + 0.0068*max(0, 8.9 - tel) + 0.0000038*mut + 0.105*(arrested + load) + 0.016*ovary*max(0, 8.3 - tel))",
+    "recover": "stressed * 0.56 / (1 + 1.7*(arrested + load) + 0.00003*mut)",
+    "arrest": "stressed * min(0.28, 0.068 + 0.016*(aorta + ovary + skin) - 0.006*(liver + muscle) + 0.012*max(0, 8.8 - tel) + 0.0000042*mut + 0.16*load)",
+    "clear": "arrested * (0.18 + 0.03*(spleen + blood) - 0.022*(aorta + ovary)) / (1 + 3.0*(arrested + load))",
+    "replace": "vacant * (0.33 + 0.14*(blood + colon + gut + skin) - 0.15*(muscle + aorta + ovary)) / (1 + 2.5*(arrested + load))",
+    "next_x": "x * (1.021 + 0.0050*aorta) + 0.0050 + 0.046*(arrested + 0.35*stressed + 0.65*load)",
+    "next_y": "max(0.25, min(1.0, y + 0.25*healthy*max(0, 0.99 - y)/(1 + (48.0*load)**3) - (0.030 + 0.016*female)*(arrested + 0.95*load + 0.5*vacant + 42.0*load**2)))"
+  },
+  "readout": {
+    "rna": "log(1 + (0.36 + 0.68*aorta + 0.66*ovary + 0.40*skin + 0.32*colon + 0.26*lung + 0.20*spleen) * (0.45 + 15.0*arrested + 2.0*stressed + 4.5*load)) / 0.69314718",
+    "grip": "(55.5 - 21.3*female) * max(0.05, healthy * y - 1.45*(arrested + load) - 0.90*vacant - 0.15*stressed)",
+    "pwv": "4.62 + 3.00*x + 4.0*(arrested + 0.6*load)"
+  },
+  "daily": {
+    "next_z": "z + 0.17 * (1 - z)",
+    "next_gap": "liver * max(0, gap - (0.145*(1 - z)*gap + 0.0135*max(0, gap - 0.14*deficit) + 0.00055*gap) * healthy / (1 + 2.8*(arrested + load))) + (1 - liver) * gap * (1 - 0.35 * healthy * y / (1 + 80.0*(arrested + load) + 28.0*vacant))"
+  },
+  "radius": {
+    "telomere": 0.5,
+    "mutations": 7.2,
+    "rna": 0.175,
+    "grip": 4.4,
+    "artery": 5.8,
+    "recovery": 13.0
+  },
+  "hypothesis": "Adult somatic aging is modeled as coupled molecular-cellular-structural feedback across tissues sharing a systemic senescent paracrine load. Replicative and oxidative telomere attrition alongside imperfectly proofread and repaired DNA lesions drive cells from healthy into stressed and CDKN2A-expressing arrested pools, while saturable immune clearance and SASP-inhibited progenitor replacement yield convex late-life senescence, progressive vacant-site atrophy, extracellular matrix stiffening (x), and loss of post-maturation anabolic reserve (y). Acute regeneration combines fast early priming (1-z) with progenitor-dependent remodeling inhibited by local and systemic arrest load. Falsifiable prediction: selectively clearing liver senescent cells in midlife should measurably accelerate short-term skeletal muscle disuse-retraining volume recovery and attenuate multi-year aortic pulse-wave-velocity progression via reduced circulating SASP load without altering colonic stem-cell mutation accumulation rates. Key uncertainties include bulk transcriptomic dilution across cell types, inter-individual heterogeneity in developmental telomere offsets, and non-monotonic menopausal endocrine transitions."
+}

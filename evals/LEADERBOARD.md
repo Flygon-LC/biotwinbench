@@ -1,5 +1,7 @@
 # BioTwinBench v0.12.2 — Blind Multi-Model Leaderboard
 
+[Executable aging simulations](https://github.com/Flygon-LC/biotwinbench/blob/main/evals/aging_simulation_v1/LEADERBOARD.md) compares original equations against human group measurements. [Interactive results](https://labs.flygonlc.com/aging/bench#simulation)
+
 [Aging recovery · Round 3](https://github.com/Flygon-LC/biotwinbench/blob/main/evals/aging_recovery_v3/LEADERBOARD.md) ranks models separately on 28 matched synthetic injury cases. [Interactive results](https://labs.flygonlc.com/aging/bench#recovery)
 
 The release contains **18 suites (200 deterministic tasks)** across multiple tracks. Denominators reflect each evaluation protocol. Compare scores only on shared tasks. Protein models cover 11 panels. Historical runs retain their original scope.

@@ -1,0 +1,46 @@
+{
+ "packet_id": "ea7dc0d2682faf9bdd247b9134651901e06e28fdc858f4ca86a0fbed52253cde",
+ "initial": {
+  "tel": "8.24 - 0.75*blood + 0.8*muscle + 0.1*fat",
+  "mut": "20*(29 - 13.5*blood + 9*colon + 9*gut + 6*liver)",
+  "healthy": "1 - 0.062 - 0.01*blood + 0.007*muscle",
+  "stressed": "0.047 + 0.01*blood - 0.007*muscle",
+  "arrested": 0.0105,
+  "vacant": 0.0045,
+  "x": "0.8933 + 0.02918*female",
+  "y": 0
+ },
+ "annual": {
+  "loss": "0.0262 + 0.004*blood + 0.15*vacant + 0.02*stressed",
+  "extension": "0.003 + 0.004*blood",
+  "errors": "800*(29 - 13.5*blood + 9*colon + 9*gut + 6*liver)*(1 + 0.3*stressed)",
+  "proof": "0.99",
+  "repair": "0.9 - 0.05*arrested",
+  "background": "0.2*(29 - 13.5*blood + 9*colon + 9*gut + 6*liver)",
+  "stress": "healthy*min(0.5, 0.006 + 0.012*max(0, 9.5 - tel) + 1e-05*mut + 0.5*load)",
+  "recover": "0.5*stressed",
+  "arrest": "0.08*stressed",
+  "clear": "0.4*arrested/(1 + 30*load)",
+  "replace": "0.7*vacant*min(1, tel/6)",
+  "next_x": "x + 0.1813*(1 - x)",
+  "next_y": "y + arrested + load + vacant"
+ },
+ "readout": {
+  "rna": "1.5 + (0.4 + 0.045*aorta - 0.13*spleen - 0.05*liver + 0.045*lung - 0.16*muscle - 0.04*colon + 0.045*skin + 0.18*ovary)*log(1 + 40*arrested + 5*load)/0.6931",
+  "grip": "(46 - 16*female)*x*max(0.05, 1 - 0.07142*max(0, y - 0.8572) - 1.774*load - 1.165*(arrested + vacant))",
+  "pwv": "5.9*max(0.2, 1 + 0.2122*y + 0.02085*arrested + 0.01935*load)"
+ },
+ "daily": {
+  "next_gap": "gap - gap*(0.25 + 0.75*z)*max(0.1, min(1, healthy/0.93)*(1 - 2.382*(arrested + load)))*(muscle*0.006756/(gap + 0.01) + (1 - muscle)*0.1043*(gap/deficit)**4*(deficit/0.5)*sqrt(deficit/0.5))",
+  "next_z": "z + 0.5*(1 - z)"
+ },
+ "radius": {
+  "telomere": 0.55,
+  "mutations": 8,
+  "rna": 0.2,
+  "grip": 5,
+  "artery": 7,
+  "recovery": 15
+ },
+ "hypothesis": "Mechanism assumptions: telomeres shorten at a near-common effective rate across tissues (division-linked loss, small telomerase gain); somatic mutations accumulate linearly as copying errors escaping proofreading and repair plus a non-replicative background; short telomeres, mutation burden and the shared arrested-cell load raise the healthy-to-stressed flow, and load slows clearance of arrested cells, giving a superlinear rise in arrested fraction. CDKN2A RNA is a log readout of local arrested cells plus load. Latent x is tissue maturation, y is cumulative structural damage (integral of arrested, vacant and load); arterial stiffness rises with y, grip falls once y exceeds a reserve threshold. Liver regrowth is a power-law drive on the remaining gap after a priming lag; muscle regrowth is a saturating absolute rate; both are scaled down by arrested cells and load. Falsifiable prediction: within a tissue, clearance rate of arrested cells falls in proportion to whole-body arrested burden, so p16-high cell half-life should roughly double between ages 30 and 75. Uncertainty: all rates come from recalled priors, not data; tissue RNA gains, liver volumes and the sex terms are weakly constrained, and the compartments are abstract, so numbers could be off by the stated radii or more."
+}

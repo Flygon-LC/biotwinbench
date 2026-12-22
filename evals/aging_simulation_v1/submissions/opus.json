@@ -1,0 +1,46 @@
+{
+ "packet_id": "ea7dc0d2682faf9bdd247b9134651901e06e28fdc858f4ca86a0fbed52253cde",
+ "initial": {
+  "tel": "8.1 - 0.5*blood + 0.9*muscle - 0.05*skin + 0.4*fat",
+  "mut": "20*(20 - 4*blood + 17*colon + 16*gut + 16*liver)",
+  "healthy": 0.945,
+  "stressed": 0.04,
+  "arrested": 0.01,
+  "vacant": 0.005,
+  "x": 0,
+  "y": "0.215 - 0.11*female"
+ },
+ "annual": {
+  "loss": "0.027 + 0.001*blood - 0.002*muscle + 0.01*stressed",
+  "extension": "0.002*healthy",
+  "errors": "5000*(0.2 - 0.04*blood + 0.17*colon + 0.16*gut + 0.16*liver)*(0.97 + 0.3*stressed)",
+  "proof": 0.8,
+  "repair": "0.9 - 0.02*arrested",
+  "background": "0.5 + 5*load",
+  "stress": "healthy*min(0.5, 0.012 + 0.012*exp(7 - tel) + 0.000006*mut + 0.25*load)",
+  "recover": "stressed*0.5*healthy",
+  "arrest": "0.045*stressed",
+  "clear": "arrested*0.05*healthy",
+  "replace": "0.6*vacant",
+  "next_x": "x + 100*(0.6*load + 0.4*arrested)**2",
+  "next_y": "0.78*y"
+ },
+ "readout": {
+  "rna": "0.4 + arrested*(6 + (0)*aorta + (2)*spleen + (-3.5)*liver + (2)*lung + (-3)*muscle + (0.5)*colon + (0)*skin + (1.5)*ovary)",
+  "grip": "(48 - 18*female)*(1 - y)*exp(-(0.036)*x - (0.5)*arrested)",
+  "pwv": "5.9*(1 + (0.06)*x + (1.2)*arrested + 0.9*load)"
+ },
+ "daily": {
+  "next_gap": "max(0, gap - (0.17*liver*healthy + (1 - liver)*0.24*exp(-(7)*(arrested + load + stressed)))*max(0, gap - liver*min(0.6*deficit, (0.135 + 0.045*female + 0.135*(1 - z))*(0.95 + arrested))))",
+  "next_z": "z + (1 - z)*0.0085*healthy"
+ },
+ "radius": {
+  "telomere": 0.5,
+  "mutations": 7,
+  "rna": 0.17,
+  "grip": 4,
+  "artery": 6.5,
+  "recovery": 13
+ },
+ "hypothesis": "Telomere attrition, replication errors escaping proofreading and repair, and circulating arrested-cell load jointly drive stress and arrest; accumulated arrest exposure slows muscle repair and stiffens arteries. Coefficients were hand-tuned so outputs match magnitudes recalled from published human summaries, possibly including the target studies; they are not derived from first principles and not identifiable from these outputs. Falsifiable prediction: at equal calendar age, people with greater local arrested-cell burden, not just shorter blood telomeres, should show slower early muscle volume regain, with liver regrowth plateau less affected. Main uncertainty: tissue RNA scale, sex effects, linearity and the liver plateau. Not clinical guidance."
+}
