@@ -3,6 +3,7 @@
 import hashlib
 import json
 import random
+from functools import partial
 from statistics import fmean, median
 
 from ..grader import _is_finite_number
@@ -17,6 +18,7 @@ CLASSES = {
     "reduced_secretion": ("secretion", 0.20, 0.60),
     "impaired_autophagy": ("autophagy", 0.20, 0.60),
 }
+SERIAL_CLASSES = {**CLASSES, "unchanged": ("none", 1.0, 1.0)}
 MEASURES = (
     "functional",
     "stressed",
@@ -81,25 +83,47 @@ states include immune workload and replicative stress. Both influence recovery.
 )
 
 
+SERIAL_RULES = """Aging recovery v3. Synthetic model only. Every case uses a distinct
+developmental draw. At age A both matched runs receive the same hidden setting.
+In unchanged, all multipliers remain 1. Only one run is injured at A. A
+hit_fraction of the then functional sites moves 70% to stressed, 30% to vacant.
+before is the common pre-injury state at A. delta1 and delta2 are the INJURED
+value MINUS the uninjured value at A+1 and A+2 respectively. They are not annual
+changes. Each difference is computed before rounding. autophagy is a list of
+three local autophagy indices in the INJURED run at A (before injury), A+1,
+A+2. It is a state of the tissue, not the hidden multiplier. Lower values mean
+less activity. All observations are rounded to five decimals. The first five
+site fractions (functional, stressed, transient, persistent, vacant) sum to one
+before rounding, so their differences sum to zero. Other measurements are
+indices. sasp denotes local inflammatory secretion. reserve is organ function.
+Unobserved states include immune workload and replicative stress.
+
+""" + _TASK.replace(
+    "Exactly one multiplier", "Except in unchanged, one multiplier"
+).replace("24 test cases", "28 test cases")
+
+
 def digest(obj):
     raw = json.dumps(obj, allow_nan=False, separators=(",", ":"), sort_keys=True)
     return hashlib.sha256(raw.encode()).hexdigest()
 
 
-def _design(seed):
+def _design(seed, *, serial=False):
     rng = random.Random(seed)
     organs = list(aging.PROFILES)
     # Training covers each organ once per mechanism. Test coverage is balanced
     # across organs separately from the shuffled, balanced mechanism labels.
-    tests = (organs * 2) + rng.sample(organs, 4)
+    classes = SERIAL_CLASSES if serial else CLASSES
+    copies, extra = divmod(len(classes) * 4, len(organs))
+    tests = (organs * copies) + rng.sample(organs, extra)
     rng.shuffle(tests)
-    training = [(name, o) for name in CLASSES for o in organs]
-    unseen = list(zip(list(CLASSES) * 4, tests, strict=True))
+    training = [(name, o) for name in classes for o in organs]
+    unseen = list(zip(list(classes) * 4, tests, strict=True))
     seeds = iter(rng.sample(range(1, 10**9), len(training) + len(unseen)))
     for split, pairs in (("train", training), ("test", unseen)):
         rng.shuffle(pairs)
         for index, (name, organ) in enumerate(pairs):
-            field, low, high = CLASSES[name]
+            field, low, high = classes[name]
             age = rng.randint(32, 74) if split == "train" else rng.randint(45, 89)
             yield (
                 split,
@@ -114,12 +138,14 @@ def _design(seed):
                     "steps_per_year": 6,
                     "injury_age": age,
                     "injury_fraction": round(rng.uniform(0.10, 0.35), 4),
-                    "mechanisms": aging.Mechanisms(**{field: rng.uniform(low, high)}),
+                    "mechanisms": aging.Mechanisms()
+                    if name == "unchanged"
+                    else aging.Mechanisms(**{field: rng.uniform(low, high)}),
                 },
             )
 
 
-def _case(design):
+def _case(design, *, serial=False):
     split, code, name, organ, params = design
     peer, hit = [
         aging.simulate(injury_organ=target, **params)["trajectory"][-6:]
@@ -143,9 +169,16 @@ def _case(design):
         "before": read(peer, 0),
     }
     if params.get("feedback") == "combined":
-        observation["delta1"] = {
-            k: round(sites(hit, 1)[k] - sites(peer, 1)[k], 5) for k in MEASURES
-        }
+        for t in (1, 2) if serial else (1,):
+            observation[f"delta{t}"] = {
+                k: round(sites(hit, t)[k] - sites(peer, t)[k], 5) for k in MEASURES
+            }
+        if serial:
+            observation["autophagy"] = [
+                round(sites(peer, 0)["autophagy"], 5),
+                round(sites(hit, 1)["autophagy"], 5),
+                round(sites(hit, 2)["autophagy"], 5),
+            ]
     else:
         observation.update(peer1=read(peer, 1), hit1=read(hit, 1))
     answer = {
@@ -160,22 +193,25 @@ def _case(design):
 
 def generate(seed, *, workers=1, version=1):
     """Regenerate the public packet and the retired answer key separately."""
-    if type(version) is not int or version not in (1, 2):
+    if type(version) is not int or version not in (1, 2, 3):
         raise ValueError("Unknown recovery round")
-    rows = list(_design(seed))
-    if version == 2:
+    serial = version == 3
+    rows = list(_design(seed, serial=serial))
+    make_case = partial(_case, serial=serial)
+    classes = SERIAL_CLASSES if serial else CLASSES
+    if version >= 2:
         for *_, params in rows:
             params["feedback"] = "combined"
     if workers == 1:
-        cases = list(map(_case, rows))
+        cases = list(map(make_case, rows))
     else:
         from concurrent.futures import ProcessPoolExecutor
 
         with ProcessPoolExecutor(max_workers=workers) as pool:
-            cases = list(pool.map(_case, rows))
+            cases = list(pool.map(make_case, rows))
     packet = {
-        "rules": RULES if version == 1 else RESPONSE_RULES,
-        "choices": {k: list(v) for k, v in CLASSES.items()},
+        "rules": {1: RULES, 2: RESPONSE_RULES, 3: SERIAL_RULES}[version],
+        "choices": {k: list(v) for k, v in classes.items()},
         "train": [],
         "test": [],
     }
@@ -190,12 +226,12 @@ def generate(seed, *, workers=1, version=1):
     return packet, truth
 
 
-def _check_answer(answer):
+def _check_answer(answer, classes=CLASSES):
     if (
         not isinstance(answer, dict)
         or set(answer) != set(TARGETS)
         or not isinstance(answer["mechanism"], str)
-        or answer["mechanism"] not in CLASSES
+        or answer["mechanism"] not in classes
     ):
         raise ValueError("Invalid mechanism or answer keys")
     for k, hi in zip(TARGETS[1:], (200, 100), strict=True):
@@ -220,13 +256,14 @@ def grade(packet, truth, submission):
         or {row["id"] for row in packet["test"]} != set(truth)
     ):
         raise ValueError("Expected one label per test case")
+    classes = SERIAL_CLASSES if packet.get("rules") == SERIAL_RULES else CLASSES
     cases = {}
     for row in packet["test"]:
         key = row["id"]
         answer = submission["answers"][key]
-        _check_answer(answer)
+        _check_answer(answer, classes)
         target = truth[key]
-        _check_answer(target)
+        _check_answer(target, classes)
         correct = answer["mechanism"] == target["mechanism"]
         r = abs(answer["recovery_pct"] - target["recovery_pct"])
         p = abs(answer["excess_persistent_pp"] - target["excess_persistent_pp"])
@@ -257,6 +294,17 @@ def _pattern(row):
     # of different sizes are comparable without the hidden case parameters.
     before = row["before"]
     loss = before["functional"] * row["hit_fraction"]
+    if "delta2" in row:
+        a, b, c = row["autophagy"]
+        return (
+            row["age"],
+            before["reserve"],
+            before["matrix_damage"],
+            *(row[t][k] / loss for t in ("delta1", "delta2") for k in MEASURES),
+            a,
+            b - a,
+            c - b,
+        )
     if "delta1" in row:
         return (
             row["age"],

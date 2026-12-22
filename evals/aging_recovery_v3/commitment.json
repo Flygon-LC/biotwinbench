@@ -1,0 +1,21 @@
+{
+  "version": 3,
+  "date": "2026-12-22",
+  "packet_id": "f3933c3ee1aaabb142b585f642b3f70bce1bc04de4183bf46c6fb6666961357c",
+  "key_sha256": "37d8dbf4e57a7ca5698a9a1977d1419afa18527cec9c26663a18b1de4c63587e",
+  "controls": [
+    "Training median",
+    "Nearest pattern"
+  ],
+  "models": {
+    "astra": "GPT-6.3 Astra",
+    "fable": "Claude Fable 5.2",
+    "opus": "Claude Opus 5.6",
+    "neon": "Gemini 4 Neon",
+    "carbon": "Gemini 4 Carbon",
+    "grok": "Grok 4.7",
+    "abliterated": "Abliterated Large v2"
+  },
+  "requested_effort": "high",
+  "instructions": "Work ONLY in {folder}. First cd there. Blind synthetic tissue recovery test. Read packet.json and your own files only. Follow the packet rules. Write one answer.json with packet_id and all 28 answers. Use offline Python 3 and optional preinstalled numpy/scipy/pandas/sklearn. One process, set OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 in every shell. No parent/sibling access, project files, source lookup, internet, installs, other contestants, git or delegation. Aim for five minutes (soft). Briefly judge the task including changed versus unchanged detection, summarize method, limitations and any protocol issues. Do not claim test scores."
+}
