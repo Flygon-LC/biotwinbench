@@ -89,7 +89,7 @@ For each applicable suite and metric, let `x` be mean score and `b` the naive po
 
 Calibration uses one minus mean squared error of confidence against the task pass indicator. Missing confidence incurs error 1. Reported-only Brier, penalized Brier, coverage, reliability bins, base-rate skill and confidence discrimination are separate. Paired reproducibility uses the harmonic mean of A and B qualities per slot. This measures repeatable performance across related worlds. It cannot verify that two rationales agree. Both extra dimensions are multiplied by mean baseline-adjusted core skill across suites to avoid rewarding consistently unskilled predictions.
 
-The internal standard requires a complete, valid blind submission and at least 80 points. Gates require 60% passes overall, 30% in every suite, 40% in every tier, 0.65 on every core axis, 0.70 generalization, 0.40 efficiency, 0.60 on both calibration and paired performance, and penalized Brier ≤ 0.20. With at least ten failures, confidence must discriminate passes with AUROC ≥ 0.65 and positive Brier skill. A naive suite-metric mean above 0.90 prevents qualification. There are 500 deterministic bootstrap resamples within suite and tier, keeping A/B together. The lower ends of the central 90% intervals must also clear the composite and all pass-rate floors. These thresholds are engineering conventions. Intervals describe variation over the selected tasks only. They do not establish generalization to new datasets or laboratories.
+The internal standard requires a complete, valid blind submission and at least 80 points. Gates require 60% passes overall, 30% in every suite, 40% in every tier, 0.65 on every core axis, 0.70 generalization, 0.40 efficiency, 0.60 on both calibration and paired performance, and penalized Brier ≤ 0.20. With at least ten failures, confidence must discriminate passes with AUROC ≥ 0.65 and positive Brier skill. A naive suite-metric mean above 0.90 prevents qualification. There are 500 deterministic bootstrap resamples within suite and tier, keeping A/B together. The lower ends of the central 90% intervals must also clear the composite and all pass-rate floors. These thresholds are engineering conventions. The [sampling check](../evals/discovery_v1/README.md#how-much-failure-can-sampling-alone-produce) found that the forecast suite floor can reject a predictor even when it knows the underlying historical distribution exactly. Treat this standard as experimental. Intervals describe variation over the selected tasks only. They do not establish generalization to new datasets or laboratories.
 
 ## Reproduce calibration and the blind pilot
 
@@ -97,11 +97,39 @@ The internal standard requires a complete, valid blind submission and at least 8
 biotwinbench discovery check --draws 5
 biotwinbench discovery check --draws 5 --stress
 python -m biotwinbench.discovery.shortcuts
+python -m biotwinbench.discovery.shortcuts --stress
 python -m biotwinbench.discovery.inference_controls
 python -m biotwinbench.discovery.panel prepare exports/panel --models agent1 agent2 agent3 --stress
 python -m biotwinbench.discovery.panel grade exports/panel
 ```
 
-Each pilot uses five selected slots per family in the highest design tier, two forms per slot. Send the shared public files from `round/public`. Run interactions from `operator/MODEL`. Store each submission at `MODEL/submission.json`. Record protocol breaches in the plan's `exclusions` map keyed by model, preserving the original submission. Report each 20-form block separately. More than five passes on any block exceeds the 25% difficulty target. Missing, excluded and malformed runs cannot establish a ceiling. A failed ceiling test is evidence about this panel; do not discard the draw.
+Each pilot uses five selected slots per family in the highest design tier, two forms per slot. Send the shared public files from `round/public`. Run interactions from `operator/MODEL`. Store each submission at `MODEL/submission.json`. Record protocol breaches in the plan's `exclusions` map keyed by model, preserving the original submission. Report each 20-form block separately. More than five passes on any block exceeds the 25% difficulty target. Missing, excluded and malformed runs cannot establish a ceiling. Keep every draw in the report, including those that exceed the ceiling.
 
 The `retire ROOT DEST` subcommand deliberately exports fixtures, answers and grading keys for independent replay. Only use with exhausted, redistributable benchmark packets. Never use it with protected or prospective inputs. Use `replay DEST` for a frozen archive. See [pilot results](../evals/discovery_v1/README.md).
+
+### Complete panels and historical replay
+
+Add `--full` to `panel prepare` to include all three tiers. This is the design required for a composite. Each block contains two responses per family. The 25% screening check applies to blocks in the top design tier only. The original aspirational pass ranges were 15–30% for Discovery, 5–15% for Research and 0–5% for Breakthrough. These labels do not establish difficulty, and the initial pilots exceeded the top target.
+
+The panel grader acquires all round locks and commits the answer digests and exclusions before calculating scores. If any eligible model has no file yet or a session is active, grading stops without supplying feedback. Document withdrawals explicitly before closing a panel. Use the panel command for a comparison. A trusted operator with access to individual rounds must never disclose early results. No local lock can constrain someone who controls the grading machine.
+
+A live session records its receipt before sending the final reply. Missing or damaged receipts invalidate the live response. A dropped connection does not grant a second try. Keep receipts with operator copies until retirement. Replay compares discrete outcomes and identifiers exactly and allows an absolute difference of at most 1e-12 for floating-point summaries across Python versions.
+
+### Additional tests without disclosed equations
+
+The following measurements have their own units and controls. They provide independent checks on interpretations of the main score. They contribute no extra points to the 600 responses.
+
+- [Hidden systems](hidden.md) ask for executable predictors evaluated under changes in magnitude and input correlation.
+- [Measurement transfer](transfer.md) withholds targets from two earlier public datasets. It tests transfer across cycles and tissues under controlled access.
+- [Sparse high-dimensional trajectories](highdim.md) follow 2,048 simulated variables per individual with confounding and delayed effects.
+- [Multimodal fusion](fusion.md) tests prediction intervals and missing or unreliable evidence at a held-out site.
+- [Prospective forecasts](prospective.md) support externally witnessed commitments. No new partner outcomes were available for this release.
+
+To run the first two together, create a new batch. The operator gives each participant only the six JSON files in its own model directory. Each returns `1-answer.json` through `5-answer.json` and `transfer-answer.json` according to the public schemas. Finish collecting all entries before retirement. The command records missing entries and consumes the one-shot submissions. It exports synthetic keys and predictions for later replay. Use only the public historical cohorts supplied here.
+
+```sh
+python -m biotwinbench.discovery.diagnostics prepare exports/blind-diagnostics --models a b
+# Collect the six outputs per candidate before running the next command.
+python -m biotwinbench.discovery.diagnostics retire exports/blind-diagnostics exports/retired-diagnostics
+python -m biotwinbench.discovery.diagnostics replay exports/retired-diagnostics
+```

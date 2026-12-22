@@ -4,14 +4,30 @@
 
 [![Repo](https://img.shields.io/badge/GitHub-Flygon--LC%2Fbiotwinbench-blue)](https://github.com/Flygon-LC/biotwinbench)
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-Flygon%20Labs-emerald)](https://labs.flygonlc.com/aging/bench#biotwinbench)
-[![Version](https://img.shields.io/badge/Version-0.12.3%20(Bradshaw)-purple)](devlog.json)
+[![Version](https://img.shields.io/badge/Version-0.12.4%20(Bradshaw)-purple)](devlog.json)
 [![License](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
 BioTwinBench is an open-source (Apache-2.0), zero-dependency pure-Python evaluation array and mechanistic simulator ecosystem measuring whether frontier AI models, biological foundation models (`ESM-2`), vision-language models, and scientific agents can model human biology across all **7 scales and all 10 major human organ systems** — from **atomic polymerase & telomere biophysics** (Watson–Crick tautomerism, ribonucleotide `RNase H2`/`TOP1` scars, Streisinger homopolymer slippage, Pol α nucleosome retention, **9 real human RCSB PDB structures** `7BG9`/`7TRD`/`5H65`/`1W0T`/`1XJV`/`6TNY`/`9B8T`/`4ZTZ`/`2O8B`, non-ClinVar experimental **MaveDB deep mutational scanning** across `MSH2`, `TP53`, `PTEN`, `MTHFR`, `GCK`, `CYP2C9`, `RHO`) through **epigenetics**, **organelles**, **cellular senescence**, and **multimodal microscopy/gel/plot vision (`VisionBioBench`)** up to **real CDC NHANES longitudinal multi-organ mortality (`ClinicalTwinBench`)**, **closed-loop `$10,000`-budget sequential wet-lab discovery (`LabDiscoveryBench`)**, and **closed-loop 10-organ whole-human aging physiology (`HumanBodyEngine`)**.
 
-*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 3).*
+*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 4).*
 
 ---
+
+## Version 0.12.4 · Discovery
+
+[Discovery](spec/discovery.md) adds **10 procedural suites and 300 paired slots** alongside the 224 fixed tasks. Each run has 600 responses. The original [200-task leaderboard](evals/LEADERBOARD.md) keeps its historical denominator. The separate [pilot report](evals/discovery_v1/README.md) includes every draw, protocol deviation and replay command.
+
+In the complete stress pilot, GPT-6.2 Sol passed 539/600 responses and missed all 60 later-cohort forecasts. It failed the suite floor. A [sampling check](evals/discovery_v1/README.md#how-much-failure-can-sampling-alone-produce) showed that the floor is sensitive to sample noise.
+
+A model can solve a simulator by reconstructing the rules in its prompt. The [hidden systems](spec/hidden.md) and [measurement transfer](spec/transfer.md) experiments test predictions when those rules are withheld. [Prospective forecasts](spec/prospective.md) require independently witnessed predictions and future outcomes. No score measures proximity to curing aging.
+
+```sh
+biotwinbench discovery list
+biotwinbench discovery new exports/discovery-demo --practice-seed 314 --suites theory --slots 1
+biotwinbench discovery check --stress
+```
+
+The optional [Colab notebook](colab/discovery_compute.ipynb) runs paired population simulations and supports checkpoint recovery. See the [compute guide](colab/discovery_compute.md), [JAX and Diffrax](colab/jax_rollout.md) and [learning baselines](colab/learning_baselines.md) for dependencies and interpretation.
 
 ## Version 0.12.3
 
@@ -95,7 +111,7 @@ biotwinbench lab benchmark --agent reference --seed 42
 
 Full blueprint: [`spec/architecture.md`](spec/architecture.md) and [`spec/registry.json`](spec/registry.json).
 
-| Layer | Scale | Live `0.12.3` Suites (224 Tasks) | Real Primary Datasets & Atomic Structures Bundled | Wrapped External Suites |
+| Layer | Scale | Fixed Suites (224 Tasks) | Real Primary Datasets & Atomic Structures Bundled | Wrapped External Suites |
 |---|---|---|---|---|
 | **L0: Molecular Machinery** | Atoms → Complexes | DDRBench (6), ProteostasisBench (6), **`TeloBench` (35: 8 Apex, 10 Extreme)**, **`PolFidelityBench` (35: 8 Apex, 10 Extreme)** | Real **MaveDB DMS** (`MSH2`, `TP53`, `PTEN`, `MTHFR`), **GTEx v8 54-tissue atlas**, `ClinVar`+`UniProt`, `COSMIC v3.4`, `AnAge` (122 mammals), **RCSB PDB `7BG9`, `7TRD`, `5H65`, `1W0T`, `1XJV`, `6TNY`, `9B8T`, `4ZTZ`, `2O8B`** | ProteinGym |
 | **L1: Regulatory & Epigenome** | Chromatin → Transcripts | **`EpiDriftBench` (8)** | Real `GEO GSE20236` (93 blood 27K methylomes), real `ClinVar` `NSD1/DNMT3A/TET2` | AlphaGenome 2 |
@@ -109,7 +125,7 @@ Full blueprint: [`spec/architecture.md`](spec/architecture.md) and [`spec/regist
 
 ## Universal Multiformat Ecosystem & Cryptographic Sealed Holdouts
 
-BioTwinBench `0.12.3` is language-, platform-, and modality-agnostic:
+BioTwinBench `0.12.4` is language-, platform-, and modality-agnostic:
 
 - **Hugging Face Datasets & `lm-evaluation-harness`:** `biotwinbench export-hf --out exports/hf` emits blind and reference JSONL files with attachments, a Hugging Face Dataset Card (`README.md`), and `lm_eval_biotwinbench.yaml`.
 - **Native Bioinformatics Formats:** `biotwinbench export-bio --out exports/bio` exports **11 VCF v4.2** variant panels (`524` real human variants), **14 atomic PDB** files, **48-read FASTQ** telomeric nanopore reads, and **4 executable SBML Level 3 v2** ODE models with valid W3C MathML `<rateRule>` equations (verified zero `libSBML` errors).
@@ -148,7 +164,7 @@ biotwinbench export-kaggle clinical_longitudinal -o exports/clinical_kaggle.py -
 biotwinbench export-inspect vision_bio -o exports/vision_bio_inspect.py
 
 # Export gold-stripped blind evaluation packets & rebuild leaderboard
-biotwinbench export-blind --out exports/blind-0.12.3
+biotwinbench export-blind --out exports/blind-0.12.4
 biotwinbench leaderboard --runs-dir evals/runs
 ```
 

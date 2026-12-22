@@ -52,6 +52,15 @@ jobs:
             diff -u "$pilot/results.json" "$RUNNER_TEMP/replay.json"
           done
 
+      - name: Check Discovery and replay its retired panels
+        run: |
+          biotwinbench discovery check > "$RUNNER_TEMP/discovery.json"
+          biotwinbench discovery check --stress > "$RUNNER_TEMP/discovery-stress.json"
+          for panel in screen challenge full; do
+            python -m biotwinbench.discovery.panel replay "evals/discovery_v1/$panel" > /dev/null
+          done
+          python -m biotwinbench.discovery.diagnostics replay evals/discovery_v1/diagnostics > /dev/null
+
       - name: Verify packaged data and CLI outside the checkout
         run: |
           python -m pip wheel --no-deps . -w "$RUNNER_TEMP/wheels"
@@ -60,6 +69,7 @@ jobs:
           wheel-env/bin/python -m pip install --no-deps wheels/biotwinbench-*.whl
           export PATH="$RUNNER_TEMP/wheel-env/bin:$PATH"
           python -I -c 'from biotwinbench.challenge.biophysics import DATA_PATH; assert "OATML-Markslab" in DATA_PATH.with_name("ATTRIBUTION.txt").read_text()'
+          biotwinbench discovery new discovery-sample --practice-seed 42 --suites future theory --slots 1 --stress
           biotwinbench life-course --cohort 2 > cohort.json
           biotwinbench audit --life-course > population-comparison.json
           biotwinbench inquiry --seed ci-wheel --reference > reference.json
