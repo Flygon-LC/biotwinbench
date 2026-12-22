@@ -241,6 +241,13 @@ class TestRegistryAndSuites(unittest.TestCase):
         self.assertEqual(rows["esm2-650m"]["total_tasks"], 11)
         self.assertEqual(rows["esm2-650m"]["apex_total"], 7)
         self.assertEqual(rows["gpt-6.2-sol"]["total_tasks"], 192)
+        grok = rows["grok-4.6"]
+        self.assertEqual(grok["total_tasks"], board["total_tasks"])
+        for sid in ("trajectorybench", "vision_bio"):
+            submission = json.loads((Path("evals/runs/grok-4.6") / f"{sid}.json").read_text())
+            self.assertEqual(set(submission["answers"]), {t["id"] for t in load_suite(sid)[0]["tasks"]})
+        self.assertEqual(grok["suites"]["trajectorybench"]["passed"], 2)
+        self.assertEqual(grok["suites"]["vision_bio"]["passed"], 5)
         self.assertEqual(rows["naive-constant-baseline"]["total_tasks"], board["total_tasks"])
 
     def test_adapter_exports_compile_cleanly(self) -> None:

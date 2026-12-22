@@ -17,7 +17,7 @@ BioTwinBench is an open-source (Apache-2.0), zero-dependency pure-Python evaluat
 
 The release includes **18 suites, 200 tasks and 86 Apex tasks**. The six new suites cover DNA repair, proteostasis, lysosome and ER function, stem-cell niches, extracellular matrix and multi-organ trajectories. Two new vision tasks use Human Protein Atlas microscopy.
 
-On the 30 new tasks with shared submissions, GPT-6.2 Sol and Gemini 4 Carbon each passed 28 and Grok 4.6 passed 25. The six trajectory and two new microscopy tasks are outside those scores. Five protein models were evaluated separately on 11 human variant panels.
+On the 30 new tasks with shared submissions, GPT-6.2 Sol and Gemini 4 Carbon each passed 28 and Grok 4.6 passed 25. In a separate blind run, Grok 4.6 passed 2/6 trajectory tasks and 2/2 new microscopy tasks, bringing its full result to 156/200. Five protein models were evaluated separately on 11 human variant panels.
 
 - [Technical report and limitations](TECHNICAL_REPORT.md)
 - [Graded submissions and coverage](evals/LEADERBOARD.md)

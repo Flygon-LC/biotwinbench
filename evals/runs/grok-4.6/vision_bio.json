@@ -1,6 +1,6 @@
 {
   "suite_id": "vision_bio",
-  "submission_name": "grok-4.6-0.12.1",
+  "submission_name": "grok-4.6-0.12.2",
   "answers": {
     "vis_01_metaphase_tfish_fusion_microscopy": {
       "values": {
@@ -89,6 +89,41 @@
       "label": "well_4_bubble_artifact_excluded",
       "claim_scope": "synthetic-benchmark-data",
       "rationale": "Well 4 (red) has a near-zero FCCP dropout then recovery, an air-bubble artifact. Remaining wells 1-3 phase means B=77.33, O=34, F=112, R=12 pmol/min give basal=ATP-linked+leak and spare=maximal-basal on this synthetic XF plot."
+    },
+    "vis_07_real_hpa_subcellular_colocalization_if": {
+      "label": "PANEL_B",
+      "values": {
+        "nuclear_green_frac_A": 0.8056679864075841,
+        "pearson_gb_A": 0.5316333687025657,
+        "mean_green_intensity_A": 0.14190302830116422,
+        "nuclear_green_frac_B": 0.9938547858953426,
+        "pearson_gb_B": 0.9224910179489939,
+        "mean_green_intensity_B": 0.33543653301164217,
+        "nuclear_green_frac_C": 0.4000468848101369,
+        "pearson_gb_C": -0.12490459099063049,
+        "mean_green_intensity_C": 0.16611501656326594,
+        "nuclear_green_frac_D": 0.033081143333056506,
+        "pearson_gb_D": -0.6316785674073399,
+        "mean_green_intensity_D": 0.317381316540288
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Pixel-quantified HPA IF 2x2: nuclear green fraction is highest in PANEL_B (A=0.806, B=0.994, C=0.400, D=0.033); this is a cultured-cell immunofluorescence localization measurement, not a clinical or longevity claim."
+    },
+    "vis_08_real_hpa_nuclear_lamina_morphometry_if": {
+      "label": "COND_3",
+      "values": {
+        "nuclear_area_frac_COND_1": 0.3932037353515625,
+        "rim_to_core_green_COND_1": 0.9812559699698027,
+        "nuc_to_cyto_green_COND_1": 11.382696714653836,
+        "nuclear_area_frac_COND_2": 0.4026641845703125,
+        "rim_to_core_green_COND_2": 1.0505443247050252,
+        "nuc_to_cyto_green_COND_2": 0.17427069307695828,
+        "nuclear_area_frac_COND_3": 0.202850341796875,
+        "rim_to_core_green_COND_3": 1.7277978381175165,
+        "nuc_to_cyto_green_COND_3": 5.4679735456457665
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "DAPI mask B>90, 8-px Euclidean erosion rim/core morphometry identifies COND_3 as the nuclear-envelope lamina rim (rim/core=1.728, nuc/cyto=5.468), matching envelope-restricted IF rather than nucleoplasm or cytosol."
     }
   }
 }

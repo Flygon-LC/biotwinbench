@@ -20,7 +20,15 @@ Agents received prompts, schema hints and attachments with reference answers rem
 | Gemini 4 Carbon | 5 | 6 | 6 | 5 | 6 | 28/30 |
 | Grok 4.6 | 5 | 4 | 6 | 6 | 4 | 25/30 |
 
-Each column has six tasks. All three missed the experimental variant panel ddr_01. The six trajectory and two new microscopy tasks have reference checks only in this comparison. The [combined leaderboard](evals/LEADERBOARD.md) carries forward 0.12.1 submissions. Gemini's denominator excludes two previously authored suites. Historical refusals remain recorded.
+Each column has six tasks. All three missed the experimental variant panel ddr_01. The [combined leaderboard](evals/LEADERBOARD.md) carries forward 0.12.1 submissions. Gemini's denominator excludes two previously authored suites. Historical refusals remain recorded.
+
+## Additional blind evaluation
+
+Grok 4.6 completed the remaining eight Apex tasks with the same prompts and attachments as the release. It passed both Human Protein Atlas microscopy tasks and two of six trajectory tasks (traj_02 and traj_05). The other agents have no submissions in this comparison.
+
+For traj_01 the agent put 180 predictions under `values`. The grader requires `scores`, so it could not assess discrimination. For traj_03, traj_04 and traj_06 the numerical checks passed, but the agent classified each result as a mathematical model property. The tasks required the synthetic benchmark data label. We scored the original submissions without correction.
+
+The eight tasks bring Grok's total to 156/200 overall and 58/86 Apex. None of these eight triggered an overclaim or conservation failure.
 
 ## Protein models
 
