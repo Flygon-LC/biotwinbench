@@ -1,0 +1,234 @@
+{
+  "series": "GSE132607",
+  "units": "follow-up minus baseline, percentage points of predicted function",
+  "clinical_features": [
+    "age",
+    "female",
+    "smoker",
+    "fvc_pp",
+    "dlco_pp"
+  ],
+  "probes": {
+    "CDKN2A": [
+      "11718293_a_at",
+      "11753744_a_at",
+      "11753745_x_at"
+    ],
+    "CDKN1A": [
+      "11715387_at",
+      "11715388_s_at"
+    ],
+    "LMNB1": [
+      "11732533_a_at",
+      "11744888_a_at",
+      "11744889_a_at",
+      "11750441_a_at"
+    ],
+    "SERPINE1": [
+      "11715636_a_at",
+      "11746856_a_at",
+      "11757312_x_at"
+    ],
+    "IL6": [
+      "11746463_a_at",
+      "11760425_a_at"
+    ],
+    "GDF15": [
+      "11716663_a_at",
+      "11716664_x_at",
+      "11716665_s_at",
+      "11757729_s_at",
+      "11757730_x_at"
+    ]
+  },
+  "penalty": 0.1,
+  "paired_resampling": {
+    "draws": 2000,
+    "seed": 42
+  },
+  "counts": {
+    "distinct_ids": 75,
+    "observed_visits": {
+      "Baseline": 74,
+      "4mo": 74,
+      "8mo": 68,
+      "12mo": 60
+    },
+    "complete_baselines": 73,
+    "eligible_all_horizons": 48
+  },
+  "horizons": {
+    "4mo": {
+      "n": 69,
+      "fvc_pp": {
+        "mean_change": -1.568406,
+        "nonzero_changes": 66,
+        "metrics": {
+          "unchanged": {
+            "rmse": 5.988231,
+            "mae": 4.077391,
+            "r2": -0.073652
+          },
+          "clinical": {
+            "rmse": 6.099736,
+            "mae": 4.00601,
+            "r2": -0.114009
+          },
+          "panel": {
+            "rmse": 6.279354,
+            "mae": 4.255018,
+            "r2": -0.180582
+          }
+        },
+        "panel_minus_clinical_rmse": 0.179617,
+        "paired_95_percentiles": [
+          -0.101529,
+          0.475353
+        ],
+        "panel_improves": false
+      },
+      "dlco_pp": {
+        "mean_change": -1.432899,
+        "nonzero_changes": 69,
+        "metrics": {
+          "unchanged": {
+            "rmse": 6.703058,
+            "mae": 5.318116,
+            "r2": -0.047885
+          },
+          "clinical": {
+            "rmse": 6.467153,
+            "mae": 4.978013,
+            "r2": 0.024575
+          },
+          "panel": {
+            "rmse": 6.807921,
+            "mae": 5.339033,
+            "r2": -0.080928
+          }
+        },
+        "panel_minus_clinical_rmse": 0.340768,
+        "paired_95_percentiles": [
+          0.073906,
+          0.623755
+        ],
+        "panel_improves": false
+      }
+    },
+    "8mo": {
+      "n": 62,
+      "fvc_pp": {
+        "mean_change": -1.96371,
+        "nonzero_changes": 60,
+        "metrics": {
+          "unchanged": {
+            "rmse": 7.202934,
+            "mae": 4.932419,
+            "r2": -0.080293
+          },
+          "clinical": {
+            "rmse": 7.213082,
+            "mae": 4.8213,
+            "r2": -0.083339
+          },
+          "panel": {
+            "rmse": 7.665541,
+            "mae": 5.172631,
+            "r2": -0.223512
+          }
+        },
+        "panel_minus_clinical_rmse": 0.452459,
+        "paired_95_percentiles": [
+          0.056373,
+          0.869697
+        ],
+        "panel_improves": false
+      },
+      "dlco_pp": {
+        "mean_change": -2.31371,
+        "nonzero_changes": 60,
+        "metrics": {
+          "unchanged": {
+            "rmse": 7.838977,
+            "mae": 6.099194,
+            "r2": -0.09543
+          },
+          "clinical": {
+            "rmse": 7.953851,
+            "mae": 6.380883,
+            "r2": -0.12777
+          },
+          "panel": {
+            "rmse": 8.321418,
+            "mae": 6.73857,
+            "r2": -0.234413
+          }
+        },
+        "panel_minus_clinical_rmse": 0.367568,
+        "paired_95_percentiles": [
+          -0.241713,
+          0.976716
+        ],
+        "panel_improves": false
+      }
+    },
+    "12mo": {
+      "n": 59,
+      "fvc_pp": {
+        "mean_change": -3.000508,
+        "nonzero_changes": 57,
+        "metrics": {
+          "unchanged": {
+            "rmse": 7.670582,
+            "mae": 5.562881,
+            "r2": -0.180658
+          },
+          "clinical": {
+            "rmse": 7.60326,
+            "mae": 5.181855,
+            "r2": -0.160024
+          },
+          "panel": {
+            "rmse": 8.200033,
+            "mae": 5.59956,
+            "r2": -0.349269
+          }
+        },
+        "panel_minus_clinical_rmse": 0.596773,
+        "paired_95_percentiles": [
+          0.194754,
+          1.12038
+        ],
+        "panel_improves": false
+      },
+      "dlco_pp": {
+        "mean_change": -3.55661,
+        "nonzero_changes": 58,
+        "metrics": {
+          "unchanged": {
+            "rmse": 8.067785,
+            "mae": 5.835254,
+            "r2": -0.24122
+          },
+          "clinical": {
+            "rmse": 7.617006,
+            "mae": 5.678017,
+            "r2": -0.106391
+          },
+          "panel": {
+            "rmse": 7.738467,
+            "mae": 5.679147,
+            "r2": -0.141957
+          }
+        },
+        "panel_minus_clinical_rmse": 0.121461,
+        "paired_95_percentiles": [
+          -0.408167,
+          0.775639
+        ],
+        "panel_improves": false
+      }
+    }
+  },
+  "passed_both_12mo": false
+}
