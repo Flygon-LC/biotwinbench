@@ -22,7 +22,7 @@ On the 30 new tasks with shared submissions, GPT-6.2 Sol and Gemini 4 Carbon eac
 - [Technical report and limitations](TECHNICAL_REPORT.md)
 - [Graded submissions and coverage](evals/LEADERBOARD.md)
 - [Live interactive lab results](evals/LIVE_LAB_LEADERBOARD.md)
-- [Prior release results](evals/v0.12.2_archive/LEADERBOARD.md)
+- [Prior release results](evals/v0.12.1_archive/LEADERBOARD.md)
 
 Run `biotwinbench lab live-baselines` to replay the two local policies. For a new blind run, use [the live runner](biotwinbench/live_lab_eval.py) in a separate process and give the agent only the generated client workspace. Use new seeds for future holdouts.
 
