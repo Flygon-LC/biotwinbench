@@ -684,6 +684,17 @@ def main(argv: list[str] | None = None) -> int:
     _seed_options(p_active)
     p_active.set_defaults(func=cmd_experiment)
 
+    from .challenge.aging_passages import command as passages
+
+    p_passages = sub.add_parser("aging-passages", help="Replay fibroblast models against later images and assays")
+    p_passages.add_argument("--archive", type=Path, default=Path("evals/aging_passages"))
+    mode = p_passages.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="Verify all programs, scores and reports")
+    mode.add_argument("--write-reports", action="store_true", help="Rebuild results from locked entries and data")
+    mode.add_argument("--submission", type=Path, help="Score one local JSON program")
+    mode.add_argument("--trajectory", type=Path, help="Run a JSON program without reading test outcomes")
+    p_passages.set_defaults(func=passages)
+
     from .challenge.aging_simulation import command as simulation_pilot
 
     p_pilot = sub.add_parser("aging-simulation", help="Score executable aging equations against the retired human panel")

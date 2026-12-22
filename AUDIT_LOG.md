@@ -1,3 +1,15 @@
+# BioTwinBench 0.12.14 audit
+
+## Human fibroblast predictions
+
+[Protocol 861d4fb](https://github.com/Flygon-LC/biotwinbench/commit/861d4fb) locked the measurement code, source selection, arithmetic and rules. [Submission lock c7cd313](https://github.com/Flygon-LC/biotwinbench/commit/c7cd313) contains all seven original programs. The first eligible [public draw](https://api.drand.sh/public/6751440) set the later tile selection. The raw source data are public. New spatial summaries are the only targets created after submission.
+
+We independently recalculated all 111 image summaries on both tile halves, including alignment from the two eigenvalues of each patch tensor. We checked the weighted score via three quantile losses against the CSV, the selected image features and exported forecasts. The 103 comparisons per program, frozen runs, repeated samples, controls, line wins and ranks reconciled. Offline replay passed on Python 3.11 through 3.14. The site accepted the real archive and retained access to earlier rounds. A separate Opus session reproduced the ranking and timing. It also flagged sensitivity to line E and a retry delay after partial downloads. Opus also competed in this round.
+
+**GPT-6.3 Astra scored 0.4836 overall, against 0.5681 for persistence. Lower is better.** Claude Fable 5.2 led on the newly measured images. Claude Opus 5.6 led on the complementary tiles from those same images. Only Grok 4.7 beat persistence on relative telomere length. A linear trend beat every model on cell diameter. These results test prediction in culture and cannot establish that a model reproduces the underlying mechanisms of aging.
+
+---
+
 # BioTwinBench 0.12.13 audit
 
 ## Executable simulation of adult aging

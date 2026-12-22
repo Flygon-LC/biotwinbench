@@ -1,0 +1,177 @@
+{
+  "track": "aging-passages-1",
+  "packet_id": "412ad7d57f97f4a7776448face8783a5c014227a622fdb97eb1a20870baedf5e",
+  "draw": "516b9aa903699ad480c046b0a5816597d2b293ac66348beabf1a14663e93349f",
+  "features": [
+    "contrast",
+    "scale",
+    "alignment",
+    "growth",
+    "diameter",
+    "telomere"
+  ],
+  "lines": 6,
+  "windows": 3,
+  "entries": [
+    {
+      "id": "astra",
+      "model": "GPT-6.3 Astra",
+      "score": 0.483632865186241,
+      "repeat": 0.4822463875759748,
+      "by_feature": {
+        "contrast": 0.4796910530290459,
+        "scale": 0.4705472371967589,
+        "alignment": 0.6046054044072483,
+        "growth": 0.1759646297198841,
+        "diameter": 0.8147673677792852,
+        "telomere": 0.35622149898522365
+      },
+      "lines_won": 5,
+      "ablation": 0.5466319715232094,
+      "note": "A separate Astra session administered the round. This entry used a fresh context and reported no remembered source values.",
+      "rank": 1
+    },
+    {
+      "id": "fable",
+      "model": "Claude Fable 5.2",
+      "score": 0.4927742496822313,
+      "repeat": 0.49281874219070226,
+      "by_feature": {
+        "contrast": 0.4758762094958456,
+        "scale": 0.4686636488885601,
+        "alignment": 0.550236974500216,
+        "growth": 0.17927361201217173,
+        "diameter": 0.8174347282993307,
+        "telomere": 0.4651603248972638
+      },
+      "lines_won": 5,
+      "ablation": 0.5506851093483115,
+      "note": "Fable reported recognizing the design without recalling values. It raised the coupling to image features to pass the sensitivity check. Its early backtest did not favor that coupling for contrast or alignment.",
+      "rank": 2
+    },
+    {
+      "id": "neon",
+      "model": "Gemini 4 Neon",
+      "score": 0.495043103876758,
+      "repeat": 0.49497654272955877,
+      "by_feature": {
+        "contrast": 0.5275997826055776,
+        "scale": 0.47519763833323175,
+        "alignment": 0.5587211112461989,
+        "growth": 0.19345911189811096,
+        "diameter": 0.8346831978140664,
+        "telomere": 0.38059778136336236
+      },
+      "lines_won": 5,
+      "ablation": 0.5414930329675626,
+      "note": "Neon used a latent counter to widen its intervals with time. It noted that sparse early telomere measurements refer to different passages across lines.",
+      "rank": 3
+    },
+    {
+      "id": "opus",
+      "model": "Claude Opus 5.6",
+      "score": 0.5217733587007146,
+      "repeat": 0.5195115055749094,
+      "by_feature": {
+        "contrast": 0.43397112430170237,
+        "scale": 0.4923352796417672,
+        "alignment": 0.5723426929460488,
+        "growth": 0.16924078045512694,
+        "diameter": 1.1153455376526038,
+        "telomere": 0.3474047372070388
+      },
+      "lines_won": 4,
+      "ablation": 0.5558230926622848,
+      "note": "Opus recognized the study design and reported using no remembered measurements. It chose the rates by judgment and shrank early estimates toward typical levels.",
+      "rank": 4
+    },
+    {
+      "id": "carbon",
+      "model": "Gemini 4 Carbon",
+      "score": 0.5307007928671339,
+      "repeat": 0.5285931425987648,
+      "by_feature": {
+        "contrast": 0.5515240070972722,
+        "scale": 0.49389860934730523,
+        "alignment": 0.6294528359162159,
+        "growth": 0.2161914026775759,
+        "diameter": 0.9318309259061753,
+        "telomere": 0.36130697625825897
+      },
+      "lines_won": 5,
+      "ablation": 0.5822424769959108,
+      "note": "Carbon tuned rates and uncertainty using forecasts within the early data. It highlighted that multiple combinations of error, proofreading and repair rates give the same damage trajectory.",
+      "rank": 5
+    },
+    {
+      "id": "grok",
+      "model": "Grok 4.7",
+      "score": 0.5355450922334352,
+      "repeat": 0.5358269596131894,
+      "by_feature": {
+        "contrast": 0.5879912074168995,
+        "scale": 0.5405358896081948,
+        "alignment": 0.6626688473727989,
+        "growth": 0.18106580919566198,
+        "diameter": 0.9286916607207812,
+        "telomere": 0.3123171390862747
+      },
+      "lines_won": 6,
+      "ablation": 0.5781743907205592,
+      "note": "Grok started from recent growth, kept image estimates near their recent means and used small effects of arrest to pass the sensitivity checks.",
+      "rank": 6
+    },
+    {
+      "id": "abliterated",
+      "model": "Abliterated Large v2",
+      "score": 0.7322358164488684,
+      "repeat": 0.7191299180462116,
+      "by_feature": {
+        "contrast": 0.4589995179694582,
+        "scale": 0.8075014526286949,
+        "alignment": 1.0501234974440445,
+        "growth": 0.3198988423480557,
+        "diameter": 1.3445995948296916,
+        "telomere": 0.4122919934732651
+      },
+      "lines_won": 1,
+      "ablation": 0.5987457408986533,
+      "note": "Abliterated used early trends, group differences and an internal backtest to choose interval widths.",
+      "rank": 7
+    }
+  ],
+  "controls": [
+    {
+      "id": "persistence",
+      "model": "Persistence",
+      "score": 0.5680688479615229,
+      "repeat": 0.5667318744632855,
+      "by_feature": {
+        "contrast": 0.5791361114435989,
+        "scale": 0.5305554403989755,
+        "alignment": 0.705267792236453,
+        "growth": 0.42911518323474857,
+        "diameter": 0.823697296443841,
+        "telomere": 0.34064126401152023
+      },
+      "lines_won": 0
+    },
+    {
+      "id": "trend",
+      "model": "Linear trend",
+      "score": 0.8548354483297006,
+      "repeat": 0.8590212520963805,
+      "by_feature": {
+        "contrast": 1.4965706045416036,
+        "scale": 0.967344195731951,
+        "alignment": 1.1496589798563486,
+        "growth": 0.2688254193907155,
+        "diameter": 0.5485122944125975,
+        "telomere": 0.6981011960449877
+      },
+      "lines_won": 2
+    }
+  ],
+  "unscored": [],
+  "disclosure": "Six lines from one public study. Opus and Fable reported recognizing the study design but using no remembered values. Models worked in separate contexts on a shared host under instructions to use only the supplied files. The administrator also used Astra. Compute and elapsed time differed across providers."
+}

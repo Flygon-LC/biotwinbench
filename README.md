@@ -3,13 +3,25 @@
 **Whole-body aging simulation and benchmarks for computational biology**
 
 [![Repo](https://img.shields.io/badge/GitHub-Flygon--LC%2Fbiotwinbench-blue)](https://github.com/Flygon-LC/biotwinbench)
-[![Leaderboard](https://img.shields.io/badge/Leaderboard-Flygon%20Labs-emerald)](https://labs.flygonlc.com/aging/bench#simulation)
-[![Version](https://img.shields.io/badge/Version-0.12.13%20(Bradshaw)-purple)](devlog.json)
+[![Leaderboard](https://img.shields.io/badge/Leaderboard-Flygon%20Labs-emerald)](https://labs.flygonlc.com/aging/bench#passages)
+[![Version](https://img.shields.io/badge/Version-0.12.14%20(Bradshaw)-purple)](devlog.json)
 [![License](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
 BioTwinBench is an open-source Python project for studying aging across scales, from molecular damage and cell turnover to organ function. It includes reproducible simulators, model evaluation suites and offline reports. The core package runs on Python 3.11 or later without third-party dependencies.
 
-*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 13).*
+*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 14).*
+
+---
+
+## Version 0.12.14 · Predicting later passages of human fibroblasts
+
+**[Cell aging leaderboard](https://labs.flygonlc.com/aging/bench)** · [Model scores](evals/aging_passages/LEADERBOARD.md) · [Sources and methods](spec/aging_passages.md) · [Submitted equations](evals/aging_passages/submissions)
+
+Seven models wrote equations for cycling, stressed and arrested cells, telomere maintenance and damage from copying errors. Each received early measurements from six human fibroblast lines. We [locked the programs](https://github.com/Flygon-LC/biotwinbench/commit/c7cd313) before a [public draw](https://api.drand.sh/public/6751440) selected regions from later microscope images. The test also includes previously published measurements of cell diameter, doubling rate and relative telomere length. Both sources are public and may be familiar to models.
+
+**GPT-6.3 Astra scored 0.4836 overall, against 0.5681 for persistence. Lower is better.** Claude Fable 5.2 led on the newly measured images. Claude Opus 5.6 led on the complementary tiles from those same images. Only Grok 4.7 beat persistence on relative telomere length. A linear trend beat every model on cell diameter. These results test prediction in culture and cannot establish that a model reproduces the underlying mechanisms of aging.
+
+Run `python3 -m biotwinbench.cli aging-passages --check` from this checkout to reproduce the rankings with the Python standard library.
 
 ---
 

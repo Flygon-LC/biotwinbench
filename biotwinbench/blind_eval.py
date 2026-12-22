@@ -283,6 +283,8 @@ def render_leaderboard_markdown(lb: dict[str, Any]) -> str:
     lines = [
         f"# BioTwinBench v{lb.get('version', __version__)} — Blind Multi-Model Leaderboard",
         "",
+        "[Fibroblast simulations](https://github.com/Flygon-LC/biotwinbench/blob/main/evals/aging_passages/LEADERBOARD.md) compare predictions with newly sampled microscopy regions and published assays. [Interactive results](https://labs.flygonlc.com/aging/bench#passages)",
+        "",
         (
             "[Executable aging simulations](https://github.com/Flygon-LC/biotwinbench/blob/main/evals/aging_simulation_v1/LEADERBOARD.md)"
             " compares original equations against human group measurements. [Interactive results](https://labs.flygonlc.com/aging/bench#simulation)"

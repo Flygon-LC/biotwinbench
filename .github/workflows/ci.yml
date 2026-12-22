@@ -27,6 +27,9 @@ jobs:
       - name: Validate 7-layer registry and all suites
         run: biotwinbench validate
 
+      - name: Reproduce the human fibroblast leaderboard
+        run: biotwinbench aging-passages --check > "$RUNNER_TEMP/aging-passages.json"
+
       - name: Reexecute the adult simulation pilot against the locked observations
         run: biotwinbench aging-simulation --check > "$RUNNER_TEMP/aging-simulation.json"
 
