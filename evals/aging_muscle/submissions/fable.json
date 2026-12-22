@@ -1,0 +1,9 @@
+{
+ "packet_id": "f31163c97a3884a0cbd687c4d8ab4c1e755ee4c8ec13136f0e83a56f45da0e1e",
+ "hypothesis": "Size and strength-per-size each relax toward a mode-dependent set point with a rate that decelerates with time since reloading (x is a day clock; rate ~ k/(1+x/30), i.e. power-law-like recovery: fast early fluid/neural phase, slow late remodelling). Size rate falls with age; supervised resistance/mixed retraining is faster and aims slightly above baseline (size +1%, specific force +2%); usual and aerobic recovery are slower and aim at baseline. Specific force/activation (q) recovers faster than size, so force deficits close before size deficits. Intervals widen with the initial deficit and with time from the known day-0 value; local ultrasound area is noisier, DXA lean tighter. Rates tuned loosely to the two development arms (14 d bed rest, 14 d retraining) and shrunk toward slower values from general recollection that older adults after 2 wk cast immobilisation regain strength but not all size within 4 wk of retraining and that ~6 wk of ordinary or cycling recovery restores most size and strength; no exact withheld values recalled or encoded.",
+ "ds": "(0.10-0.0007*(age-23))*(1-0.4*usual-0.4*aerobic)*(1+0.01*(1-usual-aerobic)-s)/(1+x/30)",
+ "dq": "0.11*(1-0.35*usual-0.2*aerobic)*(1+0.02*(1-usual-aerobic)-q)/(1+x/30)",
+ "dx": 1,
+ "size_radius": "(1.0+18*abs(1-s0)+0.8*area-0.3*lean)*(1-0.6*exp(-x/10))",
+ "force_radius": "(2.5+14*abs(1-f0))*(1-0.6*exp(-x/10))"
+}

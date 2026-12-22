@@ -1,0 +1,9 @@
+{
+ "packet_id": "f31163c97a3884a0cbd687c4d8ab4c1e755ee4c8ec13136f0e83a56f45da0e1e",
+ "hypothesis": "Hand-set first-order recovery model, using general physiology and two development arms. Size relaxes towards baseline; relative strength (activation/quality) recovers faster after resistance or mixed retraining than after usual or aerobic recovery. x is a slow training adaptation giving modest overshoot of size and strength with resistance work, less with age for size. Deep initial strength loss leaves a small residual deficit. Interval widths reflect judged between-study spread and grow with initial loss. Recognised literature, recalled loosely and not looked up: 2-week leg immobilisation in young and older men followed by about 6 weeks cycling (strength losses roughly 28% and 23%, strength still slightly low after retraining), and 2-week immobilisation then 4 weeks resistance training with weaker size recovery in older men. These informed the prior on aerobic strength recovery and age slowing; no exact follow-up values were recalled or entered.",
+ "ds": "(0.075-0.0004*max(age-25,0)-0.01*usual-0.01*aerobic)*(1-0.004*usual+(0.03-0.0002*(age-20))*x-s)",
+ "dq": "(0.075-0.02*usual-0.025*aerobic)*(1-0.015*usual-0.025*aerobic-0.06*max(0.9-f0,0)+0.05*x-q)",
+ "dx": "0.04*(1-usual-0.6*aerobic-x)",
+ "size_radius": "1.8+0.09*100*abs(1-s0)+0.4*lean+0.5*area+0.5*x",
+ "force_radius": "4+7*max(1-f0,0)+0.8*usual+1*x"
+}

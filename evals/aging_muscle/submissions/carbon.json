@@ -1,0 +1,9 @@
+{
+  "packet_id": "f31163c97a3884a0cbd687c4d8ab4c1e755ee4c8ec13136f0e83a56f45da0e1e",
+  "hypothesis": "Two-regime daily recovery of relative size s and specific strength/activation q (f=s*q), with elapsed days x (dx=1). Below baseline, acute disuse atrophy and neural inhibition recover ~3x faster than de novo adaptation above baseline; rates scale inversely with (14+unload), faster for supervised resistance than aerobic or usual recovery, and decline after age 35 (stronger anabolic/neural lag under usual recovery). Asymptotes allow mild resistance hypertrophy/neural supercompensation (~2-3%, diluted in DXA lean, slightly amplified in local CSA) and mild older usual undershoot, with complementary lean adjustment in q so strength f remains modality-consistent. Symmetric 80% WIS radii combine session/modality noise with deficit-scaled rate and horizon uncertainty. Remembered approximate literature patterns: Suetta/Hvid 14d cast+28d resistance (young ~91->100% vol, ~80->101% MVC; older ~94->98% vol, ~83->99% MVC; slower older habitual recovery), Vigelso 14d immob+42d cycling (DXA lean ~97->100%, MVC ~85->99%), Sarto 10d ULLS+21d retraining (VL CSA ~94->100%, MVIC ~82->100%).",
+  "ds": "(0.74-0.33*usual-0.12*aerobic)/(14+unload)*(1-max(0,age-35)*(0.0068+0.0045*usual))*(1+(1+0.15*area-0.6*lean)*(0.023*(1-usual-aerobic)-0.00038*max(0,age-35))-s+1.9*max(0,0.998-0.015*usual-s))",
+  "dq": "(1.05-0.47*usual-0.21*aerobic-0.15*lean)/(14+unload)*(1-max(0,age-35)*(0.0032+0.006*usual))*(1.023-0.023*usual-0.026*aerobic+0.013*lean*(1-usual-aerobic)-0.00035*max(0,age-35)-q+2.0*max(0,0.996-0.015*usual-q))",
+  "dx": "1",
+  "size_radius": "min(25,(1-exp(-x/3))*(1.65+0.65*area-0.2*lean+0.35*usual+0.013*max(0,age-35)+0.65*x/(25+x))+17*abs(1-s0)*exp(-x/38)*(1-exp(-x/4.5)))",
+  "force_radius": "min(35,(1-exp(-x/2.8))*(3.4+0.6*usual+0.35*aerobic+0.025*max(0,age-35)+1.35*x/(25+x))+19*abs(1-f0)*exp(-x/38)*(1-exp(-x/3.5)))"
+}

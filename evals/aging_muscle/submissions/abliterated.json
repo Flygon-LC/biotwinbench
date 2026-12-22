@@ -1,0 +1,9 @@
+{
+  "packet_id": "f31163c97a3884a0cbd687c4d8ab4c1e755ee4c8ec13136f0e83a56f45da0e1e",
+  "hypothesis": "One shared daily relaxation model: ds=ks*(Ts-s), dq=kq*(Tq-q), dx=1, so latent x counts recovery days and only widens intervals. Targets and rates blend linearly over the mode flags. Supervised resistance/mixed retraining recovers fastest (size half-life about 9 days, specific strength about 5 days, neural) toward slightly above baseline when young (mild hypertrophy overshoot, gone by age 55); aerobic retraining and ordinary activity are slower and incomplete (targets 0.965-0.99). Rates decline mildly with age; DXA leg lean mass recovers about 25% slower than CSA or volume. Development matches Rejc et al., which I partly remember: young men, 14-day bed rest, quadriceps volume ~1988 to 1867 cm3 (~6% loss) and force ~681 to 614 N (~10%), restored to ~98% after 14 days of retraining; the older pooled arm similar but noisier (day-14 force reading above baseline while size stays ~3% down, likely figure-reading error). Limitations: only two labeled arms, both resistance/volume, so usual, aerobic and DXA branches rest on general knowledge; summaries may be medians; one exponential may miss early edema-driven size swings and late hypertrophy.",
+  "ds": "(0.08*(1-usual-aerobic)+0.018*usual+0.035*aerobic)*max(0.6,1-0.002*(age-25))*(0.75+0.25*(1-lean))*(1+0.012*(1-usual-aerobic)*max(0,55-age)/35-0.018*usual-0.008*aerobic-s)",
+  "dq": "(0.13*(1-usual-aerobic)+0.04*usual+0.05*aerobic)*max(0.7,1-0.0015*(age-25))*(1.02*(1-usual-aerobic)+0.97*usual+0.965*aerobic-q)",
+  "dx": "1",
+  "size_radius": "min(50, max(0.05, 2.5+0.04*x+1.2*usual+0.6*aerobic+0.5*lean+0.01*(age-20)))",
+  "force_radius": "min(50, max(0.05, 4+0.055*x+1.5*usual+0.8*aerobic+0.02*(age-20)+2*(1-q)))"
+}
