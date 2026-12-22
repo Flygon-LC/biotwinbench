@@ -3,13 +3,34 @@
 **Whole-body aging simulation and benchmarks for computational biology**
 
 [![Repo](https://img.shields.io/badge/GitHub-Flygon--LC%2Fbiotwinbench-blue)](https://github.com/Flygon-LC/biotwinbench)
-[![Leaderboard](https://img.shields.io/badge/Leaderboard-Flygon%20Labs-emerald)](https://labs.flygonlc.com/aging/bench#passages)
-[![Version](https://img.shields.io/badge/Version-0.12.14%20(Bradshaw)-purple)](devlog.json)
+[![Leaderboard](https://img.shields.io/badge/Leaderboard-Flygon%20Labs-emerald)](https://labs.flygonlc.com/aging/bench)
+[![Version](https://img.shields.io/badge/Version-0.12.15%20(Bradshaw)-purple)](devlog.json)
 [![License](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
 BioTwinBench is an open-source Python project for studying aging across scales, from molecular damage and cell turnover to organ function. It includes reproducible simulators, model evaluation suites and offline reports. The core package runs on Python 3.11 or later without third-party dependencies.
 
-*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 14).*
+*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 15).*
+
+---
+
+## Version 0.12.15 · Predicting muscle size and strength together
+
+**[Model scores](https://labs.flygonlc.com/aging/bench)** · [Muscle leaderboard](evals/aging_muscle/LEADERBOARD.md) · [Study measurements](spec/muscle_measurements.md) · [What failed](spec/muscle_results.md)
+
+Seven models each wrote daily equations after seeing two groups from one development study. We ran those equations on nine groups in five other studies. The model starts with the measured size and strength after disuse. It must predict both at follow-up. Several entrants recalled some of the five test studies. This is a retrospective comparison of published group summaries.
+
+**Only GPT-6.3 Astra beat the simple exponential control** on the five-study interval score (3.3674 versus 3.5673, lower is better). Omitting Vigelsø alone put the control ahead of every model. A separate Astra session administered this round.
+
+Our [fast muscle response](spec/aging_muscle.md) cut mean absolute strength error from 16.92 to 4.55 baseline points relative to the frozen tissue model. The exponential control had less error on both size and strength. The fast module stays experimental and the default aging simulator is unchanged.
+
+The [molecular checks](spec/aging_molecular.md) show why a match on the earlier 75 adult targets leaves key mechanisms unresolved. Different amounts of telomere loss and extension can give identical net change. Two different proofreading and repair rates also produce the same count of copying errors. Separate measurements for blood cell types and mutation classes expose differences the earlier model cannot represent.
+
+Run these checks offline from the repository root.
+
+```sh
+python3 -m biotwinbench.cli aging-muscle --check
+python3 -m biotwinbench.cli aging-molecular
+```
 
 ---
 

@@ -1,3 +1,15 @@
+# BioTwinBench 0.12.15 audit
+
+## Human muscle recovery and molecular checks
+
+[Protocol c880869](https://github.com/Flygon-LC/biotwinbench/commit/c880869) fixes the test digest and comparison. [Controls 680118f](https://github.com/Flygon-LC/biotwinbench/commit/680118f) and [seven programs a699fa2](https://github.com/Flygon-LC/biotwinbench/commit/a699fa2) precede test scoring. Each program ran on the same 9 groups and 13 visits across five published studies. Independent calculation from the exported predictions reproduced native errors, all 338 interval scores using three quantile losses, coverage, study omissions and ranks. The Lim workbook reproduced both group summaries. The original study notes document the Suetta input discrepancy and readings from plots.
+
+Astra led at 3.3674. A separate Astra session administered this round. Several models recalled some of the five test studies. The exponential control beat all entrants after excluding Suetta and Vigelsø together. This also held after excluding Franchi, whose Methods identify the earlier Sarto data recalled by Carbon. These are [retrospective results](spec/muscle_results.md). The new muscle response did not beat the exponential control on either point error and remains opt-in. The [molecular comparison](spec/aging_molecular.md) adds checks outside the leaderboard for blood cell subsets, telomerase activity and mutation classes. No earlier results changed.
+
+A separate Opus session reconstructed the entrants’ predictions, checked the archived controls and independently verified coverage, omissions and ranks. Opus also competed. The review prompted fuller disclosure of recalled values, the single-study reversal and a rounding correction. Secondary comparisons use fixed control widths and remove overlapping studies without changing the official scores.
+
+---
+
 # BioTwinBench 0.12.14 audit
 
 ## Human fibroblast predictions

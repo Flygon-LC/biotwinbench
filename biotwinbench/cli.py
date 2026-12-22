@@ -601,6 +601,13 @@ def cmd_simulate(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_aging_molecular(_args: argparse.Namespace) -> int:
+    from .simulators.aging_molecular import validate
+
+    print(json.dumps(validate(), indent=2, allow_nan=False))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="biotwinbench", description="BioTwinBench multi-scale computational biology benchmark CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -683,6 +690,20 @@ def main(argv: list[str] | None = None) -> int:
     p_active.add_argument("family", choices=["pol_x8", "telo_x8", "ont_x"])
     _seed_options(p_active)
     p_active.set_defaults(func=cmd_experiment)
+
+    from .challenge.muscle_trial import command as muscle
+
+    p_muscle = sub.add_parser("aging-muscle", help="Compare recovery of size and strength across human studies")
+    p_muscle.add_argument("--archive", type=Path, default=Path("evals/aging_muscle"))
+    mode = p_muscle.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="Replay the locked programs, controls and reports")
+    mode.add_argument("--write-reports", action="store_true", help="Rebuild the archived reports")
+    mode.add_argument("--submission", type=Path, help="Evaluate a local muscle program")
+    mode.add_argument("--case", type=Path, help="Simulate daily recovery for a JSON case without the archive")
+    p_muscle.set_defaults(func=muscle)
+
+    p_molecular = sub.add_parser("aging-molecular", help="Test molecular assumptions against human group contrasts")
+    p_molecular.set_defaults(func=cmd_aging_molecular)
 
     from .challenge.aging_passages import command as passages
 

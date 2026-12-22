@@ -1,0 +1,165 @@
+{
+  "scope": "Adult simulation pilot 1. Retrospective group summaries and descriptive controls only. No enzyme estimates, clinical inference or leaderboard points.",
+  "balances": {
+    "simple": {
+      "annual": {
+        "loss": 0.04,
+        "extension": 0.01,
+        "errors": 3000,
+        "proof": 0.9,
+        "repair": 0.9,
+        "background": 0
+      },
+      "net": {
+        "telomere_bp_per_year": -30.0,
+        "mutations_per_year": 30.0
+      }
+    },
+    "alternative": {
+      "annual": {
+        "loss": 0.06,
+        "extension": 0.03,
+        "errors": 3000,
+        "proof": 0.8,
+        "repair": 0.95,
+        "background": 0
+      },
+      "net": {
+        "telomere_bp_per_year": -30.0,
+        "mutations_per_year": 30.0
+      }
+    },
+    "same_net_to_9_decimals": true
+  },
+  "blood": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5421624/#F1",
+    "design": "BLSA, approximately five years. Signed mean change in bp/year. Samples overlap and subset counts differ.",
+    "pbmc": {
+      "n": 201,
+      "observed": -28,
+      "simple_minus_observed": -2.0
+    },
+    "subsets": {
+      "T": {
+        "n": 193,
+        "observed": -25,
+        "simple_minus_observed": -5.0,
+        "pbmc_minus_observed": -3
+      },
+      "B": {
+        "n": 143,
+        "observed": -52,
+        "simple_minus_observed": 22.0,
+        "pbmc_minus_observed": 24
+      },
+      "monocyte": {
+        "n": 153,
+        "observed": -28,
+        "simple_minus_observed": -2.0,
+        "pbmc_minus_observed": 0
+      }
+    },
+    "B_minus_T": {
+      "observed": -27,
+      "single_blood_rate": 0
+    },
+    "equal_subset_weight": {
+      "simple_mae": 9.666666666666666,
+      "best_shared_rate": -28,
+      "minimum_shared_mae": 9.0,
+      "minimum_shared_max_error": 13.5
+    },
+    "telomerase_activity": {
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5421624/#T1",
+      "target": "T-cell telomere length association with telomerase activity, model 2 adjusted for age and sex",
+      "visit_samples": 320,
+      "reported_beta": 0.16,
+      "reported_sd": 0.04,
+      "prediction": null,
+      "reason": "The driver has no activity assay or within-cohort distribution. Effective extension in kb/year cannot predict this regression coefficient."
+    }
+  },
+  "crypts": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8492474/#Fig1",
+    "design": "Annual rates fitted across ages in 109 histologically normal intestinal crypts from 13 carriers. The reference comes from a separate study.",
+    "reference": {
+      "sbs_per_year": 49,
+      "sbs_ci95": [
+        46,
+        52
+      ],
+      "indels_per_year": 1,
+      "indels_ci95": null
+    },
+    "groups": {
+      "POLE L424V": {
+        "donors": 7,
+        "sbs_per_year": 331,
+        "sbs_ci95": [
+          259,
+          403
+        ],
+        "indels_per_year": 13,
+        "indels_ci95": [
+          10,
+          16
+        ],
+        "excess_sbs_per_year": 282,
+        "excess_indels_per_year": 12,
+        "sbs_fold": 6.755102,
+        "indels_fold": 13.0,
+        "indels_from_sbs_fold": 6.755102,
+        "transfer_minus_observed": -6.244898
+      },
+      "POLD1 S478N": {
+        "donors": 4,
+        "sbs_per_year": 152,
+        "sbs_ci95": [
+          128,
+          176
+        ],
+        "indels_per_year": 44,
+        "indels_ci95": [
+          35,
+          53
+        ],
+        "excess_sbs_per_year": 103,
+        "excess_indels_per_year": 43,
+        "sbs_fold": 3.102041,
+        "indels_fold": 44.0,
+        "indels_from_sbs_fold": 3.102041,
+        "transfer_minus_observed": -40.897959
+      },
+      "POLD1 D316N or L474P": {
+        "donors": 2,
+        "sbs_per_year": 58,
+        "sbs_ci95": [
+          51,
+          65
+        ],
+        "indels_per_year": 12,
+        "indels_ci95": [
+          9,
+          16
+        ],
+        "excess_sbs_per_year": 9,
+        "excess_indels_per_year": 11,
+        "sbs_fold": 1.183673,
+        "indels_fold": 12.0,
+        "indels_from_sbs_fold": 1.183673,
+        "transfer_minus_observed": -10.816327
+      }
+    },
+    "fixed_program": {
+      "burden_contrast_at_identical_inputs": 0,
+      "sbs_prediction": null,
+      "indel_prediction": null,
+      "reason": "No genotype input and only a total mutation stock."
+    },
+    "equal_group_weight": {
+      "reference_indel_mae": 22.0,
+      "transferred_indel_mae": 19.319728
+    },
+    "transfer_assumption": "Multiply both reference rates by each group's substitution ratio. This extra assumption tests a fixed mutation spectrum."
+  }
+}
