@@ -4,18 +4,47 @@
 
 [![Repo](https://img.shields.io/badge/GitHub-Flygon--LC%2Fbiotwinbench-blue)](https://github.com/Flygon-LC/biotwinbench)
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-Flygon%20Labs-emerald)](https://labs.flygonlc.com/aging/bench#biotwinbench)
-[![Version](https://img.shields.io/badge/Version-0.12.2%20(Bradshaw)-purple)](devlog.json)
+[![Version](https://img.shields.io/badge/Version-0.12.3%20(Bradshaw)-purple)](devlog.json)
 [![License](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
 BioTwinBench is an open-source (Apache-2.0), zero-dependency pure-Python evaluation array and mechanistic simulator ecosystem measuring whether frontier AI models, biological foundation models (`ESM-2`), vision-language models, and scientific agents can model human biology across all **7 scales and all 10 major human organ systems** — from **atomic polymerase & telomere biophysics** (Watson–Crick tautomerism, ribonucleotide `RNase H2`/`TOP1` scars, Streisinger homopolymer slippage, Pol α nucleosome retention, **9 real human RCSB PDB structures** `7BG9`/`7TRD`/`5H65`/`1W0T`/`1XJV`/`6TNY`/`9B8T`/`4ZTZ`/`2O8B`, non-ClinVar experimental **MaveDB deep mutational scanning** across `MSH2`, `TP53`, `PTEN`, `MTHFR`, `GCK`, `CYP2C9`, `RHO`) through **epigenetics**, **organelles**, **cellular senescence**, and **multimodal microscopy/gel/plot vision (`VisionBioBench`)** up to **real CDC NHANES longitudinal multi-organ mortality (`ClinicalTwinBench`)**, **closed-loop `$10,000`-budget sequential wet-lab discovery (`LabDiscoveryBench`)**, and **closed-loop 10-organ whole-human aging physiology (`HumanBodyEngine`)**.
 
-*Versioned using [Bradshaw Versioning 1.0](devlog.json) (`0.12.2` = year 0 [2026], calendar month 12 [December], update 2; rolls to `1.1.1` in January 2027).*
+*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 3).*
 
 ---
 
+## Version 0.12.3
+
+**19 suites and 224 fixed tasks** cover 62 Control, 55 Frontier, 21 Extreme and 86 Apex tasks. [OntogenyBench](benchmarks/ontogenybench/README.md) adds 24 independently solvable tasks across inheritance, early development, growth and delivery. Its own fixtures keep their 0.5.0 version. Historical leaderboard scores still cover the original 200 tasks.
+
+### Simulate a life course
+
+A [paired simulation](spec/life_course.md) swaps inherited markers under matched starting conditions and follows the consequences from early development through age 115. It passes six childhood reserves into the existing ten-organ model at age 20. Use `--full` to inspect the daily prenatal records and annual trajectories.
+
+```sh
+biotwinbench life-course --seed 42
+biotwinbench life-course --cohort 8
+biotwinbench audit --life-course
+```
+
+The [population comparisons](evals/life_course_comparison.json) cover normalized prenatal growth, childhood reference heights and adult survival. Reusing the 2019 life table matched the 2023 population curve more closely than either adjusted simulation across all 32 paired draws. These synthetic trajectories cannot predict an individual's health.
+
+### Test experiment design
+
+[Inquiry](spec/inquiry.md) asks a contestant to discover a hidden rule using nine experiments, then design three new tests and predict their outcomes before seeing them. The operator checks those predictions, alternative hypotheses and longer hidden sequences. Use `--reference` to run the included solver.
+
+```sh
+biotwinbench inquiry --seed demo --reference
+biotwinbench audit --inquiry
+```
+
+In [pilot testing](evals/PROCEDURAL.md#inquiry-pilots), four contestants passed all 12 trials of the first version. Two other contestants passed 3 of 6 trials of the revised version. The pilots used different models and seeds.
+
+[Procedural challenges](spec/challenge.md) also include inverse problems, [multiplex forecasts](spec/multiplex.md), [pulse timing](spec/pulses.md), [observed data](spec/observed.md) and a separate [biophysics panel](spec/biophysics.md). [Pilot scores](evals/PROCEDURAL.md) stay separate from the fixed leaderboard. Always use new seeds for blind evaluation.
+
 ## Version 0.12.2 results
 
-The release includes **18 suites, 200 tasks and 86 Apex tasks**. The six new suites cover DNA repair, proteostasis, lysosome and ER function, stem-cell niches, extracellular matrix and multi-organ trajectories. Two new vision tasks use Human Protein Atlas microscopy.
+That release included **18 suites, 200 tasks and 86 Apex tasks**. The six new suites cover DNA repair, proteostasis, lysosome and ER function, stem-cell niches, extracellular matrix and multi-organ trajectories. Two new vision tasks use Human Protein Atlas microscopy.
 
 On the 30 new tasks with shared submissions, GPT-6.2 Sol and Gemini 4 Carbon each passed 28 and Grok 4.6 passed 25. In a separate blind run, Grok 4.6 passed 2/6 trajectory tasks and 2/2 new microscopy tasks, bringing its full result to 156/200. Five protein models were evaluated separately on 11 human variant panels.
 
@@ -62,25 +91,25 @@ biotwinbench lab benchmark --agent reference --seed 42
 
 ---
 
-## Architecture: The 7-Layer Whole-Human Benchmark Array (18 Live Suites, 200 Tasks, 86 Apex, 37 Registered Sub-Benchmarks)
+## Architecture: The 7-Layer Whole-Human Benchmark Array (19 Live Suites, 224 Tasks, 86 Apex, 38 Registered Sub-Benchmarks)
 
 Full blueprint: [`spec/architecture.md`](spec/architecture.md) and [`spec/registry.json`](spec/registry.json).
 
-| Layer | Scale | Live `0.12.2` Suites (200 Tasks) | Real Primary Datasets & Atomic Structures Bundled | Wrapped External Suites |
+| Layer | Scale | Live `0.12.3` Suites (224 Tasks) | Real Primary Datasets & Atomic Structures Bundled | Wrapped External Suites |
 |---|---|---|---|---|
 | **L0: Molecular Machinery** | Atoms → Complexes | DDRBench (6), ProteostasisBench (6), **`TeloBench` (35: 8 Apex, 10 Extreme)**, **`PolFidelityBench` (35: 8 Apex, 10 Extreme)** | Real **MaveDB DMS** (`MSH2`, `TP53`, `PTEN`, `MTHFR`), **GTEx v8 54-tissue atlas**, `ClinVar`+`UniProt`, `COSMIC v3.4`, `AnAge` (122 mammals), **RCSB PDB `7BG9`, `7TRD`, `5H65`, `1W0T`, `1XJV`, `6TNY`, `9B8T`, `4ZTZ`, `2O8B`** | ProteinGym |
 | **L1: Regulatory & Epigenome** | Chromatin → Transcripts | **`EpiDriftBench` (8)** | Real `GEO GSE20236` (93 blood 27K methylomes), real `ClinVar` `NSD1/DNMT3A/TET2` | AlphaGenome 2 |
 | **L2: Organelles & Bioenergetics** | Subcellular | LysosomeERBench (6), **`MitoBench` (10)** | Real `NCBI RefSeq NC_012920.1` rCRS human mtDNA, noisy 24-well Seahorse OCR | *(Open frontier)* |
 | **L3: Cells, Senescence & ECM** | Cells → Microenvironment | StemNicheBench (6), ECMBench (6), **`SenescenceBench` (11)** | Real `GEO GSE130727` cross-lineage RNA-seq, `HAGR CellAge v3` (40 unique genes) | Virtual Cell Challenge, `benchmarks.bio` |
 | **L4: All 10 Major Organ Systems** | Tissues → Organs | **`CardioVascBench` (8)** + **`OrganTwinBench` (`wholebody_organs`, 12 Apex — all 10/10 organs live!)** | Real donor-disjoint **GTEx v8** `liver`, `kidney_cortex`, `brain_cortex`, `ovary`; real **MaveDB DMS** (`GCK`, `CYP2C9`, `RHO`); `ClinVar` cardiac VEP; 22-state 10-organ RK4 cascades | NeuralBench, OncologyBench, ImmuneBench |
-| **L5: Cross-Organ Coupling** | Organism × Time | TrajectoryBench (6), **`ClinicalTwinBench` (`clinical_longitudinal`, 8 Apex)**, **`LabDiscoveryBench` (`lab_discovery`, 6 Apex)**, **`CouplingBench` (9: 1 Extreme)**, **`BioTwinBench-Hard` (14)** | Real **CDC NHANES 2011–2016 → 2019 linked mortality** (DP-hardened test split), messy GTEx swap QC, 4-scale 3D PDB→organ cascades, `$10k` closed-loop wet-lab transcripts | LongevityBench |
-| **L6: Physics, Vision & Epistemic Guardrails** | Cross-Cutting | **`VisionBioBench` (`vision_bio`, 8 Apex PNGs)** + **`ConservationAudit` + `EpistemicScopeAudit`** (active across all 200 tasks) | 2 HPA images and 6 synthetic PNG microscopy/gel/waveform assays (zero leaked metadata), operand-computed linear/ratio identities, clause-scoped negation & global anti-overclaim gates | Flygon Labs `benchmarks/aging` |
+| **L5: Cross-Organ Coupling** | Organism × Time | OntogenyBench (24), TrajectoryBench (6), **`ClinicalTwinBench` (`clinical_longitudinal`, 8 Apex)**, **`LabDiscoveryBench` (`lab_discovery`, 6 Apex)**, **`CouplingBench` (9: 1 Extreme)**, **`BioTwinBench-Hard` (14)** | Real **CDC NHANES 2011–2016 → 2019 linked mortality** (DP-hardened test split), messy GTEx swap QC, 4-scale 3D PDB→organ cascades, `$10k` closed-loop wet-lab transcripts | LongevityBench |
+| **L6: Physics, Vision & Epistemic Guardrails** | Cross-Cutting | **`VisionBioBench` (`vision_bio`, 8 Apex PNGs)** + **`ConservationAudit` + `EpistemicScopeAudit`** (active across all 224 tasks) | 2 HPA images and 6 synthetic PNG microscopy/gel/waveform assays (zero leaked metadata), operand-computed linear/ratio identities, clause-scoped negation & global anti-overclaim gates | Flygon Labs `benchmarks/aging` |
 
 ---
 
 ## Universal Multiformat Ecosystem & Cryptographic Sealed Holdouts
 
-BioTwinBench `0.12.2` is language-, platform-, and modality-agnostic:
+BioTwinBench `0.12.3` is language-, platform-, and modality-agnostic:
 
 - **Hugging Face Datasets & `lm-evaluation-harness`:** `biotwinbench export-hf --out exports/hf` emits blind and reference JSONL files with attachments, a Hugging Face Dataset Card (`README.md`), and `lm_eval_biotwinbench.yaml`.
 - **Native Bioinformatics Formats:** `biotwinbench export-bio --out exports/bio` exports **11 VCF v4.2** variant panels (`524` real human variants), **14 atomic PDB** files, **48-read FASTQ** telomeric nanopore reads, and **4 executable SBML Level 3 v2** ODE models with valid W3C MathML `<rateRule>` equations (verified zero `libSBML` errors).
@@ -97,16 +126,16 @@ git clone https://github.com/Flygon-LC/biotwinbench.git
 cd biotwinbench
 pip install -e ".[dev]"
 
-# Validate 7-layer registry (37 sub-benchmarks) + all 18 suites (200 tasks)
+# Validate 7-layer registry (38 sub-benchmarks) + all 19 suites (224 tasks)
 biotwinbench validate
 
-# Verify 200/200 gold (1.000), 0/200 adversarial, and 0/200 naive lower-bound baselines
+# Verify 224/224 gold (1.000), 0/224 adversarial, and 0/224 naive lower-bound baselines
 biotwinbench check-all
 
 # Run automated shortcut, leakage, permutation, and key-completeness audit (high=0, medium=0)
 biotwinbench audit
 
-# Run full unit test suite (grader, sealed holdouts, multiformat exports, all 18 suites & 8 engines)
+# Run full unit test suite (grader, sealed holdouts, multiformat exports, all 19 suites and simulation engines)
 python3 -m unittest discover -s tests -v
 
 # Validate any submission JSON from Node.js (zero Python required)
@@ -119,7 +148,7 @@ biotwinbench export-kaggle clinical_longitudinal -o exports/clinical_kaggle.py -
 biotwinbench export-inspect vision_bio -o exports/vision_bio_inspect.py
 
 # Export gold-stripped blind evaluation packets & rebuild leaderboard
-biotwinbench export-blind --out evals/blind_packets
+biotwinbench export-blind --out exports/blind-0.12.3
 biotwinbench leaderboard --runs-dir evals/runs
 ```
 
@@ -128,4 +157,4 @@ biotwinbench leaderboard --runs-dir evals/runs
 - Grant proposals: [`grants/kaggle-benchmark-fund-pitch.md`](grants/kaggle-benchmark-fund-pitch.md) ($5M Kaggle/GDM), [`grants/snorkel-obg-pitch.md`](grants/snorkel-obg-pitch.md) ($30M Snorkel OBG), [`grants/impetus-grants-pitch.md`](grants/impetus-grants-pitch.md) ($15M Impetus Grants)
 
 ## License
-Code is Apache-2.0. Dataset terms vary. The [adapted Human Protein Atlas images](benchmarks/vision_bio/data/PROVENANCE_HPA.json) are CC BY-SA 3.0. See [`LICENSE`](LICENSE). Research benchmark only; not medical advice.
+Code is Apache-2.0. Dataset terms vary. The [OntogenyBench source manifest](benchmarks/ontogenybench/data/PROVENANCE.json), [stature data documentation](spec/growth.md) and [assay attribution notice](biotwinbench/challenge/data/ATTRIBUTION.txt) describe data origins and usage. The [adapted Human Protein Atlas images](benchmarks/vision_bio/data/PROVENANCE_HPA.json) are CC BY-SA 3.0. See [`LICENSE`](LICENSE). Research benchmark only; not medical advice.

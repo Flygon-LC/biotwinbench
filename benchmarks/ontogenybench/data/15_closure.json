@@ -1,0 +1,39 @@
+{
+  "parameters": {
+    "central": 23,
+    "shifted": 14,
+    "delta": 0.94,
+    "persistence": 3,
+    "observe": [
+      95,
+      187
+    ],
+    "stop": 1200
+  },
+  "units": "local ticks, unit widths and normalized gaps",
+  "conventions": "Zero-based indices except where specified. Sort by the stated time, site, node, path or event keys. Use the fixed grid. Binary64 classical vector RK4, simultaneous stages with weights (1,2,2,1)/6, including cumulative fluxes. Hold the left forcing through stage four, land, apply jumps, then observe. No clipping or renormalization. Reduce by math.fsum in index order. First qualifying sampled tick, including equality, without interpolation. ",
+  "model": [
+    "48 unit sites. Close only the named seed at tick zero, setting its gap to zero permanently. For each 1/64 local step hold the mask fixed. On open sites g'=stiffness*(preferred-g)+.12*(left-2g+right)-(bend+.4n)g, n the number of closed existing neighbors. Copy end gaps into ghosts. After landing, count consecutive ticks with n>0 and g<=delta, reset on failure. At persistence close all qualifying sites simultaneously forever. At observe ticks report open and closed counts and longest contiguous open run after updates. Give closure ticks for left and right ends and first complete tick."
+  ],
+  "queries": "Propagate neural-fold bending and contact along a discrete axis with spatially heterogeneous stiffness. Compare a central closure seed with a shifted seed, keeping all mechanical properties fixed. Report the open length, largest contiguous gap and first complete-closure tick for each arm.",
+  "keys": [
+    "central_95_open",
+    "central_95_closed",
+    "central_95_longest",
+    "central_187_open",
+    "central_187_closed",
+    "central_187_longest",
+    "central_left",
+    "central_right",
+    "central_complete",
+    "shifted_95_open",
+    "shifted_95_closed",
+    "shifted_95_longest",
+    "shifted_187_open",
+    "shifted_187_closed",
+    "shifted_187_longest",
+    "shifted_left",
+    "shifted_right",
+    "shifted_complete"
+  ]
+}

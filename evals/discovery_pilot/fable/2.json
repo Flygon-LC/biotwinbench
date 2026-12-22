@@ -1,0 +1,90 @@
+{
+ "packet_id": "2ade833ef461da46c631ec714810f557d89ee9d4eed7479b33d634eeb5eadc25",
+ "answers": {
+  "pol_d1": {
+   "values": {
+    "both": 0.14001902447107387,
+    "bulk0": 0.36269173072660654,
+    "bulk1": -0.5439956285328107,
+    "bulk2": -0.4062959467817466,
+    "bulk3": 0.37597324533407006,
+    "bulk4": -0.27175391644703006,
+    "clean0": 0.5641674145596176,
+    "clean1": -0.8976981027464885,
+    "clean2": -0.46033618142982147,
+    "clean3": 0.9930506767789101,
+    "clean4": -0.6626614711663054,
+    "direct": 0.6199175294812395,
+    "reverse": 0.10778832861890666,
+    "swap": 0.13227511742878006
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "The four scanner orientations form the group Z2xZ2 acting on words. Projecting the readings onto its four characters gives components that are each a known multiple of the matching component of the clean series; the three unknown multipliers were fixed by requiring the reconstructed clean series to have Hankel rank 4 (fifth singular value ~1e-10), and the branch with direct strictly largest was taken. A rank-4 automaton learned from the clean series (all words up to length 8) predicts the queries; two Hankel splits agree to ~1e-10. Limits: assumes the stated model exactly, a state dimension of 4 and no vanishing character component; property of the synthetic model only."
+  },
+  "pol_d2": {
+   "values": {
+    "adjacent": 0.6979463777631841,
+    "gate": 0.7235298018639335,
+    "match": 0.7722384148095766,
+    "mean": 3.3990226652502207,
+    "tail12": 0.03506362812984054,
+    "tick": 7.798725713998543
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Each window reading was deconvolved by discrete Fourier transform (all widths are coprime to their period), giving phi(w)^n times the offset transform at every root of unity of orders 7, 9, 11; ratios across n=2,4,7 isolate the passage generating function phi there. A rational function z*N/D with degree at most 6 was fitted linearly and reproduces all readings to ~1e-13 with a nonnegative series. Gate values use the recovered per-clock offset law; mean and tail come from the series; match and tick come from an exact joint age/ready dynamic program over both lanes, cross-checked by simulation. Limits: no check values exist for the matching rule, so that part rests on my reading of the prompt."
+  },
+  "telo_d1": {
+   "values": {
+    "isolated": 0.0006172013749799171,
+    "mean": 28.134012048768987,
+    "no_triple": 0.12809785378772193,
+    "variance": 19.868019173191726
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "The open counts form a complete 4x4 prefix-by-suffix Hankel block plus the same block with each of the 12 law/filter tokens inserted, so every filter operator is determined up to a common change of basis as H_token times inverse(H) in exact integer arithmetic. The filters *, L, R, X invert linearly to the four emitted-pair operators. Ring statistics are traces of operator products, which are basis invariant, evaluated with exact big integers and transfer states for adjacency and triples; all six check rings are reproduced to ~1e-15. Limits: assumes the four-state model is exact and the Hankel block invertible; a synthetic model property only."
+  },
+  "telo_d2": {
+   "values": {
+    "clear": 0.5316757345281088,
+    "empty": 0.5265220100601362,
+    "first_short": 0.4098302028416639,
+    "mean": 31.639313209929284,
+    "sl_bookends": 0.2254597050753071,
+    "sl_neighbors": 7.616081949263471,
+    "variance": 2687.0391684297933
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Because the three founder mixtures give three independent linear views of the hidden types, every type-indexed vector can be carried in mixture coordinates. Each pulse is then a bilinear map on extended (absent, mixture) vectors, fitted exactly from the fork rows (16 coefficients per output, 30 rows per pulse, residual ~1e-15). Sequence statistics were propagated bottom-up as bilinear recursions for emptiness, first/last end classes, length moments, clear probability and short-then-ordinary adjacencies; all six truncated-depth checks match to ~1e-13. Limits: needs three linearly independent mixtures and exact model form; a variance of this size is accurate to roughly 1e-8."
+  },
+  "ont_d1": {
+   "values": {
+    "captured_l": 0.06690781300371784,
+    "conditional_r": 0.2399977558070214,
+    "covariance": 2.06015238435886e-05,
+    "first_e": 0.5058959302473669,
+    "first_l": 0.22781871212523683,
+    "joint": 0.08428547796288705,
+    "second_e": 0.5927984268589058,
+    "second_l": 0.166565634156892
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Capture weights were divided out to get root log odds, which are linear functionals of the root distribution. The rows contain five basis subtrees under three contexts with two functionals each, giving a 6x5 matrix of full rank 5, plus every J and K join of basis pairs under the same contexts, so each join is identified as a bilinear map in coordinates relative to the basis subtrees. Hidden state labels are never needed because predictions depend only on these observable coordinates, which are unchanged by any relabelling or invertible mixing of states. All 149 rows are reproduced to ~1e-13. The query averages over the ten placements of exactly two a founders with prior-product weights. Limits: exact model assumed; synthetic property only."
+  },
+  "ont_d2": {
+   "values": {
+    "covariance": 9.132107560034727e-05,
+    "energy": 0.43930710135186823,
+    "marker_u": 0.1307862777361079,
+    "marker_v": 0.7833135698772276,
+    "moment": 21.82345549795837,
+    "origin": 0.16298302974141807,
+    "reversed_origin": 0.15580503897124928,
+    "total": 2.726183720736139,
+    "u_after": 0.1938831672401692,
+    "u_before": 0.2642213507798548
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "The two cohorts' marker and both rates give four equations for the two class marker probabilities and two U fractions. With those fractions, the cohort moments unmix linearly into per-class triple and cross correlations. The triple correlation (bispectrum) fixes each A kernel up to rotation and, unlike a second-order moment, is not mirror symmetric, so it fixes handedness; the rule that A peaks at the input site removes the rotation, which is why a fixed input orientation can be predicted from rotation-averaged calibration. B follows by Fourier division of the cross moment. Saturating transfers were applied per class and averaged with post-selection weights; the seven checks match to ~1e-11. Limits: exact model assumed, kernels need nonzero Fourier coefficients."
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+  "episodes_per_track": 50,
+  "tracks": {
+    "inquiry-1": {
+      "reference_passes": 50,
+      "negative_control_passes": {
+        "duplicate_witness": 0,
+        "constant_zero": 0,
+        "passive_equivalent": 0
+      },
+      "negative_control_attempts": {
+        "duplicate_witness": 50,
+        "constant_zero": 50,
+        "passive_equivalent": 50
+      }
+    },
+    "inquiry-2": {
+      "reference_passes": 50,
+      "negative_control_passes": {
+        "wrong_forecast": 0,
+        "no_order_test": 0,
+        "unbracketed": 0,
+        "adjacent_cut": 0,
+        "constant_zero": 0,
+        "passive_equivalent": 0
+      },
+      "negative_control_attempts": {
+        "wrong_forecast": 50,
+        "no_order_test": 50,
+        "unbracketed": 50,
+        "adjacent_cut": 50,
+        "constant_zero": 50,
+        "passive_equivalent": 50
+      }
+    }
+  },
+  "failures": []
+}

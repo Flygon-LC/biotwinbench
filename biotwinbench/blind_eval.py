@@ -1,7 +1,7 @@
 """Blind evaluation packet exporter and multi-model leaderboard aggregator for BioTwinBench.
 
 Strictly strips all `gold` blocks, examples, and verification scripts so evaluated models
-receive ONLY the blind prompts, output schema hints, and bundled data files.
+receive only the blind prompts, output schema hints, bundled data and source credits.
 """
 
 from __future__ import annotations
@@ -11,6 +11,7 @@ import shutil
 from pathlib import Path
 from typing import Any
 
+from . import __version__
 from .grader import grade_submission
 from .loader import discover_suites, load_json, load_suite
 
@@ -46,6 +47,7 @@ def export_blind_packets(output_dir: Path, suite_ids: list[str] | None = None, r
                 {
                     "id": task["id"],
                     "tier": task.get("tier", "control"),
+                    **({"layer": task["layer"]} if "layer" in task else {}),
                     "task_type": task["task_type"],
                     "prompt": task["prompt"],
                     "data_files": copied_files,
@@ -82,6 +84,13 @@ def export_blind_packets(output_dir: Path, suite_ids: list[str] | None = None, r
             ],
             "tasks": blind_tasks,
         }
+        if sid == "ontogenybench":
+            # The full provenance manifest contains private calibration diagnostics.
+            source = load_json(suite_dir / "data" / "PROVENANCE.json")["files"]["22_who_efw.tsv"]
+            fields = ("attribution", "table", "license", "license_url", "extraction")
+            (s_out / "ATTRIBUTION.txt").write_text(
+                "\n".join(source[k] for k in fields) + "\n", encoding="utf-8", newline="\n"
+            )
         (s_out / "blind_tasks.json").write_text(json.dumps(packet, indent=2) + "\n", encoding="utf-8")
         manifest["suites"].append({"suite_id": sid, "layer": suite["layer"], "task_count": len(blind_tasks)})
         manifest["total_tasks"] += len(blind_tasks)
@@ -94,14 +103,16 @@ def aggregate_leaderboard(runs_dir: Path, root: Path | None = None) -> dict[str,
     """Grade all blind multi-suite model runs under `evals/runs/<model_slug>/` and build leaderboard JSON."""
     suites = {sid: load_suite(sid, root=root)[0] for sid in sorted(discover_suites(root))}
     entries: list[dict[str, Any]] = []
+    versions: set[str] = set()
 
     if runs_dir.exists():
         for model_dir in sorted(p for p in runs_dir.iterdir() if p.is_dir()):
             meta_file = model_dir / "meta.json"
             meta = load_json(meta_file) if meta_file.exists() else {"model_slug": model_dir.name, "display_name": model_dir.name}
+            versions.add(meta.get("benchmark_version", __version__))
 
             suite_scores: dict[str, Any] = {}
-            layer_buckets: dict[str, list[tuple[int, int, float]]] = {}
+            layer_buckets: dict[str, list[tuple[int, int]]] = {}
             total_tasks = 0
             total_passed = 0
             frontier_total = 0
@@ -158,8 +169,9 @@ def aggregate_leaderboard(runs_dir: Path, root: Path | None = None) -> dict[str,
                     "overclaims": rep.overclaim_count,
                     "conservation_failures": rep.conservation_failure_count,
                 }
-                layer_id = suite.get("layer", "unknown")
-                layer_buckets.setdefault(layer_id, []).append((rep.passed_tasks, rep.total_tasks, rep.mean_score))
+                for task, result in zip(suite["tasks"], rep.results, strict=True):
+                    layer_id = task.get("layer", suite["layer"])
+                    layer_buckets.setdefault(layer_id, []).append((int(result.passed), 1))
                 total_tasks += rep.total_tasks
                 total_passed += rep.passed_tasks
                 weighted_score_sum += rep.mean_score * rep.total_tasks
@@ -253,12 +265,14 @@ def aggregate_leaderboard(runs_dir: Path, root: Path | None = None) -> dict[str,
         ),
         reverse=True,
     )
+    # A historical round can exclude entire suites introduced in a later release.
+    included = [sid for sid in suites if not entries or any(sid in e["suites"] for e in entries)]
     return {
         "benchmark": "BioTwinBench",
-        "version": "0.12.2",
+        "version": next(iter(versions)) if len(versions) == 1 else __version__,
         "as_of": "2026-12-21",
-        "suites": list(suites.keys()),
-        "total_tasks": sum(len(s["tasks"]) for s in suites.values()),
+        "suites": included,
+        "total_tasks": sum(len(suites[sid]["tasks"]) for sid in included),
         "entries": entries,
     }
 
@@ -267,7 +281,7 @@ def render_leaderboard_markdown(lb: dict[str, Any]) -> str:
     has_apex = any((e.get("apex_total") or 0) > 0 for e in lb.get("entries", []))
     has_extreme = any((e.get("extreme_total") or 0) > 0 for e in lb.get("entries", []))
     lines = [
-        f"# BioTwinBench v{lb.get('version', '0.12.2')} — Blind Multi-Model Leaderboard",
+        f"# BioTwinBench v{lb.get('version', __version__)} — Blind Multi-Model Leaderboard",
         "",
         f"The release contains **{len(lb['suites'])} suites ({lb['total_tasks']} deterministic tasks)** across multiple tracks. Denominators reflect each evaluation protocol. Compare scores only on shared tasks. Protein models cover 11 panels. Historical runs retain their original scope.",
         "",

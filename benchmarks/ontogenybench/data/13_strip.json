@@ -1,0 +1,35 @@
+{
+  "parameters": {
+    "gain": 1.29
+  },
+  "units": "unit-width sites, local time, concentration and time integrals",
+  "conventions": "Zero-based indices except where specified. Sort by the stated time, site, node, path or event keys. H(x,k)=x²/(x²+k²). Use the fixed grid. Binary64 classical vector RK4, simultaneous stages with weights (1,2,2,1)/6, including cumulative fluxes. Hold the left forcing through stage four, land, apply jumps, then observe. No clipping or renormalization. Reduce by math.fsum in index order. First qualifying sampled tick, including equality, without interpolation. ",
+  "model": [
+    "32 sites 0..31. Copy boundary values into ghosts, Lap x_i=x_(i-1)-2x_i+x_(i+1). Initially A_i,B_i,E_i,P,D are zero. p_i=source_i+g H(A_i,.35)/(1+B_i), unspecified sources zero. A_i'=.25 Lap A_i+p_i-.45A_i, B_i'=1.4 Lap B_i+.35H(A_i,.4)-.24B_i, E_i'=A_i, P'=sum p_i, D'=.45 sum A_i. Step 1/32 to local time 32. Use g=gain for relay and zero for passive. Report summed exposure E at times 8 and 16. At time 32 give E at sites 8 and 16, front=max i with A_i>=.5, sum_A, sum_B, moment=sum i*A_i, centroid=moment/sum_A, P,D."
+  ],
+  "queries": "Resolve a short-range NODAL-like activator and a mobile LEFTY-like antagonist across an epiblast strip. Compare a positive relay against diffusion alone under the same edge source. Return the furthest responding site, integrated exposures, concentration centroid and production-loss balance.",
+  "keys": [
+    "relay_front",
+    "relay_exposure_t8",
+    "relay_exposure_t16",
+    "relay_E_site8",
+    "relay_E_site16",
+    "relay_sum_A",
+    "relay_sum_B",
+    "relay_moment",
+    "relay_centroid",
+    "relay_P",
+    "relay_D",
+    "passive_front",
+    "passive_exposure_t8",
+    "passive_exposure_t16",
+    "passive_E_site8",
+    "passive_E_site16",
+    "passive_sum_A",
+    "passive_sum_B",
+    "passive_moment",
+    "passive_centroid",
+    "passive_P",
+    "passive_D"
+  ]
+}

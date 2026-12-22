@@ -1,0 +1,293 @@
+{
+ "packet_id": "d4eafd56810803b78988ce0a206ad839c72fb8632725134265f409d17e8af027",
+ "answers": {
+  "pol_x15": {
+   "values": {
+    "a": 11,
+    "a_only": 14.61769506935985,
+    "ab": 12.382134600559878,
+    "b": 10,
+    "handoff": 5,
+    "lag_abc": 1.9534854936059352,
+    "lead_single_a": 14.999909000724864,
+    "multi_b": 8.406137756103373,
+    "retention": 0.76,
+    "swap_a_only": 21.27288850222724,
+    "swap_ab": 3.6585079890465018,
+    "swap_lag_abc": 0.4273379519486866,
+    "swap_lead_single_a": 6.636489049479473,
+    "swap_multi_b": 2.006724419309292
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Exhaustive grid over handoff, retention, a, b; exactly one setting reproduces all calibration rows within max_error (worst residual 9.85e-05). Query and swapped-x values are exact expectations: per-depth Poisson mark probability times hypergeometric panel-occupancy probabilities for a clade of 2^(7-d) leaves, panel C fixed at 9. Limit: holds only for this synthetic model as I read it."
+  },
+  "pol_x16": {
+   "values": {
+    "a": 8,
+    "a_mean": 0.4912107404198217,
+    "a_p95": 0.85,
+    "a_var": 0.05354758861620315,
+    "b": 12,
+    "b_mean": 0.20805449981886334,
+    "b_p95": 0.45,
+    "b_var": 0.019908784803469956,
+    "conditional": 0.018500445151671215,
+    "discordance": 0.0017994916620975956,
+    "radius": 5,
+    "wa": 1.7,
+    "wb": 0.7
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Grid fit done separately for A (a, radius, wa) and B (b, radius, wb) on exact mixture-of-hypergeometric-binomial means and variances, then required a shared radius; one setting fits within max_error (worst residual 9.88e-06). p95 is the smallest k/20 with CDF >= .95; discordance uses counts <=3 and >=11 under the multivariate hypergeometric partition with conditionally independent rebounds. Limit: p95 and pair statistics are not checked by calibration rows."
+  },
+  "pol_x17": {
+   "values": {
+    "alpha": 0.52,
+    "capacity": 0.25,
+    "delay": 1,
+    "dilution": 0.6580802360918938,
+    "first": 2,
+    "m_queue": 2.057670943518861,
+    "m_resolved": 0.1994522501588109,
+    "p_queue": 1.688866170566506,
+    "p_resolved": 0.27888108317452237,
+    "peak": 8.357202117943498,
+    "reporter": 7.453290529671396,
+    "threshold": 1.8,
+    "weighted_service": 0.39855243326980894
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Deterministic tick simulation over the full grid of delay, alpha, capacity, threshold; one setting matches every calibration row within max_error (worst residual 9.81e-06). Limit: no calibration row crosses the stress threshold, so the capacity cut and the first tick rest on the prompt wording, not on data."
+  },
+  "pol_x18": {
+   "values": {
+    "cooldown": 2,
+    "cooling": 0.015025958257898667,
+    "events": 0.3185502584307271,
+    "first": 0.3010397204187338,
+    "first_tick": 13.495914525885238,
+    "gain": 1.1,
+    "lag": 4,
+    "limit": 4,
+    "pending": 1.1699423029264147,
+    "retention": 0.56,
+    "second": 0.017360462437080237
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Exact Markov chain over (pending, cooldown left, switch count) for each grid setting; one setting matches all rows within max_error (worst residual 9.67e-06). Cooling is the probability cooldown ticks remain after the last tick; first_tick is conditional on at least one switch. Limit: cooling and first_tick are not checked by calibration rows."
+  },
+  "telo_x19": {
+   "values": {
+    "ceiling": 137,
+    "low_share": 0.3125,
+    "mean": 118.78226902173913,
+    "rate": 27,
+    "removed": 989.03125,
+    "shift": 27,
+    "short_q05": 62,
+    "trim": 3,
+    "variance": 418.5215470254534
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Integer simulation of the reset tree; the probes leave one (shift, rate, ceiling, trim) and it also reproduces every panel row within 0.002 (worst residual 1.86e-03). Query statistics are exact from the 2^depth terminal cells. Limit: valid only for this synthetic rule set."
+  },
+  "telo_x20": {
+   "values": {
+    "LRL_early": 0.08622378992749387,
+    "LRL_mean": 99.70548370239743,
+    "LRL_memory": 5.848300019596326,
+    "LRL_shortest": 83.10444836370779,
+    "RLR_early": 0.04389574759945141,
+    "RLR_mean": 101.20842314978138,
+    "RLR_memory": 5.396727415245952,
+    "RLR_shortest": 85.54752106603982,
+    "bonus": 1,
+    "charge": 6,
+    "keep_L": 4,
+    "keep_R": 3,
+    "kernel": 1
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Exact enumeration of start homolog and prefix choices; one (keep_L, keep_R, bonus, charge, kernel) matches all panel rows within 0.002 (worst residual 1.70e-03). Query histories enumerate all 12^3 paths and condition on an untagged final child. Limit: I applied charge when the current parent (previous child) carries a tag; panel rows are one generation and cannot test that reading."
+  },
+  "telo_x21": {
+   "values": {
+    "cap": 17,
+    "chromatid": 19320,
+    "fragile": 416,
+    "gain": 1,
+    "lag_lag": 579232,
+    "lagging": 2,
+    "lead_lead": 740248,
+    "leading": 5,
+    "mixed": 1173520,
+    "offset": 3,
+    "remaining": 512,
+    "retired": 1472,
+    "shutoff": 5,
+    "swap": 1
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Exact integer counting over (polarity, debt pair) classes for every grid setting; one setting reproduces all panel counters within 0.002 (it is exact). Query counters are exact integers. Limit: synthetic rule set only."
+  },
+  "ont_x1": {
+   "values": {
+    "centroid": 7.4883280091331645,
+    "diffusion": 0.32,
+    "has_relay": 0,
+    "inhibitor": 1.6571422937644966,
+    "left_exposure": 1.3038545228934033,
+    "loss": 0.52,
+    "middle_exposure": 0.04689206890749678,
+    "relay": 0.0,
+    "retention": 0.41,
+    "right_exposure": 1.3545816884248674,
+    "total": 1.4913458823020036
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Grid over levels and retention with the detector-memory recursion applied to noiseless raw outputs; one setting fits within max_error (worst residual 1.94e-05). Calibration fits only with exactly 'stop' Euler steps, sources switching after 'switch' steps. has_relay follows the fitted relay level. Limit: centroid, middle exposure and inhibitor are not checked by calibration."
+  },
+  "ont_x2": {
+   "values": {
+    "contact_time": 485,
+    "core": 3.38,
+    "distal": 2.64,
+    "exposure": 29.160010532002755,
+    "gap": 0.0,
+    "last_event": 90,
+    "moment": 0.0,
+    "open_count": 0,
+    "outer": 1.23,
+    "residual": 0.0,
+    "retention": 0.24
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Grid over stiffness levels and retention with detector memory; one setting fits within max_error (worst residual 1.98e-05). The query closure sequence is threshold driven; the smallest distance of any tested gap to the limit is about 1.4e-04, far above float error. Limit: residual and the closure-time outputs are not checked by calibration."
+  },
+  "ont_x3": {
+   "values": {
+    "completed": 0.6785623511625588,
+    "contrast": -4.382595861216572,
+    "gain": 0.69,
+    "m_mark": 0.3480127772732932,
+    "mass": 162.31429995014915,
+    "opposite_mass": 166.69689581136572,
+    "p_mark": 0.5915438765329727,
+    "phase_code": 6,
+    "retention": 0.09,
+    "signal": 0.9233275262255646,
+    "write_m": 0.2,
+    "write_p": 0.49
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Grid over gain, phase_code, write_m, write_p and retention with detector memory; one setting fits within max_error (worst residual 1.84e-05). Query phase is given directly, so phase_code only enters through the fit. Limit: marks, opposite_mass and contrast are not checked by calibration."
+  },
+  "ont_x4": {
+   "values": {
+    "bias": 0.65,
+    "both_high": 0.1956034824548446,
+    "conditional_b": 0.7313366963118364,
+    "covariance": 0.023283708019318117,
+    "discordant": 0.05132079867412014,
+    "escape": 0.26,
+    "mean_a": 0.5210909244600227,
+    "mean_b": 0.560037846280913,
+    "permutation_rank": 71,
+    "retention": 0.09
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Exact enumeration of the 32 founder outcomes for every bias, escape, permutation rank and retention; one setting fits within max_error (worst residual 1.80e-05). The permutation is read as founder i in A -> local index perm[i] in B. Limit: under the inverse reading the fitted rank would be the inverse permutation's rank; threshold outputs are not checked by calibration."
+  },
+  "ont_x5": {
+   "values": {
+    "active_mean": 8.517518325070629,
+    "base": 0.19,
+    "cycling": 6.862010935150933,
+    "delayed": 1.6555073899196966,
+    "extinct": 0.5255604295503751,
+    "resume": 0.82,
+    "retention": 0.41,
+    "singleton": 0.020177965468226994,
+    "terminal": 7.837443947724385,
+    "upper_tail": 0.3364472564944768,
+    "wait": 0.34
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Mean counts from the linear recursion and active-count probabilities from truncated generating functions composed backward over generations; one level setting and retention fit within max_error (worst residual 1.95e-05). Limit: singleton, upper_tail and terminal are not checked by calibration."
+  },
+  "ont_x6": {
+   "values": {
+    "center_free": 0.0035482542652679845,
+    "committed": 2.257952123134738,
+    "delay": 1,
+    "feedback": 0.21,
+    "neighbor_signal": 0.776132856991923,
+    "other": 4.668969819040126,
+    "retention": 0.24,
+    "stride": 1,
+    "uncommitted": 0.07307805782513654,
+    "weighted": 10.17393610993834
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Grid over delay, feedback, stride and retention with detector memory; one setting fits within max_error (worst residual 1.85e-05). Calibration fits only with exactly 'stop' steps and commitment fractions taken from the old signal. Limit: other, center_free and neighbor_signal are not checked by calibration."
+  },
+  "ont_x7": {
+   "values": {
+    "available": 5.762564294566205,
+    "conductance": 0.29,
+    "leak": 0.03,
+    "peak_use": 3.059369027665496,
+    "reserve": 11.179913319242825,
+    "retention": 0.41,
+    "spent": 18.4557581459704,
+    "structural": 132.22722535962632,
+    "supplied": 73.62546111940577,
+    "utilization": 0.67
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Grid over conductance, leak, utilization and retention with detector memory; one setting fits within max_error (worst residual 1.78e-05). Only the lumped conductance enters the input formula, so area, permeability and thickness cannot be separated: any rescaling that keeps area*permeability/thickness fixed gives identical outputs. Limit: available, supplied and peak_use are not checked by calibration."
+  },
+  "ont_x8": {
+   "values": {
+    "conditional_mass": 119.74735882390846,
+    "delivered": 0.8830199014492667,
+    "lag1": 0.45,
+    "lag2": 0.2,
+    "mass_moment": 105.73930098749761,
+    "median_tick": 9,
+    "onset_free": 0.10953064398003919,
+    "pending": 0.007449454570694183,
+    "retention": 0.41,
+    "strength": 0.26,
+    "switch": 10
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Grid over lag1, lag2, strength, switch and retention with detector memory; one setting fits within max_error (worst residual 1.94e-05). Completions falling after stop are counted as pending (right-censored). Limit: onset_free, pending and median_tick are not checked by calibration."
+  },
+  "life_x1": {
+   "values": {
+    "follicle": 0.5480069516819204,
+    "growth_rate": 0.08868010651887698,
+    "loss_rate": 0.04126998102787582,
+    "lower_five": 4.306419207569797,
+    "mean_end": 6.586069861112685,
+    "mosaic": 0.04717129430422118,
+    "nephron": 0.9696907452885046,
+    "short": 5
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "growth_rate from nephron increments and loss_rate from mean_end decrements (no short ends in the original series, mean weight 94.55/92); both agree across all six intervals to about 1e-15 and the mosaic and follicle series match the stated rules. Forecast is 20 simulated years from the reciprocal birth state. Limit: the birth 'imprint' field is not used by any stated rule, and the original lower_five series cannot be checked without the original ends."
+  },
+  "life_x2": {
+   "values": {
+    "bias": -0.02598272145286684,
+    "population_raas": 0.03548018440528655,
+    "population_risk": 0.06933868833819568,
+    "raas": -0.0017456406959632798,
+    "risk": 0.043355966885328834
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Population mass per cell is observed mass divided by selection; weights at power t are that mass times selection^t. This reproduces all six calibration contrasts to about 1e-16. Selection depends on both X and Z, so conditioning on inclusion makes X and Z dependent among the selected: the X arms then differ in Z mix, and since Z also shifts the outcome this collider bias can outweigh the true X effect and flip the sign. Limit: a property of this synthetic four-cell table only."
+  }
+ }
+}

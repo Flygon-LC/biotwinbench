@@ -1,0 +1,49 @@
+{
+  "parameters": {
+    "d": [
+      0.027,
+      0.041
+    ],
+    "a": [
+      0.003,
+      0.009
+    ],
+    "b": [
+      0.068,
+      0.098
+    ],
+    "s": [
+      256,
+      320
+    ],
+    "k": 0.39,
+    "q": 0.018,
+    "sd_total": 0.0014,
+    "sd_nascent": 0.00055,
+    "queries": [
+      480,
+      768
+    ]
+  },
+  "units": "ticks of 1/16 synthetic model hour from fusion, rates per model hour, RNA units and per-cell observations",
+  "conventions": "Zero-based indices except where specified. Sort by the stated time, site, node, path or event keys. Use the fixed grid. Binary64 classical vector RK4, simultaneous stages with weights (1,2,2,1)/6, including cumulative fluxes. Hold the left forcing through stage four, land, apply jumps, then observe. No clipping or renormalization. Reduce by math.fsum in index order. First qualifying sampled tick, including equality, without interpolation. ",
+  "model": [
+    "Whole-conceptus M,N,Z=(1,0,0) at tick 0. Step 1/16 synthetic model hour. M'=-dM, N'=u-kN, Z'=kN-qZ, u=a+b*1[tick>=s]. Enumerate ascending (d,a,b,s) Cartesian tuples, s fastest, index from zero. Minimize the sum of squared residuals divided by the respective channel variances for total=(M+Z)/cells and nascent=N/cells using only nonblank entries. Exact ties go to first tuple. Report index, minimized sum, first tick Z>=M, then whole M,N,Z,total=M+Z and fraction=Z/total at the two query ticks (eight, morula)."
+  ],
+  "queries": "Separate decay of inherited RNA from new transcription in a staged synthetic time course. Each tick spans 1/16 of a synthetic model hour from fusion. This compressed clock is independent of human cleavage timing. Fit an early low-amplitude input and a larger activation wave to incomplete total-RNA and nascent-signal observations. Predict the held-out eight-cell and morula readouts and the first tick when new RNA exceeds inherited RNA.",
+  "keys": [
+    "index",
+    "residual",
+    "cross_tick",
+    "eight_M",
+    "eight_Z",
+    "eight_N",
+    "eight_total",
+    "eight_fraction",
+    "morula_M",
+    "morula_Z",
+    "morula_N",
+    "morula_total",
+    "morula_fraction"
+  ]
+}

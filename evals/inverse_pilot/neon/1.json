@@ -1,0 +1,293 @@
+{
+  "answers": {
+    "life_x1": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Exact algebraic inversion of ages 0-6 in the original arm yielded constant growth_rate=0.11005263 and loss_rate=0.05093902 (cross-step spread < 1e-14; mosaic/follicle consistency err 3.47e-18), then propagated 20 annual simultaneous steps from reciprocal_birth. Synthetic mathematical model property only; no clinical conclusions follow.",
+      "values": {
+        "follicle": 0.5354703340249739,
+        "growth_rate": 0.11005263163338903,
+        "loss_rate": 0.05093902465470467,
+        "lower_five": 3.9323876506438262,
+        "mean_end": 6.189728599784713,
+        "mosaic": 0.055821789803961006,
+        "nephron": 0.9801662621270035,
+        "short": 14
+      }
+    },
+    "life_x2": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Dividing power-1 observed cell masses by selection probabilities recovered the exact unselected population weights (X-Z independence ratio 1.000000000000000; all 6 calibration powers matched with max error 0.00e+00), then reweighted by selection^t at t=0 and query power=2.233694. The registry contrast can reverse sign due to collider stratification bias (Berkson's paradox): conditioning on inclusion that depends on both X and Z induces a spurious negative association between X and Z among selected units, shifting the Z-mix differently for X=1 vs X=0 and offsetting or reversing the positive population effect. Synthetic mathematical model property only; no personal or clinical conclusions follow.",
+      "values": {
+        "bias": -0.022022408628230128,
+        "population_raas": 0.03582684853113194,
+        "population_risk": 0.0726191877554846,
+        "raas": 0.004342725843925921,
+        "risk": 0.050596779127254465
+      }
+    },
+    "ont_x1": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Exact 9-site Euler reaction-diffusion dynamics with first-order detector-memory deconvolution uniquely recovered retention=0.41 and {'diffusion': 0.23, 'loss': 0.45, 'relay': 0.86} across all 6 rows (max residual 1.94e-05 <= 2e-05). Query outputs computed without detector memory or noise; relay presence indicator has_relay=1. Synthetic model property only; no clinical conclusions follow.",
+      "values": {
+        "centroid": 4.331605899617723,
+        "diffusion": 0.23,
+        "has_relay": 1,
+        "inhibitor": 6.937133291958587,
+        "left_exposure": 9.195727913804468,
+        "loss": 0.45,
+        "middle_exposure": 1.521776952938792,
+        "relay": 0.86,
+        "retention": 0.41,
+        "right_exposure": 3.576224943182971,
+        "total": 8.220468495000622
+      }
+    },
+    "ont_x2": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Exact 12-site zipper-closure Euler model with 3-step streak locking and detector-memory deconvolution uniquely recovered retention=0.24 and {'outer': 1.23, 'core': 3.38, 'distal': 2.64} (max residual 1.97e-05 <= 2e-05). Query closure statistics computed without detector memory or noise. Synthetic mathematical model property only; no clinical conclusions follow.",
+      "values": {
+        "contact_time": 310,
+        "core": 3.38,
+        "distal": 2.64,
+        "exposure": 35.250237879602864,
+        "gap": 2.88945606975011,
+        "last_event": 84,
+        "moment": 29.01439859145803,
+        "open_count": 3,
+        "outer": 1.23,
+        "residual": 2.7923866426350026,
+        "retention": 0.24
+      }
+    },
+    "ont_x3": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Exact reciprocal-inheritance mark-update and 16-tick censored-mass survival model with detector-memory inversion uniquely recovered retention=0.09 and {'gain': 0.42, 'phase_code': 0, 'write_m': 0.08, 'write_p': 0.35} (max residual 1.97e-05 <= 2e-05). Query mass, opposite-bit mass, and contrast computed noiselessly. Synthetic model property only; no clinical conclusions follow.",
+      "values": {
+        "completed": 0.6652789261187564,
+        "contrast": -3.606607409362539,
+        "gain": 0.42,
+        "m_mark": 0.24638026624618367,
+        "mass": 154.74255392877282,
+        "opposite_mass": 158.34916133813536,
+        "p_mark": 0.5281556855475662,
+        "phase_code": 0,
+        "retention": 0.09,
+        "signal": 0.6495747463060353,
+        "write_m": 0.08,
+        "write_p": 0.35
+      }
+    },
+    "ont_x4": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Exact independent-Bernoulli moments with detector-memory inversion across all 120 clone permutations uniquely recovered retention=0.09 and {'bias': 0.65, 'escape': 0.16, 'permutation_rank': 3} (max residual 1.45e-05 <= 2e-05). All 32 binary founder states enumerated exactly for query discordance, joint threshold, and conditional expectation. Synthetic model property only; no clinical conclusions follow.",
+      "values": {
+        "bias": 0.65,
+        "both_high": 0.2313862713646455,
+        "conditional_b": 0.7228907372443004,
+        "covariance": 0.04119963148656075,
+        "discordant": 0.0,
+        "escape": 0.16,
+        "mean_a": 0.5075984870447691,
+        "mean_b": 0.49278141764629696,
+        "permutation_rank": 3,
+        "retention": 0.09
+      }
+    },
+    "ont_x5": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Exact two-type branching mean recursion and backward univariate PGF composition modulo s^8 with detector-memory inversion uniquely recovered retention=0.09 and {'base': 0.11, 'resume': 0.66, 'wait': 0.23} (max residual 1.90e-05 <= 2e-05). Query expectations and exact extinction/singleton/upper-tail probabilities computed noiselessly. Synthetic model property only; no clinical conclusions follow.",
+      "values": {
+        "active_mean": 65.6985235519441,
+        "base": 0.11,
+        "cycling": 57.036773041269036,
+        "delayed": 8.661750510675063,
+        "extinct": 0.3319196336588512,
+        "resume": 0.66,
+        "retention": 0.09,
+        "singleton": 0.00455416378935792,
+        "terminal": 24.87968458471457,
+        "upper_tail": 0.6387000070008113,
+        "wait": 0.23
+      }
+    },
+    "ont_x6": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Exact 7-site delayed ring-graph commitment dynamics with detector-memory inversion uniquely recovered retention=0.09 and {'delay': 1, 'feedback': 0.21, 'stride': 2} (max residual 1.67e-05 <= 2e-05). Query commitment totals and site readouts computed noiselessly with mass conservation verified. Synthetic model property only; no clinical conclusions follow.",
+      "values": {
+        "center_free": 0.0031023740439277132,
+        "committed": 2.2865864108437717,
+        "delay": 1,
+        "feedback": 0.21,
+        "neighbor_signal": 0.8199899304530966,
+        "other": 4.637587496978194,
+        "retention": 0.09,
+        "stride": 2,
+        "uncommitted": 0.07582609217803485,
+        "weighted": 10.412347305597322
+      }
+    },
+    "ont_x7": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Exact transfer-compartment simulation with detector-memory inversion uniquely recovered retention=0.09 and {'conductance': 0.29, 'leak': 0.14, 'utilization': 0.45} (max residual 1.92e-05 <= 2e-05). Individual factors (area, permeability, thickness) are structurally unidentifiable/ambiguous because they enter the dynamics solely through the composite conductance = area*permeability/thickness; any rescaling preserving that ratio yields identical trajectories. Synthetic model property only; no clinical conclusions follow.",
+      "values": {
+        "available": 10.829729703820252,
+        "conductance": 0.29,
+        "leak": 0.14,
+        "peak_use": 3.260543972032132,
+        "reserve": 4.863222089902973,
+        "retention": 0.09,
+        "spent": 25.151961493985226,
+        "structural": 132.23428569239405,
+        "supplied": 79.07919898010256,
+        "utilization": 0.45
+      }
+    },
+    "ont_x8": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Exact discrete-time onset-hazard and 1/2/3-tick delay convolution with detector-memory inversion uniquely recovered retention=0.09 and {'lag1': 0.31, 'lag2': 0.2, 'strength': 0.17, 'switch': 10} (max residual 1.95e-05 <= 2e-05). Query right-censored completion distribution, median tick, and conditional mass computed noiselessly. Synthetic model property only; no clinical conclusions follow.",
+      "values": {
+        "conditional_mass": 122.26344297672871,
+        "delivered": 0.7696239659624047,
+        "lag1": 0.31,
+        "lag2": 0.2,
+        "mass_moment": 94.09687587596827,
+        "median_tick": 11,
+        "onset_free": 0.2171745037516493,
+        "pending": 0.013201530285946061,
+        "retention": 0.09,
+        "strength": 0.17,
+        "switch": 10
+      }
+    },
+    "pol_x15": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Exact hypergeometric cleavage-tree expectation model exhaustively searched over the discrete parameter grid (handoff=3, retention=0.64, a=14, b=9); unique match across all 7 calibration rows (max absolute residual 9.09e-05 <= max_error 0.0001). Query and swapped-input expectations computed noiselessly. Applies solely to this synthetic mathematical model; no personal or clinical conclusions follow.",
+      "values": {
+        "a": 14,
+        "a_only": 11.541805273324993,
+        "ab": 11.494879881230553,
+        "b": 9,
+        "handoff": 3,
+        "lag_abc": 1.9769657407688326,
+        "lead_single_a": 10.8354242210477,
+        "multi_b": 6.9789321751088815,
+        "retention": 0.64,
+        "swap_a_only": 32.723133129805774,
+        "swap_ab": 10.648547650616447,
+        "swap_lag_abc": 3.223052650310727,
+        "swap_lead_single_a": 9.896409617950448,
+        "swap_multi_b": 4.471905449617253
+      }
+    },
+    "pol_x16": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Exact hypergeometric-binomial mixture model factored by radius across the full discrete grid uniquely recovered (a=15, b=6, radius=4, wa=0.9, wb=1.3) with max calibration residual 9.78e-06 <= max_error 1e-05. Exact joint hypergeometric partition and binomial rebound distributions give query quantiles, discordance, and conditional probability. Synthetic mathematical model property only; no personal or clinical conclusions follow.",
+      "values": {
+        "a": 15,
+        "a_mean": 0.3128689179325801,
+        "a_p95": 0.6,
+        "a_var": 0.02373485237072892,
+        "b": 6,
+        "b_mean": 0.46973498308616257,
+        "b_p95": 0.85,
+        "b_var": 0.057266305658618316,
+        "conditional": 0.4259805826467248,
+        "discordance": 0.08395264799585025,
+        "radius": 4,
+        "wa": 0.9,
+        "wb": 1.3
+      }
+    },
+    "pol_x17": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Deterministic 10-tick two-lane queueing simulation exhaustively evaluated on the full parameter grid uniquely identified (delay=1, alpha=0.4, capacity=0.21, threshold=1.8) with max calibration residual 8.94e-06 <= max_error 1e-05. Query simulated noiselessly from inferred parameters. Synthetic model property only; no clinical or personal predictions follow.",
+      "values": {
+        "alpha": 0.4,
+        "capacity": 0.21,
+        "delay": 1,
+        "dilution": 0.9302266220575889,
+        "first": 2,
+        "m_queue": 1.7370758952768595,
+        "m_resolved": 0.1750033352909252,
+        "p_queue": 1.3421895972012488,
+        "p_resolved": 0.23659666470907476,
+        "peak": 6.850439920960035,
+        "reporter": 6.981459090692818,
+        "threshold": 1.8,
+        "weighted_service": 0.34159866588362986
+      }
+    },
+    "pol_x18": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Exact time-inhomogeneous Markov chain over pending/cooldown states with switch-count tracking uniquely identified (lag=1, gain=1.3, retention=0.76, limit=2, cooldown=1) with max calibration residual 9.47e-06 <= max_error 1e-05. Query ensemble statistics computed exactly without Monte Carlo error. Synthetic model property only; no clinical conclusions follow.",
+      "values": {
+        "cooldown": 1,
+        "cooling": 0.299111867173301,
+        "events": 5.773746401102413,
+        "first": 0.9999999055047071,
+        "first_tick": 4.012976787368449,
+        "gain": 1.3,
+        "lag": 1,
+        "limit": 2,
+        "pending": 0.5434058999968484,
+        "retention": 0.76,
+        "second": 0.9999892974886646
+      }
+    },
+    "telo_x19": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Exact integer telomere-exchange and trimming tree simulation constrained by low/high probes and all 7 panel rows uniquely recovered (shift=39, rate=26, ceiling=135, trim=3) with max residual 0.0019 <= 0.002. Query statistics computed exactly over all 64 terminal cells. Synthetic model property only; no clinical conclusions follow.",
+      "values": {
+        "ceiling": 135,
+        "low_share": 0.3125,
+        "mean": 118.64232336956522,
+        "rate": 26,
+        "removed": 1036.90625,
+        "shift": 39,
+        "short_q05": 63,
+        "trim": 3,
+        "variance": 369.4722712323886
+      }
+    },
+    "telo_x20": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Exact enumeration of one-generation recombinant pedigrees conditioned on untagged progeny uniquely recovered (keep_L=3, keep_R=2, bonus=3, charge=5, kernel=2) across all 7 panel rows (max residual 0.0019 <= 0.002). Multi-generation LRL and RLR queries enumerated exactly with terminal-only untagged conditioning. Synthetic mathematical model property only; no personal or clinical conclusions follow.",
+      "values": {
+        "LRL_early": 0.05266203703703679,
+        "LRL_mean": 101.11013282627829,
+        "LRL_memory": 5.435767333553776,
+        "LRL_shortest": 84.07663690476161,
+        "RLR_early": 0.006696428571428545,
+        "RLR_mean": 104.71616994598725,
+        "RLR_memory": 5.050388558201051,
+        "RLR_shortest": 89.12524801587314,
+        "bonus": 3,
+        "charge": 5,
+        "keep_L": 3,
+        "keep_R": 2,
+        "kernel": 2
+      }
+    },
+    "telo_x21": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Exact integer multiset branching simulation exhaustively checked across all 1152 discrete parameter settings uniquely recovered (offset=3, gain=1, leading=5, lagging=4, swap=1, cap=22) with max panel residual 0.0018 <= 0.002. Query shutoff and integer fusion-spectrum counters computed exactly. Synthetic model property only; no clinical conclusions follow.",
+      "values": {
+        "cap": 22,
+        "chromatid": 31656,
+        "fragile": 968,
+        "gain": 1,
+        "lag_lag": 1488496,
+        "lagging": 4,
+        "lead_lead": 1583000,
+        "leading": 5,
+        "mixed": 2772272,
+        "offset": 3,
+        "remaining": 1080,
+        "retired": 1528,
+        "shutoff": 5,
+        "swap": 1
+      }
+    }
+  },
+  "packet_id": "c86ca66e46c91d0625e382187b64e5c0977fd306fe49a5a73b77e5977974cc3c"
+}

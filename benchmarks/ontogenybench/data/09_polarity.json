@@ -1,0 +1,26 @@
+{
+  "parameters": {
+    "nodes": 14
+  },
+  "units": "local time, relative weight, dimensionless exposure and polarity",
+  "conventions": "Zero-based indices except where specified. Sort by the stated time, site, node, path or event keys. H(x,k)=x²/(x²+k²). Use the fixed grid. Binary64 classical vector RK4, simultaneous stages with weights (1,2,2,1)/6, including cumulative fluxes. Hold the left forcing through stage four, land, apply jumps, then observe. No clipping or renormalization. Reduce by math.fsum in index order. First qualifying sampled tick, including equality, without interpolation. ",
+  "model": [
+    "Each cell (exposure e, weight w) has y=.1 initially. Edges are undirected once each. y_i'=.9e_i(1-y_i)-(.30+.32 sum_neighbor y_j)y_i. Step 1/32 to local time 6. At 3 and 6 TE=sum w_i H(y_i,.45), ICM=sum w_i(1-H(y_i,.45)), fraction=TE/(TE+ICM). Compare base and rewired. Delta is base minus rewired terminal fraction."
+  ],
+  "queries": "On a compacted cell contact graph, integrate a polarity-sensitive nuclear YAP proxy for each cell. Compute volume-weighted expected trophectoderm (TE) and inner cell mass (ICM) allocation. Repeat with a rewired graph preserving degrees and exposure marginals.",
+  "keys": [
+    "base_3_TE",
+    "base_3_ICM",
+    "base_3_fraction",
+    "base_6_TE",
+    "base_6_ICM",
+    "base_6_fraction",
+    "rewired_3_TE",
+    "rewired_3_ICM",
+    "rewired_3_fraction",
+    "rewired_6_TE",
+    "rewired_6_ICM",
+    "rewired_6_fraction",
+    "delta"
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "umbrella_name": "BioTwinBench",
-  "version": "0.12.2",
+  "version": "0.12.3",
   "versioning_scheme": "Bradshaw Versioning 1.0 (zero-based year, origin 2026, calendar month 1-12, America/Phoenix)",
   "as_of": "2026-12-21",
   "description": "Machine-readable 7-layer whole-human computational biology benchmark registry. Wrapped external suites are referenced, not rebuilt. Open Aging Bench (github.com/Flygon-LC/open-aging-bench) is the real-data track: its tasks score methods on measured data they never saw, at layers L1-L3.",
@@ -1604,6 +1604,75 @@
         "cell-loss-fibers"
       ],
       "anti_duplication_notes": "BioTwinBench's real-data track. Scored in the Open Aging Bench repository, where a method is one file run in a sandbox and scored on measured data it never saw. Referenced here, not re-hosted, so simulator-scored suites at this layer can be checked against real measurements."
+    },
+    {
+      "id": "ontogenybench",
+      "name": "OntogenyBench",
+      "layer": "L5_cross_organ_coupling",
+      "status": "implemented_v0.5",
+      "domain": "human_prenatal_development",
+      "organ_system": null,
+      "interface_inputs": [
+        "phased_marker_blocks",
+        "reciprocal_exchanges",
+        "germline_marks",
+        "egg_stores",
+        "fusion_signal",
+        "parental_complements",
+        "cleavage_history",
+        "transcription_history",
+        "contacts",
+        "fields",
+        "lineage_pools",
+        "physical_boundaries",
+        "flow_splits",
+        "nutrient_supply",
+        "maternal_signals"
+      ],
+      "interface_outputs": [
+        "maternal_haplotype",
+        "paternal_haplotype",
+        "icr_5mc_fraction",
+        "zygotic_rna_fraction",
+        "imprinted_output",
+        "x_active_mosaic",
+        "activation_tick",
+        "atp_fraction",
+        "clone_weights",
+        "te_fraction",
+        "epiblast_mass",
+        "layer_masses",
+        "villous_area_index",
+        "open_sites",
+        "segment_count",
+        "heart_field_mass",
+        "airway_tips",
+        "transfer_L_d",
+        "umbilical_flow",
+        "growth_g_eq",
+        "birth_cdf",
+        "median_birth_day_pf"
+      ],
+      "simulation_engines": [
+        "biotwinbench.simulators.development_engine",
+        "deterministic_python_checkers"
+      ],
+      "data_sources": [
+        "versioned synthetic development fixtures",
+        "WHO fetal growth charts, Table 11"
+      ],
+      "primary_metrics": [
+        "numeric_tolerance",
+        "exact_match",
+        "claim_scope_accuracy",
+        "overclaim_rate"
+      ],
+      "upstream_dependencies": [],
+      "downstream_targets": [
+        "conservation_audit",
+        "epistemic_scope_audit"
+      ],
+      "anti_duplication_notes": "Prenatal phase, cell fate, fetal flows and modeled birth distributions. Excludes adult aging, mutation and repair prediction, telomere reset, adult organ kinetics and individual pregnancy decisions."
     }
   ]
 }

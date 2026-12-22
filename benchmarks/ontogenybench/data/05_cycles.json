@@ -1,0 +1,63 @@
+{
+  "parameters": {
+    "base": [
+      38,
+      42,
+      49,
+      51,
+      57
+    ],
+    "fixed": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "shift": [
+      1,
+      1,
+      3,
+      4,
+      5
+    ],
+    "arrest": [
+      0,
+      0,
+      5.5,
+      9.5,
+      13.5
+    ],
+    "threshold": 2.7
+  },
+  "units": "quarter-hour ticks, cells and fractional volume",
+  "conventions": "Zero-based indices except where specified. Sort by the stated time, site, node, path or event keys. Use exact fractions for rational updates and convert only the readouts to binary64. ",
+  "model": [
+    "Quarter-hour ticks from first cleavage. Start paths 0,1 at depth one, tick zero, volume 1/2 each. For depth g=1..5 use array index g-1. In each arm lifetime=base+shared+arm_scale*jitter, where arm_scale comes from fixed or shift. shared is the sibling delay, jitter an independent integer from -3 through 3. Process maturities by (tick,path). Independent integer draw 0..99 below arrest makes a persistent arrested leaf. Otherwise record a split and append 0 and 1 with fractions f and 1-f. Stop before processing depth six, counted as cycling. For sisters both dividing at depth g take RMS of differences of absolute division ticks. Return g=2 and 5 and first g with RMS at or above threshold. Include both leaf counts, split count, leaf volumes by status, total leaves by founder, and absolute clone count difference divided by total leaves."
+  ],
+  "queries": "Reconstruct an age-dependent branching process from first cleavage through six generations under two schedules of sister synchrony. Use the same path-indexed innovations in both runs. Report unarrested and arrested leaves, early and late sister-time dispersion, clone imbalance and the first generation that exceeds the dispersion threshold.",
+  "keys": [
+    "fixed_cycling",
+    "fixed_arrested",
+    "fixed_splits",
+    "fixed_clone0",
+    "fixed_clone1",
+    "fixed_cycling_volume",
+    "fixed_arrested_volume",
+    "fixed_imbalance",
+    "fixed_rms2",
+    "fixed_rms5",
+    "fixed_cross_gen",
+    "shift_cycling",
+    "shift_arrested",
+    "shift_splits",
+    "shift_clone0",
+    "shift_clone1",
+    "shift_cycling_volume",
+    "shift_arrested_volume",
+    "shift_imbalance",
+    "shift_rms2",
+    "shift_rms5",
+    "shift_cross_gen"
+  ]
+}

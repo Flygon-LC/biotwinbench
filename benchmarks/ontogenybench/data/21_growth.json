@@ -1,0 +1,33 @@
+{
+  "parameters": {},
+  "units": "PF days, L/day, g-equivalent and g-equivalent/L",
+  "conventions": "Zero-based indices except where specified. Sort by the stated time, site, node, path or event keys. Use the fixed grid. Binary64 classical vector RK4, simultaneous stages with weights (1,2,2,1)/6, including cumulative fluxes. Hold the left forcing through stage four, land, apply jumps, then observe. No clipping or renormalization. Reduce by math.fsum in index order. First qualifying sampled tick, including equality, without interpolation. ",
+  "model": [
+    "PF days 84..280, X,L,F,W,A=(4,84,6,0,0) at day 84. Each day d hold r=(d-84)/196, G,Qm,Qf (L/day), delta (g-equivalent/L) through eight 1/8 day steps. J=delta/(1/G+1/Qm+1/Qf), u=1.25X, v=.08+.30r², c=.18u. Derivatives in order J-u,(1-v)(u-c),v(u-c),c,J. M=L+F. Report states and M at 140,210,266. Gain is largest M[d]-M[d-7] for d=91..280, earliest end_day wins. For the winning seven-day window return start_mass=M[end_day-7] and end_mass=M[end_day]."
+  ],
+  "queries": "Couple placental conductance and perfusion to fetal nutrient allocation over a daily schedule. Track the available pool, structural tissue, reserve, expenditure and cumulative input. Report growth at three checkpoints, the largest seven-day gain and its earliest ending day.",
+  "keys": [
+    "d140_X",
+    "d140_L",
+    "d140_F",
+    "d140_W",
+    "d140_A",
+    "d140_M",
+    "d210_X",
+    "d210_L",
+    "d210_F",
+    "d210_W",
+    "d210_A",
+    "d210_M",
+    "d266_X",
+    "d266_L",
+    "d266_F",
+    "d266_W",
+    "d266_A",
+    "d266_M",
+    "gain",
+    "end_day",
+    "start_mass",
+    "end_mass"
+  ]
+}

@@ -1,0 +1,778 @@
+{
+  "version": "0.5.0",
+  "generated": "2026-12-21",
+  "generator": "fixtures.py and build.py",
+  "source": "Versioned synthetic development fixtures except for 22_who_efw.tsv",
+  "license": "Apache-2.0 except WHO extract",
+  "ordering": "SHA-256(version, task, file, case, purpose, natural index). Assign opaque IDs after sorting. WHO weeks retain published order.",
+  "files": {
+    "01_routes.json": {
+      "sha256": "18c2c82f4c4828adb53d34aa1b4593e6da81ed08826a341e9442a567d8b107f7",
+      "columns": [
+        "parameters",
+        "units",
+        "conventions",
+        "model",
+        "queries",
+        "keys"
+      ],
+      "rows": 1,
+      "units": "binary ancestry, marker index, copies"
+    },
+    "01_markers.tsv": {
+      "sha256": "431651562088f715cf7fae5f9c8cd9712d75f80f243e07ec2383ee2d80808d11",
+      "columns": [
+        "parent",
+        "slot",
+        "ancestry"
+      ],
+      "rows": 8,
+      "units": "binary ancestry, marker index, copies"
+    },
+    "01_exchanges.tsv": {
+      "sha256": "66a52c87c39517af9c8f2e9e8d1479d85f43f440cdfb207cb4525f88722b6035",
+      "columns": [
+        "parent",
+        "seq",
+        "cut",
+        "i",
+        "j"
+      ],
+      "rows": 8,
+      "units": "binary ancestry, marker index, copies"
+    },
+    "02_germline.tsv": {
+      "sha256": "800cad62f33e38cccbcbc43bf01b930a6ee8dd147887d39eece04122ac009a12",
+      "columns": [
+        "track",
+        "initial",
+        "loss",
+        "write",
+        "loss_epochs",
+        "write_epochs"
+      ],
+      "rows": 4,
+      "units": "fractions per germline epoch"
+    },
+    "03_stores.json": {
+      "sha256": "306e861f9b49d2e53d776942709ea25e70369d8fe2a12d9b5762406ba6b6a04d",
+      "columns": [
+        "parameters",
+        "units",
+        "conventions",
+        "model",
+        "queries",
+        "keys"
+      ],
+      "rows": 1,
+      "units": "hours from fusion, normalized calcium, ATP and exposure"
+    },
+    "03_drive.tsv": {
+      "sha256": "05aa8450cd3fcdc283f3d7049e6323ebda489d075570351fdea8fb74bca1872b",
+      "columns": [
+        "start_tick",
+        "end_tick",
+        "u"
+      ],
+      "rows": 9,
+      "units": "hours from fusion, normalized calcium, ATP and exposure"
+    },
+    "04_spindle.json": {
+      "sha256": "7f346231cc53e40b5b8d830231dfab7f47014dd93736286ba5369207609710f5",
+      "columns": [
+        "parameters",
+        "units",
+        "conventions",
+        "model",
+        "queries",
+        "keys"
+      ],
+      "rows": 1,
+      "units": "hourly fusion ticks, model lengths, relative signals and chromatid counts"
+    },
+    "04_tracks.tsv": {
+      "sha256": "926da019c8fc297162efeaa98fac2477afde32ed6c45165f0444aabafa061d67",
+      "columns": [
+        "tick",
+        "mx",
+        "my",
+        "mz",
+        "px",
+        "py",
+        "pz",
+        "mr",
+        "pr",
+        "me",
+        "pe",
+        "ms",
+        "ps"
+      ],
+      "rows": 20,
+      "units": "hourly fusion ticks, model lengths, relative signals and chromatid counts"
+    },
+    "05_cycles.json": {
+      "sha256": "0deb6484bac4714746fdb174b0f5d5bcc99fc368f2d7efaab391c37fecb1b900",
+      "columns": [
+        "parameters",
+        "units",
+        "conventions",
+        "model",
+        "queries",
+        "keys"
+      ],
+      "rows": 1,
+      "units": "quarter-hour ticks, cells and fractional volume"
+    },
+    "05_innovations.tsv": {
+      "sha256": "8239933d79b2e3076f2a148b613cc5d52d06ac9a4c9224d8b9edb9a6fb1d91f4",
+      "columns": [
+        "path",
+        "shared",
+        "jitter",
+        "draw",
+        "f"
+      ],
+      "rows": 62,
+      "units": "quarter-hour ticks, cells and fractional volume"
+    },
+    "06_candidates.json": {
+      "sha256": "a4aa5965df0c16e5ca2b0495de26d69f4becaeea7f1dd7f6581072a033c0b0c5",
+      "columns": [
+        "parameters",
+        "units",
+        "conventions",
+        "model",
+        "queries",
+        "keys"
+      ],
+      "rows": 1,
+      "units": "ticks of 1/16 synthetic model hour from fusion, rates per model hour, RNA units and per-cell observations"
+    },
+    "06_rna.tsv": {
+      "sha256": "3337fdee5af5f1c5ff449aaa67863951c3881fd0554ec06ecef56443f73a560f",
+      "columns": [
+        "tick",
+        "cells",
+        "total",
+        "nascent"
+      ],
+      "rows": 11,
+      "units": "ticks of 1/16 synthetic model hour from fusion, rates per model hour, RNA units and per-cell observations"
+    },
+    "07_marks.tsv": {
+      "sha256": "7be1b546d318071186b035b0255c5d1130b0ebbcf6fb43c1729049c9c3e33faf",
+      "columns": [
+        "track",
+        "initial",
+        "maintenance",
+        "oxidation"
+      ],
+      "rows": 4,
+      "units": "fractions and cumulative oxidation per replication"
+    },
+    "08_boundary.json": {
+      "sha256": "1dd54f734d4d3942a3a2f75ce3f8b51ee5e5b1a2824011dc7c6eafd530e44e95",
+      "columns": [
+        "parameters",
+        "units",
+        "conventions",
+        "model",
+        "queries",
+        "keys"
+      ],
+      "rows": 1,
+      "units": "fractional marks and relative expression"
+    },
+    "08_pairs.tsv": {
+      "sha256": "d9d6f604b527f53504b51f0ec9adc02305016558afa5f904779940da2d59a296",
+      "columns": [
+        "pair",
+        "m_bit",
+        "p_bit",
+        "m_mark",
+        "p_mark"
+      ],
+      "rows": 2,
+      "units": "fractional marks and relative expression"
+    },
+    "09_polarity.json": {
+      "sha256": "f240597a1be6bb605d63a65b6e55602d405e0c8d43fef057867f0c0c07754740",
+      "columns": [
+        "parameters",
+        "units",
+        "conventions",
+        "model",
+        "queries",
+        "keys"
+      ],
+      "rows": 1,
+      "units": "local time, relative weight, dimensionless exposure and polarity"
+    },
+    "09_cells.tsv": {
+      "sha256": "e18c6db389c6737ae774c449f6c61450a8f1ba6b012c05a59248014f63b55a4e",
+      "columns": [
+        "node",
+        "exposure",
+        "weight"
+      ],
+      "rows": 14,
+      "units": "local time, relative weight, dimensionless exposure and polarity"
+    },
+    "09_edges.tsv": {
+      "sha256": "e041f053d23ccb8ba647ee3a60861489719b2c34d6923e4ef3a195a9c1b4c206",
+      "columns": [
+        "arm",
+        "i",
+        "j"
+      ],
+      "rows": 28,
+      "units": "local time, relative weight, dimensionless exposure and polarity"
+    },
+    "10_competition.json": {
+      "sha256": "197e32f00f60f0ac7a7fc1ab13aa6c1d10469aaca184e9ea318af17e86ae6b23",
+      "columns": [
+        "parameters",
+        "units",
+        "conventions",
+        "model",
+        "queries",
+        "keys"
+      ],
+      "rows": 1,
+      "units": "local time, normalized cell pools and signals"
+    },
+    "10_history.tsv": {
+      "sha256": "200d87058e3b61e3d352a1309e3fcdaaeb4a6081bbf9bdbb6451d01e31c387c5",
+      "columns": [
+        "start",
+        "end",
+        "early",
+        "late"
+      ],
+      "rows": 6,
+      "units": "local time, normalized cell pools and signals"
+    },
+    "11_escape.json": {
+      "sha256": "d011b49dfeec43e65f81a474871d3f6b039bb1876895a35b613c22a7ffbfcaf2",
+      "columns": [
+        "parameters",
+        "units",
+        "conventions",
+        "model",
+        "queries",
+        "keys"
+      ],
+      "rows": 1,
+      "units": "descendant counts and probabilities"
+    },
+    "11_clones.tsv": {
+      "sha256": "5c2be42dde09cd5213c55e89e2f6b57eff8b89b3f72bbe47c929fa9d482206b3",
+      "columns": [
+        "founder",
+        "a",
+        "b",
+        "p"
+      ],
+      "rows": 9,
+      "units": "descendant counts and probabilities"
+    },
+    "12_villi.json": {
+      "sha256": "18d581963eccc87866f1919273bd9f687999baef66d54e29fdccb2d2565838eb",
+      "columns": [
+        "parameters",
+        "units",
+        "conventions",
+        "model",
+        "queries",
+        "keys"
+      ],
+      "rows": 1,
+      "units": "local time, nuclear equivalents and area index"
+    },
+    "13_strip.json": {
+      "sha256": "139955266f0373836ad93d9f082b06a09fd3983281d400235d2fcb08f4c6193b",
+      "columns": [
+        "parameters",
+        "units",
+        "conventions",
+        "model",
+        "queries",
+        "keys"
+      ],
+      "rows": 1,
+      "units": "unit-width sites, local time, concentration and time integrals"
+    },
+    "13_source.tsv": {
+      "sha256": "aee9f1d0b0e795de7ce2cbecced7a76b418d4f44d1ee1f62e80e59dfc1fd3167",
+      "columns": [
+        "site",
+        "rate"
+      ],
+      "rows": 2,
+      "units": "unit-width sites, local time, concentration and time integrals"
+    },
+    "14_axis.json": {
+      "sha256": "b782fead554476eb162d1808fee50d12cd38d7ba7d520da51db9a8c4dd8349af",
+      "columns": [
+        "parameters",
+        "units",
+        "conventions",
+        "model",
+        "queries",
+        "keys"
+      ],
+      "rows": 1,
+      "units": "unit-width sites, local time, mass units and mass times site"
+    },
+    "14_migration.tsv": {
+      "sha256": "c57003bbe77f546ccd35c63f6553e4b99085f9e0a321f401f42c9280794c232f",
+      "columns": [
+        "window",
+        "i",
+        "j",
+        "weight"
+      ],
+      "rows": 256,
+      "units": "unit-width sites, local time, mass units and mass times site"
+    },
+    "15_closure.json": {
+      "sha256": "7d7ae3e6ed245b82343644966f5f7303215d3f9c2be9f9db2dfe79b1bf380194",
+      "columns": [
+        "parameters",
+        "units",
+        "conventions",
+        "model",
+        "queries",
+        "keys"
+      ],
+      "rows": 1,
+      "units": "local ticks, unit widths and normalized gaps"
+    },
+    "15_folds.tsv": {
+      "sha256": "80aef08cfa8b0d83adcd7e7b2887993c0162a8cfca7d1db73dbee7243c570751",
+      "columns": [
+        "site",
+        "gap",
+        "stiffness",
+        "preferred",
+        "bend"
+      ],
+      "rows": 48,
+      "units": "local ticks, unit widths and normalized gaps"
+    },
+    "16_clock.json": {
+      "sha256": "8a75e1f06759e79789d3ea21019f84ff941b2acddb49b5d00e9183d541f061c7",
+      "columns": [
+        "parameters",
+        "units",
+        "conventions",
+        "model",
+        "queries",
+        "keys"
+      ],
+      "rows": 1,
+      "units": "hours, radians, sites and coherence"
+    },
+    "16_front.tsv": {
+      "sha256": "21451b2b38a2218e71a957af24d20311bb9dfa52239cf22fedc2714613f46f97",
+      "columns": [
+        "site",
+        "slow",
+        "fast"
+      ],
+      "rows": 24,
+      "units": "hours, radians, sites and coherence"
+    },
+    "17_heart.json": {
+      "sha256": "e9bcf6301734074db0bab8c638fe6ed9bb4ccfef323edecea3edf49a386ab1cd",
+      "columns": [
+        "parameters",
+        "units",
+        "conventions",
+        "model",
+        "queries",
+        "keys"
+      ],
+      "rows": 1,
+      "units": "local time, relative field mass and rates per time"
+    },
+    "17_recruitment.tsv": {
+      "sha256": "c9c92169850fcad9fa33bf6790e1560923ed38c246c82b83e399b247668fd81b",
+      "columns": [
+        "start",
+        "end",
+        "rf",
+        "rs",
+        "kf",
+        "ka",
+        "kv"
+      ],
+      "rows": 5,
+      "units": "local time, relative field mass and rates per time"
+    },
+    "18_tree.json": {
+      "sha256": "713a9fcfb67a5343c7d007ff845280837578a3b131d1bb9dfc0e4e31c23d0a46",
+      "columns": [
+        "parameters",
+        "units",
+        "conventions",
+        "model",
+        "queries",
+        "keys"
+      ],
+      "rows": 1,
+      "units": "generations, probabilities, expected tip counts and squared counts"
+    },
+    "18_offspring.tsv": {
+      "sha256": "fa9f0c25007981c7bf6b78ef1b3c29af4953a94ad0cc99b494d0e7b70736c45a",
+      "columns": [
+        "arm",
+        "generation",
+        "p",
+        "q",
+        "r"
+      ],
+      "rows": 16,
+      "units": "generations, probabilities, expected tip counts and squared counts"
+    },
+    "19_query.json": {
+      "sha256": "87735a3e721338f8e56cad27c80fb550c2039b44696c7af6d27708f93e7fc24b",
+      "columns": [
+        "parameters",
+        "units",
+        "conventions",
+        "model",
+        "queries",
+        "keys"
+      ],
+      "rows": 1,
+      "units": "days, L, g-equivalent/L, L/day and g-equivalent"
+    },
+    "19_pools.tsv": {
+      "sha256": "ee8b8414a65d778c47ea9e576c26e7c345d5e2da9850ad01d5c9093b24e4609d",
+      "columns": [
+        "day",
+        "maternal",
+        "fetal"
+      ],
+      "rows": 5,
+      "units": "days, L, g-equivalent/L, L/day and g-equivalent"
+    },
+    "20_shunts.tsv": {
+      "sha256": "a27d708bc47d37e2bd37ae1ecde9c7353164909efd6e986fef7a067bb83ea993",
+      "columns": [
+        "day",
+        "Q",
+        "f",
+        "d",
+        "a",
+        "u",
+        "v",
+        "c",
+        "e_h",
+        "e_b",
+        "e_l"
+      ],
+      "rows": 2,
+      "units": "PF days, L/min, mL/L and mL/min"
+    },
+    "21_growth.json": {
+      "sha256": "03c8a33dcd77d3670445c7d8ba50927c5ebbe8e9d9117e6f136cadbbb9005ca0",
+      "columns": [
+        "parameters",
+        "units",
+        "conventions",
+        "model",
+        "queries",
+        "keys"
+      ],
+      "rows": 1,
+      "units": "PF days, L/day, g-equivalent and g-equivalent/L"
+    },
+    "21_supply.tsv": {
+      "sha256": "ff96044f2c95dc865fbf2bf6d68843dc9e29d1654f3e71ad963aec558d3e37ed",
+      "columns": [
+        "day",
+        "G",
+        "Qm",
+        "Qf",
+        "delta"
+      ],
+      "rows": 196,
+      "units": "PF days, L/day, g-equivalent and g-equivalent/L"
+    },
+    "22_who_efw.tsv": {
+      "sha256": "a668dc635183cdb11dd87ff7c660332e1c739d6e1cac3378d14df6cfe94b2c25",
+      "columns": [
+        "week_ga",
+        "p10_g",
+        "p50_g",
+        "p90_g"
+      ],
+      "rows": 27,
+      "units": "completed GA weeks and grams",
+      "attribution": "© 2017 Kiserud et al. The World Health Organization Fetal Growth Charts. PLOS Medicine 14(1), e1002220. Table 11, estimated fetal weight regardless of fetal sex.",
+      "url": "https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1002220",
+      "table": "https://doi.org/10.1371/journal.pmed.1002220.t011",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "extraction": "Weeks 14–40 GA, combined sexes. Selected GA, P10, P50, P90 from the JATS table pmed.1002220.t011 by percentile header. Independently extracted columns 1, 4, 6, 8 from printable PDF page 21. Removed thousands separators. All 27 rows agreed exactly. No smoothing or fitting.",
+      "xml_sha256": "b8a014f216dd892c952bcf15052a348bbf0a7640061a39781b75d4c622d85917",
+      "pdf_sha256": "d003841edf4eb2d777c4ca14fb7d4a397129c57e16f751899cbcb76cceb45e23",
+      "corrections": "10.1371/journal.pmed.1002284 (Fig 1 and Tables 12–13), 1002301 (image republication), 1003526 (captions of Tables 12–13). No Table 11 changes."
+    },
+    "23_readiness.json": {
+      "sha256": "9b2541d0569066f6e206b3137cfd9fbb555b3d15764824a6004196ff24721ee5",
+      "columns": [
+        "parameters",
+        "units",
+        "conventions",
+        "model",
+        "queries",
+        "keys"
+      ],
+      "rows": 1,
+      "units": "PF days, g-equivalent and probabilities"
+    },
+    "23_drive.tsv": {
+      "sha256": "3737ae9ac8ab33ac81865d6342d612bbeeeea0a42b81a24b2184ba22a4c2f7ef",
+      "columns": [
+        "day",
+        "mass"
+      ],
+      "rows": 56,
+      "units": "PF days, g-equivalent and probabilities"
+    },
+    "24_case.json": {
+      "sha256": "692e760e7d54babb11ba454127bf26833d80570010b09efef0d613e732daf696",
+      "columns": [
+        "parameters",
+        "units",
+        "conventions",
+        "model",
+        "queries",
+        "keys"
+      ],
+      "rows": 1,
+      "units": "marker bits, fractional marks, local time, relative weights, nuclear equivalents, PF days, g-equivalent and probabilities"
+    },
+    "24_events.tsv": {
+      "sha256": "43d633fcc3084ad587bcef71cefd946f51973625385c97690655306911b10ed7",
+      "columns": [
+        "parent",
+        "seq",
+        "cut",
+        "i",
+        "j"
+      ],
+      "rows": 6,
+      "units": "marker bits, fractional marks, local time, relative weights, nuclear equivalents, PF days, g-equivalent and probabilities"
+    },
+    "24_graph.tsv": {
+      "sha256": "2f6e99b114a3d5a9bbe818da1c6950261c9d10f3bbc0c72b2811d92757a1794f",
+      "columns": [
+        "i",
+        "j"
+      ],
+      "rows": 18,
+      "units": "marker bits, fractional marks, local time, relative weights, nuclear equivalents, PF days, g-equivalent and probabilities"
+    }
+  },
+  "diagnostics": {
+    "ont_01": {
+      "margins": {}
+    },
+    "ont_02": {
+      "margins": {}
+    },
+    "ont_03": {
+      "margins": {
+        "activation": 0.0012664368501246193
+      },
+      "max_step_halving_drift": 1.958170114946256e-08
+    },
+    "ont_04": {
+      "margins": {
+        "gap": 0.008187253962820051,
+        "mbreakdown": 0.02799999999999997,
+        "mreplicated": 0.039999999999999925,
+        "pbreakdown": 0.012999999999999956,
+        "preplicated": 0.01100000000000001
+      }
+    },
+    "ont_05": {
+      "margins": {
+        "arrest": 0.5,
+        "fixed_rms": 0.15049024320360793,
+        "shift_rms": 0.7000000000000002
+      }
+    },
+    "ont_06": {
+      "margins": {
+        "fit_gap": 1506.4353909930512,
+        "cross": 0.0016383403542874486
+      },
+      "max_step_halving_drift": 3.7295027333072994e-07
+    },
+    "ont_07": {
+      "margins": {}
+    },
+    "ont_08": {
+      "margins": {}
+    },
+    "ont_09": {
+      "margins": {},
+      "max_step_halving_drift": 9.739753004112117e-09
+    },
+    "ont_10": {
+      "margins": {},
+      "max_step_halving_drift": 1.486877732048697e-09
+    },
+    "ont_11": {
+      "margins": {
+        "X_majority": 0.013513513513513487,
+        "Y_majority": 0.011111111111111072,
+        "X_skew": 0.006756756756756799
+      }
+    },
+    "ont_12": {
+      "margins": {},
+      "max_step_halving_drift": 2.587636771522739e-10
+    },
+    "ont_13": {
+      "margins": {
+        "relay": 0.19533215606062598,
+        "passive": 0.19052350218031439
+      },
+      "max_step_halving_drift": 1.5272249811459915e-06
+    },
+    "ont_14": {
+      "margins": {},
+      "max_step_halving_drift": 9.15998867867529e-08
+    },
+    "ont_15": {
+      "margins": {
+        "central": 0.0015482210152496512,
+        "central_observe_ticks": 4,
+        "shifted": 0.0015482203614316514,
+        "shifted_observe_ticks": 3
+      },
+      "max_step_halving_drift": 0,
+      "shortcut_misses": {
+        "mean_stiffness": {
+          "central": 8,
+          "shifted": 3
+        },
+        "constant_1.4": {
+          "central": 8,
+          "shifted": 9
+        },
+        "file_order": {
+          "central": 8,
+          "shifted": 4
+        }
+      }
+    },
+    "ont_16": {
+      "margins": {
+        "slow": 0.010063039054871048,
+        "fast": 0.0029157729049344994
+      },
+      "max_step_halving_drift": 1.7763568394002505e-14
+    },
+    "ont_17": {
+      "margins": {},
+      "max_step_halving_drift": 5.201172825763933e-12
+    },
+    "ont_18": {
+      "margins": {}
+    },
+    "ont_19": {
+      "margins": {}
+    },
+    "ont_20": {
+      "margins": {}
+    },
+    "ont_21": {
+      "margins": {
+        "gain_gap": 1.3761996226689917
+      },
+      "max_step_halving_drift": 6.307511437597668e-07
+    },
+    "ont_22": {
+      "margins": {}
+    },
+    "ont_23": {
+      "margins": {
+        "onset": 0.006892742977450794,
+        "birth": 0.003980751243245706
+      },
+      "max_step_halving_drift": 5.1289750224725594e-11
+    },
+    "ont_24": {
+      "margins": {
+        "ab": 0.008498447249169372,
+        "ba": 0.0076742685801938215
+      },
+      "max_step_halving_drift": 4.392484242998762e-07
+    }
+  },
+  "calibration": {
+    "ont_05": {
+      "trials": 50,
+      "rejected_missing_crossing": [
+        32
+      ],
+      "oracle_passes": 50,
+      "shortcut_passes": 0,
+      "oracle_rate": 1.0,
+      "shortcut_rate": 0.0,
+      "shortcut": "doubling without arrest"
+    },
+    "ont_06": {
+      "trials": 50,
+      "rejected_missing_crossing": [],
+      "oracle_passes": 50,
+      "shortcut_passes": 0,
+      "oracle_rate": 1.0,
+      "shortcut_rate": 0.0,
+      "shortcut": "one wave, omitting the late input"
+    },
+    "ont_11": {
+      "trials": 50,
+      "rejected_missing_crossing": [],
+      "oracle_passes": 50,
+      "shortcut_passes": 0,
+      "oracle_rate": 1.0,
+      "shortcut_rate": 0.0,
+      "shortcut": "independent choices across tissues"
+    },
+    "ont_18": {
+      "trials": 50,
+      "rejected_missing_crossing": [],
+      "oracle_passes": 50,
+      "shortcut_passes": 0,
+      "oracle_rate": 1.0,
+      "shortcut_rate": 0.0,
+      "shortcut": "average offspring law"
+    },
+    "ont_23": {
+      "trials": 50,
+      "rejected_missing_crossing": [],
+      "oracle_passes": 50,
+      "shortcut_passes": 0,
+      "oracle_rate": 1.0,
+      "shortcut_rate": 0.0,
+      "shortcut": "onset as birth"
+    },
+    "ont_24": {
+      "trials": 50,
+      "rejected_missing_crossing": [],
+      "oracle_passes": 50,
+      "shortcut_passes": 0,
+      "oracle_rate": 1.0,
+      "shortcut_rate": 0.0,
+      "shortcut": "phase-blind reciprocal pooling"
+    }
+  }
+}

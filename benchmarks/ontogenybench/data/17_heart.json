@@ -1,0 +1,36 @@
+{
+  "parameters": {
+    "F": 5.8,
+    "S": 8.7,
+    "K": 31.2
+  },
+  "units": "local time, relative field mass and rates per time",
+  "conventions": "Zero-based indices except where specified. Sort by the stated time, site, node, path or event keys. Use the fixed grid. Binary64 classical vector RK4, simultaneous stages with weights (1,2,2,1)/6, including cumulative fluxes. Hold the left forcing through stage four, land, apply jumps, then observe. No clipping or renormalization. Reduce by math.fsum in index order. First qualifying sampled tick, including equality, without interpolation. ",
+  "model": [
+    "Start F,S as supplied, T,A,V,BF,BS at zero. On [start,end) use bF=rf F/(1+(F+S)/K), bS=rs S/(1+(F+S)/K), j=kf F, a=ka S, v=kv S. Derivatives in order F,S,T,A,V,BF,BS are bF-j,bS-a-v,j,a,v,bF,bS. Step 1/64 to local time 12. Report all seven states at 5 and 12 plus second=A+V, total=T+second and fraction=second/total. Late is total at 12 minus total at 5."
+  ],
+  "queries": "Follow first and second cardiac field contributions during tube formation and elongation. Resolve recruitment delays at the arterial and venous poles, then recover the origin of tissue incorporated before and after a schedule change. Report both field budgets and the contribution ratio.",
+  "keys": [
+    "t5_F",
+    "t5_S",
+    "t5_T",
+    "t5_A",
+    "t5_V",
+    "t5_BF",
+    "t5_BS",
+    "t5_second",
+    "t5_total",
+    "t5_fraction",
+    "t12_F",
+    "t12_S",
+    "t12_T",
+    "t12_A",
+    "t12_V",
+    "t12_BF",
+    "t12_BS",
+    "t12_second",
+    "t12_total",
+    "t12_fraction",
+    "late"
+  ]
+}

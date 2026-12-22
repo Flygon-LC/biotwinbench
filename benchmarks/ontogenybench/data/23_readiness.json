@@ -1,0 +1,28 @@
+{
+  "parameters": {
+    "lag": [
+      0.21,
+      0.48,
+      0.31
+    ]
+  },
+  "units": "PF days, g-equivalent and probabilities",
+  "conventions": "Zero-based indices except where specified. Sort by the stated time, site, node, path or event keys. H(x,k)=x²/(x²+k²). Use the fixed grid. Binary64 classical vector RK4, simultaneous stages with weights (1,2,2,1)/6, including cumulative fluxes. Hold the left forcing through stage four, land, apply jumps, then observe. No clipping or renormalization. Reduce by math.fsum in index order. First qualifying sampled tick, including equality, without interpolation. ",
+  "model": [
+    "At PF day 224 start a,b,c,h=(.08,.07,.04,0) and onset_free=1 (onset-free probability). Each day d through 279 hold r=(d-224)/56 and M=mass[d] for eight 1/8 day steps. a'=.10r+.04H(M,2700)-.13a, b'=.3H(a,.62)(1-b)-.09b, c'=(.22H(b,.55)+.07H(c,.4))(1-c)-.16c, h'=.003+.25H(c,.54)H(a,.65). Land at t=d+1, O[t]=onset_free*(1-exp(-h)), onset_free=onset_free*exp(-h), reset only h. B[t]=sum O[t-l]*lag[l-1] for l=1,2,3, missing O zero. Return unconditional onset and birth CDFs at 252,266,280, first PF days each reaches .5, birth probability for 252<t<=266, final onset_free and in_labor=sum O[t]*P(lag>280-t). No forced delivery."
+  ],
+  "queries": "Turn coupled placental, uterine readiness and contractile signals into a distribution of labor onset. Apply the stipulated onset-to-birth delays and report onset-free, in-labor and delivered probabilities at the horizon. Give both median days and the probability of delivery within the specified window.",
+  "keys": [
+    "onset_free",
+    "in_labor",
+    "median_onset",
+    "median_birth",
+    "window",
+    "onset252",
+    "birth252",
+    "onset266",
+    "birth266",
+    "onset280",
+    "birth280"
+  ]
+}

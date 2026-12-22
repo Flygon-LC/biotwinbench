@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "biotwinbench"
-version = "0.12.2"
+version = "0.12.3"
 description = "Multi-scale whole-human computational biology & aging benchmark suite (TeloBench, PolFidelityBench, CouplingBench, and 7-layer BioTwinBench array)."
 readme = "README.md"
 license = {text = "Apache-2.0"}
@@ -33,3 +33,6 @@ biotwinbench = "biotwinbench.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["biotwinbench*"]
+
+[tool.setuptools.package-data]
+"biotwinbench.challenge.data" = ["biophysics.json.gz", "ATTRIBUTION.txt", "childhood_stature*.csv"]

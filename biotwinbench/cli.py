@@ -12,7 +12,11 @@ from .adapters.inspect_adapter import export_inspect_suite
 from .adapters.kaggle_adapter import export_kaggle_benchmark_script
 from .adapters.multiformat_adapter import export_bio_formats, export_huggingface_dataset
 from .auditor import audit_all_suites
-from .blind_eval import aggregate_leaderboard, export_blind_packets, render_leaderboard_markdown
+from .blind_eval import (
+    aggregate_leaderboard,
+    export_blind_packets,
+    render_leaderboard_markdown,
+)
 from .grader import grade_submission
 from .loader import discover_suites, load_json, load_registry, load_suite
 from .runner import check_suite_examples
@@ -180,8 +184,63 @@ def cmd_export_inspect(args: argparse.Namespace) -> int:
     return 0
 
 
+def _seed(args):
+    if args.seed_file is not None:
+        seed = Path(args.seed_file).read_text(encoding="utf-8").strip()
+        from .challenge.rounds import validate_private_seed
+
+        validate_private_seed(seed)
+        return seed
+    return args.seed
+
+
+def _seed_options(parser, required=True):
+    group = parser.add_mutually_exclusive_group(required=required)
+    group.add_argument("--seed", help="Seed for a procedural challenge packet (public testing)")
+    group.add_argument("--seed-file", help="Read a private seed from an operator-only file")
+
+
+def cmd_grade_challenge(args):
+    from .challenge.rounds import load_object, score_round
+
+    seed, submission = _seed(args), load_object(Path(args.submission))
+    if args.suites == ["biophysics"]:
+        from .challenge.bio_panel import _summarize_draw, build_biophysics_round
+
+        suite, packet, _ = build_biophysics_round(seed)
+        if submission.get("packet_id") != packet["packet_id"]:
+            raise ValueError("Submission belongs to a different packet or is missing packet_id")
+        report = _summarize_draw(suite, submission) | {"packet_id": packet["packet_id"]}
+    else:
+        report = score_round(seed, submission, args.suites)
+    print(json.dumps(report, indent=2))
+    return 0
+
+
+def cmd_experiment(args):
+    from .challenge.active import serve
+
+    return serve(args.family, _seed(args), sys.stdin, sys.stdout)
+
+
 def cmd_export_blind(args: argparse.Namespace) -> int:
-    out = Path(args.output)
+    seed = _seed(args)
+    if seed is not None:
+        from .challenge.rounds import export_round
+
+        if not args.output:
+            raise ValueError("Choose a new challenge output directory with -o")
+        if args.suites == ["biophysics"]:
+            from .challenge.bio_panel import build_biophysics_round
+            from .challenge.rounds import write_packet
+
+            _, packet, _ = build_biophysics_round(seed)
+            digest, size = write_packet(packet, Path(args.output))
+        else:
+            digest, size = export_round(seed, Path(args.output), args.suites)
+        print(f"Exported {size} challenge tasks with packet ID {digest}")
+        return 0
+    out = Path(args.output or "exports/blind_packets")
     manifest = export_blind_packets(out, suite_ids=args.suites or None)
     print(f"Exported {manifest['total_tasks']} blind tasks across {len(manifest['suites'])} suite(s) to {out}")
     return 0
@@ -212,7 +271,66 @@ def cmd_leaderboard(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_life_course(args):
+    from .simulators import virtual_human
+
+    kwargs = {
+        "seed": args.seed,
+        "protocol": args.protocol,
+        "supply_scale": args.supply_scale,
+        "catchup": args.catchup,
+        "loss": args.loss,
+    }
+    if args.cohort is not None:
+        result = virtual_human.cohort(size=args.cohort, **kwargs)
+    else:
+        result = virtual_human.simulate(**kwargs)
+        if not args.full:
+            del result["arms"], result["activation"]
+    print(json.dumps(result, indent=2, allow_nan=False))
+    return 0
+
+
+def cmd_inquiry(args):
+    from .challenge.inquiry import serve
+    from .challenge.inquiry_audit import TRACKS, reference
+
+    factory, solve = TRACKS[args.track]
+    seed = _seed(args)
+    if args.reference:
+        lab = factory(seed)
+        grade = lab.step(reference(lab, solve))
+        print(json.dumps(grade, indent=2, allow_nan=False))
+        return int(not grade["passed"])
+    return serve(seed, sys.stdin, sys.stdout, factory=factory)
+
+
 def cmd_audit(args: argparse.Namespace) -> int:
+    if getattr(args, "life_course", False):
+        from .simulators.virtual_human import validate, validate_panel
+
+        report = validate()
+        report["paired_sensitivity"] = validate_panel()
+        print(json.dumps(report, indent=2, allow_nan=False))
+        return 0
+    if getattr(args, "inquiry", False):
+        from .challenge.inquiry_audit import audit_inquiry
+
+        report = audit_inquiry()
+        print(json.dumps(report, indent=2, allow_nan=False))
+        return int(bool(report["failures"]))
+    if args.challenge:
+        from .auditor import audit_challenge
+
+        report = audit_challenge()
+        print(json.dumps(report, indent=2))
+        return int(bool(report["failures"]))
+    if getattr(args, "biophysics", False):
+        from .challenge.bio_panel import audit_biophysics
+
+        report = audit_biophysics()
+        print(json.dumps(report, indent=2))
+        return int(bool(report["failures"]))
     rep = audit_all_suites()
     if args.json:
         print(json.dumps(rep, indent=2))
@@ -229,7 +347,27 @@ def cmd_audit(args: argparse.Namespace) -> int:
 
 
 def cmd_simulate(args: argparse.Namespace) -> int:
-    if args.engine == "telomere":
+    if args.engine == "lifecourse":
+        from .simulators.human_body_engine import list_builtin_protocols
+        from .simulators.lifecourse import simulate
+
+        out = ({"protocols": list_builtin_protocols()} if args.list_protocols
+               else simulate(args.seed, args.protocol or "wildtype_human_aging"))
+        print(json.dumps(out, indent=2))
+        return 0
+    if args.protocol is None:
+        args.protocol = {
+            "development": "inheritance_to_birth",
+            "human_body": "wildtype_human_aging",
+        }.get(args.engine, "wildtype_aging")
+    if args.engine == "development":
+        from .simulators import development_engine as eng
+
+        if args.list_protocols:
+            print(json.dumps({"engine": "development", "protocols": eng.list_builtin_protocols()}, indent=2))
+            return 0
+        out = eng.run_development_experiment(eng.get_builtin_protocol(args.protocol), seed=args.seed)
+    elif args.engine == "telomere":
         from .simulators import telomere_engine as eng
 
         if args.list_protocols:
@@ -303,7 +441,9 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     from .discovery.cli import configure
+
     configure(sub)
+
     sub.add_parser("list", help="List available benchmark suites").set_defaults(func=cmd_list)
     sub.add_parser("validate", help="Validate registry and all suite schemas + data files").set_defaults(func=cmd_validate)
 
@@ -354,8 +494,9 @@ def main(argv: list[str] | None = None) -> int:
     p_ins.set_defaults(func=cmd_export_inspect)
 
     p_blind = sub.add_parser("export-blind", help="Export gold-stripped blind task packets for frontier model evaluation")
-    p_blind.add_argument("-o", "--output", default="exports/blind_packets", help="Output directory")
+    p_blind.add_argument("-o", "--output", help="Output directory (required for challenges)")
     p_blind.add_argument("--suites", nargs="*", help="Optional subset of suite IDs")
+    _seed_options(p_blind, required=False)
     p_blind.set_defaults(func=cmd_export_blind)
 
     p_hf = sub.add_parser("export-hf", help="Export Hugging Face Datasets JSONL + Dataset Card + lm-evaluation-harness YAML")
@@ -367,6 +508,17 @@ def main(argv: list[str] | None = None) -> int:
     p_bio.add_argument("-o", "--output", default="exports/bio_formats", help="Output directory")
     p_bio.set_defaults(func=cmd_export_bio)
 
+    p_challenge = sub.add_parser("grade-challenge", help="Regenerate private gold and grade a seed-bound submission")
+    p_challenge.add_argument("submission")
+    p_challenge.add_argument("--suites", nargs="+")
+    _seed_options(p_challenge)
+    p_challenge.set_defaults(func=cmd_grade_challenge)
+
+    p_active = sub.add_parser("experiment", help="Operator-only budgeted experiment over JSON lines")
+    p_active.add_argument("family", choices=["pol_x8", "telo_x8", "ont_x"])
+    _seed_options(p_active)
+    p_active.set_defaults(func=cmd_experiment)
+
     p_lb = sub.add_parser("leaderboard", help="Grade blind model runs and build leaderboard JSON/Markdown")
     p_lb.add_argument("--runs-dir", default="evals/runs", help="Directory containing per-model run subdirectories")
     p_lb.add_argument("--json-out", default="evals/leaderboard.json", help="Output JSON leaderboard path")
@@ -375,17 +527,42 @@ def main(argv: list[str] | None = None) -> int:
 
     p_aud = sub.add_parser("audit", help="Run automated difficulty, leakage, and trivial-heuristic resistance audit")
     p_aud.add_argument("--json", action="store_true", help="Emit JSON audit report")
+    audit_mode = p_aud.add_mutually_exclusive_group()
+    audit_mode.add_argument("--challenge", action="store_true", help="Run all procedural controls on 50 seeds")
+    audit_mode.add_argument("--biophysics", action="store_true", help="Run the 50-seed biophysics-3 calibration audit")
+    audit_mode.add_argument("--life-course", action="store_true", help="Compare paired trajectories to population tables")
+    audit_mode.add_argument("--inquiry", action="store_true", help="Test both inquiry tracks with 50 episode seeds")
     p_aud.set_defaults(func=cmd_audit)
 
-    p_sim = sub.add_parser("simulate", help="Run full-lifecycle telomere, polymerase, DDR, proteostasis, organelle/niche/ECM, coupled, or 10-organ human-body protocols")
-    p_sim.add_argument("--engine", choices=["telomere", "polymerase", "ddr", "proteostasis", "organelle_niche_ecm", "coupled", "human_body"], required=True, help="Biophysical simulation engine")
+    p_inq = sub.add_parser("inquiry", help="Discover a synthetic response rule over a budgeted JSON-lines session")
+    _seed_options(p_inq)
+    p_inq.add_argument("--track", choices=["inquiry-1", "inquiry-2"], default="inquiry-2")
+    p_inq.add_argument("--reference", action="store_true", help="Run the public-input reference and print its grade")
+    p_inq.set_defaults(func=cmd_inquiry)
+
+    p_life = sub.add_parser("life-course", help="Synthetic paired trajectories from activation through aging")
+    p_life.add_argument("--seed", type=int, default=42)
+    p_life.add_argument("--protocol", default="wildtype_human_aging", help="Built-in adult protocol")
+    p_life.add_argument("--supply-scale", type=float, default=1.0)
+    p_life.add_argument("--catchup", type=float, default=0.08)
+    p_life.add_argument("--loss", type=float, default=0.045)
+    view = p_life.add_mutually_exclusive_group()
+    view.add_argument("--full", action="store_true", help="Include daily and annual records")
+    view.add_argument("--cohort", type=int, metavar="N", help="Summarize N paired draws, 1 to 256")
+    p_life.set_defaults(func=cmd_life_course)
+
+    p_sim = sub.add_parser("simulate", help="Run full-lifecycle telomere, polymerase, DDR, proteostasis, organelle/niche/ECM, coupled, development, lifecourse, or 10-organ human-body protocols")
+    p_sim.add_argument("--engine", choices=["telomere", "polymerase", "ddr", "proteostasis", "organelle_niche_ecm", "coupled", "human_body", "development", "lifecourse"], required=True, help="Biophysical simulation engine")
     p_sim.add_argument("--list-protocols", action="store_true", help="List built-in classic & novel-theory protocols")
-    p_sim.add_argument("--protocol", default="wildtype_aging", help="Protocol name to run")
+    p_sim.add_argument("--protocol", help="Protocol name to run")
     p_sim.add_argument("--seed", type=int, default=42, help="Deterministic RNG seed")
     p_sim.set_defaults(func=cmd_simulate)
 
     args = parser.parse_args(argv)
-    return int(args.func(args))
+    try:
+        return int(args.func(args))
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
 
 
 if __name__ == "__main__":

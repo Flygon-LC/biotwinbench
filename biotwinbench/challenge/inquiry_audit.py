@@ -1,0 +1,68 @@
+"""Deterministic recovery and negative controls for both inquiry protocols."""
+
+from copy import deepcopy
+
+from . import inquiry, inquiry2, inquiry2_reference, inquiry_reference
+
+TRACKS = {
+    inquiry.TRACK: (inquiry.Inquiry, inquiry_reference.solve),
+    inquiry2.TRACK: (inquiry2.Inquiry2, inquiry2_reference.solve),
+}
+
+
+def reference(lab, solve):
+    return solve(lab.packet(), lambda rows: lab.step({"run": rows}))
+
+
+def _probes(lab, action):
+    # Change one thing at a time. Even perfect parameters cannot replace evidence.
+    v2 = isinstance(lab, inquiry2.Inquiry2)
+    model = action["model"]
+    if v2:
+        other = next(inquiry2._rivals(model))
+        yield "wrong_forecast", lab, {**action, "forecast": [100, 100, 100]}
+        yield "no_order_test", lab, {**action, "tests": [action["tests"][0]] * 3}
+        early = deepcopy(lab)
+        early.runs = early.runs[:6]
+        yield "unbracketed", early, action
+        cut = model["cut"] + (1 if model["cut"] < inquiry2.LIMIT else -1)
+        yield "adjacent_cut", lab, {**action, "model": {**model, "cut": cut}}
+    else:
+        other = {**model, "lag": model["lag"] % 3 + 1}
+        yield "duplicate_witness", lab, {**action, "witness": [0, 0]}
+    yield (
+        "constant_zero",
+        lab,
+        {**action, "model": {**model, "branches": [[0] * inquiry.WIDTH] * 2}},
+    )
+    # This alternative explains every passive trace exactly.
+    yield "passive_equivalent", lab, {**action, "model": other}
+
+
+def audit_inquiry():
+    report = {"episodes_per_track": 50, "tracks": {}, "failures": []}
+    for track, (factory, solve) in TRACKS.items():
+        counts = {
+            "reference_passes": 0,
+            "negative_control_passes": {},
+            "negative_control_attempts": {},
+        }
+        report["tracks"][track] = counts
+        for i in range(report["episodes_per_track"]):
+            lab = factory(f"calibration-{i}")
+            action = reference(lab, solve)
+            for name, state, candidate in _probes(lab, action):
+                result = deepcopy(state).step(candidate)
+                attempts = counts["negative_control_attempts"]
+                attempts[name] = attempts.get(name, 0) + 1
+                passes = counts["negative_control_passes"]
+                passes[name] = passes.get(name, 0) + int(result["passed"])
+                if result["passed"] or (
+                    name == "passive_equivalent" and result["checks"]["generalization"]
+                ):
+                    report["failures"].append([track, i, name])
+            if lab.step(action)["passed"]:
+                counts["reference_passes"] += 1
+            else:
+                report["failures"].append([track, i, "reference"])
+    return report

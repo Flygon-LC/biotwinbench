@@ -1,0 +1,39 @@
+{
+  "parameters": {
+    "orientation": "ab is as supplied"
+  },
+  "units": "fractional marks and relative expression",
+  "conventions": "Zero-based indices except where specified. Sort by the stated time, site, node, path or event keys. H(x,k)=x²/(x²+k²). ",
+  "model": [
+    "For each pair, ab uses supplied maternal and paternal bits, ba swaps bits only. Per parental mark m and bit b use z=.05+.95H(m,.5), c=.7+.6b, I=c*z and R=c*(1-z). Report each parental I and R, I_total=I_m+I_p and paternal_share=I_p/I_total. Delta_I is ab total minus ba total."
+  ],
+  "queries": "Compute allele-resolved expression for an IGF2/H19-inspired boundary with parental methylation and a linked cis effect. Exchange the two sequence alleles while leaving the imprint on its parental chromosome. Report each allele's output, total expression, paternal share and signed reciprocal contrast.",
+  "keys": [
+    "21fc907a5f_ab_I_m",
+    "21fc907a5f_ab_I_p",
+    "21fc907a5f_ab_R_m",
+    "21fc907a5f_ab_R_p",
+    "21fc907a5f_ab_I_total",
+    "21fc907a5f_ab_paternal_share",
+    "21fc907a5f_ba_I_m",
+    "21fc907a5f_ba_I_p",
+    "21fc907a5f_ba_R_m",
+    "21fc907a5f_ba_R_p",
+    "21fc907a5f_ba_I_total",
+    "21fc907a5f_ba_paternal_share",
+    "21fc907a5f_delta_I",
+    "27f2867183_ab_I_m",
+    "27f2867183_ab_I_p",
+    "27f2867183_ab_R_m",
+    "27f2867183_ab_R_p",
+    "27f2867183_ab_I_total",
+    "27f2867183_ab_paternal_share",
+    "27f2867183_ba_I_m",
+    "27f2867183_ba_I_p",
+    "27f2867183_ba_R_m",
+    "27f2867183_ba_R_p",
+    "27f2867183_ba_I_total",
+    "27f2867183_ba_paternal_share",
+    "27f2867183_delta_I"
+  ]
+}

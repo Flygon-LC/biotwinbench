@@ -1,0 +1,61 @@
+{
+ "packet_id": "f9bd8d260048075496407812d1f98f6ad724ce758e2c3b569ff664f3f06d4918",
+ "answers": {
+  "pol_p1": {
+   "values": {
+    "y0": 0.3462123279,
+    "y1": -0.4929211757,
+    "y2": 0.414730421,
+    "y3": -0.0679178779,
+    "y4": 0.5709497391,
+    "y5": 0.2029903945,
+    "y6": -0.4397436218,
+    "y7": -0.4799518259
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Model identified from the 196 calibration rows: response = g(sum over ticks of window weight times four three-channel pathway terms), with g = z/sqrt(1+z^2) chosen among several saturating detectors because only it makes the inverse-transformed responses exactly linear. Each pathway is a pure three-way interaction table (8 free parameters after subtracting main effects and pairwise margins, basis x and 3x^2-2 per channel) over three distinct channels at offsets within three wrapped ticks; pathways were found by greedy group selection over all channel triples, offsets and window anchors, then refit by least squares (32 parameters, rank 32). Selected pathways: (copy demand@t+1, pause@t+0, release@t+2), window weight at t+0; (copy demand@t+1, editing@t+2, bypass@t+0), window weight at t+0; (pause@t+1, editing@t+0, release@t+2), window weight at t+0; (pause@t+0, editing@t+0, release@t+1), window weight at t+0. Calibration fit max abs error 9.3e-11; a fit on the first 140 rows predicted the remaining 56 with max abs error 1.2e-10. Limits: the inferred law is assumed to hold unchanged for the queries; the detector family, pathway order (exactly three channels) and count (four) are inferred from the exact fit, not given, so a small additional term that happens to vanish on the calibration rows cannot be excluded. Values are synthetic model properties (signed population contrasts), not individual or clinical predictions."
+  },
+  "telo_p1": {
+   "values": {
+    "y0": -0.0877902571,
+    "y1": -0.2717764222,
+    "y2": 0.1208051322,
+    "y3": 0.4782116079,
+    "y4": -0.6066111141,
+    "y5": 0.1694045884,
+    "y6": 0.2174097758,
+    "y7": 0.3401893694
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Model identified from the 196 calibration rows: response = g(sum over ticks of window weight times four three-channel pathway terms), with g = z/(1+|z|) chosen among several saturating detectors because only it makes the inverse-transformed responses exactly linear. Each pathway is a pure three-way interaction table (8 free parameters after subtracting main effects and pairwise margins, basis x and 3x^2-2 per channel) over three distinct channels at offsets within three wrapped ticks; pathways were found by greedy group selection over all channel triples, offsets and window anchors, then refit by least squares (32 parameters, rank 32). Selected pathways: (extension@t+0, access@t+1, trimming@t+2), window weight at t+2; (loss@t+1, extension@t+0, access@t+2), window weight at t+2; (access@t+1, trimming@t+0, protection@t+2), window weight at t+2; (loss@t+1, extension@t+1, trimming@t+0), window weight at t+1. Calibration fit max abs error 9.0e-11; a fit on the first 140 rows predicted the remaining 56 with max abs error 1.0e-10. Limits: the inferred law is assumed to hold unchanged for the queries; the detector family, pathway order (exactly three channels) and count (four) are inferred from the exact fit, not given, so a small additional term that happens to vanish on the calibration rows cannot be excluded. Values are synthetic model properties (signed population contrasts), not individual or clinical predictions."
+  },
+  "ont_p1": {
+   "values": {
+    "y0": -0.804081469,
+    "y1": 0.2187104288,
+    "y2": -0.9904370416,
+    "y3": 0.7576384038,
+    "y4": -0.9590856278,
+    "y5": -0.2271823988,
+    "y6": -0.5760918249,
+    "y7": -0.9395963964
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Model identified from the 196 calibration rows: response = g(sum over ticks of window weight times four three-channel pathway terms), with g = tanh chosen among several saturating detectors because only it makes the inverse-transformed responses exactly linear. Each pathway is a pure three-way interaction table (8 free parameters after subtracting main effects and pairwise margins, basis x and 3x^2-2 per channel) over three distinct channels at offsets within three wrapped ticks; pathways were found by greedy group selection over all channel triples, offsets and window anchors, then refit by least squares (32 parameters, rank 32). Selected pathways: (inhibition@t+2, growth@t+0, contact@t+0), window weight at t+2; (inhibition@t+2, growth@t+0, contact@t+1), window weight at t+2; (relay@t+1, inhibition@t+2, commitment@t+0), window weight at t+2; (inhibition@t+2, contact@t+2, commitment@t+0), window weight at t+2. Calibration fit max abs error 1.4e-10; a fit on the first 140 rows predicted the remaining 56 with max abs error 1.1e-10. Limits: the inferred law is assumed to hold unchanged for the queries; the detector family, pathway order (exactly three channels) and count (four) are inferred from the exact fit, not given, so a small additional term that happens to vanish on the calibration rows cannot be excluded. Values are synthetic model properties (signed population contrasts), not individual or clinical predictions."
+  },
+  "link_p1": {
+   "values": {
+    "y0": -0.8595997719,
+    "y1": -0.4535458603,
+    "y2": 0.4649625382,
+    "y3": -0.7560658884,
+    "y4": -0.7623519255,
+    "y5": -0.8831984982,
+    "y6": -0.878088738,
+    "y7": -0.5508968039
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Model identified from the 196 calibration rows: response = g(sum over ticks of window weight times four three-channel pathway terms), with g = tanh chosen among several saturating detectors because only it makes the inverse-transformed responses exactly linear. Each pathway is a pure three-way interaction table (8 free parameters after subtracting main effects and pairwise margins, basis x and 3x^2-2 per channel) over three distinct channels at offsets within three wrapped ticks; pathways were found by greedy group selection over all channel triples, offsets and window anchors, then refit by least squares (32 parameters, rank 32). Selected pathways: (turnover@t+0, repair@t+1, clearance@t+2), window weight at t+2; (stress@t+1, clearance@t+2, reserve@t+0), window weight at t+2; (stress@t+1, clearance@t+0, reserve@t+0), window weight at t+1; (turnover@t+1, repair@t+0, clearance@t+0), window weight at t+1. Calibration fit max abs error 9.9e-11; a fit on the first 140 rows predicted the remaining 56 with max abs error 1.1e-10. Limits: the inferred law is assumed to hold unchanged for the queries; the detector family, pathway order (exactly three channels) and count (four) are inferred from the exact fit, not given, so a small additional term that happens to vanish on the calibration rows cannot be excluded. Values are synthetic model properties (signed population contrasts), not individual or clinical predictions."
+  }
+ }
+}

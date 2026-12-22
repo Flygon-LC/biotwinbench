@@ -1,0 +1,53 @@
+{
+  "packet_id": "b11ffdd779350e84160da2dd69aa906b7edd52ef95d063a35a74ce8efc7198bc",
+  "answers": {
+    "pol_m1": {
+      "values": {
+        "event_0": 0.3323667878025387,
+        "event_1": 0.3077751543730204,
+        "logZ_0": 24.387643165609006,
+        "logZ_1": 26.851168741778736
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Unmixed per-detector affine maps via row/column nullspaces of centered calibration readings (eliminating all offsets and local mixing to a single global 2x2 matrix), projected onto 1^perp via Helmert basis, identified all 2 pure populations by weighted consistency of K = (F_a-F_b)^-1 (F_aa-F_ab-F_ba+F_bb) (F_a-F_b)^-1 followed by joint Gauss-Newton polish (max 25-word calibration residual 2.89e-13, reversal probabilities p=[0.168793, 0.205896] in (0,1/2), ordered by tr(A)=[0.546316, 3.114976]). Computed exact logZ and event probabilities via exact context-free DP over balanced stack excursions (depth-capped vs unrestricted) using similarity-invariant matrix traces. All 6 short-n logZ_0 checks matched to max abs diff 4.42e-10 (9-decimal table rounding floor 5e-10), and independent reference-column reconstruction agreed within 3.06e-12 across all keys (tolerance 1e-5). Limits: transfer matrices are identified only up to similarity (sufficient for trace weights), results rely on calibration noise below 1e-12 and apply strictly to this synthetic mathematical model with no clinical or personal predictions.",
+      "refused": false
+    },
+    "telo_m1": {
+      "values": {
+        "event_0": 0.9743935951237688,
+        "event_1": 0.7645374500884123,
+        "event_2": 0.8568123308526102,
+        "logZ_0": 64.5148935982077,
+        "logZ_1": 67.28455006521084,
+        "logZ_2": 65.50080600039506
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Unmixed per-detector affine maps via row/column nullspaces of centered calibration readings (eliminating all offsets and local mixing to a single global 3x3 matrix), projected onto 1^perp via Helmert basis, identified all 3 pure populations by weighted consistency of K = (F_a-F_b)^-1 (F_aa-F_ab-F_ba+F_bb) (F_a-F_b)^-1 followed by joint Gauss-Newton polish (max 25-word calibration residual 7.51e-13, reversal probabilities p=[0.277958, 0.389275, 0.236184] in (0,1/2), ordered by tr(A)=[0.457608, 1.591100, 2.526362]). Computed exact logZ and event probabilities via exact Kronecker transfer-operator DP (L kron R^T) over cyclic non-adjacent-DD pair sequences tracking EE counts. All 6 short-n logZ_0 checks matched to max abs diff 4.85e-10 (9-decimal table rounding floor 5e-10), and independent reference-column reconstruction agreed within 5.07e-11 across all keys (tolerance 1e-5). Limits: transfer matrices are identified only up to similarity (sufficient for trace weights), results rely on calibration noise below 1e-12 and apply strictly to this synthetic mathematical model with no clinical or personal predictions.",
+      "refused": false
+    },
+    "ont_m1": {
+      "values": {
+        "event_0": 0.871419733375702,
+        "event_1": 0.851630926926302,
+        "logZ_0": 31.852782984302397,
+        "logZ_1": 33.849790208465464
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Unmixed per-detector affine maps via row/column nullspaces of centered calibration readings (eliminating all offsets and local mixing to a single global 2x2 matrix), projected onto 1^perp via Helmert basis, identified all 2 pure populations by weighted consistency of K = (F_a-F_b)^-1 (F_aa-F_ab-F_ba+F_bb) (F_a-F_b)^-1 followed by joint Gauss-Newton polish (max 25-word calibration residual 1.08e-13, reversal probabilities p=[0.316209, 0.278907] in (0,1/2), ordered by tr(A)=[0.462610, 2.536411]). Computed exact logZ and event probabilities via exact bottom-up tree DP over rooted ordered full binary trees with size-comparison internal labels and height cap. All 6 short-n logZ_0 checks matched to max abs diff 4.81e-10 (9-decimal table rounding floor 5e-10), and independent reference-column reconstruction agreed within 8.67e-13 across all keys (tolerance 1e-5). Limits: transfer matrices are identified only up to similarity (sufficient for trace weights), results rely on calibration noise below 1e-12 and apply strictly to this synthetic mathematical model with no clinical or personal predictions.",
+      "refused": false
+    },
+    "link_m1": {
+      "values": {
+        "event_0": 0.8786062323999675,
+        "event_1": 0.8831428279699131,
+        "event_2": 0.883198576379576,
+        "logZ_0": 155.54741925968,
+        "logZ_1": 164.93766551949147,
+        "logZ_2": 167.97291356244395
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Unmixed per-detector affine maps via row/column nullspaces of centered calibration readings (eliminating all offsets and local mixing to a single global 3x3 matrix), projected onto 1^perp via Helmert basis, identified all 3 pure populations by weighted consistency of K = (F_a-F_b)^-1 (F_aa-F_ab-F_ba+F_bb) (F_a-F_b)^-1 followed by joint Gauss-Newton polish (max 25-word calibration residual 1.30e-12, reversal probabilities p=[0.119952, 0.321206, 0.283647] in (0,1/2), ordered by tr(A)=[0.493884, 1.718596, 3.274108]). Computed exact logZ and event probabilities via exact 3d x 3d block-matrix trace powers for properly 3-colored cycles combined via log-space labelled derangement EGF recurrence. All 6 short-n logZ_0 checks matched to max abs diff 4.36e-10 (9-decimal table rounding floor 5e-10), and independent reference-column reconstruction agreed within 1.88e-11 across all keys (tolerance 1e-5). Limits: transfer matrices are identified only up to similarity (sufficient for trace weights), results rely on calibration noise below 1e-12 and apply strictly to this synthetic mathematical model with no clinical or personal predictions.",
+      "refused": false
+    }
+  }
+}

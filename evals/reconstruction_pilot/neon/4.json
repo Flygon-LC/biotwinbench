@@ -1,0 +1,67 @@
+{
+  "answers": {
+    "link_b1": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Because the 14x33 censored pair distribution matrix has full rank 14, its 14-dimensional row space equals the span of the 14 rank-1 type pair distributions restricted to the 33 surviving edges. Intersected the 10D rank-1 simplex variety with the 19D nullspace under unit retention normalization (excluding zero-retention triplets) via multi-start Levenberg-Marquardt with residual deflation to uniquely recover all 14 type laws (recon error 1.25e-16, cond(Q)=24.8), inverted for post-censoring weights, divided by each type's computed retention rate R_t to recover exact pre-censoring batch mixtures, and evaluated exact binomial tail mixtures (verified across all 24 small_panels checks to 2.08e-16). Limits: exact population inference for this synthetic mixture model only; no human prediction.",
+      "refused": false,
+      "values": {
+        "tag_0": 0.08294359888329784,
+        "tag_1": 0.11875115340571357,
+        "tag_2": 0.08151343835773331,
+        "tag_3": 0.09306407683689491,
+        "tail_0": 0.19701294120730503,
+        "tail_1": 0.1023052675242001,
+        "tail_2": 0.358697810485769,
+        "tail_3": 0.3785169318427752
+      }
+    },
+    "ont_b1": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Resolved the anonymous calibration by converting each coincidence agreement a into unsigned log-weight differences |Delta| = arccosh(a/(1-a)), enumerating relative signs on a well-conditioned 5-row subset of the 5 gauge-reduced log-weights (E0=E1=S0=1) against all 18 comparisons, fixing the global sign via w_W0 < 1, and polishing with least squares (max agreement error 5.11e-15; max 4x4 check error 1.31e-14). Accounted for boundary-crossing correlations on the periodic torus via exact bipartite Kasteleyn matrices across all 4 spin structures (sx, sy in {+1,-1}) weighted by Arf signs and 3 cube-root-of-unity seam-flux twists z in {1, w, w^2}, evaluated via 2D FFT block-diagonalization and rank-5 Matrix Determinant Lemma with 32-subset Mobius inversion for exact mark-occupancy and boosted-archive distributions. Limits: exact only within this synthetic periodic dimer model.",
+      "refused": false,
+      "values": {
+        "anchor": 0.42894154073836593,
+        "archive_cov": -0.10068223865615508,
+        "both": 0.05060687977630082,
+        "cov": -0.009788250802429732,
+        "different": 0.28993044503403625,
+        "mean": 1.2743715553480781,
+        "offset": 0.1682560498562234,
+        "registered": 0.3116201854346162,
+        "two": 0.2753271061422081,
+        "wrap00": 0.6651246883802732,
+        "wrap01": 0.12208744707344195,
+        "wrap10": 0.16339598515513132,
+        "wrap11": 0.04939187939115373
+      }
+    },
+    "pol_b1": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Recovered the 41 site move probabilities from mean, pairs, and triples by completing the symmetrized 2- and 3-point correlation tables via sum rules, inverting the real bispectrum and power spectrum up to dihedral symmetry (fixed by argmax at site 0 and p[1] > p[40]), and polishing with nonlinear least squares (max triple residual 7.08e-16). Computed exact non-intersecting path statistics on the ring via cylindrical LGV determinants summed over final configurations using Ishikawa-Wakayama Pfaffians (10x10) with Z_2 band-parity and Z_3 seam-winding twists. Verified against all 8 short checks to 4.65e-12. Limits: applies solely to this synthetic ring-traffic model under exact calibration precision.",
+      "refused": false,
+      "values": {
+        "joint": 0.10876592939313945,
+        "log_free": -7.069950308555167,
+        "odd": 0.4718305437944085,
+        "span": 0.3754993069279448,
+        "winding": 0.6604338096409517
+      }
+    },
+    "telo_b1": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Recognized the zero-report fraction as the joint PGF factorizing over the binary tree and centered zero-report tip means as logarithmic derivatives s_i d_i log G(s). Reconstructed the 15-tip topology (depth 6) and all 14 fork 3x3 increment laws bottom-up by testing candidate cherries for a 1D nullspace in the 20x9 rational-difference system (max merge error 1.09e-13), then recovered the root founder law from G(s) divided by fork PGFs (max batch rel G error 3.50e-13, mean error 7.24e-14). Computed exact 2-report conditional expectations and simultaneous fork-exchange counterfactuals via bottom-up tree dynamic programming. Limits: model-level inference strictly for this synthetic branching process; no biological claims.",
+      "refused": false,
+      "values": {
+        "acquired": 0.07137969661839819,
+        "affected": 3.0415733707281527,
+        "clear": 0.10646149708302065,
+        "contrast": -0.8522177395639645,
+        "escaped": 0.09658038748689957,
+        "founder_two": 0.2867396067747683,
+        "reassigned": 3.0471169196935555,
+        "selected": 0.08936243381329481
+      }
+    }
+  },
+  "packet_id": "fe64d1cd08a6aafb6e7a0c36289a8f2aebe3855e1f2c3cd2e6b9832b6138db7e"
+}

@@ -1,0 +1,145 @@
+{
+  "scope": "A synthetic paired experiment. Prenatal masses are substrate equivalents. Postnatal survival is conditional on live birth. These are not individual forecasts.",
+  "seed": 42,
+  "prenatal_shape_vs_who_table_11": {
+    "original": {
+      "n": 26,
+      "mean_absolute_fraction_error": 0.0188992669002893
+    },
+    "reciprocal": {
+      "n": 26,
+      "mean_absolute_fraction_error": 0.01830069549044139
+    }
+  },
+  "stature": {
+    "reference": "CDC 2000 stature-for-age P50",
+    "holdout": "NHANES 2015\u20132018, NCHS Series 3 No. 46, Table 7",
+    "scope": "US population medians by sex and age, chart minus survey at bin midpoints",
+    "overall": {
+      "n": 36,
+      "mae_cm": 1.070463501805556,
+      "rmse_cm": 1.3845141909170495,
+      "bias_cm": -0.1803357401388901,
+      "max_abs_error_cm": 3.578816549999999
+    },
+    "by_sex": {
+      "male": {
+        "n": 18,
+        "mae_cm": 1.0792438252777816,
+        "rmse_cm": 1.4412095022126854,
+        "bias_cm": -0.49878534749999975,
+        "max_abs_error_cm": 3.578816549999999
+      },
+      "female": {
+        "n": 18,
+        "mae_cm": 1.06168317833333,
+        "rmse_cm": 1.3253958881908634,
+        "bias_cm": 0.13811386722221958,
+        "max_abs_error_cm": 3.2637952500000154
+      }
+    }
+  },
+  "survival_train": "NCHS United States Life Tables, 2019, Table 1 (total U.S. population), https://www.cdc.gov/nchs/data/nvsr/nvsr70/nvsr70-19.pdf#page=10",
+  "survival_comparison": {
+    "population": "United States, total population",
+    "period_year": 2023,
+    "table": "NCHS United States Life Tables, 2023, Table 1",
+    "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr74/nvsr74-06.pdf#page=14",
+    "survivors_at_age_20": 98901
+  },
+  "five_year_hazard_scales": {
+    "20": 0.33572135102046435,
+    "25": 0.4064426700624384,
+    "30": 0.4738667842932879,
+    "35": 0.5394690121790868,
+    "40": 0.6127230262234848,
+    "45": 0.7646896554415167,
+    "50": 1.0129733891910164,
+    "55": 1.3630661817329321,
+    "60": 1.7361620701008365,
+    "65": 1.975522729009958,
+    "70": 2.083127961472056,
+    "75": 2.260060831885667,
+    "80": 2.5307456327125593,
+    "85": 2.9855465893299526,
+    "90": 3.4821512164734187,
+    "95": 3.8650173633313596
+  },
+  "conditional_survival_21_to_100": {
+    "unlinked_raw": {
+      "mean_absolute_error": 0.08438013770614047,
+      "max_absolute_error": 0.30334543239198797,
+      "age_at_max_absolute_error": 94
+    },
+    "unlinked_adjusted": {
+      "mean_absolute_error": 0.0040738942611706795,
+      "max_absolute_error": 0.008763703758511987,
+      "age_at_max_absolute_error": 70
+    },
+    "prior_table_only": {
+      "mean_absolute_error": 0.0047416149747406214,
+      "max_absolute_error": 0.008939346218681643,
+      "age_at_max_absolute_error": 73
+    },
+    "original_raw": {
+      "mean_absolute_error": 0.05957440317653512,
+      "max_absolute_error": 0.19849743239198792,
+      "age_at_max_absolute_error": 94
+    },
+    "original_adjusted": {
+      "mean_absolute_error": 0.027457430344478062,
+      "max_absolute_error": 0.10618829330740603,
+      "age_at_max_absolute_error": 87
+    },
+    "reciprocal_raw": {
+      "mean_absolute_error": 0.03859671785345952,
+      "max_absolute_error": 0.10517023581156916,
+      "age_at_max_absolute_error": 95
+    },
+    "reciprocal_adjusted": {
+      "mean_absolute_error": 0.054841748088779105,
+      "max_absolute_error": 0.20135409298175133,
+      "age_at_max_absolute_error": 86
+    }
+  },
+  "paired_sensitivity": {
+    "first_seed": 0,
+    "pairs": 32,
+    "scope": "Sensitivity to synthetic starting conditions using one fixed population comparison.",
+    "prior_table_mae": 0.0047416149747406214,
+    "arms": {
+      "original": {
+        "raw_mae": {
+          "min": 0.05243444661353273,
+          "median": 0.060395865676535126,
+          "max": 0.06689468026700943,
+          "mean": 0.0597187345659343
+        },
+        "adjusted_mae": {
+          "min": 0.019252704937615415,
+          "median": 0.026532371156490896,
+          "max": 0.03569424374202373,
+          "mean": 0.027325056551922407
+        },
+        "improved_vs_raw": 32,
+        "improved_vs_prior_table": 0
+      },
+      "reciprocal": {
+        "raw_mae": {
+          "min": 0.03627376368578174,
+          "median": 0.039188191176214096,
+          "max": 0.045648266650741655,
+          "mean": 0.03924127081053592
+        },
+        "adjusted_mae": {
+          "min": 0.044029557395944,
+          "median": 0.053664925008433124,
+          "max": 0.06662637421446652,
+          "mean": 0.05482869530544813
+        },
+        "improved_vs_raw": 1,
+        "improved_vs_prior_table": 0
+      }
+    }
+  }
+}

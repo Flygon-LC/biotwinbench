@@ -1,0 +1,23 @@
+{
+  "parameters": {
+    "hours": 4,
+    "ticks_per_hour": 128
+  },
+  "units": "hours from fusion, normalized calcium, ATP and exposure",
+  "conventions": "Zero-based indices except where specified. Sort by the stated time, site, node, path or event keys. H(x,k)=x²/(x²+k²). Use the fixed grid. Binary64 classical vector RK4, simultaneous stages with weights (1,2,2,1)/6, including cumulative fluxes. Hold the left forcing through stage four, land, apply jumps, then observe. No clipping or renormalization. Reduce by math.fsum in index order. First qualifying sampled tick, including equality, without interpolation. ",
+  "model": [
+    "From fusion at 0 h to 4 h, step 1/128 h. Drive intervals include start_tick and exclude end_tick. Start E,C,A,X,regeneration,use=(.95,.05,.8,0,0,0). R=(.02+3u)E, P=2AC/(.2+C), F=.8(1-A)(1+H(C,.3)). Derivatives in order are P-R,R-P,F-.35P-.1A,H(C,.35),F,.35P+.1A. Report first X>=.4 tick, C at hours 1 and 2, sampled peak C and final E,C,A,regeneration,use."
+  ],
+  "queries": "At gamete membrane fusion, start a synthetic egg-activation signal that releases calcium from an internal store. Couple return pumping to ATP and integrate through the pulse train. Report the activation tick for completion of maternal meiosis II, calcium peak, end pools and energy expenditure.",
+  "keys": [
+    "activation_tick",
+    "peak",
+    "C_h1",
+    "C_h2",
+    "E",
+    "C",
+    "A",
+    "regeneration",
+    "use"
+  ]
+}

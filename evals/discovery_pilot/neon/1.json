@@ -1,0 +1,90 @@
+{
+  "answers": {
+    "ont_d1": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Inverted the known capture weights to recover pre-capture log-odds (E/R, L/R) for all 149 observed trees, which are linear functionals of the 5D hidden state distribution. Identified the 5-subtree basis and 3 common contexts (6 linear readouts), recovered the minimal rank-5 weighted tree automaton (leaf vectors, bilinear J/K join tensors, and linear log-odds readout) via SVD of the subtree-context Hankel matrix, and verified all 149 rows to ~1e-14. Because tree evaluations and root log-odds are invariant under any invertible linear change of basis of the unobserved state space, hidden state labels need not be identified to predict exact log-odds for every tree. Averaged over all 10 two-a founder configurations weighted by prior to compute exact pre-capture marginals, joint, covariance, conditional_r, and archive-weighted captured_l; limited only by 1e-14 rounding in observed rows.",
+      "values": {
+        "captured_l": 0.1988671008097896,
+        "conditional_r": 0.24815126105299787,
+        "covariance": -0.0006635365649863001,
+        "first_e": 0.36284382932432013,
+        "first_l": 0.36094169736387205,
+        "joint": 0.1746664414622269,
+        "second_e": 0.26597695146971356,
+        "second_l": 0.4832105822323308
+      }
+    },
+    "ont_d2": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Recovered both classes' marker probabilities (p_U < p_V) and cohort mixtures (w_0, w_1) exactly from the quadratic relation b_c = (p_U+p_V)m_c - p_U p_V across the two distinct cohorts, then linearly unmixed each class's ring triple-correlation and cross-correlation. Inverted the 2D Fourier bispectrum of each class's triple correlation (which preserves chiral orientation while being shift-invariant) with all-pairs phase refinement to recover kernel A up to circular shift, pinned the exact shift using A's unique maximum at site 0, and recovered kernel B in the same fixed orientation via Fourier deconvolution of the cross-correlation. Thus the population moments uniquely support fixed-orientation predictions. Verified all seven nonlinear checks to ~1e-11 and evaluated query expectations and same-individual forward/reversed covariance under the post-selection mixture; limited only by 1e-14 calibration rounding.",
+      "values": {
+        "covariance": 0.0020055265022838895,
+        "energy": 0.787875897680363,
+        "marker_u": 0.26530268247433686,
+        "marker_v": 0.7114250536521485,
+        "moment": 28.652738970332543,
+        "origin": 0.20895799535305726,
+        "reversed_origin": 0.2017157526208489,
+        "total": 3.5813933865832146,
+        "u_after": 0.7110769132354168,
+        "u_before": 0.7216206869407944
+      }
+    },
+    "pol_d1": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Decomposed the 31x31 Hankel matrix of all length<=8 readings into its four Z2xZ2 reversal/swap parity blocks, simultaneously diagonalized the commuting ratio operators A0^-1 A_k to extract the four joint orientation fractions (uniquely ordered by largest direct fraction), inverted the mixing transform to recover the rank-4 clean function, and fit its minimal 4D linear automaton via Hankel SVD to predict clean and bulk query responses. Residuals across all 511 observations are ~1e-13; accuracy is limited only by the 1e-13 scanner rounding error and conditioning of the length-33 matrix products.",
+      "values": {
+        "both": 0.121109556312812,
+        "bulk0": -1.6012667530386282,
+        "bulk1": 1.1952574911348126,
+        "bulk2": 0.8374861935438571,
+        "bulk3": 0.5090678928357152,
+        "bulk4": -1.2738945715946846,
+        "clean0": -1.7547752874699276,
+        "clean1": 0.9722598143133011,
+        "clean2": 0.38576425143526705,
+        "clean3": 0.433064634003807,
+        "clean4": -1.1076715207400922,
+        "direct": 0.6321926105262407,
+        "reverse": 0.12918358222695522,
+        "swap": 0.11751425093399195
+      }
+    },
+    "pol_d2": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Removed each clock's windowing via exact DFT deconvolution modulo period (7, 9, 11) and canceled the clock-specific integer offset using the ratio psi_7*psi_2/psi_4^2 = G(omega^k), recovering the exact passage PGF at 24 nontrivial roots of unity plus G(1)=1. Fitted the degree<=6 rational PGF via reweighted rational least squares (all poles outside the unit disk, fit error ~1e-12), extracted the exact mean G'(1) and passage PMF for tail12, predicted gate/adjacent via inverse DFT with recovered clock offsets, and solved the two-lane renewal-matching process by exact finite-horizon dynamic programming over (left_finish, right_finish). Limited only by 1e-13 reading rounding error.",
+      "values": {
+        "adjacent": 0.2075892492634529,
+        "gate": 0.21098358228352374,
+        "match": 0.9610099523109079,
+        "mean": 2.5502615020087958,
+        "tail12": 0.01113149097009225,
+        "tick": 6.194298493374437
+      }
+    },
+    "telo_d1": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Constructed the 4x4 Hankel matrix H0 of length-2 open counts and 4x4 symbol-shifted matrices H_sigma for all 12 law-filter tokens in 50-digit arithmetic, recovering the exact minimal 4D transfer matrices M_sigma = H0^-1 H_sigma up to similarity. Inverted the exact linear map from (*,L,R,X) filters to the four ordered-pair emissions (00,10,01,11). Because ring statistics depend only on matrix traces, they are invariant to hidden-state similarity and entrance/exit vectors. Computed mean, variance, isolated, and no_triple on the 46-site ring via exact block transfer matrices; all six check rings match to floating-point precision (~1e-15). Limited only by float64 output representation.",
+      "values": {
+        "isolated": 0.0027658313388730224,
+        "mean": 24.958457374565143,
+        "no_triple": 0.22712275622458492,
+        "variance": 18.61660095196771
+      }
+    },
+    "telo_d2": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Formulated the multitype branching process in the observed 3-mixture basis using augmented 4D probe vectors [1, v_p], where each pulse's one-fork measurement is a bilinear form in the left and right augmented probe vectors. Solved the overdetermined linear systems for the three 4x4 mixture-basis fork tensors per pulse (residual ~1e-15) without needing to identify individual founder mixtures or hidden type labels. Propagated all bilinear subtree statistics (empty, length moments, clear, first/last bit probabilities, adjacent short-ordinary pairs, and short-ordinary bookends) bottom-up through the 28-layer DAG; all six depth checks match to ~1e-13. Limited only by floating-point conditioning across 28 layers.",
+      "values": {
+        "clear": 0.5138079504126819,
+        "empty": 0.5116739489491933,
+        "first_short": 0.4816126844810626,
+        "mean": 49.31389988803826,
+        "sl_bookends": 0.22288949289417537,
+        "sl_neighbors": 12.127395043330122,
+        "variance": 6165.029733618181
+      }
+    }
+  },
+  "packet_id": "b56016e801149d9015eeeccce5cfc1dce1994f4895abd67ade4fff144eca7d63"
+}
