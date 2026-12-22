@@ -271,6 +271,20 @@ def cmd_leaderboard(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_aging_longitudinal(args):
+    from .simulators.aging_longitudinal import validate
+
+    report = validate()
+    if args.html:
+        from .simulators.aging_longitudinal_view import render
+
+        page = render(report)
+        args.html.parent.mkdir(parents=True, exist_ok=True)
+        args.html.write_text(page, encoding="utf-8")
+    print(json.dumps(report, indent=2, allow_nan=False))
+    return 0
+
+
 def cmd_aging_feedback(args):
     from .simulators.aging_feedback import validate
 
@@ -672,8 +686,12 @@ def main(argv: list[str] | None = None) -> int:
 
     from .challenge.aging_leaderboard import command as recovery_leaderboard
 
-    p_board = sub.add_parser("aging-leaderboard", help="Replay the retired matched tissue recovery pilot")
-    p_board.add_argument("--archive", type=Path, default=Path("evals/aging_recovery_v2"), help="Default evals/aging_recovery_v2. Use evals/aging_recovery for the first pilot.")
+    p_board = sub.add_parser("aging-leaderboard", help="Replay a retired tissue recovery round (round 3 by default)")
+    p_board.add_argument(
+        "--archive", type=Path, default=Path("evals/aging_recovery_v3"),
+        help="Defaults to %(default)s for round 3. Use evals/aging_recovery_v2 for round 2 "
+             "or evals/aging_recovery for round 1.",
+    )
     p_board.add_argument("--check", action="store_true", help="Require the saved report and scores to match")
     p_board.add_argument("--regenerate", action="store_true", help="Resimulate all cases from the retired seed")
     p_board.add_argument("--workers", type=int, choices=range(1, 9), default=1, help="Workers for regeneration")
@@ -681,6 +699,10 @@ def main(argv: list[str] | None = None) -> int:
     p_board.add_argument("--md-out", type=Path)
     p_board.add_argument("--html", type=Path, help="Write a self-contained interactive leaderboard")
     p_board.set_defaults(func=recovery_leaderboard)
+
+    p_longitudinal = sub.add_parser("aging-longitudinal", help="Compare recovery and senescence with repeated human measurements")
+    p_longitudinal.add_argument("--html", type=Path, help="Write a self-contained report of the longitudinal comparisons")
+    p_longitudinal.set_defaults(func=cmd_aging_longitudinal)
 
     p_feedback = sub.add_parser("aging-feedback", help="Compare tissue feedback loops against human measurements")
     p_feedback.add_argument("--html", type=Path, help="Write a self-contained comparison of feedback modes and age")

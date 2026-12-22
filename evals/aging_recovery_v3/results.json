@@ -1,0 +1,2484 @@
+{
+  "version": 3,
+  "packet_id": "f3933c3ee1aaabb142b585f642b3f70bce1bc04de4183bf46c6fb6666961357c",
+  "isolation": "Entrants worked in separate folders on one shared host. The key and seed stayed off the shared filesystem during collection. Isolation relied on instructions. Several entrants exceeded the five-minute soft target. We rank answer accuracy only, without enforcing equal compute.",
+  "n": 28,
+  "models": [
+    {
+      "model": "GPT-6.3 Astra",
+      "score": 98.58163329483448,
+      "correct": 28,
+      "recovery_mae_pp": 0.07989946428571416,
+      "persistent_mae_pp": 0.0033523785714285664,
+      "cases": {
+        "test_00": {
+          "correct": true,
+          "score": 99.37792997357569,
+          "recovery_error_pp": 0.07992150000001175,
+          "persistent_error_pp": 0.0005028000000000254,
+          "organ": "renal",
+          "age": 61
+        },
+        "test_01": {
+          "correct": true,
+          "score": 99.59933056128507,
+          "recovery_error_pp": 0.0013170000000002346,
+          "persistent_error_pp": 0.0013266000000000666,
+          "organ": "metabolic_hepatic",
+          "age": 75
+        },
+        "test_02": {
+          "correct": true,
+          "score": 96.81332485441746,
+          "recovery_error_pp": 0.42237790000000075,
+          "persistent_error_pp": 0.002915299999999954,
+          "organ": "musculoskeletal",
+          "age": 57
+        },
+        "test_03": {
+          "correct": true,
+          "score": 99.32425102270702,
+          "recovery_error_pp": 0.08330960000000687,
+          "persistent_error_pp": 0.0006173999999999902,
+          "organ": "renal",
+          "age": 59
+        },
+        "test_04": {
+          "correct": true,
+          "score": 99.25086539435387,
+          "recovery_error_pp": 0.00961390000000506,
+          "persistent_error_pp": 0.0023595999999999062,
+          "organ": "immune_hematopoietic",
+          "age": 65
+        },
+        "test_05": {
+          "correct": true,
+          "score": 99.05126763414945,
+          "recovery_error_pp": 0.10401120000000219,
+          "persistent_error_pp": 0.0011374000000000106,
+          "organ": "neuro_brain",
+          "age": 48
+        },
+        "test_06": {
+          "correct": true,
+          "score": 98.41906626490204,
+          "recovery_error_pp": 0.0039474000000012666,
+          "persistent_error_pp": 0.005475099999999955,
+          "organ": "immune_hematopoietic",
+          "age": 56
+        },
+        "test_07": {
+          "correct": true,
+          "score": 97.08577602664687,
+          "recovery_error_pp": 0.25088639999999884,
+          "persistent_error_pp": 0.005192399999999986,
+          "organ": "immune_hematopoietic",
+          "age": 85
+        },
+        "test_08": {
+          "correct": true,
+          "score": 98.78695684234108,
+          "recovery_error_pp": 0.11738939999999332,
+          "persistent_error_pp": 0.0017806999999999684,
+          "organ": "renal",
+          "age": 78
+        },
+        "test_09": {
+          "correct": true,
+          "score": 98.59412092929927,
+          "recovery_error_pp": 0.14510970000000611,
+          "persistent_error_pp": 0.001901399999999942,
+          "organ": "gi_microbiome",
+          "age": 50
+        },
+        "test_10": {
+          "correct": true,
+          "score": 97.85871352341971,
+          "recovery_error_pp": 0.01667319999999961,
+          "persistent_error_pp": 0.007302199999999925,
+          "organ": "reproductive_germline",
+          "age": 85
+        },
+        "test_11": {
+          "correct": true,
+          "score": 99.53513842723729,
+          "recovery_error_pp": 0.009443699999991395,
+          "persistent_error_pp": 0.0013798000000000143,
+          "organ": "cardiovascular",
+          "age": 47
+        },
+        "test_12": {
+          "correct": true,
+          "score": 97.52399916741221,
+          "recovery_error_pp": 0.04752419999999802,
+          "persistent_error_pp": 0.007888600000000023,
+          "organ": "gi_microbiome",
+          "age": 78
+        },
+        "test_13": {
+          "correct": true,
+          "score": 99.79445665050977,
+          "recovery_error_pp": 0.020073300000007066,
+          "persistent_error_pp": 0.00028609999999995583,
+          "organ": "integumentary_sensory",
+          "age": 61
+        },
+        "test_14": {
+          "correct": true,
+          "score": 97.40964969574317,
+          "recovery_error_pp": 0.1308037000000013,
+          "persistent_error_pp": 0.006479399999999913,
+          "organ": "pulmonary",
+          "age": 83
+        },
+        "test_15": {
+          "correct": true,
+          "score": 98.3084978131537,
+          "recovery_error_pp": 0.09789569999999514,
+          "persistent_error_pp": 0.0038615999999999095,
+          "organ": "reproductive_germline",
+          "age": 62
+        },
+        "test_16": {
+          "correct": true,
+          "score": 99.58546622628704,
+          "recovery_error_pp": 0.015306499999994116,
+          "persistent_error_pp": 0.0010883000000000143,
+          "organ": "pulmonary",
+          "age": 59
+        },
+        "test_17": {
+          "correct": true,
+          "score": 97.70022435680002,
+          "recovery_error_pp": 0.2505441999999931,
+          "persistent_error_pp": 0.002980399999999994,
+          "organ": "musculoskeletal",
+          "age": 73
+        },
+        "test_18": {
+          "correct": true,
+          "score": 99.45610392281299,
+          "recovery_error_pp": 0.0179188000000039,
+          "persistent_error_pp": 0.001477399999999962,
+          "organ": "neuro_brain",
+          "age": 50
+        },
+        "test_19": {
+          "correct": true,
+          "score": 98.91693132610826,
+          "recovery_error_pp": 0.03667970000000764,
+          "persistent_error_pp": 0.002967500000000012,
+          "organ": "neuro_brain",
+          "age": 81
+        },
+        "test_20": {
+          "correct": true,
+          "score": 97.56197526227746,
+          "recovery_error_pp": 0.047127199999991376,
+          "persistent_error_pp": 0.0077504999999999935,
+          "organ": "integumentary_sensory",
+          "age": 84
+        },
+        "test_21": {
+          "correct": true,
+          "score": 99.34082905367737,
+          "recovery_error_pp": 0.0045135000000016134,
+          "persistent_error_pp": 0.0021524000000000543,
+          "organ": "metabolic_hepatic",
+          "age": 55
+        },
+        "test_22": {
+          "correct": true,
+          "score": 98.53724481170437,
+          "recovery_error_pp": 3.5099999990961805e-05,
+          "persistent_error_pp": 0.005125000000000046,
+          "organ": "cardiovascular",
+          "age": 59
+        },
+        "test_23": {
+          "correct": true,
+          "score": 97.58059166874321,
+          "recovery_error_pp": 0.13591180000000236,
+          "persistent_error_pp": 0.0057288000000002,
+          "organ": "gi_microbiome",
+          "age": 81
+        },
+        "test_24": {
+          "correct": true,
+          "score": 99.33486107682232,
+          "recovery_error_pp": 0.0226854000000003,
+          "persistent_error_pp": 0.0017972000000000543,
+          "organ": "cardiovascular",
+          "age": 58
+        },
+        "test_25": {
+          "correct": true,
+          "score": 99.0944461057919,
+          "recovery_error_pp": 0.038460800000009954,
+          "persistent_error_pp": 0.0023071999999999537,
+          "organ": "musculoskeletal",
+          "age": 77
+        },
+        "test_26": {
+          "correct": true,
+          "score": 99.53538552436211,
+          "recovery_error_pp": 0.017067999999994754,
+          "persistent_error_pp": 0.0012232999999999827,
+          "organ": "metabolic_hepatic",
+          "age": 50
+        },
+        "test_27": {
+          "correct": true,
+          "score": 96.90832813882469,
+          "recovery_error_pp": 0.11063619999998764,
+          "persistent_error_pp": 0.008862200000000042,
+          "organ": "pulmonary",
+          "age": 84
+        }
+      }
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "score": 98.28335391382015,
+      "correct": 28,
+      "recovery_mae_pp": 0.14029227142857284,
+      "persistent_mae_pp": 0.0032233000000000014,
+      "cases": {
+        "test_00": {
+          "correct": true,
+          "score": 98.08975816402966,
+          "recovery_error_pp": 0.12417050000000529,
+          "persistent_error_pp": 0.004106199999999949,
+          "organ": "renal",
+          "age": 61
+        },
+        "test_01": {
+          "correct": true,
+          "score": 98.84090355928441,
+          "recovery_error_pp": 0.1100100000000026,
+          "persistent_error_pp": 0.001740599999999981,
+          "organ": "metabolic_hepatic",
+          "age": 75
+        },
+        "test_02": {
+          "correct": true,
+          "score": 97.12747119312856,
+          "recovery_error_pp": 0.16454990000001146,
+          "persistent_error_pp": 0.00682499999999997,
+          "organ": "musculoskeletal",
+          "age": 57
+        },
+        "test_03": {
+          "correct": true,
+          "score": 99.36725882444085,
+          "recovery_error_pp": 0.10246460000000468,
+          "persistent_error_pp": 0.0001010999999999651,
+          "organ": "renal",
+          "age": 59
+        },
+        "test_04": {
+          "correct": true,
+          "score": 98.72353612375306,
+          "recovery_error_pp": 0.06383490000000336,
+          "persistent_error_pp": 0.003086700000000109,
+          "organ": "immune_hematopoietic",
+          "age": 65
+        },
+        "test_05": {
+          "correct": true,
+          "score": 97.40813774137924,
+          "recovery_error_pp": 0.3571251999999987,
+          "persistent_error_pp": 0.002012900000000012,
+          "organ": "neuro_brain",
+          "age": 48
+        },
+        "test_06": {
+          "correct": true,
+          "score": 99.20125362598766,
+          "recovery_error_pp": 0.01933239999999614,
+          "persistent_error_pp": 0.0023303999999999547,
+          "organ": "immune_hematopoietic",
+          "age": 56
+        },
+        "test_07": {
+          "correct": true,
+          "score": 98.82266943455551,
+          "recovery_error_pp": 0.15921459999999854,
+          "persistent_error_pp": 0.0008454999999999435,
+          "organ": "immune_hematopoietic",
+          "age": 85
+        },
+        "test_08": {
+          "correct": true,
+          "score": 97.90007851188871,
+          "recovery_error_pp": 0.17266439999998795,
+          "persistent_error_pp": 0.003800899999999996,
+          "organ": "renal",
+          "age": 78
+        },
+        "test_09": {
+          "correct": true,
+          "score": 98.33478435156024,
+          "recovery_error_pp": 0.10941569999999956,
+          "persistent_error_pp": 0.0035296000000000216,
+          "organ": "gi_microbiome",
+          "age": 50
+        },
+        "test_10": {
+          "correct": true,
+          "score": 96.36020098799825,
+          "recovery_error_pp": 0.14843919999999855,
+          "persistent_error_pp": 0.010192199999999985,
+          "organ": "reproductive_germline",
+          "age": 85
+        },
+        "test_11": {
+          "correct": true,
+          "score": 98.57538108856367,
+          "recovery_error_pp": 0.07527969999999584,
+          "persistent_error_pp": 0.0033757000000000092,
+          "organ": "cardiovascular",
+          "age": 47
+        },
+        "test_12": {
+          "correct": true,
+          "score": 98.28836842079907,
+          "recovery_error_pp": 0.18096080000000825,
+          "persistent_error_pp": 0.002262699999999951,
+          "organ": "gi_microbiome",
+          "age": 78
+        },
+        "test_13": {
+          "correct": true,
+          "score": 99.64671082411965,
+          "recovery_error_pp": 0.04101169999999854,
+          "persistent_error_pp": 0.0003653999999999602,
+          "organ": "integumentary_sensory",
+          "age": 61
+        },
+        "test_14": {
+          "correct": true,
+          "score": 96.89278100174445,
+          "recovery_error_pp": 0.48865270000000294,
+          "persistent_error_pp": 0.0014758999999999745,
+          "organ": "pulmonary",
+          "age": 83
+        },
+        "test_15": {
+          "correct": true,
+          "score": 99.73511935795281,
+          "recovery_error_pp": 0.005252300000009313,
+          "persistent_error_pp": 0.0007841000000000653,
+          "organ": "reproductive_germline",
+          "age": 62
+        },
+        "test_16": {
+          "correct": true,
+          "score": 99.4072428700438,
+          "recovery_error_pp": 0.005208499999994842,
+          "persistent_error_pp": 0.0019075000000000064,
+          "organ": "pulmonary",
+          "age": 59
+        },
+        "test_17": {
+          "correct": true,
+          "score": 96.29852428310177,
+          "recovery_error_pp": 0.659216200000003,
+          "persistent_error_pp": 0.0006945000000000423,
+          "organ": "musculoskeletal",
+          "age": 73
+        },
+        "test_18": {
+          "correct": true,
+          "score": 98.27437124404017,
+          "recovery_error_pp": 0.17302619999999536,
+          "persistent_error_pp": 0.002466700000000044,
+          "organ": "neuro_brain",
+          "age": 50
+        },
+        "test_19": {
+          "correct": true,
+          "score": 97.50780486040078,
+          "recovery_error_pp": 0.20670970000000466,
+          "persistent_error_pp": 0.00453389999999998,
+          "organ": "neuro_brain",
+          "age": 81
+        },
+        "test_20": {
+          "correct": true,
+          "score": 96.26075141108595,
+          "recovery_error_pp": 0.14947080000000312,
+          "persistent_error_pp": 0.010572400000000037,
+          "organ": "integumentary_sensory",
+          "age": 84
+        },
+        "test_21": {
+          "correct": true,
+          "score": 98.77029273829666,
+          "recovery_error_pp": 0.035200500000001966,
+          "persistent_error_pp": 0.003519599999999956,
+          "organ": "metabolic_hepatic",
+          "age": 55
+        },
+        "test_22": {
+          "correct": true,
+          "score": 98.66655119971585,
+          "recovery_error_pp": 0.07810390000000211,
+          "persistent_error_pp": 0.0029938000000000464,
+          "organ": "cardiovascular",
+          "age": 59
+        },
+        "test_23": {
+          "correct": true,
+          "score": 98.52555000441383,
+          "recovery_error_pp": 0.01542979999999261,
+          "persistent_error_pp": 0.004829700000000159,
+          "organ": "gi_microbiome",
+          "age": 81
+        },
+        "test_24": {
+          "correct": true,
+          "score": 99.02944885905472,
+          "recovery_error_pp": 0.04879340000000809,
+          "persistent_error_pp": 0.002321400000000029,
+          "organ": "cardiovascular",
+          "age": 58
+        },
+        "test_25": {
+          "correct": true,
+          "score": 99.17837159800263,
+          "recovery_error_pp": 0.09381180000001166,
+          "persistent_error_pp": 0.0009052000000000504,
+          "organ": "musculoskeletal",
+          "age": 77
+        },
+        "test_26": {
+          "correct": true,
+          "score": 98.55280588221288,
+          "recovery_error_pp": 0.12766200000000083,
+          "persistent_error_pp": 0.0023900999999999784,
+          "organ": "metabolic_hepatic",
+          "age": 50
+        },
+        "test_27": {
+          "correct": true,
+          "score": 98.14778142540925,
+          "recovery_error_pp": 0.013172199999999634,
+          "persistent_error_pp": 0.006282699999999863,
+          "organ": "pulmonary",
+          "age": 84
+        }
+      }
+    },
+    {
+      "model": "Claude Opus 5.6",
+      "score": 98.1607888928037,
+      "correct": 28,
+      "recovery_mae_pp": 0.1695467357142861,
+      "persistent_mae_pp": 0.0031065285714285515,
+      "cases": {
+        "test_00": {
+          "correct": true,
+          "score": 98.76373067007401,
+          "recovery_error_pp": 0.10870950000000335,
+          "persistent_error_pp": 0.0020335000000000214,
+          "organ": "renal",
+          "age": 61
+        },
+        "test_01": {
+          "correct": true,
+          "score": 98.79401780391461,
+          "recovery_error_pp": 0.10201000000000704,
+          "persistent_error_pp": 0.002062199999999903,
+          "organ": "metabolic_hepatic",
+          "age": 75
+        },
+        "test_02": {
+          "correct": true,
+          "score": 95.67402239401886,
+          "recovery_error_pp": 0.4542919000000012,
+          "persistent_error_pp": 0.006485899999999933,
+          "organ": "musculoskeletal",
+          "age": 57
+        },
+        "test_03": {
+          "correct": true,
+          "score": 99.11280516210883,
+          "recovery_error_pp": 0.06330460000000926,
+          "persistent_error_pp": 0.0017367000000000354,
+          "organ": "renal",
+          "age": 59
+        },
+        "test_04": {
+          "correct": true,
+          "score": 98.22403510756801,
+          "recovery_error_pp": 0.11237289999999689,
+          "persistent_error_pp": 0.003865700000000083,
+          "organ": "immune_hematopoietic",
+          "age": 65
+        },
+        "test_05": {
+          "correct": true,
+          "score": 99.13271463295558,
+          "recovery_error_pp": 0.09699119999999084,
+          "persistent_error_pp": 0.000997899999999996,
+          "organ": "neuro_brain",
+          "age": 48
+        },
+        "test_06": {
+          "correct": true,
+          "score": 99.45011092780445,
+          "recovery_error_pp": 0.0669646000000057,
+          "persistent_error_pp": 0.0005140000000000144,
+          "organ": "immune_hematopoietic",
+          "age": 56
+        },
+        "test_07": {
+          "correct": true,
+          "score": 98.67855226191786,
+          "recovery_error_pp": 0.02237239999999474,
+          "persistent_error_pp": 0.004122599999999976,
+          "organ": "immune_hematopoietic",
+          "age": 85
+        },
+        "test_08": {
+          "correct": true,
+          "score": 97.37561589811327,
+          "recovery_error_pp": 0.23206340000000125,
+          "persistent_error_pp": 0.00450689999999998,
+          "organ": "renal",
+          "age": 78
+        },
+        "test_09": {
+          "correct": true,
+          "score": 98.29444490593718,
+          "recovery_error_pp": 0.1756727000000069,
+          "persistent_error_pp": 0.0023446999999999774,
+          "organ": "gi_microbiome",
+          "age": 50
+        },
+        "test_10": {
+          "correct": true,
+          "score": 96.26849164646262,
+          "recovery_error_pp": 0.6174227999999999,
+          "persistent_error_pp": 0.0014683999999999253,
+          "organ": "reproductive_germline",
+          "age": 85
+        },
+        "test_11": {
+          "correct": true,
+          "score": 97.92424449431033,
+          "recovery_error_pp": 0.2500656999999933,
+          "persistent_error_pp": 0.0022036,
+          "organ": "cardiovascular",
+          "age": 47
+        },
+        "test_12": {
+          "correct": true,
+          "score": 97.42120481688588,
+          "recovery_error_pp": 0.1274501999999984,
+          "persistent_error_pp": 0.006507999999999958,
+          "organ": "gi_microbiome",
+          "age": 78
+        },
+        "test_13": {
+          "correct": true,
+          "score": 99.66759265732355,
+          "recovery_error_pp": 0.042894300000000385,
+          "persistent_error_pp": 0.00025809999999998334,
+          "organ": "integumentary_sensory",
+          "age": 61
+        },
+        "test_14": {
+          "correct": true,
+          "score": 95.0533742634272,
+          "recovery_error_pp": 0.4662043000000011,
+          "persistent_error_pp": 0.008648299999999942,
+          "organ": "pulmonary",
+          "age": 83
+        },
+        "test_15": {
+          "correct": true,
+          "score": 98.64650829627925,
+          "recovery_error_pp": 0.12837869999999896,
+          "persistent_error_pp": 0.0020494999999999264,
+          "organ": "reproductive_germline",
+          "age": 62
+        },
+        "test_16": {
+          "correct": true,
+          "score": 99.03493953453999,
+          "recovery_error_pp": 0.06117550000000449,
+          "persistent_error_pp": 0.002049300000000004,
+          "organ": "pulmonary",
+          "age": 59
+        },
+        "test_17": {
+          "correct": true,
+          "score": 98.78571096452495,
+          "recovery_error_pp": 0.10057980000000555,
+          "persistent_error_pp": 0.0021196999999999466,
+          "organ": "musculoskeletal",
+          "age": 73
+        },
+        "test_18": {
+          "correct": true,
+          "score": 97.47182238997827,
+          "recovery_error_pp": 0.4583882000000017,
+          "persistent_error_pp": 2.9399999999957238e-05,
+          "organ": "neuro_brain",
+          "age": 50
+        },
+        "test_19": {
+          "correct": true,
+          "score": 97.34901434358542,
+          "recovery_error_pp": 0.4158042999999907,
+          "persistent_error_pp": 0.0011725999999999681,
+          "organ": "neuro_brain",
+          "age": 81
+        },
+        "test_20": {
+          "correct": true,
+          "score": 99.15917763720195,
+          "recovery_error_pp": 0.0008911999999980935,
+          "persistent_error_pp": 0.0028646999999999423,
+          "organ": "integumentary_sensory",
+          "age": 84
+        },
+        "test_21": {
+          "correct": true,
+          "score": 98.70989625232447,
+          "recovery_error_pp": 0.11084749999999133,
+          "persistent_error_pp": 0.002177899999999955,
+          "organ": "metabolic_hepatic",
+          "age": 55
+        },
+        "test_22": {
+          "correct": true,
+          "score": 97.86984344070623,
+          "recovery_error_pp": 0.11547290000000032,
+          "persistent_error_pp": 0.005089699999999975,
+          "organ": "cardiovascular",
+          "age": 59
+        },
+        "test_23": {
+          "correct": true,
+          "score": 97.48589489204808,
+          "recovery_error_pp": 0.008486800000000017,
+          "persistent_error_pp": 0.008945399999999992,
+          "organ": "gi_microbiome",
+          "age": 81
+        },
+        "test_24": {
+          "correct": true,
+          "score": 99.36692232044474,
+          "recovery_error_pp": 0.03307660000000112,
+          "persistent_error_pp": 0.0014745000000000452,
+          "organ": "cardiovascular",
+          "age": 58
+        },
+        "test_25": {
+          "correct": true,
+          "score": 99.7889849320051,
+          "recovery_error_pp": 0.011418800000001283,
+          "persistent_error_pp": 0.0004777999999999727,
+          "organ": "musculoskeletal",
+          "age": 77
+        },
+        "test_26": {
+          "correct": true,
+          "score": 99.64201177520854,
+          "recovery_error_pp": 0.044516000000001554,
+          "persistent_error_pp": 0.00031180000000000097,
+          "organ": "metabolic_hepatic",
+          "age": 50
+        },
+        "test_27": {
+          "correct": true,
+          "score": 95.35640457683436,
+          "recovery_error_pp": 0.3194818000000055,
+          "persistent_error_pp": 0.010464000000000029,
+          "organ": "pulmonary",
+          "age": 84
+        }
+      }
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "score": 96.14255936064603,
+      "correct": 28,
+      "recovery_mae_pp": 0.35616018571428654,
+      "persistent_mae_pp": 0.007159114285714298,
+      "cases": {
+        "test_00": {
+          "correct": true,
+          "score": 96.69025013356116,
+          "recovery_error_pp": 0.07110950000000571,
+          "persistent_error_pp": 0.010656500000000069,
+          "organ": "renal",
+          "age": 61
+        },
+        "test_01": {
+          "correct": true,
+          "score": 96.0986024016417,
+          "recovery_error_pp": 0.3792100000000005,
+          "persistent_error_pp": 0.00633220000000001,
+          "organ": "metabolic_hepatic",
+          "age": 75
+        },
+        "test_02": {
+          "correct": true,
+          "score": 96.63696750522838,
+          "recovery_error_pp": 0.05030809999999519,
+          "persistent_error_pp": 0.011375899999999994,
+          "organ": "musculoskeletal",
+          "age": 57
+        },
+        "test_03": {
+          "correct": true,
+          "score": 96.6792264979004,
+          "recovery_error_pp": 0.4532046000000065,
+          "persistent_error_pp": 0.0028367000000000253,
+          "organ": "renal",
+          "age": 59
+        },
+        "test_04": {
+          "correct": true,
+          "score": 96.41489231092646,
+          "recovery_error_pp": 0.1784729000000027,
+          "persistent_error_pp": 0.009294299999999978,
+          "organ": "immune_hematopoietic",
+          "age": 65
+        },
+        "test_05": {
+          "correct": true,
+          "score": 96.82700907346272,
+          "recovery_error_pp": 0.4735912000000013,
+          "persistent_error_pp": 0.0019620999999999944,
+          "organ": "neuro_brain",
+          "age": 48
+        },
+        "test_06": {
+          "correct": true,
+          "score": 94.66858401440601,
+          "recovery_error_pp": 0.09066460000001086,
+          "persistent_error_pp": 0.019033999999999995,
+          "organ": "immune_hematopoietic",
+          "age": 56
+        },
+        "test_07": {
+          "correct": true,
+          "score": 94.35725074806643,
+          "recovery_error_pp": 0.7755276000000038,
+          "persistent_error_pp": 0.005687400000000009,
+          "organ": "immune_hematopoietic",
+          "age": 85
+        },
+        "test_08": {
+          "correct": true,
+          "score": 95.39517085473528,
+          "recovery_error_pp": 0.45756339999999796,
+          "persistent_error_pp": 0.007486899999999963,
+          "organ": "renal",
+          "age": 78
+        },
+        "test_09": {
+          "correct": true,
+          "score": 96.80086335529488,
+          "recovery_error_pp": 0.2710273000000001,
+          "persistent_error_pp": 0.005844700000000036,
+          "organ": "gi_microbiome",
+          "age": 50
+        },
+        "test_10": {
+          "correct": true,
+          "score": 96.4217876244507,
+          "recovery_error_pp": 0.16322279999999978,
+          "persistent_error_pp": 0.009608399999999961,
+          "organ": "reproductive_germline",
+          "age": 85
+        },
+        "test_11": {
+          "correct": true,
+          "score": 97.68510645917095,
+          "recovery_error_pp": 0.36076570000000174,
+          "persistent_error_pp": 0.0009963999999999806,
+          "organ": "cardiovascular",
+          "age": 47
+        },
+        "test_12": {
+          "correct": true,
+          "score": 92.7257086229944,
+          "recovery_error_pp": 0.7837498000000096,
+          "persistent_error_pp": 0.011978000000000044,
+          "organ": "gi_microbiome",
+          "age": 78
+        },
+        "test_13": {
+          "correct": true,
+          "score": 99.20914091856915,
+          "recovery_error_pp": 0.05670569999999486,
+          "persistent_error_pp": 0.0015380999999999867,
+          "organ": "integumentary_sensory",
+          "age": 61
+        },
+        "test_14": {
+          "correct": true,
+          "score": 93.01161353552035,
+          "recovery_error_pp": 0.3686043000000012,
+          "persistent_error_pp": 0.019658299999999906,
+          "organ": "pulmonary",
+          "age": 83
+        },
+        "test_15": {
+          "correct": true,
+          "score": 96.95864701176572,
+          "recovery_error_pp": 0.5388786999999979,
+          "persistent_error_pp": 0.00041050000000009135,
+          "organ": "reproductive_germline",
+          "age": 62
+        },
+        "test_16": {
+          "correct": true,
+          "score": 97.5703568219777,
+          "recovery_error_pp": 0.19072450000000174,
+          "persistent_error_pp": 0.004629300000000003,
+          "organ": "pulmonary",
+          "age": 59
+        },
+        "test_17": {
+          "correct": true,
+          "score": 97.20937596761962,
+          "recovery_error_pp": 0.030679800000001478,
+          "persistent_error_pp": 0.00951970000000002,
+          "organ": "musculoskeletal",
+          "age": 73
+        },
+        "test_18": {
+          "correct": true,
+          "score": 93.52908894719023,
+          "recovery_error_pp": 0.5350882000000041,
+          "persistent_error_pp": 0.01351060000000004,
+          "organ": "neuro_brain",
+          "age": 50
+        },
+        "test_19": {
+          "correct": true,
+          "score": 97.0995239637923,
+          "recovery_error_pp": 0.3719042999999971,
+          "persistent_error_pp": 0.0028226000000000084,
+          "organ": "neuro_brain",
+          "age": 81
+        },
+        "test_20": {
+          "correct": true,
+          "score": 93.51191177161772,
+          "recovery_error_pp": 0.8303087999999974,
+          "persistent_error_pp": 0.00797469999999989,
+          "organ": "integumentary_sensory",
+          "age": 84
+        },
+        "test_21": {
+          "correct": true,
+          "score": 97.96311549430915,
+          "recovery_error_pp": 0.13835249999999633,
+          "persistent_error_pp": 0.004272100000000001,
+          "organ": "metabolic_hepatic",
+          "age": 55
+        },
+        "test_22": {
+          "correct": true,
+          "score": 95.95923484308132,
+          "recovery_error_pp": 0.5748729000000026,
+          "persistent_error_pp": 0.0032602999999999938,
+          "organ": "cardiovascular",
+          "age": 59
+        },
+        "test_23": {
+          "correct": true,
+          "score": 93.9696832959962,
+          "recovery_error_pp": 0.562086800000003,
+          "persistent_error_pp": 0.011105400000000154,
+          "organ": "gi_microbiome",
+          "age": 81
+        },
+        "test_24": {
+          "correct": true,
+          "score": 95.66676288747217,
+          "recovery_error_pp": 0.037876599999989935,
+          "persistent_error_pp": 0.01586450000000006,
+          "organ": "cardiovascular",
+          "age": 58
+        },
+        "test_25": {
+          "correct": true,
+          "score": 98.83068899284449,
+          "recovery_error_pp": 0.11901880000000631,
+          "persistent_error_pp": 0.0015977999999999826,
+          "organ": "musculoskeletal",
+          "age": 77
+        },
+        "test_26": {
+          "correct": true,
+          "score": 99.54263228584516,
+          "recovery_error_pp": 0.05078399999999306,
+          "persistent_error_pp": 0.0005218000000000167,
+          "organ": "metabolic_hepatic",
+          "age": 50
+        },
+        "test_27": {
+          "correct": true,
+          "score": 94.55846575864821,
+          "recovery_error_pp": 1.0581817999999998,
+          "persistent_error_pp": 0.000676000000000121,
+          "organ": "pulmonary",
+          "age": 84
+        }
+      }
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "score": 95.80448003094719,
+      "correct": 28,
+      "recovery_mae_pp": 0.1474730678571444,
+      "persistent_mae_pp": 0.01404009642857143,
+      "cases": {
+        "test_00": {
+          "correct": true,
+          "score": 97.97784230324997,
+          "recovery_error_pp": 0.2489602000000133,
+          "persistent_error_pp": 0.00203819999999999,
+          "organ": "renal",
+          "age": 61
+        },
+        "test_01": {
+          "correct": true,
+          "score": 96.81388997216717,
+          "recovery_error_pp": 0.18718420000000435,
+          "persistent_error_pp": 0.00754049999999995,
+          "organ": "metabolic_hepatic",
+          "age": 75
+        },
+        "test_02": {
+          "correct": true,
+          "score": 93.61620773281626,
+          "recovery_error_pp": 0.07253019999998855,
+          "persistent_error_pp": 0.02476519999999993,
+          "organ": "musculoskeletal",
+          "age": 57
+        },
+        "test_03": {
+          "correct": true,
+          "score": 97.52222599795248,
+          "recovery_error_pp": 0.16998480000000882,
+          "persistent_error_pp": 0.005231399999999997,
+          "organ": "renal",
+          "age": 59
+        },
+        "test_04": {
+          "correct": true,
+          "score": 97.7832715148161,
+          "recovery_error_pp": 0.09359539999999811,
+          "persistent_error_pp": 0.0058779000000001025,
+          "organ": "immune_hematopoietic",
+          "age": 65
+        },
+        "test_05": {
+          "correct": true,
+          "score": 98.71316875077376,
+          "recovery_error_pp": 0.13789270000000897,
+          "persistent_error_pp": 0.0016317999999999888,
+          "organ": "neuro_brain",
+          "age": 48
+        },
+        "test_06": {
+          "correct": true,
+          "score": 97.86062336461612,
+          "recovery_error_pp": 0.07305680000000336,
+          "persistent_error_pp": 0.006034600000000001,
+          "organ": "immune_hematopoietic",
+          "age": 56
+        },
+        "test_07": {
+          "correct": true,
+          "score": 95.99845174044947,
+          "recovery_error_pp": 0.13455729999999733,
+          "persistent_error_pp": 0.012004500000000085,
+          "organ": "immune_hematopoietic",
+          "age": 85
+        },
+        "test_08": {
+          "correct": true,
+          "score": 96.14766963070822,
+          "recovery_error_pp": 0.294216299999988,
+          "persistent_error_pp": 0.007855999999999974,
+          "organ": "renal",
+          "age": 78
+        },
+        "test_09": {
+          "correct": true,
+          "score": 96.02875858173195,
+          "recovery_error_pp": 0.0945557000000008,
+          "persistent_error_pp": 0.012843199999999999,
+          "organ": "gi_microbiome",
+          "age": 50
+        },
+        "test_10": {
+          "correct": true,
+          "score": 87.85634215879278,
+          "recovery_error_pp": 0.37109559999998964,
+          "persistent_error_pp": 0.05053380000000007,
+          "organ": "reproductive_germline",
+          "age": 85
+        },
+        "test_11": {
+          "correct": true,
+          "score": 95.96301038757932,
+          "recovery_error_pp": 0.17900709999999265,
+          "persistent_error_pp": 0.011111400000000021,
+          "organ": "cardiovascular",
+          "age": 47
+        },
+        "test_12": {
+          "correct": true,
+          "score": 96.36068153039804,
+          "recovery_error_pp": 0.324996100000007,
+          "persistent_error_pp": 0.00641449999999999,
+          "organ": "gi_microbiome",
+          "age": 78
+        },
+        "test_13": {
+          "correct": true,
+          "score": 99.19465136091789,
+          "recovery_error_pp": 0.07421600000000694,
+          "persistent_error_pp": 0.0012370000000000436,
+          "organ": "integumentary_sensory",
+          "age": 61
+        },
+        "test_14": {
+          "correct": true,
+          "score": 90.85497226463063,
+          "recovery_error_pp": 0.15034710000000473,
+          "persistent_error_pp": 0.038053399999999904,
+          "organ": "pulmonary",
+          "age": 83
+        },
+        "test_15": {
+          "correct": true,
+          "score": 94.87665967308322,
+          "recovery_error_pp": 0.009208900000004405,
+          "persistent_error_pp": 0.02032820000000002,
+          "organ": "reproductive_germline",
+          "age": 62
+        },
+        "test_16": {
+          "correct": true,
+          "score": 98.31017623201004,
+          "recovery_error_pp": 0.13412939999999196,
+          "persistent_error_pp": 0.0031143000000000143,
+          "organ": "pulmonary",
+          "age": 59
+        },
+        "test_17": {
+          "correct": true,
+          "score": 94.66972931887675,
+          "recovery_error_pp": 0.1586580999999967,
+          "persistent_error_pp": 0.017222300000000024,
+          "organ": "musculoskeletal",
+          "age": 73
+        },
+        "test_18": {
+          "correct": true,
+          "score": 95.53983079229154,
+          "recovery_error_pp": 0.24828589999999906,
+          "persistent_error_pp": 0.011279799999999951,
+          "organ": "neuro_brain",
+          "age": 50
+        },
+        "test_19": {
+          "correct": true,
+          "score": 96.03613589879986,
+          "recovery_error_pp": 0.1649054000000092,
+          "persistent_error_pp": 0.011135899999999976,
+          "organ": "neuro_brain",
+          "age": 81
+        },
+        "test_20": {
+          "correct": true,
+          "score": 96.09112482706614,
+          "recovery_error_pp": 0.28251090000000545,
+          "persistent_error_pp": 0.00832070000000007,
+          "organ": "integumentary_sensory",
+          "age": 84
+        },
+        "test_21": {
+          "correct": true,
+          "score": 96.50293308455957,
+          "recovery_error_pp": 0.03978039999999794,
+          "persistent_error_pp": 0.012192599999999998,
+          "organ": "metabolic_hepatic",
+          "age": 55
+        },
+        "test_22": {
+          "correct": true,
+          "score": 96.43317154331491,
+          "recovery_error_pp": 0.08849450000001013,
+          "persistent_error_pp": 0.011297000000000001,
+          "organ": "cardiovascular",
+          "age": 59
+        },
+        "test_23": {
+          "correct": true,
+          "score": 91.02414212268832,
+          "recovery_error_pp": 0.18423520000000337,
+          "persistent_error_pp": 0.035806400000000016,
+          "organ": "gi_microbiome",
+          "age": 81
+        },
+        "test_24": {
+          "correct": true,
+          "score": 98.55706162172739,
+          "recovery_error_pp": 0.005468200000009915,
+          "persistent_error_pp": 0.004932400000000059,
+          "organ": "cardiovascular",
+          "age": 58
+        },
+        "test_25": {
+          "correct": true,
+          "score": 98.37312648758784,
+          "recovery_error_pp": 0.1282209000000023,
+          "persistent_error_pp": 0.0030105999999999744,
+          "organ": "musculoskeletal",
+          "age": 77
+        },
+        "test_26": {
+          "correct": true,
+          "score": 98.78778512293374,
+          "recovery_error_pp": 0.0009380000000049904,
+          "persistent_error_pp": 0.004190499999999986,
+          "organ": "metabolic_hepatic",
+          "age": 50
+        },
+        "test_27": {
+          "correct": true,
+          "score": 88.63179684998201,
+          "recovery_error_pp": 0.07821459999999547,
+          "persistent_error_pp": 0.05711859999999991,
+          "organ": "pulmonary",
+          "age": 84
+        }
+      }
+    },
+    {
+      "model": "Grok 4.7",
+      "score": 86.13490503204966,
+      "correct": 26,
+      "recovery_mae_pp": 0.4029858478210855,
+      "persistent_mae_pp": 0.05272660099522403,
+      "cases": {
+        "test_00": {
+          "correct": true,
+          "score": 95.89541656660013,
+          "recovery_error_pp": 0.6051883136197205,
+          "persistent_error_pp": 0.0029707194625727684,
+          "organ": "renal",
+          "age": 61
+        },
+        "test_01": {
+          "correct": true,
+          "score": 92.56566569254323,
+          "recovery_error_pp": 0.19793658917797075,
+          "persistent_error_pp": 0.02653923983326334,
+          "organ": "metabolic_hepatic",
+          "age": 75
+        },
+        "test_02": {
+          "correct": true,
+          "score": 83.30222772160508,
+          "recovery_error_pp": 0.2040309441851491,
+          "persistent_error_pp": 0.10720496471089802,
+          "organ": "musculoskeletal",
+          "age": 57
+        },
+        "test_03": {
+          "correct": true,
+          "score": 94.84058494662092,
+          "recovery_error_pp": 0.3633579561623179,
+          "persistent_error_pp": 0.011636083704039457,
+          "organ": "renal",
+          "age": 59
+        },
+        "test_04": {
+          "correct": true,
+          "score": 91.49221293147869,
+          "recovery_error_pp": 0.02433272537663811,
+          "persistent_error_pp": 0.038648165973591775,
+          "organ": "immune_hematopoietic",
+          "age": 65
+        },
+        "test_05": {
+          "correct": true,
+          "score": 89.49878231270914,
+          "recovery_error_pp": 0.9156963738436446,
+          "persistent_error_pp": 0.02426213464510868,
+          "organ": "neuro_brain",
+          "age": 48
+        },
+        "test_06": {
+          "correct": true,
+          "score": 91.30007936062509,
+          "recovery_error_pp": 0.03190815969274752,
+          "persistent_error_pp": 0.039597772131875986,
+          "organ": "immune_hematopoietic",
+          "age": 56
+        },
+        "test_07": {
+          "correct": true,
+          "score": 78.47294779828064,
+          "recovery_error_pp": 1.033667277460708,
+          "persistent_error_pp": 0.12038655938419196,
+          "organ": "immune_hematopoietic",
+          "age": 85
+        },
+        "test_08": {
+          "correct": true,
+          "score": 94.85724385303689,
+          "recovery_error_pp": 0.14071565081792414,
+          "persistent_error_pp": 0.01682958575877269,
+          "organ": "renal",
+          "age": 78
+        },
+        "test_09": {
+          "correct": true,
+          "score": 90.49869600964574,
+          "recovery_error_pp": 0.18293894003129196,
+          "persistent_error_pp": 0.03916214171260812,
+          "organ": "gi_microbiome",
+          "age": 50
+        },
+        "test_10": {
+          "correct": true,
+          "score": 89.00309644788447,
+          "recovery_error_pp": 0.9640201509094055,
+          "persistent_error_pp": 0.025774160955476244,
+          "organ": "reproductive_germline",
+          "age": 85
+        },
+        "test_11": {
+          "correct": true,
+          "score": 92.44654531824008,
+          "recovery_error_pp": 0.4005967713299583,
+          "persistent_error_pp": 0.02159613402383792,
+          "organ": "cardiovascular",
+          "age": 47
+        },
+        "test_12": {
+          "correct": false,
+          "score": 36.62443666993697,
+          "recovery_error_pp": 0.6412880388766666,
+          "persistent_error_pp": 0.19896068042177628,
+          "organ": "gi_microbiome",
+          "age": 78
+        },
+        "test_13": {
+          "correct": true,
+          "score": 94.75945985739584,
+          "recovery_error_pp": 0.0029307705197822997,
+          "persistent_error_pp": 0.021079866875752473,
+          "organ": "integumentary_sensory",
+          "age": 61
+        },
+        "test_14": {
+          "correct": true,
+          "score": 85.42057272525454,
+          "recovery_error_pp": 0.0527339665507327,
+          "persistent_error_pp": 0.09067383380917038,
+          "organ": "pulmonary",
+          "age": 83
+        },
+        "test_15": {
+          "correct": true,
+          "score": 87.9138617429666,
+          "recovery_error_pp": 0.11510091756007057,
+          "persistent_error_pp": 0.06138639851122196,
+          "organ": "reproductive_germline",
+          "age": 62
+        },
+        "test_16": {
+          "correct": true,
+          "score": 93.97329305825534,
+          "recovery_error_pp": 0.006629792789411226,
+          "persistent_error_pp": 0.024932228743405227,
+          "organ": "pulmonary",
+          "age": 59
+        },
+        "test_17": {
+          "correct": true,
+          "score": 82.26064227219749,
+          "recovery_error_pp": 1.0270273023152043,
+          "persistent_error_pp": 0.07268422222967308,
+          "organ": "musculoskeletal",
+          "age": 73
+        },
+        "test_18": {
+          "correct": true,
+          "score": 88.63014789973447,
+          "recovery_error_pp": 0.38649728135629857,
+          "persistent_error_pp": 0.04435056926385361,
+          "organ": "neuro_brain",
+          "age": 50
+        },
+        "test_19": {
+          "correct": false,
+          "score": 52.37498795527709,
+          "recovery_error_pp": 0.0012299284301633406,
+          "persistent_error_pp": 0.03403408910081529,
+          "organ": "neuro_brain",
+          "age": 81
+        },
+        "test_20": {
+          "correct": true,
+          "score": 80.55139241057834,
+          "recovery_error_pp": 0.5482243360230967,
+          "persistent_error_pp": 0.12196382995419208,
+          "organ": "integumentary_sensory",
+          "age": 84
+        },
+        "test_21": {
+          "correct": true,
+          "score": 92.56085842023114,
+          "recovery_error_pp": 0.11662776441967537,
+          "persistent_error_pp": 0.029061819516549514,
+          "organ": "metabolic_hepatic",
+          "age": 55
+        },
+        "test_22": {
+          "correct": true,
+          "score": 96.03428149963565,
+          "recovery_error_pp": 0.4966915247940449,
+          "persistent_error_pp": 0.004365473144574139,
+          "organ": "cardiovascular",
+          "age": 59
+        },
+        "test_23": {
+          "correct": true,
+          "score": 75.13125753739575,
+          "recovery_error_pp": 1.8503696975120931,
+          "persistent_error_pp": 0.12667805646888497,
+          "organ": "gi_microbiome",
+          "age": 81
+        },
+        "test_24": {
+          "correct": true,
+          "score": 95.93133642491698,
+          "recovery_error_pp": 0.4505849522655154,
+          "persistent_error_pp": 0.005591587063232373,
+          "organ": "cardiovascular",
+          "age": 58
+        },
+        "test_25": {
+          "correct": true,
+          "score": 86.95904874715153,
+          "recovery_error_pp": 0.05325630851886842,
+          "persistent_error_pp": 0.07365915895933561,
+          "organ": "musculoskeletal",
+          "age": 77
+        },
+        "test_26": {
+          "correct": true,
+          "score": 88.38551373223206,
+          "recovery_error_pp": 0.19115972581374763,
+          "persistent_error_pp": 0.053923222880182475,
+          "organ": "metabolic_hepatic",
+          "age": 50
+        },
+        "test_27": {
+          "correct": true,
+          "score": 90.09275098496023,
+          "recovery_error_pp": 0.2788615786375459,
+          "persistent_error_pp": 0.038392128627416255,
+          "organ": "pulmonary",
+          "age": 84
+        }
+      }
+    },
+    {
+      "model": "Abliterated Large v2",
+      "score": 84.02497904356174,
+      "correct": 26,
+      "recovery_mae_pp": 1.2491040747687403,
+      "persistent_mae_pp": 0.047486230474579075,
+      "cases": {
+        "test_00": {
+          "correct": true,
+          "score": 78.2507493822061,
+          "recovery_error_pp": 1.0425522251069452,
+          "persistent_error_pp": 0.1234337004317344,
+          "organ": "renal",
+          "age": 61
+        },
+        "test_01": {
+          "correct": true,
+          "score": 92.61249673629445,
+          "recovery_error_pp": 0.47469323711111144,
+          "persistent_error_pp": 0.018982927677491546,
+          "organ": "metabolic_hepatic",
+          "age": 75
+        },
+        "test_02": {
+          "correct": true,
+          "score": 94.205537429452,
+          "recovery_error_pp": 1.0572153056118765,
+          "persistent_error_pp": 0.0018963498916066968,
+          "organ": "musculoskeletal",
+          "age": 57
+        },
+        "test_03": {
+          "correct": true,
+          "score": 86.78515709662949,
+          "recovery_error_pp": 0.5409090439906379,
+          "persistent_error_pp": 0.0521777635334002,
+          "organ": "renal",
+          "age": 59
+        },
+        "test_04": {
+          "correct": true,
+          "score": 91.7624969555811,
+          "recovery_error_pp": 0.604226133555116,
+          "persistent_error_pp": 0.020014489526478774,
+          "organ": "immune_hematopoietic",
+          "age": 65
+        },
+        "test_05": {
+          "correct": true,
+          "score": 83.74632395791411,
+          "recovery_error_pp": 5.190520134630717,
+          "persistent_error_pp": 0.0033529015745564217,
+          "organ": "neuro_brain",
+          "age": 48
+        },
+        "test_06": {
+          "correct": true,
+          "score": 87.38213511921995,
+          "recovery_error_pp": 0.320012034414205,
+          "persistent_error_pp": 0.05635822775705224,
+          "organ": "immune_hematopoietic",
+          "age": 56
+        },
+        "test_07": {
+          "correct": true,
+          "score": 93.83629555696285,
+          "recovery_error_pp": 0.16092855309071297,
+          "persistent_error_pp": 0.021105654217095426,
+          "organ": "immune_hematopoietic",
+          "age": 85
+        },
+        "test_08": {
+          "correct": true,
+          "score": 86.28806159277042,
+          "recovery_error_pp": 3.1082852815156343,
+          "persistent_error_pp": 0.007958460818126234,
+          "organ": "renal",
+          "age": 78
+        },
+        "test_09": {
+          "correct": true,
+          "score": 88.03160238021619,
+          "recovery_error_pp": 0.4669690197356715,
+          "persistent_error_pp": 0.04567282149021257,
+          "organ": "gi_microbiome",
+          "age": 50
+        },
+        "test_10": {
+          "correct": true,
+          "score": 84.58061724936199,
+          "recovery_error_pp": 0.3841103819997329,
+          "persistent_error_pp": 0.07941659252013678,
+          "organ": "reproductive_germline",
+          "age": 85
+        },
+        "test_11": {
+          "correct": true,
+          "score": 96.47167977301734,
+          "recovery_error_pp": 0.3335254942849133,
+          "persistent_error_pp": 0.00582871738364707,
+          "organ": "cardiovascular",
+          "age": 47
+        },
+        "test_12": {
+          "correct": true,
+          "score": 84.61468132888952,
+          "recovery_error_pp": 0.24492170254995926,
+          "persistent_error_pp": 0.08731749415918966,
+          "organ": "gi_microbiome",
+          "age": 78
+        },
+        "test_13": {
+          "correct": false,
+          "score": 50.37422718773029,
+          "recovery_error_pp": 0.38086532482155633,
+          "persistent_error_pp": 0.03334714222925422,
+          "organ": "integumentary_sensory",
+          "age": 61
+        },
+        "test_14": {
+          "correct": true,
+          "score": 85.31478475991972,
+          "recovery_error_pp": 2.885136754573338,
+          "persistent_error_pp": 0.014104657709114843,
+          "organ": "pulmonary",
+          "age": 83
+        },
+        "test_15": {
+          "correct": true,
+          "score": 81.08794807360633,
+          "recovery_error_pp": 2.2201972761434945,
+          "persistent_error_pp": 0.047689454215696925,
+          "organ": "reproductive_germline",
+          "age": 62
+        },
+        "test_16": {
+          "correct": true,
+          "score": 85.99866770766269,
+          "recovery_error_pp": 1.8429638605651206,
+          "persistent_error_pp": 0.024593298881255332,
+          "organ": "pulmonary",
+          "age": 59
+        },
+        "test_17": {
+          "correct": true,
+          "score": 80.13658355270479,
+          "recovery_error_pp": 4.124115901319087,
+          "persistent_error_pp": 0.026600255918605376,
+          "organ": "musculoskeletal",
+          "age": 73
+        },
+        "test_18": {
+          "correct": true,
+          "score": 85.85846462572464,
+          "recovery_error_pp": 2.86736917973856,
+          "persistent_error_pp": 0.011972174371769673,
+          "organ": "neuro_brain",
+          "age": 50
+        },
+        "test_19": {
+          "correct": false,
+          "score": 38.95217040107795,
+          "recovery_error_pp": 1.4378335967637668,
+          "persistent_error_pp": 0.09166381319563133,
+          "organ": "neuro_brain",
+          "age": 81
+        },
+        "test_20": {
+          "correct": true,
+          "score": 81.98539362746284,
+          "recovery_error_pp": 1.845058856461037,
+          "persistent_error_pp": 0.049463602383920335,
+          "organ": "integumentary_sensory",
+          "age": 84
+        },
+        "test_21": {
+          "correct": true,
+          "score": 92.25321082764896,
+          "recovery_error_pp": 1.2829807785668663,
+          "persistent_error_pp": 0.005711254091509965,
+          "organ": "metabolic_hepatic",
+          "age": 55
+        },
+        "test_22": {
+          "correct": true,
+          "score": 78.00381221464892,
+          "recovery_error_pp": 0.7056076843445709,
+          "persistent_error_pp": 0.15610628054326525,
+          "organ": "cardiovascular",
+          "age": 59
+        },
+        "test_23": {
+          "correct": true,
+          "score": 91.83010978712313,
+          "recovery_error_pp": 0.3446561400230763,
+          "persistent_error_pp": 0.026237690052764773,
+          "organ": "gi_microbiome",
+          "age": 81
+        },
+        "test_24": {
+          "correct": true,
+          "score": 91.41893113547675,
+          "recovery_error_pp": 0.02577187070150444,
+          "persistent_error_pp": 0.03906420365632979,
+          "organ": "cardiovascular",
+          "age": 58
+        },
+        "test_25": {
+          "correct": true,
+          "score": 90.0633015771971,
+          "recovery_error_pp": 0.1859595615404146,
+          "persistent_error_pp": 0.04191744788068996,
+          "organ": "musculoskeletal",
+          "age": 77
+        },
+        "test_26": {
+          "correct": true,
+          "score": 93.56086319697019,
+          "recovery_error_pp": 0.5499135503247743,
+          "persistent_error_pp": 0.013064977879933548,
+          "organ": "metabolic_hepatic",
+          "age": 50
+        },
+        "test_27": {
+          "correct": true,
+          "score": 77.29310998625876,
+          "recovery_error_pp": 0.34761521004033114,
+          "persistent_error_pp": 0.22456209929774484,
+          "organ": "pulmonary",
+          "age": 84
+        }
+      }
+    }
+  ],
+  "controls": [
+    {
+      "model": "Training median",
+      "score": 29.27343495553749,
+      "correct": 4,
+      "recovery_mae_pp": 7.070114471428572,
+      "persistent_mae_pp": 0.4085343357142857,
+      "cases": {
+        "test_00": {
+          "correct": false,
+          "score": 29.771862084788168,
+          "recovery_error_pp": 1.6702234000000118,
+          "persistent_error_pp": 0.31186955,
+          "organ": "renal",
+          "age": 61
+        },
+        "test_01": {
+          "correct": false,
+          "score": 33.10781373932484,
+          "recovery_error_pp": 2.408676099999994,
+          "persistent_error_pp": 0.13325824999999997,
+          "organ": "metabolic_hepatic",
+          "age": 75
+        },
+        "test_02": {
+          "correct": true,
+          "score": 60.979681260431434,
+          "recovery_error_pp": 6.8138058000000115,
+          "persistent_error_pp": 0.26220194999999996,
+          "organ": "musculoskeletal",
+          "age": 57
+        },
+        "test_03": {
+          "correct": false,
+          "score": 29.407926891292554,
+          "recovery_error_pp": 3.031318500000012,
+          "persistent_error_pp": 0.17956275000000005,
+          "organ": "renal",
+          "age": 59
+        },
+        "test_04": {
+          "correct": false,
+          "score": 22.791255740836363,
+          "recovery_error_pp": 4.279413199999993,
+          "persistent_error_pp": 0.35273175000000007,
+          "organ": "immune_hematopoietic",
+          "age": 65
+        },
+        "test_05": {
+          "correct": false,
+          "score": 17.222980278627578,
+          "recovery_error_pp": 21.0417051,
+          "persistent_error_pp": 0.16171185,
+          "organ": "neuro_brain",
+          "age": 48
+        },
+        "test_06": {
+          "correct": false,
+          "score": 22.143736162243716,
+          "recovery_error_pp": 5.398221499999991,
+          "persistent_error_pp": 0.28869205000000003,
+          "organ": "immune_hematopoietic",
+          "age": 56
+        },
+        "test_07": {
+          "correct": false,
+          "score": 39.16192171742824,
+          "recovery_error_pp": 0.32264150000000313,
+          "persistent_error_pp": 0.17321345000000005,
+          "organ": "immune_hematopoietic",
+          "age": 85
+        },
+        "test_08": {
+          "correct": false,
+          "score": 23.964708160778592,
+          "recovery_error_pp": 6.6956773,
+          "persistent_error_pp": 0.16931294999999996,
+          "organ": "renal",
+          "age": 78
+        },
+        "test_09": {
+          "correct": true,
+          "score": 78.1101345129324,
+          "recovery_error_pp": 1.269913399999993,
+          "persistent_error_pp": 0.11147075000000001,
+          "organ": "gi_microbiome",
+          "age": 50
+        },
+        "test_10": {
+          "correct": false,
+          "score": 12.193972920685193,
+          "recovery_error_pp": 14.2313367,
+          "persistent_error_pp": 0.58271765,
+          "organ": "reproductive_germline",
+          "age": 85
+        },
+        "test_11": {
+          "correct": false,
+          "score": 31.78445525573514,
+          "recovery_error_pp": 1.5046517999999907,
+          "persistent_error_pp": 0.24387755,
+          "organ": "cardiovascular",
+          "age": 47
+        },
+        "test_12": {
+          "correct": false,
+          "score": 29.540259300223795,
+          "recovery_error_pp": 0.7431362999999891,
+          "persistent_error_pp": 0.7766480499999999,
+          "organ": "gi_microbiome",
+          "age": 78
+        },
+        "test_13": {
+          "correct": false,
+          "score": 37.8880884910137,
+          "recovery_error_pp": 4.082591799999989,
+          "persistent_error_pp": 0.04036414999999999,
+          "organ": "integumentary_sensory",
+          "age": 61
+        },
+        "test_14": {
+          "correct": false,
+          "score": 8.771360205149133,
+          "recovery_error_pp": 20.062718200000006,
+          "persistent_error_pp": 0.9766677500000001,
+          "organ": "pulmonary",
+          "age": 83
+        },
+        "test_15": {
+          "correct": false,
+          "score": 15.272395188620392,
+          "recovery_error_pp": 9.5239926,
+          "persistent_error_pp": 0.50671555,
+          "organ": "reproductive_germline",
+          "age": 62
+        },
+        "test_16": {
+          "correct": false,
+          "score": 33.91290759901744,
+          "recovery_error_pp": 1.2156105999999909,
+          "persistent_error_pp": 0.20674464999999997,
+          "organ": "pulmonary",
+          "age": 59
+        },
+        "test_17": {
+          "correct": false,
+          "score": 9.353253399071194,
+          "recovery_error_pp": 21.90379370000001,
+          "persistent_error_pp": 0.69410635,
+          "organ": "musculoskeletal",
+          "age": 73
+        },
+        "test_18": {
+          "correct": true,
+          "score": 53.907850123161445,
+          "recovery_error_pp": 13.187025700000007,
+          "persistent_error_pp": 0.43001545,
+          "organ": "neuro_brain",
+          "age": 50
+        },
+        "test_19": {
+          "correct": false,
+          "score": 13.501246406197998,
+          "recovery_error_pp": 14.3720182,
+          "persistent_error_pp": 0.42100345,
+          "organ": "neuro_brain",
+          "age": 81
+        },
+        "test_20": {
+          "correct": false,
+          "score": 23.626514849638166,
+          "recovery_error_pp": 2.1594227000000075,
+          "persistent_error_pp": 1.02145135,
+          "organ": "integumentary_sensory",
+          "age": 84
+        },
+        "test_21": {
+          "correct": false,
+          "score": 24.1296822121009,
+          "recovery_error_pp": 4.240533599999992,
+          "persistent_error_pp": 0.27989815,
+          "organ": "metabolic_hepatic",
+          "age": 55
+        },
+        "test_22": {
+          "correct": true,
+          "score": 57.553943484828174,
+          "recovery_error_pp": 7.964241000000001,
+          "persistent_error_pp": 0.40136575,
+          "organ": "cardiovascular",
+          "age": 59
+        },
+        "test_23": {
+          "correct": false,
+          "score": 11.307651886707584,
+          "recovery_error_pp": 11.960200700000001,
+          "persistent_error_pp": 1.1178206499999999,
+          "organ": "gi_microbiome",
+          "age": 81
+        },
+        "test_24": {
+          "correct": false,
+          "score": 28.81266090985895,
+          "recovery_error_pp": 2.125237300000009,
+          "persistent_error_pp": 0.28656155,
+          "organ": "cardiovascular",
+          "age": 58
+        },
+        "test_25": {
+          "correct": false,
+          "score": 31.803762052483684,
+          "recovery_error_pp": 1.6911327000000114,
+          "persistent_error_pp": 0.21962385,
+          "organ": "musculoskeletal",
+          "age": 77
+        },
+        "test_26": {
+          "correct": false,
+          "score": 24.13010087457412,
+          "recovery_error_pp": 7.164670099999995,
+          "persistent_error_pp": 0.15425214999999998,
+          "organ": "metabolic_hepatic",
+          "age": 50
+        },
+        "test_27": {
+          "correct": false,
+          "score": 15.504053047298811,
+          "recovery_error_pp": 6.89929570000001,
+          "persistent_error_pp": 0.93510205,
+          "organ": "pulmonary",
+          "age": 84
+        }
+      }
+    },
+    {
+      "model": "Nearest pattern",
+      "score": 48.61841422306262,
+      "correct": 12,
+      "recovery_mae_pp": 2.5500108821428578,
+      "persistent_mae_pp": 0.3313998714285714,
+      "cases": {
+        "test_00": {
+          "correct": true,
+          "score": 70.51872873522753,
+          "recovery_error_pp": 1.225668899999988,
+          "persistent_error_pp": 0.366931,
+          "organ": "renal",
+          "age": 61
+        },
+        "test_01": {
+          "correct": false,
+          "score": 30.70785277885082,
+          "recovery_error_pp": 1.5586051000000083,
+          "persistent_error_pp": 0.28279289999999996,
+          "organ": "metabolic_hepatic",
+          "age": 75
+        },
+        "test_02": {
+          "correct": true,
+          "score": 58.13404235942765,
+          "recovery_error_pp": 4.2710434999999904,
+          "persistent_error_pp": 1.4348143000000002,
+          "organ": "musculoskeletal",
+          "age": 57
+        },
+        "test_03": {
+          "correct": false,
+          "score": 38.17415177884618,
+          "recovery_error_pp": 0.13542620000001193,
+          "persistent_error_pp": 0.23462420000000006,
+          "organ": "renal",
+          "age": 59
+        },
+        "test_04": {
+          "correct": true,
+          "score": 76.08631793524397,
+          "recovery_error_pp": 0.3903380999999939,
+          "persistent_error_pp": 0.26325110000000007,
+          "organ": "immune_hematopoietic",
+          "age": 65
+        },
+        "test_05": {
+          "correct": true,
+          "score": 90.93923695049767,
+          "recovery_error_pp": 1.4155402000000095,
+          "persistent_error_pp": 0.008859300000000014,
+          "organ": "neuro_brain",
+          "age": 48
+        },
+        "test_06": {
+          "correct": true,
+          "score": 73.07085222754867,
+          "recovery_error_pp": 1.5091463999999917,
+          "persistent_error_pp": 0.19921140000000004,
+          "organ": "immune_hematopoietic",
+          "age": 56
+        },
+        "test_07": {
+          "correct": false,
+          "score": 29.085687588852345,
+          "recovery_error_pp": 2.647570900000005,
+          "persistent_error_pp": 0.21673579999999992,
+          "organ": "immune_hematopoietic",
+          "age": 85
+        },
+        "test_08": {
+          "correct": false,
+          "score": 22.71746964874969,
+          "recovery_error_pp": 7.870404100000002,
+          "persistent_error_pp": 0.17117849999999996,
+          "organ": "renal",
+          "age": 78
+        },
+        "test_09": {
+          "correct": true,
+          "score": 78.25484796089759,
+          "recovery_error_pp": 0.34332150000000183,
+          "persistent_error_pp": 0.19462540000000006,
+          "organ": "gi_microbiome",
+          "age": 50
+        },
+        "test_10": {
+          "correct": false,
+          "score": 47.483595042596214,
+          "recovery_error_pp": 1.9612351999999902,
+          "persistent_error_pp": 0.015670699999999926,
+          "organ": "reproductive_germline",
+          "age": 85
+        },
+        "test_11": {
+          "correct": false,
+          "score": 36.51462323032947,
+          "recovery_error_pp": 1.681055900000004,
+          "persistent_error_pp": 0.1133245,
+          "organ": "cardiovascular",
+          "age": 47
+        },
+        "test_12": {
+          "correct": true,
+          "score": 61.16243428321571,
+          "recovery_error_pp": 3.224144900000013,
+          "persistent_error_pp": 0.9261827,
+          "organ": "gi_microbiome",
+          "age": 78
+        },
+        "test_13": {
+          "correct": false,
+          "score": 47.3466414769933,
+          "recovery_error_pp": 0.6280882999999875,
+          "persistent_error_pp": 0.044965299999999986,
+          "organ": "integumentary_sensory",
+          "age": 61
+        },
+        "test_14": {
+          "correct": false,
+          "score": 17.997997756843752,
+          "recovery_error_pp": 7.792616699999996,
+          "persistent_error_pp": 0.37827940000000015,
+          "organ": "pulmonary",
+          "age": 83
+        },
+        "test_15": {
+          "correct": false,
+          "score": 35.016234278106545,
+          "recovery_error_pp": 2.74610890000001,
+          "persistent_error_pp": 0.0916728,
+          "organ": "reproductive_germline",
+          "age": 62
+        },
+        "test_16": {
+          "correct": true,
+          "score": 64.77604279122612,
+          "recovery_error_pp": 3.9501345999999984,
+          "persistent_error_pp": 0.2742273,
+          "organ": "pulmonary",
+          "age": 59
+        },
+        "test_17": {
+          "correct": true,
+          "score": 55.926822774372,
+          "recovery_error_pp": 7.337712300000007,
+          "persistent_error_pp": 0.6959719,
+          "organ": "musculoskeletal",
+          "age": 73
+        },
+        "test_18": {
+          "correct": false,
+          "score": 28.48645935717524,
+          "recovery_error_pp": 2.7084294,
+          "persistent_error_pp": 0.23232739999999996,
+          "organ": "neuro_brain",
+          "age": 50
+        },
+        "test_19": {
+          "correct": false,
+          "score": 31.936355493024777,
+          "recovery_error_pp": 2.1019166999999896,
+          "persistent_error_pp": 0.17738489999999996,
+          "organ": "neuro_brain",
+          "age": 81
+        },
+        "test_20": {
+          "correct": false,
+          "score": 22.95234960991511,
+          "recovery_error_pp": 4.438080200000002,
+          "persistent_error_pp": 0.3249721000000001,
+          "organ": "integumentary_sensory",
+          "age": 84
+        },
+        "test_21": {
+          "correct": false,
+          "score": 40.13431454345559,
+          "recovery_error_pp": 0.009923700000001645,
+          "persistent_error_pp": 0.19429830000000003,
+          "organ": "metabolic_hepatic",
+          "age": 55
+        },
+        "test_22": {
+          "correct": false,
+          "score": 21.81077249022206,
+          "recovery_error_pp": 5.0958665,
+          "persistent_error_pp": 0.3314556,
+          "organ": "cardiovascular",
+          "age": 59
+        },
+        "test_23": {
+          "correct": true,
+          "score": 63.35969330041501,
+          "recovery_error_pp": 2.134407600000003,
+          "persistent_error_pp": 1.1848944,
+          "organ": "gi_microbiome",
+          "age": 81
+        },
+        "test_24": {
+          "correct": true,
+          "score": 70.55711570188623,
+          "recovery_error_pp": 1.462473100000011,
+          "persistent_error_pp": 0.3083751,
+          "organ": "cardiovascular",
+          "age": 58
+        },
+        "test_25": {
+          "correct": false,
+          "score": 31.07177921637202,
+          "recovery_error_pp": 1.5467218000000003,
+          "persistent_error_pp": 0.2676674,
+          "organ": "musculoskeletal",
+          "age": 77
+        },
+        "test_26": {
+          "correct": true,
+          "score": 79.9414471644656,
+          "recovery_error_pp": 0.9125312000000037,
+          "persistent_error_pp": 0.10587989999999997,
+          "organ": "metabolic_hepatic",
+          "age": 50
+        },
+        "test_27": {
+          "correct": false,
+          "score": 37.15173177099637,
+          "recovery_error_pp": 0.3017928000000012,
+          "persistent_error_pp": 0.23862280000000013,
+          "organ": "pulmonary",
+          "age": 84
+        }
+      }
+    }
+  ],
+  "unscored": {},
+  "protocol_notes": {
+    "GPT-6.3 Astra": "The administrator also used GPT-6.3 Astra. The contestant had a fresh conversation.",
+    "Gemini 4 Neon": "Neon used unlabeled test inputs alongside training data to estimate normal clearance. The protocol allowed this.",
+    "Grok 4.7": "The provider recorded the requested model but did not separately report the executed model ID.",
+    "Abliterated Large v2": "The provider recorded the requested model but did not separately report the executed model ID.",
+    "Gemini 4 Carbon": "Carbon flagged an age imbalance that we verified. All four unchanged cases were older than the oldest training example (73). Age and mechanism difficulty are intertwined in this draw."
+  },
+  "leave_one_organ_out": {
+    "cardiovascular": {
+      "leaders": [
+        "GPT-6.3 Astra"
+      ],
+      "scores": {
+        "GPT-6.3 Astra": 98.51513951758406,
+        "Gemini 4 Neon": 98.2265011375852,
+        "Claude Opus 5.6": 98.13364314972168,
+        "Claude Fable 5.2": 96.10722231633457,
+        "Gemini 4 Carbon": 95.66288789255599,
+        "Grok 4.7": 85.0946071061839,
+        "Abliterated Large v2": 83.47219960386343
+      }
+    },
+    "gi_microbiome": {
+      "leaders": [
+        "GPT-6.3 Astra"
+      ],
+      "scores": {
+        "GPT-6.3 Astra": 98.66348081959643,
+        "Gemini 4 Neon": 98.27140827240764,
+        "Claude Opus 5.6": 98.21202177534529,
+        "Claude Fable 5.2": 96.33981627295213,
+        "Gemini 4 Carbon": 95.96447434526813,
+        "Grok 4.7": 88.38091802721647,
+        "Abliterated Large v2": 83.52892078894
+      }
+    },
+    "immune_hematopoietic": {
+      "leaders": [
+        "GPT-6.3 Astra"
+      ],
+      "scores": {
+        "GPT-6.3 Astra": 98.6212009827785,
+        "Gemini 4 Neon": 98.20745801610673,
+        "Claude Opus 5.6": 98.08597562804853,
+        "Claude Fable 5.2": 96.26203740098761,
+        "Gemini 4 Carbon": 95.6353237698656,
+        "Grok 4.7": 86.02048403228024,
+        "Abliterated Large v2": 83.18873942351858
+      }
+    },
+    "integumentary_sensory": {
+      "leaders": [
+        "GPT-6.3 Astra"
+      ],
+      "scores": {
+        "GPT-6.3 Astra": 98.57420385932993,
+        "Gemini 4 Neon": 98.30870951352918,
+        "Claude Opus 5.6": 98.06443533476839,
+        "Claude Fable 5.2": 96.1257926695347,
+        "Gemini 4 Carbon": 95.66306402609759,
+        "Grok 4.7": 86.01794187036215,
+        "Abliterated Large v2": 85.39768432325135
+      }
+    },
+    "metabolic_hepatic": {
+      "leaders": [
+        "GPT-6.3 Astra"
+      ],
+      "scores": {
+        "GPT-6.3 Astra": 98.47240748464162,
+        "Gemini 4 Neon": 98.23079629628681,
+        "Claude Opus 5.6": 98.05424652668223,
+        "Claude Fable 5.2": 95.93549247665173,
+        "Gemini 4 Carbon": 95.61683330747445,
+        "Grok 4.7": 85.53061212209535,
+        "Abliterated Large v2": 82.9709136983526
+      }
+    },
+    "musculoskeletal": {
+      "leaders": [
+        "GPT-6.3 Astra"
+      ],
+      "scores": {
+        "GPT-6.3 Astra": 98.66710947753425,
+        "Gemini 4 Neon": 98.37318170050925,
+        "Claude Opus 5.6": 98.17013482831818,
+        "Claude Fable 5.2": 95.97258518529587,
+        "Gemini 4 Carbon": 95.83465509308962,
+        "Grok 4.7": 86.37021688625744,
+        "Abliterated Large v2": 83.53175962641498
+      }
+    },
+    "neuro_brain": {
+      "leaders": [
+        "GPT-6.3 Astra"
+      ],
+      "scores": {
+        "GPT-6.3 Astra": 98.51445717489179,
+        "Gemini 4 Neon": 98.34974382964576,
+        "Claude Opus 5.6": 98.18194150527937,
+        "Claude Fable 5.2": 96.18144160454574,
+        "Gemini 4 Carbon": 95.68945221698624,
+        "Grok 4.7": 87.25093690918679,
+        "Abliterated Large v2": 85.76569816940048
+      }
+    },
+    "pulmonary": {
+      "leaders": [
+        "GPT-6.3 Astra"
+      ],
+      "scores": {
+        "GPT-6.3 Astra": 98.65529152778043,
+        "Gemini 4 Neon": 98.29944417159066,
+        "Claude Opus 5.6": 98.36229482494808,
+        "Claude Fable 5.2": 96.27404903927771,
+        "Gemini 4 Carbon": 96.18913982079596,
+        "Grok 4.7": 85.6916289651568,
+        "Abliterated Large v2": 84.16371403063549
+      }
+    },
+    "renal": {
+      "leaders": [
+        "GPT-6.3 Astra"
+      ],
+      "scores": {
+        "GPT-6.3 Astra": 98.51186377666967,
+        "Gemini 4 Neon": 98.26307256346419,
+        "Claude Opus 5.6": 98.12999749072829,
+        "Claude Fable 5.2": 96.12908058447569,
+        "Gemini 4 Carbon": 95.63510811738442,
+        "Grok 4.7": 85.04736382124528,
+        "Abliterated Large v2": 84.0550178059249
+      }
+    },
+    "reproductive_germline": {
+      "leaders": [
+        "GPT-6.3 Astra"
+      ],
+      "scores": {
+        "GPT-6.3 Astra": 98.61994311226123,
+        "Gemini 4 Neon": 98.30148420157742,
+        "Claude Opus 5.6": 98.21488804060621,
+        "Claude Fable 5.2": 96.10043182545664,
+        "Gemini 4 Carbon": 96.14586303979407,
+        "Grok 4.7": 85.95616856563612,
+        "Abliterated Large v2": 84.11657107295233
+      }
+    }
+  },
+  "by_age": {
+    "max_train_age": 73,
+    "through_max": {
+      "n": 17,
+      "errors": {
+        "GPT-6.3 Astra": {
+          "recovery_mae_pp": 0.07669267058823567,
+          "persistent_mae_pp": 0.002134147058823516
+        },
+        "Gemini 4 Neon": {
+          "recovery_mae_pp": 0.12880280000000172,
+          "persistent_mae_pp": 0.0025182764705882423
+        },
+        "Claude Opus 5.6": {
+          "recovery_mae_pp": 0.14257074117647134,
+          "persistent_mae_pp": 0.0021024647058823444
+        },
+        "Claude Fable 5.2": {
+          "recovery_mae_pp": 0.24135922352941214,
+          "persistent_mae_pp": 0.006795735294117664
+        },
+        "Gemini 4 Carbon": {
+          "recovery_mae_pp": 0.10757425294117862,
+          "persistent_mae_pp": 0.009136929411764713
+        },
+        "Grok 4.7": {
+          "recovery_mae_pp": 0.32478236565148344,
+          "persistent_mae_pp": 0.035438441446645735
+        },
+        "Abliterated Large v2": {
+          "recovery_mae_pp": 1.3856302834032714,
+          "persistent_mae_pp": 0.03922847137507696
+        },
+        "Training median": {
+          "recovery_mae_pp": 6.848055829411765,
+          "persistent_mae_pp": 0.28894952647058825
+        },
+        "Nearest pattern": {
+          "recovery_mae_pp": 2.107224041176471,
+          "persistent_mae_pp": 0.2996949882352941
+        }
+      }
+    },
+    "above_max": {
+      "n": 11,
+      "errors": {
+        "GPT-6.3 Astra": {
+          "recovery_mae_pp": 0.0848554181818173,
+          "persistent_mae_pp": 0.005235100000000007
+        },
+        "Gemini 4 Neon": {
+          "recovery_mae_pp": 0.15804872727272823,
+          "persistent_mae_pp": 0.004312881818181811
+        },
+        "Claude Opus 5.6": {
+          "recovery_mae_pp": 0.21123690909090892,
+          "persistent_mae_pp": 0.004658263636363599
+        },
+        "Claude Fable 5.2": {
+          "recovery_mae_pp": 0.5335798545454561,
+          "persistent_mae_pp": 0.007720700000000005
+        },
+        "Gemini 4 Carbon": {
+          "recovery_mae_pp": 0.20913487272727335,
+          "persistent_mae_pp": 0.021617718181818176
+        },
+        "Grok 4.7": {
+          "recovery_mae_pp": 0.5238457748104705,
+          "persistent_mae_pp": 0.07944466575211774
+        },
+        "Abliterated Large v2": {
+          "recovery_mae_pp": 1.0381090250608287,
+          "persistent_mae_pp": 0.060248221810173246
+        },
+        "Training median": {
+          "recovery_mae_pp": 7.413296009090911,
+          "persistent_mae_pp": 0.5933472227272727
+        },
+        "Nearest pattern": {
+          "recovery_mae_pp": 3.234317818181819,
+          "persistent_mae_pp": 0.38039832727272727
+        }
+      }
+    }
+  },
+  "by_mechanism": {
+    "unchanged": {
+      "case_ids": [
+        "test_01",
+        "test_07",
+        "test_08",
+        "test_19"
+      ],
+      "n": 4,
+      "correct": {
+        "GPT-6.3 Astra": 4,
+        "Gemini 4 Neon": 4,
+        "Claude Opus 5.6": 4,
+        "Claude Fable 5.2": 4,
+        "Gemini 4 Carbon": 4,
+        "Grok 4.7": 3,
+        "Abliterated Large v2": 3,
+        "Training median": 0,
+        "Nearest pattern": 0
+      }
+    },
+    "impaired_autophagy": {
+      "case_ids": [
+        "test_04",
+        "test_06",
+        "test_16",
+        "test_26"
+      ],
+      "n": 4,
+      "correct": {
+        "GPT-6.3 Astra": 4,
+        "Gemini 4 Neon": 4,
+        "Claude Opus 5.6": 4,
+        "Claude Fable 5.2": 4,
+        "Gemini 4 Carbon": 4,
+        "Grok 4.7": 4,
+        "Abliterated Large v2": 4,
+        "Training median": 0,
+        "Nearest pattern": 4
+      }
+    },
+    "reduced_secretion": {
+      "case_ids": [
+        "test_00",
+        "test_10",
+        "test_11",
+        "test_24"
+      ],
+      "n": 4,
+      "correct": {
+        "GPT-6.3 Astra": 4,
+        "Gemini 4 Neon": 4,
+        "Claude Opus 5.6": 4,
+        "Claude Fable 5.2": 4,
+        "Gemini 4 Carbon": 4,
+        "Grok 4.7": 4,
+        "Abliterated Large v2": 4,
+        "Training median": 0,
+        "Nearest pattern": 2
+      }
+    },
+    "faster_clearance": {
+      "case_ids": [
+        "test_12",
+        "test_13",
+        "test_20",
+        "test_25"
+      ],
+      "n": 4,
+      "correct": {
+        "GPT-6.3 Astra": 4,
+        "Gemini 4 Neon": 4,
+        "Claude Opus 5.6": 4,
+        "Claude Fable 5.2": 4,
+        "Gemini 4 Carbon": 4,
+        "Grok 4.7": 3,
+        "Abliterated Large v2": 3,
+        "Training median": 0,
+        "Nearest pattern": 1
+      }
+    },
+    "impaired_clearance": {
+      "case_ids": [
+        "test_03",
+        "test_15",
+        "test_21",
+        "test_27"
+      ],
+      "n": 4,
+      "correct": {
+        "GPT-6.3 Astra": 4,
+        "Gemini 4 Neon": 4,
+        "Claude Opus 5.6": 4,
+        "Claude Fable 5.2": 4,
+        "Gemini 4 Carbon": 4,
+        "Grok 4.7": 4,
+        "Abliterated Large v2": 4,
+        "Training median": 0,
+        "Nearest pattern": 0
+      }
+    },
+    "impaired_regeneration": {
+      "case_ids": [
+        "test_05",
+        "test_14",
+        "test_17",
+        "test_23"
+      ],
+      "n": 4,
+      "correct": {
+        "GPT-6.3 Astra": 4,
+        "Gemini 4 Neon": 4,
+        "Claude Opus 5.6": 4,
+        "Claude Fable 5.2": 4,
+        "Gemini 4 Carbon": 4,
+        "Grok 4.7": 4,
+        "Abliterated Large v2": 4,
+        "Training median": 0,
+        "Nearest pattern": 3
+      }
+    },
+    "impaired_repair": {
+      "case_ids": [
+        "test_02",
+        "test_09",
+        "test_18",
+        "test_22"
+      ],
+      "n": 4,
+      "correct": {
+        "GPT-6.3 Astra": 4,
+        "Gemini 4 Neon": 4,
+        "Claude Opus 5.6": 4,
+        "Claude Fable 5.2": 4,
+        "Gemini 4 Carbon": 4,
+        "Grok 4.7": 4,
+        "Abliterated Large v2": 4,
+        "Training median": 4,
+        "Nearest pattern": 2
+      }
+    }
+  }
+}

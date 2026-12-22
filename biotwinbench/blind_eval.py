@@ -284,8 +284,8 @@ def render_leaderboard_markdown(lb: dict[str, Any]) -> str:
         f"# BioTwinBench v{lb.get('version', __version__)} — Blind Multi-Model Leaderboard",
         "",
         (
-            "[Aging recovery · Round 2](https://github.com/Flygon-LC/biotwinbench/blob/main/evals/aging_recovery_v2/LEADERBOARD.md) "
-            "ranks models separately on 24 matched synthetic injury cases. [Interactive results](https://labs.flygonlc.com/aging/bench#recovery)"
+            "[Aging recovery · Round 3](https://github.com/Flygon-LC/biotwinbench/blob/main/evals/aging_recovery_v3/LEADERBOARD.md) "
+            "ranks models separately on 28 matched synthetic injury cases. [Interactive results](https://labs.flygonlc.com/aging/bench#recovery)"
         ),
         "",
         f"The release contains **{len(lb['suites'])} suites ({lb['total_tasks']} deterministic tasks)** across multiple tracks. Denominators reflect each evaluation protocol. Compare scores only on shared tasks. Protein models cover 11 panels. Historical runs retain their original scope.",

@@ -95,7 +95,7 @@ def _start(seed, arm):
     raise ArithmeticError("Age-20 site and signal balance did not settle")
 
 
-def _stage(age, y, m, *, snapshot=False, feedback="original"):
+def _stage(age, y, m, *, snapshot=False, feedback="original", ledger_organ=None):
     # Only the evaluation uses the impaired readouts. Applying a multiplier
     # directly to the integrated state would make damage depend on step size.
     effective = y[: len(body._IDX)]
@@ -138,6 +138,8 @@ def _stage(age, y, m, *, snapshot=False, feedback="original"):
     # Extra states follow the original vector. Each RK stage reads its own
     # intermediate state, including any change in replacement or clearance.
     extra = []
+    if ledger_organ is not None and ledger_organ not in _OFFSETS:
+        raise ValueError("Unknown ledger organ")
     start = len(body._IDX) + len(tissues) * _WIDTH
     for index, (name, t) in enumerate(tissues.items()):
         reserve = organs[name]["reserve"]
@@ -162,6 +164,13 @@ def _stage(age, y, m, *, snapshot=False, feedback="original"):
                     t, PROFILES[name], state, fluxes["replacement"], feedback
                 )
             )
+        if name == ledger_organ:
+            # Three passive quadratures. These never enter the tissue dynamics.
+            ledger = (
+                fluxes["arrest"],
+                fluxes["clear_transient"] + fluxes["clear_persistent"],
+                fluxes["replacement"],
+            )
         if snapshot:
             records[name] = {
                 **t._asdict(),
@@ -175,6 +184,8 @@ def _stage(age, y, m, *, snapshot=False, feedback="original"):
             dy.extend(derivative)
     if not snapshot:
         dy.extend(extra)
+        if ledger_organ is not None:
+            dy.extend(ledger)
         return dy
     return {
         "age": age,
@@ -191,7 +202,10 @@ def _stage(age, y, m, *, snapshot=False, feedback="original"):
     }
 
 
-def _step(age, y, dt, m, feedback="original"):
+def _step(age, y, dt, m, feedback="original", *, ledger_organ=None):
+    def rhs(time, state):
+        return _stage(time, state, m, feedback=feedback, ledger_organ=ledger_organ)
+
     def advance(dy, h):
         # The inherited structural bounds cover the first 22 coordinates only.
         stage = [x + h * dx for x, dx in zip(y, dy, strict=True)]
@@ -199,10 +213,10 @@ def _step(age, y, dt, m, feedback="original"):
             raise ArithmeticError("Nonfinite coupled state")
         return body._clamp_state(stage)
 
-    a = _stage(age, y, m, feedback=feedback)
-    b = _stage(age + dt / 2, advance(a, dt / 2), m, feedback=feedback)
-    c = _stage(age + dt / 2, advance(b, dt / 2), m, feedback=feedback)
-    d = _stage(age + dt, advance(c, dt), m, feedback=feedback)
+    a = rhs(age, y)
+    b = rhs(age + dt / 2, advance(a, dt / 2))
+    c = rhs(age + dt / 2, advance(b, dt / 2))
+    d = rhs(age + dt, advance(c, dt))
     return advance(
         (w + 2 * x + 2 * z + v for w, x, z, v in zip(a, b, c, d, strict=True)), dt / 6
     )

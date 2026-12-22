@@ -1,3 +1,21 @@
+# BioTwinBench 0.12.12 audit
+
+## Tissue recovery and senescence
+
+We recorded a [retrospective plan](spec/aging_longitudinal_plan.md) after seeing published summaries and before comparing the frozen dynamics. Of 24 follow-up measurements across muscle and liver we reserved two to set a simple time constant per tissue. The [remaining 22](spec/aging_longitudinal.md) are scored separately by study with the extra intervention kept apart. Early MRI and CT recovery exceeded model predictions. Fibre-area changes were mixed. Structural changes can differ from changes in functional sites.
+
+Separate cumulative balances track arrest, removal and replacement. Both simulation modes reproduced the direction of the older-versus-younger muscle marker comparison. A post hoc check with no injury also did so. Net changes cannot establish a clearance rate. Halving the day step shifted recovery by less than 0.000001 points. The original aging, organ validation, RNA and feedback reports replayed byte for byte.
+
+Fable independently checked the muscle and Everson tables against published summaries. We clarified visit denominators, uncertainty, source links and the interpretation of liver staining. Opus approved the implementation with notes before the new scores were available. We narrowed the timing claim and required the public page to reconcile mechanism counts against each archived case group.
+
+## Synthetic recovery
+
+The [third round](spec/aging_recovery_v3.md) adds an unchanged setting and records two years of responses. Adding the autophagy index distinguished impaired autophagy from the default in all 20 [separate matched probes](evals/aging_serial_probe.json). The two sets of injured-minus-peer differences alone were identical after rounding in 16 of those pairs.
+
+All seven entrants returned valid answers. We regenerated 196 trajectories, independently recomputed the 196 model predictions’ scores and checked the 10 organ omissions against the [published results](evals/aging_recovery_v3/LEADERBOARD.md). Astra scored 98.58, Neon 98.28 and Opus 98.16. Astra also administered this internal pilot in a separate session. Compute was unequal. All four unchanged cases were older than the training maximum of 73. The third-round archive and site disclose the imbalance. Finer integration left the rank order intact.
+
+---
+
 # BioTwinBench 0.12.11 audit
 
 ## Aging dynamics and independent measurements

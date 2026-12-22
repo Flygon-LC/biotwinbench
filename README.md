@@ -4,14 +4,27 @@
 
 [![Repo](https://img.shields.io/badge/GitHub-Flygon--LC%2Fbiotwinbench-blue)](https://github.com/Flygon-LC/biotwinbench)
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-Flygon%20Labs-emerald)](https://labs.flygonlc.com/aging/bench#biotwinbench)
-[![Version](https://img.shields.io/badge/Version-0.12.11%20(Bradshaw)-purple)](devlog.json)
+[![Version](https://img.shields.io/badge/Version-0.12.12%20(Bradshaw)-purple)](devlog.json)
 [![License](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
 BioTwinBench is an open-source Python project for studying aging across scales, from molecular damage and cell turnover to organ function. It includes reproducible simulators, model evaluation suites and offline reports. The core package runs on Python 3.11 or later without third-party dependencies.
 
-*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 10).*
+*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 12).*
 
 ---
+
+## Version 0.12.12 · Measuring recovery over time
+
+**Early muscle MRI and liver CT recovery exceeded the model estimates.** In [repeated human measurements](spec/aging_longitudinal.md), older controls regained 64% of lost quadriceps volume in two weeks of retraining. The combined simulator closed 2.6% of the corresponding functional-site gap. Fibre-area results were mixed. The mismatch may reflect how tissue size maps to function, so it cannot identify the repair rate. The new [offline report](evals/aging_longitudinal.json) compares muscle and liver recovery across 24 visits. Older muscle also showed a larger rise in a senescence marker. Even uninjured simulations reproduce that direction, so this agreement provides weak evidence about clearance.
+
+**[Recovery leaderboard · Round 3](evals/aging_recovery_v3/LEADERBOARD.md)** · [Interactive rankings](https://labs.flygonlc.com/aging/bench#recovery) · [Protocol and limitations](spec/aging_recovery_v3.md)
+
+The new pilot adds a no-change control, a second year of observations and an autophagy measurement. Models estimate five-year outcomes on 28 synthetic cases. Check the per-mechanism scores to see how often each model mistakes normal recovery for a hidden change. Five of seven entrants identified all 28 settings correctly. All unchanged cases were above the oldest training age, which limits comparisons across settings. The leaderboard command now defaults to round 3.
+
+```sh
+biotwinbench aging-longitudinal --html exports/aging_longitudinal.html > visits.json
+biotwinbench aging-leaderboard --check --html exports/aging_recovery_v3.html
+```
 
 ## Version 0.12.11 · Immune workload, tissue renewal and recovery
 
@@ -19,14 +32,14 @@ BioTwinBench is an open-source Python project for studying aging across scales, 
 
 The new mechanisms showed **no consistent improvement over age alone** against [human blood telomere measurements](spec/aging_telomeres.md). The [comparison](evals/aging_feedback.json) includes both survey directions, held-out RNA and seven organ profiles. The original equations remain the default.
 
-**[Recovery leaderboard · Round 2](evals/aging_recovery_v2/LEADERBOARD.md)** · [Interactive rankings](https://labs.flygonlc.com/aging/bench#recovery) · [Rules and limitations](spec/aging_recovery_v2.md)
+**[Recovery leaderboard · Round 2](evals/aging_recovery_v2/LEADERBOARD.md)** · [Interactive rankings](https://labs.flygonlc.com/aging/bench#recovery-v2) · [Rules and limitations](spec/aging_recovery_v2.md)
 
-Models now receive the difference between the injured tissue and its matched peer at one year, with the separate year-one trajectories hidden. The aging leaderboard command defaults to this new round. The [first pilot](evals/aging_recovery/LEADERBOARD.md) remains reproducible using its explicit archive path. Both rounds score predictions about synthetic cases.
+Models now receive the difference between the injured tissue and its matched peer at one year, with the separate year-one trajectories hidden. The [first pilot](evals/aging_recovery/LEADERBOARD.md) remains reproducible using its explicit archive path. Both rounds score predictions about synthetic cases.
 
 ```sh
 biotwinbench aging --feedback combined --scenario impaired_clearance --injury-organ renal --injury-age 80 --html exports/whole_body_feedback.html
 biotwinbench aging-feedback --html exports/aging_feedback.html > comparison.json
-biotwinbench aging-leaderboard --check --html exports/aging_recovery_v2.html
+biotwinbench aging-leaderboard --archive evals/aging_recovery_v2 --check --html exports/aging_recovery_v2.html
 ```
 
 ## Version 0.12.10 · Tissue RNA and senescence

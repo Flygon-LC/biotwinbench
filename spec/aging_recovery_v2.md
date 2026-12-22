@@ -1,6 +1,6 @@
 # Which changes can a model infer from one year of tissue recovery?
 
-[Round 2 leaderboard](../evals/aging_recovery_v2/LEADERBOARD.md) · [Public results](https://labs.flygonlc.com/aging/bench#recovery) · [Case scores](../evals/aging_recovery_v2/results.json)
+[Round 2 leaderboard](../evals/aging_recovery_v2/LEADERBOARD.md) · [Public results](https://labs.flygonlc.com/aging/bench#recovery-v2) · [Case scores](../evals/aging_recovery_v2/results.json)
 
 In the [first round](aging_recovery.md), a rule chosen after seeing training data and some entrants’ methods identified 23 of 24 hidden changes using only the uninjured trajectory. This time we withheld both year-one trajectories. Entrants received the initial state and the **injured minus uninjured difference** one year later. They had to identify the hidden change and estimate two outcomes four years beyond that observation. We also switched on [immune workload and replicative stress](aging_feedback.md) and drew new cases. With three changes at once, differences between rounds cannot tell us the effect of masking alone.
 
@@ -50,11 +50,11 @@ A response contains nine injured-minus-peer differences. A change shared by both
 
 Run `python -m scripts.check_aging_response --workers 4` from the repository root to repeat the comparison.
 
-## Reproduce both rounds
+## Reproduce rounds 1 and 2
 
-From the repository root, the first command checks the commitments and response hashes, reruns 168 trajectories, grades the saved responses and compares the results and Markdown with the archive. Omit `--regenerate` for a faster replay using the saved cases. Both rounds are now retired from blind testing.
+Run these commands from the repository root. Specify `--archive` because the default is now round 3. The first command checks the commitments and response hashes, reruns 168 trajectories, grades the saved responses and compares the results and Markdown with the archive. Omit `--regenerate` for a faster replay using the saved cases. Both rounds are now retired from blind testing.
 
 ```sh
-biotwinbench aging-leaderboard --check --regenerate --workers 4 --html exports/aging_recovery_v2.html
+biotwinbench aging-leaderboard --archive evals/aging_recovery_v2 --check --regenerate --workers 4 --html exports/aging_recovery_v2.html
 biotwinbench aging-leaderboard --archive evals/aging_recovery --check --regenerate --workers 4
 ```

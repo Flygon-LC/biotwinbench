@@ -1,0 +1,1751 @@
+{
+  "scope": "Retrospective comparisons of published group measurements with synthetic functional sites. No individual or treatment inference.",
+  "seed": 42,
+  "arm": "original",
+  "days_per_year": 365.25,
+  "steps_per_day": 1,
+  "controls": {
+    "muscle": {
+      "series": "young_mri",
+      "day": 14,
+      "observed": 71.900826446281,
+      "tau_days": 11.028571696441846
+    },
+    "liver": {
+      "series": "donors_ct",
+      "day": 11,
+      "observed": 40.579710144927525,
+      "tau_days": 21.13212728926528
+    }
+  },
+  "series": [
+    {
+      "id": "young_mri",
+      "study": "Rejc",
+      "label": "Young \u00b7 quadriceps MRI",
+      "age": 23,
+      "sample": "7 men",
+      "days": [
+        14
+      ],
+      "means": [
+        1988,
+        1867,
+        1954
+      ],
+      "changes": [],
+      "tissue": "muscle",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5813607/#tjp12761-tbl-0002",
+      "deficit": 0.06086519114688129,
+      "allocation": "stress_and_vacancy",
+      "points": [
+        {
+          "day": 14,
+          "anchor": true,
+          "deficit": 0.06086519114688129,
+          "observed": 71.900826446281,
+          "predictions": {
+            "flat": 0.0,
+            "full": 100.0,
+            "exponential": 71.900826446281,
+            "original": 3.121928431329646,
+            "combined": 3.114751461462828
+          },
+          "sensitivity": {
+            "original": 2.4865113787396087,
+            "combined": 2.4630416007410227
+          },
+          "flows": {
+            "original": {
+              "change_pp": 0.020662794808408047,
+              "arrest_pp": 0.027451071381269482,
+              "removal_pp": 0.00678827657286144,
+              "replacement_pp": 0.05166349092360393,
+              "balance_error_pp": 6.938893903907228e-18
+            },
+            "combined": {
+              "change_pp": 0.02098770912722786,
+              "arrest_pp": 0.027806540193542197,
+              "removal_pp": 0.006818831066314344,
+              "replacement_pp": 0.05123264090393392,
+              "balance_error_pp": 6.938893903907228e-18
+            }
+          }
+        }
+      ],
+      "errors": {
+        "visits": 0,
+        "mae_gap_points": {},
+        "mae_baseline_pp": {}
+      }
+    },
+    {
+      "id": "older_mri",
+      "study": "Rejc",
+      "label": "Older \u00b7 quadriceps MRI",
+      "age": 60,
+      "sample": "8 men, control",
+      "days": [
+        14
+      ],
+      "means": [
+        1663,
+        1524,
+        1613
+      ],
+      "changes": [],
+      "tissue": "muscle",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5813607/#tjp12761-tbl-0002",
+      "deficit": 0.0835838845460012,
+      "allocation": "stress_and_vacancy",
+      "points": [
+        {
+          "day": 14,
+          "anchor": false,
+          "deficit": 0.0835838845460012,
+          "observed": 64.02877697841727,
+          "predictions": {
+            "flat": 0.0,
+            "full": 100.0,
+            "exponential": 71.900826446281,
+            "original": 2.6923124014830324,
+            "combined": 2.6209300417583514
+          },
+          "sensitivity": {
+            "original": 2.0321635150089,
+            "combined": 1.8445853370281373
+          },
+          "flows": {
+            "original": {
+              "change_pp": 0.03850383534357727,
+              "arrest_pp": 0.05718123703920727,
+              "removal_pp": 0.01867740169563007,
+              "replacement_pp": 0.06762736634273601,
+              "balance_error_pp": 6.938893903907228e-17
+            },
+            "combined": {
+              "change_pp": 0.042576969874831214,
+              "arrest_pp": 0.06303490302579996,
+              "removal_pp": 0.020457933150968628,
+              "replacement_pp": 0.06438123184367407,
+              "balance_error_pp": 1.249000902703301e-16
+            }
+          }
+        }
+      ],
+      "errors": {
+        "visits": 1,
+        "mae_gap_points": {
+          "flat": 64.02877697841727,
+          "full": 35.97122302158273,
+          "exponential": 7.872049467863732,
+          "original": 61.33646457693424,
+          "combined": 61.40784693665892
+        },
+        "mae_baseline_pp": {
+          "flat": 5.3517739025856885,
+          "full": 3.0066145520144314,
+          "exponential": 0.6579764738623324,
+          "original": 5.126739973658363,
+          "combined": 5.132706388572212
+        }
+      }
+    },
+    {
+      "id": "added_mri",
+      "study": "Rejc",
+      "label": "Older \u00b7 quadriceps MRI with extra intervention",
+      "age": 59,
+      "sample": "8 men, cognitive training and whey",
+      "days": [
+        14
+      ],
+      "means": [
+        1702,
+        1561,
+        1648
+      ],
+      "changes": [],
+      "tissue": "muscle",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5813607/#tjp12761-tbl-0002",
+      "deficit": 0.08284371327849589,
+      "allocation": "stress_and_vacancy",
+      "points": [
+        {
+          "day": 14,
+          "anchor": false,
+          "deficit": 0.08284371327849589,
+          "observed": 61.702127659574465,
+          "predictions": {
+            "flat": 0.0,
+            "full": 100.0,
+            "exponential": 71.900826446281,
+            "original": 2.7053142482877934,
+            "combined": 2.6353694782100145
+          },
+          "sensitivity": {
+            "original": 2.0445116914609374,
+            "combined": 1.860233121524768
+          },
+          "flows": {
+            "original": {
+              "change_pp": 0.037905740382427645,
+              "arrest_pp": 0.05610738130975252,
+              "removal_pp": 0.018201640927324816,
+              "replacement_pp": 0.06707677473176392,
+              "balance_error_pp": 6.245004513516506e-17
+            },
+            "combined": {
+              "change_pp": 0.04183815512494547,
+              "arrest_pp": 0.061747804870928395,
+              "removal_pp": 0.019909649745983336,
+              "replacement_pp": 0.06389860644652877,
+              "balance_error_pp": 4.163336342344337e-16
+            }
+          }
+        }
+      ],
+      "errors": {
+        "visits": 1,
+        "mae_gap_points": {
+          "flat": 61.702127659574465,
+          "full": 38.297872340425535,
+          "exponential": 10.198698786706537,
+          "original": 58.996813411286674,
+          "combined": 59.06675818136445
+        },
+        "mae_baseline_pp": {
+          "flat": 5.111633372502938,
+          "full": 3.1727379553466513,
+          "exponential": 0.8448980780996602,
+          "original": 4.8875150945895545,
+          "combined": 4.893309579067208
+        }
+      }
+    },
+    {
+      "id": "young_i",
+      "study": "Skiles",
+      "label": "Young \u00b7 type I fibre area",
+      "age": 24,
+      "sample": "18 enrolled. One missing day 2 biopsy. Counts by fibre type unspecified.",
+      "days": [
+        2,
+        7
+      ],
+      "means": [
+        4101,
+        3745,
+        3832,
+        3994
+      ],
+      "changes": [
+        -357,
+        -378,
+        -108
+      ],
+      "tissue": "muscle",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13082186/",
+      "deficit": 0.08705193855157278,
+      "allocation": "stress_and_vacancy",
+      "points": [
+        {
+          "day": 2,
+          "anchor": false,
+          "deficit": 0.08705193855157278,
+          "observed": -5.882352941176472,
+          "predictions": {
+            "flat": 0.0,
+            "full": 100.0,
+            "exponential": 16.585426180653336,
+            "original": 0.4509589065170627,
+            "combined": 0.44961735712830686
+          },
+          "sensitivity": {
+            "original": 0.3575323603130398,
+            "combined": 0.35324623827882595
+          },
+          "flows": {
+            "original": {
+              "change_pp": 0.004454627538584728,
+              "arrest_pp": 0.0053786682619540675,
+              "removal_pp": 0.0009240407233693242,
+              "replacement_pp": 0.010175691852581116,
+              "balance_error_pp": 1.5612511283791264e-17
+            },
+            "combined": {
+              "change_pp": 0.004535007865993815,
+              "arrest_pp": 0.005468240802300469,
+              "removal_pp": 0.0009332329363066501,
+              "replacement_pp": 0.0100650974723249,
+              "balance_error_pp": 4.336808689942018e-18
+            }
+          },
+          "visit_mean_observed": 24.43820224719101
+        },
+        {
+          "day": 7,
+          "anchor": false,
+          "deficit": 0.08705193855157278,
+          "observed": 69.74789915966386,
+          "predictions": {
+            "flat": 0.0,
+            "full": 100.0,
+            "exponential": 46.99134641049727,
+            "original": 1.5681283949436686,
+            "combined": 1.5634232479684984
+          },
+          "sensitivity": {
+            "original": 1.2456112433255617,
+            "combined": 1.230478726087536
+          },
+          "flows": {
+            "original": {
+              "change_pp": 0.015303629099049282,
+              "arrest_pp": 0.01871474118494071,
+              "removal_pp": 0.003411112085891436,
+              "replacement_pp": 0.035488312035862724,
+              "balance_error_pp": 8.673617379884035e-18
+            },
+            "combined": {
+              "change_pp": 0.015587138859453148,
+              "arrest_pp": 0.019028094882086222,
+              "removal_pp": 0.0034409560226330593,
+              "replacement_pp": 0.03510189908373659,
+              "balance_error_pp": 1.5612511283791264e-17
+            }
+          },
+          "visit_mean_observed": 69.9438202247191
+        }
+      ],
+      "errors": {
+        "visits": 2,
+        "mae_gap_points": {
+          "flat": 37.81512605042017,
+          "full": 68.0672268907563,
+          "exponential": 22.612165935498197,
+          "original": 37.25654130620686,
+          "combined": 37.25822310500007
+        },
+        "mae_baseline_pp": {
+          "flat": 3.291880029261155,
+          "full": 5.925384052670081,
+          "exponential": 1.9684328795349564,
+          "original": 3.243254144432053,
+          "combined": 3.243400548277255
+        }
+      }
+    },
+    {
+      "id": "older_i",
+      "study": "Skiles",
+      "label": "Older \u00b7 type I fibre area",
+      "age": 69,
+      "sample": "18 enrolled. One missing day 7 biopsy. Counts by fibre type unspecified.",
+      "days": [
+        2,
+        7
+      ],
+      "means": [
+        3677,
+        3241,
+        3285,
+        3381
+      ],
+      "changes": [
+        -436,
+        -393,
+        -364
+      ],
+      "tissue": "muscle",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13082186/",
+      "deficit": 0.11857492521076965,
+      "allocation": "stress_and_vacancy",
+      "points": [
+        {
+          "day": 2,
+          "anchor": false,
+          "deficit": 0.11857492521076965,
+          "observed": 9.86238532110092,
+          "predictions": {
+            "flat": 0.0,
+            "full": 100.0,
+            "exponential": 16.585426180653336,
+            "original": 0.37273496173555465,
+            "combined": 0.3606375609023771
+          },
+          "sensitivity": {
+            "original": 0.2768502328211908,
+            "combined": 0.24560145876199035
+          },
+          "flows": {
+            "original": {
+              "change_pp": 0.00848448417678331,
+              "arrest_pp": 0.011728028206004448,
+              "removal_pp": 0.0032435440292211317,
+              "replacement_pp": 0.012519176054343295,
+              "balance_error_pp": 5.204170427930421e-18
+            },
+            "combined": {
+              "change_pp": 0.009503253742372889,
+              "arrest_pp": 0.013117364350407173,
+              "removal_pp": 0.003614110608034178,
+              "replacement_pp": 0.011685157124758093,
+              "balance_error_pp": 1.0755285551056204e-16
+            }
+          },
+          "visit_mean_observed": 10.09174311926605
+        },
+        {
+          "day": 7,
+          "anchor": false,
+          "deficit": 0.11857492521076965,
+          "observed": 16.51376146788991,
+          "predictions": {
+            "flat": 0.0,
+            "full": 100.0,
+            "exponential": 46.99134641049727,
+            "original": 1.296900372157428,
+            "combined": 1.2546888376657184
+          },
+          "sensitivity": {
+            "original": 0.9654097110343485,
+            "combined": 0.856589102793115
+          },
+          "flows": {
+            "original": {
+              "change_pp": 0.029295456516261094,
+              "arrest_pp": 0.04085508993583339,
+              "removal_pp": 0.011559633419572177,
+              "replacement_pp": 0.043737534413217934,
+              "balance_error_pp": 1.1796119636642288e-16
+            },
+            "combined": {
+              "change_pp": 0.03284845188954496,
+              "arrest_pp": 0.045696099104092384,
+              "removal_pp": 0.012847647214547333,
+              "replacement_pp": 0.04083824583052778,
+              "balance_error_pp": 9.020562075079397e-17
+            }
+          },
+          "visit_mean_observed": 32.11009174311926
+        }
+      ],
+      "errors": {
+        "visits": 2,
+        "mae_gap_points": {
+          "flat": 13.188073394495415,
+          "full": 86.8119266055046,
+          "exponential": 18.60031290107989,
+          "original": 12.353255727548923,
+          "combined": 12.380410195211368
+        },
+        "mae_baseline_pp": {
+          "flat": 1.563774816426435,
+          "full": 10.293717704650529,
+          "exponential": 2.205530711142462,
+          "original": 1.4647863740036255,
+          "combined": 1.468006212975838
+        }
+      }
+    },
+    {
+      "id": "young_iia",
+      "study": "Skiles",
+      "label": "Young \u00b7 type IIA fibre area",
+      "age": 24,
+      "sample": "18 enrolled. One missing day 2 biopsy. Counts by fibre type unspecified.",
+      "days": [
+        2,
+        7
+      ],
+      "means": [
+        4542,
+        4197,
+        4135,
+        4314
+      ],
+      "changes": [
+        -345,
+        -506,
+        -228
+      ],
+      "tissue": "muscle",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13082186/",
+      "deficit": 0.07595772787318363,
+      "allocation": "stress_and_vacancy",
+      "points": [
+        {
+          "day": 2,
+          "anchor": false,
+          "deficit": 0.07595772787318363,
+          "observed": -46.66666666666666,
+          "predictions": {
+            "flat": 0.0,
+            "full": 100.0,
+            "exponential": 16.585426180653336,
+            "original": 0.4511230559488766,
+            "combined": 0.44978176713721396
+          },
+          "sensitivity": {
+            "original": 0.3574757151885155,
+            "combined": 0.35319302516331197
+          },
+          "flows": {
+            "original": {
+              "change_pp": 0.0038917082861831187,
+              "arrest_pp": 0.0048131344041769195,
+              "removal_pp": 0.0009214261179937867,
+              "replacement_pp": 0.009013133885222742,
+              "balance_error_pp": 1.431146867680866e-17
+            },
+            "combined": {
+              "change_pp": 0.003962565296036346,
+              "arrest_pp": 0.004893218222981015,
+              "removal_pp": 0.0009306529269446522,
+              "replacement_pp": 0.00891664605449599,
+              "balance_error_pp": 1.734723475976807e-17
+            }
+          },
+          "visit_mean_observed": -17.971014492753625
+        },
+        {
+          "day": 7,
+          "anchor": false,
+          "deficit": 0.07595772787318363,
+          "observed": 33.913043478260875,
+          "predictions": {
+            "flat": 0.0,
+            "full": 100.0,
+            "exponential": 46.99134641049727,
+            "original": 1.5686934166435407,
+            "combined": 1.563991865975145
+          },
+          "sensitivity": {
+            "original": 1.2454284940211724,
+            "combined": 1.230337438178608
+          },
+          "flows": {
+            "original": {
+              "change_pp": 0.01337002612784386,
+              "arrest_pp": 0.016749532010379153,
+              "removal_pp": 0.0033795058825352477,
+              "replacement_pp": 0.03143566389751487,
+              "balance_error_pp": 4.5102810375396984e-17
+            },
+            "combined": {
+              "change_pp": 0.013619768571109057,
+              "arrest_pp": 0.01702957400322674,
+              "removal_pp": 0.00340980543211763,
+              "replacement_pp": 0.03109874575581782,
+              "balance_error_pp": 5.377642775528102e-17
+            }
+          },
+          "visit_mean_observed": 33.913043478260875
+        }
+      ],
+      "errors": {
+        "visits": 2,
+        "mae_gap_points": {
+          "flat": 40.289855072463766,
+          "full": 106.37681159420289,
+          "exponential": 38.1651978897782,
+          "original": 39.73106989211644,
+          "combined": 39.7327500230448
+        },
+        "mae_baseline_pp": {
+          "flat": 3.0603258476442097,
+          "full": 8.080140907089389,
+          "exponential": 2.898941715537974,
+          "original": 3.0178817949758194,
+          "combined": 3.018009413903667
+        }
+      }
+    },
+    {
+      "id": "older_iia",
+      "study": "Skiles",
+      "label": "Older \u00b7 type IIA fibre area",
+      "age": 69,
+      "sample": "18 enrolled. One missing day 7 biopsy. Counts by fibre type unspecified.",
+      "days": [
+        2,
+        7
+      ],
+      "means": [
+        2750,
+        2283,
+        2481,
+        2312
+      ],
+      "changes": [
+        -467,
+        -270,
+        -472
+      ],
+      "tissue": "muscle",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13082186/",
+      "deficit": 0.1698181818181818,
+      "allocation": "stress_and_vacancy",
+      "points": [
+        {
+          "day": 2,
+          "anchor": false,
+          "deficit": 0.1698181818181818,
+          "observed": 42.18415417558886,
+          "predictions": {
+            "flat": 0.0,
+            "full": 100.0,
+            "exponential": 16.585426180653336,
+            "original": 0.37222855457479387,
+            "combined": 0.3601425241674616
+          },
+          "sensitivity": {
+            "original": 0.2770488508279545,
+            "combined": 0.24579234957381457
+          },
+          "flows": {
+            "original": {
+              "change_pp": 0.012029999985880072,
+              "arrest_pp": 0.015283830706854358,
+              "removal_pp": 0.00325383072097429,
+              "replacement_pp": 0.01631766872637018,
+              "balance_error_pp": 3.469446951953614e-18
+            },
+            "combined": {
+              "change_pp": 0.013425424971202048,
+              "arrest_pp": 0.017049356052988594,
+              "removal_pp": 0.003623931081786616,
+              "replacement_pp": 0.014988066531333732,
+              "balance_error_pp": 6.938893903907228e-17
+            }
+          },
+          "visit_mean_observed": 42.398286937901496
+        },
+        {
+          "day": 7,
+          "anchor": false,
+          "deficit": 0.1698181818181818,
+          "observed": -1.0706638115631772,
+          "predictions": {
+            "flat": 0.0,
+            "full": 100.0,
+            "exponential": 46.99134641049727,
+            "original": 1.295153965833984,
+            "combined": 1.2529770437812005
+          },
+          "sensitivity": {
+            "original": 0.9660671281344846,
+            "combined": 0.8571732790570774
+          },
+          "flows": {
+            "original": {
+              "change_pp": 0.041532062968153115,
+              "arrest_pp": 0.05321639655935764,
+              "removal_pp": 0.01168433359120468,
+              "replacement_pp": 0.05699658830351491,
+              "balance_error_pp": 1.5265566588595902e-16
+            },
+            "combined": {
+              "change_pp": 0.04639868662041063,
+              "arrest_pp": 0.059365181659593945,
+              "removal_pp": 0.012966495039183306,
+              "replacement_pp": 0.0523705053165696,
+              "balance_error_pp": 1.3877787807814457e-17
+            }
+          },
+          "visit_mean_observed": 6.209850107066384
+        }
+      ],
+      "errors": {
+        "visits": 2,
+        "mae_gap_points": {
+          "flat": 21.62740899357602,
+          "full": 79.44325481798717,
+          "exponential": 36.83036910849799,
+          "original": 22.08887169920561,
+          "combined": 22.073826253382887
+        },
+        "mae_baseline_pp": {
+          "flat": 3.672727272727273,
+          "full": 13.490909090909092,
+          "exponential": 6.254466317697657,
+          "original": 3.7510920303741893,
+          "combined": 3.74853704011993
+        }
+      }
+    },
+    {
+      "id": "donors_ct",
+      "study": "Everson",
+      "label": "Right-lobe donors \u00b7 CT",
+      "age": 38,
+      "sample": "12 enrolled. Estimated remnant n = 10, visits 8, 10, 10.",
+      "days": [
+        11,
+        91,
+        185
+      ],
+      "means": [
+        1,
+        0.31,
+        0.59,
+        0.78,
+        0.84
+      ],
+      "changes": [],
+      "tissue": "liver",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3600052/#T2",
+      "deficit": 0.69,
+      "allocation": "vacant",
+      "points": [
+        {
+          "day": 11,
+          "anchor": true,
+          "deficit": 0.69,
+          "observed": 40.579710144927525,
+          "predictions": {
+            "flat": 0.0,
+            "full": 100.0,
+            "exponential": 40.57971014492752,
+            "original": 2.9499179479076876,
+            "combined": 2.6973084126348024
+          },
+          "sensitivity": {
+            "original": 2.595346614379679,
+            "combined": 2.514742858402863
+          },
+          "flows": {
+            "original": {
+              "change_pp": 0.00029205617021687245,
+              "arrest_pp": 0.008987373259016619,
+              "removal_pp": 0.008695317088799769,
+              "replacement_pp": 1.966020816570675,
+              "balance_error_pp": 2.2551405187698492e-17
+            },
+            "combined": {
+              "change_pp": 0.0004364374286880326,
+              "arrest_pp": 0.009991746249036402,
+              "removal_pp": 0.009555308820348387,
+              "replacement_pp": 1.7937180626117604,
+              "balance_error_pp": 1.734723475976807e-17
+            }
+          }
+        },
+        {
+          "day": 91,
+          "anchor": false,
+          "deficit": 0.69,
+          "observed": 68.11594202898551,
+          "predictions": {
+            "flat": 0.0,
+            "full": 100.0,
+            "exponential": 98.65158376400724,
+            "original": 21.656392729847962,
+            "combined": 19.495304248756096
+          },
+          "sensitivity": {
+            "original": 19.396367198005272,
+            "combined": 18.77234146813328
+          },
+          "flows": {
+            "original": {
+              "change_pp": -0.0005364060151617951,
+              "arrest_pp": 0.07107950692040325,
+              "removal_pp": 0.07161591293556516,
+              "replacement_pp": 14.468409526745269,
+              "balance_error_pp": 1.0755285551056204e-16
+            },
+            "combined": {
+              "change_pp": 0.00191198409054405,
+              "arrest_pp": 0.08094422608184393,
+              "removal_pp": 0.07903224199129973,
+              "replacement_pp": 12.995365252036411,
+              "balance_error_pp": 1.5265566588595902e-16
+            }
+          }
+        },
+        {
+          "day": 185,
+          "anchor": false,
+          "deficit": 0.69,
+          "observed": 76.81159420289855,
+          "predictions": {
+            "flat": 0.0,
+            "full": 100.0,
+            "exponential": 99.98422411282954,
+            "original": 38.6663039236799,
+            "combined": 34.512575102194596
+          },
+          "sensitivity": {
+            "original": 35.29940397472164,
+            "combined": 34.12975743406458
+          },
+          "flows": {
+            "original": {
+              "change_pp": -0.004231086123828581,
+              "arrest_pp": 0.139490817051968,
+              "removal_pp": 0.14372190317579672,
+              "replacement_pp": 25.900826681262174,
+              "balance_error_pp": 1.3877787807814457e-16
+            },
+            "combined": {
+              "change_pp": 0.001929791760621859,
+              "arrest_pp": 0.1619135954880305,
+              "removal_pp": 0.15998380372740834,
+              "replacement_pp": 23.069177318057584,
+              "balance_error_pp": 3.0357660829594124e-16
+            }
+          }
+        }
+      ],
+      "errors": {
+        "visits": 2,
+        "mae_gap_points": {
+          "flat": 72.46376811594203,
+          "full": 27.53623188405797,
+          "exponential": 26.85413582247636,
+          "original": 42.3024197891781,
+          "combined": 45.45982844046668
+        },
+        "mae_baseline_pp": {
+          "flat": 50.0,
+          "full": 18.999999999999996,
+          "exponential": 18.529353717508684,
+          "original": 29.188669654532887,
+          "combined": 31.36728162392201
+        }
+      }
+    },
+    {
+      "id": "female_ct",
+      "study": "Pomfret",
+      "label": "Female donors \u00b7 CT",
+      "age": 36,
+      "sample": "Estimated remnant n = 16, visits 16, 15, 14, 15, 11. Cohort age.",
+      "days": [
+        7,
+        30,
+        90,
+        180,
+        365
+      ],
+      "means": [
+        100,
+        51.0,
+        59.8,
+        69.0,
+        72.9,
+        78.3,
+        79.8
+      ],
+      "changes": [],
+      "tissue": "liver",
+      "source": "https://www.hods.org/pdf/content/Liver%20Regneration%20and%20Surgical%20Outcomes.pdf#page=3",
+      "deficit": 0.49,
+      "allocation": "vacant",
+      "points": [
+        {
+          "day": 7,
+          "anchor": false,
+          "deficit": 0.49,
+          "observed": 17.959183673469383,
+          "predictions": {
+            "flat": 0.0,
+            "full": 100.0,
+            "exponential": 28.197377659312846,
+            "original": 1.9079581768522869,
+            "combined": 1.761255920155791
+          },
+          "sensitivity": {
+            "original": 1.6844639492285318,
+            "combined": 1.6373230527450322
+          },
+          "flows": {
+            "original": {
+              "change_pp": 0.0001994534067153303,
+              "arrest_pp": 0.005431587474877126,
+              "removal_pp": 0.005232134068161787,
+              "replacement_pp": 0.9081897987264772,
+              "balance_error_pp": 8.673617379884035e-18
+            },
+            "combined": {
+              "change_pp": 0.0002727377607038631,
+              "arrest_pp": 0.005977470088628317,
+              "removal_pp": 0.005704732327924422,
+              "replacement_pp": 0.8372394906659334,
+              "balance_error_pp": 3.209238430557093e-17
+            }
+          }
+        },
+        {
+          "day": 30,
+          "anchor": false,
+          "deficit": 0.49,
+          "observed": 36.73469387755102,
+          "predictions": {
+            "flat": 0.0,
+            "full": 100.0,
+            "exponential": 75.81987995253641,
+            "original": 7.899082907683819,
+            "combined": 7.264126321634712
+          },
+          "sensitivity": {
+            "original": 7.001091735524234,
+            "combined": 6.803795930795276
+          },
+          "flows": {
+            "original": {
+              "change_pp": 0.0006525669749196921,
+              "arrest_pp": 0.0230836073125279,
+              "removal_pp": 0.02243104033760816,
+              "replacement_pp": 3.762506556585893,
+              "balance_error_pp": 4.683753385137379e-17
+            },
+            "combined": {
+              "change_pp": 0.0010921282205257534,
+              "arrest_pp": 0.025561575437245923,
+              "removal_pp": 0.024469447216720116,
+              "replacement_pp": 3.4554966975133703,
+              "balance_error_pp": 5.377642775528102e-17
+            }
+          }
+        },
+        {
+          "day": 90,
+          "anchor": false,
+          "deficit": 0.49,
+          "observed": 44.69387755102042,
+          "predictions": {
+            "flat": 0.0,
+            "full": 100.0,
+            "exponential": 98.58624108016386,
+            "original": 21.719853931317033,
+            "combined": 19.833349579020375
+          },
+          "sensitivity": {
+            "original": 19.450248222537393,
+            "combined": 18.894268877960585
+          },
+          "flows": {
+            "original": {
+              "change_pp": 0.0008257777984608822,
+              "arrest_pp": 0.06801382562339507,
+              "removal_pp": 0.06718804782493416,
+              "replacement_pp": 10.363300273926361,
+              "balance_error_pp": 2.6020852139652106e-17
+            },
+            "combined": {
+              "change_pp": 0.002849309425834211,
+              "arrest_pp": 0.07635828776166981,
+              "removal_pp": 0.07350897833583551,
+              "replacement_pp": 9.45147486734852,
+              "balance_error_pp": 8.153200337090993e-17
+            }
+          }
+        },
+        {
+          "day": 180,
+          "anchor": false,
+          "deficit": 0.49,
+          "observed": 55.714285714285715,
+          "predictions": {
+            "flat": 0.0,
+            "full": 100.0,
+            "exponential": 99.98001285716583,
+            "original": 38.40497973652561,
+            "combined": 34.89629423431466
+          },
+          "sensitivity": {
+            "original": 34.90743317916052,
+            "combined": 33.89474243472749
+          },
+          "flows": {
+            "original": {
+              "change_pp": -2.2600638842264903e-05,
+              "arrest_pp": 0.1335595168961159,
+              "removal_pp": 0.13358211753495816,
+              "replacement_pp": 18.368860258394264,
+              "balance_error_pp": 3.469446951953614e-18
+            },
+            "combined": {
+              "change_pp": 0.005171507512249365,
+              "arrest_pp": 0.15232850388912558,
+              "removal_pp": 0.14715699637687601,
+              "replacement_pp": 16.673377336415545,
+              "balance_error_pp": 2.0296264668928643e-16
+            }
+          }
+        },
+        {
+          "day": 365,
+          "anchor": false,
+          "deficit": 0.49,
+          "observed": 58.77551020408163,
+          "predictions": {
+            "flat": 0.0,
+            "full": 100.0,
+            "exponential": 99.9999968468509,
+            "original": 61.922077758260215,
+            "combined": 56.383618832369194
+          },
+          "sensitivity": {
+            "original": 57.744989432467996,
+            "combined": 56.061249245760706
+          },
+          "flows": {
+            "original": {
+              "change_pp": -0.000430426117730906,
+              "arrest_pp": 0.2668134870027779,
+              "removal_pp": 0.26724391312050855,
+              "replacement_pp": 29.753525120295322,
+              "balance_error_pp": 2.636779683484747e-16
+            },
+            "combined": {
+              "change_pp": 0.011638725175211907,
+              "arrest_pp": 0.310902890680505,
+              "removal_pp": 0.2992641655052929,
+              "replacement_pp": 27.079599122405973,
+              "balance_error_pp": 1.7694179454963432e-16
+            }
+          }
+        }
+      ],
+      "errors": {
+        "visits": 5,
+        "mae_gap_points": {
+          "flat": 42.775510204081634,
+          "full": 57.22448979591836,
+          "exponential": 37.74119147512434,
+          "original": 17.663346723625274,
+          "combined": 18.747781226582685
+        },
+        "mae_baseline_pp": {
+          "flat": 20.96,
+          "full": 28.04,
+          "exponential": 18.493183822810927,
+          "original": 8.655039894576385,
+          "combined": 9.186412801025515
+        }
+      }
+    },
+    {
+      "id": "male_ct",
+      "study": "Pomfret",
+      "label": "Male donors \u00b7 CT",
+      "age": 36,
+      "sample": "Estimated remnant n = 27, visits 27, 27, 23, 22, 18. Cohort age.",
+      "days": [
+        7,
+        30,
+        90,
+        180,
+        365
+      ],
+      "means": [
+        100,
+        48.5,
+        61.5,
+        71.0,
+        75.9,
+        81.2,
+        85.6
+      ],
+      "changes": [],
+      "tissue": "liver",
+      "source": "https://www.hods.org/pdf/content/Liver%20Regneration%20and%20Surgical%20Outcomes.pdf#page=3",
+      "deficit": 0.515,
+      "allocation": "vacant",
+      "points": [
+        {
+          "day": 7,
+          "anchor": false,
+          "deficit": 0.515,
+          "observed": 25.24271844660194,
+          "predictions": {
+            "flat": 0.0,
+            "full": 100.0,
+            "exponential": 28.197377659312846,
+            "original": 1.9083706570961478,
+            "combined": 1.7615002356708764
+          },
+          "sensitivity": {
+            "original": 1.683127276147034,
+            "combined": 1.6359782492513908
+          },
+          "flows": {
+            "original": {
+              "change_pp": 0.00019825230423119178,
+              "arrest_pp": 0.0054303725950840065,
+              "removal_pp": 0.005232120290852836,
+              "replacement_pp": 0.9541625820556688,
+              "balance_error_pp": 2.168404344971009e-17
+            },
+            "combined": {
+              "change_pp": 0.0002720064534486588,
+              "arrest_pp": 0.0059767307336452465,
+              "removal_pp": 0.005704724280196537,
+              "replacement_pp": 0.8794871197724624,
+              "balance_error_pp": 5.0306980803327406e-17
+            }
+          }
+        },
+        {
+          "day": 30,
+          "anchor": false,
+          "deficit": 0.515,
+          "observed": 43.689320388349515,
+          "predictions": {
+            "flat": 0.0,
+            "full": 100.0,
+            "exponential": 75.81987995253641,
+            "original": 7.899536180701395,
+            "combined": 7.261834077429774
+          },
+          "sensitivity": {
+            "original": 6.9957710669705016,
+            "combined": 6.798235697896771
+          },
+          "flows": {
+            "original": {
+              "change_pp": 0.0006324117833015307,
+              "arrest_pp": 0.02306245357130491,
+              "removal_pp": 0.022430041788003428,
+              "replacement_pp": 3.952340133997682,
+              "balance_error_pp": 4.85722573273506e-17
+            },
+            "combined": {
+              "change_pp": 0.001079453250047574,
+              "arrest_pp": 0.025548308869387366,
+              "removal_pp": 0.02446885561933968,
+              "replacement_pp": 3.6281924333749207,
+              "balance_error_pp": 1.1102230246251565e-16
+            }
+          }
+        },
+        {
+          "day": 90,
+          "anchor": false,
+          "deficit": 0.515,
+          "observed": 53.20388349514565,
+          "predictions": {
+            "flat": 0.0,
+            "full": 100.0,
+            "exponential": 98.58624108016386,
+            "original": 21.71372940373123,
+            "combined": 19.808555292327135
+          },
+          "sensitivity": {
+            "original": 19.43763507972426,
+            "combined": 18.87964028480791
+          },
+          "flows": {
+            "original": {
+              "change_pp": 0.0006821952769190537,
+              "arrest_pp": 0.0678478288617667,
+              "removal_pp": 0.06716563358484769,
+              "replacement_pp": 10.882463597187414,
+              "balance_error_pp": 4.163336342344337e-17
+            },
+            "combined": {
+              "change_pp": 0.0027527191747535665,
+              "arrest_pp": 0.07624773318047143,
+              "removal_pp": 0.0734950140057178,
+              "replacement_pp": 9.914405147532447,
+              "balance_error_pp": 6.245004513516506e-17
+            }
+          }
+        },
+        {
+          "day": 180,
+          "anchor": false,
+          "deficit": 0.515,
+          "observed": 63.49514563106797,
+          "predictions": {
+            "flat": 0.0,
+            "full": 100.0,
+            "exponential": 99.98001285716583,
+            "original": 38.380812331579016,
+            "combined": 34.82074322188333
+          },
+          "sensitivity": {
+            "original": 34.8910657944695,
+            "combined": 33.87162302156307
+          },
+          "flows": {
+            "original": {
+              "change_pp": -0.00042964702765876245,
+              "arrest_pp": 0.13301522651436878,
+              "removal_pp": 0.13344487354202758,
+              "replacement_pp": 19.282169637921196,
+              "balance_error_pp": 3.469446951953614e-17
+            },
+            "combined": {
+              "change_pp": 0.004878679223537744,
+              "arrest_pp": 0.15194529674636018,
+              "removal_pp": 0.14706661752282232,
+              "replacement_pp": 17.473590664365496,
+              "balance_error_pp": 1.0755285551056204e-16
+            }
+          }
+        },
+        {
+          "day": 365,
+          "anchor": false,
+          "deficit": 0.515,
+          "observed": 72.0388349514563,
+          "predictions": {
+            "flat": 0.0,
+            "full": 100.0,
+            "exponential": 99.9999968468509,
+            "original": 61.86341503392211,
+            "combined": 56.214808489837594
+          },
+          "sensitivity": {
+            "original": 57.73351570392495,
+            "combined": 56.03064848117201
+          },
+          "flows": {
+            "original": {
+              "change_pp": -0.0012799260066479606,
+              "arrest_pp": 0.2652832383909117,
+              "removal_pp": 0.26656316439755967,
+              "replacement_pp": 31.221308072664844,
+              "balance_error_pp": 1.3877787807814457e-17
+            },
+            "combined": {
+              "change_pp": 0.010990433909708209,
+              "arrest_pp": 0.3097784661399035,
+              "removal_pp": 0.2987880322301956,
+              "replacement_pp": 28.353712209487824,
+              "balance_error_pp": 3.226585665316861e-16
+            }
+          }
+        }
+      ],
+      "errors": {
+        "visits": 5,
+        "mae_gap_points": {
+          "flat": 51.53398058252427,
+          "full": 48.46601941747573,
+          "exponential": 28.982721096681693,
+          "original": 25.180807861118293,
+          "combined": 27.560492319094532
+        },
+        "mae_baseline_pp": {
+          "flat": 26.540000000000003,
+          "full": 24.96,
+          "exponential": 14.926101364791075,
+          "original": 12.968116048475924,
+          "combined": 14.193653544333682
+        }
+      }
+    }
+  ],
+  "summaries": {
+    "Everson": {
+      "visits": 2,
+      "mae_gap_points": {
+        "flat": 72.46376811594203,
+        "full": 27.53623188405797,
+        "exponential": 26.85413582247636,
+        "original": 42.3024197891781,
+        "combined": 45.45982844046668
+      },
+      "mae_baseline_pp": {
+        "flat": 50.0,
+        "full": 18.999999999999996,
+        "exponential": 18.529353717508684,
+        "original": 29.188669654532887,
+        "combined": 31.36728162392201
+      }
+    },
+    "Pomfret": {
+      "visits": 10,
+      "mae_gap_points": {
+        "flat": 47.15474539330295,
+        "full": 52.845254606697054,
+        "exponential": 33.36195628590302,
+        "original": 21.422077292371785,
+        "combined": 23.15413677283861
+      },
+      "mae_baseline_pp": {
+        "flat": 23.75,
+        "full": 26.5,
+        "exponential": 16.709642593801,
+        "original": 10.811577971526154,
+        "combined": 11.6900331726796
+      }
+    },
+    "Skiles": {
+      "visits": 8,
+      "mae_gap_points": {
+        "flat": 28.23011587773884,
+        "full": 85.17480497711274,
+        "exponential": 29.052011458713565,
+        "original": 27.857434656269458,
+        "combined": 27.86130239415978
+      },
+      "mae_baseline_pp": {
+        "flat": 2.897176991514768,
+        "full": 9.447537938829772,
+        "exponential": 3.3318429059782626,
+        "original": 2.8692535859464217,
+        "combined": 2.8694883038191725
+      }
+    },
+    "added_mri": {
+      "visits": 1,
+      "mae_gap_points": {
+        "flat": 61.702127659574465,
+        "full": 38.297872340425535,
+        "exponential": 10.198698786706537,
+        "original": 58.996813411286674,
+        "combined": 59.06675818136445
+      },
+      "mae_baseline_pp": {
+        "flat": 5.111633372502938,
+        "full": 3.1727379553466513,
+        "exponential": 0.8448980780996602,
+        "original": 4.8875150945895545,
+        "combined": 4.893309579067208
+      }
+    },
+    "older_mri": {
+      "visits": 1,
+      "mae_gap_points": {
+        "flat": 64.02877697841727,
+        "full": 35.97122302158273,
+        "exponential": 7.872049467863732,
+        "original": 61.33646457693424,
+        "combined": 61.40784693665892
+      },
+      "mae_baseline_pp": {
+        "flat": 5.3517739025856885,
+        "full": 3.0066145520144314,
+        "exponential": 0.6579764738623324,
+        "original": 5.126739973658363,
+        "combined": 5.132706388572212
+      }
+    },
+    "young_mri": {
+      "visits": 0,
+      "mae_gap_points": {},
+      "mae_baseline_pp": {}
+    }
+  },
+  "senescence": [
+    {
+      "feedback": "original",
+      "timing": "onset",
+      "loss": "measured",
+      "day": 2,
+      "observed": "higher",
+      "predicted": "higher",
+      "older_minus_young_pp": 0.03151960100817801,
+      "uninjured_older_minus_young_pp": 0.001943446465656369,
+      "young": {
+        "change_pp": 0.03382935705211314,
+        "arrest_pp": 0.04232763412256878,
+        "removal_pp": 0.008498277070455628,
+        "replacement_pp": 0.08060554522663796,
+        "balance_error_pp": 1.3877787807814457e-17
+      },
+      "older": {
+        "change_pp": 0.06534895806029115,
+        "arrest_pp": 0.09259902639103125,
+        "removal_pp": 0.027250068330740156,
+        "replacement_pp": 0.09965210575444201,
+        "balance_error_pp": 5.551115123125783e-17
+      }
+    },
+    {
+      "feedback": "original",
+      "timing": "onset",
+      "loss": "measured",
+      "day": 7,
+      "observed": "higher",
+      "predicted": "higher",
+      "older_minus_young_pp": 0.04103427916494751,
+      "uninjured_older_minus_young_pp": 0.002551473760106478,
+      "young": {
+        "change_pp": 0.04358548876139273,
+        "arrest_pp": 0.055232081753460296,
+        "removal_pp": 0.011646592992067576,
+        "replacement_pp": 0.10542972011933323,
+        "balance_error_pp": 1.3877787807814457e-17
+      },
+      "older": {
+        "change_pp": 0.08461976792634024,
+        "arrest_pp": 0.12097176931866083,
+        "removal_pp": 0.03635200139232056,
+        "replacement_pp": 0.13056611783475622,
+        "balance_error_pp": 2.7755575615628914e-17
+      }
+    },
+    {
+      "feedback": "original",
+      "timing": "onset",
+      "loss": "equal",
+      "day": 2,
+      "observed": "higher",
+      "predicted": "higher",
+      "older_minus_young_pp": 0.016646342927319292,
+      "uninjured_older_minus_young_pp": 0.001943446465656369,
+      "young": {
+        "change_pp": 0.038816718141097564,
+        "arrest_pp": 0.04750317694799176,
+        "removal_pp": 0.008686458806894155,
+        "replacement_pp": 0.09133981456692553,
+        "balance_error_pp": 4.163336342344337e-17
+      },
+      "older": {
+        "change_pp": 0.055463061068416857,
+        "arrest_pp": 0.08248137672493991,
+        "removal_pp": 0.027018315656523226,
+        "replacement_pp": 0.08871788856046099,
+        "balance_error_pp": 1.734723475976807e-16
+      }
+    },
+    {
+      "feedback": "original",
+      "timing": "onset",
+      "loss": "equal",
+      "day": 7,
+      "observed": "higher",
+      "predicted": "higher",
+      "older_minus_young_pp": 0.02181445588958806,
+      "uninjured_older_minus_young_pp": 0.002551473760106478,
+      "young": {
+        "change_pp": 0.05001024622325969,
+        "arrest_pp": 0.06197676096250281,
+        "removal_pp": 0.011966514739243086,
+        "replacement_pp": 0.11946367732136534,
+        "balance_error_pp": 3.469446951953614e-17
+      },
+      "older": {
+        "change_pp": 0.07182470211284775,
+        "arrest_pp": 0.1077816161780829,
+        "removal_pp": 0.035956914065235185,
+        "replacement_pp": 0.11625155953258716,
+        "balance_error_pp": 2.7755575615628914e-17
+      }
+    },
+    {
+      "feedback": "original",
+      "timing": "end",
+      "loss": "measured",
+      "day": 2,
+      "observed": "higher",
+      "predicted": "higher",
+      "older_minus_young_pp": 0.005730540217076382,
+      "uninjured_older_minus_young_pp": 0.001943446465656369,
+      "young": {
+        "change_pp": 0.004720679243465928,
+        "arrest_pp": 0.011974376484462014,
+        "removal_pp": 0.007253697240996073,
+        "replacement_pp": 0.017552835554290155,
+        "balance_error_pp": 1.3010426069826053e-17
+      },
+      "older": {
+        "change_pp": 0.01045121946054231,
+        "arrest_pp": 0.036245731068694734,
+        "removal_pp": 0.02579451160815229,
+        "replacement_pp": 0.03863661201288367,
+        "balance_error_pp": 1.3183898417423734e-16
+      }
+    },
+    {
+      "feedback": "original",
+      "timing": "end",
+      "loss": "measured",
+      "day": 7,
+      "observed": "higher",
+      "predicted": "higher",
+      "older_minus_young_pp": 0.01569342197832338,
+      "uninjured_older_minus_young_pp": 0.002551473760106478,
+      "young": {
+        "change_pp": 0.015574628316040355,
+        "arrest_pp": 0.025318498632221426,
+        "removal_pp": 0.009743870316181054,
+        "replacement_pp": 0.04286330360863033,
+        "balance_error_pp": 1.734723475976807e-17
+      },
+      "older": {
+        "change_pp": 0.03126805029436373,
+        "arrest_pp": 0.06538661714927255,
+        "removal_pp": 0.03411856685490867,
+        "replacement_pp": 0.0698554943729971,
+        "balance_error_pp": 1.457167719820518e-16
+      }
+    },
+    {
+      "feedback": "original",
+      "timing": "end",
+      "loss": "equal",
+      "day": 2,
+      "observed": "higher",
+      "predicted": "higher",
+      "older_minus_young_pp": 0.003787802080544166,
+      "uninjured_older_minus_young_pp": 0.001943446465656369,
+      "young": {
+        "change_pp": 0.00537794006374426,
+        "arrest_pp": 0.01263468861865418,
+        "removal_pp": 0.0072567485549099135,
+        "replacement_pp": 0.018909339164373932,
+        "balance_error_pp": 6.071532165918825e-18
+      },
+      "older": {
+        "change_pp": 0.009165742144288426,
+        "arrest_pp": 0.03495652537137556,
+        "removal_pp": 0.02579078322708696,
+        "replacement_pp": 0.03726024077009486,
+        "balance_error_pp": 1.700029006457271e-16
+      }
+    },
+    {
+      "feedback": "original",
+      "timing": "end",
+      "loss": "equal",
+      "day": 7,
+      "observed": "higher",
+      "predicted": "higher",
+      "older_minus_young_pp": 0.008999222549598115,
+      "uninjured_older_minus_young_pp": 0.002551473760106478,
+      "young": {
+        "change_pp": 0.017832320223094552,
+        "arrest_pp": 0.027613076128445272,
+        "removal_pp": 0.009780755905350696,
+        "replacement_pp": 0.04759202050171851,
+        "balance_error_pp": 2.42861286636753e-17
+      },
+      "older": {
+        "change_pp": 0.026831542772692667,
+        "arrest_pp": 0.06090491275729661,
+        "removal_pp": 0.034073369984603766,
+        "replacement_pp": 0.06505106811844419,
+        "balance_error_pp": 1.8041124150158794e-16
+      }
+    },
+    {
+      "feedback": "combined",
+      "timing": "onset",
+      "loss": "measured",
+      "day": 2,
+      "observed": "higher",
+      "predicted": "higher",
+      "older_minus_young_pp": 0.038932053104413535,
+      "uninjured_older_minus_young_pp": 0.0030780860488892163,
+      "young": {
+        "change_pp": 0.03448684627856732,
+        "arrest_pp": 0.04304314429488381,
+        "removal_pp": 0.008556298016316508,
+        "replacement_pp": 0.07972505548540455,
+        "balance_error_pp": 1.3877787807814457e-17
+      },
+      "older": {
+        "change_pp": 0.07341889938298085,
+        "arrest_pp": 0.10357624907384555,
+        "removal_pp": 0.030157349690864397,
+        "replacement_pp": 0.09310523619125764,
+        "balance_error_pp": 3.0531133177191805e-16
+      }
+    },
+    {
+      "feedback": "combined",
+      "timing": "onset",
+      "loss": "measured",
+      "day": 7,
+      "observed": "higher",
+      "predicted": "higher",
+      "older_minus_young_pp": 0.05071930397158105,
+      "uninjured_older_minus_young_pp": 0.0040414248838508944,
+      "young": {
+        "change_pp": 0.04445560698895976,
+        "arrest_pp": 0.05617058297915053,
+        "removal_pp": 0.011714975990190796,
+        "replacement_pp": 0.10427606585106884,
+        "balance_error_pp": 3.469446951953614e-17
+      },
+      "older": {
+        "change_pp": 0.09517491096054082,
+        "arrest_pp": 0.13531611816207623,
+        "removal_pp": 0.04014120720153497,
+        "replacement_pp": 0.1220308198052038,
+        "balance_error_pp": 4.440892098500626e-16
+      }
+    },
+    {
+      "feedback": "combined",
+      "timing": "onset",
+      "loss": "equal",
+      "day": 2,
+      "observed": "higher",
+      "predicted": "higher",
+      "older_minus_young_pp": 0.022885122034696413,
+      "uninjured_older_minus_young_pp": 0.0030780860488892163,
+      "young": {
+        "change_pp": 0.03956707276239471,
+        "arrest_pp": 0.048308350385828494,
+        "removal_pp": 0.00874127762343379,
+        "replacement_pp": 0.09032620271912331,
+        "balance_error_pp": 6.938893903907228e-18
+      },
+      "older": {
+        "change_pp": 0.062452194797091125,
+        "arrest_pp": 0.09238895834726654,
+        "removal_pp": 0.0299367635501757,
+        "replacement_pp": 0.08358964676731417,
+        "balance_error_pp": 2.8449465006019636e-16
+      }
+    },
+    {
+      "feedback": "combined",
+      "timing": "onset",
+      "loss": "equal",
+      "day": 7,
+      "observed": "higher",
+      "predicted": "higher",
+      "older_minus_young_pp": 0.029961957990360444,
+      "uninjured_older_minus_young_pp": 0.0040414248838508944,
+      "young": {
+        "change_pp": 0.05100430626773364,
+        "arrest_pp": 0.06303337918382185,
+        "removal_pp": 0.012029072916088221,
+        "replacement_pp": 0.11813470323837366,
+        "balance_error_pp": 1.3877787807814457e-17
+      },
+      "older": {
+        "change_pp": 0.08096626425809408,
+        "arrest_pp": 0.12073181584468463,
+        "removal_pp": 0.03976555158659072,
+        "replacement_pp": 0.10956977568856571,
+        "balance_error_pp": 1.6653345369377348e-16
+      }
+    },
+    {
+      "feedback": "combined",
+      "timing": "end",
+      "loss": "measured",
+      "day": 2,
+      "observed": "higher",
+      "predicted": "higher",
+      "older_minus_young_pp": 0.007661906401953316,
+      "uninjured_older_minus_young_pp": 0.0030780860488892163,
+      "young": {
+        "change_pp": 0.004842262929674037,
+        "arrest_pp": 0.012171938882216408,
+        "removal_pp": 0.007329675952542339,
+        "replacement_pp": 0.017441083974602856,
+        "balance_error_pp": 3.122502256758253e-17
+      },
+      "older": {
+        "change_pp": 0.012504169331627353,
+        "arrest_pp": 0.04127302595771093,
+        "removal_pp": 0.028768856626083517,
+        "replacement_pp": 0.03999169679996282,
+        "balance_error_pp": 5.898059818321144e-17
+      }
+    },
+    {
+      "feedback": "combined",
+      "timing": "end",
+      "loss": "measured",
+      "day": 7,
+      "observed": "higher",
+      "predicted": "higher",
+      "older_minus_young_pp": 0.019956824360320577,
+      "uninjured_older_minus_young_pp": 0.0040414248838508944,
+      "young": {
+        "change_pp": 0.015901016476908857,
+        "arrest_pp": 0.025741892585391234,
+        "removal_pp": 0.009840876108482348,
+        "replacement_pp": 0.04247360846028247,
+        "balance_error_pp": 2.7755575615628914e-17
+      },
+      "older": {
+        "change_pp": 0.035857840837229434,
+        "arrest_pp": 0.07386963995638979,
+        "removal_pp": 0.03801179911916018,
+        "replacement_pp": 0.06914472628009664,
+        "balance_error_pp": 1.734723475976807e-16
+      }
+    },
+    {
+      "feedback": "combined",
+      "timing": "end",
+      "loss": "equal",
+      "day": 2,
+      "observed": "higher",
+      "predicted": "higher",
+      "older_minus_young_pp": 0.005571330443377527,
+      "uninjured_older_minus_young_pp": 0.0030780860488892163,
+      "young": {
+        "change_pp": 0.005510743427843351,
+        "arrest_pp": 0.012843430249170923,
+        "removal_pp": 0.007332686821327539,
+        "replacement_pp": 0.01878097163538933,
+        "balance_error_pp": 3.2959746043559335e-17
+      },
+      "older": {
+        "change_pp": 0.011082073871220878,
+        "arrest_pp": 0.0398473707225317,
+        "removal_pp": 0.028765296851310906,
+        "replacement_pp": 0.03879506537352621,
+        "balance_error_pp": 8.326672684688674e-17
+      }
+    },
+    {
+      "feedback": "combined",
+      "timing": "end",
+      "loss": "equal",
+      "day": 7,
+      "observed": "higher",
+      "predicted": "higher",
+      "older_minus_young_pp": 0.012746460209522793,
+      "uninjured_older_minus_young_pp": 0.0040414248838508944,
+      "young": {
+        "change_pp": 0.018198539949490392,
+        "arrest_pp": 0.028075761597966813,
+        "removal_pp": 0.009877221648476407,
+        "replacement_pp": 0.047143958538634824,
+        "balance_error_pp": 1.3877787807814457e-17
+      },
+      "older": {
+        "change_pp": 0.030945000159013185,
+        "arrest_pp": 0.06891369760895295,
+        "removal_pp": 0.03796869744993977,
+        "replacement_pp": 0.0649664799791919,
+        "balance_error_pp": 0.0
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "study": "Skiles \u00b7 muscle",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13082186/#tjp70466-fig-0005",
+      "finding": "After 14 days of immobilization the older group had a larger increase in SA-\u03b2-Gal+ density from baseline on recovery days 2 and 7. The younger/older counts were 17/17 at baseline and after immobilization, then 16/17 and 17/16.",
+      "limit": "Only direction is compared. The model lacks the CD11b+ p21+ macrophage subset that also increased more in older muscle at day 7."
+    },
+    {
+      "study": "Chia \u00b7 skin",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8135007/",
+      "finding": "In 12 younger and 12 older adults after wounding, p21 rose significantly within the younger group. Neither group showed significant p16 induction.",
+      "limit": "Biopsy intervals varied. Separate within-group tests cannot establish a difference between age groups."
+    },
+    {
+      "study": "Justice \u00b7 thigh adipose",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6001887/",
+      "finding": "The study reports mean p16 positivity of 5.47% before and 2.17% after five months of resistance training with or without calorie restriction. Six of eight paired samples showed declines.",
+      "limit": "The simulator lacks a separate adipose compartment. A smaller marker-positive fraction alone cannot identify removal."
+    },
+    {
+      "study": "Rodrigo-Torres \u00b7 liver",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12331437/",
+      "finding": "In alcohol-associated hepatitis, senescence-associated transcripts declined over 28 days in paired liver samples (27 pairs). There was no clear change in p21 staining (12 pairs).",
+      "limit": "These observations span two trial arms. Disease resolution differs from donor regrowth. Neither measurement separates arrest from removal."
+    }
+  ],
+  "supplement": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13082186.1/TJP-604-3379-s001.docx",
+  "clearance": "Human clearance is unidentifiable from net marker changes. Integrated arrest, removal and replacement are simulator outputs per 100 sites."
+}

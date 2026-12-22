@@ -86,6 +86,9 @@ jobs:
           test -s rna.html
           biotwinbench aging-feedback --html feedback.html > feedback.json
           test -s feedback.html
+          biotwinbench aging-longitudinal --html longitudinal.html > longitudinal.json
+          test -s longitudinal.html
+          python -I -m json.tool longitudinal.json > /dev/null
           biotwinbench aging --feedback combined --end-age 69 --rna > combined.json
           biotwinbench life-course --cohort 2 > cohort.json
           biotwinbench audit --life-course > population-comparison.json
@@ -99,6 +102,7 @@ jobs:
       - name: Smoke-test simulation engines and life-course bridge
         run: |
           biotwinbench aging-leaderboard --archive evals/aging_recovery --check > /dev/null
+          biotwinbench aging-leaderboard --archive evals/aging_recovery_v2 --check > /dev/null
           biotwinbench aging-leaderboard --check --html "$RUNNER_TEMP/aging-leaderboard.html"
           biotwinbench simulate --engine lifecourse > /dev/null
           biotwinbench simulate --engine development --list-protocols > /dev/null

@@ -3,14 +3,19 @@
 import hashlib
 import json
 import re
+from collections import Counter
 from pathlib import Path
 from statistics import fmean
 
+from ..grader import _is_finite_number
 from .aging_recovery import (
     CLASSES,
     MEASURES,
     RESPONSE_RULES,
     RULES,
+    SERIAL_CLASSES,
+    SERIAL_RULES,
+    _check_answer,
     controls,
     digest,
     generate,
@@ -67,6 +72,68 @@ def _age_split(rows, packet):
     return {"max_train_age": cutoff, **groups}
 
 
+def _by_mechanism(rows, truth):
+    """Count correct calls by true class, including misses in each denominator."""
+    groups = {}
+    for name in reversed(SERIAL_CLASSES):  # Unchanged and impaired autophagy first.
+        ids = [key for key, answer in truth.items() if answer["mechanism"] == name]
+        groups[name] = {
+            "case_ids": sorted(ids),
+            "n": len(ids),
+            "correct": {
+                row["model"]: sum(row["cases"][key]["correct"] for key in ids)
+                for row in rows
+            },
+        }
+    return groups
+
+
+def _check_serial_case(case):
+    readings = case["autophagy"]
+    if (
+        not isinstance(readings, list)
+        or len(readings) != 3
+        or not all(_is_finite_number(x) and 0 <= x <= 1 for x in readings)
+        or not _is_finite_number(case["hit_fraction"])
+        or not 0 < case["hit_fraction"] <= 1
+        or type(case["age"]) is not int
+        or not isinstance(case["organ"], str)
+        or not all(
+            _is_finite_number(x)
+            for field in ("before", "delta1", "delta2")
+            for x in case[field].values()
+        )
+        or not 0 < case["before"]["functional"] <= 1
+    ):
+        raise ValueError("Invalid serial recovery observations")
+
+
+def _check_masked_cases(packet, truth, *, serial):
+    observations = ("before", "delta1", "delta2") if serial else ("before", "delta1")
+    fields = {"id", "organ", "age", "hit_fraction", *observations}
+    if serial:
+        fields.add("autophagy")
+    for split in ("train", "test"):
+        expected_fields = fields | {"answer"} if split == "train" else fields
+        for case in packet[split]:
+            if set(case) != expected_fields or any(
+                not isinstance(case[k], dict) or set(case[k]) != set(MEASURES)
+                for k in observations
+            ):
+                raise ValueError("Invalid masked recovery observations")
+            if serial:
+                _check_serial_case(case)
+                answer = case["answer"] if split == "train" else truth[case["id"]]
+                _check_answer(answer, SERIAL_CLASSES)
+    if serial:
+        train = Counter(row["answer"]["mechanism"] for row in packet["train"])
+        test = Counter(row["mechanism"] for row in truth.values())
+        if train != dict.fromkeys(SERIAL_CLASSES, 10) or test != dict.fromkeys(
+            SERIAL_CLASSES, 4
+        ):
+            raise ValueError("Invalid mechanism inventory")
+
+
 def replay(directory, *, regenerate=False, workers=1):
     """Recompute every score. Optionally integrate all pairs from the retired seed."""
     directory = Path(directory)
@@ -83,9 +150,9 @@ def replay(directory, *, regenerate=False, workers=1):
     ):
         raise ValueError("Invalid recovery plan")
     version = plan.get("version", 1)
-    if type(version) is not int or version not in (1, 2):
+    if type(version) is not int or version not in (1, 2, 3):
         raise ValueError("Unknown recovery round")
-    if version == 2:
+    if version >= 2:
         commitment = _read(directory / "commitment.json")
         locked = {
             "packet_id",
@@ -110,8 +177,11 @@ def replay(directory, *, regenerate=False, workers=1):
         or digest(truth) != plan.get("key_sha256")
     ):
         raise ValueError("Packet or answer key does not match the pilot plan")
+    classes = SERIAL_CLASSES if version == 3 else CLASSES
+    train_n, test_n = 10 * len(classes), 4 * len(classes)
+    rules = {1: RULES, 2: RESPONSE_RULES, 3: SERIAL_RULES}
     if (
-        packet.get("rules") != (RESPONSE_RULES if version == 2 else RULES)
+        packet.get("rules") != rules[version]
         or not isinstance(packet.get("test"), list)
         or not isinstance(packet.get("train"), list)
         or not isinstance(packet.get("choices"), dict)
@@ -119,25 +189,18 @@ def replay(directory, *, regenerate=False, workers=1):
             isinstance(row, dict) and isinstance(row.get("id"), str)
             for row in packet["train"] + packet["test"]
         )
-        or len(truth) != 24
-        or len(packet["test"]) != 24
-        or len(packet["train"]) != 60
+        or len(truth) != test_n
+        or len(packet["test"]) != test_n
+        or len(packet["train"]) != train_n
         or {row["id"] for row in packet["test"]} != set(truth)
         or any("answer" in row for row in packet["test"])
-        or len({row["id"] for row in packet["train"] + packet["test"]}) != 84
-        or packet["choices"] != {name: list(spec) for name, spec in CLASSES.items()}
+        or len({row["id"] for row in packet["train"] + packet["test"]})
+        != train_n + test_n
+        or packet["choices"] != {name: list(spec) for name, spec in classes.items()}
     ):
         raise ValueError("Invalid case inventory")
-    if version == 2:
-        fields = {"id", "organ", "age", "hit_fraction", "before", "delta1"}
-        for split in ("train", "test"):
-            expected_fields = fields | {"answer"} if split == "train" else fields
-            for case in packet[split]:
-                if set(case) != expected_fields or any(
-                    not isinstance(case[k], dict) or set(case[k]) != set(MEASURES)
-                    for k in ("before", "delta1")
-                ):
-                    raise ValueError("Invalid masked recovery observations")
+    if version >= 2:
+        _check_masked_cases(packet, truth, serial=version == 3)
     if regenerate:
         regenerated, answers = generate(plan["seed"], workers=workers, version=version)
         if regenerated != packet or answers != truth:
@@ -184,8 +247,8 @@ def replay(directory, *, regenerate=False, workers=1):
     for name, answers in comparison.items():
         submission = {"packet_id": expected, "answers": answers}
         baselines.append({"model": name, **grade(packet, truth, submission)})
-    return {
-        **({"version": version} if version == 2 else {}),
+    result = {
+        **({"version": version} if version >= 2 else {}),
         "packet_id": expected,
         "isolation": plan["isolation"],
         "n": len(truth),
@@ -196,24 +259,53 @@ def replay(directory, *, regenerate=False, workers=1):
         "leave_one_organ_out": _stability(rows),
         "by_age": _age_split(rows + baselines, packet),
     }
+    if version == 3:
+        result["by_mechanism"] = _by_mechanism(rows + baselines, truth)
+    return result
+
+
+def _mechanism_table(result):
+    groups = result["by_mechanism"]
+    labels = [name.replace("_", " ").capitalize() for name in groups]
+    lines = [
+        "",
+        "## Correct predictions by mechanism",
+        "",
+        "Each column groups cases by the true setting. A miss on an unchanged case means the model reported a change where there was none.",
+        "",
+        "| Model or control | " + " | ".join(labels) + " |",
+        "|---|" + "---:|" * len(groups),
+    ]
+    for row in result["models"] + result["controls"]:
+        name = row["model"]
+        counts = (f"{g['correct'][name]}/{g['n']}" for g in groups.values())
+        lines.append(f"| {name} | " + " | ".join(counts) + " |")
+    return lines
 
 
 def markdown(result):
     n = result["n"]
-    masked = result.get("version") == 2
-    spec = "aging_recovery_v2.md" if masked else "aging_recovery.md"
-    lines = [
-        "# Aging recovery leaderboard" + (" · Round 2" if masked else ""),
-        "",
-        (
+    version = result.get("version", 1)
+    spec = f"aging_recovery_v{version}.md" if version >= 2 else "aging_recovery.md"
+    if version == 3:
+        intro = (
+            f"Each model saw the same 70 labeled examples and {n} held-out synthetic cases. "
+            "Models chose among six mechanism changes and an unchanged setting, then estimated two outcomes five years after injury. "
+            "They saw the initial state, differences from an uninjured peer after one and two years, and the injured tissue’s autophagy index at all three times. "
+            "Scores belong to this round alone."
+        )
+    else:
+        intro = (
             f"Each model saw the same 60 labeled examples and {n} held-out synthetic cases. "
             "The task was to infer the changed mechanism and estimate two tissue outcomes five years after injury using the first year of data."
-            + (
-                " The simulator includes immune workload and replicative stress. Only the pre-injury state and the one-year difference from a matched peer were provided. Scores belong to this round alone."
-                if masked
-                else ""
-            )
-        ),
+        )
+        if version == 2:
+            intro += " The simulator includes immune workload and replicative stress. Only the pre-injury state and the one-year difference from a matched peer were provided. Scores belong to this round alone."
+    lines = [
+        "# Aging recovery leaderboard"
+        + (f" · Round {version}" if version >= 2 else ""),
+        "",
+        intro,
         "",
         (
             "The score awards 40 points for the mechanism and up to 30 per numerical target. "
@@ -242,6 +334,12 @@ def markdown(result):
         lines.extend(["", f"**{name}** — {note}"])
     for name, reason in result["unscored"].items():
         lines.extend(["", f"{name} was unscored. {reason}"])
+    if version == 3:
+        lines.extend(_mechanism_table(result))
+        lines.extend(["", "## Leaders after omitting one organ system", ""])
+        lines.extend(["| Omitted system | Leader or tied leaders |", "|---|---|"])
+        for system, trial in result["leave_one_organ_out"].items():
+            lines.append(f"| {system} | {', '.join(trial['leaders'])} |")
     if result["models"]:
         first = result["models"][0]["model"]
         trials = list(result["leave_one_organ_out"].values())
@@ -269,7 +367,7 @@ def markdown(result):
                     f"{within['n']} occurred by that age and {beyond['n']} occurred later. "
                     + (
                         "The age split was planned before testing. "
-                        if masked
+                        if version >= 2
                         else "This exploratory split was added after submissions began. "
                     )
                     + "The groups contain different organs and mechanisms. "

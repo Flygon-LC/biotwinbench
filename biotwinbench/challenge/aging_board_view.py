@@ -1,6 +1,7 @@
 """Standalone offline leaderboard for the synthetic aging recovery challenge."""
 
 import json
+from html import escape
 
 _ROW_FIELDS = ("model", "score", "correct", "recovery_mae_pp", "persistent_mae_pp")
 _CASE_FIELDS = (
@@ -22,6 +23,7 @@ def render(results: dict) -> str:
     data["isolation"] = results.get("isolation", "")
     data["protocol_notes"] = results.get("protocol_notes", {})
     data["unscored"] = results.get("unscored", {})
+    version = results.get("version", 1)
     expected = None
     for group in ("models", "controls"):
         data[group] = []
@@ -41,14 +43,49 @@ def render(results: dict) -> str:
     # Prevent data containing a closing script tag from ending the JSON block.
     payload = json.dumps(data, separators=(",", ":"), allow_nan=False)
     html = _HTML
-    if results.get("version") == 2:
-        html = html.replace(
-            "Aging recovery leaderboard", "Aging recovery leaderboard · Round 2"
-        ).replace(
-            "Models use one year of observations",
-            "The simulator includes immune workload and replicative stress. Models use the pre-injury state and a one-year difference from a matched peer",
+    if version >= 2:
+        observations = (
+            "Models use the initial state, differences from an uninjured peer after one and two years, and three local autophagy readings"
+            if version == 3
+            else "The simulator includes immune workload and replicative stress. Models use the pre-injury state and a one-year difference from a matched peer"
         )
-    return html.replace("__DATA__", payload.replace("<", r"\u003c"))
+        html = html.replace(
+            "Aging recovery leaderboard",
+            f"Aging recovery leaderboard · Round {version}",
+        ).replace("Models use one year of observations", observations)
+    html = html.replace("__DATA__", payload.replace("<", r"\u003c"))
+    if version == 3:
+        table = _mechanisms(data, results["by_mechanism"])
+        html = html.replace(
+            "six choices", "seven choices, including an unchanged setting", 1
+        ).replace("<footer>", table + "<footer>")
+    return html
+
+
+def _mechanisms(results, groups):
+    """Keep whole-packet counts separate from the interactive organ filter."""
+    lines = [
+        "<section>",
+        "<h2>Correct predictions by mechanism</h2>",
+        (
+            "<p>Counts use the true setting across all organ systems. "
+            "A miss on an unchanged case means the model reported a change.</p>"
+        ),
+        '<table aria-label="Correct predictions by mechanism">',
+        "<thead><tr><th>Model or control</th>",
+    ]
+    labels = [escape(name.replace("_", " ").capitalize()) for name in groups]
+    lines.extend(f'<th scope="col">{label}</th>' for label in labels)
+    lines.append("</tr></thead><tbody>")
+    for row in results["models"] + results["controls"]:
+        name = row["model"]
+        lines.append(f'<tr><th scope="row">{escape(name)}</th>')
+        for label, group in zip(labels, groups.values(), strict=True):
+            correct, n = group["correct"][name], group["n"]
+            lines.append(f'<td data-label="{label}">{correct:d} / {n:d}</td>')
+        lines.append("</tr>")
+    lines.append("</tbody></table></section>\n")
+    return "\n".join(lines)
 
 
 _HTML = r"""<!doctype html>

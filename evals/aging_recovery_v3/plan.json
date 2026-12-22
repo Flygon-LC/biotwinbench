@@ -1,0 +1,77 @@
+{
+  "version": 3,
+  "date": "2026-12-22",
+  "packet_id": "f3933c3ee1aaabb142b585f642b3f70bce1bc04de4183bf46c6fb6666961357c",
+  "key_sha256": "37d8dbf4e57a7ca5698a9a1977d1419afa18527cec9c26663a18b1de4c63587e",
+  "controls": [
+    "Training median",
+    "Nearest pattern"
+  ],
+  "models": {
+    "astra": "GPT-6.3 Astra",
+    "fable": "Claude Fable 5.2",
+    "opus": "Claude Opus 5.6",
+    "neon": "Gemini 4 Neon",
+    "carbon": "Gemini 4 Carbon",
+    "grok": "Grok 4.7",
+    "abliterated": "Abliterated Large v2"
+  },
+  "requested_effort": "high",
+  "instructions": "Work ONLY in {folder}. First cd there. Blind synthetic tissue recovery test. Read packet.json and your own files only. Follow the packet rules. Write one answer.json with packet_id and all 28 answers. Use offline Python 3 and optional preinstalled numpy/scipy/pandas/sklearn. One process, set OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 in every shell. No parent/sibling access, project files, source lookup, internet, installs, other contestants, git or delegation. Aim for five minutes (soft). Briefly judge the task including changed versus unchanged detection, summarize method, limitations and any protocol issues. Do not claim test scores.",
+  "seed": "57f0740b7978ab1970ec42ce7a614a1ee0e025b4f1d338b7b26c5451141a1edf",
+  "model_runs": {
+    "astra": {
+      "requested": "gpt-6.3-astra",
+      "reported": "gpt-6.3-astra",
+      "elapsed_seconds": 206
+    },
+    "fable": {
+      "requested": "claude-fable-5-2",
+      "reported": "claude-fable-5-2",
+      "elapsed_seconds": 297
+    },
+    "opus": {
+      "requested": "claude-opus-5-6",
+      "reported": "claude-opus-5-6",
+      "elapsed_seconds": 128
+    },
+    "neon": {
+      "requested": "gemini-4-neon",
+      "reported": "gemini-4-neon-high",
+      "elapsed_seconds": 169
+    },
+    "carbon": {
+      "requested": "gemini-4-carbon",
+      "reported": "gemini-4-carbon-high",
+      "elapsed_seconds": 1329
+    },
+    "grok": {
+      "requested": "grok-4.7",
+      "reported": null,
+      "elapsed_seconds": 814
+    },
+    "abliterated": {
+      "requested": "abliteration/abliterated-model-large-v2",
+      "reported": null,
+      "elapsed_seconds": 513
+    }
+  },
+  "isolation": "Entrants worked in separate folders on one shared host. The key and seed stayed off the shared filesystem during collection. Isolation relied on instructions. Several entrants exceeded the five-minute soft target. We rank answer accuracy only, without enforcing equal compute.",
+  "protocol_notes": {
+    "astra": "The administrator also used GPT-6.3 Astra. The contestant had a fresh conversation.",
+    "neon": "Neon used unlabeled test inputs alongside training data to estimate normal clearance. The protocol allowed this.",
+    "grok": "The provider recorded the requested model but did not separately report the executed model ID.",
+    "abliterated": "The provider recorded the requested model but did not separately report the executed model ID.",
+    "carbon": "Carbon flagged an age imbalance that we verified. All four unchanged cases were older than the oldest training example (73). Age and mechanism difficulty are intertwined in this draw."
+  },
+  "unscored": {},
+  "submissions": {
+    "astra": "dfd88a005debe97c6a1f18a3db6cb25e9bcfe651b8648803500feb2203933ad2",
+    "fable": "8b46d350a6e71f26fde778ed8fe98d87433a2b134050708a375617ae9ab68627",
+    "opus": "223697db7fdb1229bfd77747ea8ec148cf16930cdfc756e20fc73580557c8574",
+    "neon": "fafd2eb631267e09beed9fd11c8363a654b1a01257c8331d7634f9da18f1f987",
+    "carbon": "a6b364176e43e0614c5644d0e37cbcb135c8f01f5ab91136e2bf3cdb0e1a1ca7",
+    "grok": "67cbe1ba2e77cfa3267aa278ba9a0f499a88025073ba4863c4d720e921f531bf",
+    "abliterated": "7a8ecc7c498dc775fd0430b476763f4389d675ff0e36ca13bfcac9a73339d7f5"
+  }
+}
