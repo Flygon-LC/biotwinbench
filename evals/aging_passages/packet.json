@@ -1,0 +1,483 @@
+{
+  "packet_id": "412ad7d57f97f4a7776448face8783a5c014227a622fdb97eb1a20870baedf5e",
+  "track": "aging-passages-1",
+  "rules": [
+    "Build ONE executable mathematical model of replicative aging for all six human fibroblast lines. A-C have a mitochondrial disease background (group=1), D-F are reference lines (group=0). All series are controls. Passage number indexes observations, not days or population doublings. Missing values are omitted.",
+    "early contains P14-22. Forecast P23-32 recursively. Only the initial early summary and state are available. No line IDs as inputs, per-line parameters, lookup tables or encoded answers. Fit on early data and use scientific priors as desired. No external data. Disclose remembered source values.",
+    "Each 10x brightfield field is divided into 24 central tiles. Image measurements average 12 randomly selected tiles. contrast = grayscale population SD / mean. scale = mean absolute pixel difference at distance 16 divided by that at 2 (horizontal and vertical). alignment = mean local gradient tensor coherence over 32x32 patches. Higher values indicate more directional structure. Density, optics and focus can affect all three.",
+    "growth = population doublings per day, diameter = cell diameter in micrometers, telomere = relative telomere length (T/S). These three published assays are withheld after P22. Later image tiles will be drawn after entries freeze. These observables cannot uniquely identify molecular rates or senescent cell fractions.",
+    "Write answer.json with exactly packet_id (copy), hypothesis (1-1200 chars), initial, rates, readout, radius. Each of the last four is an object whose exact keys are listed in blocks. Each value is a number or a formula string. No other keys. Run python3 passage_program.py to check all constraints.",
+    "Base inputs for each feature k are k = mean of last THREE available early values, avg_k = mean of all available early values, slope_k = ordinary least squares slope per passage with intercept over all available early values. E.g. growth, avg_growth, slope_growth. Also group. No other inputs to initial.",
+    "initial gives state at P22. stress and arrest are fractions. cycling = 1-stress-arrest must start at least 0.1. tel is positive telomere reserve, burden is nonnegative accumulated damage, x a free latent state. rates, readout and radius can use all base inputs and the six state names cycling, stress, arrest, tel, burden, x. No sibling outputs. No passage number.",
+    "At each passage compute rates simultaneously from old state. tel += extension-loss. burden += errors*(1-proof)*(1-repair) for copying errors escaping proofreading and repair. damage moves cycling to stress, recover stress to cycling, lock stress to arrest, renew arrest to cycling via turnover. These are absolute transfers each step. Cannot overspend. All rates except next_x nonnegative, proof and repair in [0,1]. x becomes next_x. Check driver for bounds.",
+    "readout predicts each feature AFTER each step. radius gives half widths for central 80% intervals, in the same units. Centers and radii must be nonnegative. For each line and feature we average centers, radii and observations separately within P23-25,26-28,29-32 over passages with measurements. Score each observed window using absolute error e and mean radius r as (0.5*e + 0.1*(2*r + 10*max(0,e-r)))/(1.5*scales[k]). Lower is better. scales are pooled early population SDs. Equal weights for features then lines then nonempty windows. Repeated spatial sampling and frozen pools are diagnostics.",
+    "Sensitivity gates use mean absolute differences across all 60 predictions. Halving initial tel and separately adding 1 to initial burden must each shift arrest by >=0.001 on average. Moving 0.1 initially from cycling to arrest must shift growth by >=0.05 early SDs and image outputs by >=0.05 SDs on average across all three. All runs including freezing the three pools at P22 must be valid.",
+    "Formulas use ASCII + - * / ** (literal integer exponents -4..4), min/max (2..6 args), abs, sqrt, exp, log. Up to 400 characters and 128 AST nodes including contexts, operators and wrapper. See aging_math.py. Do not submit Python."
+  ],
+  "blocks": {
+    "initial": [
+      "stress",
+      "arrest",
+      "tel",
+      "burden",
+      "x"
+    ],
+    "rates": [
+      "loss",
+      "extension",
+      "errors",
+      "proof",
+      "repair",
+      "damage",
+      "recover",
+      "lock",
+      "renew",
+      "next_x"
+    ],
+    "readout": [
+      "contrast",
+      "scale",
+      "alignment",
+      "growth",
+      "diameter",
+      "telomere"
+    ],
+    "radius": [
+      "contrast",
+      "scale",
+      "alignment",
+      "growth",
+      "diameter",
+      "telomere"
+    ]
+  },
+  "windows": [
+    [
+      23,
+      25
+    ],
+    [
+      26,
+      28
+    ],
+    [
+      29,
+      32
+    ]
+  ],
+  "scales": {
+    "contrast": 0.0060900794,
+    "scale": 0.3927542885,
+    "alignment": 0.0539824694,
+    "growth": 0.177762345,
+    "diameter": 1.6697246458,
+    "telomere": 0.1835999744
+  },
+  "early": {
+    "A": {
+      "14": {
+        "contrast": 0.03238824,
+        "scale": 3.14921835,
+        "alignment": 0.4188544,
+        "growth": 0.43,
+        "diameter": 24.765
+      },
+      "15": {
+        "contrast": 0.03116258,
+        "scale": 3.22215993,
+        "alignment": 0.35598812,
+        "growth": 0.29,
+        "diameter": 26.675,
+        "telomere": 0.99
+      },
+      "16": {
+        "contrast": 0.0308191,
+        "scale": 3.31690378,
+        "alignment": 0.32181928,
+        "growth": 0.23,
+        "diameter": 24.93
+      },
+      "17": {
+        "contrast": 0.0231084,
+        "scale": 2.81213586,
+        "alignment": 0.29785425,
+        "growth": 0.2,
+        "diameter": 26.75
+      },
+      "18": {
+        "contrast": 0.02457079,
+        "scale": 2.7037288,
+        "alignment": 0.35292142,
+        "growth": 0.21,
+        "diameter": 27.965,
+        "telomere": 0.68
+      },
+      "19": {
+        "contrast": 0.02759679,
+        "scale": 3.2669352,
+        "alignment": 0.32744982,
+        "growth": 0.07,
+        "diameter": 26.6
+      },
+      "20": {
+        "contrast": 0.03516458,
+        "scale": 3.31982523,
+        "alignment": 0.35238816,
+        "growth": 0.11,
+        "diameter": 23.015
+      },
+      "21": {
+        "contrast": 0.03386132,
+        "scale": 2.93107486,
+        "alignment": 0.36380183,
+        "growth": 0.14,
+        "diameter": 25.105,
+        "telomere": 0.75
+      },
+      "22": {
+        "contrast": 0.02941439,
+        "scale": 3.25084566,
+        "alignment": 0.32088925,
+        "growth": 0.0,
+        "diameter": 26.885
+      }
+    },
+    "B": {
+      "14": {
+        "contrast": 0.02967127,
+        "scale": 3.08368985,
+        "alignment": 0.3774132,
+        "growth": 0.61,
+        "diameter": 28.92,
+        "telomere": 0.47
+      },
+      "15": {
+        "contrast": 0.02939884,
+        "scale": 3.29543958,
+        "alignment": 0.37184857,
+        "growth": 0.3,
+        "diameter": 27.29
+      },
+      "16": {
+        "contrast": 0.02505225,
+        "scale": 3.31743791,
+        "alignment": 0.25650625,
+        "growth": 0.32,
+        "diameter": 28.53
+      },
+      "17": {
+        "contrast": 0.03065309,
+        "scale": 3.37024537,
+        "alignment": 0.37551035,
+        "growth": 0.24,
+        "diameter": 27.585,
+        "telomere": 0.76
+      },
+      "18": {
+        "contrast": 0.02856127,
+        "scale": 3.37544442,
+        "alignment": 0.36766065,
+        "growth": 0.14,
+        "diameter": 26.8
+      },
+      "19": {
+        "contrast": 0.03576042,
+        "scale": 3.3863239,
+        "alignment": 0.35216722,
+        "growth": 0.16,
+        "diameter": 23.885
+      },
+      "20": {
+        "contrast": 0.03256667,
+        "scale": 2.79348109,
+        "alignment": 0.32030711,
+        "growth": 0.15,
+        "diameter": 23.935,
+        "telomere": 0.41
+      },
+      "21": {
+        "contrast": 0.03057197,
+        "scale": 2.81165968,
+        "alignment": 0.29601444,
+        "growth": 0.0,
+        "diameter": 27.44
+      },
+      "22": {
+        "contrast": 0.03957451,
+        "scale": 3.08701487,
+        "alignment": 0.42052109,
+        "growth": 0.24,
+        "diameter": 24.3
+      }
+    },
+    "C": {
+      "14": {
+        "contrast": 0.04466466,
+        "scale": 3.64513132,
+        "alignment": 0.4610619,
+        "growth": 0.63,
+        "diameter": 26.895
+      },
+      "15": {
+        "contrast": 0.04597263,
+        "scale": 3.2048142,
+        "alignment": 0.32470627,
+        "growth": 0.55,
+        "diameter": 26.575,
+        "telomere": 0.63
+      },
+      "16": {
+        "contrast": 0.03851289,
+        "scale": 3.50258476,
+        "alignment": 0.35922833,
+        "growth": 0.5,
+        "diameter": 27.85
+      },
+      "17": {
+        "contrast": 0.03595491,
+        "scale": 3.64401326,
+        "alignment": 0.36390841,
+        "growth": 0.41,
+        "diameter": 26.615
+      },
+      "18": {
+        "contrast": 0.03335294,
+        "scale": 3.1476362,
+        "alignment": 0.37431754,
+        "growth": 0.38,
+        "diameter": 28.265,
+        "telomere": 0.47
+      },
+      "19": {
+        "contrast": 0.02507025,
+        "scale": 2.64063976,
+        "alignment": 0.26823117,
+        "growth": 0.2,
+        "diameter": 25.8
+      },
+      "20": {
+        "contrast": 0.02693851,
+        "scale": 3.05386436,
+        "alignment": 0.35698232,
+        "growth": 0.15,
+        "diameter": 25.205
+      },
+      "21": {
+        "contrast": 0.02931126,
+        "scale": 3.31357381,
+        "alignment": 0.32743949,
+        "growth": 0.19,
+        "diameter": 25.28,
+        "telomere": 0.42
+      },
+      "22": {
+        "contrast": 0.03342397,
+        "scale": 2.9580574,
+        "alignment": 0.35801253,
+        "growth": 0.1,
+        "diameter": 25.88
+      }
+    },
+    "D": {
+      "14": {
+        "contrast": 0.02910211,
+        "scale": 3.13549539,
+        "alignment": 0.37348987,
+        "growth": 0.46,
+        "diameter": 26.965
+      },
+      "15": {
+        "contrast": 0.0382473,
+        "scale": 3.29453844,
+        "alignment": 0.42147395,
+        "growth": 0.53,
+        "diameter": 27.13
+      },
+      "16": {
+        "contrast": 0.04092405,
+        "scale": 3.87747281,
+        "alignment": 0.43187644,
+        "growth": 0.5,
+        "diameter": 25.76,
+        "telomere": 0.7
+      },
+      "17": {
+        "contrast": 0.03780321,
+        "scale": 3.75294513,
+        "alignment": 0.42105637,
+        "growth": 0.35,
+        "diameter": 26.64
+      },
+      "18": {
+        "contrast": 0.03903395,
+        "scale": 3.38162694,
+        "alignment": 0.41711363,
+        "growth": 0.4,
+        "diameter": 25.875
+      },
+      "19": {
+        "contrast": 0.04012596,
+        "scale": 3.78661981,
+        "alignment": 0.48891458,
+        "growth": 0.35,
+        "diameter": 25.585,
+        "telomere": 0.51
+      },
+      "20": {
+        "growth": 0.2,
+        "diameter": 25.43
+      },
+      "21": {
+        "contrast": 0.04571365,
+        "scale": 3.01271219,
+        "alignment": 0.50539585,
+        "growth": 0.31,
+        "diameter": 23.255
+      },
+      "22": {
+        "contrast": 0.04478268,
+        "scale": 4.38018249,
+        "alignment": 0.46001155,
+        "growth": 0.16,
+        "diameter": 27.445,
+        "telomere": 0.64
+      }
+    },
+    "E": {
+      "14": {
+        "contrast": 0.03356995,
+        "scale": 3.33345835,
+        "alignment": 0.38009467,
+        "growth": 0.73,
+        "diameter": 24.205
+      },
+      "15": {
+        "contrast": 0.0433239,
+        "scale": 4.17072217,
+        "alignment": 0.46453876,
+        "growth": 0.73,
+        "diameter": 25.725
+      },
+      "16": {
+        "contrast": 0.04035817,
+        "scale": 4.23679188,
+        "alignment": 0.38694095,
+        "growth": 0.56,
+        "diameter": 25.77,
+        "telomere": 0.99
+      },
+      "17": {
+        "contrast": 0.0378987,
+        "scale": 3.46600852,
+        "alignment": 0.36392481,
+        "growth": 0.58,
+        "diameter": 25.925
+      },
+      "18": {
+        "contrast": 0.04803129,
+        "scale": 3.80442486,
+        "alignment": 0.44645861,
+        "growth": 0.48,
+        "diameter": 25.28
+      },
+      "19": {
+        "contrast": 0.03600852,
+        "scale": 3.62645638,
+        "alignment": 0.45960942,
+        "growth": 0.51,
+        "diameter": 25.63,
+        "telomere": 0.86
+      },
+      "20": {
+        "contrast": 0.03864575,
+        "scale": 3.27757299,
+        "alignment": 0.40884599,
+        "growth": 0.42,
+        "diameter": 25.625
+      },
+      "21": {
+        "contrast": 0.04189503,
+        "scale": 3.78649429,
+        "alignment": 0.44675807,
+        "growth": 0.52,
+        "diameter": 25.075
+      },
+      "22": {
+        "contrast": 0.04041819,
+        "scale": 3.39800415,
+        "alignment": 0.403027,
+        "growth": 0.41,
+        "diameter": 26.34,
+        "telomere": 0.68
+      }
+    },
+    "F": {
+      "14": {
+        "contrast": 0.04444515,
+        "scale": 4.06100348,
+        "alignment": 0.41597444,
+        "growth": 0.33,
+        "diameter": 24.635,
+        "telomere": 0.5
+      },
+      "15": {
+        "contrast": 0.04129149,
+        "scale": 3.79416351,
+        "alignment": 0.45817069,
+        "growth": 0.37,
+        "diameter": 22.245
+      },
+      "16": {
+        "contrast": 0.04166704,
+        "scale": 3.9239892,
+        "alignment": 0.42330387,
+        "growth": 0.41,
+        "diameter": 23.66
+      },
+      "17": {
+        "contrast": 0.03672647,
+        "scale": 3.61053353,
+        "alignment": 0.39818947,
+        "growth": 0.38,
+        "diameter": 24.005,
+        "telomere": 0.66
+      },
+      "18": {
+        "contrast": 0.03604651,
+        "scale": 4.05423246,
+        "alignment": 0.40595151,
+        "growth": 0.36,
+        "diameter": 22.715
+      },
+      "19": {
+        "contrast": 0.03765132,
+        "scale": 3.0276405,
+        "alignment": 0.39228799,
+        "growth": 0.28,
+        "diameter": 22.34
+      },
+      "20": {
+        "contrast": 0.03336318,
+        "scale": 3.15701711,
+        "alignment": 0.35023214,
+        "growth": 0.28,
+        "diameter": 22.765,
+        "telomere": 0.35
+      },
+      "21": {
+        "contrast": 0.03242452,
+        "scale": 3.39184836,
+        "alignment": 0.33543821,
+        "growth": 0.09,
+        "diameter": 23.195
+      },
+      "22": {
+        "contrast": 0.03493075,
+        "scale": 3.31663713,
+        "alignment": 0.35762092,
+        "growth": 0.13,
+        "diameter": 22.715
+      }
+    }
+  }
+}
