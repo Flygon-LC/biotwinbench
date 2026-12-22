@@ -1,3 +1,15 @@
+# BioTwinBench 0.12.16 audit
+
+## Organ function across survey cycles
+
+[Commit 5463d27](https://github.com/Flygon-LC/biotwinbench/commit/5463d27) locked the six NHANES panels, source hashes, public packet, scoring code, controls and held-out digest before invitations. [Commit 9f7b7da](https://github.com/Flygon-LC/biotwinbench/commit/9f7b7da) froze all seven submissions before grading. The public files were accessible to the operator. A separate Astra session competed and ranked first. Opus used the allowed provider retry. The [results](spec/function_results.md) describe prior knowledge and the limits of the shared machine.
+
+All 38 input files matched the pinned hashes. Rebuilding reproduced the six sets of aggregate statistics. Direct errors from participant rows matched all archived RMSE and R² values within 10⁻⁸. The leader held across 91 masked survey unit omissions. The top five were within 0.12 points and the simple blood control was 0.13 behind first. Those overlapping omissions cannot establish the ranking in new samples. Removing both types of interaction improved every entrant’s score. The simulator remains unchanged. The [lung RNA comparison](spec/lung_transfer.md) was fixed locally and earns no points. The original four GEO files reproduced the archived results.
+
+An independent Opus session reconstructed all eleven scores within 6 × 10⁻¹⁴ points. Opus also entered the round. Review prompted a clearer warning about the small margins and a fix to the way the site labels cached results.
+
+---
+
 # BioTwinBench 0.12.15 audit
 
 ## Human muscle recovery and molecular checks

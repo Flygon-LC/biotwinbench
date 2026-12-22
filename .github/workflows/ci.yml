@@ -27,8 +27,9 @@ jobs:
       - name: Validate 7-layer registry and all suites
         run: biotwinbench validate
 
-      - name: Replay the human muscle study and molecular comparisons
+      - name: Replay organ function, human muscle recovery and molecular comparisons
         run: |
+          biotwinbench aging-function --check > "$RUNNER_TEMP/aging-function.json"
           biotwinbench aging-muscle --check > "$RUNNER_TEMP/aging-muscle.json"
           biotwinbench aging-molecular > "$RUNNER_TEMP/aging-molecular.json"
 
@@ -97,6 +98,7 @@ jobs:
           test -s rna.html
           biotwinbench aging-feedback --html feedback.html > feedback.json
           test -s feedback.html
+          biotwinbench aging-function --archive "$GITHUB_WORKSPACE/evals/aging_function" --check > function.json
           biotwinbench aging-muscle --archive "$GITHUB_WORKSPACE/evals/aging_muscle" --check > muscle.json
           biotwinbench aging-molecular > molecular.json
           biotwinbench aging-longitudinal --html longitudinal.html > longitudinal.json

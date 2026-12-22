@@ -4,12 +4,26 @@
 
 [![Repo](https://img.shields.io/badge/GitHub-Flygon--LC%2Fbiotwinbench-blue)](https://github.com/Flygon-LC/biotwinbench)
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-Flygon%20Labs-emerald)](https://labs.flygonlc.com/aging/bench)
-[![Version](https://img.shields.io/badge/Version-0.12.15%20(Bradshaw)-purple)](devlog.json)
+[![Version](https://img.shields.io/badge/Version-0.12.16%20(Bradshaw)-purple)](devlog.json)
 [![License](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
 BioTwinBench is an open-source Python project for studying aging across scales, from molecular damage and cell turnover to organ function. It includes reproducible simulators, model evaluation suites and offline reports. The core package runs on Python 3.11 or later without third-party dependencies.
 
-*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 15).*
+*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 16).*
+
+---
+
+## Version 0.12.16 · Can blood markers predict strength and lung function?
+
+**[Scores out of 100](https://labs.flygonlc.com/aging/bench)** | [Organ function](evals/aging_function/LEADERBOARD.md) | [Survey sources](spec/function_sources.md) | [Results and caveats](spec/function_results.md)
+
+Seven models chose coefficients using aggregate measurements from 3,396 people. We tested peak knee force, lung function and grip strength on 3,640 other respondents in later survey cycles. **Astra scored 57.64/100, versus 56.58 for the body reference and 57.51 for a simple blood regression.** The top five models were within 0.12 points, and simple blood regression trailed first by 0.13. Another sample could change this order. Separate Astra sessions ran and entered the round. Scores measure average explained variation across three outcomes. They cannot measure progress toward solving aging.
+
+The simulated tissue state tracked age closely. Removing age and tissue interactions improved every entrant’s score. A separate [six-gene lung tissue check](spec/lung_transfer.md) also failed to improve consistently across two studies. The underlying simulator is unchanged.
+
+```sh
+python3 -m biotwinbench.cli aging-function --check
+```
 
 ---
 

@@ -1,0 +1,158 @@
+{
+  "target": "FEV1 percent predicted",
+  "penalty": 0.1,
+  "target_bootstrap": {
+    "draws": 2000,
+    "seed": 42
+  },
+  "cohorts": {
+    "GSE47460": {
+      "n": 92,
+      "copd": 75,
+      "mean_fev1_pp": 56.097826,
+      "copd_mean_fev1_pp": 46.746667,
+      "controls": 17,
+      "female": 37,
+      "probes": {
+        "CDKN2A": [
+          "A_23_P43490"
+        ],
+        "CDKN1A": [
+          "A_24_P89457"
+        ],
+        "LMNB1": [
+          "A_23_P258493"
+        ],
+        "SERPINE1": [
+          "A_24_P158089"
+        ],
+        "IL6": [
+          "A_23_P71037"
+        ],
+        "GDF15": [
+          "A_23_P16523"
+        ]
+      }
+    },
+    "GSE76925": {
+      "n": 151,
+      "copd": 111,
+      "mean_fev1_pp": 45.629139,
+      "copd_mean_fev1_pp": 26.513514,
+      "controls": 40,
+      "female": 84,
+      "probes": {
+        "CDKN2A": [
+          "ILMN_1717714"
+        ],
+        "CDKN1A": [
+          "ILMN_1784602",
+          "ILMN_1787212"
+        ],
+        "LMNB1": [
+          "ILMN_2126706"
+        ],
+        "SERPINE1": [
+          "ILMN_1744381"
+        ],
+        "IL6": [
+          "ILMN_1699651"
+        ],
+        "GDF15": [
+          "ILMN_2188862"
+        ]
+      }
+    }
+  },
+  "transfers": {
+    "GSE47460_to_GSE76925": {
+      "n": 151,
+      "metrics": {
+        "training_mean": {
+          "rmse": 35.046973,
+          "r2": -0.097965
+        },
+        "age_sex": {
+          "rmse": 34.755296,
+          "r2": -0.079766
+        },
+        "age_sex_panel": {
+          "rmse": 36.978232,
+          "r2": -0.222306
+        }
+      },
+      "panel_minus_age_sex_rmse": 2.222935,
+      "paired_95_percentiles": [
+        -0.017641,
+        4.510939
+      ]
+    },
+    "GSE76925_to_GSE47460": {
+      "n": 92,
+      "metrics": {
+        "training_mean": {
+          "rmse": 32.326243,
+          "r2": -0.117163
+        },
+        "age_sex": {
+          "rmse": 32.068229,
+          "r2": -0.099401
+        },
+        "age_sex_panel": {
+          "rmse": 31.055632,
+          "r2": -0.031067
+        }
+      },
+      "panel_minus_age_sex_rmse": -1.012597,
+      "paired_95_percentiles": [
+        -2.013609,
+        0.018928
+      ],
+      "matched_pre_bd": {
+        "n": 69,
+        "metrics": {
+          "training_mean": {
+            "rmse": 30.261241,
+            "r2": -0.134774
+          },
+          "age_sex": {
+            "rmse": 30.391413,
+            "r2": -0.144558
+          },
+          "age_sex_panel": {
+            "rmse": 30.034629,
+            "r2": -0.117842
+          }
+        },
+        "panel_minus_age_sex_rmse": -0.356784,
+        "paired_95_percentiles": [
+          -1.43563,
+          0.826261
+        ]
+      },
+      "matched_post_bd": {
+        "n": 69,
+        "metrics": {
+          "training_mean": {
+            "rmse": 33.012011,
+            "r2": -0.316301
+          },
+          "age_sex": {
+            "rmse": 32.889266,
+            "r2": -0.30653
+          },
+          "age_sex_panel": {
+            "rmse": 32.627078,
+            "r2": -0.285782
+          }
+        },
+        "panel_minus_age_sex_rmse": -0.262188,
+        "paired_95_percentiles": [
+          -1.336848,
+          0.925315
+        ]
+      }
+    }
+  },
+  "passed_both_directions": false
+}

@@ -691,6 +691,16 @@ def main(argv: list[str] | None = None) -> int:
     _seed_options(p_active)
     p_active.set_defaults(func=cmd_experiment)
 
+    from .challenge.function_trial import command as function_trial
+
+    p_function = sub.add_parser("aging-function", help="Replay organ function predictions across survey cycles")
+    p_function.add_argument("--archive", type=Path, default=Path("evals/aging_function"))
+    mode = p_function.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="Verify held-out scores and diagnostics")
+    mode.add_argument("--write-reports", action="store_true", help="Rebuild the archived reports")
+    mode.add_argument("--submission", type=Path, help="Score a local set of coefficients")
+    p_function.set_defaults(func=function_trial)
+
     from .challenge.muscle_trial import command as muscle
 
     p_muscle = sub.add_parser("aging-muscle", help="Compare recovery of size and strength across human studies")
