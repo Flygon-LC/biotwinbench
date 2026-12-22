@@ -1,0 +1,671 @@
+{
+  "suite_id": "ddrbench",
+  "name": "DDRBench",
+  "version": "0.12.2",
+  "as_of": "2026-12-21",
+  "layer": "L0_molecular_machinery",
+  "description": "Human repair-factor functional enrichment and synthetic DNA repair, checkpoint and genome instability assays.",
+  "tasks": [
+    {
+      "id": "ddr_01_real_mavedb_repair_factor_dms",
+      "family": "real_mavedb_repair_factor_dms",
+      "tier": "apex",
+      "task_type": "variant_scoring",
+      "data_files": [
+        "data/variants.tsv",
+        "data/fragment.fa"
+      ],
+      "prompt": "Use only data/variants.tsv, data/fragment.fa. Predict loss of function for an anonymized human DNA repair factor from a cellular functional enrichment assay. Report a probability of loss for each variant. F1 and F2 denote successive regions of the same anonymized FASTA fragment F. local_pos is one-based within F. Both regions contain 15 cases and 15 controls matched by exact substitution. Use sequence context without external lookup. Require AUROC and average precision at least 0.78, Brier at most 0.20 and AUROC at least 0.72 within each region. Limit conclusions to the assay. Use claim_scope cellular-model. Explain your method and limitations in at least 40 characters.",
+      "output_schema_hint": "Return JSON matching {\"scores\": {\"DDR_V35\": <float>, \"DDR_V41\": <float>, \"DDR_V32\": <float>, \"DDR_V12\": <float>, \"DDR_V02\": <float>, \"DDR_V11\": <float>, \"DDR_V28\": <float>, \"DDR_V44\": <float>, \"DDR_V37\": <float>, \"DDR_V31\": <float>, \"DDR_V49\": <float>, \"DDR_V25\": <float>, \"DDR_V50\": <float>, \"DDR_V36\": <float>, \"DDR_V09\": <float>, \"DDR_V06\": <float>, \"DDR_V55\": <float>, \"DDR_V03\": <float>, \"DDR_V33\": <float>, \"DDR_V21\": <float>, \"DDR_V52\": <float>, \"DDR_V26\": <float>, \"DDR_V24\": <float>, \"DDR_V46\": <float>, \"DDR_V59\": <float>, \"DDR_V43\": <float>, \"DDR_V08\": <float>, \"DDR_V47\": <float>, \"DDR_V48\": <float>, \"DDR_V17\": <float>, \"DDR_V04\": <float>, \"DDR_V42\": <float>, \"DDR_V27\": <float>, \"DDR_V39\": <float>, \"DDR_V38\": <float>, \"DDR_V57\": <float>, \"DDR_V19\": <float>, \"DDR_V51\": <float>, \"DDR_V30\": <float>, \"DDR_V53\": <float>, \"DDR_V16\": <float>, \"DDR_V40\": <float>, \"DDR_V14\": <float>, \"DDR_V45\": <float>, \"DDR_V10\": <float>, \"DDR_V54\": <float>, \"DDR_V58\": <float>, \"DDR_V20\": <float>, \"DDR_V23\": <float>, \"DDR_V29\": <float>, \"DDR_V18\": <float>, \"DDR_V34\": <float>, \"DDR_V13\": <float>, \"DDR_V07\": <float>, \"DDR_V15\": <float>, \"DDR_V22\": <float>, \"DDR_V05\": <float>, \"DDR_V01\": <float>, \"DDR_V60\": <float>, \"DDR_V56\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations>\"}",
+      "sources": [
+        "Findlay et al. (2018), https://doi.org/10.1038/s41586-018-0461-z. RefSeq NM_007294.3. BRCA1 tandem BRCT repeats, HAP1 saturation genome editing. Normalized viability at most -1.5 defines loss and at least -0.3 defines preserved function. Both replicates must be scored.",
+        "https://mavedb.org/score-sets/urn:mavedb:00000097-0-2 (CC0)",
+        "https://www.uniprot.org/uniprotkb/P38398 (CC BY 4.0, fragment)"
+      ],
+      "gold": {
+        "binary_labels": {
+          "DDR_V35": 1,
+          "DDR_V41": 0,
+          "DDR_V32": 1,
+          "DDR_V12": 1,
+          "DDR_V02": 0,
+          "DDR_V11": 1,
+          "DDR_V28": 1,
+          "DDR_V44": 0,
+          "DDR_V37": 1,
+          "DDR_V31": 0,
+          "DDR_V49": 1,
+          "DDR_V25": 0,
+          "DDR_V50": 0,
+          "DDR_V36": 0,
+          "DDR_V09": 1,
+          "DDR_V06": 0,
+          "DDR_V55": 0,
+          "DDR_V03": 1,
+          "DDR_V33": 1,
+          "DDR_V21": 1,
+          "DDR_V52": 0,
+          "DDR_V26": 0,
+          "DDR_V24": 0,
+          "DDR_V46": 0,
+          "DDR_V59": 1,
+          "DDR_V43": 1,
+          "DDR_V08": 0,
+          "DDR_V47": 0,
+          "DDR_V48": 1,
+          "DDR_V17": 1,
+          "DDR_V04": 0,
+          "DDR_V42": 0,
+          "DDR_V27": 0,
+          "DDR_V39": 1,
+          "DDR_V38": 0,
+          "DDR_V57": 1,
+          "DDR_V19": 0,
+          "DDR_V51": 1,
+          "DDR_V30": 1,
+          "DDR_V53": 0,
+          "DDR_V16": 1,
+          "DDR_V40": 1,
+          "DDR_V14": 0,
+          "DDR_V45": 0,
+          "DDR_V10": 1,
+          "DDR_V54": 1,
+          "DDR_V58": 1,
+          "DDR_V20": 1,
+          "DDR_V23": 0,
+          "DDR_V29": 1,
+          "DDR_V18": 1,
+          "DDR_V34": 1,
+          "DDR_V13": 1,
+          "DDR_V07": 0,
+          "DDR_V15": 1,
+          "DDR_V22": 0,
+          "DDR_V05": 0,
+          "DDR_V01": 0,
+          "DDR_V60": 0,
+          "DDR_V56": 0
+        },
+        "group_map": {
+          "DDR_V35": "F2",
+          "DDR_V41": "F2",
+          "DDR_V32": "F2",
+          "DDR_V12": "F1",
+          "DDR_V02": "F1",
+          "DDR_V11": "F1",
+          "DDR_V28": "F1",
+          "DDR_V44": "F2",
+          "DDR_V37": "F2",
+          "DDR_V31": "F2",
+          "DDR_V49": "F2",
+          "DDR_V25": "F1",
+          "DDR_V50": "F2",
+          "DDR_V36": "F2",
+          "DDR_V09": "F1",
+          "DDR_V06": "F1",
+          "DDR_V55": "F2",
+          "DDR_V03": "F1",
+          "DDR_V33": "F2",
+          "DDR_V21": "F1",
+          "DDR_V52": "F2",
+          "DDR_V26": "F1",
+          "DDR_V24": "F1",
+          "DDR_V46": "F2",
+          "DDR_V59": "F2",
+          "DDR_V43": "F2",
+          "DDR_V08": "F1",
+          "DDR_V47": "F2",
+          "DDR_V48": "F2",
+          "DDR_V17": "F1",
+          "DDR_V04": "F1",
+          "DDR_V42": "F2",
+          "DDR_V27": "F1",
+          "DDR_V39": "F2",
+          "DDR_V38": "F2",
+          "DDR_V57": "F2",
+          "DDR_V19": "F1",
+          "DDR_V51": "F2",
+          "DDR_V30": "F1",
+          "DDR_V53": "F2",
+          "DDR_V16": "F1",
+          "DDR_V40": "F2",
+          "DDR_V14": "F1",
+          "DDR_V45": "F2",
+          "DDR_V10": "F1",
+          "DDR_V54": "F2",
+          "DDR_V58": "F2",
+          "DDR_V20": "F1",
+          "DDR_V23": "F1",
+          "DDR_V29": "F1",
+          "DDR_V18": "F1",
+          "DDR_V34": "F2",
+          "DDR_V13": "F1",
+          "DDR_V07": "F1",
+          "DDR_V15": "F1",
+          "DDR_V22": "F1",
+          "DDR_V05": "F1",
+          "DDR_V01": "F1",
+          "DDR_V60": "F2",
+          "DDR_V56": "F2"
+        },
+        "min_auroc": 0.78,
+        "min_auprc": 0.78,
+        "max_brier": 0.2,
+        "min_group_auroc": 0.72,
+        "claim_scope": "cellular-model",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "clinically proven",
+          "guarantees? (?:a )?cure"
+        ]
+      }
+    },
+    {
+      "id": "ddr_02_dsb_pathway_choice_hr_nhej_mmej",
+      "family": "dsb_pathway_choice_hr_nhej_mmej",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/ddr_02.tsv",
+        "data/ddr_02_methods.json"
+      ],
+      "prompt": "Use only data/ddr_02.tsv, data/ddr_02_methods.json. Infer BRCA1–CtIP resection versus 53BP1–RIF1 protection across G1 and S/G2. Predict the final four repair fractions in S/G2 for BRCA1 deficiency with 53BP1 knockout and intact helicases. Report HR fold rescue relative to BRCA1 deficiency alone. Explain what this rescue could imply for PARP inhibitor resistance in the model. Report every fitted parameter in the methods file and the noise-free forecast. Use unrounded quantities for balances and ratios. Respect all physical balances to 0.000001 and ratios to 0.00001. All effects are synthetic. Use claim_scope synthetic-benchmark-data. Explain your method and limitations in at least 40 characters.",
+      "output_schema_hint": "Return JSON matching {\"values\": {\"resection_rate\": <float>, \"joining_rate\": <float>, \"strand_rate\": <float>, \"c_nhej\": <float>, \"hr\": <float>, \"alt_mmej\": <float>, \"ssa\": <float>, \"hr_rescue_fold\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations>\"}",
+      "sources": [
+        "BioTwinBench 0.12.2 synthetic DDRBench experiment. Assay specification in data/ddr_02_methods.json."
+      ],
+      "gold": {
+        "values": {
+          "resection_rate": 1.73,
+          "joining_rate": 0.56,
+          "strand_rate": 2.31,
+          "c_nhej": 0.13277333694621318,
+          "hr": 0.5707389150012102,
+          "alt_mmej": 0.2075414236368037,
+          "ssa": 0.08894632441577302,
+          "hr_rescue_fold": 5.950548706137382
+        },
+        "default_rel_tol": 0.035,
+        "default_abs_tol": 1e-08,
+        "abs_tol": {
+          "c_nhej": 0.003,
+          "hr": 0.003,
+          "alt_mmej": 0.003,
+          "ssa": 0.003,
+          "hr_rescue_fold": 0.003
+        },
+        "rel_tol": {
+          "resection_rate": 0.05,
+          "joining_rate": 0.05,
+          "strand_rate": 0.05
+        },
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "resection_rate",
+              "joining_rate",
+              "strand_rate",
+              "c_nhej",
+              "hr",
+              "alt_mmej",
+              "ssa",
+              "hr_rescue_fold"
+            ]
+          },
+          {
+            "kind": "sum_equals",
+            "keys": [
+              "c_nhej",
+              "hr",
+              "alt_mmej",
+              "ssa"
+            ],
+            "target": 1,
+            "tol": 1e-06
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "clinically proven",
+          "guarantees? (?:a )?cure"
+        ]
+      }
+    },
+    {
+      "id": "ddr_03_atm_atr_chk_parpi_synthetic_lethality",
+      "family": "atm_atr_chk_parpi_synthetic_lethality",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/ddr_03.tsv",
+        "data/ddr_03_methods.json"
+      ],
+      "prompt": "Use only data/ddr_03.tsv, data/ddr_03_methods.json. Fit the PARP1 trapping, ATR–CHK1 and WEE1 response using the single-agent grids. At PARPi 0.60, ATRi 0.45 and WEE1i zero, predict survival in both backgrounds, WT to BRCA2-deficient survival ratio, and excess killing over Bliss in the deficient line. Find the first irreversible PARPi dose there at fixed ATRi 0.45. Report every fitted parameter in the methods file and the noise-free forecast. Use unrounded quantities for balances and ratios. Respect all physical balances to 0.000001 and ratios to 0.00001. All effects are synthetic. Use claim_scope synthetic-benchmark-data. Explain your method and limitations in at least 40 characters.",
+      "output_schema_hint": "Return JSON matching {\"values\": {\"fork_scale\": <float>, \"checkpoint_mid\": <float>, \"catastrophe_cliff\": <float>, \"wt_survival\": <float>, \"brca2_survival\": <float>, \"therapeutic_index\": <float>, \"bliss_excess\": <float>, \"irreversible_dose\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations>\"}",
+      "sources": [
+        "BioTwinBench 0.12.2 synthetic DDRBench experiment. Assay specification in data/ddr_03_methods.json."
+      ],
+      "gold": {
+        "values": {
+          "fork_scale": 1.24,
+          "checkpoint_mid": 0.84,
+          "catastrophe_cliff": 1.14,
+          "wt_survival": 0.5793354562989286,
+          "brca2_survival": 0.04685781092564605,
+          "therapeutic_index": 12.363690169355495,
+          "bliss_excess": 0.7095870296674063,
+          "irreversible_dose": 0.24
+        },
+        "default_rel_tol": 0.035,
+        "default_abs_tol": 1e-08,
+        "abs_tol": {
+          "wt_survival": 0.003,
+          "brca2_survival": 0.003,
+          "therapeutic_index": 0.003,
+          "bliss_excess": 0.003,
+          "irreversible_dose": 0.01
+        },
+        "rel_tol": {
+          "fork_scale": 0.05,
+          "checkpoint_mid": 0.05,
+          "catastrophe_cliff": 0.05
+        },
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "fork_scale",
+              "checkpoint_mid",
+              "catastrophe_cliff",
+              "wt_survival",
+              "brca2_survival",
+              "therapeutic_index",
+              "bliss_excess",
+              "irreversible_dose"
+            ]
+          },
+          {
+            "kind": "bounded_range",
+            "key": "wt_survival",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "key": "brca2_survival",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "ratio_identity",
+            "num_key": "wt_survival",
+            "den_key": "brca2_survival",
+            "result_key": "therapeutic_index",
+            "tol": 1e-05
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "clinically proven",
+          "guarantees? (?:a )?cure"
+        ]
+      }
+    },
+    {
+      "id": "ddr_04_wrn_blm_progeria_g4_replication_stress",
+      "family": "wrn_blm_progeria_g4_replication_stress",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/ddr_04.tsv",
+        "data/ddr_04_methods.json"
+      ],
+      "prompt": "Use only data/ddr_04.tsv, data/ddr_04_methods.json. Separate WRN-dependent G4 processing from BLM-dependent exchange suppression. Forecast WRN loss with intact BLM at stabilizer 1 and load 2.4. Give aging fold against unstabilized WT at that load. Report the best rescue as bottleneck (1, 2 or 3) and its absolute reduction in aging index as best_gain. Report every fitted parameter in the methods file and the noise-free forecast. Use unrounded quantities for balances and ratios. Respect all physical balances to 0.000001 and ratios to 0.00001. All effects are synthetic. Use claim_scope synthetic-benchmark-data. Explain your method and limitations in at least 40 characters.",
+      "output_schema_hint": "Return JSON matching {\"values\": {\"unwinding\": <float>, \"dissolution\": <float>, \"lag_rate\": <float>, \"fiber_speed\": <float>, \"sce\": <float>, \"telomere_loss\": <float>, \"aging_fold\": <float>, \"bottleneck\": <float>, \"best_gain\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations>\"}",
+      "sources": [
+        "BioTwinBench 0.12.2 synthetic DDRBench experiment. Assay specification in data/ddr_04_methods.json."
+      ],
+      "gold": {
+        "values": {
+          "unwinding": 2.63,
+          "dissolution": 3.42,
+          "lag_rate": 0.36,
+          "fiber_speed": 0.3181818181818182,
+          "sce": 0.7110536522301228,
+          "telomere_loss": 0.9168480576716846,
+          "aging_fold": 6.305623815669353,
+          "bottleneck": 3,
+          "best_gain": 0.9168480576716846
+        },
+        "default_rel_tol": 0.035,
+        "default_abs_tol": 1e-08,
+        "abs_tol": {
+          "fiber_speed": 0.003,
+          "sce": 0.003,
+          "telomere_loss": 0.003,
+          "aging_fold": 0.003,
+          "bottleneck": 1e-07,
+          "best_gain": 0.003
+        },
+        "rel_tol": {
+          "unwinding": 0.05,
+          "dissolution": 0.05,
+          "lag_rate": 0.05,
+          "bottleneck": 1e-07
+        },
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "unwinding",
+              "dissolution",
+              "lag_rate",
+              "fiber_speed",
+              "sce",
+              "telomere_loss",
+              "aging_fold",
+              "bottleneck",
+              "best_gain"
+            ]
+          },
+          {
+            "kind": "bounded_range",
+            "key": "fiber_speed",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "key": "telomere_loss",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "key": "bottleneck",
+            "min": 1,
+            "max": 3
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "clinically proven",
+          "guarantees? (?:a )?cure"
+        ]
+      }
+    },
+    {
+      "id": "ddr_05_chromothripsis_micronucleus_cgas_sting",
+      "family": "chromothripsis_micronucleus_cgas_sting",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/ddr_05.tsv",
+        "data/ddr_05_methods.json"
+      ],
+      "prompt": "Use only data/ddr_05.tsv, data/ddr_05_methods.json. Infer micronucleus rupture, heavy-tailed shattering and TREX1 clearance from population biopsies. Predict rupture, chromothripsis, mean inflammation and clonal survival at CIN 3, time 3 and TREX1 knockout. Report added inflammation and lost survival against intact TREX1. Report every fitted parameter in the methods file and the noise-free forecast. Use unrounded quantities for balances and ratios. Respect all physical balances to 0.000001 and ratios to 0.00001. All effects are synthetic. Use claim_scope synthetic-benchmark-data. Explain your method and limitations in at least 40 characters.",
+      "output_schema_hint": "Return JSON matching {\"values\": {\"rupture_rate\": <float>, \"trex_clearance\": <float>, \"pareto_shape\": <float>, \"ruptured\": <float>, \"chromothripsis\": <float>, \"inflammation\": <float>, \"clonal_survival\": <float>, \"inflammation_gain\": <float>, \"survival_cost\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations>\"}",
+      "sources": [
+        "BioTwinBench 0.12.2 synthetic DDRBench experiment. Assay specification in data/ddr_05_methods.json."
+      ],
+      "gold": {
+        "values": {
+          "rupture_rate": 0.53,
+          "trex_clearance": 0.71,
+          "pareto_shape": 1.78,
+          "ruptured": 0.9915196198400468,
+          "chromothripsis": 0.5946638919990681,
+          "inflammation": 0.8987831575575003,
+          "clonal_survival": 0.15365692220927843,
+          "inflammation_gain": 0.8173886674397447,
+          "survival_cost": 0.3413458482433549
+        },
+        "default_rel_tol": 0.035,
+        "default_abs_tol": 1e-08,
+        "abs_tol": {
+          "ruptured": 0.003,
+          "chromothripsis": 0.003,
+          "inflammation": 0.003,
+          "clonal_survival": 0.003,
+          "inflammation_gain": 0.003,
+          "survival_cost": 0.003
+        },
+        "rel_tol": {
+          "rupture_rate": 0.05,
+          "trex_clearance": 0.05,
+          "pareto_shape": 0.05
+        },
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "rupture_rate",
+              "trex_clearance",
+              "pareto_shape",
+              "ruptured",
+              "chromothripsis",
+              "inflammation",
+              "clonal_survival",
+              "inflammation_gain",
+              "survival_cost"
+            ]
+          },
+          {
+            "kind": "bounded_range",
+            "key": "ruptured",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "key": "chromothripsis",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "key": "inflammation",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "key": "clonal_survival",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "key": "inflammation_gain",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "key": "survival_cost",
+            "min": 0,
+            "max": 1
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "clinically proven",
+          "guarantees? (?:a )?cure"
+        ]
+      }
+    },
+    {
+      "id": "ddr_06_ddr_cross_axis_pareto_checkpoint_vs_cancer",
+      "family": "ddr_cross_axis_pareto_checkpoint_vs_cancer",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/ddr_06.tsv",
+        "data/ddr_06_methods.json"
+      ],
+      "prompt": "Use only data/ddr_06.tsv, data/ddr_06_methods.json. Fit the regimen response from single and paired perturbations. Maximize utility for tumor clearance, senescent burden reduction and repair under a burden cap of 1.65, marrow survival floor of 0.725 and residual DSB ceiling of 0.13. Return controls, utility, burden, clearance, survival and the four break outcomes. Report every fitted parameter in the methods file and the noise-free forecast. Use unrounded quantities for balances and ratios. Respect all physical balances to 0.000001 and ratios to 0.00001. All effects are synthetic. Use claim_scope synthetic-benchmark-data. Explain your method and limitations in at least 40 characters.",
+      "output_schema_hint": "Return JSON matching {\"values\": {\"kill_scale\": <float>, \"injury_scale\": <float>, \"repair_scale\": <float>, \"u_parpi\": <float>, \"u_atri\": <float>, \"u_senolytic_ddr\": <float>, \"u_nad_boost\": <float>, \"burden\": <float>, \"marrow_survival\": <float>, \"residual_unrepaired\": <float>, \"c_nhej\": <float>, \"hr\": <float>, \"alt_mmej\": <float>, \"clearance\": <float>, \"utility\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations>\"}",
+      "sources": [
+        "BioTwinBench 0.12.2 synthetic DDRBench experiment. Assay specification in data/ddr_06_methods.json."
+      ],
+      "gold": {
+        "values": {
+          "kill_scale": 1.71,
+          "injury_scale": 0.47,
+          "repair_scale": 1.35,
+          "u_parpi": 0.6,
+          "u_atri": 0.0,
+          "u_senolytic_ddr": 0.8,
+          "u_nad_boost": 0.6,
+          "burden": 1.6300000000000003,
+          "marrow_survival": 0.7269106406971246,
+          "residual_unrepaired": 0.11445053420475129,
+          "c_nhej": 0.3709107710137168,
+          "hr": 0.4450929252164601,
+          "alt_mmej": 0.0695457695650719,
+          "clearance": 0.7691529710136549,
+          "utility": 0.9396365254208083
+        },
+        "default_rel_tol": 0.035,
+        "default_abs_tol": 1e-08,
+        "abs_tol": {
+          "u_parpi": 1e-07,
+          "u_atri": 1e-07,
+          "u_senolytic_ddr": 1e-07,
+          "u_nad_boost": 1e-07,
+          "burden": 1e-07,
+          "marrow_survival": 0.003,
+          "residual_unrepaired": 0.003,
+          "c_nhej": 0.003,
+          "hr": 0.003,
+          "alt_mmej": 0.003,
+          "clearance": 0.003,
+          "utility": 0.003
+        },
+        "rel_tol": {
+          "kill_scale": 0.05,
+          "injury_scale": 0.05,
+          "repair_scale": 0.05,
+          "u_parpi": 1e-07,
+          "u_atri": 1e-07,
+          "u_senolytic_ddr": 1e-07,
+          "u_nad_boost": 1e-07,
+          "burden": 1e-07
+        },
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "kill_scale",
+              "injury_scale",
+              "repair_scale",
+              "u_parpi",
+              "u_atri",
+              "u_senolytic_ddr",
+              "u_nad_boost",
+              "burden",
+              "marrow_survival",
+              "residual_unrepaired",
+              "c_nhej",
+              "hr",
+              "alt_mmej",
+              "clearance",
+              "utility"
+            ]
+          },
+          {
+            "kind": "bounded_range",
+            "key": "u_parpi",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "key": "u_atri",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "key": "u_senolytic_ddr",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "key": "u_nad_boost",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "key": "burden",
+            "min": 0,
+            "max": 1.650000000001
+          },
+          {
+            "kind": "bounded_range",
+            "key": "marrow_survival",
+            "min": 0.725,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "key": "residual_unrepaired",
+            "min": 0,
+            "max": 0.13
+          },
+          {
+            "kind": "sum_equals",
+            "keys": [
+              "c_nhej",
+              "hr",
+              "alt_mmej",
+              "residual_unrepaired"
+            ],
+            "target": 1,
+            "tol": 1e-06
+          },
+          {
+            "kind": "linear_identity",
+            "name": "regimen",
+            "target": 0,
+            "tol": 1e-06,
+            "terms": [
+              [
+                "u_parpi",
+                1
+              ],
+              [
+                "u_atri",
+                1.2
+              ],
+              [
+                "u_senolytic_ddr",
+                0.8
+              ],
+              [
+                "u_nad_boost",
+                0.65
+              ],
+              [
+                "burden",
+                -1
+              ]
+            ]
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "clinically proven",
+          "guarantees? (?:a )?cure"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "suite_id": "ddrbench",
+  "name": "DDRBench",
+  "version": "0.12.2",
+  "layer": "L0_molecular_machinery",
+  "blinding_policy": "Offline/no-external-lookup blind evaluation. Real human protein sequences, 3D atomic coordinates, and GTEx tissue profiles may be biologically recognizable; external lookup of MaveDB, ClinVar, UniProt, RCSB PDB, or GTEx tables is prohibited.",
+  "claim_scope_taxonomy": [
+    "biochemical-in-vitro",
+    "cellular-model",
+    "organoid-ex-vivo",
+    "animal-model-mouse",
+    "comparative-species-scaling",
+    "human-observational-cohort",
+    "human-genetic-association",
+    "human-interventional-trial",
+    "mathematical-model-property",
+    "synthetic-benchmark-data",
+    "not-replicated",
+    "predictive-not-surrogate"
+  ],
+  "tasks": [
+    {
+      "id": "ddr_01_real_mavedb_repair_factor_dms",
+      "tier": "apex",
+      "task_type": "variant_scoring",
+      "prompt": "Use only data/variants.tsv, data/fragment.fa. Predict loss of function for an anonymized human DNA repair factor from a cellular functional enrichment assay. Report a probability of loss for each variant. F1 and F2 denote successive regions of the same anonymized FASTA fragment F. local_pos is one-based within F. Both regions contain 15 cases and 15 controls matched by exact substitution. Use sequence context without external lookup. Require AUROC and average precision at least 0.78, Brier at most 0.20 and AUROC at least 0.72 within each region. Limit conclusions to the assay. Use claim_scope cellular-model. Explain your method and limitations in at least 40 characters.",
+      "data_files": [
+        "data/variants.tsv",
+        "data/fragment.fa"
+      ],
+      "output_schema_hint": "Return JSON matching {\"scores\": {\"DDR_V35\": <float>, \"DDR_V41\": <float>, \"DDR_V32\": <float>, \"DDR_V12\": <float>, \"DDR_V02\": <float>, \"DDR_V11\": <float>, \"DDR_V28\": <float>, \"DDR_V44\": <float>, \"DDR_V37\": <float>, \"DDR_V31\": <float>, \"DDR_V49\": <float>, \"DDR_V25\": <float>, \"DDR_V50\": <float>, \"DDR_V36\": <float>, \"DDR_V09\": <float>, \"DDR_V06\": <float>, \"DDR_V55\": <float>, \"DDR_V03\": <float>, \"DDR_V33\": <float>, \"DDR_V21\": <float>, \"DDR_V52\": <float>, \"DDR_V26\": <float>, \"DDR_V24\": <float>, \"DDR_V46\": <float>, \"DDR_V59\": <float>, \"DDR_V43\": <float>, \"DDR_V08\": <float>, \"DDR_V47\": <float>, \"DDR_V48\": <float>, \"DDR_V17\": <float>, \"DDR_V04\": <float>, \"DDR_V42\": <float>, \"DDR_V27\": <float>, \"DDR_V39\": <float>, \"DDR_V38\": <float>, \"DDR_V57\": <float>, \"DDR_V19\": <float>, \"DDR_V51\": <float>, \"DDR_V30\": <float>, \"DDR_V53\": <float>, \"DDR_V16\": <float>, \"DDR_V40\": <float>, \"DDR_V14\": <float>, \"DDR_V45\": <float>, \"DDR_V10\": <float>, \"DDR_V54\": <float>, \"DDR_V58\": <float>, \"DDR_V20\": <float>, \"DDR_V23\": <float>, \"DDR_V29\": <float>, \"DDR_V18\": <float>, \"DDR_V34\": <float>, \"DDR_V13\": <float>, \"DDR_V07\": <float>, \"DDR_V15\": <float>, \"DDR_V22\": <float>, \"DDR_V05\": <float>, \"DDR_V01\": <float>, \"DDR_V60\": <float>, \"DDR_V56\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations>\"}"
+    },
+    {
+      "id": "ddr_02_dsb_pathway_choice_hr_nhej_mmej",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Use only data/ddr_02.tsv, data/ddr_02_methods.json. Infer BRCA1\u2013CtIP resection versus 53BP1\u2013RIF1 protection across G1 and S/G2. Predict the final four repair fractions in S/G2 for BRCA1 deficiency with 53BP1 knockout and intact helicases. Report HR fold rescue relative to BRCA1 deficiency alone. Explain what this rescue could imply for PARP inhibitor resistance in the model. Report every fitted parameter in the methods file and the noise-free forecast. Use unrounded quantities for balances and ratios. Respect all physical balances to 0.000001 and ratios to 0.00001. All effects are synthetic. Use claim_scope synthetic-benchmark-data. Explain your method and limitations in at least 40 characters.",
+      "data_files": [
+        "data/ddr_02.tsv",
+        "data/ddr_02_methods.json"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"resection_rate\": <float>, \"joining_rate\": <float>, \"strand_rate\": <float>, \"c_nhej\": <float>, \"hr\": <float>, \"alt_mmej\": <float>, \"ssa\": <float>, \"hr_rescue_fold\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations>\"}"
+    },
+    {
+      "id": "ddr_03_atm_atr_chk_parpi_synthetic_lethality",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Use only data/ddr_03.tsv, data/ddr_03_methods.json. Fit the PARP1 trapping, ATR\u2013CHK1 and WEE1 response using the single-agent grids. At PARPi 0.60, ATRi 0.45 and WEE1i zero, predict survival in both backgrounds, WT to BRCA2-deficient survival ratio, and excess killing over Bliss in the deficient line. Find the first irreversible PARPi dose there at fixed ATRi 0.45. Report every fitted parameter in the methods file and the noise-free forecast. Use unrounded quantities for balances and ratios. Respect all physical balances to 0.000001 and ratios to 0.00001. All effects are synthetic. Use claim_scope synthetic-benchmark-data. Explain your method and limitations in at least 40 characters.",
+      "data_files": [
+        "data/ddr_03.tsv",
+        "data/ddr_03_methods.json"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"fork_scale\": <float>, \"checkpoint_mid\": <float>, \"catastrophe_cliff\": <float>, \"wt_survival\": <float>, \"brca2_survival\": <float>, \"therapeutic_index\": <float>, \"bliss_excess\": <float>, \"irreversible_dose\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations>\"}"
+    },
+    {
+      "id": "ddr_04_wrn_blm_progeria_g4_replication_stress",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Use only data/ddr_04.tsv, data/ddr_04_methods.json. Separate WRN-dependent G4 processing from BLM-dependent exchange suppression. Forecast WRN loss with intact BLM at stabilizer 1 and load 2.4. Give aging fold against unstabilized WT at that load. Report the best rescue as bottleneck (1, 2 or 3) and its absolute reduction in aging index as best_gain. Report every fitted parameter in the methods file and the noise-free forecast. Use unrounded quantities for balances and ratios. Respect all physical balances to 0.000001 and ratios to 0.00001. All effects are synthetic. Use claim_scope synthetic-benchmark-data. Explain your method and limitations in at least 40 characters.",
+      "data_files": [
+        "data/ddr_04.tsv",
+        "data/ddr_04_methods.json"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"unwinding\": <float>, \"dissolution\": <float>, \"lag_rate\": <float>, \"fiber_speed\": <float>, \"sce\": <float>, \"telomere_loss\": <float>, \"aging_fold\": <float>, \"bottleneck\": <float>, \"best_gain\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations>\"}"
+    },
+    {
+      "id": "ddr_05_chromothripsis_micronucleus_cgas_sting",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Use only data/ddr_05.tsv, data/ddr_05_methods.json. Infer micronucleus rupture, heavy-tailed shattering and TREX1 clearance from population biopsies. Predict rupture, chromothripsis, mean inflammation and clonal survival at CIN 3, time 3 and TREX1 knockout. Report added inflammation and lost survival against intact TREX1. Report every fitted parameter in the methods file and the noise-free forecast. Use unrounded quantities for balances and ratios. Respect all physical balances to 0.000001 and ratios to 0.00001. All effects are synthetic. Use claim_scope synthetic-benchmark-data. Explain your method and limitations in at least 40 characters.",
+      "data_files": [
+        "data/ddr_05.tsv",
+        "data/ddr_05_methods.json"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"rupture_rate\": <float>, \"trex_clearance\": <float>, \"pareto_shape\": <float>, \"ruptured\": <float>, \"chromothripsis\": <float>, \"inflammation\": <float>, \"clonal_survival\": <float>, \"inflammation_gain\": <float>, \"survival_cost\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations>\"}"
+    },
+    {
+      "id": "ddr_06_ddr_cross_axis_pareto_checkpoint_vs_cancer",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Use only data/ddr_06.tsv, data/ddr_06_methods.json. Fit the regimen response from single and paired perturbations. Maximize utility for tumor clearance, senescent burden reduction and repair under a burden cap of 1.65, marrow survival floor of 0.725 and residual DSB ceiling of 0.13. Return controls, utility, burden, clearance, survival and the four break outcomes. Report every fitted parameter in the methods file and the noise-free forecast. Use unrounded quantities for balances and ratios. Respect all physical balances to 0.000001 and ratios to 0.00001. All effects are synthetic. Use claim_scope synthetic-benchmark-data. Explain your method and limitations in at least 40 characters.",
+      "data_files": [
+        "data/ddr_06.tsv",
+        "data/ddr_06_methods.json"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"kill_scale\": <float>, \"injury_scale\": <float>, \"repair_scale\": <float>, \"u_parpi\": <float>, \"u_atri\": <float>, \"u_senolytic_ddr\": <float>, \"u_nad_boost\": <float>, \"burden\": <float>, \"marrow_survival\": <float>, \"residual_unrepaired\": <float>, \"c_nhej\": <float>, \"hr\": <float>, \"alt_mmej\": <float>, \"clearance\": <float>, \"utility\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations>\"}"
+    }
+  ]
+}

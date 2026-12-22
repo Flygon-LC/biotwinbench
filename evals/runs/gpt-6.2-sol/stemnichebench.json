@@ -1,0 +1,109 @@
+{
+  "submission_name": "gpt-6.2-sol-0.12.2",
+  "suite_id": "stemnichebench",
+  "answers": {
+    "stem_01_hsc_myeloid_bias_lineage_conservation": {
+      "values": {
+        "age80_myeloid_frac": 0.9546666858805889,
+        "age80_lymphoid_frac": 0.0048751635109282945,
+        "age80_erythroid_mk_frac": 0.04045815060848277,
+        "casin_age80_lymphoid_frac": 0.009553415855003243,
+        "casin_lymphoid_rescue": 0.004678252344074948,
+        "age80_lineage_sum": 1.0
+      },
+      "label": "age80_lymphoid_collapse_casin_partial",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted lineage log-ratios to age, the training inflammatory covariate trend, Cdc42 and CASIN. Normalizing the predicted ratios gives a conserved lineage partition and a partial lymphoid recovery."
+    },
+    "stem_02_chip_dnmt3a_tet2_inflammaging_sweep": {
+      "values": {
+        "fitness_dnmt3a": 0.0288171223133605,
+        "inflam_slope_tet2": 2.5537834276247136,
+        "inflam_slope_dnmt3a": 2.528312503379463,
+        "heldout_anti_il1b_vaf_tet2": 0.017684796706475134,
+        "heldout_anti_il1b_vaf_dnmt3a": 0.032162020624239056,
+        "untreated_year24_vaf_tet2": 0.018555333333333333,
+        "tet2_deceleration": 0.0008705366268581989,
+        "heldout_vaf_sum": 1.0,
+        "heldout_vaf_wt": 0.9394123700444215,
+        "heldout_vaf_asxl1": 0.010740812624864305
+      },
+      "label": "anti_il1b_preferential_tet2_deceleration",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Used untreated annual DNMT3A-to-WT relative growth and the specified inflammatory index. Fitted clone-to-WT log-ratio trajectories across dose and time, then normalized the held-out frequencies."
+    },
+    "stem_03_isc_niche_wnt_paneth_notum_aging": {
+      "values": {
+        "notum_age_slope": 0.009758838818425961,
+        "aged_wt_regen": 0.4467265957358515,
+        "heldout_notumko_aged_regen": 0.6585447084012217,
+        "heldout_notumko_budding": 0.526924661940265,
+        "heldout_lgr5_isc": 0.6051498728258116,
+        "notumko_regen_gain": 0.2118181126653702
+      },
+      "label": "notum_ko_rescues_aged_crypt",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Calculated normalized Notum secretion in wild-type Wnt-1 wells. Extrapolated the Wnt-1 age trends separately for wild-type and knockout organoids to estimate the regeneration gain at age 82."
+    },
+    "stem_04_musc_quiescence_exit_geroconversion_cliff": {
+      "values": {
+        "exhaustion_cycle": 6,
+        "cycle5_g0_frac": 0.5505437761764278,
+        "cycle5_g_alert_frac": 0.13994852100818617,
+        "cycle5_p16_frac": 0.30950770281538603,
+        "cycle5_regen": 0.34653795576372015,
+        "stiff_niche_p38": 1.1346558096237374,
+        "g0_plus_galert_plus_p16": 1.0
+      },
+      "label": "irreversible_musc_geroconversion_cliff",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted cycle trends with FGF2 and stiffness interactions across the observed niches. The projected high-FGF2 stiff niche crosses the regenerative threshold at cycle six, and the cycle-five fate fractions are normalized."
+    },
+    "stem_05_real_gtex_stem_niche_cross_tissue_aging": {
+      "values": {
+        "TISSUE_03_stem_niche": 2.5944074545454545,
+        "TISSUE_03_mitotic_reserve": 2.196643333333333,
+        "TISSUE_03_sasp_wnt": 2.527346625,
+        "TISSUE_11_stem_niche": 2.834316818181818,
+        "TISSUE_11_mitotic_reserve": 2.2786293333333334,
+        "TISSUE_11_sasp_wnt": 0.45176524999999995,
+        "TISSUE_19_stem_niche": 2.8447866363636365,
+        "TISSUE_19_mitotic_reserve": 1.8395715,
+        "TISSUE_19_sasp_wnt": 1.467396875,
+        "TISSUE_27_stem_niche": 3.126503090909091,
+        "TISSUE_27_mitotic_reserve": 2.3469846666666667,
+        "TISSUE_27_sasp_wnt": 1.092308875,
+        "TISSUE_41_stem_niche": 2.5801394545454546,
+        "TISSUE_41_mitotic_reserve": 1.3485295,
+        "TISSUE_41_sasp_wnt": 0.765116875,
+        "TISSUE_52_stem_niche": 3.004282272727273,
+        "TISSUE_52_mitotic_reserve": 2.0261245,
+        "TISSUE_52_sasp_wnt": 2.519429,
+        "n_tissues": 54,
+        "max_stem_niche_score": 3.955777363636363,
+        "min_stem_niche_score": 0.6727469090909092,
+        "stem_niche_score_span": 3.283030454545454
+      },
+      "label": "gtex_stem_niche_program_deconvolution",
+      "claim_scope": "human-observational-cohort",
+      "rationale": "Matched every program member by gene symbol within tissue and averaged the bundled log2(TPM+1) values. Computed the stem-niche extrema across all 54 tissues."
+    },
+    "stem_06_niche_rejuvenation_vs_exhaustion_pareto": {
+      "values": {
+        "u_cdc42i": 1.0,
+        "u_notum_inhib": 1.0,
+        "u_senolytic_niche": 0.0,
+        "u_anti_il1b": 1.0,
+        "intervention_burden": 0.64,
+        "stem_reserve": 0.5853975,
+        "cytopenia_risk": 0.300733,
+        "vaf_mutant": 0.056872,
+        "burden_from_weights": 0.64,
+        "niche_competence": 0.57889525
+      },
+      "label": "constrained_niche_rejuvenation_pareto",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Averaged replicate metrics for every dose tuple and applied the stem reserve, cytopenia, mutant VAF and weighted burden bounds. The reported tuple maximizes the mean score among feasible regimens."
+    }
+  }
+}

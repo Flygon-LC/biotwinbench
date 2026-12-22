@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import py_compile
 import tempfile
 import unittest
@@ -173,24 +174,32 @@ class TestRegistryAndSuites(unittest.TestCase):
         self.assertEqual(len(reg["layers"]), 7)
         ids = {s["id"] for s in reg["sub_benchmarks"]}
         for required_id in (
-            "telobench", "polfidelitybench", "epidriftbench", "mitobench", "senescencebench",
-            "cardiovascbench", "wholebody_organs", "coupling_pilot", "hard_frontier",
-            "lab_discovery", "clinical_longitudinal", "vision_bio",
+            "telobench", "polfidelitybench", "ddrbench", "proteostasisbench",
+            "epidriftbench", "mitobench", "lysosome_er_bench",
+            "senescencebench", "stemnichebench", "ecmbench",
+            "cardiovascbench", "wholebody_organs",
+            "coupling_pilot", "hard_frontier", "lab_discovery", "clinical_longitudinal", "trajectorybench",
+            "vision_bio",
         ):
             self.assertIn(required_id, ids)
+        planned = [s["id"] for s in reg["sub_benchmarks"] if s.get("status") == "planned"]
+        self.assertEqual(planned, [], f"Unexpected planned sub-benchmarks remaining: {planned}")
 
     def test_automated_difficulty_and_shortcut_audit(self) -> None:
         rep = audit_all_suites()
-        self.assertGreaterEqual(rep["suites_audited"], 12)
+        self.assertGreaterEqual(rep["suites_audited"], 18)
         self.assertEqual(rep["total_high_findings"], 0, f"High-severity audit findings: {rep}")
         self.assertEqual(rep["total_medium_findings"], 0, f"Medium-severity audit findings: {rep}")
 
     def test_all_suites_valid_and_pass_gold_fail_adversarial(self) -> None:
         suites = discover_suites()
         for expected in (
-            "telobench", "polfidelitybench", "mitobench", "senescencebench", "cardiovascbench",
-            "wholebody_organs", "coupling_pilot", "epidriftbench", "hard_frontier",
-            "lab_discovery", "clinical_longitudinal", "vision_bio",
+            "telobench", "polfidelitybench", "ddrbench", "proteostasisbench",
+            "epidriftbench", "mitobench", "lysosome_er_bench",
+            "senescencebench", "stemnichebench", "ecmbench",
+            "cardiovascbench", "wholebody_organs",
+            "coupling_pilot", "hard_frontier", "lab_discovery", "clinical_longitudinal", "trajectorybench",
+            "vision_bio",
         ):
             self.assertIn(expected, suites, f"Missing expected suite '{expected}'")
 
@@ -225,10 +234,19 @@ class TestRegistryAndSuites(unittest.TestCase):
 
             self.assertLess(reports["naive_baseline"].mean_score, 0.5, f"Naive baseline scored too high on '{sid}'")
 
+    def test_release_leaderboard_scope(self) -> None:
+        from biotwinbench.blind_eval import aggregate_leaderboard
+        board = aggregate_leaderboard(Path("evals/runs"))
+        rows = {r["model_slug"]: r for r in board["entries"]}
+        self.assertEqual(rows["esm2-650m"]["total_tasks"], 11)
+        self.assertEqual(rows["esm2-650m"]["apex_total"], 7)
+        self.assertEqual(rows["gpt-6.2-sol"]["total_tasks"], 192)
+        self.assertEqual(rows["naive-constant-baseline"]["total_tasks"], board["total_tasks"])
+
     def test_adapter_exports_compile_cleanly(self) -> None:
         import biotwinbench
 
-        self.assertEqual(biotwinbench.__version__, "0.12.1")
+        self.assertEqual(biotwinbench.__version__, "0.12.2")
         with tempfile.TemporaryDirectory() as tmp:
             tdir = Path(tmp)
             for sid in discover_suites():
@@ -260,10 +278,17 @@ class TestRegistryAndSuites(unittest.TestCase):
             self.assertEqual(receipt["report"]["passed_tasks"], receipt["report"]["total_tasks"])
 
             hf = export_huggingface_dataset(tdir / "hf")
-            self.assertGreaterEqual(hf["suite_count"], 12)
-            self.assertGreaterEqual(hf["total_tasks"], 162)
+            self.assertGreaterEqual(hf["suite_count"], 18)
+            self.assertGreaterEqual(hf["total_tasks"], 200)
+            for line in (tdir / "hf/data/blind_test.jsonl").read_text().splitlines():
+                row = json.loads(line)
+                self.assertNotIn("gold", row)
+                for attachment in row["data_files"]:
+                    dest = tdir / "hf" / attachment["path"]
+                    self.assertEqual(dest.stat().st_size, attachment["bytes"])
+            self.assertTrue((tdir / "hf/PROVENANCE_HPA.json").is_file())
             bio = export_bio_formats(tdir / "bio")
-            self.assertGreaterEqual(len(bio["vcf"]), 9)
+            self.assertGreaterEqual(len(bio["vcf"]), 11)
             self.assertGreaterEqual(len(bio["pdb"]), 10)
             self.assertGreaterEqual(len(bio["fastq"]), 1)
             self.assertGreaterEqual(len(bio["sbml"]), 4)
@@ -277,24 +302,49 @@ class TestRegistryAndSuites(unittest.TestCase):
                     self.assertIsNotNone(math_el, f"{rel_sbml} rateRule missing executable MathML <math>")
 
     def test_full_lifecycle_simulators_run_cleanly(self) -> None:
-        from biotwinbench.simulators import closed_loop_lab, coupled_aging_engine, human_body_engine, polymerase_engine, telomere_engine
+        from biotwinbench.live_lab_eval import run_heldout_baselines
+        from biotwinbench.simulators import (
+            closed_loop_lab,
+            coupled_aging_engine,
+            ddr_engine,
+            human_body_engine,
+            organelle_niche_ecm_engine,
+            polymerase_engine,
+            proteostasis_engine,
+            telomere_engine,
+        )
 
         t_protos = telomere_engine.list_builtin_protocols()
         p_protos = polymerase_engine.list_builtin_protocols()
+        d_protos = ddr_engine.list_builtin_protocols()
+        pr_protos = proteostasis_engine.list_builtin_protocols()
+        o_protos = organelle_niche_ecm_engine.list_builtin_protocols()
         h_protos = human_body_engine.list_builtin_protocols()
         lab_eps = closed_loop_lab.list_lab_episodes()
         self.assertGreaterEqual(len(t_protos), 12)
         self.assertGreaterEqual(len(p_protos), 12)
+        self.assertGreaterEqual(len(d_protos), 4)
+        self.assertGreaterEqual(len(pr_protos), 4)
+        self.assertGreaterEqual(len(o_protos), 6)
         self.assertGreaterEqual(len(h_protos), 8)
         self.assertGreaterEqual(len(lab_eps), 6)
         t_out = telomere_engine.run_telomere_experiment(telomere_engine.get_builtin_protocol(t_protos[0]), seed=42)
         p_out = polymerase_engine.run_polymerase_experiment(polymerase_engine.get_builtin_protocol(p_protos[0]), seed=42)
+        d_out = ddr_engine.run_ddr_experiment(ddr_engine.get_builtin_protocol(d_protos[0]), seed=42)
+        pr_out = proteostasis_engine.run_proteostasis_experiment(proteostasis_engine.get_builtin_protocol(pr_protos[0]), seed=42)
+        o_out = organelle_niche_ecm_engine.run_organelle_niche_ecm_experiment(organelle_niche_ecm_engine.get_builtin_protocol(o_protos[0]), seed=42)
         h_out = human_body_engine.run_human_body_experiment(human_body_engine.get_builtin_protocol("balanced_multiorgan_geroprotection"), seed=42)
         c_opt = coupled_aging_engine.optimize_coupled_regimen()
         lab_ref = closed_loop_lab.run_reference_agent(lab_eps[0]["episode_id"], seed=42)
         lab_naive = closed_loop_lab.run_naive_agent(lab_eps[0]["episode_id"], seed=42)
+        live_b = run_heldout_baselines()
         self.assertIn("result", t_out)
         self.assertIn("proofreading", p_out)
+        self.assertIsInstance(d_out, dict)
+        self.assertIsInstance(pr_out, dict)
+        self.assertIsInstance(o_out, dict)
+        self.assertEqual(live_b["adaptive-reference-scientist"]["passed_episodes"], 6)
+        self.assertEqual(live_b["naive-live-baseline"]["passed_episodes"], 0)
         self.assertIn("cause_of_death_partition", h_out)
         self.assertAlmostEqual(sum(h_out["cause_of_death_partition"].values()), 1.0, places=4)
         self.assertGreater(h_out["median_lifespan"], 70.0)

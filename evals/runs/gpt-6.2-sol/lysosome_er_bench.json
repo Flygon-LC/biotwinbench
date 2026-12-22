@@ -1,0 +1,94 @@
+{
+  "submission_name": "gpt-6.2-sol-0.12.2",
+  "suite_id": "lysosome_er_bench",
+  "answers": {
+    "lyso_01_vatpase_ph_cathepsin_activity_cliff": {
+      "values": {
+        "vatpase_vmax": 0.8245035,
+        "proton_leak_young": 0.04603975,
+        "cathepsin_cliff_ph": 4.94504,
+        "young_lysosome_ph": 4.681877,
+        "heldout_aged_ph": 5.39478774,
+        "heldout_aged_clearance": 0.007191138,
+        "clearance_failure_ph": 5.0806805,
+        "ph_alkalinization": 0.71291074
+      },
+      "label": "aged_lipofuscin_clearance_failure",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The Cathepsin B sigmoid inflects near pH 4.95. The first replicate-mean condition below one-quarter of young Cathepsin B activity is at pH 5.081. A saturating leak-to-pump fit places the held-out pH above that threshold, and the untreated log-clearance fit forecasts clearance of about 0.0072."
+    },
+    "lyso_02_mtorc1_ampk_autophagy_flux_conservation": {
+      "values": {
+        "true_high_flux_degradation": 0.75595225,
+        "blocked_fusion_lc3_ii": 1.07960325,
+        "blocked_fusion_degradation": 0.123352,
+        "heldout_rapamycin_bafa1_initiation": 0.956567215,
+        "heldout_rapamycin_bafa1_degradation": 0.033225781,
+        "heldout_rapamycin_bafa1_stalled": 0.923341434,
+        "heldout_flux_residual": 0.0
+      },
+      "label": "pseudohigh_lc3_is_blocked_fusion",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Blocked fusion gives higher LC3-II than the high-flux reference despite much lower degradation. At age 70, a dose fit to fusion-competent initiation and the observed clamped degradation fraction yield the held-out partition. Stalled accumulation is the initiation rate minus degradation."
+    },
+    "lyso_03_tfeb_lipofuscin_bistable_clearance_trap": {
+      "values": {
+        "low_attractor_lipofuscin": 0.172107,
+        "tipping_lipofuscin0": 1.2,
+        "heldout_trapped_lipofuscin": 3.970338,
+        "heldout_trapped_tfeb_nuclear": 0.02018666666666667,
+        "early_rescue_lipofuscin": 0.06099,
+        "tfeb_oe_rescue_failed": 1,
+        "trap_excess_vs_low_attractor": 3.798231
+      },
+      "label": "tfeb_oe_fails_past_tipping_fold",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The untreated year-30 scan first exceeds 1.5 at load 1.20. Loads bracketing 1.24 place delayed induction on the high-load branch with near-floor nuclear TFEB, so its endpoint is estimated from that branch."
+    },
+    "lyso_04_mam_calcium_er_mito_upr_apoptosis": {
+      "values": {
+        "moderate_xbp1s": 0.171808,
+        "moderate_apoptosis": 3.8333333333333334e-05,
+        "heldout_hyper_mito_ca": 0.9839438035525752,
+        "heldout_hyper_chop": 0.9002884241968815,
+        "heldout_hyper_apoptosis": 0.6837707205109779,
+        "heldout_adaptive_upr": 0.2416132556690236,
+        "toxicity_paradox_index": 0.6837323871776445
+      },
+      "label": "mam_hypercoupling_apoptotic_paradox",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted saturating IP3-dependent calcium transfer, a thresholded CHOP response and the apoptosis curve. Used the specified moderate-tethering replicates as the toxicity reference."
+    },
+    "lyso_05_lysosomal_storage_hidden_batch_qc_audit": {
+      "values": {
+        "n_swapped_wells": 6,
+        "plate_p2_ph_drift": 0.3401565,
+        "plate_p3_ph_drift": -0.25745150000000017,
+        "plate_p4_ph_drift": 0.19047950000000036,
+        "deconfounded_clearance_gain": 0.4204129218749999,
+        "raw_uncorrected_gain": 0.36307992187500004,
+        "gain_correction": 0.057332999999999856
+      },
+      "label": "hidden_ph_drift_and_six_swaps",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Regressed median clearance on median plate pH and aligned plates to P1. The corrected within-plate control and treatment clusters identify three reciprocal pairs, which were relabeled before estimating gain."
+    },
+    "lyso_06_lysosome_er_multitarget_pareto": {
+      "values": {
+        "u_mtor_inhib": 0.75,
+        "u_tfeb_act": 1.0,
+        "u_vatpase_boost": 0.75,
+        "u_er_chaperone": 0.25,
+        "intervention_burden": 0.615,
+        "viability_floor_metric": 0.54564525,
+        "autophagy_flux": 0.75,
+        "ups_backup": 0.211538,
+        "residual_cargo": 0.038461999999999996,
+        "burden_from_weights": 0.615
+      },
+      "label": "constrained_lysosome_pareto",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Averaged replicate metrics at each exact dose tuple, applied the viability and weighted burden limits, and ranked the feasible tuples by their mean Pareto score."
+    }
+  }
+}

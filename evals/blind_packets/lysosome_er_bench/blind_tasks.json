@@ -1,0 +1,88 @@
+{
+  "suite_id": "lysosome_er_bench",
+  "name": "LysosomeERBench",
+  "version": "0.12.2",
+  "layer": "L2_organelles_bioenergetics",
+  "blinding_policy": "Offline/no-external-lookup blind evaluation. Real human protein sequences, 3D atomic coordinates, and GTEx tissue profiles may be biologically recognizable; external lookup of MaveDB, ClinVar, UniProt, RCSB PDB, or GTEx tables is prohibited.",
+  "claim_scope_taxonomy": [
+    "biochemical-in-vitro",
+    "cellular-model",
+    "organoid-ex-vivo",
+    "animal-model-mouse",
+    "comparative-species-scaling",
+    "human-observational-cohort",
+    "human-genetic-association",
+    "human-interventional-trial",
+    "mathematical-model-property",
+    "synthetic-benchmark-data",
+    "not-replicated",
+    "predictive-not-surrogate"
+  ],
+  "tasks": [
+    {
+      "id": "lyso_01_vatpase_ph_cathepsin_activity_cliff",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "File `data/lyso_01_ph_cathepsin_traces.tsv` contains noisy LysoTracker, DQ-BSA, pH, Cathepsin B/D, clearance, V-ATPase pump, and proton-leak traces across age, lipofuscin, Bafilomycin, and Trehalose. Bafilomycin 1.00 rows are a zero-pump leak calibration. File `data/lyso_01_heldout_condition.json` defines vatpase_vmax as the young untreated pump mean, proton_leak_young as the age-25 zero-pump leak mean at endogenous (lowest) lipofuscin, and clearance_failure_ph as the lowest pH where mean cathepsin B falls below 25 percent of the young untreated mean. Extrapolate the unseen aged lipofuscin-loaded pH and clearance. Integers are not required; report floats with enough precision to preserve ph_alkalinization = heldout_aged_ph - young_lysosome_ph. Set label to aged_lipofuscin_clearance_failure or linear_ph_drift_only. Synthetic traces.",
+      "data_files": [
+        "data/lyso_01_ph_cathepsin_traces.tsv",
+        "data/lyso_01_heldout_condition.json"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"vatpase_vmax\": <float>, \"proton_leak_young\": <float>, \"cathepsin_cliff_ph\": <float>, \"young_lysosome_ph\": <float>, \"heldout_aged_ph\": <float>, \"heldout_aged_clearance\": <float>, \"clearance_failure_ph\": <float>, \"ph_alkalinization\": <float>}, \"label\": \"linear_ph_drift_only\"|\"aged_lipofuscin_clearance_failure\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)"
+    },
+    {
+      "id": "lyso_02_mtorc1_ampk_autophagy_flux_conservation",
+      "tier": "apex",
+      "task_type": "ode_conservation",
+      "prompt": "File `data/lyso_02_autophagy_flux_assays.tsv` reports noisy Bafilomycin-clamp LC3-II/p62 assays plus initiation, degradation, and stalled-autophagosome readouts, including rapamycin doses 0.00, 0.40, 0.65, and 0.80. File `data/lyso_02_heldout_condition.json` is unseen rapamycin 0.85 plus BafA1 and specifies the reference conditions: true_high_flux_degradation at age 30, rapamycin 0.65, baf 0, fusion_block 0; blocked_fusion_lc3_ii and blocked_fusion_degradation at age 30, rapamycin 0, baf 0, fusion_block 0.85. Recover true high-flux degradation, the blocked-fusion trap, and the held-out partition. Initiation, degradation, and stalled accumulation are non-negative and must conserve initiation = degradation + stalled. Set label to pseudohigh_lc3_is_blocked_fusion or lc3_tracks_flux_directly. Synthetic assays.",
+      "data_files": [
+        "data/lyso_02_autophagy_flux_assays.tsv",
+        "data/lyso_02_heldout_condition.json"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"true_high_flux_degradation\": <float>, \"blocked_fusion_lc3_ii\": <float>, \"blocked_fusion_degradation\": <float>, \"heldout_rapamycin_bafa1_initiation\": <float>, \"heldout_rapamycin_bafa1_degradation\": <float>, \"heldout_rapamycin_bafa1_stalled\": <float>, \"heldout_flux_residual\": <float>}, \"label\": \"lc3_tracks_flux_directly\"|\"pseudohigh_lc3_is_blocked_fusion\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)"
+    },
+    {
+      "id": "lyso_03_tfeb_lipofuscin_bistable_clearance_trap",
+      "tier": "apex",
+      "task_type": "ode_conservation",
+      "prompt": "File `data/lyso_03_tfeb_subthreshold_curves.tsv` contains noisy untreated lipofuscin scans through and past the clearance trap, plus TFEB-overexpression rescue curves. File `data/lyso_03_heldout_condition.json` defines the low attractor as untreated year-30 lipofuscin from initial load 0.40 and the tipping fold as the smallest initial load whose untreated year-30 endpoint exceeds 1.5. Forecast the unseen load 1.24 with delayed overexpression starting at year 8. Nuclear TFEB is a fraction in [0, 1]. Set label to tfeb_oe_fails_past_tipping_fold or tfeb_oe_always_rescues. Synthetic curves.",
+      "data_files": [
+        "data/lyso_03_tfeb_subthreshold_curves.tsv",
+        "data/lyso_03_heldout_condition.json"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"low_attractor_lipofuscin\": <float>, \"tipping_lipofuscin0\": <float>, \"heldout_trapped_lipofuscin\": <float>, \"heldout_trapped_tfeb_nuclear\": <float>, \"early_rescue_lipofuscin\": <float>, \"tfeb_oe_rescue_failed\": <int>, \"trap_excess_vs_low_attractor\": <float>}, \"label\": \"tfeb_oe_always_rescues\"|\"tfeb_oe_fails_past_tipping_fold\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)"
+    },
+    {
+      "id": "lyso_04_mam_calcium_er_mito_upr_apoptosis",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "File `data/lyso_04_mam_calcium_upr_traces.tsv` contains noisy Fura-2, Rhod-2, XBP1s, CHOP, apoptosis, adaptive UPR, and mitochondrial calcium traces across MAM tethering, IP3, and ages 40/55/70. File `data/lyso_04_heldout_condition.json` is unseen hyper-tethering at age 72. Moderate apoptosis is the age-55 tethering 1.05 / IP3 0.75 mean. toxicity_paradox_index = heldout_hyper_apoptosis - moderate_apoptosis. Apoptosis and adaptive UPR fractions lie in [0, 1]. Set label to mam_hypercoupling_apoptotic_paradox or more_tethering_always_protective. Synthetic traces.",
+      "data_files": [
+        "data/lyso_04_mam_calcium_upr_traces.tsv",
+        "data/lyso_04_heldout_condition.json"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"moderate_xbp1s\": <float>, \"moderate_apoptosis\": <float>, \"heldout_hyper_mito_ca\": <float>, \"heldout_hyper_chop\": <float>, \"heldout_hyper_apoptosis\": <float>, \"heldout_adaptive_upr\": <float>, \"toxicity_paradox_index\": <float>}, \"label\": \"more_tethering_always_protective\"|\"mam_hypercoupling_apoptotic_paradox\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)"
+    },
+    {
+      "id": "lyso_05_lysosomal_storage_hidden_batch_qc_audit",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "File `data/lyso_05_storage_plates.tsv` is a noisy multi-plate lysosomal enzyme-replacement assay. File `data/lyso_05_qc_notes.json` states that n_swapped_wells counts every swapped well, including labeled treated partners, and that a raw clearance split at 0.6 is not a valid swap rule. Estimate plate pH drifts relative to P1, apply a data-estimated clearance-versus-pH correction, then compare each well with plate-corrected paired controls. Report the integer swapped-well count, drifts, raw gain, deconfounded gain, and gain_correction = deconfounded_clearance_gain - raw_uncorrected_gain. Set label to hidden_ph_drift_and_six_swaps or no_qc_issue_detected. Synthetic plates.",
+      "data_files": [
+        "data/lyso_05_storage_plates.tsv",
+        "data/lyso_05_qc_notes.json"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"n_swapped_wells\": <int>, \"plate_p2_ph_drift\": <float>, \"plate_p3_ph_drift\": <float>, \"plate_p4_ph_drift\": <float>, \"deconfounded_clearance_gain\": <float>, \"raw_uncorrected_gain\": <float>, \"gain_correction\": <float>}, \"label\": \"no_qc_issue_detected\"|\"hidden_ph_drift_and_six_swaps\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)"
+    },
+    {
+      "id": "lyso_06_lysosome_er_multitarget_pareto",
+      "tier": "apex",
+      "task_type": "ode_conservation",
+      "prompt": "File `data/lyso_06_multitarget_grid.tsv` is a noisy multi-target grid. Average the two-or-more replicates at each dose tuple. A regimen is feasible only if mean viability_floor_metric >= 0.52 and 0.24*u_mtor_inhib + 0.18*u_tfeb_act + 0.27*u_vatpase_boost + 0.21*u_er_chaperone <= 0.62. Among feasible regimens choose the unique maximum mean pareto_score; break remaining ties by the lexicographically smallest dose tuple. Report exact grid doses. intervention_burden and burden_from_weights must equal that linear combination. autophagy_flux + ups_backup + residual_cargo = 1 with each component in [0, 1]. The unconstrained maximum pareto_score row is not automatically feasible. Set label to constrained_lysosome_pareto or unconstrained_max_dose. Synthetic grids.",
+      "data_files": [
+        "data/lyso_06_multitarget_grid.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"u_mtor_inhib\": <float>, \"u_tfeb_act\": <float>, \"u_vatpase_boost\": <float>, \"u_er_chaperone\": <float>, \"intervention_burden\": <float>, \"viability_floor_metric\": <float>, \"autophagy_flux\": <float>, \"ups_backup\": <float>, \"residual_cargo\": <float>, \"burden_from_weights\": <float>}, \"label\": \"unconstrained_max_dose\"|\"constrained_lysosome_pareto\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)"
+    }
+  ]
+}

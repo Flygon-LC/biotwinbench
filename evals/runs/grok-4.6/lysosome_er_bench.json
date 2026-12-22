@@ -1,0 +1,94 @@
+{
+  "submission_name": "grok-4.6-0.12.2",
+  "suite_id": "lysosome_er_bench",
+  "answers": {
+    "lyso_01_vatpase_ph_cathepsin_activity_cliff": {
+      "values": {
+        "vatpase_vmax": 0.8245035000000001,
+        "proton_leak_young": 0.046039750000000004,
+        "cathepsin_cliff_ph": 5.085359566503036,
+        "young_lysosome_ph": 4.681877,
+        "heldout_aged_ph": 5.40083472879693,
+        "heldout_aged_clearance": 0.013819317898816411,
+        "clearance_failure_ph": 5.085359566503036,
+        "ph_alkalinization": 0.71895772879693
+      },
+      "label": "aged_lipofuscin_clearance_failure",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Young untreated endogenous pump and pH are direct means; baf=1 age-25 endogenous leak calibrates proton_leak_young. Age-linear V-ATPase at baf=0/treh=0 plus leak~age+lipofuscin give heldout pump/leak; lysosomal/cytosolic mixing pH=4.6+2.6*leak/(pump+leak) alkalinizes past the cathepsin-B hill 25% cliff, collapsing clearance under lipofuscin 1.05."
+    },
+    "lyso_02_mtorc1_ampk_autophagy_flux_conservation": {
+      "values": {
+        "true_high_flux_degradation": 0.75595225,
+        "blocked_fusion_lc3_ii": 1.0796032500000001,
+        "blocked_fusion_degradation": 0.123352,
+        "heldout_rapamycin_bafa1_initiation": 0.9583072679053088,
+        "heldout_rapamycin_bafa1_degradation": 0.03310033177172061,
+        "heldout_rapamycin_bafa1_stalled": 0.9252069361335883,
+        "heldout_flux_residual": 0.0
+      },
+      "label": "pseudohigh_lc3_is_blocked_fusion",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "True high-flux degradation and the blocked-fusion trap are replicate means at the specified age-30 conditions. Initiation is linear in age and rapamycin; held-out BafA1 degradation is the age-70 clamp-vs-rapamycin line at 0.85; stalled equals initiation minus degradation so the flux residual is identically zero. LC3-II tracks stalled autophagosomes, not lysosomal degradation."
+    },
+    "lyso_03_tfeb_lipofuscin_bistable_clearance_trap": {
+      "values": {
+        "low_attractor_lipofuscin": 0.172107,
+        "tipping_lipofuscin0": 1.2,
+        "heldout_trapped_lipofuscin": 3.9835455,
+        "heldout_trapped_tfeb_nuclear": 0.020233,
+        "early_rescue_lipofuscin": 0.060052,
+        "tfeb_oe_rescue_failed": 1,
+        "trap_excess_vs_low_attractor": 3.8114385
+      },
+      "label": "tfeb_oe_fails_past_tipping_fold",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Untreated year-30 lipofuscin is bistable: loads <=1.16 relax to ~0.17 while 1.20+ lock near 4. Delayed TFEB-OE from year 8 cannot rescue load 1.24 past the fold. Synthetic."
+    },
+    "lyso_04_mam_calcium_er_mito_upr_apoptosis": {
+      "values": {
+        "moderate_xbp1s": 0.171808,
+        "moderate_apoptosis": 3.8333333333333334e-05,
+        "heldout_hyper_mito_ca": 0.9714710510094853,
+        "heldout_hyper_chop": 0.9181555360313325,
+        "heldout_hyper_apoptosis": 0.6554041636428828,
+        "heldout_adaptive_upr": 0.26396037944470196,
+        "toxicity_paradox_index": 0.6553658303095494
+      },
+      "label": "mam_hypercoupling_apoptotic_paradox",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Moderate age-55 tethering 1.05/IP3 0.75 stays adaptive, but hyper-tethering 2.15 at age 72 drives mitochondrial Ca2+ and CHOP past the apoptotic Hill switch. Synthetic."
+    },
+    "lyso_05_lysosomal_storage_hidden_batch_qc_audit": {
+      "values": {
+        "n_swapped_wells": 6,
+        "plate_p2_ph_drift": 0.33813629166666725,
+        "plate_p3_ph_drift": -0.26019412499999905,
+        "plate_p4_ph_drift": 0.19007904166666645,
+        "deconfounded_clearance_gain": 0.420412921875,
+        "raw_uncorrected_gain": 0.36307992187500004,
+        "gain_correction": 0.05733299999999997
+      },
+      "label": "hidden_ph_drift_and_six_swaps",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Plate-median clearance-versus-pH slope corrected P2-P4 drifts relative to P1; after correction three control/treated pairs were swapped (six wells). Raw 0.6 split is not the swap rule. Synthetic plates."
+    },
+    "lyso_06_lysosome_er_multitarget_pareto": {
+      "values": {
+        "u_mtor_inhib": 0.75,
+        "u_tfeb_act": 1.0,
+        "u_vatpase_boost": 0.75,
+        "u_er_chaperone": 0.25,
+        "intervention_burden": 0.615,
+        "viability_floor_metric": 0.54564525,
+        "autophagy_flux": 0.75,
+        "ups_backup": 0.211538,
+        "residual_cargo": 0.038462,
+        "burden_from_weights": 0.615
+      },
+      "label": "constrained_lysosome_pareto",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Averaged four replicates per dose tuple, imposed viability>=0.52 and weighted-burden<=0.62, then took unique max mean pareto_score with lexicographically smallest doses. Cargo partition sums to 1. Synthetic grid."
+    }
+  }
+}

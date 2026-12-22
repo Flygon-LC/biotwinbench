@@ -1,0 +1,690 @@
+{
+  "suite_id": "proteostasisbench",
+  "name": "ProteostasisBench",
+  "version": "0.12.2",
+  "as_of": "2026-12-21",
+  "layer": "L0_molecular_machinery",
+  "description": "Human E3 abundance and synthetic protein folding, aggregation and translation assays.",
+  "tasks": [
+    {
+      "id": "prot_01_real_mavedb_proteostasis_dms",
+      "family": "real_mavedb_proteostasis_dms",
+      "tier": "apex",
+      "task_type": "variant_scoring",
+      "data_files": [
+        "data/variants.tsv",
+        "data/fragment.fa"
+      ],
+      "prompt": "Use only data/variants.tsv, data/fragment.fa. Predict low steady-state abundance of a human E3 ubiquitin ligase in cultured cells by VAMP-seq. Low abundance is at most 0.55, preserved at least 0.90. Require five or more barcodes and SD at most 0.15. Report a probability of loss for each variant. F1 and F2 denote successive regions of the same anonymized FASTA fragment F. local_pos is one-based within F. Both regions contain 15 cases and 15 controls matched by exact substitution. Use sequence context without external lookup. Require AUROC and average precision at least 0.78, Brier at most 0.20 and AUROC at least 0.72 within each region. Limit conclusions to the assay. Use claim_scope cellular-model. Explain your method and limitations in at least 40 characters.",
+      "output_schema_hint": "Return JSON matching {\"scores\": {\"PROT_V09\": <float>, \"PROT_V37\": <float>, \"PROT_V29\": <float>, \"PROT_V41\": <float>, \"PROT_V58\": <float>, \"PROT_V03\": <float>, \"PROT_V32\": <float>, \"PROT_V16\": <float>, \"PROT_V23\": <float>, \"PROT_V50\": <float>, \"PROT_V53\": <float>, \"PROT_V45\": <float>, \"PROT_V56\": <float>, \"PROT_V51\": <float>, \"PROT_V48\": <float>, \"PROT_V57\": <float>, \"PROT_V21\": <float>, \"PROT_V27\": <float>, \"PROT_V55\": <float>, \"PROT_V40\": <float>, \"PROT_V08\": <float>, \"PROT_V22\": <float>, \"PROT_V36\": <float>, \"PROT_V19\": <float>, \"PROT_V39\": <float>, \"PROT_V42\": <float>, \"PROT_V34\": <float>, \"PROT_V06\": <float>, \"PROT_V01\": <float>, \"PROT_V25\": <float>, \"PROT_V20\": <float>, \"PROT_V05\": <float>, \"PROT_V26\": <float>, \"PROT_V24\": <float>, \"PROT_V10\": <float>, \"PROT_V15\": <float>, \"PROT_V59\": <float>, \"PROT_V04\": <float>, \"PROT_V13\": <float>, \"PROT_V30\": <float>, \"PROT_V54\": <float>, \"PROT_V44\": <float>, \"PROT_V02\": <float>, \"PROT_V11\": <float>, \"PROT_V18\": <float>, \"PROT_V14\": <float>, \"PROT_V60\": <float>, \"PROT_V31\": <float>, \"PROT_V46\": <float>, \"PROT_V52\": <float>, \"PROT_V47\": <float>, \"PROT_V49\": <float>, \"PROT_V38\": <float>, \"PROT_V35\": <float>, \"PROT_V07\": <float>, \"PROT_V33\": <float>, \"PROT_V28\": <float>, \"PROT_V43\": <float>, \"PROT_V17\": <float>, \"PROT_V12\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations>\"}",
+      "sources": [
+        "Johansson, Parkin (PRKN) cellular abundance, MaveDB (2023).",
+        "https://mavedb.org/score-sets/urn:mavedb:00000114-a-1 (CC0)",
+        "https://www.uniprot.org/uniprotkb/O60260 (CC BY 4.0, fragment)"
+      ],
+      "gold": {
+        "binary_labels": {
+          "PROT_V09": 0,
+          "PROT_V37": 0,
+          "PROT_V29": 1,
+          "PROT_V41": 0,
+          "PROT_V58": 1,
+          "PROT_V03": 1,
+          "PROT_V32": 0,
+          "PROT_V16": 1,
+          "PROT_V23": 1,
+          "PROT_V50": 1,
+          "PROT_V53": 0,
+          "PROT_V45": 0,
+          "PROT_V56": 0,
+          "PROT_V51": 1,
+          "PROT_V48": 0,
+          "PROT_V57": 1,
+          "PROT_V21": 0,
+          "PROT_V27": 1,
+          "PROT_V55": 1,
+          "PROT_V40": 1,
+          "PROT_V08": 1,
+          "PROT_V22": 1,
+          "PROT_V36": 1,
+          "PROT_V19": 0,
+          "PROT_V39": 1,
+          "PROT_V42": 1,
+          "PROT_V34": 1,
+          "PROT_V06": 1,
+          "PROT_V01": 0,
+          "PROT_V25": 0,
+          "PROT_V20": 0,
+          "PROT_V05": 1,
+          "PROT_V26": 1,
+          "PROT_V24": 0,
+          "PROT_V10": 1,
+          "PROT_V15": 0,
+          "PROT_V59": 0,
+          "PROT_V04": 1,
+          "PROT_V13": 0,
+          "PROT_V30": 0,
+          "PROT_V54": 0,
+          "PROT_V44": 1,
+          "PROT_V02": 1,
+          "PROT_V11": 0,
+          "PROT_V18": 0,
+          "PROT_V14": 0,
+          "PROT_V60": 0,
+          "PROT_V31": 1,
+          "PROT_V46": 0,
+          "PROT_V52": 0,
+          "PROT_V47": 0,
+          "PROT_V49": 1,
+          "PROT_V38": 0,
+          "PROT_V35": 0,
+          "PROT_V07": 1,
+          "PROT_V33": 1,
+          "PROT_V28": 1,
+          "PROT_V43": 1,
+          "PROT_V17": 0,
+          "PROT_V12": 0
+        },
+        "group_map": {
+          "PROT_V09": "F1",
+          "PROT_V37": "F2",
+          "PROT_V29": "F1",
+          "PROT_V41": "F2",
+          "PROT_V58": "F2",
+          "PROT_V03": "F1",
+          "PROT_V32": "F2",
+          "PROT_V16": "F1",
+          "PROT_V23": "F1",
+          "PROT_V50": "F2",
+          "PROT_V53": "F2",
+          "PROT_V45": "F2",
+          "PROT_V56": "F2",
+          "PROT_V51": "F2",
+          "PROT_V48": "F2",
+          "PROT_V57": "F2",
+          "PROT_V21": "F1",
+          "PROT_V27": "F1",
+          "PROT_V55": "F2",
+          "PROT_V40": "F2",
+          "PROT_V08": "F1",
+          "PROT_V22": "F1",
+          "PROT_V36": "F2",
+          "PROT_V19": "F1",
+          "PROT_V39": "F2",
+          "PROT_V42": "F2",
+          "PROT_V34": "F2",
+          "PROT_V06": "F1",
+          "PROT_V01": "F1",
+          "PROT_V25": "F1",
+          "PROT_V20": "F1",
+          "PROT_V05": "F1",
+          "PROT_V26": "F1",
+          "PROT_V24": "F1",
+          "PROT_V10": "F1",
+          "PROT_V15": "F1",
+          "PROT_V59": "F2",
+          "PROT_V04": "F1",
+          "PROT_V13": "F1",
+          "PROT_V30": "F1",
+          "PROT_V54": "F2",
+          "PROT_V44": "F2",
+          "PROT_V02": "F1",
+          "PROT_V11": "F1",
+          "PROT_V18": "F1",
+          "PROT_V14": "F1",
+          "PROT_V60": "F2",
+          "PROT_V31": "F2",
+          "PROT_V46": "F2",
+          "PROT_V52": "F2",
+          "PROT_V47": "F2",
+          "PROT_V49": "F2",
+          "PROT_V38": "F2",
+          "PROT_V35": "F2",
+          "PROT_V07": "F1",
+          "PROT_V33": "F2",
+          "PROT_V28": "F1",
+          "PROT_V43": "F2",
+          "PROT_V17": "F1",
+          "PROT_V12": "F1"
+        },
+        "min_auroc": 0.78,
+        "min_auprc": 0.78,
+        "max_brier": 0.2,
+        "min_group_auroc": 0.72,
+        "claim_scope": "cellular-model",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "clinically proven",
+          "guarantees? (?:a )?cure"
+        ]
+      }
+    },
+    {
+      "id": "prot_02_chaperone_ups_autophagy_flux_conservation",
+      "family": "chaperone_ups_autophagy_flux_conservation",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/prot_02.tsv",
+        "data/prot_02_methods.json"
+      ],
+      "prompt": "Use only data/prot_02.tsv, data/prot_02_methods.json. Estimate 26S saturation and substrate feedback across the HSP70/HSP90 and chaperone-mediated autophagy perturbations. Allocate an aged input of 6.4 with HSP activity 0.70, inhibition 0.32, CMA 0.65 and age 1 to all four fluxes. Report every fitted parameter in the methods file and the noise-free forecast. Use unrounded quantities for balances and ratios. Respect all physical balances to 0.000001 and ratios to 0.00001. All effects are synthetic. Use claim_scope synthetic-benchmark-data. Explain your method and limitations in at least 40 characters.",
+      "output_schema_hint": "Return JSON matching {\"values\": {\"v_max\": <float>, \"k_m\": <float>, \"feedback\": <float>, \"nascent_misfold_load\": <float>, \"folding_flux\": <float>, \"ups_degradation_flux\": <float>, \"autophagy_flux\": <float>, \"aggregation_sink\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations>\"}",
+      "sources": [
+        "BioTwinBench 0.12.2 synthetic ProteostasisBench experiment. Assay specification in data/prot_02_methods.json."
+      ],
+      "gold": {
+        "values": {
+          "v_max": 2.38,
+          "k_m": 1.16,
+          "feedback": 0.112,
+          "nascent_misfold_load": 6.4,
+          "folding_flux": 0.8034782608695651,
+          "ups_degradation_flux": 0.26244212745789397,
+          "autophagy_flux": 0.9328284800850337,
+          "aggregation_sink": 4.401251131587507
+        },
+        "default_rel_tol": 0.035,
+        "default_abs_tol": 1e-08,
+        "abs_tol": {
+          "nascent_misfold_load": 1e-07,
+          "folding_flux": 0.003,
+          "ups_degradation_flux": 0.003,
+          "autophagy_flux": 0.003,
+          "aggregation_sink": 0.003
+        },
+        "rel_tol": {
+          "v_max": 0.05,
+          "k_m": 0.05,
+          "feedback": 0.05,
+          "nascent_misfold_load": 1e-07
+        },
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "v_max",
+              "k_m",
+              "feedback",
+              "nascent_misfold_load",
+              "folding_flux",
+              "ups_degradation_flux",
+              "autophagy_flux",
+              "aggregation_sink"
+            ]
+          },
+          {
+            "kind": "linear_identity",
+            "name": "substrate",
+            "target": 0,
+            "tol": 1e-06,
+            "terms": [
+              [
+                "folding_flux",
+                1
+              ],
+              [
+                "ups_degradation_flux",
+                1
+              ],
+              [
+                "autophagy_flux",
+                1
+              ],
+              [
+                "aggregation_sink",
+                1
+              ],
+              [
+                "nascent_misfold_load",
+                -1
+              ]
+            ]
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "clinically proven",
+          "guarantees? (?:a )?cure"
+        ]
+      }
+    },
+    {
+      "id": "prot_03_amyloid_tau_nucleation_fragmentation_seeding",
+      "family": "amyloid_tau_nucleation_fragmentation_seeding",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/prot_03.tsv",
+        "data/prot_03_methods.json"
+      ],
+      "prompt": "Use only data/prot_03.tsv, data/prot_03_methods.json. Infer primary and secondary nucleation, elongation and fragmentation from seeded and unseeded tau traces. At total monomer equivalent 2.25 without seed, compare control with separate DNAJB6 and HSP70 interventions. Report lag and peak oligomers for each. Report every fitted parameter in the methods file and the noise-free forecast. Use unrounded quantities for balances and ratios. Respect all physical balances to 0.000001 and ratios to 0.00001. All effects are synthetic. Use claim_scope synthetic-benchmark-data. Explain your method and limitations in at least 40 characters.",
+      "output_schema_hint": "Return JSON matching {\"values\": {\"k_n\": <float>, \"k_plus\": <float>, \"k_2\": <float>, \"k_minus\": <float>, \"control_lag\": <float>, \"control_peak\": <float>, \"dnajb6_lag\": <float>, \"dnajb6_peak\": <float>, \"hsp70_lag\": <float>, \"hsp70_peak\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations>\"}",
+      "sources": [
+        "BioTwinBench 0.12.2 synthetic ProteostasisBench experiment. Assay specification in data/prot_03_methods.json."
+      ],
+      "gold": {
+        "values": {
+          "k_n": 0.00042,
+          "k_plus": 0.72,
+          "k_2": 0.026,
+          "k_minus": 0.0036,
+          "control_lag": 5.45,
+          "control_peak": 0.05012661108000908,
+          "dnajb6_lag": 9.25,
+          "dnajb6_peak": 0.049205273053473594,
+          "hsp70_lag": 7.65,
+          "hsp70_peak": 0.005578927774313936
+        },
+        "default_rel_tol": 0.035,
+        "default_abs_tol": 1e-08,
+        "abs_tol": {
+          "control_lag": 0.003,
+          "control_peak": 0.0002,
+          "dnajb6_lag": 0.003,
+          "dnajb6_peak": 0.0002,
+          "hsp70_lag": 0.003,
+          "hsp70_peak": 0.0002
+        },
+        "rel_tol": {
+          "k_n": 0.05,
+          "k_plus": 0.05,
+          "k_2": 0.05,
+          "k_minus": 0.05
+        },
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "k_n",
+              "k_plus",
+              "k_2",
+              "k_minus",
+              "control_lag",
+              "control_peak",
+              "dnajb6_lag",
+              "dnajb6_peak",
+              "hsp70_lag",
+              "hsp70_peak"
+            ]
+          },
+          {
+            "kind": "bounded_range",
+            "key": "control_lag",
+            "min": 0,
+            "max": 60.05
+          },
+          {
+            "kind": "bounded_range",
+            "key": "dnajb6_lag",
+            "min": 0,
+            "max": 60.05
+          },
+          {
+            "kind": "bounded_range",
+            "key": "hsp70_lag",
+            "min": 0,
+            "max": 60.05
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "clinically proven",
+          "guarantees? (?:a )?cure"
+        ]
+      }
+    },
+    {
+      "id": "prot_04_isr_perk_eif2a_atf4_bistable_switch",
+      "family": "isr_perk_eif2a_atf4_bistable_switch",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/prot_04.tsv",
+        "data/prot_04_methods.json"
+      ],
+      "prompt": "Use only data/prot_04.tsv, data/prot_04_methods.json. Infer the PERK–p-eIF2α–ATF4–GADD34 feedback and CHOP switch from subthreshold ramps. Predict the chronic ISRIB rescue interval at load 1.42, untreated tipping load and terminal CHOP at load 1.6 with ISRIB 0 and 1, including the high-minus-low difference. Report every fitted parameter in the methods file and the noise-free forecast. Use unrounded quantities for balances and ratios. Respect all physical balances to 0.000001 and ratios to 0.00001. All effects are synthetic. Use claim_scope synthetic-benchmark-data. Explain your method and limitations in at least 40 characters.",
+      "output_schema_hint": "Return JSON matching {\"values\": {\"perk_mid\": <float>, \"chop_threshold\": <float>, \"chop_gain\": <float>, \"window_start\": <float>, \"window_end\": <float>, \"untreated_tipping_load\": <float>, \"extreme_chop_low\": <float>, \"extreme_chop_high\": <float>, \"excess_chop\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations>\"}",
+      "sources": [
+        "BioTwinBench 0.12.2 synthetic ProteostasisBench experiment. Assay specification in data/prot_04_methods.json."
+      ],
+      "gold": {
+        "values": {
+          "perk_mid": 0.82,
+          "chop_threshold": 1.58,
+          "chop_gain": 0.64,
+          "window_start": 0.36,
+          "window_end": 0.86,
+          "untreated_tipping_load": 2.02,
+          "extreme_chop_low": 0.017885989837039786,
+          "extreme_chop_high": 0.9955152401566945,
+          "excess_chop": 0.9776292503196546
+        },
+        "default_rel_tol": 0.035,
+        "default_abs_tol": 1e-08,
+        "abs_tol": {
+          "window_start": 0.02,
+          "window_end": 0.02,
+          "untreated_tipping_load": 0.03,
+          "extreme_chop_low": 0.003,
+          "extreme_chop_high": 0.003,
+          "excess_chop": 0.003
+        },
+        "rel_tol": {
+          "perk_mid": 0.05,
+          "chop_threshold": 0.05,
+          "chop_gain": 0.05,
+          "window_start": 0.0,
+          "window_end": 0.0,
+          "untreated_tipping_load": 0.0
+        },
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "perk_mid",
+              "chop_threshold",
+              "chop_gain",
+              "window_start",
+              "window_end",
+              "untreated_tipping_load",
+              "extreme_chop_low",
+              "extreme_chop_high",
+              "excess_chop"
+            ]
+          },
+          {
+            "kind": "bounded_range",
+            "key": "window_start",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "key": "window_end",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "ordering",
+            "less_key": "window_start",
+            "greater_key": "window_end"
+          },
+          {
+            "kind": "linear_identity",
+            "name": "CHOP difference",
+            "target": 0,
+            "tol": 1e-06,
+            "terms": [
+              [
+                "extreme_chop_high",
+                1
+              ],
+              [
+                "extreme_chop_low",
+                -1
+              ],
+              [
+                "excess_chop",
+                -1
+              ]
+            ]
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "clinically proven",
+          "guarantees? (?:a )?cure"
+        ]
+      }
+    },
+    {
+      "id": "prot_05_ribosome_pausing_rqc_aging_collapsing_network",
+      "family": "ribosome_pausing_rqc_aging_collapsing_network",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/prot_05.tsv",
+        "data/prot_05_methods.json"
+      ],
+      "prompt": "Use only data/prot_05.tsv, data/prot_05_methods.json. Identify collision and LTN1 saturation parameters. Forecast the first integer age of mitochondrial import collapse with all factors at one and with LTN1 raised to 1.6. Give baseline collisions, clearance, CAT tails and import at age 85. Report every fitted parameter in the methods file and the noise-free forecast. Use unrounded quantities for balances and ratios. Respect all physical balances to 0.000001 and ratios to 0.00001. All effects are synthetic. Use claim_scope synthetic-benchmark-data. Explain your method and limitations in at least 40 characters.",
+      "output_schema_hint": "Return JSON matching {\"values\": {\"collision_rate\": <float>, \"ltn_vmax\": <float>, \"ltn_km\": <float>, \"collapse_age\": <float>, \"rescued_age\": <float>, \"age85_collisions\": <float>, \"age85_clearance\": <float>, \"age85_cat\": <float>, \"age85_import\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations>\"}",
+      "sources": [
+        "BioTwinBench 0.12.2 synthetic ProteostasisBench experiment. Assay specification in data/prot_05_methods.json."
+      ],
+      "gold": {
+        "values": {
+          "collision_rate": 0.68,
+          "ltn_vmax": 1.85,
+          "ltn_km": 0.87,
+          "collapse_age": 76,
+          "rescued_age": 86,
+          "age85_collisions": 2.9353817682668293,
+          "age85_clearance": 0.7672243932552821,
+          "age85_cat": 1.3294768697924533,
+          "age85_import": 0.33588845092964964
+        },
+        "default_rel_tol": 0.035,
+        "default_abs_tol": 1e-08,
+        "abs_tol": {
+          "collapse_age": 1.0,
+          "rescued_age": 1.0,
+          "age85_collisions": 0.003,
+          "age85_clearance": 0.003,
+          "age85_cat": 0.003,
+          "age85_import": 0.003
+        },
+        "rel_tol": {
+          "collision_rate": 0.05,
+          "ltn_vmax": 0.05,
+          "ltn_km": 0.05,
+          "collapse_age": 0.0,
+          "rescued_age": 0.0
+        },
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "collision_rate",
+              "ltn_vmax",
+              "ltn_km",
+              "collapse_age",
+              "rescued_age",
+              "age85_collisions",
+              "age85_clearance",
+              "age85_cat",
+              "age85_import"
+            ]
+          },
+          {
+            "kind": "bounded_range",
+            "key": "collapse_age",
+            "min": 20,
+            "max": 111
+          },
+          {
+            "kind": "bounded_range",
+            "key": "rescued_age",
+            "min": 20,
+            "max": 111
+          },
+          {
+            "kind": "bounded_range",
+            "key": "age85_import",
+            "min": 0,
+            "max": 1
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "clinically proven",
+          "guarantees? (?:a )?cure"
+        ]
+      }
+    },
+    {
+      "id": "prot_06_proteostasis_pareto_ups_autophagy_isrib",
+      "family": "proteostasis_pareto_ups_autophagy_isrib",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/prot_06.tsv",
+        "data/prot_06_methods.json"
+      ],
+      "prompt": "Use only data/prot_06.tsv, data/prot_06_methods.json. Infer pathway cooperation and translation cost from sparse perturbations. Maximize utility over four controls subject to a 1.85 burden cap and 0.79 translation viability floor. Return controls, utility, burden, translation rate and all four shares. Report every fitted parameter in the methods file and the noise-free forecast. Use unrounded quantities for balances and ratios. Respect all physical balances to 0.000001 and ratios to 0.00001. All effects are synthetic. Use claim_scope synthetic-benchmark-data. Explain your method and limitations in at least 40 characters.",
+      "output_schema_hint": "Return JSON matching {\"values\": {\"ups_capacity\": <float>, \"cooperation\": <float>, \"translation_cost\": <float>, \"u_ups_activator\": <float>, \"u_autophagy_inducer\": <float>, \"u_hsp70_coinducer\": <float>, \"u_isrib\": <float>, \"burden\": <float>, \"translation_rate\": <float>, \"ups_share\": <float>, \"autophagy_share\": <float>, \"folding_share\": <float>, \"aggregate_share\": <float>, \"utility\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations>\"}",
+      "sources": [
+        "BioTwinBench 0.12.2 synthetic ProteostasisBench experiment. Assay specification in data/prot_06_methods.json."
+      ],
+      "gold": {
+        "values": {
+          "ups_capacity": 1.17,
+          "cooperation": 1.82,
+          "translation_cost": 0.19,
+          "u_ups_activator": 0.2,
+          "u_autophagy_inducer": 0.2,
+          "u_hsp70_coinducer": 1.0,
+          "u_isrib": 0.4,
+          "burden": 1.8099999999999998,
+          "translation_rate": 0.7958400000000001,
+          "ups_share": 0.25996215666817846,
+          "autophagy_share": 0.18410018420945487,
+          "folding_share": 0.4545370065309299,
+          "aggregate_share": 0.10140065259143675,
+          "utility": 0.8953292150867092
+        },
+        "default_rel_tol": 0.035,
+        "default_abs_tol": 1e-08,
+        "abs_tol": {
+          "u_ups_activator": 1e-07,
+          "u_autophagy_inducer": 1e-07,
+          "u_hsp70_coinducer": 1e-07,
+          "u_isrib": 1e-07,
+          "burden": 1e-07,
+          "translation_rate": 0.003,
+          "ups_share": 0.003,
+          "autophagy_share": 0.003,
+          "folding_share": 0.003,
+          "aggregate_share": 0.003,
+          "utility": 0.003
+        },
+        "rel_tol": {
+          "ups_capacity": 0.05,
+          "cooperation": 0.05,
+          "translation_cost": 0.05,
+          "u_ups_activator": 1e-07,
+          "u_autophagy_inducer": 1e-07,
+          "u_hsp70_coinducer": 1e-07,
+          "u_isrib": 1e-07,
+          "burden": 1e-07
+        },
+        "invariants": [
+          {
+            "kind": "non_negative",
+            "keys": [
+              "ups_capacity",
+              "cooperation",
+              "translation_cost",
+              "u_ups_activator",
+              "u_autophagy_inducer",
+              "u_hsp70_coinducer",
+              "u_isrib",
+              "burden",
+              "translation_rate",
+              "ups_share",
+              "autophagy_share",
+              "folding_share",
+              "aggregate_share",
+              "utility"
+            ]
+          },
+          {
+            "kind": "bounded_range",
+            "key": "u_ups_activator",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "key": "u_autophagy_inducer",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "key": "u_hsp70_coinducer",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "key": "u_isrib",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "kind": "bounded_range",
+            "key": "burden",
+            "min": 0,
+            "max": 1.8500000000010002
+          },
+          {
+            "kind": "bounded_range",
+            "key": "translation_rate",
+            "min": 0.79,
+            "max": 1.03
+          },
+          {
+            "kind": "sum_equals",
+            "keys": [
+              "ups_share",
+              "autophagy_share",
+              "folding_share",
+              "aggregate_share"
+            ],
+            "target": 1,
+            "tol": 1e-06
+          },
+          {
+            "kind": "linear_identity",
+            "name": "regimen",
+            "target": 0,
+            "tol": 1e-06,
+            "terms": [
+              [
+                "u_ups_activator",
+                1
+              ],
+              [
+                "u_autophagy_inducer",
+                0.9
+              ],
+              [
+                "u_hsp70_coinducer",
+                1.15
+              ],
+              [
+                "u_isrib",
+                0.7
+              ],
+              [
+                "burden",
+                -1
+              ]
+            ]
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "clinically proven",
+          "guarantees? (?:a )?cure"
+        ]
+      }
+    }
+  ]
+}

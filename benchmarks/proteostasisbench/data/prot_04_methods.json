@@ -1,0 +1,41 @@
+{
+  "inputs": [
+    "load",
+    "ISRIB",
+    "tick"
+  ],
+  "channels": [
+    "phospho_dye",
+    "ATF4_reporter",
+    "GADD34_reporter",
+    "CHOP_reporter"
+  ],
+  "parameter_bounds": {
+    "perk_mid": [
+      0.25,
+      1.8
+    ],
+    "chop_threshold": [
+      1.0,
+      2.6
+    ],
+    "chop_gain": [
+      0.2,
+      1.3
+    ]
+  },
+  "units": "Synthetic normalized units unless specified. All rates use the assay time unit.",
+  "noise": "Independent Gaussian error. SD is 0.003 plus 0.009 times absolute channel mean.",
+  "protocol": [
+    "Start each exposure with phospho P, ATF4 A, GADD34 G and CHOP C zero.",
+    "Run ticks 1 through 80. Ramps scale load by min(tick/32,1). Chronic tests apply full load",
+    "from tick one. In order, relax each variable by the stated fraction toward its target, always",
+    "using the newest values. P moves .24 toward the PERK Hill response (load, order 2, half-point",
+    "perk_mid) divided by 1+G. Effective brake B=P*(1-.92*ISRIB). A moves .18 toward B.",
+    "G moves .10 toward 1.2A. Translation T=1-.9B. C moves .16 toward logistic response to",
+    "load*T+.48A+chop_gain*C with midpoint chop_threshold and slope factor 9.",
+    "Channels after tick give P+.12G, A+.16P, G+.25C, C+.06A.",
+    "Scan ISRIB 0 to 1 by .01 for first and last terminal T at least .68 with C below .5.",
+    "Scan untreated load 1 to 2.5 by .01 for first terminal C at least .5, else 2.51."
+  ]
+}

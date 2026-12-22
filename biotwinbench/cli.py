@@ -164,6 +164,11 @@ def cmd_lab(args: argparse.Namespace) -> int:
         sess = lab.LabSession(args.episode, seed=args.seed)
         print(json.dumps(sess.catalog(), indent=2))
         return 0
+    if args.lab_cmd == "live-baselines":
+        from .live_lab_eval import run_heldout_baselines
+
+        print(json.dumps(run_heldout_baselines(), indent=2))
+        return 0
     raise ValueError(f"Unknown lab subcommand: {args.lab_cmd}")
 
 
@@ -248,6 +253,30 @@ def cmd_simulate(args: argparse.Namespace) -> int:
             return 0
         proto = heng.get_builtin_protocol(args.protocol)
         out = heng.run_human_body_experiment(proto, seed=args.seed)
+    elif args.engine == "ddr":
+        from .simulators import ddr_engine as deng
+
+        if args.list_protocols:
+            print(json.dumps({"engine": "ddr", "protocols": deng.list_builtin_protocols()}, indent=2))
+            return 0
+        proto = deng.get_builtin_protocol(args.protocol)
+        out = deng.run_ddr_experiment(proto, seed=args.seed)
+    elif args.engine == "proteostasis":
+        from .simulators import proteostasis_engine as peng
+
+        if args.list_protocols:
+            print(json.dumps({"engine": "proteostasis", "protocols": peng.list_builtin_protocols()}, indent=2))
+            return 0
+        proto = peng.get_builtin_protocol(args.protocol)
+        out = peng.run_proteostasis_experiment(proto, seed=args.seed)
+    elif args.engine == "organelle_niche_ecm":
+        from .simulators import organelle_niche_ecm_engine as oeng
+
+        if args.list_protocols:
+            print(json.dumps({"engine": "organelle_niche_ecm", "protocols": oeng.list_builtin_protocols()}, indent=2))
+            return 0
+        proto = oeng.get_builtin_protocol(args.protocol)
+        out = oeng.run_organelle_niche_ecm_experiment(proto, seed=args.seed)
     else:
         from .simulators import coupled_aging_engine as ceng
 
@@ -312,7 +341,7 @@ def main(argv: list[str] | None = None) -> int:
     p_gseal.set_defaults(func=cmd_grade_sealed)
 
     p_lab = sub.add_parser("lab", help="Run interactive multi-round $10k-budget closed-loop lab discovery episodes")
-    p_lab.add_argument("lab_cmd", choices=["list", "catalog", "run-reference", "run-naive"], help="Lab command")
+    p_lab.add_argument("lab_cmd", choices=["list", "catalog", "run-reference", "run-naive", "live-baselines"], help="Lab command")
     p_lab.add_argument("--episode", default="ep01_telomere_rescue_epistasis", help="Lab episode ID")
     p_lab.add_argument("--seed", type=int, default=42, help="Deterministic RNG seed")
     p_lab.set_defaults(func=cmd_lab)
@@ -346,8 +375,8 @@ def main(argv: list[str] | None = None) -> int:
     p_aud.add_argument("--json", action="store_true", help="Emit JSON audit report")
     p_aud.set_defaults(func=cmd_audit)
 
-    p_sim = sub.add_parser("simulate", help="Run full-lifecycle telomere, polymerase, coupled, or 10-organ human-body protocols")
-    p_sim.add_argument("--engine", choices=["telomere", "polymerase", "coupled", "human_body"], required=True, help="Biophysical simulation engine")
+    p_sim = sub.add_parser("simulate", help="Run full-lifecycle telomere, polymerase, DDR, proteostasis, organelle/niche/ECM, coupled, or 10-organ human-body protocols")
+    p_sim.add_argument("--engine", choices=["telomere", "polymerase", "ddr", "proteostasis", "organelle_niche_ecm", "coupled", "human_body"], required=True, help="Biophysical simulation engine")
     p_sim.add_argument("--list-protocols", action="store_true", help="List built-in classic & novel-theory protocols")
     p_sim.add_argument("--protocol", default="wildtype_aging", help="Protocol name to run")
     p_sim.add_argument("--seed", type=int, default=42, help="Deterministic RNG seed")

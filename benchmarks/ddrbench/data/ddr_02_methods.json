@@ -1,0 +1,41 @@
+{
+  "inputs": [
+    "SG2",
+    "BRCA1_def",
+    "TP53BP1_KO",
+    "WRN_LOF",
+    "BLM_LOF",
+    "time"
+  ],
+  "channels": [
+    "gammaH2AX",
+    "RAD51",
+    "microhomology_del_frac",
+    "53BP1_foci"
+  ],
+  "parameter_bounds": {
+    "resection_rate": [
+      0.3,
+      4
+    ],
+    "joining_rate": [
+      0.1,
+      2
+    ],
+    "strand_rate": [
+      0.4,
+      6
+    ]
+  },
+  "units": "Synthetic normalized units unless specified. All rates use the assay time unit.",
+  "noise": "Independent Gaussian error. SD is 0.003 plus 0.009 times absolute channel mean.",
+  "protocol": [
+    "Inputs in column order are S,B,K,W,L,t. Binary defects use 1 for loss. S is 0 in G1.",
+    "Protection H=(1-K)(1+2B). Two competing exponential clocks start with one free break.",
+    "CtIP hazard is resection_rate*(.12+.88S)*(1-.42W)*(1-.26B)/(1+H).",
+    "Direct ligation hazard is joining_rate*(.35+H). Let E denote remaining free breaks at t",
+    "and R eventual CtIP capture probability. Allocate R among HR, alt-MMEJ, SSA by relative weights",
+    "strand_rate*(.08+.92S)*(1-.5B)*(1-.58L), .42+.35W, .18+.36L. Direct capture gives c-NHEJ.",
+    "Assay means in order are E+.25R(1-E), HR*(1-E), alt-MMEJ*(1-E), H*E+.15*(1-R)."
+  ]
+}

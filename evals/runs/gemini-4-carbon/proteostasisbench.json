@@ -1,0 +1,152 @@
+{
+  "submission_name": "gemini-4-carbon-0.12.2",
+  "suite_id": "proteostasisbench",
+  "answers": {
+    "prot_01_real_mavedb_proteostasis_dms": {
+      "scores": {
+        "PROT_V09": 0.8211430650439864,
+        "PROT_V37": 0.7745294269620571,
+        "PROT_V29": 0.7587175090497291,
+        "PROT_V41": 0.2050821012499703,
+        "PROT_V58": 0.22547057303794316,
+        "PROT_V03": 0.7459591956454019,
+        "PROT_V32": 0.23253149264292072,
+        "PROT_V16": 0.321979907532764,
+        "PROT_V23": 0.9637784857212738,
+        "PROT_V50": 0.7949178987500297,
+        "PROT_V53": 0.2930452187771777,
+        "PROT_V45": 0.5324504338808617,
+        "PROT_V56": 0.25360994490661115,
+        "PROT_V51": 0.7250832198430203,
+        "PROT_V48": 0.6980132854046397,
+        "PROT_V57": 0.7463900550933888,
+        "PROT_V21": 0.26925375565636295,
+        "PROT_V27": 0.9005856376615299,
+        "PROT_V55": 0.12533489318282579,
+        "PROT_V40": 0.7069547812228225,
+        "PROT_V08": 0.7816834480142866,
+        "PROT_V22": 0.7309249926267272,
+        "PROT_V36": 0.7792553953907491,
+        "PROT_V19": 0.09385632950247116,
+        "PROT_V39": 0.7829827803090752,
+        "PROT_V42": 0.3019867145953605,
+        "PROT_V34": 0.7674685073570796,
+        "PROT_V06": 0.9061436704975289,
+        "PROT_V01": 0.26907500737327295,
+        "PROT_V25": 0.6780200924672362,
+        "PROT_V20": 0.1087971968738341,
+        "PROT_V05": 0.8912028031261658,
+        "PROT_V26": 0.6572209065625196,
+        "PROT_V24": 0.5177711223039051,
+        "PROT_V10": 0.7307462443436372,
+        "PROT_V15": 0.24128249095027113,
+        "PROT_V59": 0.22074460460925113,
+        "PROT_V04": 0.7538176136302032,
+        "PROT_V13": 0.09941436233847016,
+        "PROT_V30": 0.246182386369797,
+        "PROT_V54": 0.217017219690925,
+        "PROT_V44": 0.46754956611913845,
+        "PROT_V02": 0.8267774288858385,
+        "PROT_V11": 0.21831655198571343,
+        "PROT_V18": 0.1732225711141616,
+        "PROT_V14": 0.036221514278726344,
+        "PROT_V60": 0.0689289638050784,
+        "PROT_V31": 0.5676061429534146,
+        "PROT_V46": 0.2726948613053146,
+        "PROT_V52": 0.8746651068171744,
+        "PROT_V47": 0.6637282818082821,
+        "PROT_V49": 0.9310710361949217,
+        "PROT_V38": 0.27491678015697985,
+        "PROT_V35": 0.43239385704658545,
+        "PROT_V07": 0.4822288776960951,
+        "PROT_V33": 0.33627171819171797,
+        "PROT_V28": 0.17885693495601374,
+        "PROT_V43": 0.7273051386946855,
+        "PROT_V17": 0.34277909343748053,
+        "PROT_V12": 0.25404080435459814
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Predicted probabilities of low VAMP-seq steady-state abundance (<=0.55 vs >=0.90) were derived strictly from primary sequence context in fragment.fa by integrating multi-window Kyte-Doolittle hydropathy, empirical residue burial, TOP-IDP disorder propensity, and RBR E3 domain/zinc-coordination architecture (distinguishing the eight structural Zn2+-coordinating Cys/His tetrads and buried Ubl/RING0/RING1/IBR/RING2 cores from the unstructured Ubl-RING0 tether, removable REP latch, free non-Zn cysteines, and surface catalytic loop), calibrated via exact Bayes logistic normalization within each substitution-matched pair per region. Conclusions are restricted to steady-state abundance in this cultured-cell VAMP-seq reporter and do not capture catalytic E3 ligase defects that preserve protein stability."
+    },
+    "prot_02_chaperone_ups_autophagy_flux_conservation": {
+      "values": {
+        "v_max": 2.308094034542179,
+        "k_m": 1.1029021038728593,
+        "feedback": 0.1071037490054168,
+        "nascent_misfold_load": 6.4,
+        "folding_flux": 0.8034782608695652,
+        "ups_degradation_flux": 0.26462711158518404,
+        "autophagy_flux": 0.932556011475524,
+        "aggregation_sink": 4.399338616069727
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Estimated 26S proteasome v_max, k_m, and quadratic unfolded-pool feedback inhibition across all 64 perturbation conditions via exact heteroscedastic Gaussian maximum likelihood, preserving exact mass conservation (F + U + J + G = 6.4). Under aged high-load stress (load=6.4, age=1, inhibition=0.32), quadratic substrate feedback severely chokes UPS clearance and diverts most flux to aggregation; extrapolation from training load<=3.8 and age<=0.3 is strictly confined to this synthetic benchmark."
+    },
+    "prot_03_amyloid_tau_nucleation_fragmentation_seeding": {
+      "values": {
+        "k_n": 0.000420399056351226,
+        "k_plus": 0.7188975564306226,
+        "k_2": 0.025984011091533483,
+        "k_minus": 0.003589052824830962,
+        "control_lag": 5.45,
+        "control_peak": 0.0501067416616519,
+        "dnajb6_lag": 9.25,
+        "dnajb6_peak": 0.04918540938183305,
+        "hsp70_lag": 7.65,
+        "hsp70_peak": 0.005577906972369235
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Inferred k_n, k_plus, k_2, and k_minus by matching the exact simultaneous forward-Euler (dt=0.05) ODE solver against 360 ThT and oligomer-ELISA observations under heteroscedastic Gaussian maximum likelihood. At unseeded total=2.25, suppressing primary nucleation (DNAJB6, 8% retained) delays lag more strongly (9.25 vs 7.65) while leaving peak oligomers nearly intact, whereas suppressing autocatalytic secondary nucleation (HSP70, 8% retained) slashes peak transient oligomers nearly 9-fold; conclusions apply strictly to this synthetic kinetic model."
+    },
+    "prot_04_isr_perk_eif2a_atf4_bistable_switch": {
+      "values": {
+        "perk_mid": 0.8206132954882155,
+        "chop_threshold": 1.5775085940241151,
+        "chop_gain": 0.6207540111149485,
+        "window_start": 0.36,
+        "window_end": 0.86,
+        "untreated_tipping_load": 2.03,
+        "extreme_chop_low": 0.018286099831600917,
+        "extreme_chop_high": 0.9947726220881534,
+        "excess_chop": 0.9764865222565525
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted perk_mid, chop_threshold, and positive-feedback chop_gain from the 320 subthreshold ramp timepoints via exact heteroscedastic Gaussian maximum likelihood over the sequential discrete-tick relaxation dynamics. Because training traces stay entirely in the subthreshold regime (CHOP<0.23), chop_threshold and chop_gain are identified from the pre-tipping logistic tail, making chronic bistable-switch forecasts sensitive to tail specification within this synthetic ISR model."
+    },
+    "prot_05_ribosome_pausing_rqc_aging_collapsing_network": {
+      "values": {
+        "collision_rate": 0.6783609998231135,
+        "ltn_vmax": 1.8323573160365412,
+        "ltn_km": 0.8618314700216525,
+        "collapse_age": 75.0,
+        "rescued_age": 86.0,
+        "age85_collisions": 2.9283066340941546,
+        "age85_clearance": 0.761469861665058,
+        "age85_cat": 1.3301777341164813,
+        "age85_import": 0.33573523198572236
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Identified collision_rate, ltn_vmax, and ltn_km across 72 age-and-RQC perturbation rows (ages 20..60) via exact heteroscedastic Gaussian maximum likelihood. Extrapolating exponential collision growth and declining LTN1 capacity to older integer ages predicts baseline mitochondrial import crossing below 0.5 right at age 75 (I=0.49994) and shifting to age 86 under 1.6x LTN1 boost; threshold crossing near I=0.5 is sensitive to exact noise weighting and is strictly limited to this synthetic RQC aging model."
+    },
+    "prot_06_proteostasis_pareto_ups_autophagy_isrib": {
+      "values": {
+        "ups_capacity": 1.1714534227808127,
+        "cooperation": 1.8811026764440997,
+        "translation_cost": 0.18850272091605996,
+        "u_ups_activator": 0.2,
+        "u_autophagy_inducer": 0.2,
+        "u_hsp70_coinducer": 1.0,
+        "u_isrib": 0.4,
+        "burden": 1.8099999999999998,
+        "translation_rate": 0.7959358258613722,
+        "ups_share": 0.2596912198491296,
+        "autophagy_share": 0.18368013685688858,
+        "folding_share": 0.4554349840969342,
+        "aggregate_share": 0.10119365919704774,
+        "utility": 0.8962232763595817
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted ups_capacity, autophagy-HSP70 cooperation, and quadratic translation_cost across the 33 sparse perturbation rows via exact heteroscedastic Gaussian maximum likelihood, then evaluated all 14,641 grid tuples under burden<=1.85 and translation_rate>=0.79. Maximal HSP70 coinduction (1.0) paired with moderate ISRIB (0.4) and balanced low-dose UPS/autophagy activation (0.2, 0.2) exploits bilinear A*H folding cooperation and aggregate suppression while avoiding steep quadratic translation penalties; conclusions are limited to this synthetic Pareto allocation model."
+    }
+  }
+}

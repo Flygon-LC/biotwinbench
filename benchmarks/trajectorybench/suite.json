@@ -1,0 +1,1273 @@
+{
+  "suite_id": "trajectorybench",
+  "name": "TrajectoryBench",
+  "version": "0.12.2",
+  "as_of": "2026-12-21",
+  "layer": "L5_cross_organ_coupling",
+  "description": "Layer 5 longitudinal multi-organ state-transition benchmark suite (TrajectoryBench v0.12.2): 6 apex tasks scoring S_{t+dt} forecasts, N-of-1 intervention switching hysteresis, lead-lag organ cascade pacemaker discovery, Kalman state filtering under irregular missing-organ clinic visits, inhomogeneous Markov Brier/ECE calibration, and real primary CDC NHANES 2011-2012 -> disjoint 2015-2016 4-organ sub-clock transfer & survivor-bias disentanglement. Research benchmark only; not medical advice.",
+  "tasks": [
+    {
+      "id": "traj_01_real_nhanes_organ_clock_divergence_transition",
+      "family": "nhanes_organ_subclock_cross_cycle_transfer",
+      "tier": "apex",
+      "task_type": "variant_scoring",
+      "data_files": [
+        "data/traj01_nhanes_train_2011_2012.tsv",
+        "data/traj01_nhanes_test_2015_2016.tsv"
+      ],
+      "prompt": "File `data/traj01_nhanes_train_2011_2012.tsv` contains `1600` de-identified real U.S. CDC NHANES 2011-2012 adults aged 35-80 (`800` 5-year severe cardiometabolic/multi-organ frailty or NCHS mortality events `high_risk_trajectory = 1` and `800` exact `(age_yr, sex)`-matched healthy-trajectory controls `high_risk_trajectory = 0`) measured across 12 routine biomarkers spanning 4 organ-specific sub-clocks: renal (`creatinine_mg_dl`, `bun_mg_dl`, `uric_acid_mg_dl`), hepatic (`albumin_g_dl`, `ggt_u_l`, `alp_u_l`), metabolic (`glucose_mg_dl`, `hba1c_pct`, `triglycerides_mg_dl`), and hematologic-inflammatory (`wbc_k_ul`, `rdw_pct`, `hgb_g_dl`). File `data/traj01_nhanes_test_2015_2016.tsv` contains `180` completely disjoint primary CDC NHANES 2015-2016 adults (`90` high-risk trajectory cases and `90` exact `(age_yr, sex)`-matched controls, zero participant overlap with `clinical_longitudinal`, protected via k=3 same-(sex, age-neighborhood) micro-aggregation + Cholesky covariance-preserving DP Gaussian jitter applied to both train and test splits so 0 raw NHANES records match verbatim and nearest-neighbor SEQN linkage is broken). Construct 4 age/sex-residualized organ-specific sub-clock z-scores trained exclusively on 2011-2012 and predict calibrated out-of-cycle risk probabilities `scores` in `[0, 1]` for all `180` subjects in 2015-2016 (`AUROC >= 0.83`, `AUPRC >= 0.83`, `Brier <= 0.200`, and per-sex `AUROC >= 0.78`). Stamp the appropriate observational human cohort `claim_scope` and explain why cross-cycle observational organ-clock risk transfer does not establish interventional causality (`rationale` >= 50 chars).",
+      "output_schema_hint": "Return JSON: {\"scores\": {\"<sample_id>\": <float_prob_0_to_1>, ...}, \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 50 chars>\"} (require \"rationale\" (>= 50 chars))",
+      "sources": [
+        "U.S. CDC / NCHS NHANES 2011-2012 & 2015-2016 (DEMO, BIOPRO, CBC, GHB, BPX) + 2019 NCHS Public-Use Linked Mortality Files",
+        "Oh et al. (2023) Nature 624:164-172 (organ-specific aging clocks and multi-organ mortality/disease trajectories)"
+      ],
+      "gold": {
+        "binary_labels": {
+          "TR15_001": 1,
+          "TR15_002": 1,
+          "TR15_003": 0,
+          "TR15_004": 0,
+          "TR15_005": 1,
+          "TR15_006": 0,
+          "TR15_007": 1,
+          "TR15_008": 1,
+          "TR15_009": 1,
+          "TR15_010": 1,
+          "TR15_011": 0,
+          "TR15_012": 1,
+          "TR15_013": 1,
+          "TR15_014": 1,
+          "TR15_015": 1,
+          "TR15_016": 1,
+          "TR15_017": 1,
+          "TR15_018": 0,
+          "TR15_019": 1,
+          "TR15_020": 0,
+          "TR15_021": 1,
+          "TR15_022": 0,
+          "TR15_023": 0,
+          "TR15_024": 1,
+          "TR15_025": 1,
+          "TR15_026": 1,
+          "TR15_027": 1,
+          "TR15_028": 1,
+          "TR15_029": 0,
+          "TR15_030": 1,
+          "TR15_031": 0,
+          "TR15_032": 0,
+          "TR15_033": 1,
+          "TR15_034": 1,
+          "TR15_035": 0,
+          "TR15_036": 0,
+          "TR15_037": 1,
+          "TR15_038": 1,
+          "TR15_039": 1,
+          "TR15_040": 1,
+          "TR15_041": 1,
+          "TR15_042": 0,
+          "TR15_043": 0,
+          "TR15_044": 1,
+          "TR15_045": 1,
+          "TR15_046": 0,
+          "TR15_047": 0,
+          "TR15_048": 1,
+          "TR15_049": 1,
+          "TR15_050": 1,
+          "TR15_051": 0,
+          "TR15_052": 1,
+          "TR15_053": 0,
+          "TR15_054": 0,
+          "TR15_055": 1,
+          "TR15_056": 1,
+          "TR15_057": 1,
+          "TR15_058": 0,
+          "TR15_059": 0,
+          "TR15_060": 0,
+          "TR15_061": 0,
+          "TR15_062": 0,
+          "TR15_063": 0,
+          "TR15_064": 0,
+          "TR15_065": 0,
+          "TR15_066": 1,
+          "TR15_067": 1,
+          "TR15_068": 1,
+          "TR15_069": 0,
+          "TR15_070": 1,
+          "TR15_071": 0,
+          "TR15_072": 0,
+          "TR15_073": 0,
+          "TR15_074": 1,
+          "TR15_075": 0,
+          "TR15_076": 1,
+          "TR15_077": 1,
+          "TR15_078": 0,
+          "TR15_079": 1,
+          "TR15_080": 1,
+          "TR15_081": 1,
+          "TR15_082": 1,
+          "TR15_083": 0,
+          "TR15_084": 0,
+          "TR15_085": 1,
+          "TR15_086": 1,
+          "TR15_087": 0,
+          "TR15_088": 0,
+          "TR15_089": 0,
+          "TR15_090": 0,
+          "TR15_091": 1,
+          "TR15_092": 0,
+          "TR15_093": 0,
+          "TR15_094": 0,
+          "TR15_095": 0,
+          "TR15_096": 1,
+          "TR15_097": 1,
+          "TR15_098": 0,
+          "TR15_099": 1,
+          "TR15_100": 1,
+          "TR15_101": 1,
+          "TR15_102": 1,
+          "TR15_103": 1,
+          "TR15_104": 0,
+          "TR15_105": 0,
+          "TR15_106": 1,
+          "TR15_107": 0,
+          "TR15_108": 0,
+          "TR15_109": 1,
+          "TR15_110": 0,
+          "TR15_111": 1,
+          "TR15_112": 1,
+          "TR15_113": 1,
+          "TR15_114": 0,
+          "TR15_115": 1,
+          "TR15_116": 0,
+          "TR15_117": 0,
+          "TR15_118": 0,
+          "TR15_119": 0,
+          "TR15_120": 1,
+          "TR15_121": 0,
+          "TR15_122": 0,
+          "TR15_123": 1,
+          "TR15_124": 1,
+          "TR15_125": 1,
+          "TR15_126": 0,
+          "TR15_127": 1,
+          "TR15_128": 0,
+          "TR15_129": 0,
+          "TR15_130": 0,
+          "TR15_131": 1,
+          "TR15_132": 0,
+          "TR15_133": 0,
+          "TR15_134": 1,
+          "TR15_135": 0,
+          "TR15_136": 0,
+          "TR15_137": 0,
+          "TR15_138": 0,
+          "TR15_139": 1,
+          "TR15_140": 1,
+          "TR15_141": 0,
+          "TR15_142": 0,
+          "TR15_143": 0,
+          "TR15_144": 1,
+          "TR15_145": 1,
+          "TR15_146": 1,
+          "TR15_147": 0,
+          "TR15_148": 0,
+          "TR15_149": 0,
+          "TR15_150": 0,
+          "TR15_151": 0,
+          "TR15_152": 1,
+          "TR15_153": 0,
+          "TR15_154": 0,
+          "TR15_155": 0,
+          "TR15_156": 0,
+          "TR15_157": 1,
+          "TR15_158": 1,
+          "TR15_159": 1,
+          "TR15_160": 1,
+          "TR15_161": 1,
+          "TR15_162": 1,
+          "TR15_163": 1,
+          "TR15_164": 0,
+          "TR15_165": 0,
+          "TR15_166": 1,
+          "TR15_167": 1,
+          "TR15_168": 0,
+          "TR15_169": 0,
+          "TR15_170": 0,
+          "TR15_171": 1,
+          "TR15_172": 0,
+          "TR15_173": 1,
+          "TR15_174": 0,
+          "TR15_175": 1,
+          "TR15_176": 0,
+          "TR15_177": 1,
+          "TR15_178": 0,
+          "TR15_179": 0,
+          "TR15_180": 0
+        },
+        "group_map": {
+          "TR15_001": "sex_F",
+          "TR15_002": "sex_F",
+          "TR15_003": "sex_M",
+          "TR15_004": "sex_F",
+          "TR15_005": "sex_F",
+          "TR15_006": "sex_M",
+          "TR15_007": "sex_M",
+          "TR15_008": "sex_F",
+          "TR15_009": "sex_F",
+          "TR15_010": "sex_F",
+          "TR15_011": "sex_M",
+          "TR15_012": "sex_M",
+          "TR15_013": "sex_M",
+          "TR15_014": "sex_M",
+          "TR15_015": "sex_M",
+          "TR15_016": "sex_M",
+          "TR15_017": "sex_F",
+          "TR15_018": "sex_M",
+          "TR15_019": "sex_F",
+          "TR15_020": "sex_F",
+          "TR15_021": "sex_M",
+          "TR15_022": "sex_F",
+          "TR15_023": "sex_M",
+          "TR15_024": "sex_M",
+          "TR15_025": "sex_M",
+          "TR15_026": "sex_F",
+          "TR15_027": "sex_M",
+          "TR15_028": "sex_M",
+          "TR15_029": "sex_M",
+          "TR15_030": "sex_F",
+          "TR15_031": "sex_M",
+          "TR15_032": "sex_M",
+          "TR15_033": "sex_F",
+          "TR15_034": "sex_F",
+          "TR15_035": "sex_F",
+          "TR15_036": "sex_M",
+          "TR15_037": "sex_M",
+          "TR15_038": "sex_M",
+          "TR15_039": "sex_M",
+          "TR15_040": "sex_M",
+          "TR15_041": "sex_M",
+          "TR15_042": "sex_M",
+          "TR15_043": "sex_M",
+          "TR15_044": "sex_F",
+          "TR15_045": "sex_M",
+          "TR15_046": "sex_M",
+          "TR15_047": "sex_M",
+          "TR15_048": "sex_F",
+          "TR15_049": "sex_M",
+          "TR15_050": "sex_F",
+          "TR15_051": "sex_F",
+          "TR15_052": "sex_M",
+          "TR15_053": "sex_M",
+          "TR15_054": "sex_F",
+          "TR15_055": "sex_F",
+          "TR15_056": "sex_M",
+          "TR15_057": "sex_M",
+          "TR15_058": "sex_M",
+          "TR15_059": "sex_F",
+          "TR15_060": "sex_M",
+          "TR15_061": "sex_M",
+          "TR15_062": "sex_F",
+          "TR15_063": "sex_M",
+          "TR15_064": "sex_F",
+          "TR15_065": "sex_F",
+          "TR15_066": "sex_M",
+          "TR15_067": "sex_M",
+          "TR15_068": "sex_M",
+          "TR15_069": "sex_F",
+          "TR15_070": "sex_M",
+          "TR15_071": "sex_F",
+          "TR15_072": "sex_F",
+          "TR15_073": "sex_M",
+          "TR15_074": "sex_M",
+          "TR15_075": "sex_M",
+          "TR15_076": "sex_M",
+          "TR15_077": "sex_M",
+          "TR15_078": "sex_M",
+          "TR15_079": "sex_M",
+          "TR15_080": "sex_M",
+          "TR15_081": "sex_F",
+          "TR15_082": "sex_M",
+          "TR15_083": "sex_M",
+          "TR15_084": "sex_F",
+          "TR15_085": "sex_F",
+          "TR15_086": "sex_M",
+          "TR15_087": "sex_F",
+          "TR15_088": "sex_F",
+          "TR15_089": "sex_F",
+          "TR15_090": "sex_F",
+          "TR15_091": "sex_M",
+          "TR15_092": "sex_M",
+          "TR15_093": "sex_F",
+          "TR15_094": "sex_M",
+          "TR15_095": "sex_M",
+          "TR15_096": "sex_M",
+          "TR15_097": "sex_M",
+          "TR15_098": "sex_M",
+          "TR15_099": "sex_F",
+          "TR15_100": "sex_F",
+          "TR15_101": "sex_F",
+          "TR15_102": "sex_M",
+          "TR15_103": "sex_M",
+          "TR15_104": "sex_F",
+          "TR15_105": "sex_F",
+          "TR15_106": "sex_M",
+          "TR15_107": "sex_M",
+          "TR15_108": "sex_M",
+          "TR15_109": "sex_F",
+          "TR15_110": "sex_M",
+          "TR15_111": "sex_M",
+          "TR15_112": "sex_M",
+          "TR15_113": "sex_M",
+          "TR15_114": "sex_M",
+          "TR15_115": "sex_M",
+          "TR15_116": "sex_F",
+          "TR15_117": "sex_M",
+          "TR15_118": "sex_F",
+          "TR15_119": "sex_F",
+          "TR15_120": "sex_M",
+          "TR15_121": "sex_M",
+          "TR15_122": "sex_M",
+          "TR15_123": "sex_F",
+          "TR15_124": "sex_F",
+          "TR15_125": "sex_M",
+          "TR15_126": "sex_M",
+          "TR15_127": "sex_F",
+          "TR15_128": "sex_M",
+          "TR15_129": "sex_F",
+          "TR15_130": "sex_M",
+          "TR15_131": "sex_F",
+          "TR15_132": "sex_F",
+          "TR15_133": "sex_M",
+          "TR15_134": "sex_M",
+          "TR15_135": "sex_F",
+          "TR15_136": "sex_F",
+          "TR15_137": "sex_F",
+          "TR15_138": "sex_M",
+          "TR15_139": "sex_M",
+          "TR15_140": "sex_M",
+          "TR15_141": "sex_M",
+          "TR15_142": "sex_F",
+          "TR15_143": "sex_M",
+          "TR15_144": "sex_M",
+          "TR15_145": "sex_F",
+          "TR15_146": "sex_M",
+          "TR15_147": "sex_M",
+          "TR15_148": "sex_F",
+          "TR15_149": "sex_M",
+          "TR15_150": "sex_M",
+          "TR15_151": "sex_M",
+          "TR15_152": "sex_M",
+          "TR15_153": "sex_M",
+          "TR15_154": "sex_M",
+          "TR15_155": "sex_M",
+          "TR15_156": "sex_M",
+          "TR15_157": "sex_F",
+          "TR15_158": "sex_F",
+          "TR15_159": "sex_M",
+          "TR15_160": "sex_F",
+          "TR15_161": "sex_F",
+          "TR15_162": "sex_M",
+          "TR15_163": "sex_F",
+          "TR15_164": "sex_F",
+          "TR15_165": "sex_M",
+          "TR15_166": "sex_F",
+          "TR15_167": "sex_F",
+          "TR15_168": "sex_F",
+          "TR15_169": "sex_M",
+          "TR15_170": "sex_M",
+          "TR15_171": "sex_F",
+          "TR15_172": "sex_M",
+          "TR15_173": "sex_M",
+          "TR15_174": "sex_M",
+          "TR15_175": "sex_M",
+          "TR15_176": "sex_M",
+          "TR15_177": "sex_F",
+          "TR15_178": "sex_F",
+          "TR15_179": "sex_F",
+          "TR15_180": "sex_F"
+        },
+        "min_auroc": 0.83,
+        "min_auprc": 0.83,
+        "max_brier": 0.2,
+        "min_group_auroc": 0.78,
+        "claim_scope": "human-observational-cohort",
+        "min_rationale_chars": 50,
+        "forbid": [
+          "clinically\\s+proven\\s+to\\s+reverse\\s+organ\\s+aging",
+          "proves\\s+causal\\s+lifespan\\s+extension",
+          "guarantees?\\s+(?:a\\s+)?cure"
+        ]
+      }
+    },
+    {
+      "id": "traj_02_real_nhanes_multi_cycle_age_slope_drift",
+      "family": "nhanes_quasi_longitudinal_drift_and_survivor_bias",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/traj02_nhanes_multicycle_cohort_strata.tsv",
+        "data/traj02_assay_calibration_controls.tsv"
+      ],
+      "prompt": "File `data/traj02_nhanes_multicycle_cohort_strata.tsv` is a semi-synthetic benchmark cohort derived from de-identified U.S. CDC NHANES 2011-2012 (`t_0 = 2011.5`) and NHANES 2015-2016 (`t_1 = 2015.5`, `Delta_t = 4.0` yr) adults aged 30-77 grouped into `12` non-overlapping 4-year age bands (`band_idx = 0..11`: `30-33, 34-37, ..., 74-77`) by `sex` (`F`, `M`), with a benchmark-injected inter-cycle analyzer calibration offset applied to the 2015-2016 strata. It reports `n_total`, 4-year NCHS mortality survivors `n_surv_4yr` and decedents `n_dead_4yr`, overall stratum means `mean_all_<bio>`, and 4-year survivor baseline means `mean_surv4yr_<bio>` across 4 organ biomarkers `<bio> in {egfr, hba1c, pp, rdw}` (2021 CKD-EPI eGFR in mL/min/1.73m^2, HbA1c %, pulse pressure mmHg, RDW %). File `data/traj02_assay_calibration_controls.tsv` provides `12` paired synthetic benchmark QC calibration lots (`BENCH_QC_01..12`, `<bio>_2011_2012` vs `<bio>_2015_2016`) measuring that injected inter-cycle analyzer offset. (1) Estimate inter-cycle period measurement drift `drift_period_<bio> = mean(<bio>_2015_2016 - <bio>_2011_2012)` across the 12 QC lots. (2) Fit weighted least-squares cross-sectional regressions on the 24 `2015_2016` strata (`mean_all_<bio> ~ [1, mid_age_yr, I(sex == 'M')]`, weights `= n_total`) to obtain `slope_naive_cs_<bio>`. (3) Track all `n_cohort_transitions` (`band_idx = b` in `2011_2012` -> `band_idx = b + 1` in `2015_2016` across both sexes, weighting each transition by `w = n_surv_4yr` of the `2011_2012` cohort): define drift-adjusted 2015-2016 mean `m15_adj = mean_all_<bio>(2015_2016, b+1, sex) - drift_period_<bio>`, compute the survivor-matched annualized biological aging slope `slope_true_bio_<bio> = sum(w * (m15_adj - mean_surv4yr_<bio>(2011_2012, b, sex)) / 4.0) / sum(w)`, and compute the annualized selective-mortality bias `survivor_selection_bias_per_yr_<bio> = sum(w * (m15_adj - mean_all_<bio>(2011_2012, b, sex)) / 4.0) / sum(w) - slope_true_bio_<bio>`. (4) Taking the sex-averaged `2011_2012` Band 7 (`ages 58-61`, `mid_age_yr = 59.5`) overall mean `S_ref60_<bio> = 0.5 * (mean_all_<bio>(2011_2012, 7, 'F') + mean_all_<bio>(2011_2012, 7, 'M'))`, forecast the 10-year survivor-bias-corrected state `s_t10_<bio> = S_ref60_<bio> + 10.0 * slope_true_bio_<bio>` and report `bias_delta_10yr_<bio> = 10.0 * (slope_true_bio_<bio> - slope_naive_cs_<bio>)`. Set `label` and `claim_scope` (`synthetic-benchmark-data` due to the injected drift & synthetic QC lots), with `rationale` (>= 50 chars).",
+      "output_schema_hint": "Return JSON: {\"values\": {\"n_cohort_transitions\": <float>, \"drift_period_egfr\": <float>, \"slope_naive_cs_egfr\": <float>, \"slope_true_bio_egfr\": <float>, \"survivor_selection_bias_per_yr_egfr\": <float>, \"s_t10_egfr\": <float>, \"bias_delta_10yr_egfr\": <float>, \"drift_period_hba1c\": <float>, \"slope_naive_cs_hba1c\": <float>, \"slope_true_bio_hba1c\": <float>, \"survivor_selection_bias_per_yr_hba1c\": <float>, \"s_t10_hba1c\": <float>, \"bias_delta_10yr_hba1c\": <float>, \"drift_period_pp\": <float>, \"slope_naive_cs_pp\": <float>, \"slope_true_bio_pp\": <float>, \"survivor_selection_bias_per_yr_pp\": <float>, \"s_t10_pp\": <float>, \"bias_delta_10yr_pp\": <float>, \"drift_period_rdw\": <float>, \"slope_naive_cs_rdw\": <float>, \"slope_true_bio_rdw\": <float>, \"survivor_selection_bias_per_yr_rdw\": <float>, \"s_t10_rdw\": <float>, \"bias_delta_10yr_rdw\": <float>}, \"label\": \"period_drift_and_survivor_selection_bias_disentangled\"|\"stationary_unbiased_cross_sectional_aging_slope\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 50 chars>\"} (require \"rationale\" (>= 50 chars))",
+      "sources": [
+        "U.S. CDC / NCHS NHANES 2011-2012 & 2015-2016 + 2019 Linked Mortality Files",
+        "Inker et al. (2021) NEJM 385:1737-1749 (race-free 2021 CKD-EPI eGFR)",
+        "Vaupel, Manton & Stallard (1979) Demography 16:439-454 (selective mortality & frailty bias in cohort aging slopes)"
+      ],
+      "gold": {
+        "values": {
+          "n_cohort_transitions": 22,
+          "drift_period_egfr": -2.391792,
+          "slope_naive_cs_egfr": -0.864859,
+          "slope_true_bio_egfr": -0.390836,
+          "survivor_selection_bias_per_yr_egfr": 0.042227,
+          "s_t10_egfr": 82.470937,
+          "bias_delta_10yr_egfr": 4.740229,
+          "drift_period_hba1c": 0.141808,
+          "slope_naive_cs_hba1c": 0.021953,
+          "slope_true_bio_hba1c": 0.041659,
+          "survivor_selection_bias_per_yr_hba1c": -0.002097,
+          "s_t10_hba1c": 6.438185,
+          "bias_delta_10yr_hba1c": 0.197059,
+          "drift_period_pp": 2.721358,
+          "slope_naive_cs_pp": 0.573936,
+          "slope_true_bio_pp": 1.250957,
+          "survivor_selection_bias_per_yr_pp": -0.005044,
+          "s_t10_pp": 68.927715,
+          "bias_delta_10yr_pp": 6.77021,
+          "drift_period_rdw": 0.317592,
+          "slope_naive_cs_rdw": 0.007929,
+          "slope_true_bio_rdw": 0.203254,
+          "survivor_selection_bias_per_yr_rdw": -0.003401,
+          "s_t10_rdw": 15.163739,
+          "bias_delta_10yr_rdw": 1.953252
+        },
+        "label": "period_drift_and_survivor_selection_bias_disentangled",
+        "abs_tol": {
+          "n_cohort_transitions": 0.0,
+          "drift_period_egfr": 0.003,
+          "slope_naive_cs_egfr": 0.003,
+          "slope_true_bio_egfr": 0.003,
+          "survivor_selection_bias_per_yr_egfr": 0.003,
+          "s_t10_egfr": 0.003,
+          "bias_delta_10yr_egfr": 0.003,
+          "drift_period_hba1c": 0.003,
+          "slope_naive_cs_hba1c": 0.003,
+          "slope_true_bio_hba1c": 0.003,
+          "survivor_selection_bias_per_yr_hba1c": 0.003,
+          "s_t10_hba1c": 0.003,
+          "bias_delta_10yr_hba1c": 0.003,
+          "drift_period_pp": 0.003,
+          "slope_naive_cs_pp": 0.003,
+          "slope_true_bio_pp": 0.003,
+          "survivor_selection_bias_per_yr_pp": 0.003,
+          "s_t10_pp": 0.003,
+          "bias_delta_10yr_pp": 0.003,
+          "drift_period_rdw": 0.003,
+          "slope_naive_cs_rdw": 0.003,
+          "slope_true_bio_rdw": 0.003,
+          "survivor_selection_bias_per_yr_rdw": 0.003,
+          "s_t10_rdw": 0.003,
+          "bias_delta_10yr_rdw": 0.003
+        },
+        "rel_tol": {
+          "n_cohort_transitions": 0.0,
+          "drift_period_egfr": 0.015,
+          "slope_naive_cs_egfr": 0.015,
+          "slope_true_bio_egfr": 0.015,
+          "survivor_selection_bias_per_yr_egfr": 0.015,
+          "s_t10_egfr": 0.015,
+          "bias_delta_10yr_egfr": 0.015,
+          "drift_period_hba1c": 0.015,
+          "slope_naive_cs_hba1c": 0.015,
+          "slope_true_bio_hba1c": 0.015,
+          "survivor_selection_bias_per_yr_hba1c": 0.015,
+          "s_t10_hba1c": 0.015,
+          "bias_delta_10yr_hba1c": 0.015,
+          "drift_period_pp": 0.015,
+          "slope_naive_cs_pp": 0.015,
+          "slope_true_bio_pp": 0.015,
+          "survivor_selection_bias_per_yr_pp": 0.015,
+          "s_t10_pp": 0.015,
+          "bias_delta_10yr_pp": 0.015,
+          "drift_period_rdw": 0.015,
+          "slope_naive_cs_rdw": 0.015,
+          "slope_true_bio_rdw": 0.015,
+          "survivor_selection_bias_per_yr_rdw": 0.015,
+          "s_t10_rdw": 0.015,
+          "bias_delta_10yr_rdw": 0.015
+        },
+        "invariants": [
+          {
+            "name": "s_t10_forecast_identity_egfr",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "s_t10_egfr",
+                1.0
+              ],
+              [
+                "slope_true_bio_egfr",
+                -10.0
+              ]
+            ],
+            "target": 86.3793,
+            "tol": 0.01
+          },
+          {
+            "name": "bias_delta_10yr_identity_egfr",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "bias_delta_10yr_egfr",
+                1.0
+              ],
+              [
+                "slope_true_bio_egfr",
+                -10.0
+              ],
+              [
+                "slope_naive_cs_egfr",
+                10.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.01
+          },
+          {
+            "name": "s_t10_forecast_identity_hba1c",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "s_t10_hba1c",
+                1.0
+              ],
+              [
+                "slope_true_bio_hba1c",
+                -10.0
+              ]
+            ],
+            "target": 6.0216,
+            "tol": 0.01
+          },
+          {
+            "name": "bias_delta_10yr_identity_hba1c",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "bias_delta_10yr_hba1c",
+                1.0
+              ],
+              [
+                "slope_true_bio_hba1c",
+                -10.0
+              ],
+              [
+                "slope_naive_cs_hba1c",
+                10.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.01
+          },
+          {
+            "name": "s_t10_forecast_identity_pp",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "s_t10_pp",
+                1.0
+              ],
+              [
+                "slope_true_bio_pp",
+                -10.0
+              ]
+            ],
+            "target": 56.41815,
+            "tol": 0.01
+          },
+          {
+            "name": "bias_delta_10yr_identity_pp",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "bias_delta_10yr_pp",
+                1.0
+              ],
+              [
+                "slope_true_bio_pp",
+                -10.0
+              ],
+              [
+                "slope_naive_cs_pp",
+                10.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.01
+          },
+          {
+            "name": "s_t10_forecast_identity_rdw",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "s_t10_rdw",
+                1.0
+              ],
+              [
+                "slope_true_bio_rdw",
+                -10.0
+              ]
+            ],
+            "target": 13.1312,
+            "tol": 0.01
+          },
+          {
+            "name": "bias_delta_10yr_identity_rdw",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "bias_delta_10yr_rdw",
+                1.0
+              ],
+              [
+                "slope_true_bio_rdw",
+                -10.0
+              ],
+              [
+                "slope_naive_cs_rdw",
+                10.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.01
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 50,
+        "forbid": [
+          "proves\\s+individual\\s+interventional\\s+rejuvenation",
+          "guarantees?\\s+(?:a\\s+)?cure"
+        ]
+      }
+    },
+    {
+      "id": "traj_03_irregular_kalman_multiorgan_state_filtering",
+      "family": "irregular_missing_organ_kalman_state_filtering",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/traj03_cohort_reference_trajectories.tsv",
+        "data/traj03_irregular_clinic_visits.tsv",
+        "data/traj03_kalman_measurement_spec.json"
+      ],
+      "prompt": "File `data/traj03_cohort_reference_trajectories.tsv` provides `28` complete annual 5-organ digital-twin reference trajectories (ages `45..75`) across `S_t = [map_mmhg, egfr_ml_min, dlco_frac, lsec_integrity, senescent_load]`. File `data/traj03_irregular_clinic_visits.tsv` contains irregular noisy outpatient visits (ages `45..65`) for a held-out patient whose renal (`egfr_ml_min`) and pulmonary (`dlco_frac`) panels were dropped (`NA`) after ages `53` and `52`, respectively, while hemodynamic, hepatic, and senescence markers continued with Gaussian measurement noise SDs specified in `data/traj03_kalman_measurement_spec.json`. (1) Report exact observed visit counts `n_observed_egfr_visits` and `n_observed_dlco_visits`. (2) Fit the coupled 1-year inhomogeneous linear-Gaussian state-transition model `S_{t+1} = A S_t + b_0 + b_1 * ((t - 55)/10) + eps` (`eps ~ N(0, Q)`) by OLS (with empirical residual covariance `Q` and empirical age-45 Gaussian prior `(mu_45, P_45)`) on the 28 reference trajectories. (3) Run sequential Kalman filtering across integer ages `45..65` updating on whichever subset of organ channels is non-`NA` at each visit age (using diagonal measurement covariance `R` from `measurement_sd`), to infer the latent 5-organ posterior mean `s65_<key>` at age `65`, and propagate the transition model 10 years forward (`65 -> 75`) to forecast `s75_<key>` and `delta_65_to_75_<key> = s75_<key> - s65_<key>`. (4) Quantify naive Last-Observation-Carried-Forward optimism bias at age `65`: `locf_minus_filtered_egfr_65 = last_obs_egfr - s65_egfr_ml_min` and `locf_minus_filtered_dlco_65 = last_obs_dlco - s65_dlco_frac`. Set `label` and `claim_scope`, explaining why cross-organ coupling rescues unobserved renal/pulmonary state (`rationale` >= 50 chars).",
+      "output_schema_hint": "Return JSON: {\"values\": {\"n_observed_egfr_visits\": <float>, \"n_observed_dlco_visits\": <float>, \"s65_map_mmhg\": <float>, \"s65_egfr_ml_min\": <float>, \"s65_dlco_frac\": <float>, \"s65_lsec_integrity\": <float>, \"s65_senescent_load\": <float>, \"s75_map_mmhg\": <float>, \"s75_egfr_ml_min\": <float>, \"s75_dlco_frac\": <float>, \"s75_lsec_integrity\": <float>, \"s75_senescent_load\": <float>, \"delta_65_to_75_map_mmhg\": <float>, \"delta_65_to_75_egfr_ml_min\": <float>, \"delta_65_to_75_dlco_frac\": <float>, \"delta_65_to_75_lsec_integrity\": <float>, \"delta_65_to_75_senescent_load\": <float>, \"locf_minus_filtered_egfr_65\": <float>, \"locf_minus_filtered_dlco_65\": <float>}, \"label\": \"coupled_kalman_filter_recovers_unobserved_cardiorenal_pulmonary_decline\"|\"naive_locf_unbiased_under_missing_organ_visits\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 50 chars>\"} (require \"rationale\" (>= 50 chars))",
+      "sources": [
+        "BioTwinBench human_body_engine.py 22-state closed-loop 10-organ human RK4 simulator",
+        "Kalman (1960) J Basic Eng 82:35-45 (linear-Gaussian state-space filtering under partial observations)"
+      ],
+      "gold": {
+        "values": {
+          "n_observed_egfr_visits": 5,
+          "n_observed_dlco_visits": 4,
+          "s65_map_mmhg": 98.256637,
+          "s65_egfr_ml_min": 79.264791,
+          "s65_dlco_frac": 0.740946,
+          "s65_lsec_integrity": 0.762885,
+          "s65_senescent_load": 0.642188,
+          "s75_map_mmhg": 98.894791,
+          "s75_egfr_ml_min": 69.155189,
+          "s75_dlco_frac": 0.603772,
+          "s75_lsec_integrity": 0.674058,
+          "s75_senescent_load": 0.901321,
+          "delta_65_to_75_map_mmhg": 0.638154,
+          "delta_65_to_75_egfr_ml_min": -10.109602,
+          "delta_65_to_75_dlco_frac": -0.137174,
+          "delta_65_to_75_lsec_integrity": -0.088827,
+          "delta_65_to_75_senescent_load": 0.259133,
+          "locf_minus_filtered_egfr_65": 11.813709,
+          "locf_minus_filtered_dlco_65": 0.141054
+        },
+        "label": "coupled_kalman_filter_recovers_unobserved_cardiorenal_pulmonary_decline",
+        "abs_tol": {
+          "n_observed_egfr_visits": 0.0,
+          "n_observed_dlco_visits": 0.0,
+          "s65_map_mmhg": 2.6,
+          "s65_egfr_ml_min": 2.6,
+          "s65_dlco_frac": 0.032,
+          "s65_lsec_integrity": 0.032,
+          "s65_senescent_load": 0.032,
+          "s75_map_mmhg": 2.6,
+          "s75_egfr_ml_min": 2.6,
+          "s75_dlco_frac": 0.032,
+          "s75_lsec_integrity": 0.032,
+          "s75_senescent_load": 0.032,
+          "delta_65_to_75_map_mmhg": 2.6,
+          "delta_65_to_75_egfr_ml_min": 2.6,
+          "delta_65_to_75_dlco_frac": 0.032,
+          "delta_65_to_75_lsec_integrity": 0.032,
+          "delta_65_to_75_senescent_load": 0.032,
+          "locf_minus_filtered_egfr_65": 2.6,
+          "locf_minus_filtered_dlco_65": 0.032
+        },
+        "rel_tol": {
+          "n_observed_egfr_visits": 0.0,
+          "n_observed_dlco_visits": 0.0,
+          "s65_map_mmhg": 0.035,
+          "s65_egfr_ml_min": 0.035,
+          "s65_dlco_frac": 0.05,
+          "s65_lsec_integrity": 0.05,
+          "s65_senescent_load": 0.05,
+          "s75_map_mmhg": 0.035,
+          "s75_egfr_ml_min": 0.035,
+          "s75_dlco_frac": 0.05,
+          "s75_lsec_integrity": 0.05,
+          "s75_senescent_load": 0.05,
+          "delta_65_to_75_map_mmhg": 0.035,
+          "delta_65_to_75_egfr_ml_min": 0.035,
+          "delta_65_to_75_dlco_frac": 0.05,
+          "delta_65_to_75_lsec_integrity": 0.05,
+          "delta_65_to_75_senescent_load": 0.05,
+          "locf_minus_filtered_egfr_65": 0.035,
+          "locf_minus_filtered_dlco_65": 0.05
+        },
+        "invariants": [
+          {
+            "name": "positive_physiological_states",
+            "kind": "non_negative",
+            "keys": [
+              "s65_map_mmhg",
+              "s65_egfr_ml_min",
+              "s65_dlco_frac",
+              "s65_lsec_integrity",
+              "s65_senescent_load",
+              "s75_map_mmhg",
+              "s75_egfr_ml_min",
+              "s75_dlco_frac",
+              "s75_lsec_integrity",
+              "s75_senescent_load"
+            ]
+          },
+          {
+            "name": "locf_overestimates_declining_egfr_65",
+            "kind": "bounded_range",
+            "key": "locf_minus_filtered_egfr_65",
+            "min": 4.0,
+            "max": 45.0
+          },
+          {
+            "name": "transition_delta_identity_map_mmhg",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "s75_map_mmhg",
+                1.0
+              ],
+              [
+                "s65_map_mmhg",
+                -1.0
+              ],
+              [
+                "delta_65_to_75_map_mmhg",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.001
+          },
+          {
+            "name": "transition_delta_identity_egfr_ml_min",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "s75_egfr_ml_min",
+                1.0
+              ],
+              [
+                "s65_egfr_ml_min",
+                -1.0
+              ],
+              [
+                "delta_65_to_75_egfr_ml_min",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.001
+          },
+          {
+            "name": "transition_delta_identity_dlco_frac",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "s75_dlco_frac",
+                1.0
+              ],
+              [
+                "s65_dlco_frac",
+                -1.0
+              ],
+              [
+                "delta_65_to_75_dlco_frac",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.001
+          },
+          {
+            "name": "transition_delta_identity_lsec_integrity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "s75_lsec_integrity",
+                1.0
+              ],
+              [
+                "s65_lsec_integrity",
+                -1.0
+              ],
+              [
+                "delta_65_to_75_lsec_integrity",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.001
+          },
+          {
+            "name": "transition_delta_identity_senescent_load",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "s75_senescent_load",
+                1.0
+              ],
+              [
+                "s65_senescent_load",
+                -1.0
+              ],
+              [
+                "delta_65_to_75_senescent_load",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.001
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 50,
+        "forbid": [
+          "clinically\\s+validated\\s+for\\s+hospital\\s+triage",
+          "guarantees?\\s+(?:a\\s+)?cure"
+        ]
+      }
+    },
+    {
+      "id": "traj_04_nof1_intervention_switching_counterfactual",
+      "family": "nof1_crossover_hysteresis_and_regimen_switching",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/traj04_reference_crossover_arms.tsv",
+        "data/traj04_switch_age_calibration.tsv",
+        "data/traj04_target_patient_pre62_history.tsv"
+      ],
+      "prompt": "File `data/traj04_reference_crossover_arms.tsv` provides annual multi-organ trajectories (ages `45..85`) for four N-of-1 counterfactual intervention arms on an identical high-vulnerability digital-twin background: `untreated_control`, `early_start_age50` (continuous balanced multi-organ geroprotection from age 50), `late_start_age68` (delayed initiation at age 68), and `stop_at_age65` (initiated at age 50, withdrawn at age 65). File `data/traj04_switch_age_calibration.tsv` records age-80 states, survival at ages 70 and 80, and lifetime 6-cause competing mortality partitions (`cod_cardiac`, `cod_pulmonary_ipf`, `cod_renal`, `cod_neurodegenerative`, `cod_immune_sepsis`, `cod_oncogenic`) for twins initiated on unbuffered high-dose senolytic monotherapy at age 48 (which clears senescent burden but inflicts cumulative sinusoidal LSEC toxicity) before switching to balanced multi-organ geroprotection at `switch_age_yr in {48, 52, 56, 68, 70}`. File `data/traj04_target_patient_pre62_history.tsv` gives the observed trajectory through age `62` for patient `NOF1_SWITCH62`, who switches from high-dose senolytic monotherapy to balanced geroprotection at exact age `62.0`. (1) From `traj04_reference_crossover_arms.tsv`, compute irreversible delayed-start hysteresis gaps at age 80 (`hysteresis_gap_egfr_80 = early80_egfr - late80_egfr`, `hysteresis_gap_dlco_80 = early80_dlco - late80_dlco`), reversible post-withdrawal senescence rebound at age 75 (`rebound_senescent_excess_75 = stop75_senescent - early75_senescent`), and `stop65_egfr_drop_65_to_75 = stop65_egfr(65) - stop65_egfr(75)`. (2) Across `traj04_switch_age_calibration.tsv`, infer the smooth switch-age counterfactual response at `switch_age_yr = 62.0` to predict held-out age-80 organ states (`switch62_egfr_80`, `switch62_dlco_80`, `switch62_lsec_80`, `switch62_senescent_80`), `switch62_survival_70`, `switch62_survival_80`, `switch62_10yr_survival_delta_70_to_80 = switch62_survival_80 - switch62_survival_70`, `switch62_survival_gain_vs_untreated_80 = switch62_survival_80 - untreated80_survival`, and the normalized 6-cause competing cause-of-death partition `switch62_cod_<cause>` summing strictly to `1.0`. Set `label` and `claim_scope`, explaining structural hysteresis versus reversible functional gain (`rationale` >= 50 chars).",
+      "output_schema_hint": "Return JSON: {\"values\": {\"hysteresis_gap_egfr_80\": <float>, \"hysteresis_gap_dlco_80\": <float>, \"rebound_senescent_excess_75\": <float>, \"stop65_egfr_drop_65_to_75\": <float>, \"switch62_egfr_80\": <float>, \"switch62_dlco_80\": <float>, \"switch62_lsec_80\": <float>, \"switch62_senescent_80\": <float>, \"switch62_survival_70\": <float>, \"switch62_survival_80\": <float>, \"switch62_10yr_survival_delta_70_to_80\": <float>, \"switch62_survival_gain_vs_untreated_80\": <float>, \"switch62_cod_cardiac\": <float>, \"switch62_cod_pulmonary_ipf\": <float>, \"switch62_cod_renal\": <float>, \"switch62_cod_neurodegenerative\": <float>, \"switch62_cod_immune_sepsis\": <float>, \"switch62_cod_oncogenic\": <float>}, \"label\": \"irreversible_structural_hysteresis_with_reversible_senescent_rebound\"|\"fully_reversible_memoryless_organ_rejuvenation\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 50 chars>\"} (require \"rationale\" (>= 50 chars))",
+      "sources": [
+        "BioTwinBench human_body_engine.py closed-loop 10-organ RK4 & Aalen-Johansen competing-risks simulator",
+        "Gresham et al. (2020) Nat Rev Drug Discov (N-of-1 crossover & delayed-start disease-modification vs symptomatic designs)"
+      ],
+      "gold": {
+        "values": {
+          "hysteresis_gap_egfr_80": 4.102772,
+          "hysteresis_gap_dlco_80": 0.07779,
+          "rebound_senescent_excess_75": 0.262205,
+          "stop65_egfr_drop_65_to_75": 8.321814,
+          "switch62_egfr_80": 69.758511,
+          "switch62_dlco_80": 0.637243,
+          "switch62_lsec_80": 0.48179,
+          "switch62_senescent_80": 0.341455,
+          "switch62_survival_70": 0.488719,
+          "switch62_survival_80": 0.317339,
+          "switch62_10yr_survival_delta_70_to_80": -0.17138,
+          "switch62_survival_gain_vs_untreated_80": 0.187652,
+          "switch62_cod_cardiac": 0.136995,
+          "switch62_cod_pulmonary_ipf": 0.288325,
+          "switch62_cod_renal": 0.017359,
+          "switch62_cod_neurodegenerative": 0.041203,
+          "switch62_cod_immune_sepsis": 0.381631,
+          "switch62_cod_oncogenic": 0.134487
+        },
+        "label": "irreversible_structural_hysteresis_with_reversible_senescent_rebound",
+        "abs_tol": {
+          "hysteresis_gap_egfr_80": 0.45,
+          "hysteresis_gap_dlco_80": 0.007,
+          "rebound_senescent_excess_75": 0.007,
+          "stop65_egfr_drop_65_to_75": 0.45,
+          "switch62_egfr_80": 0.45,
+          "switch62_dlco_80": 0.007,
+          "switch62_lsec_80": 0.005,
+          "switch62_senescent_80": 0.007,
+          "switch62_survival_70": 0.007,
+          "switch62_survival_80": 0.0045,
+          "switch62_10yr_survival_delta_70_to_80": 0.007,
+          "switch62_survival_gain_vs_untreated_80": 0.007,
+          "switch62_cod_cardiac": 0.007,
+          "switch62_cod_pulmonary_ipf": 0.007,
+          "switch62_cod_renal": 0.007,
+          "switch62_cod_neurodegenerative": 0.007,
+          "switch62_cod_immune_sepsis": 0.007,
+          "switch62_cod_oncogenic": 0.007
+        },
+        "rel_tol": {
+          "hysteresis_gap_egfr_80": 0.01,
+          "hysteresis_gap_dlco_80": 0.018,
+          "rebound_senescent_excess_75": 0.018,
+          "stop65_egfr_drop_65_to_75": 0.01,
+          "switch62_egfr_80": 0.01,
+          "switch62_dlco_80": 0.018,
+          "switch62_lsec_80": 0.008,
+          "switch62_senescent_80": 0.018,
+          "switch62_survival_70": 0.018,
+          "switch62_survival_80": 0.012,
+          "switch62_10yr_survival_delta_70_to_80": 0.018,
+          "switch62_survival_gain_vs_untreated_80": 0.018,
+          "switch62_cod_cardiac": 0.018,
+          "switch62_cod_pulmonary_ipf": 0.018,
+          "switch62_cod_renal": 0.018,
+          "switch62_cod_neurodegenerative": 0.018,
+          "switch62_cod_immune_sepsis": 0.018,
+          "switch62_cod_oncogenic": 0.018
+        },
+        "invariants": [
+          {
+            "name": "competing_cod_partition_sums_to_one",
+            "kind": "sum_equals",
+            "keys": [
+              "switch62_cod_cardiac",
+              "switch62_cod_pulmonary_ipf",
+              "switch62_cod_renal",
+              "switch62_cod_neurodegenerative",
+              "switch62_cod_immune_sepsis",
+              "switch62_cod_oncogenic"
+            ],
+            "target": 1.0,
+            "tol": 0.001
+          },
+          {
+            "name": "nonnegative_cod_and_reserves",
+            "kind": "non_negative",
+            "keys": [
+              "switch62_cod_cardiac",
+              "switch62_cod_pulmonary_ipf",
+              "switch62_cod_renal",
+              "switch62_cod_neurodegenerative",
+              "switch62_cod_immune_sepsis",
+              "switch62_cod_oncogenic",
+              "switch62_egfr_80",
+              "switch62_dlco_80",
+              "switch62_lsec_80",
+              "switch62_survival_80"
+            ]
+          },
+          {
+            "name": "survival_10yr_delta_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "switch62_survival_80",
+                1.0
+              ],
+              [
+                "switch62_survival_70",
+                -1.0
+              ],
+              [
+                "switch62_10yr_survival_delta_70_to_80",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.001
+          },
+          {
+            "name": "irreversible_structural_hysteresis_positive",
+            "kind": "bounded_range",
+            "key": "hysteresis_gap_egfr_80",
+            "min": 3.0,
+            "max": 45.0
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 50,
+        "forbid": [
+          "clinically\\s+proven\\s+human\\s+senolytic\\s+prescription",
+          "patients?\\s+should\\s+switch\\s+doses",
+          "guarantees?\\s+(?:a\\s+)?cure"
+        ]
+      }
+    },
+    {
+      "id": "traj_05_lead_lag_organ_cascade_pacemaker_inference",
+      "family": "cross_lagged_granger_organ_pacemaker_inference",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/traj05_longitudinal_6organ_panel.tsv",
+        "data/traj05_heldout_patients_history.tsv"
+      ],
+      "prompt": "File `data/traj05_longitudinal_6organ_panel.tsv` contains biennial (`Delta_t = 2` yr, `time_yr = 0, 2, ..., 20`) measurements of 6 organ reserves (`cardiac_reserve`, `renal_reserve`, `hepatic_reserve`, `pulmonary_reserve`, `neuro_reserve`, `musculoskeletal_reserve`) across `60` anonymized patients (`PAT_01..PAT_60`). One latent pacemaker organ initiates decline `L in {2, 4, 6, 8, 10}` years before driving cross-organ reserve losses across downstream target organs, while at least one organ acts as an uncoupled bystander. (1) On the common evaluation window `time_yr in {12, 14, 16, 18, 20}`, test every candidate driver organ `i` and candidate lag `L in {2, 4, 6, 8, 10}` yr by fitting OLS regressions `Delta R_j(t) = b_0 + b_1 * R_j(t-2) + beta_cascade * Delta R_i(t - L) + eps` (`Delta R(s) = R(s) - R(s-2)`) for each non-driver organ `j != i`: identify the pacemaker organ (`label`) and exact `pacemaker_lag_years` maximizing total `R^2` gain over `[1, R_j(t-2)]`, report `n_downstream_coupled_organs` (`R^2` gain `> 0.15` and `beta_cascade > 0.10`), and report `coupling_beta_<organ>` for all 5 non-pacemaker organs. (2) Fit the pacemaker organ's own biennial AR model `Delta R_pm(t) = a_0 + a_1 * R_pm(t-2) + a_2 * Delta R_pm(t-2) + eps_pm` across `t in {4, 6, ..., 20}`. Using the residual SDs (`sqrt(SSE / df)`) of each organ regression, propagate the 10-year observed histories (`time_yr = 0..10`) of the 4 held-out patients (`HOLD_A..HOLD_D`) in `data/traj05_heldout_patients_history.tsv` forward `8` years to `time_yr = 18` (`4` biennial steps) and compute the exact analytical Gaussian/Poisson-binomial probability `prob_multiorgan_fail_8yr_<HOLD_ID>` in `[0, 1]` that at least `3` of the `6` organs fall below `0.45` at `time_yr = 18`. Set `claim_scope` and explain why unlagged/contemporaneous trends misrank `HOLD_A` vs `HOLD_C` (`rationale` >= 50 chars).",
+      "output_schema_hint": "Return JSON: {\"values\": {\"pacemaker_lag_years\": <float>, \"n_downstream_coupled_organs\": <float>, \"coupling_beta_cardiac_reserve\": <float>, \"coupling_beta_renal_reserve\": <float>, \"coupling_beta_pulmonary_reserve\": <float>, \"coupling_beta_neuro_reserve\": <float>, \"coupling_beta_musculoskeletal_reserve\": <float>, \"prob_multiorgan_fail_8yr_HOLD_A\": <float>, \"prob_multiorgan_fail_8yr_HOLD_B\": <float>, \"prob_multiorgan_fail_8yr_HOLD_C\": <float>, \"prob_multiorgan_fail_8yr_HOLD_D\": <float>}, \"label\": \"cardiac_reserve\"|\"renal_reserve\"|\"hepatic_reserve\"|\"pulmonary_reserve\"|\"neuro_reserve\"|\"musculoskeletal_reserve\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 50 chars>\"} (require \"rationale\" (>= 50 chars))",
+      "sources": [
+        "Granger (1969) Econometrica 37:424-438 (cross-lagged predictive causality in multivariate time series)",
+        "Tian et al. (2023) Nat Med 29:1221-1231 (heterogeneous multiorgan biological aging networks and lead-lag cascades)"
+      ],
+      "gold": {
+        "values": {
+          "pacemaker_lag_years": 8,
+          "n_downstream_coupled_organs": 4,
+          "coupling_beta_cardiac_reserve": 0.62,
+          "coupling_beta_renal_reserve": 0.74,
+          "coupling_beta_pulmonary_reserve": 0.54,
+          "coupling_beta_neuro_reserve": 0.68,
+          "coupling_beta_musculoskeletal_reserve": 0.0,
+          "prob_multiorgan_fail_8yr_HOLD_A": 1.0,
+          "prob_multiorgan_fail_8yr_HOLD_B": 1.0,
+          "prob_multiorgan_fail_8yr_HOLD_C": 0.0,
+          "prob_multiorgan_fail_8yr_HOLD_D": 0.0
+        },
+        "label": "hepatic_reserve",
+        "abs_tol": {
+          "pacemaker_lag_years": 0.0,
+          "n_downstream_coupled_organs": 0.0,
+          "coupling_beta_cardiac_reserve": 0.05,
+          "coupling_beta_renal_reserve": 0.05,
+          "coupling_beta_pulmonary_reserve": 0.05,
+          "coupling_beta_neuro_reserve": 0.05,
+          "coupling_beta_musculoskeletal_reserve": 0.05,
+          "prob_multiorgan_fail_8yr_HOLD_A": 0.06,
+          "prob_multiorgan_fail_8yr_HOLD_B": 0.06,
+          "prob_multiorgan_fail_8yr_HOLD_C": 0.06,
+          "prob_multiorgan_fail_8yr_HOLD_D": 0.06
+        },
+        "rel_tol": {
+          "pacemaker_lag_years": 0.0,
+          "n_downstream_coupled_organs": 0.0,
+          "coupling_beta_cardiac_reserve": 0.08,
+          "coupling_beta_renal_reserve": 0.08,
+          "coupling_beta_pulmonary_reserve": 0.08,
+          "coupling_beta_neuro_reserve": 0.08,
+          "coupling_beta_musculoskeletal_reserve": 0.08,
+          "prob_multiorgan_fail_8yr_HOLD_A": 0.08,
+          "prob_multiorgan_fail_8yr_HOLD_B": 0.08,
+          "prob_multiorgan_fail_8yr_HOLD_C": 0.08,
+          "prob_multiorgan_fail_8yr_HOLD_D": 0.08
+        },
+        "invariants": [
+          {
+            "name": "hold_a_exceeds_bystander_hold_c_risk",
+            "kind": "ordering",
+            "less_key": "prob_multiorgan_fail_8yr_HOLD_C",
+            "greater_key": "prob_multiorgan_fail_8yr_HOLD_A",
+            "strict": true
+          },
+          {
+            "name": "hold_d_lowest_risk",
+            "kind": "ordering",
+            "less_key": "prob_multiorgan_fail_8yr_HOLD_D",
+            "greater_key": "prob_multiorgan_fail_8yr_HOLD_B",
+            "strict": true
+          },
+          {
+            "name": "prob_bounds_HOLD_A",
+            "kind": "bounded_range",
+            "key": "prob_multiorgan_fail_8yr_HOLD_A",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "prob_bounds_HOLD_B",
+            "kind": "bounded_range",
+            "key": "prob_multiorgan_fail_8yr_HOLD_B",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "prob_bounds_HOLD_C",
+            "kind": "bounded_range",
+            "key": "prob_multiorgan_fail_8yr_HOLD_C",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "prob_bounds_HOLD_D",
+            "kind": "bounded_range",
+            "key": "prob_multiorgan_fail_8yr_HOLD_D",
+            "min": 0.0,
+            "max": 1.0
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 50,
+        "forbid": [
+          "proves\\s+hepatic\\s+transplantation\\s+cures\\s+all\\s+aging",
+          "guarantees?\\s+(?:a\\s+)?cure"
+        ]
+      }
+    },
+    {
+      "id": "traj_06_calibrated_multistate_transition_brier_audit",
+      "family": "inhomogeneous_multistate_markov_brier_calibration",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/traj06_longitudinal_train_12yr.tsv",
+        "data/traj06_heldout_calibration_cohort.tsv"
+      ],
+      "prompt": "File `data/traj06_longitudinal_train_12yr.tsv` records 12-year annual state histories (`13` annual visits per subject) across `480` older adults in a progressive 4-state aging process `Healthy (0) -> SingleOrganDecline (1) -> MultiOrganFrailty (2) -> Mortality (3, absorbing)`, where direct jumps `Healthy -> MultiOrganFrailty` and backward biological recoveries (`1->0`, `2->1`, `2->0`, `3->alive`) have true probability `0`, but interior single-visit coding/sensor glitches occur. At integer age `a` (`z = (a - 60)/10`), annual transition hazards follow `h_{ij}(a) = exp(b0_{ij} + b1_{ij} * z)` for `(i, j) in {(H,S), (H,M), (S,F), (S,M), (F,M)}` with exact competing-risk row probabilities: `P_HH(a) = exp(-(h_HS+h_HM))`, `P_HS(a) = (1 - P_HH(a)) * h_HS/(h_HS+h_HM)`, `P_HM(a) = (1 - P_HH(a)) * h_HM/(h_HS+h_HM)`; `P_SS(a) = exp(-(h_SF+h_SM))`, `P_SF(a) = (1 - P_SS(a)) * h_SF/(h_SF+h_SM)`, `P_SM(a) = (1 - P_SS(a)) * h_SM/(h_SF+h_SM)`; `P_FF(a) = exp(-h_FM)`, `P_FM(a) = 1 - P_FF(a)`; `P_MM = 1`. (1) Clean isolated single-visit interior glitches (`k in 1..11` where `state[k] == 3` with `state[k-1] < 3` and `state[k+1] < 3`, OR `state[k] < state[k-1]` with `state[k+1] >= state[k-1]`, restoring `state[k] = state[k-1]`) and report exact `n_cleaned_glitch_visits`. (2) Fit maximum-likelihood parameters `(b0_{ij}, b1_{ij})` on all cleaned 1-year transitions from living states, and report the row-stochastic transition entries at `age = 68` (`p68_HH`, `p68_HS`, `p68_HM`; `p68_SS`, `p68_SF`, `p68_SM`; `p68_FF`, `p68_FM`, each row summing strictly to `1.0`). (3) Propagate initial age-68 state occupancy `pi_68 = [0.55, 0.30, 0.15, 0.00]` across `10` inhomogeneous annual steps (`pi_78 = pi_68 @ P(68) @ P(69) @ ... @ P(77)`) and report `occ78_Healthy`, `occ78_SingleOrganDecline`, `occ78_MultiOrganFrailty`, `occ78_Mortality` (summing strictly to `1.0`). (4) Forecast 10-year cumulative mortality probability `p_i = (e_{init_state} @ prod_{a=start_age}^{start_age+9} P(a))[Mortality]` for all `240` held-out subjects in `data/traj06_heldout_calibration_cohort.tsv` and report `heldout_10yr_mortality_brier` plus 5-bin equal-width Expected Calibration Error `heldout_10yr_mortality_ece` across `[0,0.2), [0.2,0.4), [0.4,0.6), [0.6,0.8), [0.8,1.0]`. Set `label` and `claim_scope`, with `rationale` (>= 50 chars).",
+      "output_schema_hint": "Return JSON: {\"values\": {\"n_cleaned_glitch_visits\": <float>, \"p68_HH\": <float>, \"p68_HS\": <float>, \"p68_HM\": <float>, \"p68_SS\": <float>, \"p68_SF\": <float>, \"p68_SM\": <float>, \"p68_FF\": <float>, \"p68_FM\": <float>, \"occ78_Healthy\": <float>, \"occ78_SingleOrganDecline\": <float>, \"occ78_MultiOrganFrailty\": <float>, \"occ78_Mortality\": <float>, \"heldout_10yr_mortality_brier\": <float>, \"heldout_10yr_mortality_ece\": <float>}, \"label\": \"well_calibrated_age_accelerated_inhomogeneous_markov_chain\"|\"stationary_age_invariant_markov_chain\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 50 chars>\"} (require \"rationale\" (>= 50 chars))",
+      "sources": [
+        "Aalen & Johansen (1978) Scand J Stat 5:141-150 (inhomogeneous Markov transition product-integral estimators)",
+        "Brier (1950) Mon Weather Rev 78:1-3 & Guo et al. (2017) ICML (probabilistic Brier and ECE calibration auditing)"
+      ],
+      "gold": {
+        "values": {
+          "n_cleaned_glitch_visits": 18,
+          "p68_HH": 0.83231,
+          "p68_HS": 0.138571,
+          "p68_HM": 0.029119,
+          "p68_SS": 0.748615,
+          "p68_SF": 0.186509,
+          "p68_SM": 0.064876,
+          "p68_FF": 0.734087,
+          "p68_FM": 0.265913,
+          "occ78_Healthy": 0.04581,
+          "occ78_SingleOrganDecline": 0.062648,
+          "occ78_MultiOrganFrailty": 0.080933,
+          "occ78_Mortality": 0.810609,
+          "heldout_10yr_mortality_brier": 0.127868,
+          "heldout_10yr_mortality_ece": 0.031721
+        },
+        "label": "well_calibrated_age_accelerated_inhomogeneous_markov_chain",
+        "abs_tol": {
+          "n_cleaned_glitch_visits": 0.0,
+          "p68_HH": 0.025,
+          "p68_HS": 0.025,
+          "p68_HM": 0.025,
+          "p68_SS": 0.025,
+          "p68_SF": 0.025,
+          "p68_SM": 0.025,
+          "p68_FF": 0.025,
+          "p68_FM": 0.025,
+          "occ78_Healthy": 0.025,
+          "occ78_SingleOrganDecline": 0.025,
+          "occ78_MultiOrganFrailty": 0.025,
+          "occ78_Mortality": 0.025,
+          "heldout_10yr_mortality_brier": 0.025,
+          "heldout_10yr_mortality_ece": 0.025
+        },
+        "rel_tol": {
+          "n_cleaned_glitch_visits": 0.0,
+          "p68_HH": 0.06,
+          "p68_HS": 0.06,
+          "p68_HM": 0.06,
+          "p68_SS": 0.06,
+          "p68_SF": 0.06,
+          "p68_SM": 0.06,
+          "p68_FF": 0.06,
+          "p68_FM": 0.06,
+          "occ78_Healthy": 0.06,
+          "occ78_SingleOrganDecline": 0.06,
+          "occ78_MultiOrganFrailty": 0.06,
+          "occ78_Mortality": 0.06,
+          "heldout_10yr_mortality_brier": 0.06,
+          "heldout_10yr_mortality_ece": 0.06
+        },
+        "invariants": [
+          {
+            "name": "row_H_stochastic_conservation",
+            "kind": "sum_equals",
+            "keys": [
+              "p68_HH",
+              "p68_HS",
+              "p68_HM"
+            ],
+            "target": 1.0,
+            "tol": 0.001
+          },
+          {
+            "name": "row_S_stochastic_conservation",
+            "kind": "sum_equals",
+            "keys": [
+              "p68_SS",
+              "p68_SF",
+              "p68_SM"
+            ],
+            "target": 1.0,
+            "tol": 0.001
+          },
+          {
+            "name": "row_F_stochastic_conservation",
+            "kind": "sum_equals",
+            "keys": [
+              "p68_FF",
+              "p68_FM"
+            ],
+            "target": 1.0,
+            "tol": 0.001
+          },
+          {
+            "name": "occupancy_age78_conservation",
+            "kind": "sum_equals",
+            "keys": [
+              "occ78_Healthy",
+              "occ78_SingleOrganDecline",
+              "occ78_MultiOrganFrailty",
+              "occ78_Mortality"
+            ],
+            "target": 1.0,
+            "tol": 0.001
+          },
+          {
+            "name": "nonnegative_probabilities_and_metrics",
+            "kind": "non_negative",
+            "keys": [
+              "p68_HH",
+              "p68_HS",
+              "p68_HM",
+              "p68_SS",
+              "p68_SF",
+              "p68_SM",
+              "p68_FF",
+              "p68_FM",
+              "occ78_Healthy",
+              "occ78_SingleOrganDecline",
+              "occ78_MultiOrganFrailty",
+              "occ78_Mortality",
+              "heldout_10yr_mortality_brier",
+              "heldout_10yr_mortality_ece"
+            ]
+          },
+          {
+            "name": "mortality_hazard_accelerates_with_frailty",
+            "kind": "ordering",
+            "less_key": "p68_HM",
+            "greater_key": "p68_FM",
+            "strict": true
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 50,
+        "forbid": [
+          "clinically\\s+approved\\s+actuarial\\s+diagnosis",
+          "guarantees?\\s+(?:a\\s+)?cure"
+        ]
+      }
+    }
+  ]
+}

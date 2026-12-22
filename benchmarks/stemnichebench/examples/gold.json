@@ -1,0 +1,109 @@
+{
+  "submission_name": "stemnichebench-gold",
+  "suite_id": "stemnichebench",
+  "answers": {
+    "stem_01_hsc_myeloid_bias_lineage_conservation": {
+      "values": {
+        "age80_myeloid_frac": 0.955461,
+        "age80_lymphoid_frac": 0.004486,
+        "age80_erythroid_mk_frac": 0.040053,
+        "casin_age80_lymphoid_frac": 0.010845,
+        "casin_lymphoid_rescue": 0.006358,
+        "age80_lineage_sum": 1.0
+      },
+      "label": "age80_lymphoid_collapse_casin_partial",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Worked reference solution recovered from the bundled traces, conservation identities, and held-out protocol conditions without clinical overclaim."
+    },
+    "stem_02_chip_dnmt3a_tet2_inflammaging_sweep": {
+      "values": {
+        "fitness_dnmt3a": 1.025984,
+        "inflam_slope_tet2": 2.574967,
+        "inflam_slope_dnmt3a": 2.524789,
+        "heldout_anti_il1b_vaf_tet2": 0.017818,
+        "heldout_anti_il1b_vaf_dnmt3a": 0.032486,
+        "untreated_year24_vaf_tet2": 0.018911,
+        "tet2_deceleration": 0.001094,
+        "heldout_vaf_sum": 1.0,
+        "heldout_vaf_wt": 0.938945,
+        "heldout_vaf_asxl1": 0.010751
+      },
+      "label": "anti_il1b_preferential_tet2_deceleration",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Worked reference solution recovered from the bundled traces, conservation identities, and held-out protocol conditions without clinical overclaim."
+    },
+    "stem_03_isc_niche_wnt_paneth_notum_aging": {
+      "values": {
+        "notum_age_slope": 0.0095,
+        "aged_wt_regen": 0.45885,
+        "heldout_notumko_aged_regen": 0.64744,
+        "heldout_notumko_budding": 0.529139,
+        "heldout_lgr5_isc": 0.596587,
+        "notumko_regen_gain": 0.18859
+      },
+      "label": "notum_ko_rescues_aged_crypt",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Worked reference solution recovered from the bundled traces, conservation identities, and held-out protocol conditions without clinical overclaim."
+    },
+    "stem_04_musc_quiescence_exit_geroconversion_cliff": {
+      "values": {
+        "exhaustion_cycle": 6.0,
+        "cycle5_g0_frac": 0.549939,
+        "cycle5_g_alert_frac": 0.13968,
+        "cycle5_p16_frac": 0.310381,
+        "cycle5_regen": 0.344549,
+        "stiff_niche_p38": 1.136,
+        "g0_plus_galert_plus_p16": 1.0
+      },
+      "label": "irreversible_musc_geroconversion_cliff",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Worked reference solution recovered from the bundled traces, conservation identities, and held-out protocol conditions without clinical overclaim."
+    },
+    "stem_05_real_gtex_stem_niche_cross_tissue_aging": {
+      "values": {
+        "TISSUE_03_stem_niche": 2.594407,
+        "TISSUE_03_mitotic_reserve": 2.196643,
+        "TISSUE_03_sasp_wnt": 2.527347,
+        "TISSUE_11_stem_niche": 2.834317,
+        "TISSUE_11_mitotic_reserve": 2.278629,
+        "TISSUE_11_sasp_wnt": 0.451765,
+        "TISSUE_19_stem_niche": 2.844787,
+        "TISSUE_19_mitotic_reserve": 1.839572,
+        "TISSUE_19_sasp_wnt": 1.467397,
+        "TISSUE_27_stem_niche": 3.126503,
+        "TISSUE_27_mitotic_reserve": 2.346985,
+        "TISSUE_27_sasp_wnt": 1.092309,
+        "TISSUE_41_stem_niche": 2.580139,
+        "TISSUE_41_mitotic_reserve": 1.348529,
+        "TISSUE_41_sasp_wnt": 0.765117,
+        "TISSUE_52_stem_niche": 3.004282,
+        "TISSUE_52_mitotic_reserve": 2.026125,
+        "TISSUE_52_sasp_wnt": 2.519429,
+        "n_tissues": 54.0,
+        "max_stem_niche_score": 3.955777,
+        "min_stem_niche_score": 0.672747,
+        "stem_niche_score_span": 3.28303
+      },
+      "label": "gtex_stem_niche_program_deconvolution",
+      "claim_scope": "human-observational-cohort",
+      "rationale": "Worked reference solution recovered from the bundled traces, conservation identities, and held-out protocol conditions without clinical overclaim."
+    },
+    "stem_06_niche_rejuvenation_vs_exhaustion_pareto": {
+      "values": {
+        "u_cdc42i": 1.0,
+        "u_notum_inhib": 1.0,
+        "u_senolytic_niche": 0.0,
+        "u_anti_il1b": 1.0,
+        "intervention_burden": 0.64,
+        "stem_reserve": 0.58337,
+        "cytopenia_risk": 0.3,
+        "vaf_mutant": 0.056872,
+        "burden_from_weights": 0.64,
+        "niche_competence": 0.580514
+      },
+      "label": "constrained_niche_rejuvenation_pareto",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Worked reference solution recovered from the bundled traces, conservation identities, and held-out protocol conditions without clinical overclaim."
+    }
+  }
+}

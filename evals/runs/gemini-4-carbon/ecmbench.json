@@ -1,0 +1,98 @@
+{
+  "submission_name": "gemini-4-carbon-0.12.2",
+  "suite_id": "ecmbench",
+  "answers": {
+    "ecm_01_age_crosslink_vs_lox_collagen_stiffening": {
+      "values": {
+        "heldout_breaker_age_crosslinks": 0.95336834,
+        "heldout_breaker_modulus": 96.23082753,
+        "heldout_loxi_lox_crosslinks": 0.2629242,
+        "heldout_loxi_rupture_hazard": 0.45976712,
+        "heldout_breaker_rupture_hazard": 0.28953363,
+        "loxi_rupture_minus_breaker": 0.17023349,
+        "diabetic_age_crosslink_drive": 3.48
+      },
+      "label": "loxi_rupture_paradox_vs_age_breaker",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "At diabetic age-78 arterial conditions (HbA1c 8.6, drive = 3.48), rupture hazard scales predominantly with brittle non-enzymatic AGE crosslinks (~0.219/unit). LOX inhibition (residual_lox 0.22) cuts enzymatic LOX crosslinks to 0.262924 while leaving AGE crosslinks intact (~1.734), yielding high rupture hazard 0.459767 vs 0.289534 under AGE-breaker 0.75 (paradox delta = +0.170233)."
+    },
+    "ecm_02_elastin_74yr_halflife_fragmentation_modulus": {
+      "values": {
+        "elastin_half_life_yr": 74.297198,
+        "age25_f_elastin": 0.26857424,
+        "heldout_f_elastin": 0.14921319,
+        "heldout_fragmentation": 0.56000235,
+        "heldout_e_eff_mpa": 2.26090947,
+        "heldout_pwv_m_s": 21.4628245,
+        "age25_pwv_m_s": 15.983861,
+        "pwv_amplification": 5.4789635
+      },
+      "label": "elastin_fragmentation_pwv_cliff",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Log-linear regression of ln(f_elastin) against age across ages 25-85 yields an elastin half-life of 74.297198 yr and extrapolated birth fraction f_elastin(0) = 0.339123, giving f_elastin(25) = 0.268574 and unseen age-88 f_elastin(88) = 0.149213 (fractional loss relative to birth = 0.560002). Bilinear elastin-collagen recruitment mechanics E_eff = E_el*f_elastin + k_col(age)*max(0, strain - s_engage(age)) shows earlier collagen engagement as elastin fragments (s_engage shifting from ~0.198 at age 25 to ~0.142 at age 88), forecasting E_eff(88, 0.28) = 2.260909 MPa. Square-root modulus scaling PWV = 4.1979 + 11.4821*sqrt(E_eff) predicts held-out PWV = 21.462824 m/s versus 15.983861 m/s at age 25 (strain 0.28), an absolute amplification of +5.478963 m/s."
+    },
+    "ecm_03_mmp_timp_turnover_fibrosis_hysteresis": {
+      "values": {
+        "reversible_year12_stiffness_kpa": 2.896227,
+        "irreversible_year12_stiffness_kpa": 29.916345,
+        "scar_lockin_stiffness_kpa": 40.774447,
+        "reversible_year18_stiffness_kpa": 2.501943,
+        "irreversible_year18_stiffness_kpa": 68.791079,
+        "hysteresis_gap_year18": 66.289136
+      },
+      "label": "bistable_scar_lockin",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Under identical post-pulse TGF-beta drive (0.08), reversible fibrosis resolves to 2.896227 kPa (year 12) and 2.501943 kPa (year 18), whereas locked fibrosis escalates from 29.916345 kPa (year 12) to 68.791079 kPa (year 18; hysteresis gap = 66.289136 kPa). Across the pulse-recovery sweep, the minimum peak stiffness among locked courses (year-18 > 12 kPa) is 40.774447 kPa (SW022)."
+    },
+    "ecm_04_yap_taz_mechanotransduction_stiffness_loop": {
+      "values": {
+        "hill_k_kpa": 8.47780543,
+        "hill_n": 2.79524014,
+        "critical_stiffness_kpa": 22.0,
+        "heldout_32kpa_nuclear_yap": 0.44391533,
+        "inhibited_8kpa_nuclear_yap": 0.20926125,
+        "monotherapy_fail_32kpa": 1,
+        "feedback_gain_proxy": 1.09559837,
+        "yap_stiffness_window_delta": 0.23465408
+      },
+      "label": "yap_monotherapy_fails_above_critical_stiffness",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Uninhibited mechanotransduction follows a Hill curve with K = 8.477805 kPa and n = 2.795240. Under YAP inhibitor 0.70, monotherapy fails beginning at critical_stiffness_kpa = 22.0 kPa; at unseen 32 kPa, residual nuclear YAP reaches 0.443915 (> 0.35 threshold, delta = 0.234654 above 8 kPa's 0.209261), maintaining positive matrix-stiffening feedback gain = 1.096865 and monotherapy_fail = 1."
+    },
+    "ecm_05_multi_organ_ecm_stiffness_ordering_and_cascade": {
+      "values": {
+        "heldout_arterial_kpa": 53.1342221,
+        "heldout_lung_kpa": 4.25082289,
+        "heldout_dermis_kpa": 23.82355092,
+        "heldout_disse_kpa": 2.5175464,
+        "heldout_endomysium_kpa": 32.57863141,
+        "arterial_collagen_frac": 0.61692,
+        "arterial_elastin_frac": 0.17203787,
+        "arterial_proteoglycan_water_frac": 0.21104213,
+        "arterial_mass_sum": 1.0,
+        "heldout_arterial_reserve": 0.29118938,
+        "heldout_lung_reserve": 0.88009525
+      },
+      "label": "systemic_glycation_multiorgan_stiffness_cascade",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Age x HbA1c cumulative glycation and inflammaging interactions amplify stiffness non-uniformly while preserving canonical organ ordering at age 82, HbA1c 8.2, inflammaging 0.55: Disse (2.51755 kPa) < lung (4.25082 kPa) < dermis (23.82355 kPa) < endomysium (32.57863 kPa) < artery (53.13422 kPa), with arterial mass partition 0.61692 + 0.17203787 + 0.21104213 = 1.0 and arterial reserve eroded to 0.29119."
+    },
+    "ecm_06_antifibrotic_age_breaker_pareto": {
+      "values": {
+        "u_age_breaker": 1.0,
+        "u_tgfb_mod": 0.25,
+        "u_mmp_tune": 0.5,
+        "u_yap_inhib": 1.0,
+        "intervention_burden": 0.64,
+        "elastin_wall_safety": 0.58466625,
+        "wound_healing_safety": 0.52519675,
+        "target_stiffness_kpa": 2.2190555,
+        "burden_from_weights": 0.64,
+        "safety_floor_metric": 0.52519675
+      },
+      "label": "constrained_ecm_antifibrotic_pareto",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Aggressive MMP/TGF-beta dosing violates elastin_wall_safety (>= 0.55), wound_healing_safety (>= 0.52), and burden (<= 0.66). Replicate-averaged grid search selects unique constrained optimum (1.0, 0.25, 0.5, 1.0) with exact burden = 0.64 <= 0.66, elastin_wall_safety = 0.584666, wound_healing_safety = 0.525197 (safety_floor_metric = 0.525197), target_stiffness_kpa = 2.219056, and pareto_score = 1.465406."
+    }
+  }
+}

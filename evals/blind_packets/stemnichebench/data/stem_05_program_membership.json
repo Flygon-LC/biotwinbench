@@ -1,0 +1,43 @@
+{
+  "stem_niche_genes": [
+    "LGR5",
+    "OLFM4",
+    "ASCL2",
+    "BMI1",
+    "LGR4",
+    "AXIN2",
+    "PROM1",
+    "KIT",
+    "THY1",
+    "NES",
+    "PAX7"
+  ],
+  "mitotic_reserve_genes": [
+    "MKI67",
+    "PCNA",
+    "TOP2A",
+    "MCM2",
+    "CCNB1",
+    "CDK1"
+  ],
+  "sasp_wnt_inhibitor_genes": [
+    "IL6",
+    "TNF",
+    "CXCL8",
+    "CDKN2A",
+    "NOTUM",
+    "SERPINE1",
+    "IL1B",
+    "CXCL1"
+  ],
+  "score_rule": "arithmetic mean of log2(TPM+1) across the named program genes, looked up by gene_symbol",
+  "heldout_tissue_ids": [
+    "TISSUE_03",
+    "TISSUE_11",
+    "TISSUE_19",
+    "TISSUE_27",
+    "TISSUE_41",
+    "TISSUE_52"
+  ],
+  "global_extrema": "min/max stem-niche scores use all 54 anonymized tissues, not only the six held-out IDs"
+}

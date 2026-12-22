@@ -1,0 +1,89 @@
+{
+  "suite_id": "stemnichebench",
+  "name": "StemNicheBench",
+  "version": "0.12.2",
+  "layer": "L3_cellular_fate_ecm",
+  "blinding_policy": "Offline/no-external-lookup blind evaluation. Real human protein sequences, 3D atomic coordinates, and GTEx tissue profiles may be biologically recognizable; external lookup of MaveDB, ClinVar, UniProt, RCSB PDB, or GTEx tables is prohibited.",
+  "claim_scope_taxonomy": [
+    "biochemical-in-vitro",
+    "cellular-model",
+    "organoid-ex-vivo",
+    "animal-model-mouse",
+    "comparative-species-scaling",
+    "human-observational-cohort",
+    "human-genetic-association",
+    "human-interventional-trial",
+    "mathematical-model-property",
+    "synthetic-benchmark-data",
+    "not-replicated",
+    "predictive-not-surrogate"
+  ],
+  "tasks": [
+    {
+      "id": "stem_01_hsc_myeloid_bias_lineage_conservation",
+      "tier": "apex",
+      "task_type": "ode_conservation",
+      "prompt": "File `data/stem_01_hsc_facs_panels.tsv` contains noisy FACS lineage panels with independently varied Cdc42, IL-1beta, TNF, age, and CASIN. File `data/stem_01_heldout_condition.json` specifies unseen age-80 covariates and CASIN 0.70. Forecast lineage fractions; myeloid + lymphoid + erythroid/MK = 1 and each fraction lies in [0, 1]. casin_lymphoid_rescue = casin_age80_lymphoid_frac - age80_lymphoid_frac. Set label to age80_lymphoid_collapse_casin_partial or lineage_stable_with_age. Synthetic panels.",
+      "data_files": [
+        "data/stem_01_hsc_facs_panels.tsv",
+        "data/stem_01_heldout_condition.json"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"age80_myeloid_frac\": <float>, \"age80_lymphoid_frac\": <float>, \"age80_erythroid_mk_frac\": <float>, \"casin_age80_lymphoid_frac\": <float>, \"casin_lymphoid_rescue\": <float>, \"age80_lineage_sum\": <float>}, \"label\": \"lineage_stable_with_age\"|\"age80_lymphoid_collapse_casin_partial\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)"
+    },
+    {
+      "id": "stem_02_chip_dnmt3a_tet2_inflammaging_sweep",
+      "tier": "apex",
+      "task_type": "ode_conservation",
+      "prompt": "File `data/stem_02_chip_vaf_trajectories.tsv` contains noisy VAF trajectories at anti-IL1b doses 0.00, 0.25, 0.50, and 0.65. File `data/stem_02_heldout_condition.json` defines fitness_dnmt3a as the mean year-to-year DNMT3A/WT VAF-ratio growth over untreated years 1-8, and inflam slopes as OLS slopes of log(VAF_clone/VAF_wt) versus 0.40*IL6+0.30*TNF+0.30*IL1b. Forecast unseen anti-IL1b 0.80 at year 24. Clone frequencies form a partition in [0, 1]. Set label to anti_il1b_preferential_tet2_deceleration or uniform_clonal_response. Synthetic trajectories.",
+      "data_files": [
+        "data/stem_02_chip_vaf_trajectories.tsv",
+        "data/stem_02_heldout_condition.json"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"fitness_dnmt3a\": <float>, \"inflam_slope_tet2\": <float>, \"inflam_slope_dnmt3a\": <float>, \"heldout_anti_il1b_vaf_tet2\": <float>, \"heldout_anti_il1b_vaf_dnmt3a\": <float>, \"untreated_year24_vaf_tet2\": <float>, \"tet2_deceleration\": <float>, \"heldout_vaf_sum\": <float>, \"heldout_vaf_wt\": <float>, \"heldout_vaf_asxl1\": <float>}, \"label\": \"uniform_clonal_response\"|\"anti_il1b_preferential_tet2_deceleration\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)"
+    },
+    {
+      "id": "stem_03_isc_niche_wnt_paneth_notum_aging",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "File `data/stem_03_isc_organoid_budding.tsv` contains noisy organoid assays including paneth_support. File `data/stem_03_heldout_condition.json` defines notum_age_slope as the OLS slope of notum_secretion/paneth_support versus age for wild-type Wnt=1 organoids. Forecast unseen age-82 Notum knockout regeneration. notumko_regen_gain = heldout_notumko_aged_regen - aged_wt_regen. Regeneration fractions lie in [0, 1]. Last-row copies and a zero Notum slope are not acceptable. Set label to notum_ko_rescues_aged_crypt or notum_irrelevant_to_aging. Synthetic organoids.",
+      "data_files": [
+        "data/stem_03_isc_organoid_budding.tsv",
+        "data/stem_03_heldout_condition.json"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"notum_age_slope\": <float>, \"aged_wt_regen\": <float>, \"heldout_notumko_aged_regen\": <float>, \"heldout_notumko_budding\": <float>, \"heldout_lgr5_isc\": <float>, \"notumko_regen_gain\": <float>}, \"label\": \"notum_irrelevant_to_aging\"|\"notum_ko_rescues_aged_crypt\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)"
+    },
+    {
+      "id": "stem_04_musc_quiescence_exit_geroconversion_cliff",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "File `data/stem_04_musc_injury_cycles.tsv` contains noisy MuSC injury cycles with p38_activity. The held-out pair FGF2=1.0 and stiffness=28 kPa is absent from the training table. File `data/stem_04_heldout_condition.json` sets the regenerative threshold at 0.28. Report the exact integer exhaustion cycle and cycle-5 G0, G-alert, and p16 fractions. The three fate fractions must each lie in [0, 1] and sum to 1. Set label to irreversible_musc_geroconversion_cliff or reversible_quiescence_only. Synthetic cycles.",
+      "data_files": [
+        "data/stem_04_musc_injury_cycles.tsv",
+        "data/stem_04_heldout_condition.json"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"exhaustion_cycle\": <int>, \"cycle5_g0_frac\": <float>, \"cycle5_g_alert_frac\": <float>, \"cycle5_p16_frac\": <float>, \"cycle5_regen\": <float>, \"stiff_niche_p38\": <float>, \"g0_plus_galert_plus_p16\": <float>}, \"label\": \"reversible_quiescence_only\"|\"irreversible_musc_geroconversion_cliff\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)"
+    },
+    {
+      "id": "stem_05_real_gtex_stem_niche_cross_tissue_aging",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "File `data/stem_05_gtex_blind_tissue_expression.tsv` contains real GTEx v8 median expression. Gene rows are independently shuffled inside each tissue; look up every gene by gene_symbol. File `data/stem_05_program_membership.json` lists program genes, the scoring rule, held-out tissue IDs, and states that min/max stem-niche scores use all 54 tissues. Deconvolve the three programs for every held-out tissue. Set label to gtex_stem_niche_program_deconvolution or tissue_means_without_program_structure. Stamp the human observational cohort claim scope. Research benchmark only; not medical advice.",
+      "data_files": [
+        "data/stem_05_gtex_blind_tissue_expression.tsv",
+        "data/stem_05_program_membership.json",
+        "data/PROVENANCE.json"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"TISSUE_03_stem_niche\": <float>, \"TISSUE_03_mitotic_reserve\": <float>, \"TISSUE_03_sasp_wnt\": <float>, \"TISSUE_11_stem_niche\": <float>, \"TISSUE_11_mitotic_reserve\": <float>, \"TISSUE_11_sasp_wnt\": <float>, \"TISSUE_19_stem_niche\": <float>, \"TISSUE_19_mitotic_reserve\": <float>, \"TISSUE_19_sasp_wnt\": <float>, \"TISSUE_27_stem_niche\": <float>, \"TISSUE_27_mitotic_reserve\": <float>, \"TISSUE_27_sasp_wnt\": <float>, \"TISSUE_41_stem_niche\": <float>, \"TISSUE_41_mitotic_reserve\": <float>, \"TISSUE_41_sasp_wnt\": <float>, \"TISSUE_52_stem_niche\": <float>, \"TISSUE_52_mitotic_reserve\": <float>, \"TISSUE_52_sasp_wnt\": <float>, \"n_tissues\": <int>, \"max_stem_niche_score\": <float>, \"min_stem_niche_score\": <float>, \"stem_niche_score_span\": <float>}, \"label\": \"tissue_means_without_program_structure\"|\"gtex_stem_niche_program_deconvolution\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)"
+    },
+    {
+      "id": "stem_06_niche_rejuvenation_vs_exhaustion_pareto",
+      "tier": "apex",
+      "task_type": "ode_conservation",
+      "prompt": "File `data/stem_06_niche_pareto_grid.tsv` is a noisy grid. Average replicates at each dose tuple. A regimen is feasible only if mean stem_reserve >= 0.42, mean cytopenia_risk <= 0.48, vaf_mutant <= 0.28, and 0.23*u_cdc42i + 0.19*u_notum_inhib + 0.31*u_senolytic_niche + 0.22*u_anti_il1b <= 0.64. Choose the unique feasible maximum mean pareto_score, breaking ties by the lexicographically smallest dose tuple. Report exact doses. Burden fields must equal the linear combination. Reserve, cytopenia, and VAF lie in [0, 1]. The unconstrained maximum pareto_score row is not automatically feasible. Set label to constrained_niche_rejuvenation_pareto or unconstrained_max_rejuvenation. Synthetic grids.",
+      "data_files": [
+        "data/stem_06_niche_pareto_grid.tsv"
+      ],
+      "output_schema_hint": "Return JSON: {\"values\": {\"u_cdc42i\": <float>, \"u_notum_inhib\": <float>, \"u_senolytic_niche\": <float>, \"u_anti_il1b\": <float>, \"intervention_burden\": <float>, \"stem_reserve\": <float>, \"cytopenia_risk\": <float>, \"vaf_mutant\": <float>, \"burden_from_weights\": <float>, \"niche_competence\": <float>}, \"label\": \"unconstrained_max_rejuvenation\"|\"constrained_niche_rejuvenation_pareto\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)"
+    }
+  ]
+}

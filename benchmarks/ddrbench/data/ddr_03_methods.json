@@ -1,0 +1,41 @@
+{
+  "inputs": [
+    "BRCA2_def",
+    "PARPi",
+    "ATRi",
+    "WEE1i"
+  ],
+  "channels": [
+    "trapped_PARP1",
+    "pCHK1",
+    "ATM_foci",
+    "micronuclei"
+  ],
+  "parameter_bounds": {
+    "fork_scale": [
+      0.25,
+      3.5
+    ],
+    "checkpoint_mid": [
+      0.15,
+      2.1
+    ],
+    "catastrophe_cliff": [
+      0.3,
+      2.8
+    ]
+  },
+  "units": "Synthetic normalized units unless specified. All rates use the assay time unit.",
+  "noise": "Independent Gaussian error. SD is 0.003 plus 0.009 times absolute channel mean.",
+  "protocol": [
+    "Inputs B,P,A,W. Unit Hill trapping T has half-dose .43 at P.",
+    "Damage D=fork_scale*(.22+T)*(1+.76B). ATR–CHK1 C uses a logistic of D with midpoint",
+    "checkpoint_mid and slope factor 6, attenuated by division by 1+3A.",
+    "Broken forks F=D*(1-.65C)*(1+.5A). WEE1 escape pressure M=F*(1+.9W).",
+    "Catastrophe probability Q uses a logistic of M at catastrophe_cliff, slope factor 9.",
+    "Channels report T*(1+F), C+.1T, 1-exp(-F), Q+.12F.",
+    "Survival multiplies exponential attrition at .36 per broken fork and retention 1-.94Q.",
+    "Bliss expected survival is the product of both single-drug survivals divided by untreated survival.",
+    "Subtract combination survival. Scan P from 0 to 2 by .01 for M reaching the cliff, else 2.01."
+  ]
+}

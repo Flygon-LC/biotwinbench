@@ -1,0 +1,94 @@
+{
+  "submission_name": "lysosome_er_bench-gold",
+  "suite_id": "lysosome_er_bench",
+  "answers": {
+    "lyso_01_vatpase_ph_cathepsin_activity_cliff": {
+      "values": {
+        "vatpase_vmax": 0.830986,
+        "proton_leak_young": 0.0458,
+        "cathepsin_cliff_ph": 5.1,
+        "young_lysosome_ph": 4.703328,
+        "heldout_aged_ph": 5.399444,
+        "heldout_aged_clearance": 0.007048,
+        "clearance_failure_ph": 5.1,
+        "ph_alkalinization": 0.696117
+      },
+      "label": "aged_lipofuscin_clearance_failure",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Worked reference solution recovered from the bundled traces, conservation identities, and held-out protocol conditions without clinical overclaim."
+    },
+    "lyso_02_mtorc1_ampk_autophagy_flux_conservation": {
+      "values": {
+        "true_high_flux_degradation": 0.771377,
+        "blocked_fusion_lc3_ii": 1.075248,
+        "blocked_fusion_degradation": 0.123621,
+        "heldout_rapamycin_bafa1_initiation": 0.95915,
+        "heldout_rapamycin_bafa1_degradation": 0.032995,
+        "heldout_rapamycin_bafa1_stalled": 0.926155,
+        "heldout_flux_residual": 0.0
+      },
+      "label": "pseudohigh_lc3_is_blocked_fusion",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Worked reference solution recovered from the bundled traces, conservation identities, and held-out protocol conditions without clinical overclaim."
+    },
+    "lyso_03_tfeb_lipofuscin_bistable_clearance_trap": {
+      "values": {
+        "low_attractor_lipofuscin": 0.171904,
+        "tipping_lipofuscin0": 1.2,
+        "heldout_trapped_lipofuscin": 4.0,
+        "heldout_trapped_tfeb_nuclear": 0.02,
+        "early_rescue_lipofuscin": 0.060682,
+        "tfeb_oe_rescue_failed": 1.0,
+        "trap_excess_vs_low_attractor": 3.828096
+      },
+      "label": "tfeb_oe_fails_past_tipping_fold",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Worked reference solution recovered from the bundled traces, conservation identities, and held-out protocol conditions without clinical overclaim."
+    },
+    "lyso_04_mam_calcium_er_mito_upr_apoptosis": {
+      "values": {
+        "moderate_xbp1s": 0.171134,
+        "moderate_apoptosis": 4e-05,
+        "heldout_hyper_mito_ca": 0.979342,
+        "heldout_hyper_chop": 0.89957,
+        "heldout_hyper_apoptosis": 0.715231,
+        "heldout_adaptive_upr": 0.199994,
+        "toxicity_paradox_index": 0.715191
+      },
+      "label": "mam_hypercoupling_apoptotic_paradox",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Worked reference solution recovered from the bundled traces, conservation identities, and held-out protocol conditions without clinical overclaim."
+    },
+    "lyso_05_lysosomal_storage_hidden_batch_qc_audit": {
+      "values": {
+        "n_swapped_wells": 6.0,
+        "plate_p2_ph_drift": 0.34,
+        "plate_p3_ph_drift": -0.26,
+        "plate_p4_ph_drift": 0.19,
+        "deconfounded_clearance_gain": 0.42,
+        "raw_uncorrected_gain": 0.36308,
+        "gain_correction": 0.05692
+      },
+      "label": "hidden_ph_drift_and_six_swaps",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Worked reference solution recovered from the bundled traces, conservation identities, and held-out protocol conditions without clinical overclaim."
+    },
+    "lyso_06_lysosome_er_multitarget_pareto": {
+      "values": {
+        "u_mtor_inhib": 0.75,
+        "u_tfeb_act": 1.0,
+        "u_vatpase_boost": 0.75,
+        "u_er_chaperone": 0.25,
+        "intervention_burden": 0.615,
+        "viability_floor_metric": 0.545,
+        "autophagy_flux": 0.75,
+        "ups_backup": 0.211538,
+        "residual_cargo": 0.038462,
+        "burden_from_weights": 0.615
+      },
+      "label": "constrained_lysosome_pareto",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Worked reference solution recovered from the bundled traces, conservation identities, and held-out protocol conditions without clinical overclaim."
+    }
+  }
+}

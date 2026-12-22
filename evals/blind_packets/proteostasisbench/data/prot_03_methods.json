@@ -1,0 +1,41 @@
+{
+  "inputs": [
+    "total",
+    "seed",
+    "time"
+  ],
+  "channels": [
+    "ThT",
+    "oligomer_ELISA"
+  ],
+  "parameter_bounds": {
+    "k_n": [
+      5e-05,
+      0.0015
+    ],
+    "k_plus": [
+      0.15,
+      2.5
+    ],
+    "k_2": [
+      0.002,
+      0.08
+    ],
+    "k_minus": [
+      0.0005,
+      0.015
+    ]
+  },
+  "units": "Synthetic normalized units unless specified. All rates use the assay time unit.",
+  "noise": "Independent Gaussian error. SD is 0.003 plus 0.009 times absolute channel mean.",
+  "protocol": [
+    "Initialize fibril mass M at seed, fibril number N at seed/12, oligomers O at zero.",
+    "Advance by simultaneous forward Euler steps of .05 through 60. Free monomer m is total minus M.",
+    "Primary births run at k_n*m² and secondary births at k_2*M*m². Both feed N and transient",
+    "reporter O. Fragmentation adds k_minus*M to the rate of N only. O decays at .8 per time.",
+    "Mass grows at 2*k_plus*m*N capped by total. Signals are M/(.3+M) and 35O+.035N.",
+    "DNAJB6 retains 8% of primary births, HSP70 retains 8% of secondary births, all else unchanged.",
+    "Lag is the first sampled integration step reaching 10% mass (60.05 if absent).",
+    "Peak is the maximum O over all integration steps."
+  ]
+}

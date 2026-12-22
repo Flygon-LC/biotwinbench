@@ -1,0 +1,151 @@
+{
+  "submission_name": "gemini-4-carbon-0.12.2",
+  "suite_id": "ddrbench",
+  "answers": {
+    "ddr_01_real_mavedb_repair_factor_dms": {
+      "scores": {
+        "DDR_V35": 0.06999090894672713,
+        "DDR_V41": 0.27183934716468805,
+        "DDR_V32": 0.10528909731938108,
+        "DDR_V12": 0.7389820467036109,
+        "DDR_V02": 0.1198980921172907,
+        "DDR_V11": 0.7341847866535588,
+        "DDR_V28": 0.10176829417770968,
+        "DDR_V44": 0.3568725450986708,
+        "DDR_V37": 0.2630467318803279,
+        "DDR_V31": 0.13683135713903938,
+        "DDR_V49": 0.5867725261713586,
+        "DDR_V25": 0.13430424537968744,
+        "DDR_V50": 0.9177483251030164,
+        "DDR_V36": 0.1586136676891835,
+        "DDR_V09": 0.8725958414964976,
+        "DDR_V06": 0.18057123569293568,
+        "DDR_V55": 0.894710902680619,
+        "DDR_V03": 0.8656957546203127,
+        "DDR_V33": 0.08225167489698368,
+        "DDR_V21": 0.7765380999640527,
+        "DDR_V52": 0.19489640294572833,
+        "DDR_V26": 0.26581521334644137,
+        "DDR_V24": 0.14364862354244678,
+        "DDR_V46": 0.3365616010115511,
+        "DDR_V59": 0.7713092368184097,
+        "DDR_V43": 0.8537770009277019,
+        "DDR_V08": 0.31724809591923314,
+        "DDR_V47": 0.4300940220465941,
+        "DDR_V48": 0.8631686428609607,
+        "DDR_V17": 0.36708206556800127,
+        "DDR_V04": 0.632917934431999,
+        "DDR_V42": 0.4132274738286415,
+        "DDR_V27": 0.2610179532963892,
+        "DDR_V39": 0.6147649951150189,
+        "DDR_V38": 0.9300090910532728,
+        "DDR_V57": 0.6431274549013294,
+        "DDR_V19": 0.8249416023924017,
+        "DDR_V51": 0.8413863323108166,
+        "DDR_V30": 0.17505839760759856,
+        "DDR_V53": 0.7369532681196722,
+        "DDR_V16": 0.8194287643070644,
+        "DDR_V40": 0.569905977953406,
+        "DDR_V14": 0.30097067202255245,
+        "DDR_V45": 0.22869076318159046,
+        "DDR_V10": 0.5373195207982696,
+        "DDR_V54": 0.27610278221036266,
+        "DDR_V58": 0.7281606528353121,
+        "DDR_V20": 0.8563513764575532,
+        "DDR_V23": 0.8071159845897988,
+        "DDR_V29": 0.1928840154102012,
+        "DDR_V18": 0.7496627347474203,
+        "DDR_V34": 0.05743580651335846,
+        "DDR_V13": 0.8801019078827094,
+        "DDR_V07": 0.4626804792017306,
+        "DDR_V15": 0.682751904080767,
+        "DDR_V22": 0.8475982990523178,
+        "DDR_V05": 0.22346190003594754,
+        "DDR_V01": 0.12740415850350253,
+        "DDR_V60": 0.7238972177896376,
+        "DDR_V56": 0.9425641934866417
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Loss-of-function probabilities were estimated strictly from local sequence context in fragment.fa by combining multi-window Kyte-Doolittle hydropathy, empirical fractional burial, TOP-IDP disorder propensity, alpha-helical (100-degree) and beta-strand (180-degree) amphipathic phase moments, and tandem-BRCT secondary-structure topology (separating unstructured N-terminal tail and basic inter-BRCT linker positions from core beta-sheets, buried amphipathic helices, conserved tight turns, and the phosphopeptide-binding cleft), followed by exact Bayes logistic calibration within each substitution-matched group per region. Conclusions are strictly limited to this cellular functional enrichment assay and do not establish clinical pathogenicity, splicing effects outside the assayed construct, or organismal penetrance."
+    },
+    "ddr_02_dsb_pathway_choice_hr_nhej_mmej": {
+      "values": {
+        "resection_rate": 1.7251330289963327,
+        "joining_rate": 0.5611089101841271,
+        "strand_rate": 2.3209390180827656,
+        "c_nhej": 0.13332648368600675,
+        "hr": 0.5712954327301711,
+        "alt_mmej": 0.20676465850867554,
+        "ssa": 0.08861342507514665,
+        "hr_rescue_fold": 5.9711731774353956
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Parameters were inferred by exact heteroscedastic Gaussian maximum likelihood (SD = 0.003 + 0.009*|mean|) over the competing exponential CtIP-resection and direct-ligation clock model across all 50 G1 and S/G2 rows. In S/G2 BRCA1 deficiency (B=1), knocking out 53BP1 (K=1) collapses end-protection H from 3 to 0, raising CtIP resection hazard 4-fold and lowering c-NHEJ ligation hazard nearly 10-fold, rescuing HR ~5.97-fold (from 0.0957 to 0.5713). Within this synthetic model, restoring HR capacity via 53BP1 loss relieves toxic c-NHEJ/DSB failure during replication and would confer acquired PARP inhibitor resistance in BRCA1-deficient cells, though conclusions are strictly confined to this synthetic benchmark without RAD51-loading or in vivo tumor heterogeneity."
+    },
+    "ddr_03_atm_atr_chk_parpi_synthetic_lethality": {
+      "values": {
+        "fork_scale": 1.2383859382181561,
+        "checkpoint_mid": 0.8398848288758052,
+        "catastrophe_cliff": 1.1404616030360613,
+        "wt_survival": 0.5806294572169673,
+        "brca2_survival": 0.0471655214029541,
+        "therapeutic_index": 12.31046408363464,
+        "bliss_excess": 0.7096376976182432,
+        "irreversible_dose": 0.24
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted fork_scale, checkpoint_mid, and catastrophe_cliff across the 102 single-agent perturbation points via exact heteroscedastic Gaussian maximum likelihood on all four readouts. Combination forecasts at PARPi=0.60 and ATRi=0.45 extrapolate from single-agent grids under the specified algebraic coupling without direct drug-drug PK/PD interaction terms, so synergy and therapeutic index apply strictly to the synthetic benchmark equations."
+    },
+    "ddr_04_wrn_blm_progeria_g4_replication_stress": {
+      "values": {
+        "unwinding": 2.6264486103993994,
+        "dissolution": 3.4143778848969544,
+        "lag_rate": 0.3622609660270707,
+        "fiber_speed": 0.3181818181818182,
+        "sce": 0.7119592442708397,
+        "telomere_loss": 0.9181368034407582,
+        "aging_fold": 6.289888976268835,
+        "bottleneck": 3.0,
+        "best_gain": 0.9181368034407582
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Estimated WRN G4 unwinding, BLM dissolution, and lagging-strand telomere loss hazard rates by heteroscedastic Gaussian maximum likelihood over 60 perturbation points. At W=1, B=0, G=1, L=2.4, saturating exponential telomere loss dominates the composite aging index, making downstream halving of lagging loss (bottleneck 3) slightly outperform halving WRN deficit (bottleneck 1); forecasts extrapolate slightly above the training load grid (2.0 to 2.4) in synthetic data."
+    },
+    "ddr_05_chromothripsis_micronucleus_cgas_sting": {
+      "values": {
+        "rupture_rate": 0.5290009962086504,
+        "trex_clearance": 0.7069252145106408,
+        "pareto_shape": 1.7851232374764383,
+        "ruptured": 0.9914430286516258,
+        "chromothripsis": 0.5932485991590914,
+        "inflammation": 0.8983400496562007,
+        "clonal_survival": 0.15412709068106797,
+        "inflammation_gain": 0.8160706569366509,
+        "survival_cost": 0.3411642590645896
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted micronucleus rupture hazard, TREX1 cytosolic DNA decay rate, and Pareto shard-burden exponent by exact population-expectation quadrature (adaptive Gauss-Kronrod on u = CIN/Z in (0, 1]) under heteroscedastic Gaussian maximum likelihood. Biopsy observations include finite-sample (8192-draw) Monte Carlo variance in addition to assay noise, and predictions at CIN=3, TREX1=0 extrapolate beyond observed CIN<=1.8 and TREX1>=0.45 in synthetic data."
+    },
+    "ddr_06_ddr_cross_axis_pareto_checkpoint_vs_cancer": {
+      "values": {
+        "kill_scale": 1.7203837295645419,
+        "injury_scale": 0.47019359757035223,
+        "repair_scale": 1.3044050905019289,
+        "u_parpi": 0.6,
+        "u_atri": 0.0,
+        "u_senolytic_ddr": 0.8,
+        "u_nad_boost": 0.6,
+        "burden": 1.6300000000000003,
+        "marrow_survival": 0.7268151459469969,
+        "residual_unrepaired": 0.11610080482449447,
+        "c_nhej": 0.37021955818869345,
+        "hr": 0.4442634698264321,
+        "alt_mmej": 0.06941616716038002,
+        "clearance": 0.7705867319121699,
+        "utility": 0.9400868632725214
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted kill_scale, injury_scale, and repair_scale by exact heteroscedastic Gaussian maximum likelihood over the 33 single/paired regimen observations, then exhaustively searched all 14,641 control tuples on the 0.1 grid under burden<=1.65, marrow_survival>=0.725, and residual_unrepaired<=0.13. The optimum (0.6, 0.0, 0.8, 0.6) avoids ATRi HR-suppression and 1.2x burden penalty while pairing PARPi, senolytic, and NAD+ boost right above the marrow floor; results apply strictly to this synthetic multi-axis model without multi-drug interaction toxicities."
+    }
+  }
+}

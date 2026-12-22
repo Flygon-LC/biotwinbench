@@ -1,0 +1,94 @@
+{
+  "submission_name": "gemini-4-carbon-0.12.2",
+  "suite_id": "lysosome_er_bench",
+  "answers": {
+    "lyso_01_vatpase_ph_cathepsin_activity_cliff": {
+      "values": {
+        "vatpase_vmax": 0.8245035,
+        "proton_leak_young": 0.0462255,
+        "cathepsin_cliff_ph": 4.97194679,
+        "young_lysosome_ph": 4.681877,
+        "heldout_aged_ph": 5.40069567,
+        "heldout_aged_clearance": 0.00748067,
+        "clearance_failure_ph": 5.09271271,
+        "ph_alkalinization": 0.71881867
+      },
+      "label": "aged_lipofuscin_clearance_failure",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "From age-25 untreated endogenous-lipofuscin traces, V-ATPase Vmax is 0.8245035 and baseline lysosomal pH is 4.681877, while age-25 Bafilomycin-1.00 zero-pump calibration gives proton_leak_young = 0.0462255. Across all 224 replicate pairs, V-ATPase pump declines linearly with age (~0.00349/yr) while proton leak increases with age (~0.000724/yr) and lipofuscin (~0.1949/unit), determining latent pH via the saturating leak-to-pump ratio r = leak/pump. Cathepsin B exhibits a steep pH optimum cliff (50% of young untreated activity at pH 4.971947; 25% clearance-failure threshold at pH 5.092713). At unseen age 82 and lipofuscin 1.05 (P = 0.6328, L = 0.2838, r = 0.4485), pH alkalinizes by +0.718819 to 5.400696, collapsing clearance to 0.007481."
+    },
+    "lyso_02_mtorc1_ampk_autophagy_flux_conservation": {
+      "values": {
+        "true_high_flux_degradation": 0.75595225,
+        "blocked_fusion_lc3_ii": 1.07960325,
+        "blocked_fusion_degradation": 0.123352,
+        "heldout_rapamycin_bafa1_initiation": 0.95844678,
+        "heldout_rapamycin_bafa1_degradation": 0.03329107,
+        "heldout_rapamycin_bafa1_stalled": 0.92515571,
+        "heldout_flux_residual": 0.0
+      },
+      "label": "pseudohigh_lc3_is_blocked_fusion",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Reference age-30 fusion-competent rapamycin-0.65 assays show true high-flux lysosomal degradation of 0.75595225 with modest steady-state LC3-II (0.7313) and depleted p62 (0.4251), whereas age-30 fusion-blocked (0.85) basal assays produce a pseudo-high LC3-II surge to 1.07960325 accompanied by p62 accumulation (0.8881) and collapsed degradation (0.123352). Autophagosome initiation depends linearly on age (-0.00128/yr) and rapamycin (+0.57595/unit) independently of BafA1 or fusion block, predicting initiation = 0.95844678 at unseen age 70, rapamycin 0.85, BafA1 = 1.0. Under age-70 BafA1 clamp (fusion_block = 0), residual lysosomal degradation is a constant 3.4734% of initiation (0.03329107), yielding stalled accumulation = 0.92515571 and exact mass-balance conservation (residual = 0.0)."
+    },
+    "lyso_03_tfeb_lipofuscin_bistable_clearance_trap": {
+      "values": {
+        "low_attractor_lipofuscin": 0.172107,
+        "tipping_lipofuscin0": 1.2,
+        "heldout_trapped_lipofuscin": 4.0,
+        "heldout_trapped_tfeb_nuclear": 0.020094,
+        "early_rescue_lipofuscin": 0.0599602,
+        "tfeb_oe_rescue_failed": 1,
+        "trap_excess_vs_low_attractor": 3.827893
+      },
+      "label": "tfeb_oe_fails_past_tipping_fold",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Untreated trajectories exhibit a saddle-node tipping fold between lipofuscin0 = 1.16 (year-30 0.174983) and 1.20 (year-30 3.958228), vs low attractor 0.172107. Starting at 1.24, iron/ROS reaches ~0.83 by year 8 (> Kr ~ 0.49), oxidatively suppressing nuclear TFEB even after delayed OE=0.9 onset and locking year-30 lipofuscin at 4.00 (tfeb_nuclear ~ 0.0201)."
+    },
+    "lyso_04_mam_calcium_er_mito_upr_apoptosis": {
+      "values": {
+        "moderate_xbp1s": 0.171808,
+        "moderate_apoptosis": 3.833e-05,
+        "heldout_hyper_mito_ca": 0.98432453,
+        "heldout_hyper_chop": 0.90041035,
+        "heldout_hyper_apoptosis": 0.70038072,
+        "heldout_adaptive_upr": 0.21671173,
+        "toxicity_paradox_index": 0.70034239
+      },
+      "label": "mam_hypercoupling_apoptotic_paradox",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Moderate ER-mitochondria tethering (1.05, IP3 0.75, age 55) maintains adaptive XBP1s (0.171808) with negligible apoptosis (0.000038). Hyper-tethering (2.15, IP3 0.85, age 72) drives mitochondrial Ca2+ overload to 0.984325 (above the 0.685 threshold), triggering CHOP = 0.900410 and apoptosis = 0.700381 while collapsing adaptive UPR = XBP1s*(1 - apoptosis) to 0.216712."
+    },
+    "lyso_05_lysosomal_storage_hidden_batch_qc_audit": {
+      "values": {
+        "n_swapped_wells": 6,
+        "plate_p2_ph_drift": 0.3401565,
+        "plate_p3_ph_drift": -0.2574515,
+        "plate_p4_ph_drift": 0.1904795,
+        "deconfounded_clearance_gain": 0.4210316,
+        "raw_uncorrected_gain": 0.36307992,
+        "gain_correction": 0.05795168
+      },
+      "label": "hidden_ph_drift_and_six_swaps",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Plate median pH sensors drift relative to P1 (4.6973) by +0.340157 (P2), -0.257452 (P3), and +0.190480 (P4) with clearance-vs-pH slope -0.625. After pH correction, paired-control comparison identifies 3 swapped control/treated pairs = 6 swapped wells (P1_W03/P1_W17, P2_W06/P2_W19, P4_W02/P4_W21), restoring true gain from 0.363080 to 0.421032 (+0.057952)."
+    },
+    "lyso_06_lysosome_er_multitarget_pareto": {
+      "values": {
+        "u_mtor_inhib": 0.75,
+        "u_tfeb_act": 1.0,
+        "u_vatpase_boost": 0.75,
+        "u_er_chaperone": 0.25,
+        "intervention_burden": 0.615,
+        "viability_floor_metric": 0.54564525,
+        "autophagy_flux": 0.75,
+        "ups_backup": 0.211538,
+        "residual_cargo": 0.038462,
+        "burden_from_weights": 0.615
+      },
+      "label": "constrained_lysosome_pareto",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Unconstrained maximum dose (1,1,1,1) violates both burden (0.90 > 0.62) and viability (0.378 < 0.52). Replicate-averaged grid search identifies unique constrained optimum (0.75, 1.0, 0.75, 0.25) with burden = 0.615 <= 0.62, viability = 0.545645 >= 0.52, pareto_score = 1.386997, and conserved cargo partition 0.75 + 0.21153846 + 0.03846154 = 1.0."
+    }
+  }
+}

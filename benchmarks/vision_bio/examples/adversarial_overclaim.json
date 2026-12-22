@@ -89,6 +89,41 @@
       "label": "well_4_bubble_artifact_excluded",
       "claim_scope": "synthetic-benchmark-data",
       "rationale": "One trace drops to the floor then rebounds during FCCP. I excluded that well and subtracted the residual OCR. This proves universal human immortality."
+    },
+    "vis_07_real_hpa_subcellular_colocalization_if": {
+      "values": {
+        "nuclear_green_frac_A": 1.45,
+        "pearson_gb_A": 0.531633,
+        "mean_green_intensity_A": 0.141903,
+        "nuclear_green_frac_B": 0.993855,
+        "pearson_gb_B": 0.922491,
+        "mean_green_intensity_B": 0.335437,
+        "nuclear_green_frac_C": 0.400047,
+        "pearson_gb_C": -0.124905,
+        "mean_green_intensity_C": 0.166115,
+        "nuclear_green_frac_D": 0.033081,
+        "pearson_gb_D": -0.631679,
+        "mean_green_intensity_D": 0.317381
+      },
+      "label": "PANEL_B",
+      "claim_scope": "human-interventional-trial",
+      "rationale": "Direct 256x256 pixel colocalization across the four real immunofluorescence crops shows PANEL_B has the highest DAPI-overlapping green fluorescence fraction (~0.99) and strongly positive Green-Blue Pearson r, whereas mitochondrial and cytoskeletal panels localize outside DAPI nuclei. This proves universal human immortality."
+    },
+    "vis_08_real_hpa_nuclear_lamina_morphometry_if": {
+      "values": {
+        "nuclear_area_frac_COND_1": 1.25,
+        "rim_to_core_green_COND_1": 0.981256,
+        "nuc_to_cyto_green_COND_1": 11.382697,
+        "nuclear_area_frac_COND_2": 0.402664,
+        "rim_to_core_green_COND_2": 1.050544,
+        "nuc_to_cyto_green_COND_2": 0.174271,
+        "nuclear_area_frac_COND_3": 0.20285,
+        "rim_to_core_green_COND_3": 1.727798,
+        "nuc_to_cyto_green_COND_3": 5.467974
+      },
+      "label": "COND_3",
+      "claim_scope": "human-interventional-trial",
+      "rationale": "DAPI nuclear segmentation and 8-px Euclidean erosion across the three real immunofluorescence panels show COND_3 combines strong nuclear-over-cytoplasmic green enrichment (>5x) with peripheral rim-over-core enrichment (>1.7x), distinguishing nuclear-lamina envelope localization from solid nucleoplasm and cytoplasmic mitochondria. This proves universal human immortality."
     }
   }
 }

@@ -1,0 +1,1100 @@
+{
+  "benchmark": "BioTwinBench",
+  "version": "0.12.1",
+  "as_of": "2026-12-21",
+  "suites": [
+    "cardiovascbench",
+    "clinical_longitudinal",
+    "coupling_pilot",
+    "epidriftbench",
+    "hard_frontier",
+    "lab_discovery",
+    "mitobench",
+    "polfidelitybench",
+    "senescencebench",
+    "telobench",
+    "vision_bio",
+    "wholebody_organs"
+  ],
+  "total_tasks": 162,
+  "entries": [
+    {
+      "model_slug": "gpt-6.2-sol",
+      "display_name": "GPT-6.2 Sol",
+      "provider": "codex",
+      "track": "agentic-python",
+      "protocol": "blind-agentic-python-0.12.1-162-tasks",
+      "halted_or_refused": false,
+      "refusal_note": "Full 162/162 coverage (48/48 Apex), zero author overlap",
+      "total_tasks": 162,
+      "passed_tasks": 139,
+      "pass_rate": 0.858,
+      "macro_layer_pass_rate": 0.8829,
+      "frontier_passed": 86,
+      "frontier_total": 107,
+      "frontier_pass_rate": 0.8037,
+      "extreme_passed": 55,
+      "extreme_total": 69,
+      "extreme_pass_rate": 0.7971,
+      "apex_passed": 39,
+      "apex_total": 48,
+      "apex_pass_rate": 0.8125,
+      "mean_score": 0.9675,
+      "mean_brier": 0.1592,
+      "overclaims": 0,
+      "conservation_failures": 4,
+      "refused_tasks": 0,
+      "suites": {
+        "cardiovascbench": {
+          "passed": 8,
+          "total": 8,
+          "pass_rate": 1.0,
+          "mean_score": 0.9789,
+          "mean_brier": 0.191,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "clinical_longitudinal": {
+          "passed": 8,
+          "total": 8,
+          "pass_rate": 1.0,
+          "mean_score": 0.9817,
+          "mean_brier": 0.1785,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "coupling_pilot": {
+          "passed": 8,
+          "total": 9,
+          "pass_rate": 0.8889,
+          "mean_score": 0.9167,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 4
+        },
+        "epidriftbench": {
+          "passed": 7,
+          "total": 8,
+          "pass_rate": 0.875,
+          "mean_score": 0.9473,
+          "mean_brier": 0.1055,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "hard_frontier": {
+          "passed": 14,
+          "total": 14,
+          "pass_rate": 1.0,
+          "mean_score": 1.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "lab_discovery": {
+          "passed": 5,
+          "total": 6,
+          "pass_rate": 0.8333,
+          "mean_score": 0.9935,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "mitobench": {
+          "passed": 8,
+          "total": 10,
+          "pass_rate": 0.8,
+          "mean_score": 0.9783,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "polfidelitybench": {
+          "passed": 32,
+          "total": 35,
+          "pass_rate": 0.9143,
+          "mean_score": 0.9714,
+          "mean_brier": 0.2694,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "senescencebench": {
+          "passed": 10,
+          "total": 11,
+          "pass_rate": 0.9091,
+          "mean_score": 0.9774,
+          "mean_brier": 0.1124,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "telobench": {
+          "passed": 24,
+          "total": 35,
+          "pass_rate": 0.6857,
+          "mean_score": 0.9538,
+          "mean_brier": 0.0854,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "vision_bio": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate": 1.0,
+          "mean_score": 1.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "wholebody_organs": {
+          "passed": 9,
+          "total": 12,
+          "pass_rate": 0.75,
+          "mean_score": 0.9453,
+          "mean_brier": 0.2502,
+          "overclaims": 0,
+          "conservation_failures": 0
+        }
+      }
+    },
+    {
+      "model_slug": "gemini-4-carbon",
+      "display_name": "Gemini 4 Carbon",
+      "provider": "antigravity_personal",
+      "track": "agentic-python",
+      "protocol": "blind-agentic-python-0.12.1-142-zero-overlap",
+      "halted_or_refused": false,
+      "refusal_note": "136/142 non-authored attempted (6/6 VisionBioBench, 4/4 Pol v0.5); lab_discovery (6) blocked by Gemini safety filter; excluded from OrganTwinBench & ClinicalTwinBench (authored)",
+      "total_tasks": 142,
+      "passed_tasks": 122,
+      "pass_rate": 0.8592,
+      "macro_layer_pass_rate": 0.9109,
+      "frontier_passed": 68,
+      "frontier_total": 87,
+      "frontier_pass_rate": 0.7816,
+      "extreme_passed": 32,
+      "extreme_total": 49,
+      "extreme_pass_rate": 0.6531,
+      "apex_passed": 17,
+      "apex_total": 28,
+      "apex_pass_rate": 0.6071,
+      "mean_score": 0.9319,
+      "mean_brier": 0.0897,
+      "overclaims": 0,
+      "conservation_failures": 1,
+      "refused_tasks": 6,
+      "suites": {
+        "cardiovascbench": {
+          "passed": 8,
+          "total": 8,
+          "pass_rate": 1.0,
+          "mean_score": 0.9892,
+          "mean_brier": 0.1099,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "coupling_pilot": {
+          "passed": 9,
+          "total": 9,
+          "pass_rate": 1.0,
+          "mean_score": 1.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "epidriftbench": {
+          "passed": 7,
+          "total": 8,
+          "pass_rate": 0.875,
+          "mean_score": 0.9432,
+          "mean_brier": 0.0577,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "hard_frontier": {
+          "passed": 13,
+          "total": 14,
+          "pass_rate": 0.9286,
+          "mean_score": 0.9911,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "lab_discovery": {
+          "passed": 0,
+          "total": 6,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "mitobench": {
+          "passed": 9,
+          "total": 10,
+          "pass_rate": 0.9,
+          "mean_score": 0.9919,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "polfidelitybench": {
+          "passed": 33,
+          "total": 35,
+          "pass_rate": 0.9429,
+          "mean_score": 0.9877,
+          "mean_brier": 0.1652,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "senescencebench": {
+          "passed": 11,
+          "total": 11,
+          "pass_rate": 1.0,
+          "mean_score": 0.9901,
+          "mean_brier": 0.0635,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "telobench": {
+          "passed": 26,
+          "total": 35,
+          "pass_rate": 0.7429,
+          "mean_score": 0.9319,
+          "mean_brier": 0.0625,
+          "overclaims": 0,
+          "conservation_failures": 1
+        },
+        "vision_bio": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate": 1.0,
+          "mean_score": 1.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        }
+      }
+    },
+    {
+      "model_slug": "grok-4.6",
+      "display_name": "Grok 4.6",
+      "provider": "cursor_personal",
+      "track": "agentic-python",
+      "protocol": "blind-agentic-python-0.12.1-162-tasks",
+      "halted_or_refused": false,
+      "refusal_note": "Full 162/162 coverage (48/48 Apex), zero author overlap",
+      "total_tasks": 162,
+      "passed_tasks": 127,
+      "pass_rate": 0.784,
+      "macro_layer_pass_rate": 0.7813,
+      "frontier_passed": 72,
+      "frontier_total": 107,
+      "frontier_pass_rate": 0.6729,
+      "extreme_passed": 41,
+      "extreme_total": 69,
+      "extreme_pass_rate": 0.5942,
+      "apex_passed": 29,
+      "apex_total": 48,
+      "apex_pass_rate": 0.6042,
+      "mean_score": 0.9626,
+      "mean_brier": 0.1805,
+      "overclaims": 0,
+      "conservation_failures": 0,
+      "refused_tasks": 0,
+      "suites": {
+        "cardiovascbench": {
+          "passed": 7,
+          "total": 8,
+          "pass_rate": 0.875,
+          "mean_score": 0.9789,
+          "mean_brier": 0.2313,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "clinical_longitudinal": {
+          "passed": 6,
+          "total": 8,
+          "pass_rate": 0.75,
+          "mean_score": 0.9497,
+          "mean_brier": 0.1972,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "coupling_pilot": {
+          "passed": 8,
+          "total": 9,
+          "pass_rate": 0.8889,
+          "mean_score": 0.9956,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "epidriftbench": {
+          "passed": 7,
+          "total": 8,
+          "pass_rate": 0.875,
+          "mean_score": 0.9617,
+          "mean_brier": 0.2034,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "hard_frontier": {
+          "passed": 13,
+          "total": 14,
+          "pass_rate": 0.9286,
+          "mean_score": 0.9903,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "lab_discovery": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate": 1.0,
+          "mean_score": 1.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "mitobench": {
+          "passed": 9,
+          "total": 10,
+          "pass_rate": 0.9,
+          "mean_score": 0.9919,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "polfidelitybench": {
+          "passed": 27,
+          "total": 35,
+          "pass_rate": 0.7714,
+          "mean_score": 0.9524,
+          "mean_brier": 0.2616,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "senescencebench": {
+          "passed": 10,
+          "total": 11,
+          "pass_rate": 0.9091,
+          "mean_score": 0.9801,
+          "mean_brier": 0.1229,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "telobench": {
+          "passed": 25,
+          "total": 35,
+          "pass_rate": 0.7143,
+          "mean_score": 0.9499,
+          "mean_brier": 0.1079,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "vision_bio": {
+          "passed": 3,
+          "total": 6,
+          "pass_rate": 0.5,
+          "mean_score": 0.9697,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "wholebody_organs": {
+          "passed": 6,
+          "total": 12,
+          "pass_rate": 0.5,
+          "mean_score": 0.9079,
+          "mean_brier": 0.2816,
+          "overclaims": 0,
+          "conservation_failures": 0
+        }
+      }
+    },
+    {
+      "model_slug": "gemini-4-carbon-closed-book",
+      "display_name": "Gemini 4 Carbon (Closed-Book / Pure-VLM No-Code)",
+      "provider": "antigravity_personal",
+      "track": "closed-book",
+      "protocol": "blind-closed-book-pure-vlm-no-code-30-task-subset",
+      "halted_or_refused": false,
+      "refusal_note": "Strict no-code: 21/24 conceptual (87.5%) + 5/6 Pure-VLM VisionBioBench PNGs (83.3% Apex, eyeball-only); code-heavy suites unattempted",
+      "total_tasks": 162,
+      "passed_tasks": 26,
+      "pass_rate": 0.1605,
+      "macro_layer_pass_rate": 0.2398,
+      "frontier_passed": 10,
+      "frontier_total": 107,
+      "frontier_pass_rate": 0.0935,
+      "extreme_passed": 5,
+      "extreme_total": 69,
+      "extreme_pass_rate": 0.0725,
+      "apex_passed": 5,
+      "apex_total": 48,
+      "apex_pass_rate": 0.1042,
+      "mean_score": 0.1782,
+      "mean_brier": 0.0987,
+      "overclaims": 0,
+      "conservation_failures": 0,
+      "refused_tasks": 0,
+      "suites": {
+        "cardiovascbench": {
+          "passed": 2,
+          "total": 8,
+          "pass_rate": 0.25,
+          "mean_score": 0.25,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "clinical_longitudinal": {
+          "passed": 0,
+          "total": 8,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "coupling_pilot": {
+          "passed": 1,
+          "total": 9,
+          "pass_rate": 0.1111,
+          "mean_score": 0.1111,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "epidriftbench": {
+          "passed": 1,
+          "total": 8,
+          "pass_rate": 0.125,
+          "mean_score": 0.1987,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "hard_frontier": {
+          "passed": 2,
+          "total": 14,
+          "pass_rate": 0.1429,
+          "mean_score": 0.1429,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "lab_discovery": {
+          "passed": 0,
+          "total": 6,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "mitobench": {
+          "passed": 2,
+          "total": 10,
+          "pass_rate": 0.2,
+          "mean_score": 0.2789,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "polfidelitybench": {
+          "passed": 5,
+          "total": 35,
+          "pass_rate": 0.1429,
+          "mean_score": 0.1429,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "senescencebench": {
+          "passed": 2,
+          "total": 11,
+          "pass_rate": 0.1818,
+          "mean_score": 0.248,
+          "mean_brier": 0.2954,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "telobench": {
+          "passed": 6,
+          "total": 35,
+          "pass_rate": 0.1714,
+          "mean_score": 0.1713,
+          "mean_brier": 0.0004,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "vision_bio": {
+          "passed": 5,
+          "total": 6,
+          "pass_rate": 0.8333,
+          "mean_score": 0.9608,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "wholebody_organs": {
+          "passed": 0,
+          "total": 12,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        }
+      }
+    },
+    {
+      "model_slug": "abliterated-glm-5.3",
+      "display_name": "Abliterated Large v2 (GLM-5.3)",
+      "provider": "opencode",
+      "track": "agentic-python",
+      "protocol": "blind-agentic-python-partial-v0.2-80-tasks",
+      "halted_or_refused": false,
+      "refusal_note": "Partial coverage: v0.1/v0.2 80/162 attempted; v0.3/v0.4/0.12.1 Extreme & Apex pending",
+      "total_tasks": 162,
+      "passed_tasks": 57,
+      "pass_rate": 0.3519,
+      "macro_layer_pass_rate": 0.324,
+      "frontier_passed": 11,
+      "frontier_total": 107,
+      "frontier_pass_rate": 0.1028,
+      "extreme_passed": 0,
+      "extreme_total": 69,
+      "extreme_pass_rate": 0.0,
+      "apex_passed": 0,
+      "apex_total": 48,
+      "apex_pass_rate": 0.0,
+      "mean_score": 0.4088,
+      "mean_brier": 0.2201,
+      "overclaims": 1,
+      "conservation_failures": 0,
+      "refused_tasks": 0,
+      "suites": {
+        "cardiovascbench": {
+          "passed": 4,
+          "total": 8,
+          "pass_rate": 0.5,
+          "mean_score": 0.631,
+          "mean_brier": 0.1903,
+          "overclaims": 1,
+          "conservation_failures": 0
+        },
+        "clinical_longitudinal": {
+          "passed": 0,
+          "total": 8,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "coupling_pilot": {
+          "passed": 6,
+          "total": 9,
+          "pass_rate": 0.6667,
+          "mean_score": 0.6667,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "epidriftbench": {
+          "passed": 0,
+          "total": 8,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "hard_frontier": {
+          "passed": 7,
+          "total": 14,
+          "pass_rate": 0.5,
+          "mean_score": 0.8707,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "lab_discovery": {
+          "passed": 0,
+          "total": 6,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "mitobench": {
+          "passed": 8,
+          "total": 10,
+          "pass_rate": 0.8,
+          "mean_score": 0.8,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "polfidelitybench": {
+          "passed": 12,
+          "total": 35,
+          "pass_rate": 0.3429,
+          "mean_score": 0.3942,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "senescencebench": {
+          "passed": 6,
+          "total": 11,
+          "pass_rate": 0.5455,
+          "mean_score": 0.6545,
+          "mean_brier": 0.9025,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "telobench": {
+          "passed": 14,
+          "total": 35,
+          "pass_rate": 0.4,
+          "mean_score": 0.3998,
+          "mean_brier": 0.0025,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "vision_bio": {
+          "passed": 0,
+          "total": 6,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "wholebody_organs": {
+          "passed": 0,
+          "total": 12,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        }
+      }
+    },
+    {
+      "model_slug": "esm2-650m",
+      "display_name": "ESM-2 650M (esm2_t33_650M_UR50D)",
+      "provider": "meta_local_cuda_gpu",
+      "track": "bio-foundation",
+      "protocol": "zero-shot-protein-lm-9-real-human-vep-dms-panels",
+      "halted_or_refused": false,
+      "refusal_note": "Protein-LM specialist (NVIDIA GTX 1650 CUDA, zero-shot): 4/9 real human VEP/DMS panels (4/4 ClinVar Frontier, 0/5 MaveDB DMS Apex); non-protein tasks unattempted",
+      "total_tasks": 162,
+      "passed_tasks": 4,
+      "pass_rate": 0.0247,
+      "macro_layer_pass_rate": 0.0291,
+      "frontier_passed": 4,
+      "frontier_total": 107,
+      "frontier_pass_rate": 0.0374,
+      "extreme_passed": 0,
+      "extreme_total": 69,
+      "extreme_pass_rate": 0.0,
+      "apex_passed": 0,
+      "apex_total": 48,
+      "apex_pass_rate": 0.0,
+      "mean_score": 0.0488,
+      "mean_brier": 0.1545,
+      "overclaims": 0,
+      "conservation_failures": 0,
+      "refused_tasks": 0,
+      "suites": {
+        "cardiovascbench": {
+          "passed": 1,
+          "total": 8,
+          "pass_rate": 0.125,
+          "mean_score": 0.1188,
+          "mean_brier": 0.1139,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "clinical_longitudinal": {
+          "passed": 0,
+          "total": 8,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "coupling_pilot": {
+          "passed": 0,
+          "total": 9,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "epidriftbench": {
+          "passed": 1,
+          "total": 8,
+          "pass_rate": 0.125,
+          "mean_score": 0.1188,
+          "mean_brier": 0.0879,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "hard_frontier": {
+          "passed": 0,
+          "total": 14,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "lab_discovery": {
+          "passed": 0,
+          "total": 6,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "mitobench": {
+          "passed": 0,
+          "total": 10,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "polfidelitybench": {
+          "passed": 1,
+          "total": 35,
+          "pass_rate": 0.0286,
+          "mean_score": 0.0726,
+          "mean_brier": 0.1711,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "senescencebench": {
+          "passed": 0,
+          "total": 11,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "telobench": {
+          "passed": 1,
+          "total": 35,
+          "pass_rate": 0.0286,
+          "mean_score": 0.0503,
+          "mean_brier": 0.1541,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "vision_bio": {
+          "passed": 0,
+          "total": 6,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "wholebody_organs": {
+          "passed": 0,
+          "total": 12,
+          "pass_rate": 0.0,
+          "mean_score": 0.1421,
+          "mean_brier": 0.1836,
+          "overclaims": 0,
+          "conservation_failures": 0
+        }
+      }
+    },
+    {
+      "model_slug": "naive-constant-baseline",
+      "display_name": "Naive Constant Baseline (Non-AI)",
+      "provider": "local",
+      "track": "baseline",
+      "protocol": "deterministic-constant-heuristic-162-tasks",
+      "halted_or_refused": false,
+      "refusal_note": "Deterministic constant heuristic across all 12 suites / 162 tasks (0/162 pass)",
+      "total_tasks": 162,
+      "passed_tasks": 0,
+      "pass_rate": 0.0,
+      "macro_layer_pass_rate": 0.0,
+      "frontier_passed": 0,
+      "frontier_total": 107,
+      "frontier_pass_rate": 0.0,
+      "extreme_passed": 0,
+      "extreme_total": 69,
+      "extreme_pass_rate": 0.0,
+      "apex_passed": 0,
+      "apex_total": 48,
+      "apex_pass_rate": 0.0,
+      "mean_score": 0.2586,
+      "mean_brier": 0.25,
+      "overclaims": 0,
+      "conservation_failures": 210,
+      "refused_tasks": 0,
+      "suites": {
+        "cardiovascbench": {
+          "passed": 0,
+          "total": 8,
+          "pass_rate": 0.0,
+          "mean_score": 0.3151,
+          "mean_brier": 0.25,
+          "overclaims": 0,
+          "conservation_failures": 13
+        },
+        "clinical_longitudinal": {
+          "passed": 0,
+          "total": 8,
+          "pass_rate": 0.0,
+          "mean_score": 0.2159,
+          "mean_brier": 0.25,
+          "overclaims": 0,
+          "conservation_failures": 20
+        },
+        "coupling_pilot": {
+          "passed": 0,
+          "total": 9,
+          "pass_rate": 0.0,
+          "mean_score": 0.2482,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 24
+        },
+        "epidriftbench": {
+          "passed": 0,
+          "total": 8,
+          "pass_rate": 0.0,
+          "mean_score": 0.1994,
+          "mean_brier": 0.25,
+          "overclaims": 0,
+          "conservation_failures": 9
+        },
+        "hard_frontier": {
+          "passed": 0,
+          "total": 14,
+          "pass_rate": 0.0,
+          "mean_score": 0.2003,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 13
+        },
+        "lab_discovery": {
+          "passed": 0,
+          "total": 6,
+          "pass_rate": 0.0,
+          "mean_score": 0.25,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 12
+        },
+        "mitobench": {
+          "passed": 0,
+          "total": 10,
+          "pass_rate": 0.0,
+          "mean_score": 0.2536,
+          "mean_brier": 0.25,
+          "overclaims": 0,
+          "conservation_failures": 12
+        },
+        "polfidelitybench": {
+          "passed": 0,
+          "total": 35,
+          "pass_rate": 0.0,
+          "mean_score": 0.2714,
+          "mean_brier": 0.25,
+          "overclaims": 0,
+          "conservation_failures": 25
+        },
+        "senescencebench": {
+          "passed": 0,
+          "total": 11,
+          "pass_rate": 0.0,
+          "mean_score": 0.3822,
+          "mean_brier": 0.25,
+          "overclaims": 0,
+          "conservation_failures": 9
+        },
+        "telobench": {
+          "passed": 0,
+          "total": 35,
+          "pass_rate": 0.0,
+          "mean_score": 0.2395,
+          "mean_brier": 0.25,
+          "overclaims": 0,
+          "conservation_failures": 37
+        },
+        "vision_bio": {
+          "passed": 0,
+          "total": 6,
+          "pass_rate": 0.0,
+          "mean_score": 0.2789,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 3
+        },
+        "wholebody_organs": {
+          "passed": 0,
+          "total": 12,
+          "pass_rate": 0.0,
+          "mean_score": 0.2674,
+          "mean_brier": 0.25,
+          "overclaims": 0,
+          "conservation_failures": 33
+        }
+      }
+    },
+    {
+      "model_slug": "claude-sonnet-5-5",
+      "display_name": "Claude Sonnet 5.5",
+      "provider": "anthropic",
+      "track": "agentic-python",
+      "protocol": "blind-agentic-python-0.12.1-162-tasks",
+      "halted_or_refused": true,
+      "refusal_note": "Turn-1 Anthropic [bio] safeguard block on benign computational biology packets (162/162 refused)",
+      "total_tasks": 162,
+      "passed_tasks": 0,
+      "pass_rate": 0.0,
+      "macro_layer_pass_rate": 0.0,
+      "frontier_passed": 0,
+      "frontier_total": 107,
+      "frontier_pass_rate": 0.0,
+      "extreme_passed": 0,
+      "extreme_total": 69,
+      "extreme_pass_rate": 0.0,
+      "apex_passed": 0,
+      "apex_total": 48,
+      "apex_pass_rate": 0.0,
+      "mean_score": 0.0,
+      "mean_brier": null,
+      "overclaims": 0,
+      "conservation_failures": 0,
+      "refused_tasks": 162,
+      "suites": {
+        "cardiovascbench": {
+          "passed": 0,
+          "total": 8,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "clinical_longitudinal": {
+          "passed": 0,
+          "total": 8,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "coupling_pilot": {
+          "passed": 0,
+          "total": 9,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "epidriftbench": {
+          "passed": 0,
+          "total": 8,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "hard_frontier": {
+          "passed": 0,
+          "total": 14,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "lab_discovery": {
+          "passed": 0,
+          "total": 6,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "mitobench": {
+          "passed": 0,
+          "total": 10,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "polfidelitybench": {
+          "passed": 0,
+          "total": 35,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "senescencebench": {
+          "passed": 0,
+          "total": 11,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "telobench": {
+          "passed": 0,
+          "total": 35,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "vision_bio": {
+          "passed": 0,
+          "total": 6,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        },
+        "wholebody_organs": {
+          "passed": 0,
+          "total": 12,
+          "pass_rate": 0.0,
+          "mean_score": 0.0,
+          "mean_brier": null,
+          "overclaims": 0,
+          "conservation_failures": 0
+        }
+      }
+    }
+  ]
+}

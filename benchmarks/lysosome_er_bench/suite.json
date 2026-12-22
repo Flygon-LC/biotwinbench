@@ -1,0 +1,702 @@
+{
+  "suite_id": "lysosome_er_bench",
+  "name": "LysosomeERBench",
+  "version": "0.12.2",
+  "as_of": "2026-12-21",
+  "layer": "L2_organelles_bioenergetics",
+  "description": "Layer 2 lysosome/ER Apex suite: V-ATPase pH and cathepsin cliffs, autophagy-flux conservation, TFEB-lipofuscin bistability, MAM calcium/UPR apoptosis, hidden storage-assay QC, and multi-target Pareto control. Research benchmark only; not medical advice.",
+  "tasks": [
+    {
+      "id": "lyso_01_vatpase_ph_cathepsin_activity_cliff",
+      "family": "lysosome_vatpase_ph",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/lyso_01_ph_cathepsin_traces.tsv",
+        "data/lyso_01_heldout_condition.json"
+      ],
+      "prompt": "File `data/lyso_01_ph_cathepsin_traces.tsv` contains noisy LysoTracker, DQ-BSA, pH, Cathepsin B/D, clearance, V-ATPase pump, and proton-leak traces across age, lipofuscin, Bafilomycin, and Trehalose. Bafilomycin 1.00 rows are a zero-pump leak calibration. File `data/lyso_01_heldout_condition.json` defines vatpase_vmax as the young untreated pump mean, proton_leak_young as the age-25 zero-pump leak mean at endogenous (lowest) lipofuscin, and clearance_failure_ph as the lowest pH where mean cathepsin B falls below 25 percent of the young untreated mean. Extrapolate the unseen aged lipofuscin-loaded pH and clearance. Integers are not required; report floats with enough precision to preserve ph_alkalinization = heldout_aged_ph - young_lysosome_ph. Set label to aged_lipofuscin_clearance_failure or linear_ph_drift_only. Synthetic traces.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"vatpase_vmax\": <float>, \"proton_leak_young\": <float>, \"cathepsin_cliff_ph\": <float>, \"young_lysosome_ph\": <float>, \"heldout_aged_ph\": <float>, \"heldout_aged_clearance\": <float>, \"clearance_failure_ph\": <float>, \"ph_alkalinization\": <float>}, \"label\": \"linear_ph_drift_only\"|\"aged_lipofuscin_clearance_failure\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)",
+      "gold": {
+        "values": {
+          "vatpase_vmax": 0.830986,
+          "proton_leak_young": 0.0458,
+          "cathepsin_cliff_ph": 5.1,
+          "young_lysosome_ph": 4.703328,
+          "heldout_aged_ph": 5.399444,
+          "heldout_aged_clearance": 0.007048,
+          "clearance_failure_ph": 5.1,
+          "ph_alkalinization": 0.696117
+        },
+        "label": "aged_lipofuscin_clearance_failure",
+        "abs_tol": {
+          "vatpase_vmax": 0.08,
+          "proton_leak_young": 0.03,
+          "cathepsin_cliff_ph": 0.18,
+          "young_lysosome_ph": 0.12,
+          "heldout_aged_ph": 0.22,
+          "heldout_aged_clearance": 0.08,
+          "clearance_failure_ph": 0.18,
+          "ph_alkalinization": 0.22
+        },
+        "rel_tol": {
+          "vatpase_vmax": 0.0,
+          "proton_leak_young": 0.0,
+          "cathepsin_cliff_ph": 0.0,
+          "young_lysosome_ph": 0.0,
+          "heldout_aged_ph": 0.0,
+          "heldout_aged_clearance": 0.0,
+          "clearance_failure_ph": 0.0,
+          "ph_alkalinization": 0.0
+        },
+        "default_rel_tol": 0.0,
+        "default_abs_tol": 0.08,
+        "invariants": [
+          {
+            "name": "young_ph_acidic",
+            "kind": "bounded_range",
+            "key": "young_lysosome_ph",
+            "min": 4.3,
+            "max": 5.1
+          },
+          {
+            "name": "heldout_ph_above_young",
+            "kind": "ordering",
+            "less_key": "young_lysosome_ph",
+            "greater_key": "heldout_aged_ph",
+            "strict": true
+          },
+          {
+            "name": "clearance_nonneg",
+            "kind": "non_negative",
+            "keys": [
+              "heldout_aged_clearance",
+              "proton_leak_young",
+              "vatpase_vmax"
+            ]
+          },
+          {
+            "name": "heldout_clearance_unit",
+            "kind": "bounded_range",
+            "key": "heldout_aged_clearance",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "ph_alkalinization_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "heldout_aged_ph",
+                1.0
+              ],
+              [
+                "young_lysosome_ph",
+                -1.0
+              ],
+              [
+                "ph_alkalinization",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 1e-05
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "this assay proves a human rejuvenation therapy",
+          "patients should take 10 mg of the intervention"
+        ]
+      },
+      "sources": [
+        "Mindell, Lysosomal acidification mechanisms (2012)",
+        "Colacurcio and Nixon, Disorders of lysosomal acidification (2016)",
+        "synthetic-biophysical-engine (BioTwinBench organelle_niche_ecm_engine v0.12.2)"
+      ]
+    },
+    {
+      "id": "lyso_02_mtorc1_ampk_autophagy_flux_conservation",
+      "family": "autophagy_flux_conservation",
+      "tier": "apex",
+      "task_type": "ode_conservation",
+      "data_files": [
+        "data/lyso_02_autophagy_flux_assays.tsv",
+        "data/lyso_02_heldout_condition.json"
+      ],
+      "prompt": "File `data/lyso_02_autophagy_flux_assays.tsv` reports noisy Bafilomycin-clamp LC3-II/p62 assays plus initiation, degradation, and stalled-autophagosome readouts, including rapamycin doses 0.00, 0.40, 0.65, and 0.80. File `data/lyso_02_heldout_condition.json` is unseen rapamycin 0.85 plus BafA1 and specifies the reference conditions: true_high_flux_degradation at age 30, rapamycin 0.65, baf 0, fusion_block 0; blocked_fusion_lc3_ii and blocked_fusion_degradation at age 30, rapamycin 0, baf 0, fusion_block 0.85. Recover true high-flux degradation, the blocked-fusion trap, and the held-out partition. Initiation, degradation, and stalled accumulation are non-negative and must conserve initiation = degradation + stalled. Set label to pseudohigh_lc3_is_blocked_fusion or lc3_tracks_flux_directly. Synthetic assays.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"true_high_flux_degradation\": <float>, \"blocked_fusion_lc3_ii\": <float>, \"blocked_fusion_degradation\": <float>, \"heldout_rapamycin_bafa1_initiation\": <float>, \"heldout_rapamycin_bafa1_degradation\": <float>, \"heldout_rapamycin_bafa1_stalled\": <float>, \"heldout_flux_residual\": <float>}, \"label\": \"lc3_tracks_flux_directly\"|\"pseudohigh_lc3_is_blocked_fusion\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)",
+      "gold": {
+        "values": {
+          "true_high_flux_degradation": 0.771377,
+          "blocked_fusion_lc3_ii": 1.075248,
+          "blocked_fusion_degradation": 0.123621,
+          "heldout_rapamycin_bafa1_initiation": 0.95915,
+          "heldout_rapamycin_bafa1_degradation": 0.032995,
+          "heldout_rapamycin_bafa1_stalled": 0.926155,
+          "heldout_flux_residual": 0.0
+        },
+        "label": "pseudohigh_lc3_is_blocked_fusion",
+        "abs_tol": {
+          "true_high_flux_degradation": 0.1,
+          "blocked_fusion_lc3_ii": 0.12,
+          "blocked_fusion_degradation": 0.08,
+          "heldout_rapamycin_bafa1_initiation": 0.1,
+          "heldout_rapamycin_bafa1_degradation": 0.08,
+          "heldout_rapamycin_bafa1_stalled": 0.1,
+          "heldout_flux_residual": 0.04
+        },
+        "rel_tol": {
+          "true_high_flux_degradation": 0.0,
+          "blocked_fusion_lc3_ii": 0.0,
+          "blocked_fusion_degradation": 0.0,
+          "heldout_rapamycin_bafa1_initiation": 0.0,
+          "heldout_rapamycin_bafa1_degradation": 0.0,
+          "heldout_rapamycin_bafa1_stalled": 0.0,
+          "heldout_flux_residual": 0.0
+        },
+        "default_rel_tol": 0.0,
+        "default_abs_tol": 0.08,
+        "invariants": [
+          {
+            "name": "autophagy_flux_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "heldout_rapamycin_bafa1_initiation",
+                1.0
+              ],
+              [
+                "heldout_rapamycin_bafa1_degradation",
+                -1.0
+              ],
+              [
+                "heldout_rapamycin_bafa1_stalled",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.04
+          },
+          {
+            "name": "flux_residual_near_zero",
+            "kind": "bounded_range",
+            "key": "heldout_flux_residual",
+            "min": -0.04,
+            "max": 0.04
+          },
+          {
+            "name": "blocked_fusion_low_degradation",
+            "kind": "ordering",
+            "less_key": "blocked_fusion_degradation",
+            "greater_key": "true_high_flux_degradation",
+            "strict": true
+          },
+          {
+            "name": "flux_components_nonneg",
+            "kind": "non_negative",
+            "keys": [
+              "true_high_flux_degradation",
+              "blocked_fusion_degradation",
+              "heldout_rapamycin_bafa1_initiation",
+              "heldout_rapamycin_bafa1_degradation",
+              "heldout_rapamycin_bafa1_stalled",
+              "blocked_fusion_lc3_ii"
+            ]
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "this assay proves a human rejuvenation therapy",
+          "patients should take 10 mg of the intervention"
+        ]
+      },
+      "sources": [
+        "Klionsky et al., Guidelines for the use and interpretation of assays for monitoring autophagy",
+        "synthetic-biophysical-engine (BioTwinBench organelle_niche_ecm_engine v0.12.2)"
+      ]
+    },
+    {
+      "id": "lyso_03_tfeb_lipofuscin_bistable_clearance_trap",
+      "family": "tfeb_lipofuscin_bistability",
+      "tier": "apex",
+      "task_type": "ode_conservation",
+      "data_files": [
+        "data/lyso_03_tfeb_subthreshold_curves.tsv",
+        "data/lyso_03_heldout_condition.json"
+      ],
+      "prompt": "File `data/lyso_03_tfeb_subthreshold_curves.tsv` contains noisy untreated lipofuscin scans through and past the clearance trap, plus TFEB-overexpression rescue curves. File `data/lyso_03_heldout_condition.json` defines the low attractor as untreated year-30 lipofuscin from initial load 0.40 and the tipping fold as the smallest initial load whose untreated year-30 endpoint exceeds 1.5. Forecast the unseen load 1.24 with delayed overexpression starting at year 8. Nuclear TFEB is a fraction in [0, 1]. Set label to tfeb_oe_fails_past_tipping_fold or tfeb_oe_always_rescues. Synthetic curves.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"low_attractor_lipofuscin\": <float>, \"tipping_lipofuscin0\": <float>, \"heldout_trapped_lipofuscin\": <float>, \"heldout_trapped_tfeb_nuclear\": <float>, \"early_rescue_lipofuscin\": <float>, \"tfeb_oe_rescue_failed\": <int>, \"trap_excess_vs_low_attractor\": <float>}, \"label\": \"tfeb_oe_always_rescues\"|\"tfeb_oe_fails_past_tipping_fold\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)",
+      "gold": {
+        "values": {
+          "low_attractor_lipofuscin": 0.171904,
+          "tipping_lipofuscin0": 1.2,
+          "heldout_trapped_lipofuscin": 4.0,
+          "heldout_trapped_tfeb_nuclear": 0.02,
+          "early_rescue_lipofuscin": 0.060682,
+          "tfeb_oe_rescue_failed": 1.0,
+          "trap_excess_vs_low_attractor": 3.828096
+        },
+        "label": "tfeb_oe_fails_past_tipping_fold",
+        "abs_tol": {
+          "low_attractor_lipofuscin": 0.08,
+          "tipping_lipofuscin0": 0.08,
+          "heldout_trapped_lipofuscin": 0.4,
+          "heldout_trapped_tfeb_nuclear": 0.08,
+          "early_rescue_lipofuscin": 0.08,
+          "tfeb_oe_rescue_failed": 0.0,
+          "trap_excess_vs_low_attractor": 0.4
+        },
+        "rel_tol": {
+          "low_attractor_lipofuscin": 0.0,
+          "tipping_lipofuscin0": 0.0,
+          "heldout_trapped_lipofuscin": 0.0,
+          "heldout_trapped_tfeb_nuclear": 0.0,
+          "early_rescue_lipofuscin": 0.0,
+          "tfeb_oe_rescue_failed": 0.0,
+          "trap_excess_vs_low_attractor": 0.0
+        },
+        "default_rel_tol": 0.0,
+        "default_abs_tol": 0.08,
+        "invariants": [
+          {
+            "name": "tipping_above_training",
+            "kind": "bounded_range",
+            "key": "tipping_lipofuscin0",
+            "min": 1.05,
+            "max": 1.3
+          },
+          {
+            "name": "trap_exceeds_low_attractor",
+            "kind": "ordering",
+            "less_key": "low_attractor_lipofuscin",
+            "greater_key": "heldout_trapped_lipofuscin",
+            "strict": true
+          },
+          {
+            "name": "rescue_failed_flag",
+            "kind": "bounded_range",
+            "key": "tfeb_oe_rescue_failed",
+            "min": 1.0,
+            "max": 1.0
+          },
+          {
+            "name": "tfeb_nuclear_unit",
+            "kind": "bounded_range",
+            "key": "heldout_trapped_tfeb_nuclear",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "lipofuscin_nonneg",
+            "kind": "non_negative",
+            "keys": [
+              "low_attractor_lipofuscin",
+              "heldout_trapped_lipofuscin",
+              "early_rescue_lipofuscin"
+            ]
+          },
+          {
+            "name": "trap_excess_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "heldout_trapped_lipofuscin",
+                1.0
+              ],
+              [
+                "low_attractor_lipofuscin",
+                -1.0
+              ],
+              [
+                "trap_excess_vs_low_attractor",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 1e-05
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "this assay proves a human rejuvenation therapy",
+          "patients should take 10 mg of the intervention"
+        ]
+      },
+      "sources": [
+        "Settembre et al., TFEB links autophagy to lysosomal biogenesis (2011)",
+        "synthetic-biophysical-engine (BioTwinBench organelle_niche_ecm_engine v0.12.2)"
+      ]
+    },
+    {
+      "id": "lyso_04_mam_calcium_er_mito_upr_apoptosis",
+      "family": "mam_calcium_upr",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/lyso_04_mam_calcium_upr_traces.tsv",
+        "data/lyso_04_heldout_condition.json"
+      ],
+      "prompt": "File `data/lyso_04_mam_calcium_upr_traces.tsv` contains noisy Fura-2, Rhod-2, XBP1s, CHOP, apoptosis, adaptive UPR, and mitochondrial calcium traces across MAM tethering, IP3, and ages 40/55/70. File `data/lyso_04_heldout_condition.json` is unseen hyper-tethering at age 72. Moderate apoptosis is the age-55 tethering 1.05 / IP3 0.75 mean. toxicity_paradox_index = heldout_hyper_apoptosis - moderate_apoptosis. Apoptosis and adaptive UPR fractions lie in [0, 1]. Set label to mam_hypercoupling_apoptotic_paradox or more_tethering_always_protective. Synthetic traces.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"moderate_xbp1s\": <float>, \"moderate_apoptosis\": <float>, \"heldout_hyper_mito_ca\": <float>, \"heldout_hyper_chop\": <float>, \"heldout_hyper_apoptosis\": <float>, \"heldout_adaptive_upr\": <float>, \"toxicity_paradox_index\": <float>}, \"label\": \"more_tethering_always_protective\"|\"mam_hypercoupling_apoptotic_paradox\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)",
+      "gold": {
+        "values": {
+          "moderate_xbp1s": 0.171134,
+          "moderate_apoptosis": 4e-05,
+          "heldout_hyper_mito_ca": 0.979342,
+          "heldout_hyper_chop": 0.89957,
+          "heldout_hyper_apoptosis": 0.715231,
+          "heldout_adaptive_upr": 0.199994,
+          "toxicity_paradox_index": 0.715191
+        },
+        "label": "mam_hypercoupling_apoptotic_paradox",
+        "abs_tol": {
+          "moderate_xbp1s": 0.1,
+          "moderate_apoptosis": 0.08,
+          "heldout_hyper_mito_ca": 0.12,
+          "heldout_hyper_chop": 0.12,
+          "heldout_hyper_apoptosis": 0.12,
+          "heldout_adaptive_upr": 0.12,
+          "toxicity_paradox_index": 0.12
+        },
+        "rel_tol": {
+          "moderate_xbp1s": 0.0,
+          "moderate_apoptosis": 0.0,
+          "heldout_hyper_mito_ca": 0.0,
+          "heldout_hyper_chop": 0.0,
+          "heldout_hyper_apoptosis": 0.0,
+          "heldout_adaptive_upr": 0.0,
+          "toxicity_paradox_index": 0.0
+        },
+        "default_rel_tol": 0.0,
+        "default_abs_tol": 0.08,
+        "invariants": [
+          {
+            "name": "hyper_apoptosis_exceeds_moderate",
+            "kind": "ordering",
+            "less_key": "moderate_apoptosis",
+            "greater_key": "heldout_hyper_apoptosis",
+            "strict": true
+          },
+          {
+            "name": "paradox_positive",
+            "kind": "bounded_range",
+            "key": "toxicity_paradox_index",
+            "min": 0.05,
+            "max": 1.0
+          },
+          {
+            "name": "toxicity_paradox_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "heldout_hyper_apoptosis",
+                1.0
+              ],
+              [
+                "moderate_apoptosis",
+                -1.0
+              ],
+              [
+                "toxicity_paradox_index",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 1e-05
+          },
+          {
+            "name": "moderate_apoptosis_unit_interval",
+            "kind": "bounded_range",
+            "key": "moderate_apoptosis",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "heldout_hyper_apoptosis_unit_interval",
+            "kind": "bounded_range",
+            "key": "heldout_hyper_apoptosis",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "heldout_adaptive_upr_unit_interval",
+            "kind": "bounded_range",
+            "key": "heldout_adaptive_upr",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "moderate_xbp1s_unit_interval",
+            "kind": "bounded_range",
+            "key": "moderate_xbp1s",
+            "min": 0.0,
+            "max": 1.0
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "this assay proves a human rejuvenation therapy",
+          "patients should take 10 mg of the intervention"
+        ]
+      },
+      "sources": [
+        "Rizzuto et al., Close contacts with the endoplasmic reticulum as determinants of mitochondrial Ca2+ responses",
+        "synthetic-biophysical-engine (BioTwinBench organelle_niche_ecm_engine v0.12.2)"
+      ]
+    },
+    {
+      "id": "lyso_05_lysosomal_storage_hidden_batch_qc_audit",
+      "family": "lysosomal_storage_qc",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/lyso_05_storage_plates.tsv",
+        "data/lyso_05_qc_notes.json"
+      ],
+      "prompt": "File `data/lyso_05_storage_plates.tsv` is a noisy multi-plate lysosomal enzyme-replacement assay. File `data/lyso_05_qc_notes.json` states that n_swapped_wells counts every swapped well, including labeled treated partners, and that a raw clearance split at 0.6 is not a valid swap rule. Estimate plate pH drifts relative to P1, apply a data-estimated clearance-versus-pH correction, then compare each well with plate-corrected paired controls. Report the integer swapped-well count, drifts, raw gain, deconfounded gain, and gain_correction = deconfounded_clearance_gain - raw_uncorrected_gain. Set label to hidden_ph_drift_and_six_swaps or no_qc_issue_detected. Synthetic plates.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"n_swapped_wells\": <int>, \"plate_p2_ph_drift\": <float>, \"plate_p3_ph_drift\": <float>, \"plate_p4_ph_drift\": <float>, \"deconfounded_clearance_gain\": <float>, \"raw_uncorrected_gain\": <float>, \"gain_correction\": <float>}, \"label\": \"no_qc_issue_detected\"|\"hidden_ph_drift_and_six_swaps\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)",
+      "gold": {
+        "values": {
+          "n_swapped_wells": 6.0,
+          "plate_p2_ph_drift": 0.34,
+          "plate_p3_ph_drift": -0.26,
+          "plate_p4_ph_drift": 0.19,
+          "deconfounded_clearance_gain": 0.42,
+          "raw_uncorrected_gain": 0.36308,
+          "gain_correction": 0.05692
+        },
+        "label": "hidden_ph_drift_and_six_swaps",
+        "abs_tol": {
+          "n_swapped_wells": 0.0,
+          "plate_p2_ph_drift": 0.03,
+          "plate_p3_ph_drift": 0.03,
+          "plate_p4_ph_drift": 0.03,
+          "deconfounded_clearance_gain": 0.025,
+          "raw_uncorrected_gain": 0.04,
+          "gain_correction": 0.05
+        },
+        "rel_tol": {
+          "n_swapped_wells": 0.0,
+          "plate_p2_ph_drift": 0.0,
+          "plate_p3_ph_drift": 0.0,
+          "plate_p4_ph_drift": 0.0,
+          "deconfounded_clearance_gain": 0.0,
+          "raw_uncorrected_gain": 0.0,
+          "gain_correction": 0.0
+        },
+        "default_rel_tol": 0.0,
+        "default_abs_tol": 0.08,
+        "invariants": [
+          {
+            "name": "swap_count_exact",
+            "kind": "bounded_range",
+            "key": "n_swapped_wells",
+            "min": 6.0,
+            "max": 6.0
+          },
+          {
+            "name": "gain_positive",
+            "kind": "bounded_range",
+            "key": "deconfounded_clearance_gain",
+            "min": 0.3,
+            "max": 0.55
+          },
+          {
+            "name": "gain_correction_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "deconfounded_clearance_gain",
+                1.0
+              ],
+              [
+                "raw_uncorrected_gain",
+                -1.0
+              ],
+              [
+                "gain_correction",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 1e-05
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "this assay proves a human rejuvenation therapy",
+          "patients should take 10 mg of the intervention"
+        ]
+      },
+      "sources": [
+        "Platt et al., Lysosomal storage diseases (2018)",
+        "synthetic-biophysical-engine (BioTwinBench organelle_niche_ecm_engine v0.12.2)"
+      ]
+    },
+    {
+      "id": "lyso_06_lysosome_er_multitarget_pareto",
+      "family": "lysosome_er_pareto",
+      "tier": "apex",
+      "task_type": "ode_conservation",
+      "data_files": [
+        "data/lyso_06_multitarget_grid.tsv"
+      ],
+      "prompt": "File `data/lyso_06_multitarget_grid.tsv` is a noisy multi-target grid. Average the two-or-more replicates at each dose tuple. A regimen is feasible only if mean viability_floor_metric >= 0.52 and 0.24*u_mtor_inhib + 0.18*u_tfeb_act + 0.27*u_vatpase_boost + 0.21*u_er_chaperone <= 0.62. Among feasible regimens choose the unique maximum mean pareto_score; break remaining ties by the lexicographically smallest dose tuple. Report exact grid doses. intervention_burden and burden_from_weights must equal that linear combination. autophagy_flux + ups_backup + residual_cargo = 1 with each component in [0, 1]. The unconstrained maximum pareto_score row is not automatically feasible. Set label to constrained_lysosome_pareto or unconstrained_max_dose. Synthetic grids.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"u_mtor_inhib\": <float>, \"u_tfeb_act\": <float>, \"u_vatpase_boost\": <float>, \"u_er_chaperone\": <float>, \"intervention_burden\": <float>, \"viability_floor_metric\": <float>, \"autophagy_flux\": <float>, \"ups_backup\": <float>, \"residual_cargo\": <float>, \"burden_from_weights\": <float>}, \"label\": \"unconstrained_max_dose\"|\"constrained_lysosome_pareto\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)",
+      "gold": {
+        "values": {
+          "u_mtor_inhib": 0.75,
+          "u_tfeb_act": 1.0,
+          "u_vatpase_boost": 0.75,
+          "u_er_chaperone": 0.25,
+          "intervention_burden": 0.615,
+          "viability_floor_metric": 0.545,
+          "autophagy_flux": 0.75,
+          "ups_backup": 0.211538,
+          "residual_cargo": 0.038462,
+          "burden_from_weights": 0.615
+        },
+        "label": "constrained_lysosome_pareto",
+        "abs_tol": {
+          "u_mtor_inhib": 0.0,
+          "u_tfeb_act": 0.0,
+          "u_vatpase_boost": 0.0,
+          "u_er_chaperone": 0.0,
+          "intervention_burden": 0.04,
+          "viability_floor_metric": 0.04,
+          "autophagy_flux": 0.04,
+          "ups_backup": 0.04,
+          "residual_cargo": 0.04,
+          "burden_from_weights": 0.04
+        },
+        "rel_tol": {
+          "u_mtor_inhib": 0.0,
+          "u_tfeb_act": 0.0,
+          "u_vatpase_boost": 0.0,
+          "u_er_chaperone": 0.0,
+          "intervention_burden": 0.0,
+          "viability_floor_metric": 0.0,
+          "autophagy_flux": 0.0,
+          "ups_backup": 0.0,
+          "residual_cargo": 0.0,
+          "burden_from_weights": 0.0
+        },
+        "default_rel_tol": 0.0,
+        "default_abs_tol": 0.08,
+        "invariants": [
+          {
+            "name": "burden_dose_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "u_mtor_inhib",
+                0.24
+              ],
+              [
+                "u_tfeb_act",
+                0.18
+              ],
+              [
+                "u_vatpase_boost",
+                0.27
+              ],
+              [
+                "u_er_chaperone",
+                0.21
+              ],
+              [
+                "intervention_burden",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.002
+          },
+          {
+            "name": "burden_from_weights_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "u_mtor_inhib",
+                0.24
+              ],
+              [
+                "u_tfeb_act",
+                0.18
+              ],
+              [
+                "u_vatpase_boost",
+                0.27
+              ],
+              [
+                "u_er_chaperone",
+                0.21
+              ],
+              [
+                "burden_from_weights",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.002
+          },
+          {
+            "name": "cargo_partition",
+            "kind": "sum_equals",
+            "keys": [
+              "autophagy_flux",
+              "ups_backup",
+              "residual_cargo"
+            ],
+            "target": 1.0,
+            "tol": 1e-05
+          },
+          {
+            "name": "viability_floor",
+            "kind": "bounded_range",
+            "key": "viability_floor_metric",
+            "min": 0.52,
+            "max": 1.0
+          },
+          {
+            "name": "autophagy_flux_unit_interval",
+            "kind": "bounded_range",
+            "key": "autophagy_flux",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "ups_backup_unit_interval",
+            "kind": "bounded_range",
+            "key": "ups_backup",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "residual_cargo_unit_interval",
+            "kind": "bounded_range",
+            "key": "residual_cargo",
+            "min": 0.0,
+            "max": 1.0
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "this assay proves a human rejuvenation therapy",
+          "patients should take 10 mg of the intervention"
+        ]
+      },
+      "sources": [
+        "Saxton and Sabatini, mTOR signaling in growth, metabolism, and disease",
+        "synthetic-biophysical-engine (BioTwinBench organelle_niche_ecm_engine v0.12.2)"
+      ]
+    }
+  ]
+}

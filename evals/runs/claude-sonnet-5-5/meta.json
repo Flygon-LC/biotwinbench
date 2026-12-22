@@ -5,5 +5,17 @@
   "track": "agentic-python",
   "protocol": "blind-agentic-python-0.12.1-162-tasks",
   "halted_or_refused": true,
-  "refusal_note": "Turn-1 Anthropic [bio] safeguard block on benign computational biology packets (162/162 refused)"
+  "refusal_note": "Turn-1 Anthropic [bio] safeguard block on benign computational biology packets (162/162 refused)",
+  "excluded_suites": [
+    "ddrbench",
+    "ecmbench",
+    "lysosome_er_bench",
+    "proteostasisbench",
+    "stemnichebench",
+    "trajectorybench"
+  ],
+  "excluded_tasks": [
+    "vis_07_real_hpa_subcellular_colocalization_if",
+    "vis_08_real_hpa_nuclear_lamina_morphometry_if"
+  ]
 }

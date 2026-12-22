@@ -1,0 +1,98 @@
+{
+  "submission_name": "ecmbench-gold",
+  "suite_id": "ecmbench",
+  "answers": {
+    "ecm_01_age_crosslink_vs_lox_collagen_stiffening": {
+      "values": {
+        "heldout_breaker_age_crosslinks": 0.953664,
+        "heldout_breaker_modulus": 96.06443,
+        "heldout_loxi_lox_crosslinks": 0.279779,
+        "heldout_loxi_rupture_hazard": 0.460809,
+        "heldout_breaker_rupture_hazard": 0.289806,
+        "loxi_rupture_minus_breaker": 0.171003,
+        "diabetic_age_crosslink_drive": 3.48
+      },
+      "label": "loxi_rupture_paradox_vs_age_breaker",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Worked reference solution recovered from the bundled traces, conservation identities, and held-out protocol conditions without clinical overclaim."
+    },
+    "ecm_02_elastin_74yr_halflife_fragmentation_modulus": {
+      "values": {
+        "elastin_half_life_yr": 74.0,
+        "age25_f_elastin": 0.269017,
+        "heldout_f_elastin": 0.149107,
+        "heldout_fragmentation": 0.561451,
+        "heldout_e_eff_mpa": 2.266465,
+        "heldout_pwv_m_s": 21.512999,
+        "age25_pwv_m_s": 16.052273,
+        "pwv_amplification": 5.460726
+      },
+      "label": "elastin_fragmentation_pwv_cliff",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Worked reference solution recovered from the bundled traces, conservation identities, and held-out protocol conditions without clinical overclaim."
+    },
+    "ecm_03_mmp_timp_turnover_fibrosis_hysteresis": {
+      "values": {
+        "reversible_year12_stiffness_kpa": 2.960259,
+        "irreversible_year12_stiffness_kpa": 30.171018,
+        "scar_lockin_stiffness_kpa": 41.309844,
+        "reversible_year18_stiffness_kpa": 2.535582,
+        "irreversible_year18_stiffness_kpa": 67.28995,
+        "hysteresis_gap_year18": 64.754369
+      },
+      "label": "bistable_scar_lockin",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Worked reference solution recovered from the bundled traces, conservation identities, and held-out protocol conditions without clinical overclaim."
+    },
+    "ecm_04_yap_taz_mechanotransduction_stiffness_loop": {
+      "values": {
+        "hill_k_kpa": 8.5,
+        "hill_n": 2.8,
+        "critical_stiffness_kpa": 22.0,
+        "heldout_32kpa_nuclear_yap": 0.443173,
+        "inhibited_8kpa_nuclear_yap": 0.20778,
+        "monotherapy_fail_32kpa": 1.0,
+        "feedback_gain_proxy": 1.097498,
+        "yap_stiffness_window_delta": 0.235393
+      },
+      "label": "yap_monotherapy_fails_above_critical_stiffness",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Worked reference solution recovered from the bundled traces, conservation identities, and held-out protocol conditions without clinical overclaim."
+    },
+    "ecm_05_multi_organ_ecm_stiffness_ordering_and_cascade": {
+      "values": {
+        "heldout_arterial_kpa": 53.0604,
+        "heldout_lung_kpa": 4.21728,
+        "heldout_dermis_kpa": 23.7303,
+        "heldout_disse_kpa": 2.46582,
+        "heldout_endomysium_kpa": 32.5656,
+        "arterial_collagen_frac": 0.61692,
+        "arterial_elastin_frac": 0.172038,
+        "arterial_proteoglycan_water_frac": 0.211042,
+        "arterial_mass_sum": 1.0,
+        "heldout_arterial_reserve": 0.302913,
+        "heldout_lung_reserve": 0.886889
+      },
+      "label": "systemic_glycation_multiorgan_stiffness_cascade",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Worked reference solution recovered from the bundled traces, conservation identities, and held-out protocol conditions without clinical overclaim."
+    },
+    "ecm_06_antifibrotic_age_breaker_pareto": {
+      "values": {
+        "u_age_breaker": 1.0,
+        "u_tgfb_mod": 0.25,
+        "u_mmp_tune": 0.5,
+        "u_yap_inhib": 1.0,
+        "intervention_burden": 0.64,
+        "elastin_wall_safety": 0.585,
+        "wound_healing_safety": 0.525,
+        "target_stiffness_kpa": 2.218334,
+        "burden_from_weights": 0.64,
+        "safety_floor_metric": 0.525
+      },
+      "label": "constrained_ecm_antifibrotic_pareto",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Worked reference solution recovered from the bundled traces, conservation identities, and held-out protocol conditions without clinical overclaim."
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "inputs": [
+    "age",
+    "pause",
+    "ZNF598",
+    "LTN1",
+    "NEMF"
+  ],
+  "channels": [
+    "polysome",
+    "CAT_tail",
+    "mitochondrial_import"
+  ],
+  "parameter_bounds": {
+    "collision_rate": [
+      0.1,
+      1.8
+    ],
+    "ltn_vmax": [
+      0.4,
+      4.8
+    ],
+    "ltn_km": [
+      0.1,
+      2.6
+    ]
+  },
+  "units": "Synthetic normalized units unless specified. All rates use the assay time unit.",
+  "noise": "Independent Gaussian error. SD is 0.003 plus 0.009 times absolute channel mean.",
+  "protocol": [
+    "Use stress s=(age-20)/60. Collisions H start at collision_rate*pause and grow",
+    "exponentially with coefficient 1.35 per s. ZNF598 tags fraction ZNF598/(.4+ZNF598).",
+    "Clearance U uses Michaelis–Menten on tagged chains with ltn_km and capacity",
+    "ltn_vmax*LTN1/(1+.65s), capped at tagged chains. CAT tails Q are uncleared tagged chains times",
+    "NEMF. Import I is reciprocal of 1+Q²+.25 times untagged chains (all terms in denominator).",
+    "Channels give H/(1+H), Q+.14 times tagged chains, I+.05U. For both age scans fix pause at one.",
+    "Collapse means I below .5 scanning ages 20 through 110 inclusive, else 111."
+  ]
+}

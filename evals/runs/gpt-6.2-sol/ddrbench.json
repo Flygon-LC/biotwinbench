@@ -1,0 +1,151 @@
+{
+  "submission_name": "gpt-6.2-sol-0.12.2",
+  "suite_id": "ddrbench",
+  "answers": {
+    "ddr_01_real_mavedb_repair_factor_dms": {
+      "scores": {
+        "DDR_V35": 0.36,
+        "DDR_V41": 0.28,
+        "DDR_V32": 0.11,
+        "DDR_V12": 0.63,
+        "DDR_V02": 0.2,
+        "DDR_V11": 0.78,
+        "DDR_V28": 0.2,
+        "DDR_V44": 0.41,
+        "DDR_V37": 0.34,
+        "DDR_V31": 0.26,
+        "DDR_V49": 0.39,
+        "DDR_V25": 0.27,
+        "DDR_V50": 0.7,
+        "DDR_V36": 0.41,
+        "DDR_V09": 0.84,
+        "DDR_V06": 0.12,
+        "DDR_V55": 0.89,
+        "DDR_V03": 0.73,
+        "DDR_V33": 0.3,
+        "DDR_V21": 0.62,
+        "DDR_V52": 0.66,
+        "DDR_V26": 0.22,
+        "DDR_V24": 0.15,
+        "DDR_V46": 0.43,
+        "DDR_V59": 0.59,
+        "DDR_V43": 0.71,
+        "DDR_V08": 0.17,
+        "DDR_V47": 0.28,
+        "DDR_V48": 0.74,
+        "DDR_V17": 0.69,
+        "DDR_V04": 0.31,
+        "DDR_V42": 0.61,
+        "DDR_V27": 0.37,
+        "DDR_V39": 0.2,
+        "DDR_V38": 0.64,
+        "DDR_V57": 0.59,
+        "DDR_V19": 0.8,
+        "DDR_V51": 0.59,
+        "DDR_V30": 0.2,
+        "DDR_V53": 0.66,
+        "DDR_V16": 0.88,
+        "DDR_V40": 0.72,
+        "DDR_V14": 0.42,
+        "DDR_V45": 0.41,
+        "DDR_V10": 0.58,
+        "DDR_V54": 0.56,
+        "DDR_V58": 0.72,
+        "DDR_V20": 0.85,
+        "DDR_V23": 0.38,
+        "DDR_V29": 0.62,
+        "DDR_V18": 0.82,
+        "DDR_V34": 0.32,
+        "DDR_V13": 0.8,
+        "DDR_V07": 0.42,
+        "DDR_V15": 0.83,
+        "DDR_V22": 0.56,
+        "DDR_V05": 0.38,
+        "DDR_V01": 0.16,
+        "DDR_V60": 0.44,
+        "DDR_V56": 0.68
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "I compared sites within each region and exact substitution using local hydrophobic packing, polar contacts, tight turns, and the position of each site within the repeat or linker. These probabilities are sequence-based estimates for loss in the cellular enrichment assay. The bundle provides no observed labels for calibration."
+    },
+    "ddr_02_dsb_pathway_choice_hr_nhej_mmej": {
+      "values": {
+        "resection_rate": 1.7251330126471243,
+        "joining_rate": 0.561108900737721,
+        "strand_rate": 2.3209390011786444,
+        "c_nhej": 0.13332648283576576,
+        "hr": 0.5712954318725166,
+        "alt_mmej": 0.20676465970420244,
+        "ssa": 0.08861342558751532,
+        "hr_rescue_fold": 5.971173145733556
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "I fitted the four time-course readouts by Gaussian likelihood with the specified channel-dependent noise, then partitioned the eventual break capture probabilities. Restoring model HR by removing end protection could lessen PARP inhibitor sensitivity in this synthetic system. The repair model alone cannot quantify the drug response."
+    },
+    "ddr_03_atm_atr_chk_parpi_synthetic_lethality": {
+      "values": {
+        "fork_scale": 1.238385801811694,
+        "checkpoint_mid": 0.8398847570986149,
+        "catastrophe_cliff": 1.1404614664187618,
+        "wt_survival": 0.5806294363060683,
+        "brca2_survival": 0.04716552795464165,
+        "therapeutic_index": 12.310461930256576,
+        "bliss_excess": 0.7096377061199192,
+        "irreversible_dose": 0.24
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "I fitted the trapping, checkpoint and catastrophe parameters jointly from the single-agent channels, forecast survival from the fitted state variables, and normalized Bliss by untreated survival. The irreversible dose is the first grid crossing in the deficient line at fixed ATRi and zero WEE1i. These outputs describe a synthetic response model."
+    },
+    "ddr_04_wrn_blm_progeria_g4_replication_stress": {
+      "values": {
+        "unwinding": 2.6264485615529534,
+        "dissolution": 3.414377852677315,
+        "lag_rate": 0.36226095828196203,
+        "fiber_speed": 0.3181818181818182,
+        "sce": 0.7119592494672842,
+        "telomere_loss": 0.918136799060452,
+        "aging_fold": 6.289888972787752,
+        "bottleneck": 3.0,
+        "best_gain": 0.9181367990604514
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "I fitted all four readouts with the specified Gaussian noise model, compared aging with unstabilized wild type at the same load, and tested the three rescues separately. Halving the lagging-loss term yielded the greatest modeled reduction. The index and intervention magnitudes are synthetic."
+    },
+    "ddr_05_chromothripsis_micronucleus_cgas_sting": {
+      "values": {
+        "rupture_rate": 0.5290009838809461,
+        "trex_clearance": 0.7069252047567597,
+        "pareto_shape": 1.7851232155922008,
+        "ruptured": 0.9914430277022355,
+        "chromothripsis": 0.5932486023259227,
+        "inflammation": 0.8983400494848932,
+        "clonal_survival": 0.15412709073156758,
+        "inflammation_gain": 0.8160706509362348,
+        "survival_cost": 0.3411642564113435
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "I used numerical quadrature over the conditional Pareto distribution to fit the mixed biopsy channels, then computed population expectations for knockout and intact TREX1. The forecast extrapolates beyond the fitted CIN range and averages over finite-biopsy sampling."
+    },
+    "ddr_06_ddr_cross_axis_pareto_checkpoint_vs_cancer": {
+      "values": {
+        "kill_scale": 1.7203837118932985,
+        "injury_scale": 0.4701935899785892,
+        "repair_scale": 1.304405070023102,
+        "u_parpi": 0.6,
+        "u_atri": 0.0,
+        "u_senolytic_ddr": 0.8,
+        "u_nad_boost": 0.6,
+        "burden": 1.6300000000000003,
+        "marrow_survival": 0.7268151496914959,
+        "residual_unrepaired": 0.11610080557638225,
+        "c_nhej": 0.37021955787376665,
+        "hr": 0.4442634694485199,
+        "alt_mmej": 0.06941616710133124,
+        "clearance": 0.7705867294797591,
+        "utility": 0.9400868603920486
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "I fitted the tumor, marrow and scar readouts jointly and enumerated the specified four-dimensional grid under the three constraints. Utility and break fractions come directly from the fitted hazards at the selected controls. This optimum applies to the synthetic model and supplied grid."
+    }
+  }
+}

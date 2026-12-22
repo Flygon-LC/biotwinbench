@@ -5,5 +5,17 @@
   "track": "closed-book",
   "protocol": "blind-closed-book-pure-vlm-no-code-30-task-subset",
   "halted_or_refused": false,
-  "refusal_note": "Strict no-code: 21/24 conceptual (87.5%) + 5/6 Pure-VLM VisionBioBench PNGs (83.3% Apex, eyeball-only); code-heavy suites unattempted"
+  "refusal_note": "Strict no-code: 21/24 conceptual (87.5%) + 5/6 Pure-VLM VisionBioBench PNGs (83.3% Apex, eyeball-only); code-heavy suites unattempted",
+  "excluded_suites": [
+    "ddrbench",
+    "ecmbench",
+    "lysosome_er_bench",
+    "proteostasisbench",
+    "stemnichebench",
+    "trajectorybench"
+  ],
+  "excluded_tasks": [
+    "vis_07_real_hpa_subcellular_colocalization_if",
+    "vis_08_real_hpa_nuclear_lamina_morphometry_if"
+  ]
 }

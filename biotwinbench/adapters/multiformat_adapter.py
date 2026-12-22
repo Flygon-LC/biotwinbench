@@ -21,6 +21,7 @@ from __future__ import annotations
 import csv
 import json
 import math
+import shutil
 from pathlib import Path
 from typing import Any
 from xml.sax.saxutils import escape as xml_escape
@@ -43,12 +44,17 @@ def export_huggingface_dataset(output_dir: Path, suite_ids: list[str] | None = N
 
     for sid in selected:
         suite, suite_dir = load_suite(sid, root=root)
+        if sid == "vision_bio":
+            shutil.copyfile(suite_dir / "data/PROVENANCE_HPA.json", output_dir / "PROVENANCE_HPA.json")
         for task in suite["tasks"]:
             tier = str(task.get("tier", "control"))
             tier_counts[tier] = tier_counts.get(tier, 0) + 1
             attachments: list[dict[str, Any]] = []
             for rel in task.get("data_files", []):
                 fp = suite_dir / rel
+                target = output_dir / "benchmarks" / sid / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(fp, target)
                 is_binary = fp.suffix.lower() in {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".webp"}
                 attachments.append(
                     {
@@ -81,7 +87,7 @@ def export_huggingface_dataset(output_dir: Path, suite_ids: list[str] | None = N
 
     info = {
         "dataset_name": "biotwinbench",
-        "license": "apache-2.0",
+        "license": "other",
         "suite_count": len(selected),
         "total_tasks": len(blind_rows),
         "tier_counts": tier_counts,
@@ -90,7 +96,7 @@ def export_huggingface_dataset(output_dir: Path, suite_ids: list[str] | None = N
     (output_dir / "dataset_info.json").write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
 
     readme = f"""---
-license: apache-2.0
+license: other
 task_categories:
   - question-answering
   - tabular-classification
@@ -117,6 +123,9 @@ configs:
 - **Tier Breakdown:** {json.dumps(tier_counts)}
 - **Canonical Reference Grader:** `pip install git+https://github.com/Flygon-LC/biotwinbench.git`
 - **Live Leaderboard:** https://labs.flygonlc.com/aging/bench#biotwinbench
+
+Code is Apache-2.0. Data retain upstream terms. Human Protein Atlas images in vis_07 and vis_08
+are adapted under CC BY-SA 3.0. See PROVENANCE_HPA.json for attribution when vision is included.
 
 > Use `data/blind_test.jsonl` for blind model evaluation. `data/reference_with_gold.jsonl` is provided for local verification and offline scoring.
 """

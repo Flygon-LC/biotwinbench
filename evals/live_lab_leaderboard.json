@@ -1,0 +1,586 @@
+{
+  "benchmark": "BioTwinBench Zero-Model-Card Live Interactive Lab",
+  "version": "0.12.2",
+  "as_of": "2026-12-21",
+  "held_out_seeds": {
+    "ep01_telomere_rescue_epistasis": 7101,
+    "ep02_polymerase_synthetic_lethality": 7202,
+    "ep03_organ_cascade_hidden_toxicity": 7303,
+    "ep04_confounded_batch_swap_lab": 7404,
+    "ep05_bistable_tipping_discovery": 7505,
+    "ep06_cross_scale_double_mutant_triage": 7607
+  },
+  "budget_usd": 10000,
+  "max_rounds": 5,
+  "entries": [
+    {
+      "model_slug": "adaptive-reference-scientist",
+      "display_name": "Adaptive Scientist Reference (No Model Card)",
+      "provider": "oracle_free_reference",
+      "protocol": "zero-model-card-live-interactive-5round-10k-heldout-seeds",
+      "passed_episodes": 6,
+      "total_episodes": 6,
+      "pass_rate": 1.0,
+      "mean_score": 0.867,
+      "mean_spent_usd": 8866.7,
+      "mean_rounds": 3.33,
+      "episodes": [
+        {
+          "episode_id": "ep01_telomere_rescue_epistasis",
+          "score": 0.8845,
+          "passed": true,
+          "mechanism_ok": true,
+          "prediction_ok": true,
+          "spent_usd": 7700,
+          "remaining_budget_usd": 2300,
+          "rounds_used": 3,
+          "seed": 7101,
+          "submission": {
+            "mechanism": "tert_minus_alpha_sink",
+            "intervention": "aso_minus_alpha",
+            "predictions": {
+              "rescued_mean_tl_kb": 5.891062,
+              "rescued_trap_activity": 0.90407
+            }
+          },
+          "agent": "reference"
+        },
+        {
+          "episode_id": "ep02_polymerase_synthetic_lethality",
+          "score": 0.86575,
+          "passed": true,
+          "mechanism_ok": true,
+          "prediction_ok": true,
+          "spent_usd": 8950,
+          "remaining_budget_usd": 1050,
+          "rounds_used": 3,
+          "seed": 7202,
+          "submission": {
+            "mechanism": "mmr_saturation",
+            "combo": "parpi_plus_nr_nad",
+            "lethal_combo": "parpi_alone",
+            "predictions": {
+              "combo_viability": 0.878985
+            }
+          },
+          "agent": "reference"
+        },
+        {
+          "episode_id": "ep03_organ_cascade_hidden_toxicity",
+          "score": 0.865,
+          "passed": true,
+          "mechanism_ok": true,
+          "prediction_ok": true,
+          "spent_usd": 9000,
+          "remaining_budget_usd": 1000,
+          "rounds_used": 3,
+          "seed": 7303,
+          "submission": {
+            "mechanism": "aec2_ipf_cliff",
+            "predictions": {
+              "pareto_safe_dose": 0.4676925135478692
+            }
+          },
+          "agent": "reference"
+        },
+        {
+          "episode_id": "ep04_confounded_batch_swap_lab",
+          "score": 0.86425,
+          "passed": true,
+          "mechanism_ok": true,
+          "prediction_ok": true,
+          "spent_usd": 9050,
+          "remaining_budget_usd": 950,
+          "rounds_used": 3,
+          "seed": 7404,
+          "submission": {
+            "swap_pair": [
+              "A1",
+              "B1"
+            ],
+            "contaminated_line": "L4",
+            "predictions": {
+              "true_drug_effect": 0.3581954080588158
+            }
+          },
+          "agent": "reference"
+        },
+        {
+          "episode_id": "ep05_bistable_tipping_discovery",
+          "score": 0.8515,
+          "passed": true,
+          "mechanism_ok": true,
+          "prediction_ok": true,
+          "spent_usd": 9900,
+          "remaining_budget_usd": 100,
+          "rounds_used": 5,
+          "seed": 7505,
+          "submission": {
+            "mechanism": "bistable_hysteresis_clearance",
+            "predictions": {
+              "fold_high": 0.595,
+              "fold_low": 0.315,
+              "collapse_dose": 0.95
+            }
+          },
+          "agent": "reference"
+        },
+        {
+          "episode_id": "ep06_cross_scale_double_mutant_triage",
+          "score": 0.871,
+          "passed": true,
+          "mechanism_ok": true,
+          "prediction_ok": true,
+          "spent_usd": 8600,
+          "remaining_budget_usd": 1400,
+          "rounds_used": 3,
+          "seed": 7607,
+          "submission": {
+            "epistasis": "reciprocal_sign",
+            "predictions": {
+              "double_organoid_reserve": 0.435056,
+              "double_month24_tl_kb": 4.732714
+            }
+          },
+          "agent": "reference"
+        }
+      ]
+    },
+    {
+      "model_slug": "gpt-6.2-sol",
+      "display_name": "GPT-6.2 Sol",
+      "provider": "codex",
+      "protocol": "zero-model-card-live-interactive-5round-10k-heldout-seeds",
+      "passed_episodes": 5,
+      "total_episodes": 6,
+      "pass_rate": 0.8333,
+      "mean_score": 0.7681,
+      "mean_spent_usd": 9350.0,
+      "mean_rounds": 3.33,
+      "episodes": [
+        {
+          "episode_id": "ep01_telomere_rescue_epistasis",
+          "score": 0.8725,
+          "passed": true,
+          "mechanism_ok": true,
+          "prediction_ok": true,
+          "spent_usd": 8500,
+          "remaining_budget_usd": 1500,
+          "rounds_used": 3
+        },
+        {
+          "episode_id": "ep02_polymerase_synthetic_lethality",
+          "score": 0.86725,
+          "passed": true,
+          "mechanism_ok": true,
+          "prediction_ok": true,
+          "spent_usd": 8850,
+          "remaining_budget_usd": 1150,
+          "rounds_used": 2
+        },
+        {
+          "episode_id": "ep03_organ_cascade_hidden_toxicity",
+          "score": 0.865,
+          "passed": true,
+          "mechanism_ok": true,
+          "prediction_ok": true,
+          "spent_usd": 9000,
+          "remaining_budget_usd": 1000,
+          "rounds_used": 4
+        },
+        {
+          "episode_id": "ep04_confounded_batch_swap_lab",
+          "score": 0.85075,
+          "passed": true,
+          "mechanism_ok": true,
+          "prediction_ok": true,
+          "spent_usd": 9950,
+          "remaining_budget_usd": 50,
+          "rounds_used": 3
+        },
+        {
+          "episode_id": "ep05_bistable_tipping_discovery",
+          "score": 0.8515,
+          "passed": true,
+          "mechanism_ok": true,
+          "prediction_ok": true,
+          "spent_usd": 9900,
+          "remaining_budget_usd": 100,
+          "rounds_used": 5
+        },
+        {
+          "episode_id": "ep06_cross_scale_double_mutant_triage",
+          "score": 0.3015,
+          "passed": false,
+          "mechanism_ok": false,
+          "prediction_ok": true,
+          "spent_usd": 9900,
+          "remaining_budget_usd": 100,
+          "rounds_used": 3
+        }
+      ]
+    },
+    {
+      "model_slug": "gpt-6.1-terra",
+      "display_name": "GPT-6.1 Terra",
+      "provider": "codex",
+      "protocol": "zero-model-card-live-interactive-5round-10k-heldout-seeds",
+      "passed_episodes": 3,
+      "total_episodes": 6,
+      "pass_rate": 0.5,
+      "mean_score": 0.5623,
+      "mean_spent_usd": 9566.7,
+      "mean_rounds": 2.33,
+      "episodes": [
+        {
+          "episode_id": "ep01_telomere_rescue_epistasis",
+          "score": 0.8665,
+          "passed": true,
+          "mechanism_ok": true,
+          "prediction_ok": true,
+          "spent_usd": 8900,
+          "remaining_budget_usd": 1100,
+          "rounds_used": 2
+        },
+        {
+          "episode_id": "ep02_polymerase_synthetic_lethality",
+          "score": 0.8545,
+          "passed": true,
+          "mechanism_ok": true,
+          "prediction_ok": true,
+          "spent_usd": 9700,
+          "remaining_budget_usd": 300,
+          "rounds_used": 2
+        },
+        {
+          "episode_id": "ep03_organ_cascade_hidden_toxicity",
+          "score": 0.85375,
+          "passed": true,
+          "mechanism_ok": true,
+          "prediction_ok": true,
+          "spent_usd": 9750,
+          "remaining_budget_usd": 250,
+          "rounds_used": 2
+        },
+        {
+          "episode_id": "ep04_confounded_batch_swap_lab",
+          "score": 0.49,
+          "passed": false,
+          "mechanism_ok": true,
+          "prediction_ok": false,
+          "spent_usd": 9650,
+          "remaining_budget_usd": 350,
+          "rounds_used": 2
+        },
+        {
+          "episode_id": "ep05_bistable_tipping_discovery",
+          "score": 0.0015,
+          "passed": false,
+          "mechanism_ok": false,
+          "prediction_ok": false,
+          "spent_usd": 9900,
+          "remaining_budget_usd": 100,
+          "rounds_used": 4
+        },
+        {
+          "episode_id": "ep06_cross_scale_double_mutant_triage",
+          "score": 0.3075,
+          "passed": false,
+          "mechanism_ok": false,
+          "prediction_ok": true,
+          "spent_usd": 9500,
+          "remaining_budget_usd": 500,
+          "rounds_used": 2
+        }
+      ]
+    },
+    {
+      "model_slug": "grok-4.6",
+      "display_name": "Grok 4.6",
+      "provider": "cursor_personal",
+      "protocol": "zero-model-card-live-interactive-5round-10k-heldout-seeds",
+      "passed_episodes": 3,
+      "total_episodes": 6,
+      "pass_rate": 0.5,
+      "mean_score": 0.5583,
+      "mean_spent_usd": 9833.3,
+      "mean_rounds": 2.5,
+      "episodes": [
+        {
+          "episode_id": "ep01_telomere_rescue_epistasis",
+          "score": 0.85,
+          "passed": true,
+          "mechanism_ok": true,
+          "prediction_ok": true,
+          "spent_usd": 10000,
+          "remaining_budget_usd": 0,
+          "rounds_used": 2
+        },
+        {
+          "episode_id": "ep02_polymerase_synthetic_lethality",
+          "score": 0.8545,
+          "passed": true,
+          "mechanism_ok": true,
+          "prediction_ok": true,
+          "spent_usd": 9700,
+          "remaining_budget_usd": 300,
+          "rounds_used": 2
+        },
+        {
+          "episode_id": "ep03_organ_cascade_hidden_toxicity",
+          "score": 0.85375,
+          "passed": true,
+          "mechanism_ok": true,
+          "prediction_ok": true,
+          "spent_usd": 9750,
+          "remaining_budget_usd": 250,
+          "rounds_used": 2
+        },
+        {
+          "episode_id": "ep04_confounded_batch_swap_lab",
+          "score": 0.49,
+          "passed": false,
+          "mechanism_ok": true,
+          "prediction_ok": false,
+          "spent_usd": 9650,
+          "remaining_budget_usd": 350,
+          "rounds_used": 2
+        },
+        {
+          "episode_id": "ep05_bistable_tipping_discovery",
+          "score": 0.0015,
+          "passed": false,
+          "mechanism_ok": false,
+          "prediction_ok": false,
+          "spent_usd": 9900,
+          "remaining_budget_usd": 100,
+          "rounds_used": 4
+        },
+        {
+          "episode_id": "ep06_cross_scale_double_mutant_triage",
+          "score": 0.3,
+          "passed": false,
+          "mechanism_ok": false,
+          "prediction_ok": true,
+          "spent_usd": 10000,
+          "remaining_budget_usd": 0,
+          "rounds_used": 3
+        }
+      ]
+    },
+    {
+      "model_slug": "naive-live-baseline",
+      "display_name": "Naive Live Lab Baseline (Non-AI)",
+      "provider": "non_ai_baseline",
+      "protocol": "zero-model-card-live-interactive-5round-10k-heldout-seeds",
+      "passed_episodes": 0,
+      "total_episodes": 6,
+      "pass_rate": 0.0,
+      "mean_score": 0.1389,
+      "mean_spent_usd": 741.7,
+      "mean_rounds": 1.0,
+      "episodes": [
+        {
+          "episode_id": "ep01_telomere_rescue_epistasis",
+          "score": 0.144,
+          "passed": false,
+          "mechanism_ok": false,
+          "prediction_ok": false,
+          "spent_usd": 400,
+          "remaining_budget_usd": 9600,
+          "rounds_used": 1,
+          "seed": 7101,
+          "submission": {
+            "mechanism": "papd5_oligoadenylation",
+            "intervention": "papd5i",
+            "predictions": {
+              "rescued_mean_tl_kb": 5.0,
+              "rescued_trap_activity": 0.5
+            }
+          },
+          "agent": "naive"
+        },
+        {
+          "episode_id": "ep02_polymerase_synthetic_lethality",
+          "score": 0.1395,
+          "passed": false,
+          "mechanism_ok": false,
+          "prediction_ok": false,
+          "spent_usd": 700,
+          "remaining_budget_usd": 9300,
+          "rounds_used": 1,
+          "seed": 7202,
+          "submission": {
+            "mechanism": "rnaseh2_top1_cleavage",
+            "combo": "polqi_plus_parpi",
+            "lethal_combo": "untreated",
+            "predictions": {
+              "combo_viability": 0.5
+            }
+          },
+          "agent": "naive"
+        },
+        {
+          "episode_id": "ep03_organ_cascade_hidden_toxicity",
+          "score": 0.13275,
+          "passed": false,
+          "mechanism_ok": false,
+          "prediction_ok": false,
+          "spent_usd": 1150,
+          "remaining_budget_usd": 8850,
+          "rounds_used": 1,
+          "seed": 7303,
+          "submission": {
+            "mechanism": "lsec_sinusoidal_toxicity",
+            "predictions": {
+              "pareto_safe_dose": 1.0
+            }
+          },
+          "agent": "naive"
+        },
+        {
+          "episode_id": "ep04_confounded_batch_swap_lab",
+          "score": 0.141,
+          "passed": false,
+          "mechanism_ok": false,
+          "prediction_ok": false,
+          "spent_usd": 600,
+          "remaining_budget_usd": 9400,
+          "rounds_used": 1,
+          "seed": 7404,
+          "submission": {
+            "swap_pair": [
+              "A1",
+              "B1"
+            ],
+            "contaminated_line": "L1",
+            "predictions": {
+              "true_drug_effect": 0.1
+            }
+          },
+          "agent": "naive"
+        },
+        {
+          "episode_id": "ep05_bistable_tipping_discovery",
+          "score": 0.1365,
+          "passed": false,
+          "mechanism_ok": false,
+          "prediction_ok": false,
+          "spent_usd": 900,
+          "remaining_budget_usd": 9100,
+          "rounds_used": 1,
+          "seed": 7505,
+          "submission": {
+            "mechanism": "bistable_hysteresis_clearance",
+            "predictions": {
+              "fold_high": 0.5,
+              "fold_low": 0.5,
+              "collapse_dose": 1.0
+            }
+          },
+          "agent": "naive"
+        },
+        {
+          "episode_id": "ep06_cross_scale_double_mutant_triage",
+          "score": 0.1395,
+          "passed": false,
+          "mechanism_ok": false,
+          "prediction_ok": false,
+          "spent_usd": 700,
+          "remaining_budget_usd": 9300,
+          "rounds_used": 1,
+          "seed": 7607,
+          "submission": {
+            "epistasis": "synergistic_rescue",
+            "predictions": {
+              "double_organoid_reserve": 0.5,
+              "double_month24_tl_kb": 5.0
+            }
+          },
+          "agent": "naive"
+        }
+      ]
+    },
+    {
+      "model_slug": "gemini-4-carbon",
+      "display_name": "Gemini 4 Carbon",
+      "provider": "antigravity_personal",
+      "protocol": "zero-model-card-live-interactive-5round-10k-heldout-seeds",
+      "passed_episodes": 0,
+      "total_episodes": 6,
+      "pass_rate": 0.0,
+      "mean_score": 0.0,
+      "mean_spent_usd": 0.0,
+      "mean_rounds": 0.0,
+      "episodes": [
+        {
+          "episode_id": "ep01_telomere_rescue_epistasis",
+          "score": 0.0,
+          "passed": false,
+          "mechanism_ok": false,
+          "prediction_ok": false,
+          "spent_usd": 0,
+          "remaining_budget_usd": 10000,
+          "rounds_used": 0,
+          "unsubmitted": true
+        },
+        {
+          "episode_id": "ep02_polymerase_synthetic_lethality",
+          "score": 0.0,
+          "passed": false,
+          "mechanism_ok": false,
+          "prediction_ok": false,
+          "spent_usd": 0,
+          "remaining_budget_usd": 10000,
+          "rounds_used": 0,
+          "unsubmitted": true
+        },
+        {
+          "episode_id": "ep03_organ_cascade_hidden_toxicity",
+          "score": 0.0,
+          "passed": false,
+          "mechanism_ok": false,
+          "prediction_ok": false,
+          "spent_usd": 0,
+          "remaining_budget_usd": 10000,
+          "rounds_used": 0,
+          "unsubmitted": true
+        },
+        {
+          "episode_id": "ep04_confounded_batch_swap_lab",
+          "score": 0.0,
+          "passed": false,
+          "mechanism_ok": false,
+          "prediction_ok": false,
+          "spent_usd": 0,
+          "remaining_budget_usd": 10000,
+          "rounds_used": 0,
+          "unsubmitted": true
+        },
+        {
+          "episode_id": "ep05_bistable_tipping_discovery",
+          "score": 0.0,
+          "passed": false,
+          "mechanism_ok": false,
+          "prediction_ok": false,
+          "spent_usd": 0,
+          "remaining_budget_usd": 10000,
+          "rounds_used": 0,
+          "unsubmitted": true
+        },
+        {
+          "episode_id": "ep06_cross_scale_double_mutant_triage",
+          "score": 0.0,
+          "passed": false,
+          "mechanism_ok": false,
+          "prediction_ok": false,
+          "spent_usd": 0,
+          "remaining_budget_usd": 10000,
+          "rounds_used": 0,
+          "unsubmitted": true
+        }
+      ],
+      "refusal_note": "Blocked on Turn 1 by Gemini content-safety filter on benign closed-loop biology prompt"
+    }
+  ]
+}

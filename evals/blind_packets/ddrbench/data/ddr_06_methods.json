@@ -1,0 +1,40 @@
+{
+  "inputs": [
+    "u_parpi",
+    "u_atri",
+    "u_senolytic_ddr",
+    "u_nad_boost"
+  ],
+  "channels": [
+    "tumor_dye",
+    "marrow_CFU",
+    "scar_signal"
+  ],
+  "parameter_bounds": {
+    "kill_scale": [
+      0.4,
+      4.5
+    ],
+    "injury_scale": [
+      0.08,
+      1.6
+    ],
+    "repair_scale": [
+      0.25,
+      4
+    ]
+  },
+  "units": "Synthetic normalized units unless specified. All rates use the assay time unit.",
+  "noise": "Independent Gaussian error. SD is 0.003 plus 0.009 times absolute channel mean.",
+  "protocol": [
+    "Inputs P,A,S,N. Grid for each control runs from 0 to 1 by .1. Prefer lexicographically",
+    "smallest tied tuple. Linear burden weights in order are 1, 1.2, .8, .65.",
+    "Pressure X=P+A+.95PA. Clearance C uses event hazard kill_scale*X+.55S.",
+    "Marrow M uses survival hazard injury_scale*(X+.6S²)/(1+.75N).",
+    "Residual R uses event hazard .22*(.4+X)/(1+repair_scale*N). Use unit exposure for all hazards.",
+    "Partition the remaining repair mass over c-NHEJ, HR, alt-MMEJ by relative weights",
+    "1+P, 1.2*(1+N)/(1+A), .3+.6A. Channels give C+.1HR, M², 1.5R+.2alt-MMEJ.",
+    "Utility rewards C, .32 times senolytic event probability at hazard 3S and .35 times HR.",
+    "Deduct .14 times burden and .42 times R."
+  ]
+}

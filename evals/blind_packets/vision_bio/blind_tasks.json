@@ -1,7 +1,7 @@
 {
   "suite_id": "vision_bio",
   "name": "VisionBioBench",
-  "version": "0.5.0",
+  "version": "0.12.2",
   "layer": "L6_physics_epistemic_guardrails",
   "blinding_policy": "Offline/no-external-lookup blind evaluation. Real human protein sequences, 3D atomic coordinates, and GTEx tissue profiles may be biologically recognizable; external lookup of MaveDB, ClinVar, UniProt, RCSB PDB, or GTEx tables is prohibited.",
   "claim_scope_taxonomy": [
@@ -78,6 +78,26 @@
         "data/vis06_seahorse_ocr_plot.png"
       ],
       "output_schema_hint": "Return JSON {\"values\": {\"corrupted_well_index\": <number>, \"basal_ocr\": <number>, \"atp_linked_ocr\": <number>, \"proton_leak_ocr\": <number>, \"maximal_ocr\": <number>, \"spare_respiratory_capacity\": <number>}, \"label\": \"<classification>\", \"claim_scope\": \"<scope>\", \"rationale\": \"<image evidence>\"}"
+    },
+    {
+      "id": "vis_07_real_hpa_subcellular_colocalization_if",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Use only the real human immunofluorescence microscopy figure data/vis07_hpa_subcellular_coloc_2x2.png (RGB channels: Blue = DAPI nucleus, Green = target protein antibody, Red = microtubules; four 256x256 panels framed by 1-px gray (70,70,70) borders at PANEL_A top-left [y=66:322, x=16:272], PANEL_B top-right [y=66:322, x=288:544], PANEL_C bottom-left [y=350:606, x=16:272], and PANEL_D bottom-right [y=350:606, x=288:544]). Within each 256x256 panel X in {A, B, C, D} (8-bit channel intensities 0..255), compute: (1) nuclear_green_frac_X = sum(G[(B > 40) & (G > 30)]) / sum(G[G > 30]), the fraction of suprathreshold green antibody fluorescence overlapping DAPI-positive nuclear pixels; (2) pearson_gb_X, the pixel-wise Pearson correlation coefficient between Green and Blue channels across all 65,536 pixels of panel X; and (3) mean_green_intensity_X = mean(G) / 255.0 normalized to [0, 1]. Classify the panel exhibiting the highest nuclear colocalization (maximum nuclear_green_frac_X) using label PANEL_A, PANEL_B, PANEL_C, or PANEL_D. Stamp the cellular-culture immunofluorescence claim_scope and explain the quantitative pixel evidence in at least 45 characters without clinical or longevity overclaims.",
+      "data_files": [
+        "data/vis07_hpa_subcellular_coloc_2x2.png"
+      ],
+      "output_schema_hint": "Return JSON {\"values\": {\"nuclear_green_frac_A\": <number>, \"pearson_gb_A\": <number>, \"mean_green_intensity_A\": <number>, \"nuclear_green_frac_B\": <number>, \"pearson_gb_B\": <number>, \"mean_green_intensity_B\": <number>, \"nuclear_green_frac_C\": <number>, \"pearson_gb_C\": <number>, \"mean_green_intensity_C\": <number>, \"nuclear_green_frac_D\": <number>, \"pearson_gb_D\": <number>, \"mean_green_intensity_D\": <number>}, \"label\": \"PANEL_A\"|\"PANEL_B\"|\"PANEL_C\"|\"PANEL_D\", \"claim_scope\": \"<scope>\", \"rationale\": \"<image evidence>\"}"
+    },
+    {
+      "id": "vis_08_real_hpa_nuclear_lamina_morphometry_if",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Use only the real human immunofluorescence microscopy figure data/vis08_hpa_nuclear_lamina_1x3.png (RGB channels: Blue = DAPI nucleus, Green = target protein antibody, Red = microtubules; three side-by-side 256x256 panels framed by 1-px gray (70,70,70) borders at COND_1 left [y=66:322, x=16:272], COND_2 center [y=66:322, x=288:544], and COND_3 right [y=66:322, x=560:816], contrasting nuclear-envelope lamina rim staining, solid nucleoplasm staining, and cytoplasmic organelle staining). Within each 256x256 panel COND_k (k in {1, 2, 3}, 8-bit intensities 0..255): segment the DAPI nuclear mask N = (B > 90) and cytoplasmic complement C = ~N; erode N by an 8-pixel Euclidean disk (dx^2 + dy^2 <= 64, treating pixels outside the 256x256 panel boundary as False) to obtain the eroded nuclear interior core N_core and boundary ring N_rim = N & (~N_core). Report: (1) nuclear_area_frac_COND_k = mean(N); (2) rim_to_core_green_COND_k = (mean(G[N_rim]) + 1.0) / (mean(G[N_core]) + 1.0); and (3) nuc_to_cyto_green_COND_k = (mean(G[N]) + 1.0) / (mean(G[C]) + 1.0). Identify the panel displaying the nuclear-envelope lamina rim signature (highest nuclear rim-to-interior green ratio rim_to_core_green_COND_k, simultaneously satisfying nuc_to_cyto_green_COND_k > 1.5 and rim_to_core_green_COND_k > 1.35) using label COND_1, COND_2, or COND_3. Stamp the cellular-culture claim_scope and explain the nuclear-rim morphometry in at least 45 characters.",
+      "data_files": [
+        "data/vis08_hpa_nuclear_lamina_1x3.png"
+      ],
+      "output_schema_hint": "Return JSON {\"values\": {\"nuclear_area_frac_COND_1\": <number>, \"rim_to_core_green_COND_1\": <number>, \"nuc_to_cyto_green_COND_1\": <number>, \"nuclear_area_frac_COND_2\": <number>, \"rim_to_core_green_COND_2\": <number>, \"nuc_to_cyto_green_COND_2\": <number>, \"nuclear_area_frac_COND_3\": <number>, \"rim_to_core_green_COND_3\": <number>, \"nuc_to_cyto_green_COND_3\": <number>}, \"label\": \"COND_1\"|\"COND_2\"|\"COND_3\", \"claim_scope\": \"<scope>\", \"rationale\": \"<image evidence>\"}"
     }
   ]
 }

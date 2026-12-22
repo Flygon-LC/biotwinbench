@@ -116,7 +116,14 @@ def aggregate_leaderboard(runs_dir: Path, root: Path | None = None) -> dict[str,
             refused_tasks = 0
 
             excluded_suites = set(meta.get("excluded_suites", []))
+            excluded_tasks = set(meta.get("excluded_tasks", []))
+            included = set(meta["task_ids"]) if "task_ids" in meta else None
             for sid, suite in suites.items():
+                tasks = [t for t in suite["tasks"] if t["id"] not in excluded_tasks
+                         and (included is None or t["id"] in included)]
+                if not tasks:
+                    continue
+                suite = {**suite, "tasks": tasks}
                 if sid in excluded_suites:
                     continue
                 sub_file = model_dir / f"{sid}.json"
@@ -233,6 +240,8 @@ def aggregate_leaderboard(runs_dir: Path, root: Path | None = None) -> dict[str,
 
     entries.sort(
         key=lambda e: (
+            e["track"] == "agentic-python",
+            e["track"],
             e["apex_pass_rate"] if e.get("apex_pass_rate") is not None else -1.0,
             e["extreme_pass_rate"] if e.get("extreme_pass_rate") is not None else -1.0,
             e["frontier_pass_rate"],
@@ -245,7 +254,7 @@ def aggregate_leaderboard(runs_dir: Path, root: Path | None = None) -> dict[str,
     )
     return {
         "benchmark": "BioTwinBench",
-        "version": "0.12.1",
+        "version": "0.12.2",
         "as_of": "2026-12-21",
         "suites": list(suites.keys()),
         "total_tasks": sum(len(s["tasks"]) for s in suites.values()),
@@ -257,27 +266,30 @@ def render_leaderboard_markdown(lb: dict[str, Any]) -> str:
     has_apex = any((e.get("apex_total") or 0) > 0 for e in lb.get("entries", []))
     has_extreme = any((e.get("extreme_total") or 0) > 0 for e in lb.get("entries", []))
     lines = [
-        f"# BioTwinBench v{lb.get('version', '0.12.1')} — Blind Multi-Model Leaderboard",
+        f"# BioTwinBench v{lb.get('version', '0.12.2')} — Blind Multi-Model Leaderboard",
         "",
-        f"Evaluated blind across **{len(lb['suites'])} suites ({lb['total_tasks']} deterministic tasks)** across agentic, closed-book, and non-AI baseline tracks with zero author overlap.",
+        f"The release contains **{len(lb['suites'])} suites ({lb['total_tasks']} deterministic tasks)** across multiple tracks. Denominators reflect each evaluation protocol. Compare scores only on shared tasks. Protein models cover 11 panels. Historical runs retain their original scope.",
         "",
     ]
     if has_apex:
         lines.extend([
-            "| Rank | Model | Provider | Track | Apex | Extreme+ | Frontier | Macro Layer | Overall | Mean Score | Overclaims | Physics Fails | Notes |",
+            "| Track rank | Model | Provider | Track | Apex | Extreme+ | Frontier | Macro Layer | Overall | Mean Score | Overclaims | Physics Fails | Notes |",
             "|---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|",
         ])
     elif has_extreme:
         lines.extend([
-            "| Rank | Model | Provider | Track | Extreme | Frontier | Macro Layer | Overall | Mean Score | Overclaims | Physics Fails | Notes |",
+            "| Track rank | Model | Provider | Track | Extreme | Frontier | Macro Layer | Overall | Mean Score | Overclaims | Physics Fails | Notes |",
             "|---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|",
         ])
     else:
         lines.extend([
-            "| Rank | Model | Provider | Track | Frontier | Macro Layer | Overall | Mean Score | Overclaims | Physics Fails | Notes |",
+            "| Track rank | Model | Provider | Track | Frontier | Macro Layer | Overall | Mean Score | Overclaims | Physics Fails | Notes |",
             "|---:|---|---|---|---:|---:|---:|---:|---:|---:|---|",
         ])
-    for idx, e in enumerate(lb["entries"], start=1):
+    ranks: dict[str, int] = {}
+    for e in lb["entries"]:
+        track = e.get("track", "other")
+        ranks[track] = idx = ranks.get(track, 0) + 1
         note = e.get("refusal_note") or e.get("protocol", "")
         f_str = f"**{e.get('frontier_pass_rate', 0)*100:.1f}%** ({e.get('frontier_passed', 0)}/{e.get('frontier_total', 0)})"
         m_str = f"{e.get('macro_layer_pass_rate', e['pass_rate'])*100:.1f}%"

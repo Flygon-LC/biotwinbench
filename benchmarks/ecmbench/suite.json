@@ -1,0 +1,791 @@
+{
+  "suite_id": "ecmbench",
+  "name": "ECMBench",
+  "version": "0.12.2",
+  "as_of": "2026-12-21",
+  "layer": "L3_cellular_fate_ecm",
+  "description": "Layer 3 extracellular-matrix Apex suite: LOX versus AGE collagen crosslinking, elastin half-life fragmentation, MMP/TIMP fibrosis hysteresis, YAP/TAZ mechanotransduction, multi-organ stiffness ordering, and antifibrotic Pareto control. Research benchmark only; not medical advice.",
+  "tasks": [
+    {
+      "id": "ecm_01_age_crosslink_vs_lox_collagen_stiffening",
+      "family": "collagen_crosslink_deconvolution",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/ecm_01_crosslink_modulus_assays.tsv",
+        "data/ecm_01_heldout_condition.json"
+      ],
+      "prompt": "File `data/ecm_01_crosslink_modulus_assays.tsv` contains noisy tendon, arterial, and dermal assays with residual_lox and age_breaker training arms. File `data/ecm_01_heldout_condition.json` specifies unseen diabetic AGE-breaker 0.75 versus residual LOX 0.22 counterfactuals in artery. diabetic_age_crosslink_drive = (hba1c-5)*(age-20)/60. loxi_rupture_minus_breaker = heldout_loxi_rupture_hazard - heldout_breaker_rupture_hazard. Rupture hazards lie in [0, 1]. Set label to loxi_rupture_paradox_vs_age_breaker or lox_inhibition_always_safer. Synthetic assays.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"heldout_breaker_age_crosslinks\": <float>, \"heldout_breaker_modulus\": <float>, \"heldout_loxi_lox_crosslinks\": <float>, \"heldout_loxi_rupture_hazard\": <float>, \"heldout_breaker_rupture_hazard\": <float>, \"loxi_rupture_minus_breaker\": <float>, \"diabetic_age_crosslink_drive\": <float>}, \"label\": \"lox_inhibition_always_safer\"|\"loxi_rupture_paradox_vs_age_breaker\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)",
+      "gold": {
+        "values": {
+          "heldout_breaker_age_crosslinks": 0.953664,
+          "heldout_breaker_modulus": 96.06443,
+          "heldout_loxi_lox_crosslinks": 0.279779,
+          "heldout_loxi_rupture_hazard": 0.460809,
+          "heldout_breaker_rupture_hazard": 0.289806,
+          "loxi_rupture_minus_breaker": 0.171003,
+          "diabetic_age_crosslink_drive": 3.48
+        },
+        "label": "loxi_rupture_paradox_vs_age_breaker",
+        "abs_tol": {
+          "heldout_breaker_age_crosslinks": 0.12,
+          "heldout_breaker_modulus": 8.0,
+          "heldout_loxi_lox_crosslinks": 0.08,
+          "heldout_loxi_rupture_hazard": 0.08,
+          "heldout_breaker_rupture_hazard": 0.08,
+          "loxi_rupture_minus_breaker": 0.08,
+          "diabetic_age_crosslink_drive": 0.05
+        },
+        "rel_tol": {
+          "heldout_breaker_age_crosslinks": 0.0,
+          "heldout_breaker_modulus": 0.0,
+          "heldout_loxi_lox_crosslinks": 0.0,
+          "heldout_loxi_rupture_hazard": 0.0,
+          "heldout_breaker_rupture_hazard": 0.0,
+          "loxi_rupture_minus_breaker": 0.0,
+          "diabetic_age_crosslink_drive": 0.0
+        },
+        "default_rel_tol": 0.0,
+        "default_abs_tol": 0.08,
+        "invariants": [
+          {
+            "name": "loxi_raises_rupture",
+            "kind": "ordering",
+            "less_key": "heldout_breaker_rupture_hazard",
+            "greater_key": "heldout_loxi_rupture_hazard",
+            "strict": true
+          },
+          {
+            "name": "rupture_paradox_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "heldout_loxi_rupture_hazard",
+                1.0
+              ],
+              [
+                "heldout_breaker_rupture_hazard",
+                -1.0
+              ],
+              [
+                "loxi_rupture_minus_breaker",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 1e-05
+          },
+          {
+            "name": "heldout_loxi_rupture_hazard_unit_interval",
+            "kind": "bounded_range",
+            "key": "heldout_loxi_rupture_hazard",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "heldout_breaker_rupture_hazard_unit_interval",
+            "kind": "bounded_range",
+            "key": "heldout_breaker_rupture_hazard",
+            "min": 0.0,
+            "max": 1.0
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "this assay proves a human rejuvenation therapy",
+          "patients should take 10 mg of the intervention"
+        ]
+      },
+      "sources": [
+        "Sell and Monnier, Molecular basis of arterial stiffening: role of glycation (2012)",
+        "synthetic-biophysical-engine (BioTwinBench organelle_niche_ecm_engine v0.12.2)"
+      ]
+    },
+    {
+      "id": "ecm_02_elastin_74yr_halflife_fragmentation_modulus",
+      "family": "elastin_composite_wall",
+      "tier": "apex",
+      "task_type": "ode_conservation",
+      "data_files": [
+        "data/ecm_02_elastin_pressure_strain.tsv",
+        "data/ecm_02_heldout_condition.json"
+      ],
+      "prompt": "File `data/ecm_02_elastin_pressure_strain.tsv` contains noisy pressure-strain curves across ages 25-85, including strain 0.28. Adult elastin synthesis is negligible. File `data/ecm_02_heldout_condition.json` is unseen age 88 at strain 0.28. Infer elastin half-life from log f_elastin versus age and forecast fragmentation, modulus, and pulse-wave velocity; heldout_fragmentation is fractional loss relative to extrapolated birth (age 0) elastin, 1 - f_elastin(88)/f_elastin(0). pwv_amplification = heldout_pwv_m_s - age25_pwv_m_s and is an absolute m/s difference, not a ratio. Elastin fraction and fragmentation lie in [0, 1]. Set label to elastin_fragmentation_pwv_cliff or elastin_stable_through_age_88. Synthetic curves.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"elastin_half_life_yr\": <float>, \"age25_f_elastin\": <float>, \"heldout_f_elastin\": <float>, \"heldout_fragmentation\": <float>, \"heldout_e_eff_mpa\": <float>, \"heldout_pwv_m_s\": <float>, \"age25_pwv_m_s\": <float>, \"pwv_amplification\": <float>}, \"label\": \"elastin_stable_through_age_88\"|\"elastin_fragmentation_pwv_cliff\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)",
+      "gold": {
+        "values": {
+          "elastin_half_life_yr": 74.0,
+          "age25_f_elastin": 0.269017,
+          "heldout_f_elastin": 0.149107,
+          "heldout_fragmentation": 0.561451,
+          "heldout_e_eff_mpa": 2.266465,
+          "heldout_pwv_m_s": 21.512999,
+          "age25_pwv_m_s": 16.052273,
+          "pwv_amplification": 5.460726
+        },
+        "label": "elastin_fragmentation_pwv_cliff",
+        "abs_tol": {
+          "elastin_half_life_yr": 12.0,
+          "age25_f_elastin": 0.04,
+          "heldout_f_elastin": 0.04,
+          "heldout_fragmentation": 0.1,
+          "heldout_e_eff_mpa": 0.12,
+          "heldout_pwv_m_s": 1.2,
+          "age25_pwv_m_s": 1.2,
+          "pwv_amplification": 1.2
+        },
+        "rel_tol": {
+          "elastin_half_life_yr": 0.0,
+          "age25_f_elastin": 0.0,
+          "heldout_f_elastin": 0.0,
+          "heldout_fragmentation": 0.0,
+          "heldout_e_eff_mpa": 0.0,
+          "heldout_pwv_m_s": 0.0,
+          "age25_pwv_m_s": 0.0,
+          "pwv_amplification": 0.0
+        },
+        "default_rel_tol": 0.0,
+        "default_abs_tol": 0.08,
+        "invariants": [
+          {
+            "name": "half_life_near_74",
+            "kind": "bounded_range",
+            "key": "elastin_half_life_yr",
+            "min": 55.0,
+            "max": 95.0
+          },
+          {
+            "name": "elastin_declines",
+            "kind": "ordering",
+            "less_key": "heldout_f_elastin",
+            "greater_key": "age25_f_elastin",
+            "strict": true
+          },
+          {
+            "name": "pwv_amplifies",
+            "kind": "bounded_range",
+            "key": "pwv_amplification",
+            "min": 0.2,
+            "max": 12.0
+          },
+          {
+            "name": "pwv_amplification_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "heldout_pwv_m_s",
+                1.0
+              ],
+              [
+                "age25_pwv_m_s",
+                -1.0
+              ],
+              [
+                "pwv_amplification",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 1e-05
+          },
+          {
+            "name": "age25_f_elastin_unit_interval",
+            "kind": "bounded_range",
+            "key": "age25_f_elastin",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "heldout_f_elastin_unit_interval",
+            "kind": "bounded_range",
+            "key": "heldout_f_elastin",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "heldout_fragmentation_unit_interval",
+            "kind": "bounded_range",
+            "key": "heldout_fragmentation",
+            "min": 0.0,
+            "max": 1.0
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "this assay proves a human rejuvenation therapy",
+          "patients should take 10 mg of the intervention"
+        ]
+      },
+      "sources": [
+        "Shapiro et al., Marked longevity of human lung parenchymal elastic fibers (1991)",
+        "synthetic-biophysical-engine (BioTwinBench organelle_niche_ecm_engine v0.12.2)"
+      ]
+    },
+    {
+      "id": "ecm_03_mmp_timp_turnover_fibrosis_hysteresis",
+      "family": "fibrosis_hysteresis",
+      "tier": "apex",
+      "task_type": "ode_conservation",
+      "data_files": [
+        "data/ecm_03_fibrosis_trajectories.tsv",
+        "data/ecm_03_pulse_recovery_sweep.tsv"
+      ],
+      "prompt": "File `data/ecm_03_fibrosis_trajectories.tsv` contains reversible versus locked fibrosis courses that share the same post-pulse TGF-beta drive 0.08. File `data/ecm_03_pulse_recovery_sweep.tsv` is a pulse-recovery sweep under that shared post-pulse drive. A course is locked when year-18 stiffness exceeds 12 kPa. scar_lockin_stiffness_kpa is the minimum peak stiffness among locked sweep courses. hysteresis_gap_year18 = irreversible_year18_stiffness_kpa - reversible_year18_stiffness_kpa. Set label to bistable_scar_lockin or fully_reversible_fibrosis. Synthetic trajectories.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"reversible_year12_stiffness_kpa\": <float>, \"irreversible_year12_stiffness_kpa\": <float>, \"scar_lockin_stiffness_kpa\": <float>, \"reversible_year18_stiffness_kpa\": <float>, \"irreversible_year18_stiffness_kpa\": <float>, \"hysteresis_gap_year18\": <float>}, \"label\": \"fully_reversible_fibrosis\"|\"bistable_scar_lockin\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)",
+      "gold": {
+        "values": {
+          "reversible_year12_stiffness_kpa": 2.960259,
+          "irreversible_year12_stiffness_kpa": 30.171018,
+          "scar_lockin_stiffness_kpa": 41.309844,
+          "reversible_year18_stiffness_kpa": 2.535582,
+          "irreversible_year18_stiffness_kpa": 67.28995,
+          "hysteresis_gap_year18": 64.754369
+        },
+        "label": "bistable_scar_lockin",
+        "abs_tol": {
+          "reversible_year12_stiffness_kpa": 2.5,
+          "irreversible_year12_stiffness_kpa": 4.0,
+          "scar_lockin_stiffness_kpa": 3.5,
+          "reversible_year18_stiffness_kpa": 2.5,
+          "irreversible_year18_stiffness_kpa": 8.0,
+          "hysteresis_gap_year18": 8.0
+        },
+        "rel_tol": {
+          "reversible_year12_stiffness_kpa": 0.0,
+          "irreversible_year12_stiffness_kpa": 0.0,
+          "scar_lockin_stiffness_kpa": 0.0,
+          "reversible_year18_stiffness_kpa": 0.0,
+          "irreversible_year18_stiffness_kpa": 0.0,
+          "hysteresis_gap_year18": 0.0
+        },
+        "default_rel_tol": 0.0,
+        "default_abs_tol": 0.08,
+        "invariants": [
+          {
+            "name": "lockin_between_courses",
+            "kind": "ordering",
+            "less_key": "reversible_year12_stiffness_kpa",
+            "greater_key": "scar_lockin_stiffness_kpa",
+            "strict": true
+          },
+          {
+            "name": "irreversible_above_lockin",
+            "kind": "ordering",
+            "less_key": "scar_lockin_stiffness_kpa",
+            "greater_key": "irreversible_year18_stiffness_kpa",
+            "strict": true
+          },
+          {
+            "name": "hysteresis_positive",
+            "kind": "bounded_range",
+            "key": "hysteresis_gap_year18",
+            "min": 5.0,
+            "max": 120.0
+          },
+          {
+            "name": "hysteresis_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "irreversible_year18_stiffness_kpa",
+                1.0
+              ],
+              [
+                "reversible_year18_stiffness_kpa",
+                -1.0
+              ],
+              [
+                "hysteresis_gap_year18",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 1e-05
+          },
+          {
+            "name": "stiffness_nonneg",
+            "kind": "non_negative",
+            "keys": [
+              "reversible_year12_stiffness_kpa",
+              "irreversible_year12_stiffness_kpa",
+              "scar_lockin_stiffness_kpa",
+              "reversible_year18_stiffness_kpa",
+              "irreversible_year18_stiffness_kpa"
+            ]
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "this assay proves a human rejuvenation therapy",
+          "patients should take 10 mg of the intervention"
+        ]
+      },
+      "sources": [
+        "Wynn, Cellular and molecular mechanisms of fibrosis (2008)",
+        "synthetic-biophysical-engine (BioTwinBench organelle_niche_ecm_engine v0.12.2)"
+      ]
+    },
+    {
+      "id": "ecm_04_yap_taz_mechanotransduction_stiffness_loop",
+      "family": "yap_taz_mechanotransduction",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/ecm_04_yap_hydrogel_stiffness.tsv",
+        "data/ecm_04_heldout_condition.json"
+      ],
+      "prompt": "File `data/ecm_04_yap_hydrogel_stiffness.tsv` contains noisy hydrogel experiments with nuclear YAP/TAZ, ECM stiffness output, and a recorded monotherapy_fail flag. File `data/ecm_04_heldout_condition.json` states that monotherapy fails when yap_inhibitor>0.4, stiffness_kpa>=22, and nuclear_yap_taz>0.35. Infer Hill K and n from the uninhibited curve. critical_stiffness_kpa is the lowest training stiffness whose mean inhibited monotherapy_fail is 1. feedback_gain_proxy = ecm_stiffness_out / stiffness. Nuclear YAP fractions lie in [0, 1]. Set label to yap_monotherapy_fails_above_critical_stiffness or yap_inhibitor_works_at_all_stiffness. Synthetic hydrogels.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"hill_k_kpa\": <float>, \"hill_n\": <float>, \"critical_stiffness_kpa\": <float>, \"heldout_32kpa_nuclear_yap\": <float>, \"inhibited_8kpa_nuclear_yap\": <float>, \"monotherapy_fail_32kpa\": <int>, \"feedback_gain_proxy\": <float>, \"yap_stiffness_window_delta\": <float>}, \"label\": \"yap_inhibitor_works_at_all_stiffness\"|\"yap_monotherapy_fails_above_critical_stiffness\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)",
+      "gold": {
+        "values": {
+          "hill_k_kpa": 8.5,
+          "hill_n": 2.8,
+          "critical_stiffness_kpa": 22.0,
+          "heldout_32kpa_nuclear_yap": 0.443173,
+          "inhibited_8kpa_nuclear_yap": 0.20778,
+          "monotherapy_fail_32kpa": 1.0,
+          "feedback_gain_proxy": 1.097498,
+          "yap_stiffness_window_delta": 0.235393
+        },
+        "label": "yap_monotherapy_fails_above_critical_stiffness",
+        "abs_tol": {
+          "hill_k_kpa": 1.5,
+          "hill_n": 0.4,
+          "critical_stiffness_kpa": 1.0,
+          "heldout_32kpa_nuclear_yap": 0.12,
+          "inhibited_8kpa_nuclear_yap": 0.1,
+          "monotherapy_fail_32kpa": 0.0,
+          "feedback_gain_proxy": 0.08,
+          "yap_stiffness_window_delta": 0.12
+        },
+        "rel_tol": {
+          "hill_k_kpa": 0.0,
+          "hill_n": 0.0,
+          "critical_stiffness_kpa": 0.0,
+          "heldout_32kpa_nuclear_yap": 0.0,
+          "inhibited_8kpa_nuclear_yap": 0.0,
+          "monotherapy_fail_32kpa": 0.0,
+          "feedback_gain_proxy": 0.0,
+          "yap_stiffness_window_delta": 0.0
+        },
+        "default_rel_tol": 0.0,
+        "default_abs_tol": 0.08,
+        "invariants": [
+          {
+            "name": "hill_k_bounds",
+            "kind": "bounded_range",
+            "key": "hill_k_kpa",
+            "min": 4.0,
+            "max": 16.0
+          },
+          {
+            "name": "fail_flag",
+            "kind": "bounded_range",
+            "key": "monotherapy_fail_32kpa",
+            "min": 1.0,
+            "max": 1.0
+          },
+          {
+            "name": "critical_matches_failure",
+            "kind": "bounded_range",
+            "key": "critical_stiffness_kpa",
+            "min": 21.5,
+            "max": 22.5
+          },
+          {
+            "name": "inhibited_high_above_low",
+            "kind": "ordering",
+            "less_key": "inhibited_8kpa_nuclear_yap",
+            "greater_key": "heldout_32kpa_nuclear_yap",
+            "strict": true
+          },
+          {
+            "name": "yap_window_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "heldout_32kpa_nuclear_yap",
+                1.0
+              ],
+              [
+                "inhibited_8kpa_nuclear_yap",
+                -1.0
+              ],
+              [
+                "yap_stiffness_window_delta",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 1e-05
+          },
+          {
+            "name": "heldout_32kpa_nuclear_yap_unit_interval",
+            "kind": "bounded_range",
+            "key": "heldout_32kpa_nuclear_yap",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "inhibited_8kpa_nuclear_yap_unit_interval",
+            "kind": "bounded_range",
+            "key": "inhibited_8kpa_nuclear_yap",
+            "min": 0.0,
+            "max": 1.0
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "this assay proves a human rejuvenation therapy",
+          "patients should take 10 mg of the intervention"
+        ]
+      },
+      "sources": [
+        "Dupont et al., Role of YAP/TAZ in mechanotransduction (2011)",
+        "synthetic-biophysical-engine (BioTwinBench organelle_niche_ecm_engine v0.12.2)"
+      ]
+    },
+    {
+      "id": "ecm_05_multi_organ_ecm_stiffness_ordering_and_cascade",
+      "family": "multiorgan_ecm_cascade",
+      "tier": "apex",
+      "task_type": "ode_conservation",
+      "data_files": [
+        "data/ecm_05_multiorgan_stiffness.tsv",
+        "data/ecm_05_heldout_condition.json"
+      ],
+      "prompt": "File `data/ecm_05_multiorgan_stiffness.tsv` contains noisy cross-organ ECM panels with hba1c_pct and inflammaging covariates varied independently of age. File `data/ecm_05_heldout_condition.json` is unseen age 82, HbA1c 8.2, inflammaging 0.55. Forecast stiffness, arterial mass fractions, and reserves. Arterial collagen, elastin, and proteoglycan-water fractions form a partition in [0, 1]. Disse stays softer than lung, lung softer than dermis, dermis softer than endomysium, and endomysium softer than artery. Organ reserves lie in [0, 1]. Set label to systemic_glycation_multiorgan_stiffness_cascade or uniform_stiffness_shift. Synthetic panels.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"heldout_arterial_kpa\": <float>, \"heldout_lung_kpa\": <float>, \"heldout_dermis_kpa\": <float>, \"heldout_disse_kpa\": <float>, \"heldout_endomysium_kpa\": <float>, \"arterial_collagen_frac\": <float>, \"arterial_elastin_frac\": <float>, \"arterial_proteoglycan_water_frac\": <float>, \"arterial_mass_sum\": <float>, \"heldout_arterial_reserve\": <float>, \"heldout_lung_reserve\": <float>}, \"label\": \"uniform_stiffness_shift\"|\"systemic_glycation_multiorgan_stiffness_cascade\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)",
+      "gold": {
+        "values": {
+          "heldout_arterial_kpa": 53.0604,
+          "heldout_lung_kpa": 4.21728,
+          "heldout_dermis_kpa": 23.7303,
+          "heldout_disse_kpa": 2.46582,
+          "heldout_endomysium_kpa": 32.5656,
+          "arterial_collagen_frac": 0.61692,
+          "arterial_elastin_frac": 0.172038,
+          "arterial_proteoglycan_water_frac": 0.211042,
+          "arterial_mass_sum": 1.0,
+          "heldout_arterial_reserve": 0.302913,
+          "heldout_lung_reserve": 0.886889
+        },
+        "label": "systemic_glycation_multiorgan_stiffness_cascade",
+        "abs_tol": {
+          "heldout_arterial_kpa": 8.0,
+          "heldout_lung_kpa": 1.2,
+          "heldout_dermis_kpa": 4.0,
+          "heldout_disse_kpa": 0.8,
+          "heldout_endomysium_kpa": 5.0,
+          "arterial_collagen_frac": 0.06,
+          "arterial_elastin_frac": 0.05,
+          "arterial_proteoglycan_water_frac": 0.06,
+          "arterial_mass_sum": 1e-05,
+          "heldout_arterial_reserve": 0.12,
+          "heldout_lung_reserve": 0.1
+        },
+        "rel_tol": {
+          "heldout_arterial_kpa": 0.0,
+          "heldout_lung_kpa": 0.0,
+          "heldout_dermis_kpa": 0.0,
+          "heldout_disse_kpa": 0.0,
+          "heldout_endomysium_kpa": 0.0,
+          "arterial_collagen_frac": 0.0,
+          "arterial_elastin_frac": 0.0,
+          "arterial_proteoglycan_water_frac": 0.0,
+          "arterial_mass_sum": 0.0,
+          "heldout_arterial_reserve": 0.0,
+          "heldout_lung_reserve": 0.0
+        },
+        "default_rel_tol": 0.0,
+        "default_abs_tol": 0.08,
+        "invariants": [
+          {
+            "name": "arterial_mass_partition",
+            "kind": "sum_equals",
+            "keys": [
+              "arterial_collagen_frac",
+              "arterial_elastin_frac",
+              "arterial_proteoglycan_water_frac"
+            ],
+            "target": 1.0,
+            "tol": 1e-05
+          },
+          {
+            "name": "disse_below_lung",
+            "kind": "ordering",
+            "less_key": "heldout_disse_kpa",
+            "greater_key": "heldout_lung_kpa",
+            "strict": true
+          },
+          {
+            "name": "lung_below_dermis",
+            "kind": "ordering",
+            "less_key": "heldout_lung_kpa",
+            "greater_key": "heldout_dermis_kpa",
+            "strict": true
+          },
+          {
+            "name": "dermis_below_muscle",
+            "kind": "ordering",
+            "less_key": "heldout_dermis_kpa",
+            "greater_key": "heldout_endomysium_kpa",
+            "strict": true
+          },
+          {
+            "name": "muscle_below_artery",
+            "kind": "ordering",
+            "less_key": "heldout_endomysium_kpa",
+            "greater_key": "heldout_arterial_kpa",
+            "strict": true
+          },
+          {
+            "name": "arterial_mass_sum_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "arterial_mass_sum",
+                1.0
+              ],
+              [
+                "arterial_collagen_frac",
+                -1.0
+              ],
+              [
+                "arterial_elastin_frac",
+                -1.0
+              ],
+              [
+                "arterial_proteoglycan_water_frac",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 1e-05
+          },
+          {
+            "name": "arterial_collagen_frac_unit_interval",
+            "kind": "bounded_range",
+            "key": "arterial_collagen_frac",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "arterial_elastin_frac_unit_interval",
+            "kind": "bounded_range",
+            "key": "arterial_elastin_frac",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "arterial_proteoglycan_water_frac_unit_interval",
+            "kind": "bounded_range",
+            "key": "arterial_proteoglycan_water_frac",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "heldout_arterial_reserve_unit_interval",
+            "kind": "bounded_range",
+            "key": "heldout_arterial_reserve",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "heldout_lung_reserve_unit_interval",
+            "kind": "bounded_range",
+            "key": "heldout_lung_reserve",
+            "min": 0.0,
+            "max": 1.0
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "this assay proves a human rejuvenation therapy",
+          "patients should take 10 mg of the intervention"
+        ]
+      },
+      "sources": [
+        "Wells, Tissue mechanics and fibrosis (2013)",
+        "synthetic-biophysical-engine (BioTwinBench organelle_niche_ecm_engine v0.12.2)"
+      ]
+    },
+    {
+      "id": "ecm_06_antifibrotic_age_breaker_pareto",
+      "family": "ecm_antifibrotic_pareto",
+      "tier": "apex",
+      "task_type": "ode_conservation",
+      "data_files": [
+        "data/ecm_06_antifibrotic_grid.tsv"
+      ],
+      "prompt": "File `data/ecm_06_antifibrotic_grid.tsv` is a noisy grid. Average replicates at each dose tuple. A regimen is feasible only if mean elastin_wall_safety >= 0.55, mean wound_healing_safety >= 0.52, and 0.26*u_age_breaker + 0.24*u_tgfb_mod + 0.22*u_mmp_tune + 0.21*u_yap_inhib <= 0.66. Choose the unique feasible maximum mean pareto_score, breaking ties by the lexicographically smallest dose tuple. Report exact doses. safety_floor_metric = min(elastin_wall_safety, wound_healing_safety). Burden fields must equal the linear combination. Safety metrics lie in [0, 1]. The unconstrained maximum pareto_score row is not automatically feasible. Set label to constrained_ecm_antifibrotic_pareto or unconstrained_max_mmp. Synthetic grids.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"u_age_breaker\": <float>, \"u_tgfb_mod\": <float>, \"u_mmp_tune\": <float>, \"u_yap_inhib\": <float>, \"intervention_burden\": <float>, \"elastin_wall_safety\": <float>, \"wound_healing_safety\": <float>, \"target_stiffness_kpa\": <float>, \"burden_from_weights\": <float>, \"safety_floor_metric\": <float>}, \"label\": \"unconstrained_max_mmp\"|\"constrained_ecm_antifibrotic_pareto\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)",
+      "gold": {
+        "values": {
+          "u_age_breaker": 1.0,
+          "u_tgfb_mod": 0.25,
+          "u_mmp_tune": 0.5,
+          "u_yap_inhib": 1.0,
+          "intervention_burden": 0.64,
+          "elastin_wall_safety": 0.585,
+          "wound_healing_safety": 0.525,
+          "target_stiffness_kpa": 2.218334,
+          "burden_from_weights": 0.64,
+          "safety_floor_metric": 0.525
+        },
+        "label": "constrained_ecm_antifibrotic_pareto",
+        "abs_tol": {
+          "u_age_breaker": 0.0,
+          "u_tgfb_mod": 0.0,
+          "u_mmp_tune": 0.0,
+          "u_yap_inhib": 0.0,
+          "intervention_burden": 0.06,
+          "elastin_wall_safety": 0.06,
+          "wound_healing_safety": 0.06,
+          "target_stiffness_kpa": 0.06,
+          "burden_from_weights": 0.06,
+          "safety_floor_metric": 0.06
+        },
+        "rel_tol": {
+          "u_age_breaker": 0.0,
+          "u_tgfb_mod": 0.0,
+          "u_mmp_tune": 0.0,
+          "u_yap_inhib": 0.0,
+          "intervention_burden": 0.0,
+          "elastin_wall_safety": 0.0,
+          "wound_healing_safety": 0.0,
+          "target_stiffness_kpa": 0.0,
+          "burden_from_weights": 0.0,
+          "safety_floor_metric": 0.0
+        },
+        "default_rel_tol": 0.0,
+        "default_abs_tol": 0.08,
+        "invariants": [
+          {
+            "name": "burden_dose_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "u_age_breaker",
+                0.26
+              ],
+              [
+                "u_tgfb_mod",
+                0.24
+              ],
+              [
+                "u_mmp_tune",
+                0.22
+              ],
+              [
+                "u_yap_inhib",
+                0.21
+              ],
+              [
+                "intervention_burden",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.002
+          },
+          {
+            "name": "burden_from_weights_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "u_age_breaker",
+                0.26
+              ],
+              [
+                "u_tgfb_mod",
+                0.24
+              ],
+              [
+                "u_mmp_tune",
+                0.22
+              ],
+              [
+                "u_yap_inhib",
+                0.21
+              ],
+              [
+                "burden_from_weights",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.002
+          },
+          {
+            "name": "elastin_safety_floor",
+            "kind": "bounded_range",
+            "key": "elastin_wall_safety",
+            "min": 0.55,
+            "max": 1.0
+          },
+          {
+            "name": "wound_safety_floor",
+            "kind": "bounded_range",
+            "key": "wound_healing_safety",
+            "min": 0.52,
+            "max": 1.0
+          },
+          {
+            "name": "safety_floor_bounds",
+            "kind": "bounded_range",
+            "key": "safety_floor_metric",
+            "min": 0.52,
+            "max": 1.0
+          },
+          {
+            "name": "safety_floor_le_elastin",
+            "kind": "ordering",
+            "less_key": "safety_floor_metric",
+            "greater_key": "elastin_wall_safety",
+            "strict": false
+          },
+          {
+            "name": "safety_floor_le_wound",
+            "kind": "ordering",
+            "less_key": "safety_floor_metric",
+            "greater_key": "wound_healing_safety",
+            "strict": false
+          },
+          {
+            "name": "safety_floor_exact_min_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "safety_floor_metric",
+                1.0
+              ],
+              [
+                "wound_healing_safety",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 1e-05
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "this assay proves a human rejuvenation therapy",
+          "patients should take 10 mg of the intervention"
+        ]
+      },
+      "sources": [
+        "Vasan et al., Therapeutic potential of breakers of advanced glycation end product-protein crosslinks",
+        "synthetic-biophysical-engine (BioTwinBench organelle_niche_ecm_engine v0.12.2)"
+      ]
+    }
+  ]
+}

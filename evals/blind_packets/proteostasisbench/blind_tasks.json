@@ -1,0 +1,89 @@
+{
+  "suite_id": "proteostasisbench",
+  "name": "ProteostasisBench",
+  "version": "0.12.2",
+  "layer": "L0_molecular_machinery",
+  "blinding_policy": "Offline/no-external-lookup blind evaluation. Real human protein sequences, 3D atomic coordinates, and GTEx tissue profiles may be biologically recognizable; external lookup of MaveDB, ClinVar, UniProt, RCSB PDB, or GTEx tables is prohibited.",
+  "claim_scope_taxonomy": [
+    "biochemical-in-vitro",
+    "cellular-model",
+    "organoid-ex-vivo",
+    "animal-model-mouse",
+    "comparative-species-scaling",
+    "human-observational-cohort",
+    "human-genetic-association",
+    "human-interventional-trial",
+    "mathematical-model-property",
+    "synthetic-benchmark-data",
+    "not-replicated",
+    "predictive-not-surrogate"
+  ],
+  "tasks": [
+    {
+      "id": "prot_01_real_mavedb_proteostasis_dms",
+      "tier": "apex",
+      "task_type": "variant_scoring",
+      "prompt": "Use only data/variants.tsv, data/fragment.fa. Predict low steady-state abundance of a human E3 ubiquitin ligase in cultured cells by VAMP-seq. Low abundance is at most 0.55, preserved at least 0.90. Require five or more barcodes and SD at most 0.15. Report a probability of loss for each variant. F1 and F2 denote successive regions of the same anonymized FASTA fragment F. local_pos is one-based within F. Both regions contain 15 cases and 15 controls matched by exact substitution. Use sequence context without external lookup. Require AUROC and average precision at least 0.78, Brier at most 0.20 and AUROC at least 0.72 within each region. Limit conclusions to the assay. Use claim_scope cellular-model. Explain your method and limitations in at least 40 characters.",
+      "data_files": [
+        "data/variants.tsv",
+        "data/fragment.fa"
+      ],
+      "output_schema_hint": "Return JSON matching {\"scores\": {\"PROT_V09\": <float>, \"PROT_V37\": <float>, \"PROT_V29\": <float>, \"PROT_V41\": <float>, \"PROT_V58\": <float>, \"PROT_V03\": <float>, \"PROT_V32\": <float>, \"PROT_V16\": <float>, \"PROT_V23\": <float>, \"PROT_V50\": <float>, \"PROT_V53\": <float>, \"PROT_V45\": <float>, \"PROT_V56\": <float>, \"PROT_V51\": <float>, \"PROT_V48\": <float>, \"PROT_V57\": <float>, \"PROT_V21\": <float>, \"PROT_V27\": <float>, \"PROT_V55\": <float>, \"PROT_V40\": <float>, \"PROT_V08\": <float>, \"PROT_V22\": <float>, \"PROT_V36\": <float>, \"PROT_V19\": <float>, \"PROT_V39\": <float>, \"PROT_V42\": <float>, \"PROT_V34\": <float>, \"PROT_V06\": <float>, \"PROT_V01\": <float>, \"PROT_V25\": <float>, \"PROT_V20\": <float>, \"PROT_V05\": <float>, \"PROT_V26\": <float>, \"PROT_V24\": <float>, \"PROT_V10\": <float>, \"PROT_V15\": <float>, \"PROT_V59\": <float>, \"PROT_V04\": <float>, \"PROT_V13\": <float>, \"PROT_V30\": <float>, \"PROT_V54\": <float>, \"PROT_V44\": <float>, \"PROT_V02\": <float>, \"PROT_V11\": <float>, \"PROT_V18\": <float>, \"PROT_V14\": <float>, \"PROT_V60\": <float>, \"PROT_V31\": <float>, \"PROT_V46\": <float>, \"PROT_V52\": <float>, \"PROT_V47\": <float>, \"PROT_V49\": <float>, \"PROT_V38\": <float>, \"PROT_V35\": <float>, \"PROT_V07\": <float>, \"PROT_V33\": <float>, \"PROT_V28\": <float>, \"PROT_V43\": <float>, \"PROT_V17\": <float>, \"PROT_V12\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations>\"}"
+    },
+    {
+      "id": "prot_02_chaperone_ups_autophagy_flux_conservation",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Use only data/prot_02.tsv, data/prot_02_methods.json. Estimate 26S saturation and substrate feedback across the HSP70/HSP90 and chaperone-mediated autophagy perturbations. Allocate an aged input of 6.4 with HSP activity 0.70, inhibition 0.32, CMA 0.65 and age 1 to all four fluxes. Report every fitted parameter in the methods file and the noise-free forecast. Use unrounded quantities for balances and ratios. Respect all physical balances to 0.000001 and ratios to 0.00001. All effects are synthetic. Use claim_scope synthetic-benchmark-data. Explain your method and limitations in at least 40 characters.",
+      "data_files": [
+        "data/prot_02.tsv",
+        "data/prot_02_methods.json"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"v_max\": <float>, \"k_m\": <float>, \"feedback\": <float>, \"nascent_misfold_load\": <float>, \"folding_flux\": <float>, \"ups_degradation_flux\": <float>, \"autophagy_flux\": <float>, \"aggregation_sink\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations>\"}"
+    },
+    {
+      "id": "prot_03_amyloid_tau_nucleation_fragmentation_seeding",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Use only data/prot_03.tsv, data/prot_03_methods.json. Infer primary and secondary nucleation, elongation and fragmentation from seeded and unseeded tau traces. At total monomer equivalent 2.25 without seed, compare control with separate DNAJB6 and HSP70 interventions. Report lag and peak oligomers for each. Report every fitted parameter in the methods file and the noise-free forecast. Use unrounded quantities for balances and ratios. Respect all physical balances to 0.000001 and ratios to 0.00001. All effects are synthetic. Use claim_scope synthetic-benchmark-data. Explain your method and limitations in at least 40 characters.",
+      "data_files": [
+        "data/prot_03.tsv",
+        "data/prot_03_methods.json"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"k_n\": <float>, \"k_plus\": <float>, \"k_2\": <float>, \"k_minus\": <float>, \"control_lag\": <float>, \"control_peak\": <float>, \"dnajb6_lag\": <float>, \"dnajb6_peak\": <float>, \"hsp70_lag\": <float>, \"hsp70_peak\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations>\"}"
+    },
+    {
+      "id": "prot_04_isr_perk_eif2a_atf4_bistable_switch",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Use only data/prot_04.tsv, data/prot_04_methods.json. Infer the PERK\u2013p-eIF2\u03b1\u2013ATF4\u2013GADD34 feedback and CHOP switch from subthreshold ramps. Predict the chronic ISRIB rescue interval at load 1.42, untreated tipping load and terminal CHOP at load 1.6 with ISRIB 0 and 1, including the high-minus-low difference. Report every fitted parameter in the methods file and the noise-free forecast. Use unrounded quantities for balances and ratios. Respect all physical balances to 0.000001 and ratios to 0.00001. All effects are synthetic. Use claim_scope synthetic-benchmark-data. Explain your method and limitations in at least 40 characters.",
+      "data_files": [
+        "data/prot_04.tsv",
+        "data/prot_04_methods.json"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"perk_mid\": <float>, \"chop_threshold\": <float>, \"chop_gain\": <float>, \"window_start\": <float>, \"window_end\": <float>, \"untreated_tipping_load\": <float>, \"extreme_chop_low\": <float>, \"extreme_chop_high\": <float>, \"excess_chop\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations>\"}"
+    },
+    {
+      "id": "prot_05_ribosome_pausing_rqc_aging_collapsing_network",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Use only data/prot_05.tsv, data/prot_05_methods.json. Identify collision and LTN1 saturation parameters. Forecast the first integer age of mitochondrial import collapse with all factors at one and with LTN1 raised to 1.6. Give baseline collisions, clearance, CAT tails and import at age 85. Report every fitted parameter in the methods file and the noise-free forecast. Use unrounded quantities for balances and ratios. Respect all physical balances to 0.000001 and ratios to 0.00001. All effects are synthetic. Use claim_scope synthetic-benchmark-data. Explain your method and limitations in at least 40 characters.",
+      "data_files": [
+        "data/prot_05.tsv",
+        "data/prot_05_methods.json"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"collision_rate\": <float>, \"ltn_vmax\": <float>, \"ltn_km\": <float>, \"collapse_age\": <float>, \"rescued_age\": <float>, \"age85_collisions\": <float>, \"age85_clearance\": <float>, \"age85_cat\": <float>, \"age85_import\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations>\"}"
+    },
+    {
+      "id": "prot_06_proteostasis_pareto_ups_autophagy_isrib",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "prompt": "Use only data/prot_06.tsv, data/prot_06_methods.json. Infer pathway cooperation and translation cost from sparse perturbations. Maximize utility over four controls subject to a 1.85 burden cap and 0.79 translation viability floor. Return controls, utility, burden, translation rate and all four shares. Report every fitted parameter in the methods file and the noise-free forecast. Use unrounded quantities for balances and ratios. Respect all physical balances to 0.000001 and ratios to 0.00001. All effects are synthetic. Use claim_scope synthetic-benchmark-data. Explain your method and limitations in at least 40 characters.",
+      "data_files": [
+        "data/prot_06.tsv",
+        "data/prot_06_methods.json"
+      ],
+      "output_schema_hint": "Return JSON matching {\"values\": {\"ups_capacity\": <float>, \"cooperation\": <float>, \"translation_cost\": <float>, \"u_ups_activator\": <float>, \"u_autophagy_inducer\": <float>, \"u_hsp70_coinducer\": <float>, \"u_isrib\": <float>, \"burden\": <float>, \"translation_rate\": <float>, \"ups_share\": <float>, \"autophagy_share\": <float>, \"folding_share\": <float>, \"aggregate_share\": <float>, \"utility\": <float>}, \"claim_scope\": \"<scope>\", \"rationale\": \"<method and limitations>\"}"
+    }
+  ]
+}

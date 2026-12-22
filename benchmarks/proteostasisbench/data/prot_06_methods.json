@@ -1,0 +1,38 @@
+{
+  "inputs": [
+    "u_ups_activator",
+    "u_autophagy_inducer",
+    "u_hsp70_coinducer",
+    "u_isrib"
+  ],
+  "channels": [
+    "translation_dye",
+    "insoluble_signal",
+    "turnover_ratio"
+  ],
+  "parameter_bounds": {
+    "ups_capacity": [
+      0.3,
+      3
+    ],
+    "cooperation": [
+      0.2,
+      4.8
+    ],
+    "translation_cost": [
+      0.05,
+      0.6
+    ]
+  },
+  "units": "Synthetic normalized units unless specified. All rates use the assay time unit.",
+  "noise": "Independent Gaussian error. SD is 0.003 plus 0.009 times absolute channel mean.",
+  "protocol": [
+    "Inputs U,A,H,I. Grid for each control runs from 0 to 1 by .1. Prefer lexicographically",
+    "smallest tied tuple. Linear burden weights in order are 1, .9, 1.15, .7.",
+    "Translation T starts at .81, gains .22I, loses translation_cost*(A²+.6U²) and .09H.",
+    "Normalize weights ups_capacity*(1+2U), .8+1.8A, 1+1.5H+cooperation*A*H,",
+    "2.3T²/(1+2.4U+.8H) to unit mass for UPS u, autophagy a, folding f and aggregate g.",
+    "Channels give T+.15f, g+.25a, u/(.2+f). Utility rewards f, .35u, .65T and .4a.",
+    "Deduct .95g and .08 times burden."
+  ]
+}

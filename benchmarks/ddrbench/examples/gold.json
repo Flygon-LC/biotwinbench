@@ -1,0 +1,151 @@
+{
+  "submission_name": "ddrbench_gold",
+  "suite_id": "ddrbench",
+  "answers": {
+    "ddr_01_real_mavedb_repair_factor_dms": {
+      "scores": {
+        "DDR_V35": 1,
+        "DDR_V41": 0,
+        "DDR_V32": 1,
+        "DDR_V12": 1,
+        "DDR_V02": 0,
+        "DDR_V11": 1,
+        "DDR_V28": 1,
+        "DDR_V44": 0,
+        "DDR_V37": 1,
+        "DDR_V31": 0,
+        "DDR_V49": 1,
+        "DDR_V25": 0,
+        "DDR_V50": 0,
+        "DDR_V36": 0,
+        "DDR_V09": 1,
+        "DDR_V06": 0,
+        "DDR_V55": 0,
+        "DDR_V03": 1,
+        "DDR_V33": 1,
+        "DDR_V21": 1,
+        "DDR_V52": 0,
+        "DDR_V26": 0,
+        "DDR_V24": 0,
+        "DDR_V46": 0,
+        "DDR_V59": 1,
+        "DDR_V43": 1,
+        "DDR_V08": 0,
+        "DDR_V47": 0,
+        "DDR_V48": 1,
+        "DDR_V17": 1,
+        "DDR_V04": 0,
+        "DDR_V42": 0,
+        "DDR_V27": 0,
+        "DDR_V39": 1,
+        "DDR_V38": 0,
+        "DDR_V57": 1,
+        "DDR_V19": 0,
+        "DDR_V51": 1,
+        "DDR_V30": 1,
+        "DDR_V53": 0,
+        "DDR_V16": 1,
+        "DDR_V40": 1,
+        "DDR_V14": 0,
+        "DDR_V45": 0,
+        "DDR_V10": 1,
+        "DDR_V54": 1,
+        "DDR_V58": 1,
+        "DDR_V20": 1,
+        "DDR_V23": 0,
+        "DDR_V29": 1,
+        "DDR_V18": 1,
+        "DDR_V34": 1,
+        "DDR_V13": 1,
+        "DDR_V07": 0,
+        "DDR_V15": 1,
+        "DDR_V22": 0,
+        "DDR_V05": 0,
+        "DDR_V01": 0,
+        "DDR_V60": 0,
+        "DDR_V56": 0
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Experimental calls use matched tails from the cellular assay. They cannot establish clinical risk or population prevalence."
+    },
+    "ddr_02_dsb_pathway_choice_hr_nhej_mmej": {
+      "values": {
+        "resection_rate": 1.73,
+        "joining_rate": 0.56,
+        "strand_rate": 2.31,
+        "c_nhej": 0.13277333694621318,
+        "hr": 0.5707389150012102,
+        "alt_mmej": 0.2075414236368037,
+        "ssa": 0.08894632441577302,
+        "hr_rescue_fold": 5.950548706137382
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Removing end protection increases resection and restores some HR despite BRCA1 deficiency. This could reduce sensitivity to PARP inhibition. This forecast applies only to the synthetic model."
+    },
+    "ddr_03_atm_atr_chk_parpi_synthetic_lethality": {
+      "values": {
+        "fork_scale": 1.24,
+        "checkpoint_mid": 0.84,
+        "catastrophe_cliff": 1.14,
+        "wt_survival": 0.5793354562989286,
+        "brca2_survival": 0.04685781092564605,
+        "therapeutic_index": 12.363690169355495,
+        "bliss_excess": 0.7095870296674063,
+        "irreversible_dose": 0.24
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Loss of CHK1 arrest under combination exposure drives deficient cells across the mitotic cliff earlier. Excess killing uses untreated-normalized Bliss survival. This forecast applies only to the synthetic model."
+    },
+    "ddr_04_wrn_blm_progeria_g4_replication_stress": {
+      "values": {
+        "unwinding": 2.63,
+        "dissolution": 3.42,
+        "lag_rate": 0.36,
+        "fiber_speed": 0.3181818181818182,
+        "sce": 0.7110536522301228,
+        "telomere_loss": 0.9168480576716846,
+        "aging_fold": 6.305623815669353,
+        "bottleneck": 3,
+        "best_gain": 0.9168480576716846
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "After WRN loss, direct protection of lagging telomeres gives the largest index reduction among the three partial rescues. This forecast applies only to the synthetic model."
+    },
+    "ddr_05_chromothripsis_micronucleus_cgas_sting": {
+      "values": {
+        "rupture_rate": 0.53,
+        "trex_clearance": 0.71,
+        "pareto_shape": 1.78,
+        "ruptured": 0.9915196198400468,
+        "chromothripsis": 0.5946638919990681,
+        "inflammation": 0.8987831575575003,
+        "clonal_survival": 0.15365692220927843,
+        "inflammation_gain": 0.8173886674397447,
+        "survival_cost": 0.3413458482433549
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Averaging over the Pareto shard distribution gives more persistent STING activation and fewer surviving clones when clearance is lost. This forecast applies only to the synthetic model."
+    },
+    "ddr_06_ddr_cross_axis_pareto_checkpoint_vs_cancer": {
+      "values": {
+        "kill_scale": 1.71,
+        "injury_scale": 0.47,
+        "repair_scale": 1.35,
+        "u_parpi": 0.6,
+        "u_atri": 0.0,
+        "u_senolytic_ddr": 0.8,
+        "u_nad_boost": 0.6,
+        "burden": 1.6300000000000003,
+        "marrow_survival": 0.7269106406971246,
+        "residual_unrepaired": 0.11445053420475129,
+        "c_nhej": 0.3709107710137168,
+        "hr": 0.4450929252164601,
+        "alt_mmej": 0.0695457695650719,
+        "clearance": 0.7691529710136549,
+        "utility": 0.9396365254208083
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Exhaustive grid search excludes regimens above the marrow injury, residual break or burden limits before comparing utility. This forecast applies only to the synthetic model."
+    }
+  }
+}

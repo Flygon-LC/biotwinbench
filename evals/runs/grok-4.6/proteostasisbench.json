@@ -1,0 +1,152 @@
+{
+  "submission_name": "grok-4.6-0.12.2",
+  "suite_id": "proteostasisbench",
+  "answers": {
+    "prot_01_real_mavedb_proteostasis_dms": {
+      "scores": {
+        "PROT_V09": 0.5069426850636201,
+        "PROT_V37": 0.3064757058727572,
+        "PROT_V29": 0.5784886261361948,
+        "PROT_V41": 0.5078747769555725,
+        "PROT_V58": 0.2702852503898105,
+        "PROT_V03": 0.49305731493638005,
+        "PROT_V32": 0.5375693174741648,
+        "PROT_V16": 0.5935475517102669,
+        "PROT_V23": 0.8089428343286791,
+        "PROT_V50": 0.7447196073876339,
+        "PROT_V53": 0.39687854987364973,
+        "PROT_V45": 0.6789832453952158,
+        "PROT_V56": 0.5222500121466843,
+        "PROT_V51": 0.4156235044882891,
+        "PROT_V48": 0.46130206169877463,
+        "PROT_V57": 0.5516821292806092,
+        "PROT_V21": 0.6121922394065429,
+        "PROT_V27": 0.564210906046845,
+        "PROT_V55": 0.32584093856493496,
+        "PROT_V40": 0.365989392427529,
+        "PROT_V08": 0.32118278196248706,
+        "PROT_V22": 0.28582914000665305,
+        "PROT_V36": 0.6024035044798584,
+        "PROT_V19": 0.3411229135273758,
+        "PROT_V39": 0.2256741804119845,
+        "PROT_V42": 0.565595155062059,
+        "PROT_V34": 0.7268490838016601,
+        "PROT_V06": 0.4142997530053447,
+        "PROT_V01": 0.25560887195889737,
+        "PROT_V25": 0.5430247124345843,
+        "PROT_V20": 0.30346882718524837,
+        "PROT_V05": 0.372889138793642,
+        "PROT_V26": 0.640751893676057,
+        "PROT_V24": 0.4792732258483942,
+        "PROT_V10": 0.6815636587185241,
+        "PROT_V15": 0.6600303883200963,
+        "PROT_V59": 0.4380480289686193,
+        "PROT_V04": 0.7656850191332736,
+        "PROT_V13": 0.5227667838724234,
+        "PROT_V30": 0.7070158085741838,
+        "PROT_V54": 0.24219078741669392,
+        "PROT_V44": 0.6629292636317619,
+        "PROT_V02": 0.43342257644885546,
+        "PROT_V11": 0.2699925102318998,
+        "PROT_V18": 0.3550415318881465,
+        "PROT_V14": 0.7316839760848721,
+        "PROT_V60": 0.7674980152079396,
+        "PROT_V31": 0.3822519459729795,
+        "PROT_V46": 0.4921252230444275,
+        "PROT_V52": 0.4753751978009666,
+        "PROT_V47": 0.6388186717126727,
+        "PROT_V49": 0.7899529143186191,
+        "PROT_V38": 0.2852519976963157,
+        "PROT_V35": 0.3506575529088285,
+        "PROT_V07": 0.4476721437943185,
+        "PROT_V33": 0.6214470001673464,
+        "PROT_V28": 0.4636498740913848,
+        "PROT_V43": 0.7044808015590862,
+        "PROT_V17": 0.7487518877232127,
+        "PROT_V12": 0.39167042290362597
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Predicted VAMP-seq loss from sequence context: zinc/Cys-cluster disruption, core packing, proline introduction and charge changes in the anonymized FASTA fragment only. Region-calibrated probabilities; conclusions limited to the cellular abundance assay."
+    },
+    "prot_02_chaperone_ups_autophagy_flux_conservation": {
+      "values": {
+        "v_max": 2.308130047688051,
+        "k_m": 1.1030370854325648,
+        "feedback": 0.10711019824665029,
+        "nascent_misfold_load": 5.596521739130435,
+        "folding_flux": 0.8034782608695652,
+        "ups_degradation_flux": 0.2646151205657368,
+        "autophagy_flux": 0.9325575069364853,
+        "aggregation_sink": 4.399349111628213
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted 26S v_max, Km and substrate feedback on synthetic folding/UPS/autophagy channels, then allocated an aged load of 6.4 with HSP 0.70, inhibition 0.32, CMA 0.65 and age 1 into folding, UPS, autophagy and aggregation fluxes. Synthetic-benchmark only."
+    },
+    "prot_03_amyloid_tau_nucleation_fragmentation_seeding": {
+      "values": {
+        "k_n": 0.00042061724162270673,
+        "k_plus": 0.7186340516124489,
+        "k_2": 0.02598907791028672,
+        "k_minus": 0.0035969436534738623,
+        "control_lag": 5.45,
+        "control_peak": 0.050117237248723245,
+        "dnajb6_lag": 9.25,
+        "dnajb6_peak": 0.049195412269544346,
+        "hsp70_lag": 7.65,
+        "hsp70_peak": 0.005579422057690996
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted primary/secondary nucleation, elongation and fragmentation on seeded and unseeded synthetic ThT/oligomer traces with simultaneous Euler dt=0.05, then compared control, DNAJB6 (8% primary births) and HSP70 (8% secondary births) at monomer 2.25 without seed. Synthetic-benchmark data only."
+    },
+    "prot_04_isr_perk_eif2a_atf4_bistable_switch": {
+      "values": {
+        "perk_mid": 0.8204404084960011,
+        "chop_threshold": 1.5773904355981618,
+        "chop_gain": 0.6201539993778051,
+        "window_start": 0.36,
+        "window_end": 0.86,
+        "untreated_tipping_load": 2.0300000000000002,
+        "extreme_chop_low": 0.018299883036163353,
+        "extreme_chop_high": 0.9947492763297193,
+        "excess_chop": 0.976449393293556
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted PERK midpoint, CHOP threshold and CHOP self-gain on subthreshold ramps with sequential relaxation, then predicted the chronic ISRIB rescue interval at load 1.42, untreated CHOP tipping load, and terminal CHOP at load 1.6 with ISRIB 0 versus 1. Synthetic."
+    },
+    "prot_05_ribosome_pausing_rqc_aging_collapsing_network": {
+      "values": {
+        "collision_rate": 0.6784876532956382,
+        "ltn_vmax": 1.833392994226754,
+        "ltn_km": 0.8625811725329935,
+        "collapse_age": 75.0,
+        "rescued_age": 86.0,
+        "age85_collisions": 2.9288533639384733,
+        "age85_clearance": 0.7617484259572834,
+        "age85_cat": 1.3302896911416262,
+        "age85_import": 0.33569726039329434
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted collision rate and LTN1 Michaelis parameters on synthetic polysome/CAT/import channels, then scanned integer ages 20-110 for import collapse with all factors at one versus LTN1 1.6, and reported age-85 baseline collisions, clearance, CAT tails and import. Synthetic-benchmark only."
+    },
+    "prot_06_proteostasis_pareto_ups_autophagy_isrib": {
+      "values": {
+        "ups_capacity": 1.1715918754701922,
+        "cooperation": 1.880267084929159,
+        "translation_cost": 0.18835898193614595,
+        "u_ups_activator": 0.2,
+        "u_autophagy_inducer": 0.2,
+        "u_hsp70_coinducer": 1.0,
+        "u_isrib": 0.4,
+        "burden": 1.8099999999999998,
+        "translation_rate": 0.7959450251560867,
+        "ups_share": 0.2597202062321207,
+        "autophagy_share": 0.18367893019081405,
+        "folding_share": 0.4554055300030972,
+        "aggregate_share": 0.10119533357396826,
+        "utility": 0.8962078737168515
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted UPS capacity, autophagy-folding cooperation and translation cost on sparse synthetic perturbations, then maximised noise-free utility on the 0.1 control grid under the 1.85 burden cap and 0.79 translation floor, lexicographically smallest tie. Synthetic."
+    }
+  }
+}

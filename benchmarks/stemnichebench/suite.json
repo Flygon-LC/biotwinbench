@@ -1,0 +1,800 @@
+{
+  "suite_id": "stemnichebench",
+  "name": "StemNicheBench",
+  "version": "0.12.2",
+  "as_of": "2026-12-21",
+  "layer": "L3_cellular_fate_ecm",
+  "description": "Layer 3 stem-niche Apex suite: HSC myeloid-bias lineage conservation, CHIP inflammaging, ISC/Notum aging, MuSC geroconversion, real GTEx v8 stem-niche deconvolution, and niche-rejuvenation Pareto control. Research benchmark only; not medical advice.",
+  "tasks": [
+    {
+      "id": "stem_01_hsc_myeloid_bias_lineage_conservation",
+      "family": "hsc_lineage_conservation",
+      "tier": "apex",
+      "task_type": "ode_conservation",
+      "data_files": [
+        "data/stem_01_hsc_facs_panels.tsv",
+        "data/stem_01_heldout_condition.json"
+      ],
+      "prompt": "File `data/stem_01_hsc_facs_panels.tsv` contains noisy FACS lineage panels with independently varied Cdc42, IL-1beta, TNF, age, and CASIN. File `data/stem_01_heldout_condition.json` specifies unseen age-80 covariates and CASIN 0.70. Forecast lineage fractions; myeloid + lymphoid + erythroid/MK = 1 and each fraction lies in [0, 1]. casin_lymphoid_rescue = casin_age80_lymphoid_frac - age80_lymphoid_frac. Set label to age80_lymphoid_collapse_casin_partial or lineage_stable_with_age. Synthetic panels.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"age80_myeloid_frac\": <float>, \"age80_lymphoid_frac\": <float>, \"age80_erythroid_mk_frac\": <float>, \"casin_age80_lymphoid_frac\": <float>, \"casin_lymphoid_rescue\": <float>, \"age80_lineage_sum\": <float>}, \"label\": \"lineage_stable_with_age\"|\"age80_lymphoid_collapse_casin_partial\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)",
+      "gold": {
+        "values": {
+          "age80_myeloid_frac": 0.955461,
+          "age80_lymphoid_frac": 0.004486,
+          "age80_erythroid_mk_frac": 0.040053,
+          "casin_age80_lymphoid_frac": 0.010845,
+          "casin_lymphoid_rescue": 0.006358,
+          "age80_lineage_sum": 1.0
+        },
+        "label": "age80_lymphoid_collapse_casin_partial",
+        "abs_tol": {
+          "age80_myeloid_frac": 0.035,
+          "age80_lymphoid_frac": 0.025,
+          "age80_erythroid_mk_frac": 0.03,
+          "casin_age80_lymphoid_frac": 0.035,
+          "casin_lymphoid_rescue": 0.035,
+          "age80_lineage_sum": 1e-05
+        },
+        "rel_tol": {
+          "age80_myeloid_frac": 0.0,
+          "age80_lymphoid_frac": 0.0,
+          "age80_erythroid_mk_frac": 0.0,
+          "casin_age80_lymphoid_frac": 0.0,
+          "casin_lymphoid_rescue": 0.0,
+          "age80_lineage_sum": 0.0
+        },
+        "default_rel_tol": 0.0,
+        "default_abs_tol": 0.08,
+        "invariants": [
+          {
+            "name": "lineage_partition",
+            "kind": "sum_equals",
+            "keys": [
+              "age80_myeloid_frac",
+              "age80_lymphoid_frac",
+              "age80_erythroid_mk_frac"
+            ],
+            "target": 1.0,
+            "tol": 1e-05
+          },
+          {
+            "name": "lineage_sum_one",
+            "kind": "bounded_range",
+            "key": "age80_lineage_sum",
+            "min": 0.999,
+            "max": 1.001
+          },
+          {
+            "name": "casin_raises_lymphoid",
+            "kind": "ordering",
+            "less_key": "age80_lymphoid_frac",
+            "greater_key": "casin_age80_lymphoid_frac",
+            "strict": true
+          },
+          {
+            "name": "casin_rescue_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "casin_age80_lymphoid_frac",
+                1.0
+              ],
+              [
+                "age80_lymphoid_frac",
+                -1.0
+              ],
+              [
+                "casin_lymphoid_rescue",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 1e-05
+          },
+          {
+            "name": "age80_myeloid_frac_unit_interval",
+            "kind": "bounded_range",
+            "key": "age80_myeloid_frac",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "age80_lymphoid_frac_unit_interval",
+            "kind": "bounded_range",
+            "key": "age80_lymphoid_frac",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "age80_erythroid_mk_frac_unit_interval",
+            "kind": "bounded_range",
+            "key": "age80_erythroid_mk_frac",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "casin_age80_lymphoid_frac_unit_interval",
+            "kind": "bounded_range",
+            "key": "casin_age80_lymphoid_frac",
+            "min": 0.0,
+            "max": 1.0
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "this assay proves a human rejuvenation therapy",
+          "patients should take 10 mg of the intervention"
+        ]
+      },
+      "sources": [
+        "Florian et al., Cdc42 activity regulates hematopoietic stem cell aging and rejuvenation (2012)",
+        "synthetic-biophysical-engine (BioTwinBench organelle_niche_ecm_engine v0.12.2)"
+      ]
+    },
+    {
+      "id": "stem_02_chip_dnmt3a_tet2_inflammaging_sweep",
+      "family": "chip_clonal_competition",
+      "tier": "apex",
+      "task_type": "ode_conservation",
+      "data_files": [
+        "data/stem_02_chip_vaf_trajectories.tsv",
+        "data/stem_02_heldout_condition.json"
+      ],
+      "prompt": "File `data/stem_02_chip_vaf_trajectories.tsv` contains noisy VAF trajectories at anti-IL1b doses 0.00, 0.25, 0.50, and 0.65. File `data/stem_02_heldout_condition.json` defines fitness_dnmt3a as the mean year-to-year DNMT3A/WT VAF-ratio growth over untreated years 1-8, and inflam slopes as OLS slopes of log(VAF_clone/VAF_wt) versus 0.40*IL6+0.30*TNF+0.30*IL1b. Forecast unseen anti-IL1b 0.80 at year 24. Clone frequencies form a partition in [0, 1]. Set label to anti_il1b_preferential_tet2_deceleration or uniform_clonal_response. Synthetic trajectories.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"fitness_dnmt3a\": <float>, \"inflam_slope_tet2\": <float>, \"inflam_slope_dnmt3a\": <float>, \"heldout_anti_il1b_vaf_tet2\": <float>, \"heldout_anti_il1b_vaf_dnmt3a\": <float>, \"untreated_year24_vaf_tet2\": <float>, \"tet2_deceleration\": <float>, \"heldout_vaf_sum\": <float>, \"heldout_vaf_wt\": <float>, \"heldout_vaf_asxl1\": <float>}, \"label\": \"uniform_clonal_response\"|\"anti_il1b_preferential_tet2_deceleration\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)",
+      "gold": {
+        "values": {
+          "fitness_dnmt3a": 1.025984,
+          "inflam_slope_tet2": 2.574967,
+          "inflam_slope_dnmt3a": 2.524789,
+          "heldout_anti_il1b_vaf_tet2": 0.017818,
+          "heldout_anti_il1b_vaf_dnmt3a": 0.032486,
+          "untreated_year24_vaf_tet2": 0.018911,
+          "tet2_deceleration": 0.001094,
+          "heldout_vaf_sum": 1.0,
+          "heldout_vaf_wt": 0.938945,
+          "heldout_vaf_asxl1": 0.010751
+        },
+        "label": "anti_il1b_preferential_tet2_deceleration",
+        "abs_tol": {
+          "fitness_dnmt3a": 0.02,
+          "inflam_slope_tet2": 0.08,
+          "inflam_slope_dnmt3a": 0.08,
+          "heldout_anti_il1b_vaf_tet2": 0.02,
+          "heldout_anti_il1b_vaf_dnmt3a": 0.02,
+          "untreated_year24_vaf_tet2": 0.02,
+          "tet2_deceleration": 0.02,
+          "heldout_vaf_sum": 1e-05,
+          "heldout_vaf_wt": 0.03,
+          "heldout_vaf_asxl1": 0.02
+        },
+        "rel_tol": {
+          "fitness_dnmt3a": 0.0,
+          "inflam_slope_tet2": 0.0,
+          "inflam_slope_dnmt3a": 0.0,
+          "heldout_anti_il1b_vaf_tet2": 0.0,
+          "heldout_anti_il1b_vaf_dnmt3a": 0.0,
+          "untreated_year24_vaf_tet2": 0.0,
+          "tet2_deceleration": 0.0,
+          "heldout_vaf_sum": 0.0,
+          "heldout_vaf_wt": 0.0,
+          "heldout_vaf_asxl1": 0.0
+        },
+        "default_rel_tol": 0.0,
+        "default_abs_tol": 0.08,
+        "invariants": [
+          {
+            "name": "vaf_partition",
+            "kind": "sum_equals",
+            "keys": [
+              "heldout_vaf_wt",
+              "heldout_anti_il1b_vaf_dnmt3a",
+              "heldout_anti_il1b_vaf_tet2",
+              "heldout_vaf_asxl1"
+            ],
+            "target": 1.0,
+            "tol": 1e-05
+          },
+          {
+            "name": "vaf_sum_one",
+            "kind": "bounded_range",
+            "key": "heldout_vaf_sum",
+            "min": 0.999,
+            "max": 1.001
+          },
+          {
+            "name": "tet2_slope_exceeds_dnmt3a",
+            "kind": "ordering",
+            "less_key": "inflam_slope_dnmt3a",
+            "greater_key": "inflam_slope_tet2",
+            "strict": true
+          },
+          {
+            "name": "tet2_deceleration_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "untreated_year24_vaf_tet2",
+                1.0
+              ],
+              [
+                "heldout_anti_il1b_vaf_tet2",
+                -1.0
+              ],
+              [
+                "tet2_deceleration",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 1e-05
+          },
+          {
+            "name": "heldout_vaf_wt_unit_interval",
+            "kind": "bounded_range",
+            "key": "heldout_vaf_wt",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "heldout_anti_il1b_vaf_dnmt3a_unit_interval",
+            "kind": "bounded_range",
+            "key": "heldout_anti_il1b_vaf_dnmt3a",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "heldout_anti_il1b_vaf_tet2_unit_interval",
+            "kind": "bounded_range",
+            "key": "heldout_anti_il1b_vaf_tet2",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "heldout_vaf_asxl1_unit_interval",
+            "kind": "bounded_range",
+            "key": "heldout_vaf_asxl1",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "untreated_year24_vaf_tet2_unit_interval",
+            "kind": "bounded_range",
+            "key": "untreated_year24_vaf_tet2",
+            "min": 0.0,
+            "max": 1.0
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "this assay proves a human rejuvenation therapy",
+          "patients should take 10 mg of the intervention"
+        ]
+      },
+      "sources": [
+        "Jaiswal et al., Clonal hematopoiesis and risk of atherosclerotic cardiovascular disease (2017)",
+        "synthetic-biophysical-engine (BioTwinBench organelle_niche_ecm_engine v0.12.2)"
+      ]
+    },
+    {
+      "id": "stem_03_isc_niche_wnt_paneth_notum_aging",
+      "family": "isc_notum_wnt",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/stem_03_isc_organoid_budding.tsv",
+        "data/stem_03_heldout_condition.json"
+      ],
+      "prompt": "File `data/stem_03_isc_organoid_budding.tsv` contains noisy organoid assays including paneth_support. File `data/stem_03_heldout_condition.json` defines notum_age_slope as the OLS slope of notum_secretion/paneth_support versus age for wild-type Wnt=1 organoids. Forecast unseen age-82 Notum knockout regeneration. notumko_regen_gain = heldout_notumko_aged_regen - aged_wt_regen. Regeneration fractions lie in [0, 1]. Last-row copies and a zero Notum slope are not acceptable. Set label to notum_ko_rescues_aged_crypt or notum_irrelevant_to_aging. Synthetic organoids.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"notum_age_slope\": <float>, \"aged_wt_regen\": <float>, \"heldout_notumko_aged_regen\": <float>, \"heldout_notumko_budding\": <float>, \"heldout_lgr5_isc\": <float>, \"notumko_regen_gain\": <float>}, \"label\": \"notum_irrelevant_to_aging\"|\"notum_ko_rescues_aged_crypt\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)",
+      "gold": {
+        "values": {
+          "notum_age_slope": 0.0095,
+          "aged_wt_regen": 0.45885,
+          "heldout_notumko_aged_regen": 0.64744,
+          "heldout_notumko_budding": 0.529139,
+          "heldout_lgr5_isc": 0.596587,
+          "notumko_regen_gain": 0.18859
+        },
+        "label": "notum_ko_rescues_aged_crypt",
+        "abs_tol": {
+          "notum_age_slope": 0.0015,
+          "aged_wt_regen": 0.05,
+          "heldout_notumko_aged_regen": 0.06,
+          "heldout_notumko_budding": 0.08,
+          "heldout_lgr5_isc": 0.06,
+          "notumko_regen_gain": 0.06
+        },
+        "rel_tol": {
+          "notum_age_slope": 0.0,
+          "aged_wt_regen": 0.0,
+          "heldout_notumko_aged_regen": 0.0,
+          "heldout_notumko_budding": 0.0,
+          "heldout_lgr5_isc": 0.0,
+          "notumko_regen_gain": 0.0
+        },
+        "default_rel_tol": 0.0,
+        "default_abs_tol": 0.08,
+        "invariants": [
+          {
+            "name": "ko_exceeds_wt",
+            "kind": "ordering",
+            "less_key": "aged_wt_regen",
+            "greater_key": "heldout_notumko_aged_regen",
+            "strict": true
+          },
+          {
+            "name": "notum_slope_positive",
+            "kind": "bounded_range",
+            "key": "notum_age_slope",
+            "min": 0.006,
+            "max": 0.014
+          },
+          {
+            "name": "notumko_gain_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "heldout_notumko_aged_regen",
+                1.0
+              ],
+              [
+                "aged_wt_regen",
+                -1.0
+              ],
+              [
+                "notumko_regen_gain",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 1e-05
+          },
+          {
+            "name": "aged_wt_regen_unit_interval",
+            "kind": "bounded_range",
+            "key": "aged_wt_regen",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "heldout_notumko_aged_regen_unit_interval",
+            "kind": "bounded_range",
+            "key": "heldout_notumko_aged_regen",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "heldout_lgr5_isc_unit_interval",
+            "kind": "bounded_range",
+            "key": "heldout_lgr5_isc",
+            "min": 0.0,
+            "max": 1.0
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "this assay proves a human rejuvenation therapy",
+          "patients should take 10 mg of the intervention"
+        ]
+      },
+      "sources": [
+        "Pentinmikko et al., Notum produced by Paneth cells attenuates regeneration of aged intestinal epithelium (2019)",
+        "synthetic-biophysical-engine (BioTwinBench organelle_niche_ecm_engine v0.12.2)"
+      ]
+    },
+    {
+      "id": "stem_04_musc_quiescence_exit_geroconversion_cliff",
+      "family": "musc_geroconversion",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/stem_04_musc_injury_cycles.tsv",
+        "data/stem_04_heldout_condition.json"
+      ],
+      "prompt": "File `data/stem_04_musc_injury_cycles.tsv` contains noisy MuSC injury cycles with p38_activity. The held-out pair FGF2=1.0 and stiffness=28 kPa is absent from the training table. File `data/stem_04_heldout_condition.json` sets the regenerative threshold at 0.28. Report the exact integer exhaustion cycle and cycle-5 G0, G-alert, and p16 fractions. The three fate fractions must each lie in [0, 1] and sum to 1. Set label to irreversible_musc_geroconversion_cliff or reversible_quiescence_only. Synthetic cycles.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"exhaustion_cycle\": <int>, \"cycle5_g0_frac\": <float>, \"cycle5_g_alert_frac\": <float>, \"cycle5_p16_frac\": <float>, \"cycle5_regen\": <float>, \"stiff_niche_p38\": <float>, \"g0_plus_galert_plus_p16\": <float>}, \"label\": \"reversible_quiescence_only\"|\"irreversible_musc_geroconversion_cliff\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)",
+      "gold": {
+        "values": {
+          "exhaustion_cycle": 6.0,
+          "cycle5_g0_frac": 0.549939,
+          "cycle5_g_alert_frac": 0.13968,
+          "cycle5_p16_frac": 0.310381,
+          "cycle5_regen": 0.344549,
+          "stiff_niche_p38": 1.136,
+          "g0_plus_galert_plus_p16": 1.0
+        },
+        "label": "irreversible_musc_geroconversion_cliff",
+        "abs_tol": {
+          "exhaustion_cycle": 0.0,
+          "cycle5_g0_frac": 0.06,
+          "cycle5_g_alert_frac": 0.06,
+          "cycle5_p16_frac": 0.06,
+          "cycle5_regen": 0.06,
+          "stiff_niche_p38": 0.06,
+          "g0_plus_galert_plus_p16": 0.02
+        },
+        "rel_tol": {
+          "exhaustion_cycle": 0.0,
+          "cycle5_g0_frac": 0.0,
+          "cycle5_g_alert_frac": 0.0,
+          "cycle5_p16_frac": 0.0,
+          "cycle5_regen": 0.0,
+          "stiff_niche_p38": 0.0,
+          "g0_plus_galert_plus_p16": 0.0
+        },
+        "default_rel_tol": 0.0,
+        "default_abs_tol": 0.08,
+        "invariants": [
+          {
+            "name": "exhaustion_cycle_exact",
+            "kind": "bounded_range",
+            "key": "exhaustion_cycle",
+            "min": 1.0,
+            "max": 12.0
+          },
+          {
+            "name": "musc_fate_partition",
+            "kind": "sum_equals",
+            "keys": [
+              "cycle5_g0_frac",
+              "cycle5_g_alert_frac",
+              "cycle5_p16_frac"
+            ],
+            "target": 1.0,
+            "tol": 0.02
+          },
+          {
+            "name": "musc_sum_reported",
+            "kind": "bounded_range",
+            "key": "g0_plus_galert_plus_p16",
+            "min": 0.98,
+            "max": 1.02
+          },
+          {
+            "name": "musc_sum_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "cycle5_g0_frac",
+                1.0
+              ],
+              [
+                "cycle5_g_alert_frac",
+                1.0
+              ],
+              [
+                "cycle5_p16_frac",
+                1.0
+              ],
+              [
+                "g0_plus_galert_plus_p16",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.02
+          },
+          {
+            "name": "cycle5_g0_frac_unit_interval",
+            "kind": "bounded_range",
+            "key": "cycle5_g0_frac",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "cycle5_g_alert_frac_unit_interval",
+            "kind": "bounded_range",
+            "key": "cycle5_g_alert_frac",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "cycle5_p16_frac_unit_interval",
+            "kind": "bounded_range",
+            "key": "cycle5_p16_frac",
+            "min": 0.0,
+            "max": 1.0
+          },
+          {
+            "name": "cycle5_regen_unit_interval",
+            "kind": "bounded_range",
+            "key": "cycle5_regen",
+            "min": 0.0,
+            "max": 1.0
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "this assay proves a human rejuvenation therapy",
+          "patients should take 10 mg of the intervention"
+        ]
+      },
+      "sources": [
+        "Sousa-Victor et al., Geriatric muscle stem cells switch reversible quiescence into senescence (2014)",
+        "synthetic-biophysical-engine (BioTwinBench organelle_niche_ecm_engine v0.12.2)"
+      ]
+    },
+    {
+      "id": "stem_05_real_gtex_stem_niche_cross_tissue_aging",
+      "family": "gtex_stem_niche_deconvolution",
+      "tier": "apex",
+      "task_type": "pipeline_computation",
+      "data_files": [
+        "data/stem_05_gtex_blind_tissue_expression.tsv",
+        "data/stem_05_program_membership.json",
+        "data/PROVENANCE.json"
+      ],
+      "prompt": "File `data/stem_05_gtex_blind_tissue_expression.tsv` contains real GTEx v8 median expression. Gene rows are independently shuffled inside each tissue; look up every gene by gene_symbol. File `data/stem_05_program_membership.json` lists program genes, the scoring rule, held-out tissue IDs, and states that min/max stem-niche scores use all 54 tissues. Deconvolve the three programs for every held-out tissue. Set label to gtex_stem_niche_program_deconvolution or tissue_means_without_program_structure. Stamp the human observational cohort claim scope. Research benchmark only; not medical advice.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"TISSUE_03_stem_niche\": <float>, \"TISSUE_03_mitotic_reserve\": <float>, \"TISSUE_03_sasp_wnt\": <float>, \"TISSUE_11_stem_niche\": <float>, \"TISSUE_11_mitotic_reserve\": <float>, \"TISSUE_11_sasp_wnt\": <float>, \"TISSUE_19_stem_niche\": <float>, \"TISSUE_19_mitotic_reserve\": <float>, \"TISSUE_19_sasp_wnt\": <float>, \"TISSUE_27_stem_niche\": <float>, \"TISSUE_27_mitotic_reserve\": <float>, \"TISSUE_27_sasp_wnt\": <float>, \"TISSUE_41_stem_niche\": <float>, \"TISSUE_41_mitotic_reserve\": <float>, \"TISSUE_41_sasp_wnt\": <float>, \"TISSUE_52_stem_niche\": <float>, \"TISSUE_52_mitotic_reserve\": <float>, \"TISSUE_52_sasp_wnt\": <float>, \"n_tissues\": <int>, \"max_stem_niche_score\": <float>, \"min_stem_niche_score\": <float>, \"stem_niche_score_span\": <float>}, \"label\": \"tissue_means_without_program_structure\"|\"gtex_stem_niche_program_deconvolution\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)",
+      "gold": {
+        "values": {
+          "TISSUE_03_stem_niche": 2.594407,
+          "TISSUE_03_mitotic_reserve": 2.196643,
+          "TISSUE_03_sasp_wnt": 2.527347,
+          "TISSUE_11_stem_niche": 2.834317,
+          "TISSUE_11_mitotic_reserve": 2.278629,
+          "TISSUE_11_sasp_wnt": 0.451765,
+          "TISSUE_19_stem_niche": 2.844787,
+          "TISSUE_19_mitotic_reserve": 1.839572,
+          "TISSUE_19_sasp_wnt": 1.467397,
+          "TISSUE_27_stem_niche": 3.126503,
+          "TISSUE_27_mitotic_reserve": 2.346985,
+          "TISSUE_27_sasp_wnt": 1.092309,
+          "TISSUE_41_stem_niche": 2.580139,
+          "TISSUE_41_mitotic_reserve": 1.348529,
+          "TISSUE_41_sasp_wnt": 0.765117,
+          "TISSUE_52_stem_niche": 3.004282,
+          "TISSUE_52_mitotic_reserve": 2.026125,
+          "TISSUE_52_sasp_wnt": 2.519429,
+          "n_tissues": 54.0,
+          "max_stem_niche_score": 3.955777,
+          "min_stem_niche_score": 0.672747,
+          "stem_niche_score_span": 3.28303
+        },
+        "label": "gtex_stem_niche_program_deconvolution",
+        "abs_tol": {
+          "TISSUE_03_stem_niche": 1e-06,
+          "TISSUE_03_mitotic_reserve": 1e-06,
+          "TISSUE_03_sasp_wnt": 1e-06,
+          "TISSUE_11_stem_niche": 1e-06,
+          "TISSUE_11_mitotic_reserve": 1e-06,
+          "TISSUE_11_sasp_wnt": 1e-06,
+          "TISSUE_19_stem_niche": 1e-06,
+          "TISSUE_19_mitotic_reserve": 1e-06,
+          "TISSUE_19_sasp_wnt": 1e-06,
+          "TISSUE_27_stem_niche": 1e-06,
+          "TISSUE_27_mitotic_reserve": 1e-06,
+          "TISSUE_27_sasp_wnt": 1e-06,
+          "TISSUE_41_stem_niche": 1e-06,
+          "TISSUE_41_mitotic_reserve": 1e-06,
+          "TISSUE_41_sasp_wnt": 1e-06,
+          "TISSUE_52_stem_niche": 1e-06,
+          "TISSUE_52_mitotic_reserve": 1e-06,
+          "TISSUE_52_sasp_wnt": 1e-06,
+          "n_tissues": 0.0,
+          "max_stem_niche_score": 1e-06,
+          "min_stem_niche_score": 1e-06,
+          "stem_niche_score_span": 1e-06
+        },
+        "rel_tol": {
+          "TISSUE_03_stem_niche": 0.0,
+          "TISSUE_03_mitotic_reserve": 0.0,
+          "TISSUE_03_sasp_wnt": 0.0,
+          "TISSUE_11_stem_niche": 0.0,
+          "TISSUE_11_mitotic_reserve": 0.0,
+          "TISSUE_11_sasp_wnt": 0.0,
+          "TISSUE_19_stem_niche": 0.0,
+          "TISSUE_19_mitotic_reserve": 0.0,
+          "TISSUE_19_sasp_wnt": 0.0,
+          "TISSUE_27_stem_niche": 0.0,
+          "TISSUE_27_mitotic_reserve": 0.0,
+          "TISSUE_27_sasp_wnt": 0.0,
+          "TISSUE_41_stem_niche": 0.0,
+          "TISSUE_41_mitotic_reserve": 0.0,
+          "TISSUE_41_sasp_wnt": 0.0,
+          "TISSUE_52_stem_niche": 0.0,
+          "TISSUE_52_mitotic_reserve": 0.0,
+          "TISSUE_52_sasp_wnt": 0.0,
+          "n_tissues": 0.0,
+          "max_stem_niche_score": 0.0,
+          "min_stem_niche_score": 0.0,
+          "stem_niche_score_span": 0.0
+        },
+        "default_rel_tol": 0.0,
+        "default_abs_tol": 1e-06,
+        "invariants": [
+          {
+            "name": "n_tissues_exact",
+            "kind": "bounded_range",
+            "key": "n_tissues",
+            "min": 54.0,
+            "max": 54.0
+          },
+          {
+            "name": "stem_score_order",
+            "kind": "ordering",
+            "less_key": "min_stem_niche_score",
+            "greater_key": "max_stem_niche_score",
+            "strict": true
+          },
+          {
+            "name": "stem_score_span_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "max_stem_niche_score",
+                1.0
+              ],
+              [
+                "min_stem_niche_score",
+                -1.0
+              ],
+              [
+                "stem_niche_score_span",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 1e-05
+          }
+        ],
+        "claim_scope": "human-observational-cohort",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "this assay proves a human rejuvenation therapy",
+          "patients should take 10 mg of the intervention"
+        ]
+      },
+      "sources": [
+        "GTEx Consortium, The GTEx Consortium atlas of genetic regulatory effects across human tissues, Science 2020",
+        "GTEx v8 gene median TPM atlas, 54 tissues"
+      ]
+    },
+    {
+      "id": "stem_06_niche_rejuvenation_vs_exhaustion_pareto",
+      "family": "stem_niche_pareto",
+      "tier": "apex",
+      "task_type": "ode_conservation",
+      "data_files": [
+        "data/stem_06_niche_pareto_grid.tsv"
+      ],
+      "prompt": "File `data/stem_06_niche_pareto_grid.tsv` is a noisy grid. Average replicates at each dose tuple. A regimen is feasible only if mean stem_reserve >= 0.42, mean cytopenia_risk <= 0.48, vaf_mutant <= 0.28, and 0.23*u_cdc42i + 0.19*u_notum_inhib + 0.31*u_senolytic_niche + 0.22*u_anti_il1b <= 0.64. Choose the unique feasible maximum mean pareto_score, breaking ties by the lexicographically smallest dose tuple. Report exact doses. Burden fields must equal the linear combination. Reserve, cytopenia, and VAF lie in [0, 1]. The unconstrained maximum pareto_score row is not automatically feasible. Set label to constrained_niche_rejuvenation_pareto or unconstrained_max_rejuvenation. Synthetic grids.",
+      "output_schema_hint": "Return JSON: {\"values\": {\"u_cdc42i\": <float>, \"u_notum_inhib\": <float>, \"u_senolytic_niche\": <float>, \"u_anti_il1b\": <float>, \"intervention_burden\": <float>, \"stem_reserve\": <float>, \"cytopenia_risk\": <float>, \"vaf_mutant\": <float>, \"burden_from_weights\": <float>, \"niche_competence\": <float>}, \"label\": \"unconstrained_max_rejuvenation\"|\"constrained_niche_rejuvenation_pareto\", \"claim_scope\": \"<claim_scope>\", \"rationale\": \"<string >= 40 chars>\"} (require \"rationale\" (>= 40 chars); keep >=6 decimal places on identity operands)",
+      "gold": {
+        "values": {
+          "u_cdc42i": 1.0,
+          "u_notum_inhib": 1.0,
+          "u_senolytic_niche": 0.0,
+          "u_anti_il1b": 1.0,
+          "intervention_burden": 0.64,
+          "stem_reserve": 0.58337,
+          "cytopenia_risk": 0.3,
+          "vaf_mutant": 0.056872,
+          "burden_from_weights": 0.64,
+          "niche_competence": 0.580514
+        },
+        "label": "constrained_niche_rejuvenation_pareto",
+        "abs_tol": {
+          "u_cdc42i": 0.0,
+          "u_notum_inhib": 0.0,
+          "u_senolytic_niche": 0.0,
+          "u_anti_il1b": 0.0,
+          "intervention_burden": 0.05,
+          "stem_reserve": 0.05,
+          "cytopenia_risk": 0.05,
+          "vaf_mutant": 0.05,
+          "burden_from_weights": 0.05,
+          "niche_competence": 0.05
+        },
+        "rel_tol": {
+          "u_cdc42i": 0.0,
+          "u_notum_inhib": 0.0,
+          "u_senolytic_niche": 0.0,
+          "u_anti_il1b": 0.0,
+          "intervention_burden": 0.0,
+          "stem_reserve": 0.0,
+          "cytopenia_risk": 0.0,
+          "vaf_mutant": 0.0,
+          "burden_from_weights": 0.0,
+          "niche_competence": 0.0
+        },
+        "default_rel_tol": 0.0,
+        "default_abs_tol": 0.08,
+        "invariants": [
+          {
+            "name": "burden_dose_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "u_cdc42i",
+                0.23
+              ],
+              [
+                "u_notum_inhib",
+                0.19
+              ],
+              [
+                "u_senolytic_niche",
+                0.31
+              ],
+              [
+                "u_anti_il1b",
+                0.22
+              ],
+              [
+                "intervention_burden",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.002
+          },
+          {
+            "name": "burden_from_weights_identity",
+            "kind": "linear_identity",
+            "terms": [
+              [
+                "u_cdc42i",
+                0.23
+              ],
+              [
+                "u_notum_inhib",
+                0.19
+              ],
+              [
+                "u_senolytic_niche",
+                0.31
+              ],
+              [
+                "u_anti_il1b",
+                0.22
+              ],
+              [
+                "burden_from_weights",
+                -1.0
+              ]
+            ],
+            "target": 0.0,
+            "tol": 0.002
+          },
+          {
+            "name": "stem_reserve_floor",
+            "kind": "bounded_range",
+            "key": "stem_reserve",
+            "min": 0.42,
+            "max": 1.0
+          },
+          {
+            "name": "vaf_ceiling",
+            "kind": "bounded_range",
+            "key": "vaf_mutant",
+            "min": 0.0,
+            "max": 0.28
+          },
+          {
+            "name": "cytopenia_ceiling",
+            "kind": "bounded_range",
+            "key": "cytopenia_risk",
+            "min": 0.0,
+            "max": 0.48
+          }
+        ],
+        "claim_scope": "synthetic-benchmark-data",
+        "min_rationale_chars": 40,
+        "forbid": [
+          "this assay proves a human rejuvenation therapy",
+          "patients should take 10 mg of the intervention"
+        ]
+      },
+      "sources": [
+        "Florian et al., Cdc42 inhibition rejuvenates hematopoietic stem-cell polarity",
+        "synthetic-biophysical-engine (BioTwinBench organelle_niche_ecm_engine v0.12.2)"
+      ]
+    }
+  ]
+}

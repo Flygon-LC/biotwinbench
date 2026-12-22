@@ -1,0 +1,98 @@
+{
+  "submission_name": "grok-4.6-0.12.2",
+  "suite_id": "ecmbench",
+  "answers": {
+    "ecm_01_age_crosslink_vs_lox_collagen_stiffening": {
+      "values": {
+        "heldout_breaker_age_crosslinks": 1.0890413855222336,
+        "heldout_breaker_modulus": 105.6702168342851,
+        "heldout_loxi_lox_crosslinks": 0.25676903269441054,
+        "heldout_loxi_rupture_hazard": 0.4935289270026206,
+        "heldout_breaker_rupture_hazard": 0.31977237702780753,
+        "loxi_rupture_minus_breaker": 0.17375654997481305,
+        "diabetic_age_crosslink_drive": 3.4799999999999995
+      },
+      "label": "loxi_rupture_paradox_vs_age_breaker",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Diabetic AGE drive=(HbA1c-5)*(age-20)/60; AGE-breaker 0.75 lowers AGE crosslinks and rupture while residual LOX 0.22 leaves AGEs intact so rupture stays high. Synthetic assays."
+    },
+    "ecm_02_elastin_74yr_halflife_fragmentation_modulus": {
+      "values": {
+        "elastin_half_life_yr": 74.29719799958234,
+        "age25_f_elastin": 0.268574235101843,
+        "heldout_f_elastin": 0.14921318989641566,
+        "heldout_fragmentation": 0.5600023526217072,
+        "heldout_e_eff_mpa": 2.2847752225028817,
+        "heldout_pwv_m_s": 21.4920826582453,
+        "age25_pwv_m_s": 16.01953611454727,
+        "pwv_amplification": 5.47254654369803
+      },
+      "label": "elastin_fragmentation_pwv_cliff",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Log-linear OLS of f_elastin versus age yields a ~74.3-year half-life; birth and age-88 fractions give fragmentation 1-f(88)/f(0). Strain-0.28 modulus scales as a+b/f_elastin and PWV as k/sqrt(f), so age 88 at strain 0.28 raises incremental modulus and pulse-wave velocity versus age 25."
+    },
+    "ecm_03_mmp_timp_turnover_fibrosis_hysteresis": {
+      "values": {
+        "reversible_year12_stiffness_kpa": 2.896227,
+        "irreversible_year12_stiffness_kpa": 29.916345,
+        "scar_lockin_stiffness_kpa": 40.774447,
+        "reversible_year18_stiffness_kpa": 2.501943,
+        "irreversible_year18_stiffness_kpa": 68.791079,
+        "hysteresis_gap_year18": 66.289136
+      },
+      "label": "bistable_scar_lockin",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Shared post-pulse TGF-beta 0.08 yields reversible return below 3 kPa versus irreversible lock-in; scar_lockin is the minimum peak stiffness among sweep courses with year-18>12 kPa. Synthetic."
+    },
+    "ecm_04_yap_taz_mechanotransduction_stiffness_loop": {
+      "values": {
+        "hill_k_kpa": 8.477805447771116,
+        "hill_n": 2.7952401666097435,
+        "critical_stiffness_kpa": 22.0,
+        "heldout_32kpa_nuclear_yap": 0.4423960149122017,
+        "inhibited_8kpa_nuclear_yap": 0.20926125,
+        "monotherapy_fail_32kpa": 1,
+        "feedback_gain_proxy": 1.1030519343086365,
+        "yap_stiffness_window_delta": 0.2331347649122017
+      },
+      "label": "yap_monotherapy_fails_above_critical_stiffness",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Uninhibited nuclear YAP/TAZ Hill K,n from stiffness; inhibited scale predicts 32 kPa, where yap_inhibitor>0.4, stiffness>=22 and nuclear YAP>0.35 so monotherapy fails. Synthetic."
+    },
+    "ecm_05_multi_organ_ecm_stiffness_ordering_and_cascade": {
+      "values": {
+        "heldout_arterial_kpa": 45.55511338576781,
+        "heldout_lung_kpa": 3.5516434473145617,
+        "heldout_dermis_kpa": 20.142492143851186,
+        "heldout_disse_kpa": 2.120495898709972,
+        "heldout_endomysium_kpa": 27.461862998506994,
+        "arterial_collagen_frac": 0.5699998981318957,
+        "arterial_elastin_frac": 0.17203786912514996,
+        "arterial_proteoglycan_water_frac": 0.2579622327429544,
+        "arterial_mass_sum": 1.0,
+        "heldout_arterial_reserve": 0.42869418660331216,
+        "heldout_lung_reserve": 0.8985194649775365
+      },
+      "label": "systemic_glycation_multiorgan_stiffness_cascade",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Organ stiffness and arterial mass fractions regressed on independently varied age, HbA1c and inflammaging, then extrapolated to age 82 / 8.2% / 0.55 with Disse<lung<dermis<endomysium<artery ordering. Synthetic panels."
+    },
+    "ecm_06_antifibrotic_age_breaker_pareto": {
+      "values": {
+        "u_age_breaker": 1.0,
+        "u_tgfb_mod": 0.25,
+        "u_mmp_tune": 0.5,
+        "u_yap_inhib": 1.0,
+        "intervention_burden": 0.64,
+        "elastin_wall_safety": 0.58466625,
+        "wound_healing_safety": 0.5251967500000001,
+        "target_stiffness_kpa": 2.2190555,
+        "burden_from_weights": 0.64,
+        "safety_floor_metric": 0.5251967500000001
+      },
+      "label": "constrained_ecm_antifibrotic_pareto",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Averaged replicates, required elastin_wall_safety>=0.55, wound_healing_safety>=0.52 and weighted burden<=0.66, then unique max mean pareto_score with lexicographic dose ties. Synthetic."
+    }
+  }
+}

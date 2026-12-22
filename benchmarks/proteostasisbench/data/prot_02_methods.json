@@ -1,0 +1,38 @@
+{
+  "inputs": [
+    "load",
+    "HSP70_HSP90",
+    "inhibition",
+    "CMA",
+    "age"
+  ],
+  "channels": [
+    "pulse_chase",
+    "Ub_conjugates",
+    "proteolysis",
+    "insoluble_dye"
+  ],
+  "parameter_bounds": {
+    "v_max": [
+      0.5,
+      5
+    ],
+    "k_m": [
+      0.18,
+      3.8
+    ],
+    "feedback": [
+      0.02,
+      0.4
+    ]
+  },
+  "units": "Synthetic normalized units unless specified. All rates use the assay time unit.",
+  "noise": "Independent Gaussian error. SD is 0.003 plus 0.009 times absolute channel mean.",
+  "protocol": [
+    "Inputs L,H,I,C,A. Folding F is Michaelis–Menten on L with capacity 1.65H and half-load 1.8+A.",
+    "Pool P is the unfolded remainder. UPS flux U is Michaelis–Menten on P with v_max and k_m,",
+    "multiplied by (1-I)/(1+feedback*P²+.6A), capped at P. Of the remainder R after UPS, divert",
+    "fraction C/(1+C+A+.2R) to autophagy J. Unconsumed material aggregates as G.",
+    "Channels give F+.18J, P/(.4+U), U+.6J, G/(1+G)."
+  ]
+}

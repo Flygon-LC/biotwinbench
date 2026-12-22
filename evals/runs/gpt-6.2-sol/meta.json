@@ -3,7 +3,14 @@
   "display_name": "GPT-6.2 Sol",
   "provider": "codex",
   "track": "agentic-python",
-  "protocol": "blind-agentic-python-0.12.1-162-tasks",
+  "protocol": "blind-agentic-python-0.12.2-partial",
   "halted_or_refused": false,
-  "refusal_note": "Full 162/162 coverage (48/48 Apex), zero author overlap"
+  "refusal_note": "Prior run plus 30 new tasks. Trajectory and HPA excluded.",
+  "excluded_suites": [
+    "trajectorybench"
+  ],
+  "excluded_tasks": [
+    "vis_07_real_hpa_subcellular_colocalization_if",
+    "vis_08_real_hpa_nuclear_lamina_morphometry_if"
+  ]
 }

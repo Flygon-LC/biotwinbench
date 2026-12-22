@@ -1,0 +1,151 @@
+{
+  "submission_name": "grok-4.6-0.12.2",
+  "suite_id": "ddrbench",
+  "answers": {
+    "ddr_01_real_mavedb_repair_factor_dms": {
+      "scores": {
+        "DDR_V35": 0.4894145517626082,
+        "DDR_V41": 0.69230442149594,
+        "DDR_V32": 0.5902739405273074,
+        "DDR_V12": 0.5549718453078787,
+        "DDR_V02": 0.22842393586549625,
+        "DDR_V11": 0.6157210611624498,
+        "DDR_V28": 0.4516641233157186,
+        "DDR_V44": 0.5105854482373919,
+        "DDR_V37": 0.4554611341157634,
+        "DDR_V31": 0.30008434146254054,
+        "DDR_V49": 0.3827989741561858,
+        "DDR_V25": 0.49197653379260997,
+        "DDR_V50": 0.7124315060222611,
+        "DDR_V36": 0.4750737433153177,
+        "DDR_V09": 0.5695805589334828,
+        "DDR_V06": 0.6535124436805939,
+        "DDR_V55": 0.7604560556136055,
+        "DDR_V03": 0.7756656809927928,
+        "DDR_V33": 0.35847407098130596,
+        "DDR_V21": 0.39423631153789884,
+        "DDR_V52": 0.5257764812788845,
+        "DDR_V26": 0.4682105335422509,
+        "DDR_V24": 0.5080234662073901,
+        "DDR_V46": 0.6749883360068343,
+        "DDR_V59": 0.21299857452117865,
+        "DDR_V43": 0.6381876743189511,
+        "DDR_V08": 0.2577081031841496,
+        "DDR_V47": 0.7816566399491012,
+        "DDR_V48": 0.43785297029649783,
+        "DDR_V17": 0.6692981817000773,
+        "DDR_V04": 0.684414636935024,
+        "DDR_V42": 0.39869175394462425,
+        "DDR_V27": 0.5221766942697805,
+        "DDR_V39": 0.6165998873774292,
+        "DDR_V38": 0.5735786808529393,
+        "DDR_V57": 0.5394109405114113,
+        "DDR_V19": 0.3546517327353031,
+        "DDR_V51": 0.5556657833518867,
+        "DDR_V30": 0.31836284023278616,
+        "DDR_V53": 0.4191696805891335,
+        "DDR_V16": 0.6393970538247974,
+        "DDR_V40": 0.7262859797609023,
+        "DDR_V14": 0.598533045320651,
+        "DDR_V45": 0.22904922853425613,
+        "DDR_V10": 0.33740698469540165,
+        "DDR_V54": 0.3415096563675125,
+        "DDR_V58": 0.6608759266784534,
+        "DDR_V20": 0.7912290530215087,
+        "DDR_V23": 0.40843279452001924,
+        "DDR_V29": 0.29861677334928327,
+        "DDR_V18": 0.7209854440625053,
+        "DDR_V34": 0.2591653992147549,
+        "DDR_V13": 0.2733134783506862,
+        "DDR_V07": 0.379003586633067,
+        "DDR_V15": 0.24395091993479653,
+        "DDR_V22": 0.6984401554711721,
+        "DDR_V05": 0.4247028200540605,
+        "DDR_V01": 0.5379095446682446,
+        "DDR_V60": 0.3271853092111076,
+        "DDR_V56": 0.27288601219262565
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Scored each substitution from FASTA-window hydrophobicity, burial, charge/volume change and Cys/aromatic context without external lookup; probabilities are region-calibrated sigmoids. Conclusions limited to the cellular enrichment assay."
+    },
+    "ddr_02_dsb_pathway_choice_hr_nhej_mmej": {
+      "values": {
+        "resection_rate": 1.725351717283757,
+        "joining_rate": 0.5609722108084209,
+        "strand_rate": 2.3207554587075045,
+        "c_nhej": 0.13328368827659975,
+        "hr": 0.5713082419877379,
+        "alt_mmej": 0.2067856488149636,
+        "ssa": 0.0886224209206987,
+        "hr_rescue_fold": 5.969577520027502
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted competing exponential resection versus ligation clocks on the synthetic channel grid, then evaluated noise-free S/G2 BRCA1-deficient 53BP1-null fractions and HR rescue versus BRCA1 deficiency alone. Limited to the synthetic assay; no clinical PARP-inhibitor claim. 53BP1 loss can reopen resection and restore HR, a model mechanism of PARP-inhibitor resistance."
+    },
+    "ddr_03_atm_atr_chk_parpi_synthetic_lethality": {
+      "values": {
+        "fork_scale": 1.238642518330612,
+        "checkpoint_mid": 0.8399432730435331,
+        "catastrophe_cliff": 1.1406089132722341,
+        "wt_survival": 0.5806049075132849,
+        "brca2_survival": 0.04714097814835009,
+        "therapeutic_index": 12.316352573044897,
+        "bliss_excess": 0.7096239964309375,
+        "irreversible_dose": 0.24
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted PARP trapping, ATR-CHK1 logistic checkpoint and catastrophe cliff on the single-agent synthetic grids, then evaluated noise-free survival, Bliss excess killing and the first PARPi dose where mitotic pressure reaches the cliff at ATRi 0.45 in the BRCA2-deficient background. Synthetic-benchmark only."
+    },
+    "ddr_04_wrn_blm_progeria_g4_replication_stress": {
+      "values": {
+        "unwinding": 2.625854318808057,
+        "dissolution": 3.4136733273254514,
+        "lag_rate": 0.3623420294706026,
+        "fiber_speed": 0.3181818181818182,
+        "sce": 0.7120728947925143,
+        "telomere_loss": 0.9181826366634965,
+        "aging_fold": 6.288865576490324,
+        "bottleneck": 3.0,
+        "best_gain": 0.9181826366634962
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted WRN G4 unwinding, BLM dissolution and lagging-strand hazard on synthetic fiber/SCE/stall/loss readouts, then forecast WRN-null BLM-intact stabilizer-1 load-2.4 aging fold versus unstabilized WT and compared three bottleneck rescues. Synthetic only."
+    },
+    "ddr_05_chromothripsis_micronucleus_cgas_sting": {
+      "values": {
+        "rupture_rate": 0.5291089450957707,
+        "trex_clearance": 0.7068796894390836,
+        "pareto_shape": 1.784987098736499,
+        "ruptured": 0.9914513380543213,
+        "chromothripsis": 0.5932768062848236,
+        "inflammation": 0.8983518648294003,
+        "clonal_survival": 0.15411527622139476,
+        "inflammation_gain": 0.8160512357811267,
+        "survival_cost": 0.3411541789298744
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted rupture hazard, TREX1 cytosolic decay and Pareto shard shape to population biopsy channels targeting noise-free expectations, then predicted CIN 3 time 3 TREX1-null rupture, chromothripsis, inflammation and clonal survival versus intact TREX1. Synthetic."
+    },
+    "ddr_06_ddr_cross_axis_pareto_checkpoint_vs_cancer": {
+      "values": {
+        "kill_scale": 1.7208307633531714,
+        "injury_scale": 0.47010026847079417,
+        "repair_scale": 1.3034342314248188,
+        "u_parpi": 0.6,
+        "u_atri": 0.0,
+        "u_senolytic_ddr": 0.8,
+        "u_nad_boost": 0.6,
+        "burden": 1.6300000000000003,
+        "marrow_survival": 0.7268611802841315,
+        "residual_unrepaired": 0.11613646120538945,
+        "c_nhej": 0.3702046235788945,
+        "hr": 0.4442455482946734,
+        "alt_mmej": 0.06941336692104272,
+        "clearance": 0.7706482569501069,
+        "utility": 0.9401271400943667
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted kill, injury and repair scales on synthetic single and paired DDR regimen channels, then maximised noise-free utility on the 0.1 control grid under the burden, marrow-survival and residual-DSB caps, taking the lexicographically smallest tied tuple. Synthetic-benchmark data only."
+    }
+  }
+}

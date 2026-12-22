@@ -1,0 +1,41 @@
+{
+  "inputs": [
+    "WRN_LOF",
+    "BLM_LOF",
+    "G4_stabilizer",
+    "load"
+  ],
+  "channels": [
+    "fiber_track",
+    "SCE",
+    "G4_stall",
+    "lagging_loss"
+  ],
+  "parameter_bounds": {
+    "unwinding": [
+      0.4,
+      6
+    ],
+    "dissolution": [
+      0.5,
+      9
+    ],
+    "lag_rate": [
+      0.05,
+      1.2
+    ]
+  },
+  "units": "Synthetic normalized units unless specified. All rates use the assay time unit.",
+  "noise": "Independent Gaussian error. SD is 0.003 plus 0.009 times absolute channel mean.",
+  "protocol": [
+    "Inputs W,B,G,L. Effective stall load X=L*(.25+G)/(1+unwinding*(1-W)+.4*(1-B)).",
+    "Fiber speed is reciprocal of 1+X+.14B. SCE scales 1+X by division by 1+dissolution*(1-B).",
+    "Lagging telomere loss follows a single exponential event with cumulative hazard",
+    "lag_rate*(.16+X)*(1+2W). Readouts give speed, SCE, X/(1+X), loss.",
+    "Aging index adds twice loss, .4 times SCE and the deficit from unit speed.",
+    "Compare three interventions separately. bottleneck=1 halves WRN deficit,",
+    "bottleneck=2 halves G4 stabilization, and bottleneck=3 halves lagging loss downstream.",
+    "Report the bottleneck with the largest absolute index reduction (best_gain).",
+    "Break ties by choosing the smaller bottleneck value."
+  ]
+}

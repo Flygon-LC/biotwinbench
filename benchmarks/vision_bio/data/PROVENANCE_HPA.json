@@ -1,0 +1,210 @@
+{
+  "suite_id": "vision_bio",
+  "expansion_version": "0.12.2",
+  "verified_as_of": "2026-12-21",
+  "builder": "scripts/build_vision_bio_hpa_v0122.py",
+  "upstream_attribution": "Human Protein Atlas (https://www.proteinatlas.org) Subcellular Section immunofluorescence microscopy images, licensed under Creative Commons Attribution-ShareAlike 3.0 International (CC-BY-SA-3.0). Citation: Thul PJ et al. (2017) A subcellular map of the human proteome. Science 356(6340):eaal3321.",
+  "zero_metadata_png_guarantee": "Generated PNGs contain strictly [IHDR, IDAT, IEND] chunks via pure-NumPy/zlib encoding with zero EXIF/tEXt/iTXt/zTXt chunks and zero gene symbols, Ensembl IDs, or antibody IDs in PNG bytes or blind prompts.",
+  "tasks": [
+    {
+      "task_id": "vis_07_real_hpa_subcellular_colocalization_if",
+      "output_png": "data/vis07_hpa_subcellular_coloc_2x2.png",
+      "output_png_sha256": "c1f68f2f6139f2249403c46405247f8c60c0de16f1d0c134d1ba862a9881e8f1",
+      "dimensions_wh": [
+        560,
+        620
+      ],
+      "png_chunks": [
+        "IHDR",
+        "IDAT",
+        "IEND"
+      ],
+      "panels": {
+        "PANEL_A": {
+          "gene_symbol": "LMNA",
+          "ensembl_id": "ENSG00000160789",
+          "antibody_id": "HPA006523",
+          "cell_line": "PC-3",
+          "subcellular_compartment": "Nuclear speckles / intranuclear scaffold",
+          "xml_url": "https://www.proteinatlas.org/ENSG00000160789.xml",
+          "image_url": "https://images.proteinatlas.org/6523/1905_E12_1_blue_red_green.jpg",
+          "cache_filename": "6523_1905_E12_1_blue_red_green.jpg",
+          "license": "CC-BY-SA-3.0 (Human Protein Atlas)",
+          "crop_top_left_yx": [
+            512,
+            448
+          ],
+          "crop_size_hw": [
+            256,
+            256
+          ],
+          "canvas_top_left_yx": [
+            66,
+            16
+          ],
+          "cached_jpeg_sha256": "b838b890c00beb4e187723e5371bfdb88e243992428efcae51042f8241e633a1"
+        },
+        "PANEL_B": {
+          "gene_symbol": "NPM1",
+          "ensembl_id": "ENSG00000181163",
+          "antibody_id": "HPA011384",
+          "cell_line": "U2OS",
+          "subcellular_compartment": "Nucleoplasm & nucleoli",
+          "xml_url": "https://www.proteinatlas.org/ENSG00000181163.xml",
+          "image_url": "https://images.proteinatlas.org/11384/87_B11_1_blue_red_green.jpg",
+          "cache_filename": "11384_87_B11_1_blue_red_green.jpg",
+          "license": "CC-BY-SA-3.0 (Human Protein Atlas)",
+          "crop_top_left_yx": [
+            192,
+            1216
+          ],
+          "crop_size_hw": [
+            256,
+            256
+          ],
+          "canvas_top_left_yx": [
+            66,
+            288
+          ],
+          "cached_jpeg_sha256": "fa87c274f0eb341a163afc7ab2b8be542ff3c64fdc9cfb9f7fd42857410da549"
+        },
+        "PANEL_C": {
+          "gene_symbol": "TOMM20",
+          "ensembl_id": "ENSG00000173726",
+          "antibody_id": "HPA011562",
+          "cell_line": "U2OS",
+          "subcellular_compartment": "Mitochondria",
+          "xml_url": "https://www.proteinatlas.org/ENSG00000173726.xml",
+          "image_url": "https://images.proteinatlas.org/11562/50_H5_1_blue_red_green.jpg",
+          "cache_filename": "11562_50_H5_1_blue_red_green.jpg",
+          "license": "CC-BY-SA-3.0 (Human Protein Atlas)",
+          "crop_top_left_yx": [
+            192,
+            960
+          ],
+          "crop_size_hw": [
+            256,
+            256
+          ],
+          "canvas_top_left_yx": [
+            350,
+            16
+          ],
+          "cached_jpeg_sha256": "910819eab9310b19bba217031be6aa38390126eee9b41081cec20a4beeb4bb76"
+        },
+        "PANEL_D": {
+          "gene_symbol": "TUBA1B",
+          "ensembl_id": "ENSG00000123416",
+          "antibody_id": "HPA039247",
+          "cell_line": "U2OS",
+          "subcellular_compartment": "Microtubule cytoskeleton",
+          "xml_url": "https://www.proteinatlas.org/ENSG00000123416.xml",
+          "image_url": "https://images.proteinatlas.org/39247/566_B12_1_blue_red_green.jpg",
+          "cache_filename": "39247_566_B12_1_blue_red_green.jpg",
+          "license": "CC-BY-SA-3.0 (Human Protein Atlas)",
+          "crop_top_left_yx": [
+            1408,
+            1344
+          ],
+          "crop_size_hw": [
+            256,
+            256
+          ],
+          "canvas_top_left_yx": [
+            350,
+            288
+          ],
+          "cached_jpeg_sha256": "c71b69bf1b0878a9ed347e42ca456e6db0758ab706568b841edd1fbb7b97c297"
+        }
+      }
+    },
+    {
+      "task_id": "vis_08_real_hpa_nuclear_lamina_morphometry_if",
+      "output_png": "data/vis08_hpa_nuclear_lamina_1x3.png",
+      "output_png_sha256": "8f738ff9fb2686c2768fca6012a79b38914dd7a2ab7ffd63109bf767abec2067",
+      "dimensions_wh": [
+        832,
+        336
+      ],
+      "png_chunks": [
+        "IHDR",
+        "IDAT",
+        "IEND"
+      ],
+      "conditions": {
+        "COND_1": {
+          "gene_symbol": "NPM1",
+          "ensembl_id": "ENSG00000181163",
+          "antibody_id": "HPA011384",
+          "cell_line": "U2OS",
+          "subcellular_compartment": "Nucleoplasm & nucleoli",
+          "xml_url": "https://www.proteinatlas.org/ENSG00000181163.xml",
+          "image_url": "https://images.proteinatlas.org/11384/87_B11_1_blue_red_green.jpg",
+          "cache_filename": "11384_87_B11_1_blue_red_green.jpg",
+          "license": "CC-BY-SA-3.0 (Human Protein Atlas)",
+          "crop_top_left_yx": [
+            192,
+            1216
+          ],
+          "crop_size_hw": [
+            256,
+            256
+          ],
+          "canvas_top_left_yx": [
+            66,
+            16
+          ],
+          "cached_jpeg_sha256": "fa87c274f0eb341a163afc7ab2b8be542ff3c64fdc9cfb9f7fd42857410da549"
+        },
+        "COND_2": {
+          "gene_symbol": "TOMM20",
+          "ensembl_id": "ENSG00000173726",
+          "antibody_id": "HPA011562",
+          "cell_line": "U2OS",
+          "subcellular_compartment": "Mitochondria",
+          "xml_url": "https://www.proteinatlas.org/ENSG00000173726.xml",
+          "image_url": "https://images.proteinatlas.org/11562/50_H5_1_blue_red_green.jpg",
+          "cache_filename": "11562_50_H5_1_blue_red_green.jpg",
+          "license": "CC-BY-SA-3.0 (Human Protein Atlas)",
+          "crop_top_left_yx": [
+            64,
+            448
+          ],
+          "crop_size_hw": [
+            256,
+            256
+          ],
+          "canvas_top_left_yx": [
+            66,
+            288
+          ],
+          "cached_jpeg_sha256": "910819eab9310b19bba217031be6aa38390126eee9b41081cec20a4beeb4bb76"
+        },
+        "COND_3": {
+          "gene_symbol": "LMNB1",
+          "ensembl_id": "ENSG00000113368",
+          "antibody_id": "CAB005269",
+          "cell_line": "A-431 / U-251MG",
+          "subcellular_compartment": "Nuclear membrane / nuclear lamina rim",
+          "xml_url": "https://www.proteinatlas.org/ENSG00000113368.xml",
+          "image_url": "https://images.proteinatlas.org/5269/950_C1_1_blue_red_green.jpg",
+          "cache_filename": "LMNB1_5269_950_C1_1_blue_red_green.jpg",
+          "license": "CC-BY-SA-3.0 (Human Protein Atlas)",
+          "crop_top_left_yx": [
+            736,
+            256
+          ],
+          "crop_size_hw": [
+            256,
+            256
+          ],
+          "canvas_top_left_yx": [
+            66,
+            560
+          ],
+          "cached_jpeg_sha256": "464d8337dcf9f86a7013cd35f922eb813ecadd6fd77c1403e8ce3ba96fe55095"
+        }
+      }
+    }
+  ]
+}

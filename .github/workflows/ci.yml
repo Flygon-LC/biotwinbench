@@ -33,15 +33,19 @@ jobs:
       - name: Run automated shortcut, leakage, and key-completeness audit
         run: biotwinbench audit
 
-      - name: Smoke-test all 5 simulation/lab engines and multiformat/sealed exporters
+      - name: Smoke-test all 8 simulation/lab engines and multiformat/sealed exporters
         run: |
           biotwinbench simulate --engine telomere --list-protocols > /dev/null
           biotwinbench simulate --engine polymerase --list-protocols > /dev/null
+          biotwinbench simulate --engine ddr --list-protocols > /dev/null
+          biotwinbench simulate --engine proteostasis --list-protocols > /dev/null
+          biotwinbench simulate --engine organelle_niche_ecm --list-protocols > /dev/null
           biotwinbench simulate --engine coupled --protocol pareto_optimum > /dev/null
           biotwinbench simulate --engine human_body --list-protocols > /dev/null
           biotwinbench simulate --engine human_body --protocol balanced_multiorgan_geroprotection > /dev/null
           biotwinbench lab list > /dev/null
           biotwinbench lab run-reference --episode ep01_telomere_rescue_epistasis > /dev/null
+          biotwinbench lab live-baselines > /dev/null
           biotwinbench export-hf -o /tmp/ci_hf > /dev/null
           biotwinbench export-bio -o /tmp/ci_bio > /dev/null
           biotwinbench seal lab_discovery -o /tmp/ci_sealed --key "ci-ephemeral-seal-key-2026!" > /dev/null

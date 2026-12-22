@@ -1,0 +1,41 @@
+{
+  "inputs": [
+    "CIN",
+    "TREX1",
+    "time"
+  ],
+  "channels": [
+    "rupture_dye",
+    "shatter_FISH",
+    "cytosol_DNA",
+    "cGAS_STING",
+    "colonies"
+  ],
+  "parameter_bounds": {
+    "rupture_rate": [
+      0.08,
+      1.6
+    ],
+    "trex_clearance": [
+      0.12,
+      2
+    ],
+    "pareto_shape": [
+      1.1,
+      3.8
+    ]
+  },
+  "units": "Synthetic normalized units unless specified. All rates use the assay time unit.",
+  "noise": "Independent Gaussian error. SD is 0.003 plus 0.009 times absolute channel mean.",
+  "protocol": [
+    "Single exponential rupture hazard rupture_rate*CIN. Conditional on rupture the shard burden",
+    "Z is Pareto type I with minimum CIN and exponent pareto_shape. Z above 4 counts as chromothripsis.",
+    "Cytosolic exposure X decays from Z for the assay duration at rate trex_clearance*TREX1.",
+    "Use a Hill response of X with half-point 1 and order 1 for DNA and half-point 2 and order 3",
+    "for STING activation A. Clones survive with probability exp(-.13Z)*(1-.8A).",
+    "Unruptured cells survive without shards, exposure or activation. Take whole-population means",
+    "R,S,D,A,C of rupture, chromothripsis, DNA, activation and survival. Intact TREX1 is 1, KO is 0.",
+    "Channels give R+.15D, S+.12R, D+.1A, A+.04S, C-.1S. Allow finite sampling of 8192",
+    "conditional draws per biopsy. Target population expectations, not the random draws."
+  ]
+}

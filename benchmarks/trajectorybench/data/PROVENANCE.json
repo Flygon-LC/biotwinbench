@@ -1,0 +1,156 @@
+{
+  "suite_id": "trajectorybench",
+  "name": "TrajectoryBench",
+  "version": "0.12.2",
+  "verified_as_of": "2026-12-21",
+  "layer": "L5_cross_organ_coupling",
+  "builder": "scripts/build_trajectorybench_v0122.py",
+  "simulator": "biotwinbench/simulators/human_body_engine.py",
+  "nhanes_privacy_and_disjointness": {
+    "traj_01_stats": {
+      "n_train_2011_2012": 1600,
+      "n_test_2015_2016": 180,
+      "n_test_cases": 90,
+      "clin01_clin08_seqn_overlap": 0
+    },
+    "traj_02_stats": {
+      "n_strata_rows": 48,
+      "n_cohort_transitions": 22,
+      "s_ref60": {
+        "egfr": 86.3793,
+        "hba1c": 6.0216,
+        "pp": 56.4181,
+        "rdw": 13.1312
+      }
+    },
+    "clin_01_test_seqn_overlap": 0,
+    "clin_08_seqn_overlap": 0,
+    "raw_nhanes_exact_full_or_lab_matches": 0,
+    "dp_jitter_method": "k=3 same-(sex, age-neighborhood, outcome) micro-aggregation + task-isolated SHA-256 PCG64 Cholesky covariance-preserving Gaussian DP perturbation (sigma_dp=0.18 SD in age/sex-residualized multi-organ z-space + +-1 yr pair-matched age jitter) applied to BOTH 2011-2012 train (1600 rows) and 2015-2016 test (180 rows), yielding 0/1600 train & 0/180 test exact matches and breaking nearest-neighbor SEQN linkage."
+  },
+  "upstream_primary_sources_sha256": [
+    {
+      "path": "data_cache/v05/nhanes_demo_2011_2012.xpt",
+      "sha256": "eaf0525d1952626885af3e935415a1f66ad62c18698080e7354789c125af252d",
+      "bytes": 3753760
+    },
+    {
+      "path": "data_cache/v05/nhanes_biopro_2011_2012.xpt",
+      "sha256": "8c3a0b1bea79ff79c5600ad6a76c4206a7d689479f94ae81da6360058eda5d05",
+      "bytes": 1997040
+    },
+    {
+      "path": "data_cache/v05/nhanes_cbc_2011_2012.xpt",
+      "sha256": "f5fd08c8f7564d73429579620f3dab4aec48cfdb0a908e450c0ea849d80589c0",
+      "bytes": 1508320
+    },
+    {
+      "path": "data_cache/v05/nhanes_ghb_2011_2012.xpt",
+      "sha256": "8ff7cc95461fdfd47d2c9640b944a2bcd45926a3c0e64c98a09a4cef6c0f88d7",
+      "bytes": 105840
+    },
+    {
+      "path": "data_cache/v05/nhanes_bpx_2011_2012.xpt",
+      "sha256": "1dd66110f41465d601cd54f1e3c6010baafb9375f09fbcaa3aef2536876146fd",
+      "bytes": 2021600
+    },
+    {
+      "path": "data_cache/v05/nhanes_lmf_2011_2012.dat",
+      "sha256": "ff98b6c87172643426b1c6d20f76495592bebd618ea18f742d98a44b84456b30",
+      "bytes": 475574
+    },
+    {
+      "path": "data_cache/v05/nhanes_demo_2015_2016.xpt",
+      "sha256": "c9297c6c37ae8f78f29be9568fa2a03cf3b112616a39afee04030fc775a66a0d",
+      "bytes": 3756480
+    },
+    {
+      "path": "data_cache/v05/nhanes_biopro_2015_2016.xpt",
+      "sha256": "1c6dd63f97db81f50891a0327c2b0f90d889c991518fea5ac2113cbf8e1a94ac",
+      "bytes": 2056320
+    },
+    {
+      "path": "data_cache/v05/nhanes_cbc_2015_2016.xpt",
+      "sha256": "d2605788819fb3507d1a002379d69eba1ed6d3edc2b5413a947f2c2481b21278",
+      "bytes": 1543440
+    },
+    {
+      "path": "data_cache/v05/nhanes_ghb_2015_2016.xpt",
+      "sha256": "e4bc626cd12f6057c7806aef4f85874c9bf1407a7480d6621a4af142260addd2",
+      "bytes": 108960
+    },
+    {
+      "path": "data_cache/v05/nhanes_hscrp_2015_2016.xpt",
+      "sha256": "fe171120e6aa16d1d6fe04232c0d7ba54b25f9b3855783d78516437f173aa396",
+      "bytes": 221200
+    },
+    {
+      "path": "data_cache/v05/nhanes_bpx_2015_2016.xpt",
+      "sha256": "45d5c9fa101ccc6da82241bd45c99611595e699665eed2cfed232e9070b52cc1",
+      "bytes": 1607120
+    },
+    {
+      "path": "data_cache/v05/nhanes_lmf_2015_2016.dat",
+      "sha256": "f392baaf9c20a4c75bc9936775ba956e64528fa5ada5102b08f86f64e41e84a0",
+      "bytes": 484288
+    }
+  ],
+  "bundled_data_files_sha256": {
+    "traj01_nhanes_test_2015_2016.tsv": {
+      "sha256": "15c2c16116b058d5002031638d49b5b0c8581691f0a275c231432750e84df5d2",
+      "bytes": 14026
+    },
+    "traj01_nhanes_train_2011_2012.tsv": {
+      "sha256": "ebb14476c4323e1db4104314333055577eb0629551389e992f7dcac8f1ad1514",
+      "bytes": 128531
+    },
+    "traj02_assay_calibration_controls.tsv": {
+      "sha256": "9e0632ddc05a04e5f16cf255bc05debfb3d66e6f3c7d75ebe066f550331657f3",
+      "bytes": 1014
+    },
+    "traj02_nhanes_multicycle_cohort_strata.tsv": {
+      "sha256": "26fb5bb0c9b35b8427cf7bc11e61927c82d70e16125e8c41f31f8ef3d3acf848",
+      "bytes": 4874
+    },
+    "traj03_cohort_reference_trajectories.tsv": {
+      "sha256": "3baeb97ab41e3de52565dc5f7082962b0edd201fb2041df52e530416efd6720d",
+      "bytes": 49552
+    },
+    "traj03_irregular_clinic_visits.tsv": {
+      "sha256": "4c2b582f621c5370101f465e3de3cdf4d0e36a2677b6e449aefc5bb9276eca1d",
+      "bytes": 659
+    },
+    "traj03_kalman_measurement_spec.json": {
+      "sha256": "a8e233db2b5e332245a435a79bbbc01e83bb4db17cbf735654a4eb425c8e86f1",
+      "bytes": 384
+    },
+    "traj04_reference_crossover_arms.tsv": {
+      "sha256": "67f24bfe22fa42354952ae69eb57cd2d4b4cfe7b6e67f224946dcac7c957667d",
+      "bytes": 12179
+    },
+    "traj04_switch_age_calibration.tsv": {
+      "sha256": "951009646a47bd4c73b555d429a0369c1b1f0bbe8644305ba6c4cec186a3acfb",
+      "bytes": 894
+    },
+    "traj04_target_patient_pre62_history.tsv": {
+      "sha256": "829858f6b9043d9af74a857800d4da37060753e0e8ba6bb5efa713e8de602eb5",
+      "bytes": 1789
+    },
+    "traj05_heldout_patients_history.tsv": {
+      "sha256": "61fce1578ed2f01388c6af39b4a84ebea3b1fe93e9b40ca530f12b2411223488",
+      "bytes": 1493
+    },
+    "traj05_longitudinal_6organ_panel.tsv": {
+      "sha256": "92f3c1fca784ccc633e7176f65c31cd8cd44ee14f84fd06487c808840418b5be",
+      "bytes": 38101
+    },
+    "traj06_heldout_calibration_cohort.tsv": {
+      "sha256": "d8e49fb2db51ff1f2157a90dd93636eba61b00dfb68b130f28cc165db115fcad",
+      "bytes": 7009
+    },
+    "traj06_longitudinal_train_12yr.tsv": {
+      "sha256": "905fdcf1c7658f657040d0f974b84b9478f67447add2ac652c9628773502ce65",
+      "bytes": 152048
+    }
+  }
+}
