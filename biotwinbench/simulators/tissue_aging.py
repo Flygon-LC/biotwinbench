@@ -125,7 +125,39 @@ def injure(t, fraction):
     )
 
 
-def rates(t: Tissue, profile: Profile, env: Environment, local_strain, m: Mechanisms):
+class Feedback(NamedTuple):
+    """Two independent local memories. Neither occupies a tissue site."""
+
+    immune_workload: float = 0.0
+    replicative_stress: float = 0.0
+
+
+def _demand(t):
+    return 2.10 * t.transient + 0.46 * t.persistent
+
+
+def feedback_rates(t, profile, state, replacement, mode):
+    """Use the actual replacement flux, after all constraints on renewal."""
+    w, r = state
+    return Feedback(
+        4 * _demand(t) * (1 - w) - 0.35 * w if mode in ("immune", "combined") else 0.0,
+        (0.012 * profile.turnover + 0.8 * replacement) * (1 - r)
+        - 0.06 * r * t.autophagy
+        if mode in ("replication", "combined")
+        else 0.0,
+    )
+
+
+def rates(
+    t: Tissue,
+    profile: Profile,
+    env: Environment,
+    local_strain,
+    m: Mechanisms,
+    *,
+    workload=None,
+    replication=0.0,
+):
     """Return the local derivative and the instantaneous exchange ledger."""
     inflammation = 0.62 * t.sasp + 0.38 * env.inflammation
     load = 0.5 * local_strain + 0.5 * env.oxygen_deficit * profile.energy
@@ -136,13 +168,22 @@ def rates(t: Tissue, profile: Profile, env: Environment, local_strain, m: Mechan
         + 0.22 * t.mitochondrial_damage
         + 0.19 * t.proteotoxic_stress
     )
-    clearance = profile.immune_access * env.immune_clearance / (1 + 2 * t.persistent)
+    # None selects the original clearance rule. Zero workload still allows
+    # immediate competition between the two pools for the same capacity.
+    divisor = (
+        1 + 2 * t.persistent
+        if workload is None
+        else (1 + 8 * _demand(t)) / (1 - 0.6 * workload)
+    )
+    clearance = profile.immune_access * env.immune_clearance / divisor
     # Temporary stress can resolve. Arrested sites can only persist or be
     # cleared. Clearance leaves vacancies that require separate regeneration.
     stress = t.functional * (0.009 + 0.062 * damage + 0.042 * load)
     bystander = t.functional * 0.048 * m.bystander * inflammation
     repair = t.stressed * 0.94 * m.repair * (1 - 0.65 * damage) * (1 - 0.4 * load)
-    arrest = t.stressed * (0.11 + 0.38 * damage + 0.12 * inflammation)
+    arrest = t.stressed * (
+        0.11 + 0.38 * damage + 0.12 * inflammation + 0.12 * replication
+    )
     death = t.stressed * (0.024 + 0.09 * damage)
     persist = t.transient * (0.14 + 0.52 * damage + 0.30 * inflammation)
     clear_t = t.transient * (0.55 + 2.10 * clearance)
@@ -155,6 +196,7 @@ def rates(t: Tissue, profile: Profile, env: Environment, local_strain, m: Mechan
         * t.stem_reserve
         * (1 + m.transient_support * t.repair_signal)
         * (1 - 0.68 * t.matrix_damage)
+        * (1 - 0.65 * replication)
     )
     fluxes = {
         "stress": stress,
@@ -180,7 +222,8 @@ def rates(t: Tissue, profile: Profile, env: Environment, local_strain, m: Mechan
         + 0.019 * t.mitochondrial_damage
         + 0.013 * env.mutation_load
         + 0.009 * inflammation
-        + 0.016 * load,
+        + 0.016 * load
+        + 0.025 * replication,
         0.088 * m.repair * (1 - 0.62 * env.nad_deficit),
     )
     drift = balance(
@@ -194,6 +237,7 @@ def rates(t: Tissue, profile: Profile, env: Environment, local_strain, m: Mechan
         + 0.005 * env.telomere_loss
         + 0.046 * replace
         + 0.005 * inflammation
+        + 0.01 * replication
     )
     mito = balance(
         t.mitochondrial_damage,
@@ -225,7 +269,8 @@ def rates(t: Tissue, profile: Profile, env: Environment, local_strain, m: Mechan
         + 0.21 * replace
         + 0.011 * t.telomere_attrition
         + 0.016 * inflammation
-        + 0.009 * damage,
+        + 0.009 * damage
+        + 0.012 * replication,
     )
     matrix = balance(
         t.matrix_damage,

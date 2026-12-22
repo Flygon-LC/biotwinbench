@@ -10,13 +10,16 @@ from . import lifecourse
 from .tissue_aging import (
     PROFILES,
     Environment,
+    Feedback,
     Mechanisms,
     Tissue,
+    feedback_rates,
     initial,
     injure,
     rates,
 )
 
+FEEDBACK_MODES = ("original", "immune", "replication", "combined")
 SCENARIOS = {
     "baseline": Mechanisms(),
     "local_injury": Mechanisms(),
@@ -92,7 +95,7 @@ def _start(seed, arm):
     raise ArithmeticError("Age-20 site and signal balance did not settle")
 
 
-def _stage(age, y, m, *, snapshot=False):
+def _stage(age, y, m, *, snapshot=False, feedback="original"):
     # Only the evaluation uses the impaired readouts. Applying a multiplier
     # directly to the integrated state would make damage depend on step size.
     effective = y[: len(body._IDX)]
@@ -132,9 +135,33 @@ def _stage(age, y, m, *, snapshot=False):
             incoming * (1 - env.inflammation)
             - (0.48 + 0.65 * env.immune_clearance) * env.inflammation
         )
-    for name, t in tissues.items():
+    # Extra states follow the original vector. Each RK stage reads its own
+    # intermediate state, including any change in replacement or clearance.
+    extra = []
+    start = len(body._IDX) + len(tissues) * _WIDTH
+    for index, (name, t) in enumerate(tissues.items()):
         reserve = organs[name]["reserve"]
-        derivative, fluxes = rates(t, PROFILES[name], env, 1 - reserve, m)
+        if feedback == "original":
+            derivative, fluxes = rates(t, PROFILES[name], env, 1 - reserve, m)
+        else:
+            i = start + index * len(Feedback._fields)
+            state = Feedback(y[i], y[i + 1])
+            derivative, fluxes = rates(
+                t,
+                PROFILES[name],
+                env,
+                1 - reserve,
+                m,
+                workload=state.immune_workload
+                if feedback in ("immune", "combined")
+                else None,
+                replication=state.replicative_stress,
+            )
+            extra.extend(
+                feedback_rates(
+                    t, PROFILES[name], state, fluxes["replacement"], feedback
+                )
+            )
         if snapshot:
             records[name] = {
                 **t._asdict(),
@@ -142,10 +169,12 @@ def _stage(age, y, m, *, snapshot=False):
                 "reserve": reserve,
                 "inflammatory_signal": 0.62 * t.sasp + 0.38 * env.inflammation,
                 "fluxes": fluxes,
+                **(state._asdict() if feedback != "original" else {}),
             }
         else:
             dy.extend(derivative)
     if not snapshot:
+        dy.extend(extra)
         return dy
     return {
         "age": age,
@@ -162,7 +191,7 @@ def _stage(age, y, m, *, snapshot=False):
     }
 
 
-def _step(age, y, dt, m):
+def _step(age, y, dt, m, feedback="original"):
     def advance(dy, h):
         # The inherited structural bounds cover the first 22 coordinates only.
         stage = [x + h * dx for x, dx in zip(y, dy, strict=True)]
@@ -170,10 +199,10 @@ def _step(age, y, dt, m):
             raise ArithmeticError("Nonfinite coupled state")
         return body._clamp_state(stage)
 
-    a = _stage(age, y, m)
-    b = _stage(age + dt / 2, advance(a, dt / 2), m)
-    c = _stage(age + dt / 2, advance(b, dt / 2), m)
-    d = _stage(age + dt, advance(c, dt), m)
+    a = _stage(age, y, m, feedback=feedback)
+    b = _stage(age + dt / 2, advance(a, dt / 2), m, feedback=feedback)
+    c = _stage(age + dt / 2, advance(b, dt / 2), m, feedback=feedback)
+    d = _stage(age + dt, advance(c, dt), m, feedback=feedback)
     return advance(
         (w + 2 * x + 2 * z + v for w, x, z, v in zip(a, b, c, d, strict=True)), dt / 6
     )
@@ -199,11 +228,14 @@ def simulate(
     steps_per_year=12,
     change_age=50,
     mechanisms=None,
+    feedback="original",
     injury_organ=None,
     injury_age=50,
     injury_fraction=0.15,
 ):
     """Integrate ages 20..end_age. Events precede that birthday's readout."""
+    if feedback not in FEEDBACK_MODES:
+        raise ValueError(f"Expected feedback in {FEEDBACK_MODES}")
     if not isinstance(scenario, str) or scenario not in SCENARIOS:
         raise ValueError(
             f"Unknown aging scenario {scenario!r}. Choose from {', '.join(SCENARIOS)}"
@@ -245,6 +277,8 @@ def simulate(
     if scenario == "baseline" and injury:
         scenario = "local_injury"
     development, y = _start(seed, arm)
+    if feedback != "original":
+        y.extend(Feedback() * len(_OFFSETS))
     rows = []
     peak = 0.0
     for age in range(20, end_age + 1):
@@ -255,14 +289,15 @@ def simulate(
             i = _OFFSETS[injury_organ]
             y[i : i + _WIDTH] = injure(Tissue(*y[i : i + _WIDTH]), injury_fraction)
         peak = max(peak, _check(y))
-        rows.append(_stage(age, y, m, snapshot=True))
+        rows.append(_stage(age, y, m, snapshot=True, feedback=feedback))
         if age < end_age:
             for k in range(steps_per_year):
-                y = _step(age + k / steps_per_year, y, 1 / steps_per_year, m)
+                y = _step(age + k / steps_per_year, y, 1 / steps_per_year, m, feedback)
                 peak = max(peak, _check(y))
     return {
         "scenario": "custom" if mechanisms is not None else scenario,
         "scope": SCOPE,
+        **({"feedback": feedback} if feedback != "original" else {}),
         "seed": seed,
         "arm": arm,
         "steps_per_year": steps_per_year,
@@ -297,4 +332,7 @@ def summary(run):
             for organ, t in row["tissues"].items()
         },
     )
+    if "feedback" in run:
+        for name, t in row["tissues"].items():
+            result["tissues"][name].update({k: t[k] for k in Feedback._fields})
     return result

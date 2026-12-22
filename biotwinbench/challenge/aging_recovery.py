@@ -57,6 +57,22 @@ Mean case score out of 100. Each gives 40 points for the correct class plus
 No medical inference. No internet, source lookup, other contestants or external data."""
 
 
+RESPONSE_RULES = """Aging recovery v2. Synthetic model only. Every case uses a distinct
+developmental draw and one injured organ system. Two otherwise identical runs
+receive the SAME hidden change at age A. One also receives an injury at A:
+hit_fraction of then functional sites move 70% to stressed and 30% to vacant.
+before is the common uninjured state at A. delta1 is the INJURED value MINUS
+the uninjured value exactly one year later, not the change since A. Each
+difference is computed before rounding. We withhold both separate year-one
+states. Values are rounded to five decimals. The first five site fractions
+(functional, stressed, transient, persistent, vacant) sum to one before rounding,
+so their differences sum to zero. All other measurements are indices. sasp
+denotes local inflammatory secretion. reserve is organ function. Unobserved
+states include immune workload and replicative stress. Both influence recovery.
+
+""" + RULES[RULES.index("Infer the mechanism") :]
+
+
 def digest(obj):
     raw = json.dumps(obj, allow_nan=False, separators=(",", ":"), sort_keys=True)
     return hashlib.sha256(raw.encode()).hexdigest()
@@ -120,6 +136,11 @@ def _case(design):
         "peer1": read(peer, 1),
         "hit1": read(hit, 1),
     }
+    if params.get("feedback") == "combined":
+        del observation["peer1"], observation["hit1"]
+        observation["delta1"] = {
+            k: round(sites(hit, 1)[k] - sites(peer, 1)[k], 5) for k in MEASURES
+        }
     answer = {
         "mechanism": name,
         "recovery_pct": round(100 * (1 - gap(5) / gap(0)), 7),
@@ -130,9 +151,14 @@ def _case(design):
     return split, observation, answer
 
 
-def generate(seed, *, workers=1):
+def generate(seed, *, workers=1, version=1):
     """Regenerate the public packet and the retired answer key separately."""
+    if type(version) is not int or version not in (1, 2):
+        raise ValueError("Unknown recovery round")
     rows = list(_design(seed))
+    if version == 2:
+        for *_, params in rows:
+            params["feedback"] = "combined"
     if workers == 1:
         cases = list(map(_case, rows))
     else:
@@ -141,7 +167,7 @@ def generate(seed, *, workers=1):
         with ProcessPoolExecutor(max_workers=workers) as pool:
             cases = list(pool.map(_case, rows))
     packet = {
-        "rules": RULES,
+        "rules": RULES if version == 1 else RESPONSE_RULES,
         "choices": {k: list(v) for k, v in CLASSES.items()},
         "train": [],
         "test": [],
@@ -222,8 +248,16 @@ def grade(packet, truth, submission):
 def _pattern(row):
     # Scale injury effects by the initial number of affected sites, so hits
     # of different sizes are comparable without the hidden case parameters.
-    before, peer, hit = (row[k] for k in ("before", "peer1", "hit1"))
+    before = row["before"]
     loss = before["functional"] * row["hit_fraction"]
+    if "delta1" in row:
+        return (
+            row["age"],
+            before["reserve"],
+            before["matrix_damage"],
+            *(row["delta1"][k] / loss for k in MEASURES),
+        )
+    peer, hit = row["peer1"], row["hit1"]
     return (
         row["age"],
         before["reserve"],
