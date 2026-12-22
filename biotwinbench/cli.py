@@ -691,6 +691,10 @@ def main(argv: list[str] | None = None) -> int:
     _seed_options(p_active)
     p_active.set_defaults(func=cmd_experiment)
 
+    from .challenge.overall import configure as configure_overall
+
+    configure_overall(sub.add_parser("overall", help="Replay the 200-task BioTwinBench leaderboard"))
+
     from .challenge.function_trial import command as function_trial
 
     p_function = sub.add_parser("aging-function", help="Replay organ function predictions across survey cycles")
