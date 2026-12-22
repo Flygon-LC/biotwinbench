@@ -1,0 +1,37 @@
+{
+  "protocol": "highdim-1",
+  "packet_id": "70a901a0d9f3ba6a5873b204dff76fb0a25bc31b469cf7559c0d149760fd6bfa",
+  "test_twins": 8,
+  "submission_sha256": "3f70923af3ef36f87002cf69b4c0ffa7468749ced3c993d1b07e40a0192a5ba2",
+  "metrics": {
+    "control": {
+      "candidate_mae": 0.09236837031249999,
+      "baseline_mae": {
+        "persistence": 0.08293024916666665,
+        "paired_trend": 0.09236837031249999,
+        "observational": 0.09236837031249999
+      },
+      "skill_vs_paired_trend": 0.0
+    },
+    "difference": {
+      "candidate_mae": 0.2183995772685185,
+      "baseline_mae": {
+        "persistence": 0.13131038208333334,
+        "paired_trend": 0.0224389815625,
+        "observational": 0.2183995772685185
+      },
+      "skill_vs_paired_trend": -8.733043215896554
+    }
+  },
+  "seed": 321,
+  "nodes": 2048,
+  "groups": 10,
+  "horizons": [
+    10,
+    20,
+    30
+  ],
+  "baseline": "observational",
+  "diagnostic": true,
+  "assigned_count": 3
+}

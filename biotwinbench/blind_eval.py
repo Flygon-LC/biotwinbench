@@ -17,12 +17,13 @@ from .loader import discover_suites, load_json, load_suite
 
 def export_blind_packets(output_dir: Path, suite_ids: list[str] | None = None, root: Path | None = None) -> dict[str, Any]:
     """Export gold-stripped blind task packets and data files for fair frontier evaluation."""
-    if output_dir.exists():
-        shutil.rmtree(output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
-
     discovered = discover_suites(root)
     selected = suite_ids or sorted(discovered.keys())
+    if set(selected) - discovered.keys() or len(selected) != len(set(selected)):
+        raise ValueError("Choose distinct known suite IDs")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    if any(output_dir.iterdir()):
+        raise ValueError("Use a new or empty directory for blind packets")
     manifest: dict[str, Any] = {"suites": [], "total_tasks": 0}
 
     for sid in selected:

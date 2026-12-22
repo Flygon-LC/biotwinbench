@@ -22,7 +22,7 @@ from .sealed import grade_sealed_submission, seal_suite, verify_sealed_bundle
 
 def cmd_list(_args: argparse.Namespace) -> int:
     suites = discover_suites()
-    print(f"Found {len(suites)} BioTwinBench suite(s):")
+    print(f"Found {len(suites)} fixed suites. See 'discovery list' for the 10 procedural suites.")
     for sid, path in suites.items():
         data = load_json(path)
         print(f"  - {sid:20s} | {data.get('layer'):28s} | {len(data.get('tasks', [])):2d} tasks | v{data.get('version')}")
@@ -302,6 +302,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="biotwinbench", description="BioTwinBench multi-scale computational biology benchmark CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
+    from .discovery.cli import configure
+    configure(sub)
     sub.add_parser("list", help="List available benchmark suites").set_defaults(func=cmd_list)
     sub.add_parser("validate", help="Validate registry and all suite schemas + data files").set_defaults(func=cmd_validate)
 
@@ -352,7 +354,7 @@ def main(argv: list[str] | None = None) -> int:
     p_ins.set_defaults(func=cmd_export_inspect)
 
     p_blind = sub.add_parser("export-blind", help="Export gold-stripped blind task packets for frontier model evaluation")
-    p_blind.add_argument("-o", "--output", default="evals/blind_packets", help="Output directory")
+    p_blind.add_argument("-o", "--output", default="exports/blind_packets", help="Output directory")
     p_blind.add_argument("--suites", nargs="*", help="Optional subset of suite IDs")
     p_blind.set_defaults(func=cmd_export_blind)
 

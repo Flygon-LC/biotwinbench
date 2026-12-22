@@ -1,0 +1,125 @@
+{
+  "track": "auxiliary_diagnostic",
+  "official_biotwinbench_result": false,
+  "clinical_advice": false,
+  "wet_lab": false,
+  "remote_notebook": false,
+  "systems": "fictional_mathematical",
+  "disclaimer": "AUXILIARY DIAGNOSTIC on fictional mathematical systems only. Not an official BioTwinBench result, not clinical advice, not a real wet lab.",
+  "config": {
+    "n_train": 8,
+    "n_hold": 4,
+    "n_steps": 8,
+    "n_nodes": 4,
+    "epochs": 15,
+    "hidden": 8,
+    "device": "cuda",
+    "threads": 1
+  },
+  "split": {
+    "graph": {
+      "train_ids": [
+        "graph-train-000",
+        "graph-train-001",
+        "graph-train-002",
+        "graph-train-003",
+        "graph-train-004",
+        "graph-train-005",
+        "graph-train-006",
+        "graph-train-007"
+      ],
+      "holdout_ids": [
+        "graph-hold-008",
+        "graph-hold-009",
+        "graph-hold-010",
+        "graph-hold-011"
+      ]
+    },
+    "neural_ode": {
+      "train_ids": [
+        "cubic-train-000",
+        "cubic-train-001",
+        "cubic-train-002",
+        "cubic-train-003",
+        "cubic-train-004",
+        "cubic-train-005",
+        "cubic-train-006",
+        "cubic-train-007"
+      ],
+      "holdout_ids": [
+        "cubic-hold-008",
+        "cubic-hold-009",
+        "cubic-hold-010",
+        "cubic-hold-011"
+      ]
+    },
+    "multimodal": {
+      "train_ids": [
+        "tile-train-000",
+        "tile-train-001",
+        "tile-train-002",
+        "tile-train-003",
+        "tile-train-004",
+        "tile-train-005",
+        "tile-train-006",
+        "tile-train-007"
+      ],
+      "holdout_ids": [
+        "tile-hold-008",
+        "tile-hold-009",
+        "tile-hold-010",
+        "tile-hold-011"
+      ]
+    }
+  },
+  "tasks": {
+    "simple_baselines": {
+      "graph": {
+        "persist_holdout_mse": 0.0008878629468286568,
+        "mean_holdout_mse": 0.0783682269094804,
+        "linear_ar_holdout_mse": 9.531149399121407e-05,
+        "n_hold": 4.0,
+        "n_train": 8.0
+      },
+      "neural_ode": {
+        "persist_holdout_mse": 0.02970005894868968,
+        "mean_holdout_mse": 0.06624615082094933,
+        "linear_ar_holdout_mse": 0.00216040988843247
+      },
+      "multimodal": {
+        "persist_holdout_mse": 0.0011547257717886017,
+        "mean_holdout_mse": 0.035849720403208746,
+        "linear_seq_holdout_mse": 0.0015282974163363342
+      }
+    },
+    "graph_mpnn": {
+      "train_mse": 0.005403545219451189,
+      "holdout_mse": 0.00484441826120019,
+      "message_passing_adj_sensitivity": 0.021547798067331314,
+      "params": 185
+    },
+    "neural_ode": {
+      "train_mse": 0.0026749789249151945,
+      "holdout_mse": 0.0010675587691366673,
+      "params": 67,
+      "integrator": "euler"
+    },
+    "uncertainty": {
+      "ensemble_size": 3,
+      "ensemble_holdout_mse": 0.0019952342845499516,
+      "ensemble_mean_std": 0.058893974870443344,
+      "bayes_last_layer_holdout_mse": 0.003790256567299366,
+      "bayes_mean_pred_std": 0.34506821632385254,
+      "ensemble_gaussian_nll": -2.3031437397003174
+    },
+    "vit_multimodal": {
+      "train_mse": 0.004121528938412666,
+      "holdout_mse": 0.001697530853562057,
+      "fusion_feature_rank": 4,
+      "params": 841,
+      "seq_len": 4,
+      "image_size": 8
+    }
+  },
+  "note": "Held-out metrics are smoke-level diagnostics on tiny synthetic systems. Do not compare them to BioTwinBench suite scores or leaderboards."
+}

@@ -1,0 +1,1870 @@
+{
+  "protocol": "discovery-1",
+  "stress": false,
+  "seed": 123,
+  "draws": [
+    {
+      "baseline": {
+        "n": 600,
+        "passed": 0,
+        "valid": 600,
+        "missing": 0,
+        "mean_quality": 0.10637143339585783,
+        "slots": 300,
+        "full_design": true,
+        "raw_dimensions": {
+          "prediction": 0.08488486992899956,
+          "generalization": 0.04833800492329694,
+          "causality": 0.1413299663299663,
+          "efficiency": 0.0,
+          "calibration": 1.0,
+          "planning": 0.2991475074126626,
+          "discovery": 0.04720671418473543,
+          "reproducibility": 0.08627982741715812
+        },
+        "dimensions": {
+          "prediction": 0.0,
+          "generalization": 0.0,
+          "causality": 0.0,
+          "efficiency": 0.0,
+          "planning": 0.0,
+          "discovery": 0.0,
+          "calibration": 0.0,
+          "reproducibility": 0.0
+        },
+        "by_suite": {
+          "blackbox": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.08171997755331088
+          },
+          "future": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.2573920222644688
+          },
+          "wholehuman": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.17367537548827305
+          },
+          "causal": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.1578125
+          },
+          "population": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.2733974817148538
+          },
+          "marathon": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.029300310271005263
+          },
+          "replication": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.08888888888888888
+          },
+          "unknowns": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.0
+          },
+          "multimodal": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.0015277777777777779
+          },
+          "theory": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.0
+          }
+        },
+        "by_tier": {
+          "discovery": {
+            "n": 200,
+            "passed": 0,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 0.12418746983503093
+          },
+          "research": {
+            "n": 200,
+            "passed": 0,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 0.10652149098021209
+          },
+          "breakthrough": {
+            "n": 200,
+            "passed": 0,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 0.08840533937233051
+          }
+        },
+        "mean_absolute_form_gap": 0.06340427285203934,
+        "axis_suite_counts": {
+          "prediction": 8,
+          "generalization": 7,
+          "causality": 2,
+          "efficiency": 3,
+          "calibration": 10,
+          "planning": 4,
+          "discovery": 4,
+          "reproducibility": 10
+        },
+        "by_form": {
+          "A": {
+            "n": 300,
+            "passed": 0,
+            "valid": 300,
+            "missing": 0,
+            "mean_quality": 0.10536701375323584
+          },
+          "B": {
+            "n": 300,
+            "passed": 0,
+            "valid": 300,
+            "missing": 0,
+            "mean_quality": 0.10737585303847984
+          }
+        },
+        "base_rate_brier": null,
+        "brier_skill": null,
+        "confidence_auc": null,
+        "confidence_count": 600,
+        "penalized_brier": 0.0,
+        "reported_brier": 0.0,
+        "reliability": [
+          {
+            "bin": 0,
+            "n": 600,
+            "confidence": 0.0,
+            "fraction_passed": 0.0
+          }
+        ],
+        "composite_100": 0.0,
+        "gates": {
+          "blind": false,
+          "baseline_headroom": true,
+          "core_floor": false,
+          "efficiency": false,
+          "complete_valid_submission": true,
+          "pass_rate": false,
+          "generalization": false,
+          "calibration": false,
+          "confidence_resolution": false,
+          "paired_quality": false,
+          "suite_floor": false,
+          "tier_floor": false,
+          "stable": false
+        },
+        "near_saturated_baselines": [],
+        "meets_internal_standard": false,
+        "understanding": 0.0,
+        "discovery": 0.0
+      },
+      "reference": {
+        "n": 600,
+        "passed": 600,
+        "valid": 600,
+        "missing": 0,
+        "mean_quality": 1.0,
+        "slots": 300,
+        "full_design": true,
+        "raw_dimensions": {
+          "prediction": 1.0,
+          "generalization": 1.0,
+          "causality": 1.0,
+          "efficiency": 1.0,
+          "calibration": 1.0,
+          "planning": 1.0,
+          "discovery": 1.0,
+          "reproducibility": 1.0
+        },
+        "dimensions": {
+          "prediction": 1.0,
+          "generalization": 0.9999999999999999,
+          "causality": 0.9999999999999999,
+          "efficiency": 1.0,
+          "planning": 1.0,
+          "discovery": 1.0,
+          "calibration": 1.0,
+          "reproducibility": 1.0
+        },
+        "by_suite": {
+          "blackbox": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "future": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "wholehuman": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "causal": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "population": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "marathon": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "replication": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "unknowns": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "multimodal": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "theory": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          }
+        },
+        "by_tier": {
+          "discovery": {
+            "n": 200,
+            "passed": 200,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "research": {
+            "n": 200,
+            "passed": 200,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "breakthrough": {
+            "n": 200,
+            "passed": 200,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 1.0
+          }
+        },
+        "mean_absolute_form_gap": 0.0,
+        "axis_suite_counts": {
+          "prediction": 8,
+          "generalization": 7,
+          "causality": 2,
+          "efficiency": 3,
+          "calibration": 10,
+          "planning": 4,
+          "discovery": 4,
+          "reproducibility": 10
+        },
+        "by_form": {
+          "A": {
+            "n": 300,
+            "passed": 300,
+            "valid": 300,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "B": {
+            "n": 300,
+            "passed": 300,
+            "valid": 300,
+            "missing": 0,
+            "mean_quality": 1.0
+          }
+        },
+        "base_rate_brier": null,
+        "brier_skill": null,
+        "confidence_auc": null,
+        "confidence_count": 600,
+        "penalized_brier": 0.0,
+        "reported_brier": 0.0,
+        "reliability": [
+          {
+            "bin": 9,
+            "n": 600,
+            "confidence": 1.0,
+            "fraction_passed": 1.0
+          }
+        ],
+        "composite_100": 100.0,
+        "gates": {
+          "blind": false,
+          "baseline_headroom": true,
+          "core_floor": true,
+          "efficiency": true,
+          "complete_valid_submission": true,
+          "pass_rate": true,
+          "generalization": true,
+          "calibration": true,
+          "confidence_resolution": true,
+          "paired_quality": true,
+          "suite_floor": true,
+          "tier_floor": true,
+          "stable": false
+        },
+        "near_saturated_baselines": [],
+        "meets_internal_standard": false,
+        "understanding": 1.0,
+        "discovery": 1.0
+      }
+    },
+    {
+      "baseline": {
+        "n": 600,
+        "passed": 2,
+        "valid": 600,
+        "missing": 0,
+        "mean_quality": 0.09981965102228811,
+        "slots": 300,
+        "full_design": true,
+        "raw_dimensions": {
+          "prediction": 0.08490303388282593,
+          "generalization": 0.04262166714104039,
+          "causality": 0.13091329966329968,
+          "efficiency": 0.0,
+          "calibration": 0.9966666666666667,
+          "planning": 0.28020796503101336,
+          "discovery": 0.04108454397659568,
+          "reproducibility": 0.08160746186767162
+        },
+        "dimensions": {
+          "prediction": 0.0,
+          "generalization": 0.0,
+          "causality": 0.0,
+          "efficiency": 0.0,
+          "planning": 0.0,
+          "discovery": 0.0,
+          "calibration": 0.0,
+          "reproducibility": 0.0
+        },
+        "by_suite": {
+          "blackbox": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.08171997755331088
+          },
+          "future": {
+            "n": 60,
+            "passed": 2,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.2585354727802361
+          },
+          "wholehuman": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.1828613417643809
+          },
+          "causal": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.13958333333333334
+          },
+          "population": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.23721390640307255
+          },
+          "marathon": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.026384330240399177
+          },
+          "replication": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.0710648148148148
+          },
+          "unknowns": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.0
+          },
+          "multimodal": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.0008333333333333334
+          },
+          "theory": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.0
+          }
+        },
+        "by_tier": {
+          "discovery": {
+            "n": 200,
+            "passed": 0,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 0.11729272639515836
+          },
+          "research": {
+            "n": 200,
+            "passed": 1,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 0.09762305140413245
+          },
+          "breakthrough": {
+            "n": 200,
+            "passed": 1,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 0.08454317526757352
+          }
+        },
+        "mean_absolute_form_gap": 0.056292537964010944,
+        "axis_suite_counts": {
+          "prediction": 8,
+          "generalization": 7,
+          "causality": 2,
+          "efficiency": 3,
+          "calibration": 10,
+          "planning": 4,
+          "discovery": 4,
+          "reproducibility": 10
+        },
+        "by_form": {
+          "A": {
+            "n": 300,
+            "passed": 1,
+            "valid": 300,
+            "missing": 0,
+            "mean_quality": 0.09852566577731857
+          },
+          "B": {
+            "n": 300,
+            "passed": 1,
+            "valid": 300,
+            "missing": 0,
+            "mean_quality": 0.10111363626725765
+          }
+        },
+        "base_rate_brier": 0.003322222222222222,
+        "brier_skill": -0.0033444816053513904,
+        "confidence_auc": 0.5,
+        "confidence_count": 600,
+        "penalized_brier": 0.0033333333333333335,
+        "reported_brier": 0.0033333333333333335,
+        "reliability": [
+          {
+            "bin": 0,
+            "n": 600,
+            "confidence": 0.0,
+            "fraction_passed": 0.0033333333333333335
+          }
+        ],
+        "composite_100": 0.0,
+        "gates": {
+          "blind": false,
+          "baseline_headroom": true,
+          "core_floor": false,
+          "efficiency": false,
+          "complete_valid_submission": true,
+          "pass_rate": false,
+          "generalization": false,
+          "calibration": false,
+          "confidence_resolution": false,
+          "paired_quality": false,
+          "suite_floor": false,
+          "tier_floor": false,
+          "stable": false
+        },
+        "near_saturated_baselines": [],
+        "meets_internal_standard": false,
+        "understanding": 0.0,
+        "discovery": 0.0
+      },
+      "reference": {
+        "n": 600,
+        "passed": 600,
+        "valid": 600,
+        "missing": 0,
+        "mean_quality": 1.0,
+        "slots": 300,
+        "full_design": true,
+        "raw_dimensions": {
+          "prediction": 1.0,
+          "generalization": 1.0,
+          "causality": 1.0,
+          "efficiency": 1.0,
+          "calibration": 1.0,
+          "planning": 1.0,
+          "discovery": 1.0,
+          "reproducibility": 1.0
+        },
+        "dimensions": {
+          "prediction": 1.0,
+          "generalization": 0.9999999999999999,
+          "causality": 0.9999999999999999,
+          "efficiency": 1.0,
+          "planning": 1.0,
+          "discovery": 1.0,
+          "calibration": 1.0,
+          "reproducibility": 1.0
+        },
+        "by_suite": {
+          "blackbox": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "future": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "wholehuman": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "causal": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "population": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "marathon": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "replication": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "unknowns": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "multimodal": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "theory": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          }
+        },
+        "by_tier": {
+          "discovery": {
+            "n": 200,
+            "passed": 200,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "research": {
+            "n": 200,
+            "passed": 200,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "breakthrough": {
+            "n": 200,
+            "passed": 200,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 1.0
+          }
+        },
+        "mean_absolute_form_gap": 0.0,
+        "axis_suite_counts": {
+          "prediction": 8,
+          "generalization": 7,
+          "causality": 2,
+          "efficiency": 3,
+          "calibration": 10,
+          "planning": 4,
+          "discovery": 4,
+          "reproducibility": 10
+        },
+        "by_form": {
+          "A": {
+            "n": 300,
+            "passed": 300,
+            "valid": 300,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "B": {
+            "n": 300,
+            "passed": 300,
+            "valid": 300,
+            "missing": 0,
+            "mean_quality": 1.0
+          }
+        },
+        "base_rate_brier": null,
+        "brier_skill": null,
+        "confidence_auc": null,
+        "confidence_count": 600,
+        "penalized_brier": 0.0,
+        "reported_brier": 0.0,
+        "reliability": [
+          {
+            "bin": 9,
+            "n": 600,
+            "confidence": 1.0,
+            "fraction_passed": 1.0
+          }
+        ],
+        "composite_100": 100.0,
+        "gates": {
+          "blind": false,
+          "baseline_headroom": true,
+          "core_floor": true,
+          "efficiency": true,
+          "complete_valid_submission": true,
+          "pass_rate": true,
+          "generalization": true,
+          "calibration": true,
+          "confidence_resolution": true,
+          "paired_quality": true,
+          "suite_floor": true,
+          "tier_floor": true,
+          "stable": false
+        },
+        "near_saturated_baselines": [],
+        "meets_internal_standard": false,
+        "understanding": 1.0,
+        "discovery": 1.0
+      }
+    },
+    {
+      "baseline": {
+        "n": 600,
+        "passed": 2,
+        "valid": 600,
+        "missing": 0,
+        "mean_quality": 0.10660449119846295,
+        "slots": 300,
+        "full_design": true,
+        "raw_dimensions": {
+          "prediction": 0.08505578524168482,
+          "generalization": 0.05031986602268272,
+          "causality": 0.13716329966329965,
+          "efficiency": 0.0,
+          "calibration": 0.9966666666666667,
+          "planning": 0.3041674631979995,
+          "discovery": 0.04109181203745371,
+          "reproducibility": 0.0877186389973413
+        },
+        "dimensions": {
+          "prediction": 0.0,
+          "generalization": 0.0,
+          "causality": 0.0,
+          "efficiency": 0.0,
+          "planning": 0.0,
+          "discovery": 0.0,
+          "calibration": 0.0,
+          "reproducibility": 0.0
+        },
+        "by_suite": {
+          "blackbox": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.08171997755331088
+          },
+          "future": {
+            "n": 60,
+            "passed": 2,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.28382411751914466
+          },
+          "wholehuman": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.18686790596682912
+          },
+          "causal": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.15052083333333333
+          },
+          "population": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.25943410600651756
+          },
+          "marathon": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.027937230864753103
+          },
+          "replication": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.07268518518518517
+          },
+          "unknowns": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.0
+          },
+          "multimodal": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.0030555555555555557
+          },
+          "theory": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.0
+          }
+        },
+        "by_tier": {
+          "discovery": {
+            "n": 200,
+            "passed": 1,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 0.12369208975822929
+          },
+          "research": {
+            "n": 200,
+            "passed": 1,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 0.10238556234446446
+          },
+          "breakthrough": {
+            "n": 200,
+            "passed": 0,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 0.09373582149269509
+          }
+        },
+        "mean_absolute_form_gap": 0.061631210261968536,
+        "axis_suite_counts": {
+          "prediction": 8,
+          "generalization": 7,
+          "causality": 2,
+          "efficiency": 3,
+          "calibration": 10,
+          "planning": 4,
+          "discovery": 4,
+          "reproducibility": 10
+        },
+        "by_form": {
+          "A": {
+            "n": 300,
+            "passed": 1,
+            "valid": 300,
+            "missing": 0,
+            "mean_quality": 0.10837099025340016
+          },
+          "B": {
+            "n": 300,
+            "passed": 1,
+            "valid": 300,
+            "missing": 0,
+            "mean_quality": 0.10483799214352571
+          }
+        },
+        "base_rate_brier": 0.003322222222222222,
+        "brier_skill": -0.0033444816053513904,
+        "confidence_auc": 0.5,
+        "confidence_count": 600,
+        "penalized_brier": 0.0033333333333333335,
+        "reported_brier": 0.0033333333333333335,
+        "reliability": [
+          {
+            "bin": 0,
+            "n": 600,
+            "confidence": 0.0,
+            "fraction_passed": 0.0033333333333333335
+          }
+        ],
+        "composite_100": 0.0,
+        "gates": {
+          "blind": false,
+          "baseline_headroom": true,
+          "core_floor": false,
+          "efficiency": false,
+          "complete_valid_submission": true,
+          "pass_rate": false,
+          "generalization": false,
+          "calibration": false,
+          "confidence_resolution": false,
+          "paired_quality": false,
+          "suite_floor": false,
+          "tier_floor": false,
+          "stable": false
+        },
+        "near_saturated_baselines": [],
+        "meets_internal_standard": false,
+        "understanding": 0.0,
+        "discovery": 0.0
+      },
+      "reference": {
+        "n": 600,
+        "passed": 600,
+        "valid": 600,
+        "missing": 0,
+        "mean_quality": 1.0,
+        "slots": 300,
+        "full_design": true,
+        "raw_dimensions": {
+          "prediction": 1.0,
+          "generalization": 1.0,
+          "causality": 1.0,
+          "efficiency": 1.0,
+          "calibration": 1.0,
+          "planning": 1.0,
+          "discovery": 1.0,
+          "reproducibility": 1.0
+        },
+        "dimensions": {
+          "prediction": 1.0,
+          "generalization": 0.9999999999999999,
+          "causality": 0.9999999999999999,
+          "efficiency": 1.0,
+          "planning": 1.0,
+          "discovery": 1.0,
+          "calibration": 1.0,
+          "reproducibility": 1.0
+        },
+        "by_suite": {
+          "blackbox": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "future": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "wholehuman": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "causal": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "population": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "marathon": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "replication": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "unknowns": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "multimodal": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "theory": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          }
+        },
+        "by_tier": {
+          "discovery": {
+            "n": 200,
+            "passed": 200,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "research": {
+            "n": 200,
+            "passed": 200,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "breakthrough": {
+            "n": 200,
+            "passed": 200,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 1.0
+          }
+        },
+        "mean_absolute_form_gap": 0.0,
+        "axis_suite_counts": {
+          "prediction": 8,
+          "generalization": 7,
+          "causality": 2,
+          "efficiency": 3,
+          "calibration": 10,
+          "planning": 4,
+          "discovery": 4,
+          "reproducibility": 10
+        },
+        "by_form": {
+          "A": {
+            "n": 300,
+            "passed": 300,
+            "valid": 300,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "B": {
+            "n": 300,
+            "passed": 300,
+            "valid": 300,
+            "missing": 0,
+            "mean_quality": 1.0
+          }
+        },
+        "base_rate_brier": null,
+        "brier_skill": null,
+        "confidence_auc": null,
+        "confidence_count": 600,
+        "penalized_brier": 0.0,
+        "reported_brier": 0.0,
+        "reliability": [
+          {
+            "bin": 9,
+            "n": 600,
+            "confidence": 1.0,
+            "fraction_passed": 1.0
+          }
+        ],
+        "composite_100": 100.0,
+        "gates": {
+          "blind": false,
+          "baseline_headroom": true,
+          "core_floor": true,
+          "efficiency": true,
+          "complete_valid_submission": true,
+          "pass_rate": true,
+          "generalization": true,
+          "calibration": true,
+          "confidence_resolution": true,
+          "paired_quality": true,
+          "suite_floor": true,
+          "tier_floor": true,
+          "stable": false
+        },
+        "near_saturated_baselines": [],
+        "meets_internal_standard": false,
+        "understanding": 1.0,
+        "discovery": 1.0
+      }
+    },
+    {
+      "baseline": {
+        "n": 600,
+        "passed": 1,
+        "valid": 600,
+        "missing": 0,
+        "mean_quality": 0.10925625169627885,
+        "slots": 300,
+        "full_design": true,
+        "raw_dimensions": {
+          "prediction": 0.08841640437414192,
+          "generalization": 0.050469535938541484,
+          "causality": 0.14132996632996633,
+          "efficiency": 0.0,
+          "calibration": 0.9983333333333333,
+          "planning": 0.2991000968876648,
+          "discovery": 0.05070942997236741,
+          "reproducibility": 0.09190555011789457
+        },
+        "dimensions": {
+          "prediction": 0.0,
+          "generalization": 0.0,
+          "causality": 0.0,
+          "efficiency": 0.0,
+          "planning": 0.0,
+          "discovery": 0.0,
+          "calibration": 0.0,
+          "reproducibility": 0.0
+        },
+        "by_suite": {
+          "blackbox": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.08171997755331088
+          },
+          "future": {
+            "n": 60,
+            "passed": 1,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.2883312464476004
+          },
+          "wholehuman": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.17941537950634492
+          },
+          "causal": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.1578125
+          },
+          "population": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.2672233092948449
+          },
+          "marathon": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.029032326382909635
+          },
+          "replication": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.08680555555555555
+          },
+          "unknowns": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.0
+          },
+          "multimodal": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.0022222222222222222
+          },
+          "theory": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.0
+          }
+        },
+        "by_tier": {
+          "discovery": {
+            "n": 200,
+            "passed": 1,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 0.12433573144627594
+          },
+          "research": {
+            "n": 200,
+            "passed": 0,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 0.10003108297302755
+          },
+          "breakthrough": {
+            "n": 200,
+            "passed": 0,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 0.10340194066953305
+          }
+        },
+        "mean_absolute_form_gap": 0.056882051960044935,
+        "axis_suite_counts": {
+          "prediction": 8,
+          "generalization": 7,
+          "causality": 2,
+          "efficiency": 3,
+          "calibration": 10,
+          "planning": 4,
+          "discovery": 4,
+          "reproducibility": 10
+        },
+        "by_form": {
+          "A": {
+            "n": 300,
+            "passed": 1,
+            "valid": 300,
+            "missing": 0,
+            "mean_quality": 0.1087139313623019
+          },
+          "B": {
+            "n": 300,
+            "passed": 0,
+            "valid": 300,
+            "missing": 0,
+            "mean_quality": 0.10979857203025581
+          }
+        },
+        "base_rate_brier": 0.0016638888888888888,
+        "brier_skill": -0.0016694490818032204,
+        "confidence_auc": 0.5,
+        "confidence_count": 600,
+        "penalized_brier": 0.0016666666666666668,
+        "reported_brier": 0.0016666666666666668,
+        "reliability": [
+          {
+            "bin": 0,
+            "n": 600,
+            "confidence": 0.0,
+            "fraction_passed": 0.0016666666666666668
+          }
+        ],
+        "composite_100": 0.0,
+        "gates": {
+          "blind": false,
+          "baseline_headroom": true,
+          "core_floor": false,
+          "efficiency": false,
+          "complete_valid_submission": true,
+          "pass_rate": false,
+          "generalization": false,
+          "calibration": false,
+          "confidence_resolution": false,
+          "paired_quality": false,
+          "suite_floor": false,
+          "tier_floor": false,
+          "stable": false
+        },
+        "near_saturated_baselines": [],
+        "meets_internal_standard": false,
+        "understanding": 0.0,
+        "discovery": 0.0
+      },
+      "reference": {
+        "n": 600,
+        "passed": 600,
+        "valid": 600,
+        "missing": 0,
+        "mean_quality": 1.0,
+        "slots": 300,
+        "full_design": true,
+        "raw_dimensions": {
+          "prediction": 1.0,
+          "generalization": 1.0,
+          "causality": 1.0,
+          "efficiency": 1.0,
+          "calibration": 1.0,
+          "planning": 1.0,
+          "discovery": 1.0,
+          "reproducibility": 1.0
+        },
+        "dimensions": {
+          "prediction": 1.0,
+          "generalization": 0.9999999999999999,
+          "causality": 0.9999999999999999,
+          "efficiency": 1.0,
+          "planning": 1.0,
+          "discovery": 1.0,
+          "calibration": 1.0,
+          "reproducibility": 1.0
+        },
+        "by_suite": {
+          "blackbox": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "future": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "wholehuman": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "causal": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "population": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "marathon": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "replication": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "unknowns": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "multimodal": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "theory": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          }
+        },
+        "by_tier": {
+          "discovery": {
+            "n": 200,
+            "passed": 200,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "research": {
+            "n": 200,
+            "passed": 200,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "breakthrough": {
+            "n": 200,
+            "passed": 200,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 1.0
+          }
+        },
+        "mean_absolute_form_gap": 0.0,
+        "axis_suite_counts": {
+          "prediction": 8,
+          "generalization": 7,
+          "causality": 2,
+          "efficiency": 3,
+          "calibration": 10,
+          "planning": 4,
+          "discovery": 4,
+          "reproducibility": 10
+        },
+        "by_form": {
+          "A": {
+            "n": 300,
+            "passed": 300,
+            "valid": 300,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "B": {
+            "n": 300,
+            "passed": 300,
+            "valid": 300,
+            "missing": 0,
+            "mean_quality": 1.0
+          }
+        },
+        "base_rate_brier": null,
+        "brier_skill": null,
+        "confidence_auc": null,
+        "confidence_count": 600,
+        "penalized_brier": 0.0,
+        "reported_brier": 0.0,
+        "reliability": [
+          {
+            "bin": 9,
+            "n": 600,
+            "confidence": 1.0,
+            "fraction_passed": 1.0
+          }
+        ],
+        "composite_100": 100.0,
+        "gates": {
+          "blind": false,
+          "baseline_headroom": true,
+          "core_floor": true,
+          "efficiency": true,
+          "complete_valid_submission": true,
+          "pass_rate": true,
+          "generalization": true,
+          "calibration": true,
+          "confidence_resolution": true,
+          "paired_quality": true,
+          "suite_floor": true,
+          "tier_floor": true,
+          "stable": false
+        },
+        "near_saturated_baselines": [],
+        "meets_internal_standard": false,
+        "understanding": 1.0,
+        "discovery": 1.0
+      }
+    },
+    {
+      "baseline": {
+        "n": 600,
+        "passed": 0,
+        "valid": 600,
+        "missing": 0,
+        "mean_quality": 0.10326290564505379,
+        "slots": 300,
+        "full_design": true,
+        "raw_dimensions": {
+          "prediction": 0.0883263846254206,
+          "generalization": 0.051659024113013464,
+          "causality": 0.1413299663299663,
+          "efficiency": 0.0,
+          "calibration": 1.0,
+          "planning": 0.26085024781196775,
+          "discovery": 0.04329736766977642,
+          "reproducibility": 0.0811394034377761
+        },
+        "dimensions": {
+          "prediction": 0.0,
+          "generalization": 0.0,
+          "causality": 0.0,
+          "efficiency": 0.0,
+          "planning": 0.0,
+          "discovery": 0.0,
+          "calibration": 0.0,
+          "reproducibility": 0.0
+        },
+        "by_suite": {
+          "blackbox": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.08171997755331088
+          },
+          "future": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.30055141785913425
+          },
+          "wholehuman": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.1548139344336363
+          },
+          "causal": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.159375
+          },
+          "population": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.2381997055138903
+          },
+          "marathon": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.027482909979454975
+          },
+          "replication": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.06875
+          },
+          "unknowns": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.0
+          },
+          "multimodal": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.001736111111111111
+          },
+          "theory": {
+            "n": 60,
+            "passed": 0,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 0.0
+          }
+        },
+        "by_tier": {
+          "discovery": {
+            "n": 200,
+            "passed": 0,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 0.11564851116331926
+          },
+          "research": {
+            "n": 200,
+            "passed": 0,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 0.09380613065803764
+          },
+          "breakthrough": {
+            "n": 200,
+            "passed": 0,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 0.10033407511380446
+          }
+        },
+        "mean_absolute_form_gap": 0.06464997067432933,
+        "axis_suite_counts": {
+          "prediction": 8,
+          "generalization": 7,
+          "causality": 2,
+          "efficiency": 3,
+          "calibration": 10,
+          "planning": 4,
+          "discovery": 4,
+          "reproducibility": 10
+        },
+        "by_form": {
+          "A": {
+            "n": 300,
+            "passed": 0,
+            "valid": 300,
+            "missing": 0,
+            "mean_quality": 0.10198996704691572
+          },
+          "B": {
+            "n": 300,
+            "passed": 0,
+            "valid": 300,
+            "missing": 0,
+            "mean_quality": 0.10453584424319184
+          }
+        },
+        "base_rate_brier": null,
+        "brier_skill": null,
+        "confidence_auc": null,
+        "confidence_count": 600,
+        "penalized_brier": 0.0,
+        "reported_brier": 0.0,
+        "reliability": [
+          {
+            "bin": 0,
+            "n": 600,
+            "confidence": 0.0,
+            "fraction_passed": 0.0
+          }
+        ],
+        "composite_100": 0.0,
+        "gates": {
+          "blind": false,
+          "baseline_headroom": true,
+          "core_floor": false,
+          "efficiency": false,
+          "complete_valid_submission": true,
+          "pass_rate": false,
+          "generalization": false,
+          "calibration": false,
+          "confidence_resolution": false,
+          "paired_quality": false,
+          "suite_floor": false,
+          "tier_floor": false,
+          "stable": false
+        },
+        "near_saturated_baselines": [],
+        "meets_internal_standard": false,
+        "understanding": 0.0,
+        "discovery": 0.0
+      },
+      "reference": {
+        "n": 600,
+        "passed": 600,
+        "valid": 600,
+        "missing": 0,
+        "mean_quality": 1.0,
+        "slots": 300,
+        "full_design": true,
+        "raw_dimensions": {
+          "prediction": 1.0,
+          "generalization": 1.0,
+          "causality": 1.0,
+          "efficiency": 1.0,
+          "calibration": 1.0,
+          "planning": 1.0,
+          "discovery": 1.0,
+          "reproducibility": 1.0
+        },
+        "dimensions": {
+          "prediction": 1.0,
+          "generalization": 0.9999999999999999,
+          "causality": 0.9999999999999999,
+          "efficiency": 1.0,
+          "planning": 1.0,
+          "discovery": 1.0,
+          "calibration": 1.0,
+          "reproducibility": 1.0
+        },
+        "by_suite": {
+          "blackbox": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "future": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "wholehuman": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "causal": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "population": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "marathon": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "replication": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "unknowns": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "multimodal": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "theory": {
+            "n": 60,
+            "passed": 60,
+            "valid": 60,
+            "missing": 0,
+            "mean_quality": 1.0
+          }
+        },
+        "by_tier": {
+          "discovery": {
+            "n": 200,
+            "passed": 200,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "research": {
+            "n": 200,
+            "passed": 200,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "breakthrough": {
+            "n": 200,
+            "passed": 200,
+            "valid": 200,
+            "missing": 0,
+            "mean_quality": 1.0
+          }
+        },
+        "mean_absolute_form_gap": 0.0,
+        "axis_suite_counts": {
+          "prediction": 8,
+          "generalization": 7,
+          "causality": 2,
+          "efficiency": 3,
+          "calibration": 10,
+          "planning": 4,
+          "discovery": 4,
+          "reproducibility": 10
+        },
+        "by_form": {
+          "A": {
+            "n": 300,
+            "passed": 300,
+            "valid": 300,
+            "missing": 0,
+            "mean_quality": 1.0
+          },
+          "B": {
+            "n": 300,
+            "passed": 300,
+            "valid": 300,
+            "missing": 0,
+            "mean_quality": 1.0
+          }
+        },
+        "base_rate_brier": null,
+        "brier_skill": null,
+        "confidence_auc": null,
+        "confidence_count": 600,
+        "penalized_brier": 0.0,
+        "reported_brier": 0.0,
+        "reliability": [
+          {
+            "bin": 9,
+            "n": 600,
+            "confidence": 1.0,
+            "fraction_passed": 1.0
+          }
+        ],
+        "composite_100": 100.0,
+        "gates": {
+          "blind": false,
+          "baseline_headroom": true,
+          "core_floor": true,
+          "efficiency": true,
+          "complete_valid_submission": true,
+          "pass_rate": true,
+          "generalization": true,
+          "calibration": true,
+          "confidence_resolution": true,
+          "paired_quality": true,
+          "suite_floor": true,
+          "tier_floor": true,
+          "stable": false
+        },
+        "near_saturated_baselines": [],
+        "meets_internal_standard": false,
+        "understanding": 1.0,
+        "discovery": 1.0
+      }
+    }
+  ],
+  "unique_packets": 3000,
+  "problems": [],
+  "ok": true
+}

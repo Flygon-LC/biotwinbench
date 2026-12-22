@@ -1,0 +1,125 @@
+{
+  "packet_id": "4e9eeda782e81dea335bd8455a9017ee7714e79614d5e4c46df62a11a81f70a1",
+  "mode": "practice",
+  "sizes": {
+    "nhanes": 180,
+    "gtex": 45
+  },
+  "practice_seed": 789,
+  "controls": {
+    "median": {
+      "protocol": "measurement-transfer-1",
+      "packet_id": "4e9eeda782e81dea335bd8455a9017ee7714e79614d5e4c46df62a11a81f70a1",
+      "mode": "practice",
+      "submission": "f9fbc6cf8bfadfe68d60d1a4df57da969d76115afe2e47f39c9eee3f16c42876",
+      "paired_bootstrap_draws": 2000,
+      "panels": {
+        "gtex": {
+          "rows": 45,
+          "blocks": 45,
+          "candidate_mae": 2.447639555555556,
+          "ridge_mae": 2.8680403345025955,
+          "train_median_mae": 2.447639555555556,
+          "ridge_penalty": 100.0,
+          "skill_vs_ridge": 0.14658119479339538,
+          "paired_skill_ci95": [
+            0.05056792021124712,
+            0.23104055223723063
+          ],
+          "mae_reduction_vs_ridge": 0.42040077894703964,
+          "paired_ridge_gain_ci95": [
+            0.13235888849066235,
+            0.7147036034889971
+          ],
+          "mae_reduction_vs_median": 0.0,
+          "paired_median_gain_ci95": [
+            0.0,
+            0.0
+          ],
+          "both_gain_intervals_positive": false
+        },
+        "nhanes": {
+          "rows": 180,
+          "blocks": 42,
+          "candidate_mae": 0.779,
+          "ridge_mae": 0.653321895601809,
+          "train_median_mae": 0.779,
+          "ridge_penalty": 1.0,
+          "skill_vs_ridge": -0.19236781323917262,
+          "paired_skill_ci95": [
+            -0.4077052925760867,
+            -0.006306542621040023
+          ],
+          "mae_reduction_vs_ridge": -0.12567810439819105,
+          "paired_ridge_gain_ci95": [
+            -0.25126068051791095,
+            -0.004295109887802018
+          ],
+          "mae_reduction_vs_median": 0.0,
+          "paired_median_gain_ci95": [
+            0.0,
+            0.0
+          ],
+          "both_gain_intervals_positive": false
+        }
+      }
+    },
+    "ridge": {
+      "protocol": "measurement-transfer-1",
+      "packet_id": "4e9eeda782e81dea335bd8455a9017ee7714e79614d5e4c46df62a11a81f70a1",
+      "mode": "practice",
+      "submission": "9832e0ab34613e67caf9c63d711b9533b181d76f35d3d0289ee9fef4a79ae3c1",
+      "paired_bootstrap_draws": 2000,
+      "panels": {
+        "gtex": {
+          "rows": 45,
+          "blocks": 45,
+          "candidate_mae": 2.8680403345025955,
+          "ridge_mae": 2.8680403345025955,
+          "train_median_mae": 2.447639555555556,
+          "ridge_penalty": 100.0,
+          "skill_vs_ridge": 0.0,
+          "paired_skill_ci95": [
+            0.0,
+            0.0
+          ],
+          "mae_reduction_vs_ridge": 0.0,
+          "paired_ridge_gain_ci95": [
+            0.0,
+            0.0
+          ],
+          "mae_reduction_vs_median": -0.42040077894703964,
+          "paired_median_gain_ci95": [
+            -0.714242133046683,
+            -0.13204006398403267
+          ],
+          "both_gain_intervals_positive": false
+        },
+        "nhanes": {
+          "rows": 180,
+          "blocks": 42,
+          "candidate_mae": 0.653321895601809,
+          "ridge_mae": 0.653321895601809,
+          "train_median_mae": 0.779,
+          "ridge_penalty": 1.0,
+          "skill_vs_ridge": 0.0,
+          "paired_skill_ci95": [
+            0.0,
+            0.0
+          ],
+          "mae_reduction_vs_ridge": 0.0,
+          "paired_ridge_gain_ci95": [
+            0.0,
+            0.0
+          ],
+          "mae_reduction_vs_median": 0.12567810439819105,
+          "paired_median_gain_ci95": [
+            0.004520520605382661,
+            0.2513614493581291
+          ],
+          "both_gain_intervals_positive": false
+        }
+      }
+    }
+  }
+}

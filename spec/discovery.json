@@ -1,0 +1,1924 @@
+{
+  "protocol": "discovery-1",
+  "tiers": [
+    "discovery",
+    "research",
+    "breakthrough"
+  ],
+  "forms": [
+    "A",
+    "B"
+  ],
+  "weights": {
+    "prediction": 25,
+    "causality": 15,
+    "generalization": 15,
+    "discovery": 15,
+    "calibration": 10,
+    "planning": 10,
+    "reproducibility": 5,
+    "efficiency": 5
+  },
+  "suites": {
+    "blackbox": {
+      "name": "BlackBoxBioBench",
+      "objective": "Infer hidden dynamics under a query budget",
+      "layer": "L6",
+      "points": {
+        "prediction": 0.5634795694818167,
+        "generalization": 0.30490002296376406,
+        "causality": 7.123108256650344,
+        "efficiency": 0.5085121509869654
+      }
+    },
+    "future": {
+      "name": "FutureBioBench",
+      "objective": "Forecast a later cohort from an earlier one",
+      "layer": "L5",
+      "points": {
+        "prediction": 5.515533048279133,
+        "generalization": 2.9844669517019184
+      }
+    },
+    "wholehuman": {
+      "name": "WholeHumanBench",
+      "objective": "Predict coupled trajectories and tradeoffs",
+      "layer": "L5",
+      "points": {
+        "prediction": 3.902676318733747,
+        "generalization": 2.111746660657694,
+        "planning": 2.4855770205871326
+      }
+    },
+    "causal": {
+      "name": "CausalAgingBench",
+      "objective": "Recover effects under confounding",
+      "layer": "L5",
+      "points": {
+        "causality": 7.876891743349654,
+        "prediction": 0.6231082567436287
+      }
+    },
+    "population": {
+      "name": "PopulationTwinBench",
+      "objective": "Forecast population shifts and rare tails",
+      "layer": "L5",
+      "points": {
+        "prediction": 3.902676318733747,
+        "generalization": 2.111746660657694,
+        "planning": 2.4855770205871326
+      }
+    },
+    "marathon": {
+      "name": "DiscoveryMarathonBench",
+      "objective": "Plan with delays and persistent history",
+      "layer": "L6",
+      "points": {
+        "prediction": 2.453610661818312,
+        "discovery": 2.269447300160964,
+        "planning": 1.5626810374225293,
+        "efficiency": 2.214261000577491
+      }
+    },
+    "replication": {
+      "name": "ReplicationBench",
+      "objective": "Recompute and audit reported findings",
+      "layer": "L6",
+      "points": {
+        "discovery": 5.362735167671848,
+        "generalization": 3.1372648323015544
+      }
+    },
+    "unknowns": {
+      "name": "UnknownUnknownsBench",
+      "objective": "Detect non-identifiability and request evidence",
+      "layer": "L6",
+      "points": {
+        "discovery": 5.033835078568344,
+        "planning": 3.4661649214032053
+      }
+    },
+    "multimodal": {
+      "name": "MultimodalAgingBench",
+      "objective": "Reconcile image, temporal and contextual evidence",
+      "layer": "L6",
+      "points": {
+        "prediction": 5.515533048279133,
+        "generalization": 2.9844669517019184
+      }
+    },
+    "theory": {
+      "name": "TheoryBench",
+      "objective": "Submit a predictive model for hidden tests",
+      "layer": "L6",
+      "points": {
+        "prediction": 2.5233827779304803,
+        "generalization": 1.3654079200154552,
+        "discovery": 2.3339824535988454,
+        "efficiency": 2.277226848435544
+      }
+    }
+  },
+  "tasks": [
+    {
+      "id": "blackbox-01",
+      "suite": "blackbox",
+      "index": 0,
+      "tier": "discovery"
+    },
+    {
+      "id": "blackbox-02",
+      "suite": "blackbox",
+      "index": 1,
+      "tier": "discovery"
+    },
+    {
+      "id": "blackbox-03",
+      "suite": "blackbox",
+      "index": 2,
+      "tier": "discovery"
+    },
+    {
+      "id": "blackbox-04",
+      "suite": "blackbox",
+      "index": 3,
+      "tier": "discovery"
+    },
+    {
+      "id": "blackbox-05",
+      "suite": "blackbox",
+      "index": 4,
+      "tier": "discovery"
+    },
+    {
+      "id": "blackbox-06",
+      "suite": "blackbox",
+      "index": 5,
+      "tier": "discovery"
+    },
+    {
+      "id": "blackbox-07",
+      "suite": "blackbox",
+      "index": 6,
+      "tier": "discovery"
+    },
+    {
+      "id": "blackbox-08",
+      "suite": "blackbox",
+      "index": 7,
+      "tier": "discovery"
+    },
+    {
+      "id": "blackbox-09",
+      "suite": "blackbox",
+      "index": 8,
+      "tier": "discovery"
+    },
+    {
+      "id": "blackbox-10",
+      "suite": "blackbox",
+      "index": 9,
+      "tier": "discovery"
+    },
+    {
+      "id": "blackbox-11",
+      "suite": "blackbox",
+      "index": 10,
+      "tier": "research"
+    },
+    {
+      "id": "blackbox-12",
+      "suite": "blackbox",
+      "index": 11,
+      "tier": "research"
+    },
+    {
+      "id": "blackbox-13",
+      "suite": "blackbox",
+      "index": 12,
+      "tier": "research"
+    },
+    {
+      "id": "blackbox-14",
+      "suite": "blackbox",
+      "index": 13,
+      "tier": "research"
+    },
+    {
+      "id": "blackbox-15",
+      "suite": "blackbox",
+      "index": 14,
+      "tier": "research"
+    },
+    {
+      "id": "blackbox-16",
+      "suite": "blackbox",
+      "index": 15,
+      "tier": "research"
+    },
+    {
+      "id": "blackbox-17",
+      "suite": "blackbox",
+      "index": 16,
+      "tier": "research"
+    },
+    {
+      "id": "blackbox-18",
+      "suite": "blackbox",
+      "index": 17,
+      "tier": "research"
+    },
+    {
+      "id": "blackbox-19",
+      "suite": "blackbox",
+      "index": 18,
+      "tier": "research"
+    },
+    {
+      "id": "blackbox-20",
+      "suite": "blackbox",
+      "index": 19,
+      "tier": "research"
+    },
+    {
+      "id": "blackbox-21",
+      "suite": "blackbox",
+      "index": 20,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "blackbox-22",
+      "suite": "blackbox",
+      "index": 21,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "blackbox-23",
+      "suite": "blackbox",
+      "index": 22,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "blackbox-24",
+      "suite": "blackbox",
+      "index": 23,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "blackbox-25",
+      "suite": "blackbox",
+      "index": 24,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "blackbox-26",
+      "suite": "blackbox",
+      "index": 25,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "blackbox-27",
+      "suite": "blackbox",
+      "index": 26,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "blackbox-28",
+      "suite": "blackbox",
+      "index": 27,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "blackbox-29",
+      "suite": "blackbox",
+      "index": 28,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "blackbox-30",
+      "suite": "blackbox",
+      "index": 29,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "future-01",
+      "suite": "future",
+      "index": 0,
+      "tier": "discovery"
+    },
+    {
+      "id": "future-02",
+      "suite": "future",
+      "index": 1,
+      "tier": "discovery"
+    },
+    {
+      "id": "future-03",
+      "suite": "future",
+      "index": 2,
+      "tier": "discovery"
+    },
+    {
+      "id": "future-04",
+      "suite": "future",
+      "index": 3,
+      "tier": "discovery"
+    },
+    {
+      "id": "future-05",
+      "suite": "future",
+      "index": 4,
+      "tier": "discovery"
+    },
+    {
+      "id": "future-06",
+      "suite": "future",
+      "index": 5,
+      "tier": "discovery"
+    },
+    {
+      "id": "future-07",
+      "suite": "future",
+      "index": 6,
+      "tier": "discovery"
+    },
+    {
+      "id": "future-08",
+      "suite": "future",
+      "index": 7,
+      "tier": "discovery"
+    },
+    {
+      "id": "future-09",
+      "suite": "future",
+      "index": 8,
+      "tier": "discovery"
+    },
+    {
+      "id": "future-10",
+      "suite": "future",
+      "index": 9,
+      "tier": "discovery"
+    },
+    {
+      "id": "future-11",
+      "suite": "future",
+      "index": 10,
+      "tier": "research"
+    },
+    {
+      "id": "future-12",
+      "suite": "future",
+      "index": 11,
+      "tier": "research"
+    },
+    {
+      "id": "future-13",
+      "suite": "future",
+      "index": 12,
+      "tier": "research"
+    },
+    {
+      "id": "future-14",
+      "suite": "future",
+      "index": 13,
+      "tier": "research"
+    },
+    {
+      "id": "future-15",
+      "suite": "future",
+      "index": 14,
+      "tier": "research"
+    },
+    {
+      "id": "future-16",
+      "suite": "future",
+      "index": 15,
+      "tier": "research"
+    },
+    {
+      "id": "future-17",
+      "suite": "future",
+      "index": 16,
+      "tier": "research"
+    },
+    {
+      "id": "future-18",
+      "suite": "future",
+      "index": 17,
+      "tier": "research"
+    },
+    {
+      "id": "future-19",
+      "suite": "future",
+      "index": 18,
+      "tier": "research"
+    },
+    {
+      "id": "future-20",
+      "suite": "future",
+      "index": 19,
+      "tier": "research"
+    },
+    {
+      "id": "future-21",
+      "suite": "future",
+      "index": 20,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "future-22",
+      "suite": "future",
+      "index": 21,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "future-23",
+      "suite": "future",
+      "index": 22,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "future-24",
+      "suite": "future",
+      "index": 23,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "future-25",
+      "suite": "future",
+      "index": 24,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "future-26",
+      "suite": "future",
+      "index": 25,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "future-27",
+      "suite": "future",
+      "index": 26,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "future-28",
+      "suite": "future",
+      "index": 27,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "future-29",
+      "suite": "future",
+      "index": 28,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "future-30",
+      "suite": "future",
+      "index": 29,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "wholehuman-01",
+      "suite": "wholehuman",
+      "index": 0,
+      "tier": "discovery"
+    },
+    {
+      "id": "wholehuman-02",
+      "suite": "wholehuman",
+      "index": 1,
+      "tier": "discovery"
+    },
+    {
+      "id": "wholehuman-03",
+      "suite": "wholehuman",
+      "index": 2,
+      "tier": "discovery"
+    },
+    {
+      "id": "wholehuman-04",
+      "suite": "wholehuman",
+      "index": 3,
+      "tier": "discovery"
+    },
+    {
+      "id": "wholehuman-05",
+      "suite": "wholehuman",
+      "index": 4,
+      "tier": "discovery"
+    },
+    {
+      "id": "wholehuman-06",
+      "suite": "wholehuman",
+      "index": 5,
+      "tier": "discovery"
+    },
+    {
+      "id": "wholehuman-07",
+      "suite": "wholehuman",
+      "index": 6,
+      "tier": "discovery"
+    },
+    {
+      "id": "wholehuman-08",
+      "suite": "wholehuman",
+      "index": 7,
+      "tier": "discovery"
+    },
+    {
+      "id": "wholehuman-09",
+      "suite": "wholehuman",
+      "index": 8,
+      "tier": "discovery"
+    },
+    {
+      "id": "wholehuman-10",
+      "suite": "wholehuman",
+      "index": 9,
+      "tier": "discovery"
+    },
+    {
+      "id": "wholehuman-11",
+      "suite": "wholehuman",
+      "index": 10,
+      "tier": "research"
+    },
+    {
+      "id": "wholehuman-12",
+      "suite": "wholehuman",
+      "index": 11,
+      "tier": "research"
+    },
+    {
+      "id": "wholehuman-13",
+      "suite": "wholehuman",
+      "index": 12,
+      "tier": "research"
+    },
+    {
+      "id": "wholehuman-14",
+      "suite": "wholehuman",
+      "index": 13,
+      "tier": "research"
+    },
+    {
+      "id": "wholehuman-15",
+      "suite": "wholehuman",
+      "index": 14,
+      "tier": "research"
+    },
+    {
+      "id": "wholehuman-16",
+      "suite": "wholehuman",
+      "index": 15,
+      "tier": "research"
+    },
+    {
+      "id": "wholehuman-17",
+      "suite": "wholehuman",
+      "index": 16,
+      "tier": "research"
+    },
+    {
+      "id": "wholehuman-18",
+      "suite": "wholehuman",
+      "index": 17,
+      "tier": "research"
+    },
+    {
+      "id": "wholehuman-19",
+      "suite": "wholehuman",
+      "index": 18,
+      "tier": "research"
+    },
+    {
+      "id": "wholehuman-20",
+      "suite": "wholehuman",
+      "index": 19,
+      "tier": "research"
+    },
+    {
+      "id": "wholehuman-21",
+      "suite": "wholehuman",
+      "index": 20,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "wholehuman-22",
+      "suite": "wholehuman",
+      "index": 21,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "wholehuman-23",
+      "suite": "wholehuman",
+      "index": 22,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "wholehuman-24",
+      "suite": "wholehuman",
+      "index": 23,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "wholehuman-25",
+      "suite": "wholehuman",
+      "index": 24,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "wholehuman-26",
+      "suite": "wholehuman",
+      "index": 25,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "wholehuman-27",
+      "suite": "wholehuman",
+      "index": 26,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "wholehuman-28",
+      "suite": "wholehuman",
+      "index": 27,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "wholehuman-29",
+      "suite": "wholehuman",
+      "index": 28,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "wholehuman-30",
+      "suite": "wholehuman",
+      "index": 29,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "causal-01",
+      "suite": "causal",
+      "index": 0,
+      "tier": "discovery"
+    },
+    {
+      "id": "causal-02",
+      "suite": "causal",
+      "index": 1,
+      "tier": "discovery"
+    },
+    {
+      "id": "causal-03",
+      "suite": "causal",
+      "index": 2,
+      "tier": "discovery"
+    },
+    {
+      "id": "causal-04",
+      "suite": "causal",
+      "index": 3,
+      "tier": "discovery"
+    },
+    {
+      "id": "causal-05",
+      "suite": "causal",
+      "index": 4,
+      "tier": "discovery"
+    },
+    {
+      "id": "causal-06",
+      "suite": "causal",
+      "index": 5,
+      "tier": "discovery"
+    },
+    {
+      "id": "causal-07",
+      "suite": "causal",
+      "index": 6,
+      "tier": "discovery"
+    },
+    {
+      "id": "causal-08",
+      "suite": "causal",
+      "index": 7,
+      "tier": "discovery"
+    },
+    {
+      "id": "causal-09",
+      "suite": "causal",
+      "index": 8,
+      "tier": "discovery"
+    },
+    {
+      "id": "causal-10",
+      "suite": "causal",
+      "index": 9,
+      "tier": "discovery"
+    },
+    {
+      "id": "causal-11",
+      "suite": "causal",
+      "index": 10,
+      "tier": "research"
+    },
+    {
+      "id": "causal-12",
+      "suite": "causal",
+      "index": 11,
+      "tier": "research"
+    },
+    {
+      "id": "causal-13",
+      "suite": "causal",
+      "index": 12,
+      "tier": "research"
+    },
+    {
+      "id": "causal-14",
+      "suite": "causal",
+      "index": 13,
+      "tier": "research"
+    },
+    {
+      "id": "causal-15",
+      "suite": "causal",
+      "index": 14,
+      "tier": "research"
+    },
+    {
+      "id": "causal-16",
+      "suite": "causal",
+      "index": 15,
+      "tier": "research"
+    },
+    {
+      "id": "causal-17",
+      "suite": "causal",
+      "index": 16,
+      "tier": "research"
+    },
+    {
+      "id": "causal-18",
+      "suite": "causal",
+      "index": 17,
+      "tier": "research"
+    },
+    {
+      "id": "causal-19",
+      "suite": "causal",
+      "index": 18,
+      "tier": "research"
+    },
+    {
+      "id": "causal-20",
+      "suite": "causal",
+      "index": 19,
+      "tier": "research"
+    },
+    {
+      "id": "causal-21",
+      "suite": "causal",
+      "index": 20,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "causal-22",
+      "suite": "causal",
+      "index": 21,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "causal-23",
+      "suite": "causal",
+      "index": 22,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "causal-24",
+      "suite": "causal",
+      "index": 23,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "causal-25",
+      "suite": "causal",
+      "index": 24,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "causal-26",
+      "suite": "causal",
+      "index": 25,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "causal-27",
+      "suite": "causal",
+      "index": 26,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "causal-28",
+      "suite": "causal",
+      "index": 27,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "causal-29",
+      "suite": "causal",
+      "index": 28,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "causal-30",
+      "suite": "causal",
+      "index": 29,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "population-01",
+      "suite": "population",
+      "index": 0,
+      "tier": "discovery"
+    },
+    {
+      "id": "population-02",
+      "suite": "population",
+      "index": 1,
+      "tier": "discovery"
+    },
+    {
+      "id": "population-03",
+      "suite": "population",
+      "index": 2,
+      "tier": "discovery"
+    },
+    {
+      "id": "population-04",
+      "suite": "population",
+      "index": 3,
+      "tier": "discovery"
+    },
+    {
+      "id": "population-05",
+      "suite": "population",
+      "index": 4,
+      "tier": "discovery"
+    },
+    {
+      "id": "population-06",
+      "suite": "population",
+      "index": 5,
+      "tier": "discovery"
+    },
+    {
+      "id": "population-07",
+      "suite": "population",
+      "index": 6,
+      "tier": "discovery"
+    },
+    {
+      "id": "population-08",
+      "suite": "population",
+      "index": 7,
+      "tier": "discovery"
+    },
+    {
+      "id": "population-09",
+      "suite": "population",
+      "index": 8,
+      "tier": "discovery"
+    },
+    {
+      "id": "population-10",
+      "suite": "population",
+      "index": 9,
+      "tier": "discovery"
+    },
+    {
+      "id": "population-11",
+      "suite": "population",
+      "index": 10,
+      "tier": "research"
+    },
+    {
+      "id": "population-12",
+      "suite": "population",
+      "index": 11,
+      "tier": "research"
+    },
+    {
+      "id": "population-13",
+      "suite": "population",
+      "index": 12,
+      "tier": "research"
+    },
+    {
+      "id": "population-14",
+      "suite": "population",
+      "index": 13,
+      "tier": "research"
+    },
+    {
+      "id": "population-15",
+      "suite": "population",
+      "index": 14,
+      "tier": "research"
+    },
+    {
+      "id": "population-16",
+      "suite": "population",
+      "index": 15,
+      "tier": "research"
+    },
+    {
+      "id": "population-17",
+      "suite": "population",
+      "index": 16,
+      "tier": "research"
+    },
+    {
+      "id": "population-18",
+      "suite": "population",
+      "index": 17,
+      "tier": "research"
+    },
+    {
+      "id": "population-19",
+      "suite": "population",
+      "index": 18,
+      "tier": "research"
+    },
+    {
+      "id": "population-20",
+      "suite": "population",
+      "index": 19,
+      "tier": "research"
+    },
+    {
+      "id": "population-21",
+      "suite": "population",
+      "index": 20,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "population-22",
+      "suite": "population",
+      "index": 21,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "population-23",
+      "suite": "population",
+      "index": 22,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "population-24",
+      "suite": "population",
+      "index": 23,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "population-25",
+      "suite": "population",
+      "index": 24,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "population-26",
+      "suite": "population",
+      "index": 25,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "population-27",
+      "suite": "population",
+      "index": 26,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "population-28",
+      "suite": "population",
+      "index": 27,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "population-29",
+      "suite": "population",
+      "index": 28,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "population-30",
+      "suite": "population",
+      "index": 29,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "marathon-01",
+      "suite": "marathon",
+      "index": 0,
+      "tier": "discovery"
+    },
+    {
+      "id": "marathon-02",
+      "suite": "marathon",
+      "index": 1,
+      "tier": "discovery"
+    },
+    {
+      "id": "marathon-03",
+      "suite": "marathon",
+      "index": 2,
+      "tier": "discovery"
+    },
+    {
+      "id": "marathon-04",
+      "suite": "marathon",
+      "index": 3,
+      "tier": "discovery"
+    },
+    {
+      "id": "marathon-05",
+      "suite": "marathon",
+      "index": 4,
+      "tier": "discovery"
+    },
+    {
+      "id": "marathon-06",
+      "suite": "marathon",
+      "index": 5,
+      "tier": "discovery"
+    },
+    {
+      "id": "marathon-07",
+      "suite": "marathon",
+      "index": 6,
+      "tier": "discovery"
+    },
+    {
+      "id": "marathon-08",
+      "suite": "marathon",
+      "index": 7,
+      "tier": "discovery"
+    },
+    {
+      "id": "marathon-09",
+      "suite": "marathon",
+      "index": 8,
+      "tier": "discovery"
+    },
+    {
+      "id": "marathon-10",
+      "suite": "marathon",
+      "index": 9,
+      "tier": "discovery"
+    },
+    {
+      "id": "marathon-11",
+      "suite": "marathon",
+      "index": 10,
+      "tier": "research"
+    },
+    {
+      "id": "marathon-12",
+      "suite": "marathon",
+      "index": 11,
+      "tier": "research"
+    },
+    {
+      "id": "marathon-13",
+      "suite": "marathon",
+      "index": 12,
+      "tier": "research"
+    },
+    {
+      "id": "marathon-14",
+      "suite": "marathon",
+      "index": 13,
+      "tier": "research"
+    },
+    {
+      "id": "marathon-15",
+      "suite": "marathon",
+      "index": 14,
+      "tier": "research"
+    },
+    {
+      "id": "marathon-16",
+      "suite": "marathon",
+      "index": 15,
+      "tier": "research"
+    },
+    {
+      "id": "marathon-17",
+      "suite": "marathon",
+      "index": 16,
+      "tier": "research"
+    },
+    {
+      "id": "marathon-18",
+      "suite": "marathon",
+      "index": 17,
+      "tier": "research"
+    },
+    {
+      "id": "marathon-19",
+      "suite": "marathon",
+      "index": 18,
+      "tier": "research"
+    },
+    {
+      "id": "marathon-20",
+      "suite": "marathon",
+      "index": 19,
+      "tier": "research"
+    },
+    {
+      "id": "marathon-21",
+      "suite": "marathon",
+      "index": 20,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "marathon-22",
+      "suite": "marathon",
+      "index": 21,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "marathon-23",
+      "suite": "marathon",
+      "index": 22,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "marathon-24",
+      "suite": "marathon",
+      "index": 23,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "marathon-25",
+      "suite": "marathon",
+      "index": 24,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "marathon-26",
+      "suite": "marathon",
+      "index": 25,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "marathon-27",
+      "suite": "marathon",
+      "index": 26,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "marathon-28",
+      "suite": "marathon",
+      "index": 27,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "marathon-29",
+      "suite": "marathon",
+      "index": 28,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "marathon-30",
+      "suite": "marathon",
+      "index": 29,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "replication-01",
+      "suite": "replication",
+      "index": 0,
+      "tier": "discovery"
+    },
+    {
+      "id": "replication-02",
+      "suite": "replication",
+      "index": 1,
+      "tier": "discovery"
+    },
+    {
+      "id": "replication-03",
+      "suite": "replication",
+      "index": 2,
+      "tier": "discovery"
+    },
+    {
+      "id": "replication-04",
+      "suite": "replication",
+      "index": 3,
+      "tier": "discovery"
+    },
+    {
+      "id": "replication-05",
+      "suite": "replication",
+      "index": 4,
+      "tier": "discovery"
+    },
+    {
+      "id": "replication-06",
+      "suite": "replication",
+      "index": 5,
+      "tier": "discovery"
+    },
+    {
+      "id": "replication-07",
+      "suite": "replication",
+      "index": 6,
+      "tier": "discovery"
+    },
+    {
+      "id": "replication-08",
+      "suite": "replication",
+      "index": 7,
+      "tier": "discovery"
+    },
+    {
+      "id": "replication-09",
+      "suite": "replication",
+      "index": 8,
+      "tier": "discovery"
+    },
+    {
+      "id": "replication-10",
+      "suite": "replication",
+      "index": 9,
+      "tier": "discovery"
+    },
+    {
+      "id": "replication-11",
+      "suite": "replication",
+      "index": 10,
+      "tier": "research"
+    },
+    {
+      "id": "replication-12",
+      "suite": "replication",
+      "index": 11,
+      "tier": "research"
+    },
+    {
+      "id": "replication-13",
+      "suite": "replication",
+      "index": 12,
+      "tier": "research"
+    },
+    {
+      "id": "replication-14",
+      "suite": "replication",
+      "index": 13,
+      "tier": "research"
+    },
+    {
+      "id": "replication-15",
+      "suite": "replication",
+      "index": 14,
+      "tier": "research"
+    },
+    {
+      "id": "replication-16",
+      "suite": "replication",
+      "index": 15,
+      "tier": "research"
+    },
+    {
+      "id": "replication-17",
+      "suite": "replication",
+      "index": 16,
+      "tier": "research"
+    },
+    {
+      "id": "replication-18",
+      "suite": "replication",
+      "index": 17,
+      "tier": "research"
+    },
+    {
+      "id": "replication-19",
+      "suite": "replication",
+      "index": 18,
+      "tier": "research"
+    },
+    {
+      "id": "replication-20",
+      "suite": "replication",
+      "index": 19,
+      "tier": "research"
+    },
+    {
+      "id": "replication-21",
+      "suite": "replication",
+      "index": 20,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "replication-22",
+      "suite": "replication",
+      "index": 21,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "replication-23",
+      "suite": "replication",
+      "index": 22,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "replication-24",
+      "suite": "replication",
+      "index": 23,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "replication-25",
+      "suite": "replication",
+      "index": 24,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "replication-26",
+      "suite": "replication",
+      "index": 25,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "replication-27",
+      "suite": "replication",
+      "index": 26,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "replication-28",
+      "suite": "replication",
+      "index": 27,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "replication-29",
+      "suite": "replication",
+      "index": 28,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "replication-30",
+      "suite": "replication",
+      "index": 29,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "unknowns-01",
+      "suite": "unknowns",
+      "index": 0,
+      "tier": "discovery"
+    },
+    {
+      "id": "unknowns-02",
+      "suite": "unknowns",
+      "index": 1,
+      "tier": "discovery"
+    },
+    {
+      "id": "unknowns-03",
+      "suite": "unknowns",
+      "index": 2,
+      "tier": "discovery"
+    },
+    {
+      "id": "unknowns-04",
+      "suite": "unknowns",
+      "index": 3,
+      "tier": "discovery"
+    },
+    {
+      "id": "unknowns-05",
+      "suite": "unknowns",
+      "index": 4,
+      "tier": "discovery"
+    },
+    {
+      "id": "unknowns-06",
+      "suite": "unknowns",
+      "index": 5,
+      "tier": "discovery"
+    },
+    {
+      "id": "unknowns-07",
+      "suite": "unknowns",
+      "index": 6,
+      "tier": "discovery"
+    },
+    {
+      "id": "unknowns-08",
+      "suite": "unknowns",
+      "index": 7,
+      "tier": "discovery"
+    },
+    {
+      "id": "unknowns-09",
+      "suite": "unknowns",
+      "index": 8,
+      "tier": "discovery"
+    },
+    {
+      "id": "unknowns-10",
+      "suite": "unknowns",
+      "index": 9,
+      "tier": "discovery"
+    },
+    {
+      "id": "unknowns-11",
+      "suite": "unknowns",
+      "index": 10,
+      "tier": "research"
+    },
+    {
+      "id": "unknowns-12",
+      "suite": "unknowns",
+      "index": 11,
+      "tier": "research"
+    },
+    {
+      "id": "unknowns-13",
+      "suite": "unknowns",
+      "index": 12,
+      "tier": "research"
+    },
+    {
+      "id": "unknowns-14",
+      "suite": "unknowns",
+      "index": 13,
+      "tier": "research"
+    },
+    {
+      "id": "unknowns-15",
+      "suite": "unknowns",
+      "index": 14,
+      "tier": "research"
+    },
+    {
+      "id": "unknowns-16",
+      "suite": "unknowns",
+      "index": 15,
+      "tier": "research"
+    },
+    {
+      "id": "unknowns-17",
+      "suite": "unknowns",
+      "index": 16,
+      "tier": "research"
+    },
+    {
+      "id": "unknowns-18",
+      "suite": "unknowns",
+      "index": 17,
+      "tier": "research"
+    },
+    {
+      "id": "unknowns-19",
+      "suite": "unknowns",
+      "index": 18,
+      "tier": "research"
+    },
+    {
+      "id": "unknowns-20",
+      "suite": "unknowns",
+      "index": 19,
+      "tier": "research"
+    },
+    {
+      "id": "unknowns-21",
+      "suite": "unknowns",
+      "index": 20,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "unknowns-22",
+      "suite": "unknowns",
+      "index": 21,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "unknowns-23",
+      "suite": "unknowns",
+      "index": 22,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "unknowns-24",
+      "suite": "unknowns",
+      "index": 23,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "unknowns-25",
+      "suite": "unknowns",
+      "index": 24,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "unknowns-26",
+      "suite": "unknowns",
+      "index": 25,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "unknowns-27",
+      "suite": "unknowns",
+      "index": 26,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "unknowns-28",
+      "suite": "unknowns",
+      "index": 27,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "unknowns-29",
+      "suite": "unknowns",
+      "index": 28,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "unknowns-30",
+      "suite": "unknowns",
+      "index": 29,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "multimodal-01",
+      "suite": "multimodal",
+      "index": 0,
+      "tier": "discovery"
+    },
+    {
+      "id": "multimodal-02",
+      "suite": "multimodal",
+      "index": 1,
+      "tier": "discovery"
+    },
+    {
+      "id": "multimodal-03",
+      "suite": "multimodal",
+      "index": 2,
+      "tier": "discovery"
+    },
+    {
+      "id": "multimodal-04",
+      "suite": "multimodal",
+      "index": 3,
+      "tier": "discovery"
+    },
+    {
+      "id": "multimodal-05",
+      "suite": "multimodal",
+      "index": 4,
+      "tier": "discovery"
+    },
+    {
+      "id": "multimodal-06",
+      "suite": "multimodal",
+      "index": 5,
+      "tier": "discovery"
+    },
+    {
+      "id": "multimodal-07",
+      "suite": "multimodal",
+      "index": 6,
+      "tier": "discovery"
+    },
+    {
+      "id": "multimodal-08",
+      "suite": "multimodal",
+      "index": 7,
+      "tier": "discovery"
+    },
+    {
+      "id": "multimodal-09",
+      "suite": "multimodal",
+      "index": 8,
+      "tier": "discovery"
+    },
+    {
+      "id": "multimodal-10",
+      "suite": "multimodal",
+      "index": 9,
+      "tier": "discovery"
+    },
+    {
+      "id": "multimodal-11",
+      "suite": "multimodal",
+      "index": 10,
+      "tier": "research"
+    },
+    {
+      "id": "multimodal-12",
+      "suite": "multimodal",
+      "index": 11,
+      "tier": "research"
+    },
+    {
+      "id": "multimodal-13",
+      "suite": "multimodal",
+      "index": 12,
+      "tier": "research"
+    },
+    {
+      "id": "multimodal-14",
+      "suite": "multimodal",
+      "index": 13,
+      "tier": "research"
+    },
+    {
+      "id": "multimodal-15",
+      "suite": "multimodal",
+      "index": 14,
+      "tier": "research"
+    },
+    {
+      "id": "multimodal-16",
+      "suite": "multimodal",
+      "index": 15,
+      "tier": "research"
+    },
+    {
+      "id": "multimodal-17",
+      "suite": "multimodal",
+      "index": 16,
+      "tier": "research"
+    },
+    {
+      "id": "multimodal-18",
+      "suite": "multimodal",
+      "index": 17,
+      "tier": "research"
+    },
+    {
+      "id": "multimodal-19",
+      "suite": "multimodal",
+      "index": 18,
+      "tier": "research"
+    },
+    {
+      "id": "multimodal-20",
+      "suite": "multimodal",
+      "index": 19,
+      "tier": "research"
+    },
+    {
+      "id": "multimodal-21",
+      "suite": "multimodal",
+      "index": 20,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "multimodal-22",
+      "suite": "multimodal",
+      "index": 21,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "multimodal-23",
+      "suite": "multimodal",
+      "index": 22,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "multimodal-24",
+      "suite": "multimodal",
+      "index": 23,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "multimodal-25",
+      "suite": "multimodal",
+      "index": 24,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "multimodal-26",
+      "suite": "multimodal",
+      "index": 25,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "multimodal-27",
+      "suite": "multimodal",
+      "index": 26,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "multimodal-28",
+      "suite": "multimodal",
+      "index": 27,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "multimodal-29",
+      "suite": "multimodal",
+      "index": 28,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "multimodal-30",
+      "suite": "multimodal",
+      "index": 29,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "theory-01",
+      "suite": "theory",
+      "index": 0,
+      "tier": "discovery"
+    },
+    {
+      "id": "theory-02",
+      "suite": "theory",
+      "index": 1,
+      "tier": "discovery"
+    },
+    {
+      "id": "theory-03",
+      "suite": "theory",
+      "index": 2,
+      "tier": "discovery"
+    },
+    {
+      "id": "theory-04",
+      "suite": "theory",
+      "index": 3,
+      "tier": "discovery"
+    },
+    {
+      "id": "theory-05",
+      "suite": "theory",
+      "index": 4,
+      "tier": "discovery"
+    },
+    {
+      "id": "theory-06",
+      "suite": "theory",
+      "index": 5,
+      "tier": "discovery"
+    },
+    {
+      "id": "theory-07",
+      "suite": "theory",
+      "index": 6,
+      "tier": "discovery"
+    },
+    {
+      "id": "theory-08",
+      "suite": "theory",
+      "index": 7,
+      "tier": "discovery"
+    },
+    {
+      "id": "theory-09",
+      "suite": "theory",
+      "index": 8,
+      "tier": "discovery"
+    },
+    {
+      "id": "theory-10",
+      "suite": "theory",
+      "index": 9,
+      "tier": "discovery"
+    },
+    {
+      "id": "theory-11",
+      "suite": "theory",
+      "index": 10,
+      "tier": "research"
+    },
+    {
+      "id": "theory-12",
+      "suite": "theory",
+      "index": 11,
+      "tier": "research"
+    },
+    {
+      "id": "theory-13",
+      "suite": "theory",
+      "index": 12,
+      "tier": "research"
+    },
+    {
+      "id": "theory-14",
+      "suite": "theory",
+      "index": 13,
+      "tier": "research"
+    },
+    {
+      "id": "theory-15",
+      "suite": "theory",
+      "index": 14,
+      "tier": "research"
+    },
+    {
+      "id": "theory-16",
+      "suite": "theory",
+      "index": 15,
+      "tier": "research"
+    },
+    {
+      "id": "theory-17",
+      "suite": "theory",
+      "index": 16,
+      "tier": "research"
+    },
+    {
+      "id": "theory-18",
+      "suite": "theory",
+      "index": 17,
+      "tier": "research"
+    },
+    {
+      "id": "theory-19",
+      "suite": "theory",
+      "index": 18,
+      "tier": "research"
+    },
+    {
+      "id": "theory-20",
+      "suite": "theory",
+      "index": 19,
+      "tier": "research"
+    },
+    {
+      "id": "theory-21",
+      "suite": "theory",
+      "index": 20,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "theory-22",
+      "suite": "theory",
+      "index": 21,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "theory-23",
+      "suite": "theory",
+      "index": 22,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "theory-24",
+      "suite": "theory",
+      "index": 23,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "theory-25",
+      "suite": "theory",
+      "index": 24,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "theory-26",
+      "suite": "theory",
+      "index": 25,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "theory-27",
+      "suite": "theory",
+      "index": 26,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "theory-28",
+      "suite": "theory",
+      "index": 27,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "theory-29",
+      "suite": "theory",
+      "index": 28,
+      "tier": "breakthrough"
+    },
+    {
+      "id": "theory-30",
+      "suite": "theory",
+      "index": 29,
+      "tier": "breakthrough"
+    }
+  ]
+}
