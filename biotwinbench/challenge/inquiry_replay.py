@@ -6,7 +6,7 @@ that disagrees with replay invalidates the archive, regardless of the score.
 Log only accepted actions. Keep rejected requests in a separate operator log.
 If no action was accepted, omit the transcript and report the episode as missing.
 The optional sha256 map pins the inventory and raw bytes to a trusted plan.
-For inquiry-3 and inquiry-4 each draw lists the checks that failed during replay. A null
+From inquiry-3 onward each draw lists the checks that failed during replay. A null
 failed_checks means the grader did not evaluate checks for that draw.
 """
 
@@ -28,7 +28,9 @@ def _read_plan(directory):
     if path.is_symlink() or not path.is_file():
         raise ValueError("Expected a regular plan.json file")
     plan = load_object(path)
-    if "packet_revision" in plan and (plan.get("track") != "inquiry-2" or plan["packet_revision"] != "pilot"):
+    if "packet_revision" in plan and (
+        plan.get("track") not in ("inquiry-2", "inquiry-5") or plan["packet_revision"] != "pilot"
+    ):
         raise ValueError("Unsupported packet revision")
     if set(plan) - {"sha256", "packet_revision"} != {"track", "models", "seeds", "packets"}:
         raise ValueError("Invalid plan fields")
@@ -38,6 +40,10 @@ def _read_plan(directory):
         from .inquiry2 import Inquiry2
 
         engine = Inquiry2
+    elif plan["track"] == "inquiry-5":
+        from .inquiry5 import Inquiry5
+
+        engine = Inquiry5
     elif plan["track"] == "inquiry-4":
         from .inquiry3 import Inquiry4
 
@@ -118,7 +124,7 @@ def replay(directory: Path) -> dict:
     directory = Path(directory)
     plan, engine = _read_plan(directory)
     found = _inventory(directory, plan)
-    report_checks = plan["track"] in ("inquiry-3", "inquiry-4")
+    report_checks = plan["track"] in ("inquiry-3", "inquiry-4", "inquiry-5")
     counts = dict.fromkeys(_STATUSES, 0)
     models = {}
     for model in plan["models"]:
@@ -136,6 +142,13 @@ def replay(directory: Path) -> dict:
             totals[episode["status"]] += 1
             counts[episode["status"]] += 1
         models[model] = {"counts": totals, "runs": sum(d["runs"] for d in draws), "draws": draws}
+        if plan["track"] == "inquiry-5":
+            # Describe actual submitted passes. Shorter budgets were never
+            # imposed on the contestants, so these are not new grades.
+            models[model]["passes_by_run_count"] = {
+                str(limit): sum(d["status"] == "passed" and d["runs"] <= limit for d in draws)
+                for limit in (30, 60, 90, 120)
+            }
     return {"track": plan["track"], "draws": len(plan["seeds"]), "counts": counts,
             "runs": sum(m["runs"] for m in models.values()), "models": models,
             "sha256_verified": "sha256" in plan}

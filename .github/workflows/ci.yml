@@ -76,11 +76,12 @@ jobs:
           export PATH="$RUNNER_TEMP/wheel-env/bin:$PATH"
           python -I -c 'from biotwinbench.challenge.biophysics import DATA_PATH; assert "OATML-Markslab" in DATA_PATH.with_name("ATTRIBUTION.txt").read_text()'
           biotwinbench discovery new discovery-sample --practice-seed 42 --suites future theory --slots 1 --stress
-          biotwinbench population --year 2024 --pairs 2 > forecast.json
+          biotwinbench population --year 2027 --pairs 2 > forecast.json
           biotwinbench population --year 2024 --pairs 2 --use-period-rates > reconstruction.json
           biotwinbench life-course --cohort 2 > cohort.json
           biotwinbench audit --life-course > population-comparison.json
           biotwinbench inquiry --seed ci-wheel --reference > reference.json
+          biotwinbench inquiry --track inquiry-5 --seed ci-wheel --reference > device.json
           biotwinbench export-blind --seed ci-wheel --suites biophysics -o packet
           python -I -c 'import json; p=json.load(open("packet/blind_tasks.json")); assert len(p["tasks"]) == 12; print(json.dumps({"packet_id":p["packet_id"],"answers":{}}))' > answer.json
           biotwinbench grade-challenge answer.json --seed ci-wheel --suites biophysics > result.json

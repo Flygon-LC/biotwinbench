@@ -1,6 +1,6 @@
 """BioTwinBench: Multi-scale whole-human computational biology & aging benchmark suite."""
 
-__version__ = "0.12.6"
+__version__ = "0.12.7"
 
 from .grader import grade_submission, grade_task
 from .loader import discover_suites, load_registry, load_suite
@@ -15,12 +15,12 @@ from .schema import (
 )
 
 __all__ = [
-    "__version__",
     "ALLOWED_CLAIM_SCOPES",
     "ALLOWED_LAYERS",
     "ALLOWED_TASK_TYPES",
     "GradeResult",
     "SuiteGradeReport",
+    "__version__",
     "discover_suites",
     "grade_submission",
     "grade_task",

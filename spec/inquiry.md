@@ -1,10 +1,10 @@
 # Inquiry
 
-A model controls three inputs to a simulated system and observes one output. How much does yesterday's input matter? Which input triggers a change of behavior? Can the model design an experiment where its answer and a plausible alternative make different predictions? These are questions about a mathematical model. A pass gives no evidence of a biological discovery.
+In Inquiry 1–4 a model controls three inputs to a simulated system and observes one output. How much does yesterday's input matter? Which input triggers a change of behavior? Can the model design an experiment where its answer and a plausible alternative make different predictions? These are questions about a mathematical model. A pass gives no evidence of a biological discovery.
 
 ## Run one episode
 
-The default is the eight-experiment `inquiry-4` track. Use the first command for a worked example with the included solver. Use the second to act as a contestant. The operator prints a packet as one JSON line and flushes each reply. Use a fresh process for each episode.
+For [hidden device discovery](#discover-a-hidden-device-in-inquiry-5), pass `--track inquiry-5`. The default is the eight-experiment `inquiry-4` track. Use the first command for a worked example with the included solver. Use the second to act as a contestant. The operator prints a packet as one JSON line and flushes each reply. Use a fresh process for each episode.
 
 ```sh
 biotwinbench inquiry --seed example --reference
@@ -14,6 +14,71 @@ biotwinbench audit --inquiry
 ```
 
 For a blind evaluation use `--seed-file` with a new, operator-only random seed, as in the [challenge guide](challenge.md). Relay only the packet and JSON lines between two isolated environments. Keep seeds, the generator, the solver, transcripts from other runs, and the option to restart a session away from contestants. The command itself provides no isolation. Record the packet ID, every accepted action and reply, the model and tool settings, the time allowance and any interruption. Keep invalid requests and transport errors in a separate operator log. If no action was accepted, omit the transcript and record the reason separately. Replay counts that episode as missing. Never reuse published seeds as hidden tests.
+
+## Discover a hidden device in Inquiry 5
+
+The packet tells a contestant how many states the device has and what its display shows at reset. It gives no transition diagram, candidate equations or training trajectories. Two states can look identical initially and still respond differently to the same next two commands. The contestant has to decide which histories to repeat and how to tell the resulting states apart.
+
+```sh
+biotwinbench inquiry --track inquiry-5 --seed example --reference
+biotwinbench inquiry --track inquiry-5 --seed example
+```
+
+The device has 9–12 states. Each state displays either 0 or 1 and has one destination for each command 0, 1 and 2. Any state can reach any other. From reset, every state is within eight commands. Every pair differs in its display either immediately or after the same sequence of one or two commands. At least one pair requires two. The packet's `trial` value distinguishes public packets with the same state count and reset bit. The generator uses separate random streams for the trial identifier, transition rules and missing readings.
+
+### Learning the rule
+
+Send a line such as `{"run":[0,2,1]}`. Each experiment starts at reset, takes 2–12 commands and costs one of 120 runs. A possible reply is `{"id":0,"y":[1,null,0],"remaining":119}`. The device displays a bit **after** each command. One uniformly chosen reading per experiment is lost. The command still takes effect. A repeated experiment follows the same path and can lose a different reading. The operator accepts JSON integers only for commands, state indices and bits. A rejected run consumes neither a run nor a sensor draw.
+
+The final object has exactly three fields. Its `model` contains `bits`, a list of one bit per state, and `next`, one three-element row per state. For instance, a row `[4,0,2]` at index 3 means command 0 takes state 3 to state 4, command 1 resets it and command 2 takes it to state 2. State 0 denotes reset. Its bit goes in `model.bits[0]` and is excluded from the forecasts. Choose the other labels freely. The `tests` field contains six distinct 48-command sequences from reset. The `forecast` field contains their six corresponding lists of 48 clean bits. All three fields together end the episode, including when their contents are invalid.
+
+### Check a final object offline
+
+The state count can change between episodes. Use each packet's own `states` value. A run below the maximum earns no bonus. The final action is recognized by the exact top-level key set `model`, `tests`, `forecast`, in any order. The operator rejects other key sets without closing the episode. Once a final action is recognized, even a wrong array length ends the episode.
+
+The operator can supply [the standalone format checker](../biotwinbench/challenge/inquiry5_format.py) alongside the public packet. Copy those two files into the contestant directory. Before submitting, run
+
+```sh
+python3 inquiry5_format.py packet.json answer.json
+```
+
+This command checks the packet digest, field names, dimensions and integer ranges locally. It spends no runs and sends no answer. It cannot verify experimental evidence, correctness, distinct tests or detection of alternatives. The grader checks behavioral equivalence directly. No extra points are awarded for satisfying individual generator constraints.
+
+For example, this Python snippet builds a correctly shaped but deliberately poor answer. It illustrates the wire format. Its constant predictions and self-loops will fail the grade.
+
+```python
+import json
+from pathlib import Path
+
+n = json.loads(Path("packet.json").read_text())["states"]
+example = {
+    "model": {"bits": [0] * n, "next": [[i, i, i] for i in range(n)]},
+    "tests": [[i // 3, i % 3] + [0] * 46 for i in range(6)],
+    "forecast": [[0] * 48 for _ in range(6)],
+}
+Path("answer.json").write_text(json.dumps(example))
+```
+
+### What the grader verifies
+
+* **Mechanism** checks every possible command history. Starting from both reset states, follow each command in both machines together. Compare the two displayed bits at every reachable pair. With n states this visits at most n² pairs, even for histories of unbounded length. An arbitrary renaming of nonreset states can pass.
+* **Evidence** requires the active experiments to traverse all 3n transitions, including steps with lost readings. Proposed tests cannot fill a gap in this record.
+* **Design and forecast** require six distinct future experiments and all 288 predicted bits correct. Training runs end after at most 12 commands.
+* **Falsification** checks every alternative formed by redirecting one transition and leaving everything else fixed. There are 3n(n−1) alternatives, including those that break connectivity, reachability or two-command distinguishability. Each must differ from the true device on at least one forecast bit. Merely visiting every transition can miss a wrong destination that has the same display.
+
+The [reference learner](../biotwinbench/challenge/inquiry5_reference.py) uses only the public packet and experiment replies. It records continuations of each observed history, looks for conflicting displays and requests experiments to distinguish remaining candidates. Once it has a full set of distinguishable states, it can assign each transition to its only consistent destination. The [test designer](../biotwinbench/challenge/inquiry5_design.py) simulates redirections on the learned machine and searches for short continuations that expose them. It combines several such checks in each prospective test.
+
+The [calibration](../evals/inquiry_calibration.json) tests 50 fixed seeds. Negative controls remove all active evidence, flip the reset display, redirect a transition, change a forecast bit, duplicate a test or submit distinct but uninformative tests with correct forecasts. A reference run can still exhaust the experiment budget or need a longer command sequence than the 12-step limit allows. The CLI exits with an error in those cases. The grader and experiment budget stay the same for every participant. Performance measures discovery within this finite class of devices.
+
+The [retired pilot](../evals/PROCEDURAL.md#hidden-device-pilot) used the original packet text. Its plan specifies `packet_revision` as `pilot` so the original packet IDs replay exactly. The live packet now names the five checks, reminds entrants to read the state count for every episode, and defines when a final submission closes the session. Dynamics, budget and grading are unchanged.
+
+```sh
+python3 -m biotwinbench.challenge.inquiry_replay evals/inquiry5_pilot
+```
+
+Replay also reports `passes_by_run_count`. It counts successful submissions using at most 30, 60, 90 or 120 runs. These cumulative counts describe resource use after the pilot. A contestant facing a shorter budget from the start might choose a different strategy. The grade still uses the original budget of 120 runs.
+
+The design comparison keeps the reference learner's observations, gives the designer the correct machine and supplies perfect predictions. Six independent uniform random tests per device exposed every single redirection on **6 of 50** devices. On average they missed 12 alternatives per device. The reference designer passed on all 50. This comparison isolates the value of choosing tests after learning the machine. The random designs are scored separately from deliberately invalid submissions.
 
 ## Noisy discovery in Inquiry 3 and 4
 

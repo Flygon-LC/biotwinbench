@@ -10,6 +10,8 @@ from biotwinbench.simulators import adult_validation, period_tables
 # SHA-256 over the 81 printed integers in age order, separated by commas.
 _DIGESTS = {
     2010: "1643ca4593aaa739726a8335d4f746970957778f1be6e45c23106e6af49f75bf",
+    2011: "76c0ec1a1d47b41e08d20c98426164d70599fc9618c7cb21e10793975946c8fc",
+    2012: "cb163688702b1395b2318c41154a733775dbbff585bfceb144673c51acb83e51",
     2013: "c850c5fd9ea010f644d300410db7feed93883c72ec6aea06a44171bdd9f74af6",
     2014: "3bcaa3de03808ca70d3667aaea82d67691060c3d9ab69e57bd6326b3463ac232",
     2015: "e156407911e49ece2af1f07d78605da2d88ee409221786c50301f314d3422534",
@@ -45,9 +47,19 @@ class TestPeriodTables(unittest.TestCase):
         self.assertEqual(tuple(period_tables.RELEASED), period_tables.YEARS)
         releases = {year: date.fromisoformat(text) for year, text in period_tables.RELEASED.items()}
         self.assertTrue(all(issued.year > year for year, issued in releases.items()))
-        for year, latest in ((2020, 2017), (2021, 2018), (2022, 2018), (2023, 2020), (2024, 2021)):
+        self.assertEqual(releases[2011], date(2015, 9, 22))
+        self.assertEqual(releases[2012], date(2016, 11, 28))
+        for year, latest in (
+            (2018, 2014),
+            (2019, 2015),
+            (2020, 2017),
+            (2021, 2018),
+            (2022, 2018),
+            (2023, 2020),
+            (2024, 2021),
+        ):
             past = [vintage for vintage, issued in releases.items() if issued < date(year, 1, 1)]
-            self.assertEqual(max(past), latest)
+            self.assertEqual(past[-5:], list(range(latest - 4, latest + 1)))
 
     def test_compatible_with_existing_survival_comparison(self):
         self.assertEqual(period_tables.survival(2019), adult_validation.training_survival())
@@ -60,6 +72,6 @@ class TestPeriodTables(unittest.TestCase):
         self.assertEqual(period_tables.survival(2024)[80], 58997 / 98950)
 
     def test_no_interpolation_or_coercion(self):
-        for year in (2009, 2012, 2025, "2019", 2024.0, True, None, []):
+        for year in (2009, 2025, "2019", 2024.0, True, None, []):
             with self.subTest(year=year), self.assertRaises(ValueError):
                 period_tables.survival(year)

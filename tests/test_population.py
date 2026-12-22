@@ -18,6 +18,8 @@ from biotwinbench.simulators import (
 
 # Newest period year published strictly before January 1 of each target year.
 _LATEST = {
+    2018: 2014,
+    2019: 2015,
     2020: 2017,
     2021: 2018,
     2022: 2018,
@@ -25,6 +27,7 @@ _LATEST = {
     2024: 2021,
     2025: 2021,
     2026: 2023,
+    2027: 2024,
 }
 _AGES = range(20, 101)
 
@@ -143,6 +146,66 @@ class PopulationTest(unittest.TestCase):
                 math.exp(-hazard), curves["flat_shape"][a + 1] / curves["flat_shape"][a]
             )
 
+    def test_trend_uses_elapsed_years_and_keeps_the_allocation_control(self):
+        # These targets have the same five available periods. With log-linear
+        # band hazards the projected values can be calculated without fitting.
+        def known_curve(elapsed):
+            curve = {20: 1.0}
+            for a in range(20, 100):
+                hazard = 0.01 * (1.02 if a < 60 else 0.99) ** elapsed
+                curve[a + 1] = curve[a] * math.exp(-hazard)
+            return curve
+
+        history = {y: known_curve(y - 2016) for y in range(2014, 2019)}
+        for year in (2021, 2022):
+            with patch.object(
+                period_tables, "survival", side_effect=history.__getitem__
+            ):
+                report = population.project(year, seed=7, pairs=1)
+            self.assertFalse(report["trend_guard"]["fallback_to_median"])
+            curves = report["curves"]
+            full = known_curve(year - 2016)
+            half = known_curve((year - 2016) / 2)
+            self.assertEqual(curves["guarded_trend"], curves["unguarded_trend"])
+            for a in _AGES:
+                self.assertAlmostEqual(curves["guarded_trend"][a], full[a], places=12)
+                self.assertAlmostEqual(
+                    curves["guarded_half_trend"][a], half[a], places=12
+                )
+                lo = min(a - a % 5, 95)
+                hi = lo + 5
+                fraction = math.log(self.shape[a] / self.shape[lo]) / math.log(
+                    self.shape[hi] / self.shape[lo]
+                )
+                expected = full[lo] * (full[hi] / full[lo]) ** fraction
+                self.assertAlmostEqual(curves["guarded_linked"][a], expected, places=12)
+
+    def test_repeated_median_resists_one_outlying_period(self):
+        years = list(range(2013, 2018))
+        history = [period_tables.survival(2014) for _ in years]
+        history[1] = period_tables.survival(2017)
+        full, half = population._trend_curves(2020, years, history)
+        for a in range(20, 101, 5):
+            self.assertAlmostEqual(full[a], history[0][a], places=12)
+            self.assertAlmostEqual(half[a], history[0][a], places=12)
+
+    def test_guard_requires_strict_majority_and_preserves_both_shapes(self):
+        def guard(*levels):
+            history = [dict.fromkeys(_AGES, v) for v in levels]
+            return population._trend_guard(history)
+
+        self.assertEqual(guard(1, 1, 1, 1, 1)["largest_change_share"], 0)
+        self.assertFalse(guard(1, 1, 0.5, 0.75, 1)["fallback_to_median"])
+        self.assertTrue(guard(1, 1, 0.5, 0.75, 0.75)["fallback_to_median"])
+        for year in (2023, 2024):
+            report = population.project(year, pairs=1)
+            self.assertTrue(report["trend_guard"]["fallback_to_median"])
+            curves = report["curves"]
+            self.assertEqual(curves["guarded_trend"], curves["flat_shape"])
+            self.assertEqual(curves["guarded_half_trend"], curves["flat_shape"])
+            self.assertEqual(curves["guarded_linked"], curves["linked_forecast"])
+            self.assertNotEqual(curves["unguarded_trend"], curves["guarded_trend"])
+
     def test_reconstruction_age_groups_and_input_sources(self):
         base = period_tables.survival(2019)
         start = period_rates.rates(2019)
@@ -200,7 +263,7 @@ class PopulationTest(unittest.TestCase):
         self.assertEqual(score["max_error_pp"], 25)
 
     def test_invalid_settings_are_rejected(self):
-        for year in (2019, 2027, 2024.0, "2024", True, None):
+        for year in (2017, 2028, 2024.0, "2024", True, None):
             with self.subTest(year=year), self.assertRaises(ValueError):
                 population.project(year, pairs=1)
         for year in (2019, 2025, 2024.0, "2024"):

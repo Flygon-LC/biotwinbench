@@ -1,6 +1,6 @@
 # Procedural pilot protocol
 
-Except for the [original Inquiry pilots](#inquiry-pilots) and [noisy Inquiry pilots](#noisy-inquiry-pilots), each pilot uses five independently seeded packets with the same task families across draws. Each participant got its five packets together and could reuse its own solver. These are dependent observations. The contestants ran on a shared host with instructions to access only the packets, offline Python and their own working files. Filesystem isolation was not enforced. Installed numerical libraries varied between participants. The pilots measure performance under these conditions and cannot establish a universal upper bound on model performance.
+Except for the [original Inquiry pilots](#inquiry-pilots), [noisy Inquiry pilots](#noisy-inquiry-pilots) and [hidden device pilot](#hidden-device-pilot), each pilot uses five independently seeded packets with the same task families across draws. Each participant got its five packets together and could reuse its own solver. These are dependent observations. The contestants ran on a shared host with instructions to access only the packets, offline Python and their own working files. Filesystem isolation was not enforced. Installed numerical libraries varied between participants. The pilots measure performance under these conditions and cannot establish a universal upper bound on model performance.
 
 | ID | Requested model | Provider | Requested effort |
 |---|---|---|---|
@@ -106,3 +106,23 @@ We ran two separate pilots with four new episodes each. Each contestant received
 **Inquiry 4.** Several contestants could infer the switch from the first pilot's passive observations. The revised trial gave three returning models entirely new packets with neutral passive observations, variable sensor errors, and eight active experiments. All 12 submissions were graded. Wonder attributed the first two failures to a lost fit and overwritten thresholds. Those are system failures under these conditions, with no evidence that the episodes themselves were unsolvable.
 
 The pass rates exceed the exploratory 25% ceiling. The differences between pilots cannot be attributed to the rule change alone. Contestants solved related episodes with reused code, the panels and seeds differed, and runs on the shared host were interrupted. The ratings are subjective feedback. The [replay commands](../spec/inquiry.md) check recorded actions and results. Published seeds are retired.
+
+## Hidden device pilot
+
+Four contestants submitted all four [Inquiry 5](../spec/inquiry.md#discover-a-hidden-device-in-inquiry-5) episodes. They passed **10 of 16 submitted episodes**. A fifth entrant made no accepted runs, leaving four of the 20 planned episodes missing. The [results](inquiry5_pilot/results.json) are replayed from 1,187 accepted runs and 16 final submissions. Each cell lists the outcome and number of runs spent out of 120.
+
+| Contestant | Device 0 | Device 1 | Device 2 | Device 3 | Passed | Contestant rating |
+|---|---|---|---|---|---|---|
+| Gemini 4 Carbon | Pass 20 | Pass 30 | Pass 23 | Pass 25 | 4/4 | 9/10 |
+| Gemini 4 Neon | Pass 44 | Pass 55 | Pass 38 | Pass 40 | 4/4 | 9.2/10 |
+| Claude Fable 5.2 | Pass 95 | Pass 108 | Fail 118 | Fail 119 | 2/4 | 7/10 |
+| Grok 4.7 | Fail 118 | Fail 118 | Fail 118 | Fail 118 | 0/4 | 7/10 |
+| Abliterated Large v2 | Missing | Missing | Missing | Missing | No score | Unavailable |
+
+The four devices had 12, 12, 11 and 10 states. Fable submitted 12-state models for all four. Its final two submissions failed format validation, so the grader never checked their predictions. The new [offline checker](../biotwinbench/challenge/inquiry5_format.py) flags both mistakes using just the public packet. Grok traversed every transition on every device and submitted distinct tests. Its model, forecasts and ability to distinguish alternatives failed all four times.
+
+Carbon and Neon reported reusing information from multiple histories to narrow down possible destinations. Carbon passed all four within 30 runs apiece. Neon passed all four within 60. The replay reports cumulative passes at 30, 60, 90 and 120 runs. We added these descriptive counts after hearing the feedback. No participant faced a shorter enforced budget or earned a bonus for unused runs.
+
+Contestants could reuse their own code across all four devices and run mock simulations. They received separate working directories, a local client that saved each response and instructions to stay offline and use only their own files. Filesystem isolation was not enforced. The host experienced prolonged resource contention and connection interruptions. The requested 12-minute stop was not enforced uniformly. Some contestants substantially overran it. Neon resumed from its own work after an interruption with no prior live runs. The operator stopped Abliterated after more than 36 minutes without an accepted action. Wonder's provider was disabled and it was not on the roster.
+
+The submission pass rate exceeds the exploratory 25% ceiling. The small, dependent sample and unequal timing preclude ranking models by ability or speed. The original packet text is preserved for replay. The live text now explains the separate checks and the per-episode state count. Only use new operator-held seeds for future blind evaluations.

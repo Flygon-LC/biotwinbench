@@ -1,5 +1,6 @@
 """Release-date-aware U.S. period projections and separate reconstructions."""
 
+from itertools import pairwise
 from math import exp, fsum, log, sqrt
 from statistics import fmean, median
 
@@ -16,8 +17,8 @@ SCOPE = (
 
 def vintages(year):
     """Use five consecutive period tables published before the target year."""
-    if type(year) is not int or not 2020 <= year <= 2026:
-        raise ValueError("Choose a forecast year from 2020 to 2026")
+    if type(year) is not int or not 2018 <= year <= 2027:
+        raise ValueError("Choose a forecast year from 2018 to 2027")
     available = sorted(
         y
         for y in period_tables.YEARS
@@ -81,12 +82,45 @@ def _curve(hazard):
     return result
 
 
+def _trend_guard(history):
+    """Avoid extending a trend dominated by a single inter-table change."""
+    changes = [
+        fsum(abs(after[a] - before[a]) for a in range(21, 101))
+        for before, after in pairwise(history)
+    ]
+    total = fsum(changes)
+    share = max(changes) / total if total else 0.0
+    return {"largest_change_share": share, "fallback_to_median": share > 0.5}
+
+
+def _trend_curves(year, periods, history):
+    """Extrapolate log band hazards using repeated-median slopes."""
+    full, half = {}, {}
+    for b in BANDS:
+        # The five-year cumulative hazard is positive in every bundled band.
+        levels = {
+            y: log(log(c[b] / c[b + 5])) for y, c in zip(periods, history, strict=True)
+        }
+        slope = median(
+            median((z - value) / (t - y) for t, z in levels.items() if t != y)
+            for y, value in levels.items()
+        )
+        for scale, hazards in ((1.0, full), (0.5, half)):
+            # Recenter on the median after projecting each period to the
+            # target. Use elapsed period years, including the publication lag.
+            level = median(
+                value + scale * slope * (year - y) for y, value in levels.items()
+            )
+            hazards.update(dict.fromkeys(range(b, b + 5), exp(level) / 5))
+    return _curve(full), _curve(half)
+
+
 def _forecast(year, shape):
     selected = vintages(year)
     history = [period_tables.survival(y) for y in selected]
     anchor = {a: median(c[a] for c in history) for a in AGES}
     unlinked = {r["age"]: r["survival"] for r in virtual_human._reference()}
-    return selected, {
+    curves = {
         "latest_table": history[-1],
         "median_only": anchor,
         "linked_forecast": _curve(_allocate(anchor, shape)),
@@ -99,6 +133,18 @@ def _forecast(year, shape):
             }
         ),
     }
+    guard = _trend_guard(history)
+    trend, half = _trend_curves(year, selected, history)
+    fallback = guard["fallback_to_median"]
+    curves["guarded_trend"] = (curves["flat_shape"] if fallback else trend).copy()
+    curves["guarded_linked"] = (
+        curves["linked_forecast"].copy()
+        if fallback
+        else _curve(_allocate(trend, shape))
+    )
+    curves["unguarded_trend"] = trend
+    curves["guarded_half_trend"] = curves["flat_shape"].copy() if fallback else half
+    return selected, curves, guard
 
 
 def _reconstruct(year, shape):
@@ -133,11 +179,7 @@ def project(year, *, seed=0, pairs=32, use_period_rates=False):
     else:
         sources = vintages(year)
     shape = _mean_curve(_panel(seed, pairs))
-    if use_period_rates:
-        curves = _reconstruct(year, shape)
-    else:
-        _, curves = _forecast(year, shape)
-    return {
+    report = {
         "scope": SCOPE,
         "mode": "reconstruction" if use_period_rates else "forecast",
         "year": year,
@@ -145,8 +187,12 @@ def project(year, *, seed=0, pairs=32, use_period_rates=False):
         "pairs": pairs,
         "table_years": sources,
         "rate_years": [2019, year] if use_period_rates else [],
-        "curves": curves,
     }
+    if use_period_rates:
+        report["curves"] = _reconstruct(year, shape)
+    else:
+        _, report["curves"], report["trend_guard"] = _forecast(year, shape)
+    return report
 
 
 def _metrics(prediction, truth):
@@ -159,17 +205,62 @@ def _metrics(prediction, truth):
     }
 
 
+def _trend_sensitivity(evaluations):
+    """Re-average the fixed forecasts, omitting one year or input window."""
+    windows = {}
+    for year, row in evaluations.items():
+        periods = row["table_years"]
+        windows.setdefault(f"{periods[0]}-{periods[-1]}", []).append(year)
+
+    def omit(years):
+        kept = [row["forecast"] for y, row in evaluations.items() if y not in years]
+        return {
+            name: fmean(scores[name]["mae_pp"] for scores in kept)
+            for name in ("flat_shape", "guarded_trend", "guarded_linked")
+        }
+
+    return {
+        "omit_year": {year: omit([year]) for year in evaluations},
+        "omit_window": {window: omit(years) for window, years in windows.items()},
+    }
+
+
+def _earlier_check(shape):
+    """Keep pre-2020 forecast comparisons out of the development mean."""
+    years = {}
+    for year in (2018, 2019):
+        periods, forecasts, guard = _forecast(year, shape)
+        truth = period_tables.survival(year)
+        years[str(year)] = {
+            "table_years": periods,
+            "trend_guard": guard,
+            "mae_pp": {k: _metrics(c, truth)["mae_pp"] for k, c in forecasts.items()},
+        }
+    return {
+        "method": (
+            "Same rule applied after method selection to two earlier years. "
+            "These public tables also appear as inputs for later forecasts."
+        ),
+        "by_year": years,
+        "mean_mae_pp": {
+            k: fmean(row["mae_pp"][k] for row in years.values())
+            for k in years["2018"]["mae_pp"]
+        },
+    }
+
+
 def audit():
     """Run a retrospective comparison with outcomes known during study design."""
     records = _panel(0, 32)
     shape = _mean_curve(records)
     evaluations = {}
     for year in EVALUATION:
-        selected, forecast = _forecast(year, shape)
+        selected, forecast, guard = _forecast(year, shape)
         reconstruction = _reconstruct(year, shape)
         truth = period_tables.survival(year)
         evaluations[str(year)] = {
             "table_years": selected,
+            "trend_guard": guard,
             "forecast": {k: _metrics(c, truth) for k, c in forecast.items()},
             "reconstruction": {
                 k: _metrics(c, truth) for k, c in reconstruction.items()
@@ -210,5 +301,7 @@ def audit():
         ),
         "mean_mae_pp": averages,
         "by_year": evaluations,
+        "trend_sensitivity_mae_pp": _trend_sensitivity(evaluations),
+        "earlier_forecast_check": _earlier_check(shape),
         "same_2019_anchor_vs_2023": comparison,
     }

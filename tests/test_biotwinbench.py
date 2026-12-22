@@ -11,7 +11,13 @@ from pathlib import Path
 from biotwinbench.adapters.inspect_adapter import export_inspect_suite
 from biotwinbench.adapters.kaggle_adapter import export_kaggle_benchmark_script
 from biotwinbench.auditor import audit_all_suites
-from biotwinbench.grader import batch_brier_score, binary_auprc, binary_auroc, grade_task, spearman_rho
+from biotwinbench.grader import (
+    batch_brier_score,
+    binary_auprc,
+    binary_auroc,
+    grade_task,
+    spearman_rho,
+)
 from biotwinbench.loader import discover_suites, load_registry, load_suite
 from biotwinbench.runner import check_suite_examples
 from biotwinbench.schema import validate_registry_dict, validate_suite_dict
@@ -203,7 +209,7 @@ class TestRegistryAndSuites(unittest.TestCase):
         ):
             self.assertIn(expected, suites, f"Missing expected suite '{expected}'")
 
-        for sid, sfile in suites.items():
+        for sid in suites:
             suite, suite_dir = load_suite(sid)
             errs = validate_suite_dict(suite)
             self.assertEqual(errs, [], f"Suite '{sid}' errors: {errs}")
@@ -253,7 +259,7 @@ class TestRegistryAndSuites(unittest.TestCase):
     def test_adapter_exports_compile_cleanly(self) -> None:
         import biotwinbench
 
-        self.assertEqual(biotwinbench.__version__, "0.12.6")
+        self.assertEqual(biotwinbench.__version__, "0.12.7")
         with tempfile.TemporaryDirectory() as tmp:
             tdir = Path(tmp)
             for sid in discover_suites():
@@ -269,8 +275,15 @@ class TestRegistryAndSuites(unittest.TestCase):
                 py_compile.compile(str(i_out), doraise=True)
 
     def test_sealed_holdout_and_multiformat_exporters(self) -> None:
-        from biotwinbench.adapters.multiformat_adapter import export_bio_formats, export_huggingface_dataset
-        from biotwinbench.sealed import grade_sealed_submission, seal_suite, verify_sealed_bundle
+        from biotwinbench.adapters.multiformat_adapter import (
+            export_bio_formats,
+            export_huggingface_dataset,
+        )
+        from biotwinbench.sealed import (
+            grade_sealed_submission,
+            seal_suite,
+            verify_sealed_bundle,
+        )
 
         key = "biotwinbench-unit-test-secret-key-2026!"
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,3 +1,23 @@
+# BioTwinBench 0.12.7 audit
+
+## Forecast comparisons
+
+In the [2020–2024 comparison](spec/population.md), the guarded trend reduced mean absolute error from 1.399 to 1.166 percentage points relative to the earlier flat allocation. The rule won three years and matched that baseline twice. Applying the linked simulator to the same five-year totals gave 1.219 points. Choosing the method with the results already known limits what this test shows.
+
+After fixing the rule, we filled the two missing years in the [national series](spec/period_tables.md) and checked 2018 and 2019. The trend scored 0.301 points against 0.535 for the flat baseline and 0.309 for repeating the latest table. The linked version scored 0.274. These two public targets also appear in the inputs for later forecasts. The [frozen 2027 curves](evals/population_2027.json) have a fixed scoring plan and no observed grade.
+
+## Inquiry 5
+
+A contestant has to identify every transition of an unknown device and propose six tests that would detect every single wrong destination. On the [50 calibration devices](evals/inquiry_calibration.json), the reference passed all 50. No deliberate negative control passed in 300 attempts. With the right model and forecasts, uniform random test sequences passed on 6 devices. The [pilot](evals/PROCEDURAL.md#hidden-device-pilot) measures model performance separately.
+
+## Independent review and follow-up
+
+Claude Opus 5.6 approved the reviewed snapshot with notes and rated it 9/10. It independently reproduced the forecast arithmetic and identified two devices where the reference learner ran out of horizon or budget. The revised learner searches confirmed transitions for shorter routes and prioritizes rarely tested paths. Both cases now have regression tests. On a follow-up sweep of seeds `rev-0` through `rev-6755`, the revised learner recovered all 6,756 devices and traversed every transition in at most 110 runs per device. This sweep checked state recovery and active coverage only. The review also prompted a fixed digest for the archived 2027 curves.
+
+The review covered the five-year forecast, 2027 predictions, original device protocol and reference implementation. The earlier-year comparison, random-design comparison, format checker, pilot clarifications, efficiency counts and subsequent fixes received local checks separately. The historical suites, leaderboards and prior Inquiry grades are unchanged.
+
+---
+
 # BioTwinBench 0.12.6 audit
 
 ## Population forecasts

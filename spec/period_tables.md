@@ -1,6 +1,6 @@
 # U.S. period survival at ages 20–100
 
-[The offline module](../biotwinbench/simulators/period_tables.py) returns the proportion reaching each exact age, conditional on reaching age 20. It covers thirteen selected years. A period life table applies the age-specific mortality rates of one calendar year to a hypothetical population over its whole life. This gives a population comparison only. It cannot establish individual survival prospects or the validity of a simulated mechanism.
+[The offline module](../biotwinbench/simulators/period_tables.py) returns the proportion reaching each exact age, conditional on reaching age 20. It covers every year from 2010 through 2024. A period life table applies the age-specific mortality rates of one calendar year to a hypothetical population over its whole life. This gives a population comparison only. It cannot establish individual survival prospects or the validity of a simulated mechanism.
 
 ```python
 from biotwinbench.simulators.period_tables import YEARS, survival
@@ -19,6 +19,8 @@ All data come from the National Center for Health Statistics, National Vital Sta
 | Period year | Report date | Volume, issue and pages | Table 1 workbook |
 |---:|---|---|---|
 | 2010 | 2014-11-06 | [63(7), pp. 9–10](https://www.cdc.gov/nchs/data/nvsr/nvsr63/nvsr63_07.pdf#page=9) | [2010 XLSX](https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/63_07/Table01.xlsx) |
+| 2011 | 2015-09-22 | [64(11), pp. 9–10](https://www.cdc.gov/nchs/data/nvsr/nvsr64/nvsr64_11.pdf#page=9) | [2011 XLSX](https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/64_11/Table01.xlsx) |
+| 2012 | 2016-11-28 | [65(8), pp. 10–11](https://www.cdc.gov/nchs/data/nvsr/nvsr65/nvsr65_08.pdf#page=10) | [2012 XLSX](https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/65_08/Table01.xlsx) |
 | 2013 | 2017-04-11 | [66(3), pp. 9–10](https://www.cdc.gov/nchs/data/nvsr/nvsr66/nvsr66_03.pdf#page=9) | [2013 XLSX](https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/66_03/Table01.xlsx) |
 | 2014 | 2017-08-14 | [66(4), pp. 9–10](https://www.cdc.gov/nchs/data/nvsr/nvsr66/nvsr66_04.pdf#page=9) | [2014 XLSX](https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/66_04/Table01.xlsx) |
 | 2015 | 2018-11-13 | [67(7), pp. 9–10](https://www.cdc.gov/nchs/data/nvsr/nvsr67/nvsr67_07-508.pdf#page=9) | [2015 XLSX](https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/67_07/Table01.xlsx) |
@@ -42,22 +44,27 @@ The [2010 report](https://www.cdc.gov/nchs/data/nvsr/nvsr63/nvsr63_07.pdf#page=1
 
 | January 1 cutoff | Latest period published strictly before cutoff | Report date |
 |---:|---:|---|
+| 2018 | 2014 | 2017-08-14 |
+| 2019 | 2015 | 2018-11-13 |
 | 2020 | 2017 | 2019-06-24 |
 | 2021 | 2018 | 2020-11-17 |
 | 2022 | 2018 | 2020-11-17 |
 | 2023 | 2020 | 2022-08-08 |
 | 2024 | 2021 | 2023-11-07 |
+| 2025 | 2021 | 2023-11-07 |
+| 2026 | 2023 | 2025-07-15 |
+| 2027 (as of December 22, 2026) | 2024 | 2026-08-25 |
 
 These dates refer to complete national tables. Provisional estimates, state tables and the [grouped death rates](period_rates.md) are separate publications. The check uses current copies of the listed reports. It does not reconstruct the exact files hosted on each historical cutoff date.
 
 ## Extraction and checks
 
-1. Read the first worksheet of the linked `Table01.xlsx`. Verify the year and total population in A1 and the age labels in column A. Use column C, labeled `l(x)` or `lx`, for survivors at exact ages. The adult range is C28:C108 in 2010 and C24:C104 in the other workbooks.
+1. Read the first worksheet of the linked `Table01.xlsx`. Verify the year and total population in A1 and the age labels in column A. Use column C, labeled `l(x)` or `lx`, for survivors at exact ages. Trim surrounding whitespace in the header because the 2011 workbook includes a leading space. The adult range is C28:C108 in 2010 and C24:C104 in the other workbooks.
 2. Round each nonnegative value to the nearest integer, with halves rounded up. For example, 98,801.5 at age 22 in 2024 prints as 98,802. Divide each printed count by the printed count at age 20 for that year. This preserves the convention in [the original adult comparison](adult_validation.md).
-3. Check against the first count after the probability of death on each printed Table 1 row. In preparing the extracts we compared all 101 rows from birth through age 100 in each PDF against its rounded workbook. All 1,313 rows agreed. The two formats are copies of the same source. The stored [2019 and 2023 counts](../biotwinbench/simulators/adult_validation.py) matched and are reused directly.
+3. Check against the first count after the probability of death on each printed Table 1 row. In preparing the extracts we compared all 101 rows from birth through age 100 in each PDF against its rounded workbook. All 1,515 rows agreed. The two formats are copies of the same source. The stored [2019 and 2023 counts](../biotwinbench/simulators/adult_validation.py) matched and are reused directly.
 4. For each period, encode the 81 integers for ages 20–100 as comma-separated ASCII in ascending age order, without spaces or a final newline. [Offline tests](../tests/test_period_tables.py) pin a SHA-256 digest for each such sequence.
 
-Run the [verification script](../scripts/verify_period_tables.py) from the repository root to fetch all thirteen workbooks. It checks the SHA-256 of every workbook before reading its cells, compares the resulting integers to the bundled data, and prints the adult count digests. It also checks ages 0–19 in the 2019 training series.
+Run the [verification script](../scripts/verify_period_tables.py) from the repository root to fetch all fifteen workbooks. It checks the SHA-256 of every workbook before reading its cells, compares the resulting integers to the bundled data, and prints the adult count digests. It also checks ages 0–19 in the 2019 training series.
 
 ```sh
 python3 -m scripts.verify_period_tables
@@ -73,6 +80,8 @@ The following SHA-256 values identify the exact PDF editions checked during coll
 | Period year | PDF SHA-256 |
 |---:|---|
 | 2010 | `cc1742f6d5153a874c96ece6de964e2c0ded287e1ffe9a89e9880442bc8577c8` |
+| 2011 | `06f33f9b7312c3e8ced14086a25b58eb241bbd42488e978f987ec0e4c01979cd` |
+| 2012 | `24e2f808f90b4ed3fbce35c02f52a935054b5ea2c4836d9fd7aa0581d4f8363d` |
 | 2013 | `6786dab6e8bf2fd2982d4e22027ee26bb65e21b4d562ac05746ac18a1a833514` |
 | 2014 | `9c54d80d3ff6b8dd25f81d02874af43b31e0b5045edc36d14dfc86c87cf35e45` |
 | 2015 | `0dba73241c2ac4199ee8f64723c875eae21f047a3983f72a84fad96b4a179059` |

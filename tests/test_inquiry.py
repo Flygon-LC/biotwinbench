@@ -15,10 +15,14 @@ from biotwinbench.challenge.inquiry3 import Inquiry3, _clean
 from biotwinbench.challenge.inquiry_audit import TRACKS, reference
 from biotwinbench.cli import main
 
+# The first four protocols share 16-step continuous inputs and coefficient
+# submissions. The discrete protocol has its own shape checks in test_inquiry5.
+CONTINUOUS = [TRACKS[f"inquiry-{i}"] for i in range(1, 5)]
+
 
 class TestInquiry(unittest.TestCase):
     def test_protocol_limits_and_mutability(self):
-        for factory, _ in TRACKS.values():
+        for factory, _ in CONTINUOUS:
             lab = factory("edge")
             packet = lab.packet()
             packet["passive"][0]["x"][0] = 99
@@ -66,7 +70,7 @@ class TestInquiry(unittest.TestCase):
             self.assertEqual(rejected["runs"], 0)
 
     def test_passive_equivalence(self):
-        for factory, _ in TRACKS.values():
+        for factory, _ in CONTINUOUS:
             lab = factory("memory")
             m = lab._model
             rival = (
@@ -82,7 +86,7 @@ class TestInquiry(unittest.TestCase):
             )
 
     def test_invalid_final_is_terminal(self):
-        for factory, solve in TRACKS.values():
+        for factory, solve in CONTINUOUS:
             base = factory("malformed")
             answer = reference(base, solve)
             for field, value in [

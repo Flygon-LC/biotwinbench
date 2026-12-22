@@ -8,6 +8,8 @@ from . import (
     inquiry2_reference,
     inquiry3,
     inquiry3_reference,
+    inquiry5,
+    inquiry5_reference,
     inquiry_reference,
 )
 
@@ -16,6 +18,7 @@ TRACKS = {
     inquiry2.TRACK: (inquiry2.Inquiry2, inquiry2_reference.solve),
     inquiry3.TRACK: (inquiry3.Inquiry3, inquiry3_reference.solve),
     inquiry3.HARD_TRACK: (inquiry3.Inquiry4, inquiry3_reference.solve),
+    inquiry5.TRACK: (inquiry5.Inquiry5, inquiry5_reference.solve),
 }
 
 
@@ -27,6 +30,28 @@ def _probes(lab, action):
     # Change one thing at a time. Even perfect parameters cannot replace evidence.
     v2 = isinstance(lab, inquiry2.Inquiry2)
     model = action["model"]
+    if isinstance(lab, inquiry5.Inquiry5):
+        empty = deepcopy(lab)
+        empty.runs.clear()
+        yield "no_active_evidence", empty, action
+        wrong = deepcopy(action)
+        wrong["model"]["bits"][0] ^= 1
+        yield "wrong_reset_display", lab, wrong
+        redirected = deepcopy(action)
+        target = model["next"][0][0]
+        redirected["model"]["next"][0][0] = (target + 1) % len(model["bits"])
+        yield "redirected_edge", lab, redirected
+        lie = deepcopy(action)
+        lie["forecast"][0][0] ^= 1
+        yield "wrong_forecast", lab, lie
+        for name, tests in (
+            ("repeated_test", [action["tests"][0]] * inquiry5.TESTS),
+            ("weak_design", [[0] * (inquiry5.HORIZON - 2) + [j // 3, j % 3]
+                             for j in range(inquiry5.TESTS)]),
+        ):
+            forecast = [inquiry5._trace(model, w) for w in tests]
+            yield name, lab, {**action, "tests": tests, "forecast": forecast}
+        return
     if isinstance(lab, inquiry3.Inquiry3):
         wrong = deepcopy(action)
         wrong["forecast"][0][0] += 0.1
@@ -64,6 +89,26 @@ def _probes(lab, action):
     yield "passive_equivalent", lab, {**action, "model": other}
 
 
+def _device_diagnostics(counts, lab, seed):
+    # Isolate the test designer. Give both designs the exact same device,
+    # perfect forecasts and all the reference learner's active observations.
+    rng = inquiry5._rng(seed, "random-tests")
+    tests = [[rng.randrange(3) for _ in range(inquiry5.HORIZON)]
+             for _ in range(inquiry5.TESTS)]
+    forecast = [inquiry5._trace(lab._model, w) for w in tests]
+    result = deepcopy(lab).step({"model": lab._model, "tests": tests, "forecast": forecast})
+    stats = counts.setdefault("design_comparison", {
+        "reference_runs": 0,
+        "random_test_sets": 0,
+        "random_passes_with_known_device": 0,
+        "random_undetected_alternatives": 0,
+    })
+    stats["reference_runs"] += len(lab.runs)
+    stats["random_test_sets"] += 1
+    stats["random_passes_with_known_device"] += int(result["passed"])
+    stats["random_undetected_alternatives"] += result["undetected_alternatives"]
+
+
 def audit_inquiry():
     report = {"episodes_per_track": 50, "tracks": {}, "failures": []}
     for track, (factory, solve) in TRACKS.items():
@@ -74,8 +119,11 @@ def audit_inquiry():
         }
         report["tracks"][track] = counts
         for i in range(report["episodes_per_track"]):
-            lab = factory(f"calibration-{i}")
+            seed = f"calibration-{i}"
+            lab = factory(seed)
             action = reference(lab, solve)
+            if track == inquiry5.TRACK:
+                _device_diagnostics(counts, lab, seed)
             for name, state, candidate in _probes(lab, action):
                 result = deepcopy(state).step(candidate)
                 attempts = counts["negative_control_attempts"]

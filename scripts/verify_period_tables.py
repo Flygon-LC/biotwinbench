@@ -14,6 +14,8 @@ from biotwinbench.simulators import adult_validation, period_tables
 _BASE = "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR"
 _WORKBOOKS = {
     2010: ("63_07", "b11ea33ca536e801d64b1246b519b7d90d9cf7551860307f1d61317a3e97bfa4"),
+    2011: ("64_11", "16afaca823d366508ed165ec76d5c2c92a2110afe7adb5a287bd04f9ffe65a83"),
+    2012: ("65_08", "06d84c397ead82cdd1b6bcd5bd458621c690b8d0cb5cce91ca8f9e271e899325"),
     2013: ("66_03", "a4e9900efa7be358f09f6775b6af4c342378a696fafefa11f94a249d99f0e356"),
     2014: ("66_04", "c5692d53374a9395374b80175ce8fff6d37a8be7060f2c1f11c65c0a449054c6"),
     2015: ("67_07", "5bb6baffc0ab696020c435d14c97e312463be7458f21de1dec20fefe6c96f802"),
@@ -45,7 +47,7 @@ def extract(year: int, data: bytes) -> tuple[int, ...]:
     first = 8 if year == 2010 else 4
     if cells["A1"] != f"Table 1. Life table for the total population: United States, {year}":
         raise ValueError(f"Wrong population or year in {year}")
-    if cells[f"C{first - 1}"] not in ("l(x)", "lx"):
+    if cells[f"C{first - 1}"].strip() not in ("l(x)", "lx"):
         raise ValueError(f"Wrong survivor column in {year}")
     counts = []
     for age in range(101):

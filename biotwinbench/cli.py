@@ -544,12 +544,12 @@ def main(argv: list[str] | None = None) -> int:
     audit_mode.add_argument("--challenge", action="store_true", help="Run all procedural controls on 50 seeds")
     audit_mode.add_argument("--biophysics", action="store_true", help="Run the 50-seed biophysics-3 calibration audit")
     audit_mode.add_argument("--life-course", action="store_true", help="Compare paired trajectories to population tables")
-    audit_mode.add_argument("--inquiry", action="store_true", help="Test all four inquiry tracks with 50 episode seeds")
-    audit_mode.add_argument("--population", action="store_true", help="Backtest population survival for 2020 through 2024")
+    audit_mode.add_argument("--inquiry", action="store_true", help="Test all inquiry tracks with 50 episode seeds")
+    audit_mode.add_argument("--population", action="store_true", help="Backtest population survival for 2020–2024 and compare 2018–2019 separately")
     p_aud.set_defaults(func=cmd_audit)
 
     p_pop = sub.add_parser("population", help="Forecast U.S. period survival at ages 20 to 100")
-    p_pop.add_argument("--year", required=True, type=int, help="Target year 2020 to 2026")
+    p_pop.add_argument("--year", required=True, type=int, help="Target year 2018 to 2027")
     p_pop.add_argument("--seed", default=0, type=int)
     p_pop.add_argument("--pairs", default=32, type=int)
     p_pop.add_argument("--use-period-rates", action="store_true", help="Reconstruct using same-year death rates, 2020 to 2024")
@@ -557,7 +557,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p_inq = sub.add_parser("inquiry", help="Discover a synthetic response rule over a budgeted JSON-lines session")
     _seed_options(p_inq)
-    p_inq.add_argument("--track", choices=["inquiry-1", "inquiry-2", "inquiry-3", "inquiry-4"], default="inquiry-4")
+    p_inq.add_argument("--track", choices=["inquiry-1", "inquiry-2", "inquiry-3", "inquiry-4", "inquiry-5"], default="inquiry-4")
     p_inq.add_argument("--reference", action="store_true", help="Run the public-input reference and print its grade")
     p_inq.set_defaults(func=cmd_inquiry)
 
