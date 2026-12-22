@@ -1,3 +1,19 @@
+# BioTwinBench 0.12.6 audit
+
+## Population forecasts
+
+The [retrospective comparison](spec/population.md) covers ages 21–100 in 2020–2024, conditional on reaching age 20. Each forecast uses only tables published before its target year. We knew the outcomes when choosing the method. Mean absolute error was 2.319 percentage points for the latest table, 1.454 for the linked forecast and 1.399 for evenly distributed risk. The simpler method also won when both used 2019 as the sole reference for 2023. The results support pooling historical data but leave the benefit of the simulated age profile unproven.
+
+## Noisy Inquiry
+
+[Reference solvers](evals/inquiry_calibration.json) using the public interface passed all 200 episodes across four versions. None of 1,150 negative controls passed. In the [shared-host pilots](evals/PROCEDURAL.md#noisy-inquiry-pilots), contestants passed 20 of 20 submitted Inquiry 3 episodes and 10 of 12 Inquiry 4 episodes. Four planned Inquiry 3 episodes had no submission following provider failures. Both pass rates exceed the exploratory 25% ceiling. Changes to the panel and seeds limit comparisons between pilots.
+
+## Independent review
+
+Claude Opus 5.6 approved with notes and rated the work 8.5/10. We added the even allocation comparison for the 2019 reference, disclosed hindsight in the machine-readable report, documented the change from Inquiry 2 to Inquiry 4 as the default, and linked the pilot records. A new regression test isolates the falsification check by submitting experiments that meet the other requirements but cannot distinguish competing explanations.
+
+---
+
 # BioTwinBench 0.12.3 audit
 
 The current fixed collection has 19 suites and 224 tasks. The previous 200-task leaderboard and all procedural pilot results remain separate. All 224 reference answers pass. Neither the naive nor the adversarial submissions passed any fixed task. The automated audit returned zero high or medium findings.

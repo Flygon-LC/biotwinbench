@@ -6,6 +6,8 @@ that disagrees with replay invalidates the archive, regardless of the score.
 Log only accepted actions. Keep rejected requests in a separate operator log.
 If no action was accepted, omit the transcript and report the episode as missing.
 The optional sha256 map pins the inventory and raw bytes to a trusted plan.
+For inquiry-3 and inquiry-4 each draw lists the checks that failed during replay. A null
+failed_checks means the grader did not evaluate checks for that draw.
 """
 
 import argparse
@@ -36,6 +38,14 @@ def _read_plan(directory):
         from .inquiry2 import Inquiry2
 
         engine = Inquiry2
+    elif plan["track"] == "inquiry-4":
+        from .inquiry3 import Inquiry4
+
+        engine = Inquiry4
+    elif plan["track"] == "inquiry-3":
+        from .inquiry3 import Inquiry3
+
+        engine = Inquiry3
     else:
         raise ValueError("Unsupported inquiry track")
     for key in ("models", "seeds", "packets"):
@@ -73,14 +83,13 @@ def _inventory(directory, plan):
     return found
 
 
-def _episode(path, lab, hashes):
+def _episode(path, lab, hashes, *, report_checks=False):
     raw = path.read_bytes()
     if hashes is not None and hashlib.sha256(raw).hexdigest() != hashes[path.name]:
         raise ValueError(f"SHA-256 mismatch for {path.name}")
     if not raw:
         raise ValueError(f"Empty transcript {path.name}")
-    runs = 0
-    status = "incomplete"
+    episode = {"status": "incomplete", "runs": 0}
     for number, line in enumerate(raw.splitlines(), 1):
         try:
             record = json.loads(line.decode("utf-8"), object_pairs_hook=_object)
@@ -94,10 +103,14 @@ def _episode(path, lab, hashes):
         except (ValueError, OverflowError, RecursionError) as exc:
             raise ValueError(f"{path.name} line {number}: {exc}") from exc
         if "passed" in result:
-            status = "passed" if result["passed"] else "failed"
+            episode["status"] = "passed" if result["passed"] else "failed"
+            if report_checks and "checks" in result:
+                episode["failed_checks"] = [name for name, ok in result["checks"].items() if not ok]
+            if report_checks and "error" in result:
+                episode["error"] = result["error"]
         else:
-            runs += 1
-    return {"status": status, "runs": runs}
+            episode["runs"] += 1
+    return episode
 
 
 def replay(directory: Path) -> dict:
@@ -105,6 +118,7 @@ def replay(directory: Path) -> dict:
     directory = Path(directory)
     plan, engine = _read_plan(directory)
     found = _inventory(directory, plan)
+    report_checks = plan["track"] in ("inquiry-3", "inquiry-4")
     counts = dict.fromkeys(_STATUSES, 0)
     models = {}
     for model in plan["models"]:
@@ -113,9 +127,11 @@ def replay(directory: Path) -> dict:
         for draw, seed in enumerate(plan["seeds"]):
             path = directory / f"{model}-{draw}.jsonl"
             if path.name in found:
-                episode = _episode(path, engine(seed), plan.get("sha256"))
+                episode = _episode(path, engine(seed), plan.get("sha256"), report_checks=report_checks)
             else:
                 episode = {"status": "missing", "runs": 0}
+            if report_checks:
+                episode.setdefault("failed_checks", None)
             draws.append({"draw": draw, **episode})
             totals[episode["status"]] += 1
             counts[episode["status"]] += 1

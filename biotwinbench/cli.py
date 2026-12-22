@@ -291,6 +291,14 @@ def cmd_life_course(args):
     return 0
 
 
+def cmd_population(args):
+    from .simulators.population import project
+
+    result = project(args.year, seed=args.seed, pairs=args.pairs, use_period_rates=args.use_period_rates)
+    print(json.dumps(result, indent=2, allow_nan=False))
+    return 0
+
+
 def cmd_inquiry(args):
     from .challenge.inquiry import serve
     from .challenge.inquiry_audit import TRACKS, reference
@@ -306,6 +314,11 @@ def cmd_inquiry(args):
 
 
 def cmd_audit(args: argparse.Namespace) -> int:
+    if getattr(args, "population", False):
+        from .simulators.population import audit
+
+        print(json.dumps(audit(), indent=2, allow_nan=False))
+        return 0
     if getattr(args, "life_course", False):
         from .simulators.virtual_human import validate, validate_panel
 
@@ -531,12 +544,20 @@ def main(argv: list[str] | None = None) -> int:
     audit_mode.add_argument("--challenge", action="store_true", help="Run all procedural controls on 50 seeds")
     audit_mode.add_argument("--biophysics", action="store_true", help="Run the 50-seed biophysics-3 calibration audit")
     audit_mode.add_argument("--life-course", action="store_true", help="Compare paired trajectories to population tables")
-    audit_mode.add_argument("--inquiry", action="store_true", help="Test both inquiry tracks with 50 episode seeds")
+    audit_mode.add_argument("--inquiry", action="store_true", help="Test all four inquiry tracks with 50 episode seeds")
+    audit_mode.add_argument("--population", action="store_true", help="Backtest population survival for 2020 through 2024")
     p_aud.set_defaults(func=cmd_audit)
+
+    p_pop = sub.add_parser("population", help="Forecast U.S. period survival at ages 20 to 100")
+    p_pop.add_argument("--year", required=True, type=int, help="Target year 2020 to 2026")
+    p_pop.add_argument("--seed", default=0, type=int)
+    p_pop.add_argument("--pairs", default=32, type=int)
+    p_pop.add_argument("--use-period-rates", action="store_true", help="Reconstruct using same-year death rates, 2020 to 2024")
+    p_pop.set_defaults(func=cmd_population)
 
     p_inq = sub.add_parser("inquiry", help="Discover a synthetic response rule over a budgeted JSON-lines session")
     _seed_options(p_inq)
-    p_inq.add_argument("--track", choices=["inquiry-1", "inquiry-2"], default="inquiry-2")
+    p_inq.add_argument("--track", choices=["inquiry-1", "inquiry-2", "inquiry-3", "inquiry-4"], default="inquiry-4")
     p_inq.add_argument("--reference", action="store_true", help="Run the public-input reference and print its grade")
     p_inq.set_defaults(func=cmd_inquiry)
 

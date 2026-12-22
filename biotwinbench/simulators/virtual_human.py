@@ -98,6 +98,16 @@ def _prenatal(seed, supply_scale):
     return activation, trace, ledgers
 
 
+def _linked_adults(ledgers, clock, catchup, loss, protocol, seed):
+    """Run the raw handoff without reading the mortality reference series."""
+    for name, birth in lifecourse.endowments(ledgers).items():
+        history = list(lifecourse.childhood(birth, catchup, loss, growth_weights=clock))
+        adult = human_body_engine.run_human_body_experiment(
+            protocol, seed, age20=history[-1]
+        )
+        yield name, birth, history, adult
+
+
 def simulate(
     seed=42,
     protocol="wildtype_human_aging",
@@ -117,11 +127,7 @@ def simulate(
     heights, clock = _growth_clock()
     survival = adult_validation.training_child_survival()
     arms = {}
-    for name, birth in lifecourse.endowments(ledgers).items():
-        history = list(lifecourse.childhood(birth, catchup, loss, growth_weights=clock))
-        adult = human_body_engine.run_human_body_experiment(
-            protocol, seed, age20=history[-1]
-        )
+    for name, birth, history, adult in _linked_adults(ledgers, clock, catchup, loss, protocol, seed):
         # Keep the native adult simulation separate from the reference-adjusted series.
         raw = adult.pop("trajectory")
         calibrated = {r["age"]: r["survival"] for r in adjust_survival(raw)}

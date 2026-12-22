@@ -2,6 +2,8 @@
 
 [The life-course simulator](../biotwinbench/simulators/virtual_human.py) asks how swapping two inherited markers in a toy model changes later outcomes when both runs share the same starting conditions. Each run passes its computed values to the next stage. The conversion rules are explicit assumptions. **These simulations cannot forecast a person's health or lifespan.**
 
+For a population estimate, use the [release-date-aware forecast](population.md). The paired command below preserves its original scenario outputs, including the older survival adjustment, to keep published comparisons reproducible.
+
 ## Run and inspect
 
 ```sh

@@ -11,6 +11,7 @@ from unittest.mock import patch
 
 from biotwinbench.challenge.inquiry import Inquiry, _rollout, serve
 from biotwinbench.challenge.inquiry2 import Inquiry2
+from biotwinbench.challenge.inquiry3 import Inquiry3, _clean
 from biotwinbench.challenge.inquiry_audit import TRACKS, reference
 from biotwinbench.cli import main
 
@@ -46,7 +47,7 @@ class TestInquiry(unittest.TestCase):
         for factory, _ in TRACKS.values():
             action = (
                 {"model": {}, "tests": [], "forecast": []}
-                if factory is Inquiry2
+                if factory is not Inquiry
                 else {"model": {}, "explanation": "x", "witness": []}
             )
             buf = io.StringIO()
@@ -73,10 +74,11 @@ class TestInquiry(unittest.TestCase):
                 if factory is Inquiry
                 else {**m, "lags": [v % 3 + 1 for v in m["lags"]]}
             )
+            predict = _clean if isinstance(lab, Inquiry3) else _rollout
             for x in lab._passive:
-                self.assertEqual(_rollout(m, x), _rollout(rival, x))
+                self.assertEqual(predict(m, x), predict(rival, x))
             self.assertNotEqual(
-                _rollout(m, lab._hidden[0]), _rollout(rival, lab._hidden[0])
+                predict(m, lab._hidden[0]), predict(rival, lab._hidden[0])
             )
 
     def test_invalid_final_is_terminal(self):

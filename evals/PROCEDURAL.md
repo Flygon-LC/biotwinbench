@@ -1,6 +1,6 @@
 # Procedural pilot protocol
 
-Except for the [Inquiry pilots](#inquiry-pilots), each pilot uses five independently seeded packets with the same task families across draws. Each participant got its five packets together and could reuse its own solver. These are dependent observations. The contestants ran on a shared host with instructions to access only the packets, offline Python and their own working files. Filesystem isolation was not enforced. Installed numerical libraries varied between participants. The pilots measure performance under these conditions and cannot establish a universal upper bound on model performance.
+Except for the [original Inquiry pilots](#inquiry-pilots) and [noisy Inquiry pilots](#noisy-inquiry-pilots), each pilot uses five independently seeded packets with the same task families across draws. Each participant got its five packets together and could reuse its own solver. These are dependent observations. The contestants ran on a shared host with instructions to access only the packets, offline Python and their own working files. Filesystem isolation was not enforced. Installed numerical libraries varied between participants. The pilots measure performance under these conditions and cannot establish a universal upper bound on model performance.
 
 | ID | Requested model | Provider | Requested effort |
 |---|---|---|---|
@@ -84,3 +84,25 @@ All four first-round contestants recognized that the disclosed equation can be r
 The second trial produced three distinct failures. In episode 0 Grok recovered the mechanism and forecasts but lacked an observation separating the threshold from a neighbor. In episode 1 it recovered the discrete parameters but failed the forecast and prediction checks. Wonder missed the threshold in episode 2. We kept the original nine-experiment budget and evidence requirements because the [public-input solver](../biotwinbench/challenge/inquiry2_reference.py) demonstrates a strategy that satisfies both within nine runs.
 
 See the [operator and replay instructions](../spec/inquiry.md). Use fresh private seeds for future evaluations. Replay verifies the packet, each accepted experiment, the final decision and the transcript inventory. Provider interruptions and rejected requests are outside the recorded action stream.
+
+## Noisy Inquiry pilots
+
+We ran two separate pilots with four new episodes each. Each contestant received all four public packets at once, could reuse its own code and could run mock simulations. The operator held the seed, hidden tests and noise stream. Contestants worked in separate directories on a shared host, with instructions to use only the public observations, installed local tools and their own work. Filesystem isolation was not enforced. Compute budgets and elapsed times were not standardized. Provider outages and host contention affected runs. An eight- or nine-minute target was suggested, with no hard cutoff. Some runs took substantially longer.
+
+| Protocol | Contestant | Episode 0 | Episode 1 | Episode 2 | Episode 3 | Passes | Contestant rating |
+|---|---|---|---|---|---|---|---|
+| [Inquiry 3](inquiry3_pilot/results.json) | Claude Fable 5.2 | Pass | Pass | Pass | Pass | 4/4 | 7/10 |
+| Inquiry 3 | Gemini 4 Neon | Pass | Pass | Pass | Pass | 4/4 | 8.5/10 |
+| Inquiry 3 | Gemini 4 Carbon | Pass | Pass | Pass | Pass | 4/4 | Unavailable |
+| Inquiry 3 | Grok 4.7 | Pass | Pass | Pass | Pass | 4/4 | 9/10 |
+| Inquiry 3 | Muse Wonder 1.0 | Pass | Pass | Pass | Pass | 4/4 | 9/10 |
+| Inquiry 3 | Abliterated Large v2 | Missing | Missing | Missing | Missing | No score | Unavailable |
+| [Inquiry 4](inquiry4_pilot/results.json) | Claude Fable 5.2 | Pass | Pass | Pass | Pass | 4/4 | 9/10 |
+| Inquiry 4 | Grok 4.7 | Pass | Pass | Pass | Pass | 4/4 | 9/10 |
+| Inquiry 4 | Muse Wonder 1.0 | Fail | Fail | Pass | Pass | 2/4 | 6/10 |
+
+**Inquiry 3.** All 20 submitted episodes passed. Carbon's run ended after saving its four final payloads and before sending them. The operator submitted those files unchanged, once each, after Carbon had used all 12 experiments in each episode. Abliterated's provider returned an empty run and disconnected on retries. No accepted actions or submissions were recorded. Its four missing episodes remain in the denominator of 24 planned episodes and are excluded from the submission pass rate.
+
+**Inquiry 4.** Several contestants could infer the switch from the first pilot's passive observations. The revised trial gave three returning models entirely new packets with neutral passive observations, variable sensor errors, and eight active experiments. All 12 submissions were graded. Wonder attributed the first two failures to a lost fit and overwritten thresholds. Those are system failures under these conditions, with no evidence that the episodes themselves were unsolvable.
+
+The pass rates exceed the exploratory 25% ceiling. The differences between pilots cannot be attributed to the rule change alone. Contestants solved related episodes with reused code, the panels and seeds differed, and runs on the shared host were interrupted. The ratings are subjective feedback. The [replay commands](../spec/inquiry.md) check recorded actions and results. Published seeds are retired.

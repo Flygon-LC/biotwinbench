@@ -4,14 +4,29 @@
 
 [![Repo](https://img.shields.io/badge/GitHub-Flygon--LC%2Fbiotwinbench-blue)](https://github.com/Flygon-LC/biotwinbench)
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-Flygon%20Labs-emerald)](https://labs.flygonlc.com/aging/bench#biotwinbench)
-[![Version](https://img.shields.io/badge/Version-0.12.5%20(Bradshaw)-purple)](devlog.json)
+[![Version](https://img.shields.io/badge/Version-0.12.6%20(Bradshaw)-purple)](devlog.json)
 [![License](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
 BioTwinBench is an open-source (Apache-2.0), zero-dependency pure-Python evaluation array and mechanistic simulator ecosystem measuring whether frontier AI models, biological foundation models (`ESM-2`), vision-language models, and scientific agents can model human biology across all **7 scales and all 10 major human organ systems** — from **atomic polymerase & telomere biophysics** (Watson–Crick tautomerism, ribonucleotide `RNase H2`/`TOP1` scars, Streisinger homopolymer slippage, Pol α nucleosome retention, **9 real human RCSB PDB structures** `7BG9`/`7TRD`/`5H65`/`1W0T`/`1XJV`/`6TNY`/`9B8T`/`4ZTZ`/`2O8B`, non-ClinVar experimental **MaveDB deep mutational scanning** across `MSH2`, `TP53`, `PTEN`, `MTHFR`, `GCK`, `CYP2C9`, `RHO`) through **epigenetics**, **organelles**, **cellular senescence**, and **multimodal microscopy/gel/plot vision (`VisionBioBench`)** up to **real CDC NHANES longitudinal multi-organ mortality (`ClinicalTwinBench`)**, **closed-loop `$10,000`-budget sequential wet-lab discovery (`LabDiscoveryBench`)**, and **closed-loop 10-organ whole-human aging physiology (`HumanBodyEngine`)**.
 
-*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 5).*
+*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 6).*
 
 ---
+
+## Version 0.12.6 · Population survival and noisy experiments
+
+[Population forecasts](spec/population.md) use five life tables published before the target year. In a [2020–2024 backtest](evals/population.json), mean absolute survival error over ages 21–100 was **1.45 percentage points** with the linked simulator and **2.32** when repeating the latest table. Spreading risk evenly within five-year intervals gave **1.40**. These comparisons measure population curves. Individual prognosis and the biological mechanisms remain unvalidated.
+
+[Inquiry 4](spec/inquiry.md) gives a contestant eight experiments to identify a noisy system with two switching thresholds, delays, filters and unknown interactions. Contestants design and forecast four new experiments before the operator reveals any grades. Fable, Grok and Wonder passed [10 of 12 trials](evals/PROCEDURAL.md#noisy-inquiry-pilots). These trials exceed the exploratory 25% difficulty target.
+
+```sh
+biotwinbench population --year 2024
+biotwinbench audit --population
+biotwinbench inquiry --seed demo --reference
+biotwinbench audit --inquiry
+```
+
+The new default is `inquiry-4`. For the previous default, select `--track inquiry-2`. The paired life-course scenarios, Discovery suites and historical leaderboard remain available. The optional `population --year 2024 --use-period-rates` command reconstructs a curve using same-year death rates. Keep those results separate from forecasts.
 
 ## Version 0.12.5 · Frontier Transfer
 
@@ -57,10 +72,10 @@ The [population comparisons](evals/life_course_comparison.json) cover normalized
 
 ### Test experiment design
 
-[Inquiry](spec/inquiry.md) asks a contestant to discover a hidden rule using nine experiments, then design three new tests and predict their outcomes before seeing them. The operator checks those predictions, alternative hypotheses and longer hidden sequences. Use `--reference` to run the included solver.
+[Inquiry 2](spec/inquiry.md) asks a contestant to discover a hidden rule using nine experiments, then design three new tests and predict their outcomes before seeing them. The operator checks those predictions, alternative hypotheses and longer hidden sequences. Use `--reference` to run the included solver.
 
 ```sh
-biotwinbench inquiry --seed demo --reference
+biotwinbench inquiry --track inquiry-2 --seed demo --reference
 biotwinbench audit --inquiry
 ```
 
@@ -135,7 +150,7 @@ Full blueprint: [`spec/architecture.md`](spec/architecture.md) and [`spec/regist
 
 ## Universal Multiformat Ecosystem & Cryptographic Sealed Holdouts
 
-BioTwinBench `0.12.5` is language-, platform-, and modality-agnostic:
+BioTwinBench `0.12.6` is language-, platform-, and modality-agnostic:
 
 - **Hugging Face Datasets & `lm-evaluation-harness`:** `biotwinbench export-hf --out exports/hf` emits blind and reference JSONL files with attachments, a Hugging Face Dataset Card (`README.md`), and `lm_eval_biotwinbench.yaml`.
 - **Native Bioinformatics Formats:** `biotwinbench export-bio --out exports/bio` exports **11 VCF v4.2** variant panels (`524` real human variants), **14 atomic PDB** files, **48-read FASTQ** telomeric nanopore reads, and **4 executable SBML Level 3 v2** ODE models with valid W3C MathML `<rateRule>` equations (verified zero `libSBML` errors).
@@ -174,7 +189,7 @@ biotwinbench export-kaggle clinical_longitudinal -o exports/clinical_kaggle.py -
 biotwinbench export-inspect vision_bio -o exports/vision_bio_inspect.py
 
 # Export gold-stripped blind evaluation packets & rebuild leaderboard
-biotwinbench export-blind --out exports/blind-0.12.5
+biotwinbench export-blind --out exports/blind-0.12.6
 biotwinbench leaderboard --runs-dir evals/runs
 ```
 

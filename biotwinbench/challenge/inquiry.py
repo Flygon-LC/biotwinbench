@@ -188,6 +188,9 @@ class Inquiry:
         }
         return {**data, "packet_id": hashlib.sha256(encode(data)).hexdigest()}
 
+    def _measure(self, rows):
+        return _rollout(self._model, rows)
+
     def step(self, action):
         if self.closed:
             raise ValueError("Episode closed")
@@ -197,7 +200,7 @@ class Inquiry:
             if not _valid_rows(action["run"]):
                 raise ValueError("Expected 16 triples in [-1,1]")
             rows = [row[:] for row in action["run"]]
-            response = _rollout(self._model, rows)
+            response = self._measure(rows)
             self.runs.append((rows, response))
             return {
                 "id": len(self.runs) - 1,

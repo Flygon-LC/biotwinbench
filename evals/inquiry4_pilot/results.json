@@ -1,0 +1,132 @@
+{
+  "track": "inquiry-4",
+  "draws": 4,
+  "counts": {
+    "missing": 0,
+    "incomplete": 0,
+    "failed": 2,
+    "passed": 10
+  },
+  "runs": 96,
+  "models": {
+    "fable": {
+      "counts": {
+        "missing": 0,
+        "incomplete": 0,
+        "failed": 0,
+        "passed": 4
+      },
+      "runs": 32,
+      "draws": [
+        {
+          "draw": 0,
+          "status": "passed",
+          "runs": 8,
+          "failed_checks": []
+        },
+        {
+          "draw": 1,
+          "status": "passed",
+          "runs": 8,
+          "failed_checks": []
+        },
+        {
+          "draw": 2,
+          "status": "passed",
+          "runs": 8,
+          "failed_checks": []
+        },
+        {
+          "draw": 3,
+          "status": "passed",
+          "runs": 8,
+          "failed_checks": []
+        }
+      ]
+    },
+    "grok": {
+      "counts": {
+        "missing": 0,
+        "incomplete": 0,
+        "failed": 0,
+        "passed": 4
+      },
+      "runs": 32,
+      "draws": [
+        {
+          "draw": 0,
+          "status": "passed",
+          "runs": 8,
+          "failed_checks": []
+        },
+        {
+          "draw": 1,
+          "status": "passed",
+          "runs": 8,
+          "failed_checks": []
+        },
+        {
+          "draw": 2,
+          "status": "passed",
+          "runs": 8,
+          "failed_checks": []
+        },
+        {
+          "draw": 3,
+          "status": "passed",
+          "runs": 8,
+          "failed_checks": []
+        }
+      ]
+    },
+    "wonder": {
+      "counts": {
+        "missing": 0,
+        "incomplete": 0,
+        "failed": 2,
+        "passed": 2
+      },
+      "runs": 32,
+      "draws": [
+        {
+          "draw": 0,
+          "status": "failed",
+          "runs": 8,
+          "failed_checks": [
+            "mechanism",
+            "forecast",
+            "observed",
+            "prospective",
+            "generalization"
+          ]
+        },
+        {
+          "draw": 1,
+          "status": "failed",
+          "runs": 8,
+          "failed_checks": [
+            "mechanism",
+            "design",
+            "forecast",
+            "observed",
+            "prospective",
+            "generalization"
+          ]
+        },
+        {
+          "draw": 2,
+          "status": "passed",
+          "runs": 8,
+          "failed_checks": []
+        },
+        {
+          "draw": 3,
+          "status": "passed",
+          "runs": 8,
+          "failed_checks": []
+        }
+      ]
+    }
+  },
+  "sha256_verified": true
+}

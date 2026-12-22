@@ -1,12 +1,21 @@
-"""Deterministic recovery and negative controls for both inquiry protocols."""
+"""Deterministic recovery and negative controls for all inquiry protocols."""
 
 from copy import deepcopy
 
-from . import inquiry, inquiry2, inquiry2_reference, inquiry_reference
+from . import (
+    inquiry,
+    inquiry2,
+    inquiry2_reference,
+    inquiry3,
+    inquiry3_reference,
+    inquiry_reference,
+)
 
 TRACKS = {
     inquiry.TRACK: (inquiry.Inquiry, inquiry_reference.solve),
     inquiry2.TRACK: (inquiry2.Inquiry2, inquiry2_reference.solve),
+    inquiry3.TRACK: (inquiry3.Inquiry3, inquiry3_reference.solve),
+    inquiry3.HARD_TRACK: (inquiry3.Inquiry4, inquiry3_reference.solve),
 }
 
 
@@ -18,6 +27,22 @@ def _probes(lab, action):
     # Change one thing at a time. Even perfect parameters cannot replace evidence.
     v2 = isinstance(lab, inquiry2.Inquiry2)
     model = action["model"]
+    if isinstance(lab, inquiry3.Inquiry3):
+        wrong = deepcopy(action)
+        wrong["forecast"][0][0] += 0.1
+        yield "bad_forecast", lab, wrong
+        no_evidence = deepcopy(lab)
+        no_evidence.runs = []
+        yield "no_active_evidence", no_evidence, action
+        yield "repeated_test", lab, {**action, "tests": [action["tests"][0]] * 4}
+        for key in ("on", "off"):
+            alt = model[key] + (1 if model[key] < inquiry3.LIMIT else -1)
+            yield "adjacent_" + key, lab, {**action, "model": {**model, key: alt}}
+        zero = {**model, "branches": [[0] * 11] * 2}
+        yield "relay_only", lab, {**action, "model": zero}
+        other = next(inquiry3._rivals(model))
+        yield "passive_equivalent", lab, {**action, "model": other}
+        return
     if v2:
         other = next(inquiry2._rivals(model))
         yield "wrong_forecast", lab, {**action, "forecast": [100, 100, 100]}

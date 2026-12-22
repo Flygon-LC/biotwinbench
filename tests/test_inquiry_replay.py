@@ -2,14 +2,17 @@
 
 import hashlib
 import json
+import math
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from random import Random
 
 from biotwinbench.challenge.inquiry import Inquiry
 from biotwinbench.challenge.inquiry2 import Inquiry2
+from biotwinbench.challenge.inquiry3 import Inquiry3
 from biotwinbench.challenge.inquiry_reference import solve
 from biotwinbench.challenge.inquiry_replay import replay
 
@@ -97,6 +100,64 @@ class InquiryReplayTest(unittest.TestCase):
         self.assertEqual(report["counts"]["failed"], 1)
         _write(self.path, [*records, records[-1]])
         with self.assertRaisesRegex(ValueError, "budget exhausted"):
+            replay(self.root)
+
+    def test_inquiry_3_validates_packets_without_transcripts(self):
+        plan = self._plan(Inquiry3)
+        report = replay(self.root)
+        self.assertEqual(report["track"], "inquiry-3")
+        self.assertEqual(report["counts"]["missing"], 4)
+        self.assertEqual(report["runs"], 0)
+        self.assertIsNone(report["models"]["a"]["draws"][0]["failed_checks"])
+        self.manifest.write_text(json.dumps({**plan, "packet_revision": "pilot"}))
+        with self.assertRaisesRegex(ValueError, "Unsupported packet revision"):
+            replay(self.root)
+        self.manifest.write_text(json.dumps({**plan, "packets": plan["packets"][::-1]}))
+        with self.assertRaisesRegex(ValueError, "Packet ID mismatch"):
+            replay(self.root)
+
+    def test_inquiry_3_replays_noisy_runs_exactly(self):
+        plan = self._plan(Inquiry3)
+        lab = Inquiry3(plan["seeds"][0])
+        records = [_record(lab, _RUN) for _ in range(2)]
+        self.assertNotEqual(records[0]["result"]["y"], records[1]["result"]["y"])
+        _write(self.path, records)
+        report = replay(self.root)
+        self.assertEqual(report["models"]["a"]["draws"][0], {
+            "draw": 0, "status": "incomplete", "runs": 2, "failed_checks": None,
+        })
+        y = records[1]["result"]["y"]
+        y[0] = math.nextafter(y[0], math.inf)
+        _write(self.path, records)
+        with self.assertRaisesRegex(ValueError, "line 2: Recorded result does not match"):
+            replay(self.root)
+
+    def test_inquiry_3_reports_only_replayed_failures(self):
+        plan = self._plan(Inquiry3)
+        lab = Inquiry3(plan["seeds"][0])
+        model = {"gate": 0, "dwell": 1, "on": 1, "off": 1, "lags": [1] * 3,
+                 "modes": [0] * 3, "shift": 0, "branches": [[0] * 11] * 2}
+        rng = Random(12)
+        tests = [[[rng.uniform(-1, 1) for _ in range(3)] for _ in range(16)] for _ in range(4)]
+        submit = {"model": model, "tests": tests, "forecast": [[0] * 16] * 4}
+        records = [_record(lab, _RUN), _record(lab, submit)]
+        _write(self.path, records)
+        checks = records[-1]["result"]["checks"]
+        failures = [name for name, ok in checks.items() if not ok]
+        self.assertIn("design", failures)
+        self.assertTrue(any(checks.values()))
+        invalid = _record(Inquiry3(plan["seeds"][1]), {**submit, "model": {}})
+        _write(self.root / "a-1.jsonl", [invalid])
+        report = replay(self.root)
+        self.assertEqual(report["counts"]["failed"], 2)
+        self.assertEqual(report["models"]["a"]["draws"], [
+            {"draw": 0, "runs": 1, "status": "failed", "failed_checks": failures},
+            {"draw": 1, "runs": 0, "status": "failed", "failed_checks": None,
+             "error": invalid["result"]["error"]},
+        ])
+        checks["design"] = True
+        _write(self.path, records)
+        with self.assertRaisesRegex(ValueError, "line 2: Recorded result does not match"):
             replay(self.root)
 
     def test_revision_is_explicit_and_does_not_change_experiments(self):

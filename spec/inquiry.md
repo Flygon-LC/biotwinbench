@@ -4,7 +4,7 @@ A model controls three inputs to a simulated system and observes one output. How
 
 ## Run one episode
 
-Use the first command for a worked example with the included solver. Use the second to act as a contestant. The operator prints a packet as one JSON line and flushes each reply. Use a fresh process for each episode.
+The default is the eight-experiment `inquiry-4` track. Use the first command for a worked example with the included solver. Use the second to act as a contestant. The operator prints a packet as one JSON line and flushes each reply. Use a fresh process for each episode.
 
 ```sh
 biotwinbench inquiry --seed example --reference
@@ -15,9 +15,46 @@ biotwinbench audit --inquiry
 
 For a blind evaluation use `--seed-file` with a new, operator-only random seed, as in the [challenge guide](challenge.md). Relay only the packet and JSON lines between two isolated environments. Keep seeds, the generator, the solver, transcripts from other runs, and the option to restart a session away from contestants. The command itself provides no isolation. Record the packet ID, every accepted action and reply, the model and tool settings, the time allowance and any interruption. Keep invalid requests and transport errors in a separate operator log. If no action was accepted, omit the transcript and record the reason separately. Replay counts that episode as missing. Never reuse published seeds as hidden tests.
 
-## Protocol
+## Noisy discovery in Inquiry 3 and 4
 
-The default is `inquiry-2`. Four passive 16-step records have constant input. For any lag, the delayed inputs on those records equal the current inputs. Even a perfect fit therefore cannot identify the delays.
+The operator accepts one JSON object per line. A run sends `{"run": X}` where X is a 16 by 3 array with all entries in [−1,1]. It returns `id`, `y` (16 sensor readings) and `remaining`. IDs begin at zero. Every run resets the hidden system. Each contestant may use offline computation, including its own mock simulator. Each run consumes one experiment even if the contestant loses the reply. Save each result before continuing. Malformed requests without a recognized action produce an error and consume no experiments. The first final object ends the session. Do not wrap it in another object.
+
+| Feature | Inquiry 3 | Inquiry 4 |
+|---|---|---|
+| Active runs | 12 | 8 |
+| Passive data | Four random constant inputs | Four zero-input traces |
+| Independent uniform sensor noise | ±0.003 | ±0.006 |
+| One extra sensor error per trace | ±0.09 | Random sign and magnitude from 0.025 to 0.08 |
+| Grading target | Clean predictions | Clean predictions |
+
+The system starts off. A hidden input controls a switch that retains its state between two thresholds. Switching requires one or two consecutive qualifying readings. The switch updates before the current output. Three independently delayed inputs can each enter as a single sample, the average of two samples, or half their difference. Another unknown selects which delayed signal interacts with each current input. This yields 2,187 possible filter and interaction arrangements before identifying the switch. Each state also has 11 unknown coefficients, including feedback from the preceding clean residual.
+
+The output adds a known positive or negative offset to the residual. The offset makes the switch state observable through the sign even under the allowed noise. Each sensor error is added after the clean update. The closed-loop system never sees the measurement error. The header packet gives the complete equations, coefficient order and ranges. The task tests identification within a specified family, with unknown structure and coefficients.
+
+### Evidence and forecasts
+
+The contestant must collect observations that distinguish each switching threshold from its legal neighbors. A qualifying experiment causes a different switch state at some step when just one threshold changes by one grid unit. Proposing a future test cannot supply that evidence.
+
+Submit one final object with `model`, `tests` and `forecast`. The model includes the gate, dwell, positive on and off threshold magnitudes, three lags, three filter modes, interaction shift, and two flat arrays of 11 fitted coefficients. The four prospective experiments form two pairs. The first pair differs only in the last gate input and must separate switching on from staying off. The second pair similarly tests switching off. All four must be new and distinct by exact row comparison. Every single change to one lag, one mode or the interaction shift must change some clean prediction across those tests by at least 0.025.
+
+The grader checks all discrete settings, threshold evidence and test design. It also scores four sets of errors against clean signals, separately. These are the four submitted forecast arrays, recursive model predictions on all observed inputs, model predictions on the four proposed experiments, and model predictions on eight hidden 32-step sequences. Each set must have pooled root mean square error at most 0.012 and largest absolute error at most 0.055. A model can pass without reproducing exact coefficients. These limits apply to signal units.
+
+### Reproduce the audits
+
+```sh
+biotwinbench inquiry --track inquiry-3 --seed example --reference
+biotwinbench inquiry --track inquiry-4 --seed example --reference
+python3 -m biotwinbench.challenge.inquiry_replay evals/inquiry3_pilot
+python3 -m biotwinbench.challenge.inquiry_replay evals/inquiry4_pilot
+```
+
+The [reference solver](../biotwinbench/challenge/inquiry3_reference.py) identifies the switch with signed inputs, narrows grid intervals with successive ramps, and collects varied inputs for fitting. In Inquiry 4 it searches both threshold ranges within the same run. It screens candidate structures, suppresses likely sensor errors and refits using simulated feedback. The public solver is a heuristic. Its success on a finite set does not establish solvability for every seed.
+
+[Calibration results](../evals/inquiry_calibration.json) cover 50 seeds per track. For each noisy track the seven controls per seed include a corrupted forecast, no active evidence, a duplicated test, adjacent on and off thresholds, the relay without residual dynamics, and a wrong lag indistinguishable under constant inputs. Actual [contestant results](../evals/PROCEDURAL.md#noisy-inquiry-pilots) remain separate.
+
+## Inquiry 2 protocol
+
+For the noiseless second protocol, use `--track inquiry-2`. Four passive 16-step records have constant input. For any lag, the delayed inputs on those records equal the current inputs. Even a perfect fit therefore cannot identify the delays.
 
 1. Submit up to nine lines of the form `{"run":X}`. Replace `X` with 16 rows of three numbers in [−1,1]. Each experiment starts from zero output. If a delay reaches before the first input, use the first input. A successful reply includes a zero-based `id`, all 16 output values in `y`, and the number of experiments `remaining`. Invalid experiment requests return an error without spending a run.
 2. Identify which input controls a switch, its integer threshold on a grid of 4,095 possibilities and a delay of 1–3 steps for each input. Submit the two response laws as flat arrays of 43 numbers. The packet specifies all coefficient ranges and term order. The threshold and its immediate neighbors must be distinguishable by branch choices on the passive or completed traces.
@@ -42,7 +79,7 @@ answer = solve(lab.packet(), lambda rows: send({"run": rows}))
 print(send(answer))
 ```
 
-## What a pass establishes
+## What a pass on Inquiry 2 establishes
 
 The solver must recover a member of a disclosed, noiseless family. The [reference](../biotwinbench/challenge/inquiry2_reference.py) uses six experiments balanced on both sides of every possible switch. For fixed delays and gate, multiplying through by the denominator makes the unknown coefficients enter linearly. The solver tests 81 structures. Each subsequent experiment makes 16 comparisons that can divide the remaining threshold range into 17 intervals. Three adaptive experiments suffice because 17³ exceeds 4,095. The solver checks the proposed tests against each alternative before submitting.
 
