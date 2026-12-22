@@ -4,14 +4,24 @@
 
 [![Repo](https://img.shields.io/badge/GitHub-Flygon--LC%2Fbiotwinbench-blue)](https://github.com/Flygon-LC/biotwinbench)
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-Flygon%20Labs-emerald)](https://labs.flygonlc.com/aging/bench#biotwinbench)
-[![Version](https://img.shields.io/badge/Version-0.12.4%20(Bradshaw)-purple)](devlog.json)
+[![Version](https://img.shields.io/badge/Version-0.12.5%20(Bradshaw)-purple)](devlog.json)
 [![License](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
 BioTwinBench is an open-source (Apache-2.0), zero-dependency pure-Python evaluation array and mechanistic simulator ecosystem measuring whether frontier AI models, biological foundation models (`ESM-2`), vision-language models, and scientific agents can model human biology across all **7 scales and all 10 major human organ systems** — from **atomic polymerase & telomere biophysics** (Watson–Crick tautomerism, ribonucleotide `RNase H2`/`TOP1` scars, Streisinger homopolymer slippage, Pol α nucleosome retention, **9 real human RCSB PDB structures** `7BG9`/`7TRD`/`5H65`/`1W0T`/`1XJV`/`6TNY`/`9B8T`/`4ZTZ`/`2O8B`, non-ClinVar experimental **MaveDB deep mutational scanning** across `MSH2`, `TP53`, `PTEN`, `MTHFR`, `GCK`, `CYP2C9`, `RHO`) through **epigenetics**, **organelles**, **cellular senescence**, and **multimodal microscopy/gel/plot vision (`VisionBioBench`)** up to **real CDC NHANES longitudinal multi-organ mortality (`ClinicalTwinBench`)**, **closed-loop `$10,000`-budget sequential wet-lab discovery (`LabDiscoveryBench`)**, and **closed-loop 10-organ whole-human aging physiology (`HumanBodyEngine`)**.
 
-*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 4).*
+*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 5).*
 
 ---
+
+## Version 0.12.5 · Frontier Transfer
+
+**Start here for the harder test.** [Frontier Transfer](spec/frontier.md) asks agents to infer hidden mechanisms from noisy examples and beat four baselines under two different changes. Each 20-system round requires 1,920 predictions. The [first evaluation](evals/frontier_v1/README.md) tested two fixed programs on 100 fresh systems. The Sol program passed 25 and the Opus program passed 13. The original Discovery composite remains available on its own scale.
+
+```sh
+biotwinbench discovery frontier new exports/transfer-round --models candidate
+```
+
+For a test on observations that do not exist yet, see the [cohort partner kit](spec/prospective_pilot/README.md). No unpublished data are bundled.
 
 ## Version 0.12.4 · Discovery
 
@@ -125,7 +135,7 @@ Full blueprint: [`spec/architecture.md`](spec/architecture.md) and [`spec/regist
 
 ## Universal Multiformat Ecosystem & Cryptographic Sealed Holdouts
 
-BioTwinBench `0.12.4` is language-, platform-, and modality-agnostic:
+BioTwinBench `0.12.5` is language-, platform-, and modality-agnostic:
 
 - **Hugging Face Datasets & `lm-evaluation-harness`:** `biotwinbench export-hf --out exports/hf` emits blind and reference JSONL files with attachments, a Hugging Face Dataset Card (`README.md`), and `lm_eval_biotwinbench.yaml`.
 - **Native Bioinformatics Formats:** `biotwinbench export-bio --out exports/bio` exports **11 VCF v4.2** variant panels (`524` real human variants), **14 atomic PDB** files, **48-read FASTQ** telomeric nanopore reads, and **4 executable SBML Level 3 v2** ODE models with valid W3C MathML `<rateRule>` equations (verified zero `libSBML` errors).
@@ -164,7 +174,7 @@ biotwinbench export-kaggle clinical_longitudinal -o exports/clinical_kaggle.py -
 biotwinbench export-inspect vision_bio -o exports/vision_bio_inspect.py
 
 # Export gold-stripped blind evaluation packets & rebuild leaderboard
-biotwinbench export-blind --out exports/blind-0.12.4
+biotwinbench export-blind --out exports/blind-0.12.5
 biotwinbench leaderboard --runs-dir evals/runs
 ```
 

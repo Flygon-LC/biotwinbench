@@ -3,15 +3,16 @@
 import json
 from pathlib import Path
 
-from . import FORMS, PROTOCOL, SUITES, TIERS, catalog
+from . import FORMS, PROTOCOL, SUITES, TIERS, catalog, frontier
 from .rounds import generate, grade, play, preflight, read
 from .scoring import POINTS, WEIGHTS
 
 
 def configure(parent):
-    parser = parent.add_parser("discovery", help="300 procedural challenges on paired forms")
+    parser = parent.add_parser("discovery", help="Paired challenges and hidden-system transfer tests")
     parser.set_defaults(func=run, discovery_parser=parser)
     commands = parser.add_subparsers(dest="action", required=True)
+    frontier.configure(commands)
     commands.add_parser("list", help="List tasks, objectives, tiers and scoring matrix")
     new = commands.add_parser("new", help="Create a new evaluator-owned round")
     new.add_argument("folder", type=Path)
@@ -45,6 +46,8 @@ def run(args):
 
 
 def _run(args):
+    if args.action == "frontier":
+        return frontier.run(args)
     if args.action == "list":
         result = dict(
             protocol=PROTOCOL,

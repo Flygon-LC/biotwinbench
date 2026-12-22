@@ -61,6 +61,12 @@ jobs:
           done
           python -m biotwinbench.discovery.diagnostics replay evals/discovery_v1/diagnostics > /dev/null
 
+      - name: Replay the hidden-system transfer evaluation
+        run: |
+          biotwinbench discovery frontier replay evals/frontier_v1/pilot > /dev/null
+          python -m evals.frontier_v1.verify > "$RUNNER_TEMP/frontier-summary.json"
+          diff -u evals/frontier_v1/summary.json "$RUNNER_TEMP/frontier-summary.json"
+
       - name: Verify packaged data and CLI outside the checkout
         run: |
           python -m pip wheel --no-deps . -w "$RUNNER_TEMP/wheels"

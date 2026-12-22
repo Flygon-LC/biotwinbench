@@ -1,5 +1,7 @@
 # BioTwinBench Discovery
 
+For the harder hidden-mechanism evaluation, use [Frontier Transfer](frontier.md). The paired protocol below remains available for exact historical comparisons.
+
 The [catalog](discovery.json) defines ten families, each with 30 task slots. Each slot receives two newly generated instances, A and B. This yields 300 slots and 600 scored responses for a complete run. Sharing a task family, data source or solver creates dependence. The experiment does not contain 600 independent biological discoveries.
 
 ## What the scores mean

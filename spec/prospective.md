@@ -4,6 +4,8 @@ The [local CLI](../biotwinbench/discovery/prospective.py) records a predefined s
 
 Use only approved, anonymized aggregate releases with no individual rows, sensitive attributes, clinical decisions or identifiers. The program cannot detect identifying text in question descriptions. Review those descriptions before registration. The example uses fictional index summaries and demonstrates the file formats. No independent partner data or prospective results are included.
 
+For a proposed collaboration, see the [partner inquiry, example and custody checklist](prospective_pilot/README.md).
+
 ## 1. Register before outcomes exist
 
 Define each question's source, denominator, measurement window, units, aggregation method, threshold, tie convention and what would make the question unresolvable. Select a baseline using only information available at that time. Use a fresh directory per forecast. Enter timestamps with an explicit time zone, adjusting the example dates to the future.
