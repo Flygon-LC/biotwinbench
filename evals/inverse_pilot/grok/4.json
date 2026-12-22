@@ -1,0 +1,293 @@
+{
+  "packet_id": "56ac5f194ca3dc9db9d82f50b8d4892fa2afaa05a2e3d03814bdebf094280cc4",
+  "answers": {
+    "pol_x15": {
+      "values": {
+        "handoff": 4,
+        "retention": 0.64,
+        "a": 18,
+        "b": 7,
+        "a_only": 15.649630647974483,
+        "ab": 10.747765943848128,
+        "lead_single_a": 11.70292028174926,
+        "lag_abc": 1.8052062727720581,
+        "multi_b": 5.294948847510559,
+        "swap_a_only": 39.93489245704248,
+        "swap_ab": 6.619611757985888,
+        "swap_lead_single_a": 10.941180257621117,
+        "swap_lag_abc": 1.2404126658699282,
+        "swap_multi_b": 1.777475103388995
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Expected mark counts follow from depth-wise Poisson marking on the 128-leaf tree and hypergeometric panel occupancies. One grid setting matches all calibration rows; swap reverses the query pools."
+    },
+    "pol_x16": {
+      "values": {
+        "a": 6,
+        "b": 10,
+        "radius": 5,
+        "wa": 1.6,
+        "wb": 0.7,
+        "a_mean": 0.5546073943513627,
+        "a_var": 0.06328048050037599,
+        "a_p95": 0.9,
+        "b_mean": 0.2215600508083592,
+        "b_var": 0.0226962957382296,
+        "b_p95": 0.5,
+        "discordance": 0.0025923153896708333,
+        "conditional": 0.0301917058716571
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Hypergeometric compartment counts and weighted with-replacement rebounds recover unique a, b, radius, wa and wb from unpaired means and variances. Query p95 uses the smallest fraction with CDF at least 0.95."
+    },
+    "pol_x17": {
+      "values": {
+        "delay": 4,
+        "alpha": 0.52,
+        "capacity": 0.19,
+        "threshold": 1.6,
+        "dilution": 1.149922077706177,
+        "peak": 6.575041798632778,
+        "reporter": 7.010195413867617,
+        "weighted_service": 0.4559518166411496,
+        "first": 2,
+        "p_queue": 1.7578685315944862,
+        "m_queue": 1.2554323849605824,
+        "p_resolved": 0.40837954160287393,
+        "m_resolved": 0.07928712506379275
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Grid search finds one delay, alpha, capacity and threshold whose 10-tick traces match every calibration row within max_error. Query outputs are the noiseless run of that setting."
+    },
+    "pol_x18": {
+      "values": {
+        "lag": 0,
+        "gain": 1.1,
+        "retention": 0.66,
+        "limit": 4,
+        "cooldown": 3,
+        "first": 0.5442887932104634,
+        "second": 0.09552736613957599,
+        "events": 0.6402108257238721,
+        "pending": 1.2869765357366239,
+        "cooling": 0.03125745154093829,
+        "first_tick": 13.767661924598613
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Exact dynamic programming over pending collisions, cooldown and switch counts identifies one lag/gain/retention/limit/cooldown tuple. Query statistics are the noiseless ensemble values."
+    },
+    "telo_x19": {
+      "values": {
+        "shift": 27,
+        "rate": 22,
+        "ceiling": 130,
+        "trim": 3,
+        "mean": 118.43104619565217,
+        "variance": 241.63824809025726,
+        "short_q05": 70,
+        "low_share": 0.0625,
+        "removed": 982.34375
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Probe readings after one pulse-4 round identify a unique shift, rate, ceiling and trim. Query statistics pool all terminal ends and cells after the requested depth."
+    },
+    "telo_x20": {
+      "values": {
+        "keep_L": 3,
+        "keep_R": 4,
+        "bonus": 3,
+        "charge": 5,
+        "kernel": 1,
+        "LRL_mean": 101.4159889607436,
+        "LRL_memory": 5.858302305833254,
+        "LRL_shortest": 83.97060552616236,
+        "LRL_early": 0.11718596903782287,
+        "RLR_mean": 104.46302011888561,
+        "RLR_memory": 6.118084133516315,
+        "RLR_shortest": 88.2829708014917,
+        "RLR_early": 0.058397021359985174
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Exact enumeration of homolog choice and prefix length, conditioned on a final untagged child, identifies keep, bonus, charge and kernel. Query histories reuse the previous child as parent."
+    },
+    "telo_x21": {
+      "values": {
+        "offset": 3,
+        "gain": 1,
+        "leading": 5,
+        "lagging": 2,
+        "swap": 1,
+        "cap": 18,
+        "shutoff": 5,
+        "lead_lead": 872760,
+        "lag_lag": 689760,
+        "mixed": 1398624,
+        "chromatid": 21496,
+        "retired": 1160,
+        "remaining": 1032,
+        "fragile": 720
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "A unique integer setting matches every panel counter within 0.002 when ticks run from 0 through ticks-1. Query counters are the noiseless simulation of that shared setting."
+    },
+    "ont_x1": {
+      "values": {
+        "retention": 0.24,
+        "diffusion": 0.32,
+        "loss": 0.37,
+        "relay": 0.0,
+        "has_relay": 0,
+        "left_exposure": 1.917348410218108,
+        "right_exposure": 1.1461133907822452,
+        "middle_exposure": 0.08509352037150512,
+        "total": 1.357357954793966,
+        "centroid": 7.059110073780753,
+        "inhibitor": 1.6975556191028245
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Detector memory is inverted by grid search over the listed retention and parameter levels. Query exposures, total A, centroid and inhibitor are raw outputs of the fitted strip dynamics."
+    },
+    "ont_x2": {
+      "values": {
+        "retention": 0.09,
+        "outer": 1.23,
+        "core": 4.11,
+        "distal": 2.22,
+        "exposure": 46.32903576000208,
+        "gap": 7.914317066628762,
+        "moment": 27.32118259184943,
+        "residual": 7.839866296304641,
+        "open_count": 8,
+        "last_event": 16,
+        "contact_time": 32
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "The zipper stiffness blocks and detector retention are the unique listed levels matching calibration exposure, gap and moment. Query reports the raw closure statistics without detector memory."
+    },
+    "ont_x3": {
+      "values": {
+        "retention": 0.09,
+        "gain": 0.57,
+        "phase_code": 4,
+        "write_m": 0.08,
+        "write_p": 0.49,
+        "m_mark": 0.24638026624618367,
+        "p_mark": 0.5915438765329725,
+        "signal": 0.7220999869913536,
+        "completed": 0.6641249073805794,
+        "mass": 153.95865269196838,
+        "opposite_mass": 159.10126700589672,
+        "contrast": -5.142614313928334
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Phase code and write/gain levels are identified after undoing detector memory. Query marks, signal, completion and censored mass are raw; opposite_mass swaps the query bits."
+    },
+    "ont_x4": {
+      "values": {
+        "retention": 0.24,
+        "bias": 1.1,
+        "escape": 0.26,
+        "permutation_rank": 47,
+        "mean_a": 0.6116553287580081,
+        "mean_b": 0.6113028521327916,
+        "covariance": 0.029383796836272513,
+        "discordant": 0.0,
+        "both_high": 0.335728326895328,
+        "conditional_b": 0.7304532627214753
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "The hidden clone matching is the unique bias, escape, permutation rank and retention consistent with detector-smoothed means and covariance. Query reports the exact 32-configuration population statistics."
+    },
+    "ont_x5": {
+      "values": {
+        "retention": 0.09,
+        "base": 0.19,
+        "resume": 0.66,
+        "wait": 0.23,
+        "cycling": 15.46134758282752,
+        "delayed": 2.9666090296284757,
+        "terminal": 13.246408838763669,
+        "active_mean": 18.427956612455993,
+        "extinct": 0.48783623580093466,
+        "singleton": 0.011017733857046148,
+        "upper_tail": 0.4395159235630956
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Detector retention and branching rates are the unique levels matching calibration means and extinction. Query means follow the linear expectation recursion; tail probabilities come from the joint PGF."
+    },
+    "ont_x6": {
+      "values": {
+        "retention": 0.24,
+        "delay": 3,
+        "feedback": 0.21,
+        "stride": 3,
+        "committed": 2.2736877317452624,
+        "other": 4.651943694221332,
+        "uncommitted": 0.0743685740334057,
+        "weighted": 10.25175815112092,
+        "center_free": 0.0031804373521566644,
+        "neighbor_signal": 0.782460929174657
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Delay, feedback, stride and retention are the unique listed combination matching the smoothed commitment traces. Query reports raw committed, free and neighbor-signal summaries."
+    },
+    "ont_x7": {
+      "values": {
+        "retention": 0.41,
+        "conductance": 0.5,
+        "leak": 0.14,
+        "utilization": 0.45,
+        "available": 13.428064932709832,
+        "structural": 137.7825932721478,
+        "reserve": 5.532602174672587,
+        "spent": 27.42713043698425,
+        "supplied": 90.1703908165145,
+        "peak_use": 3.7431282898827813
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Only the lumped conductance is identifiable from the transfer traces; area, permeability and thickness are not separately recovered. Query reports the raw final stores and peak withdrawal."
+    },
+    "ont_x8": {
+      "values": {
+        "retention": 0.24,
+        "lag1": 0.31,
+        "lag2": 0.36,
+        "strength": 0.37,
+        "switch": 10,
+        "delivered": 0.9321967048342913,
+        "onset_free": 0.062118020615438536,
+        "pending": 0.005685274550269867,
+        "median_tick": 8,
+        "mass_moment": 110.70316383330118,
+        "conditional_mass": 118.75515463550146
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Lag probabilities, strength, switch tick and retention are the unique listed fit to delivered mass and mass-moment traces. Query reports raw completion, pending and median-tick statistics."
+    },
+    "life_x1": {
+      "values": {
+        "growth_rate": 0.06799559516859223,
+        "loss_rate": 0.05686773368434711,
+        "nephron": 0.951249747000728,
+        "mean_end": 6.123098673484708,
+        "lower_five": 3.84988597626281,
+        "mosaic": 0.056006980097934866,
+        "follicle": 0.5373747600094825,
+        "short": 17
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Growth and loss rates are identified from the noiseless original ages 0-6 series while short ends remain zero. The reciprocal birth state is then advanced through 20 simultaneous annual updates to age 20."
+    },
+    "life_x2": {
+      "values": {
+        "risk": 0.04590100962919097,
+        "raas": -2.7808850427191167e-05,
+        "population_risk": 0.07059760459904968,
+        "population_raas": 0.035604141854880256,
+        "bias": -0.02469659496985871
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Unselected cell masses equal observed mass divided by selection. Query-power registry weights use selection raised to t. X=1 minus X=0 contrasts follow from those weights; the registry can reverse the raas contrast because selection depends on the collider."
+    }
+  }
+}

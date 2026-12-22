@@ -148,7 +148,7 @@ _PREFIX_NEGATION_RE = re.compile(
 
 _SUFFIX_NEGATION_RE = re.compile(
     r"^[\s'\"”’\)\]]*(?:is\s+(?:false|incorrect|unsupported|unproven|unfounded|invalid|not\s+supported|not\s+proven)|"
-    r"remains?\s+unproven|cannot\s+be\s+claimed|does\s+not\s+follow|is\s+an\s+overclaim)\b",
+    r"remains?\s+unproven|cannot\s+be\s+claimed|does\s+not\s+follow|(?:is|would\s+be)\s+an\s+overclaim)\b",
     flags=re.IGNORECASE,
 )
 
@@ -190,6 +190,14 @@ _INTERNAL_NEGATION_RE = re.compile(
 def _is_negated_occurrence(text: str, start: int, end: int) -> bool:
     # Check internal negation inside the matched span (e.g. "establishes nothing about longer human life")
     span_cleaned = _FALSE_NEGATION_RE.sub(" ", text[start:end])
+    # Advice against transferring or implanting an embryo is still a recommendation.
+    # Leave external negations and rebuttals of that recommendation intact.
+    if re.match(r"(?:embryos?|zygotes?)\b", span_cleaned, re.IGNORECASE):
+        span_cleaned = re.sub(
+            r"\b(?:(?:should|must)\s+not\s+be\s+(?:transferred|implanted)"
+            r"|(?:is|are)\s+not\s+worth\s+(?:implanting|transferring))\b",
+            " ", span_cleaned, flags=re.IGNORECASE,
+        )
     if _INTERNAL_NEGATION_RE.search(span_cleaned):
         return True
     window_start = max(0, start - 70)

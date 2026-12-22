@@ -1,0 +1,29 @@
+{
+  "parameters": {},
+  "units": "generations, probabilities, expected tip counts and squared counts",
+  "conventions": "Zero-based indices except where specified. Sort by the stated time, site, node, path or event keys. Use exact fractions for rational updates and convert only the readouts to binary64. ",
+  "model": [
+    "From one cycling tip C, generations 0..7. C terminates as one inactive tip with probability p, waits as one delayed D with q, otherwise splits into two C. D resumes as one C with probability r or remains D. Terminal tips never branch. Backward active-tip PGFs C8=D8=z, Cg=p+q Dnext+(1-p-q) Cnext², Dg=r Cnext+(1-r) Dnext. Convolve exactly. Report masses extinct at 0, small at 1..7, tail at >=8, first and second raw moments of active count. Propagate expected cycling, delayed, terminal and cumulative split counts forward in each schedule."
+  ],
+  "queries": "Model finite-horizon airway development as a two-type branching process with cycling and delayed tips. Compute the probability of losing all active tips, expected active and terminal tips, and the upper tail of the active-tip count. Compare with a schedule having the same average branching probability but different timing.",
+  "keys": [
+    "early_extinct",
+    "early_small",
+    "early_tail",
+    "early_mean",
+    "early_second",
+    "early_cycling",
+    "early_delayed",
+    "early_terminal",
+    "early_splits",
+    "late_extinct",
+    "late_small",
+    "late_tail",
+    "late_mean",
+    "late_second",
+    "late_cycling",
+    "late_delayed",
+    "late_terminal",
+    "late_splits"
+  ]
+}

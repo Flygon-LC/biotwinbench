@@ -1,0 +1,49 @@
+{
+ "packet_id": "731633d33dd6df4dbc1a1bcceb9a9f9a8457ae09748629271506bbba5b2d1bb4",
+ "answers": {
+  "pol_m1": {
+   "values": {
+    "logZ_0": 24.461577561523942,
+    "event_0": 0.2820436088488565,
+    "logZ_1": 26.11561157061254,
+    "event_1": 0.30774910162619784
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Recovered each group's five transfer matrices up to similarity from the readings: border detectors (d+1 rows/cols) fix the per-detector affine maps up to one global mixing; the two-letter product law with reversal probability p then isolates each group (direction scan + linearised solve + Levenberg-Marquardt polish, max fit residual 8.8e-13, p in (0,1/2): True). Groups ordered by tr(A). Exact evaluation by two-bracket Dyck/Motzkin first-return recursion on word matrices with a depth cap. All 6 short logZ_0 checks reproduced to max abs error 4.8e-10. Limits: double precision, similarity class only (traces are invariant); a purely mathematical model property, no biological or clinical claim."
+  },
+  "telo_m1": {
+   "values": {
+    "logZ_0": 57.37832030493956,
+    "event_0": 0.8415742216632549,
+    "logZ_1": 69.50078068613558,
+    "event_1": 0.9756105533233445,
+    "logZ_2": 69.42217492757646,
+    "event_2": 0.8184835983509735
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Recovered each group's five transfer matrices up to similarity from the readings: border detectors (d+1 rows/cols) fix the per-detector affine maps up to one global mixing; the two-letter product law with reversal probability p then isolates each group (direction scan + linearised solve + Levenberg-Marquardt polish, max fit residual 9.2e-13, p in (0,1/2): True). Groups ordered by tr(A). Exact evaluation by inside-out transfer X->L X R with DD-adjacency (cyclic seam) and saturating EE counter. All 6 short logZ_0 checks reproduced to max abs error 5.0e-10. Limits: double precision, similarity class only (traces are invariant); a purely mathematical model property, no biological or clinical claim."
+  },
+  "ont_m1": {
+   "values": {
+    "logZ_0": 28.62130765452049,
+    "event_0": 0.8124087774699591,
+    "logZ_1": 26.566477619376037,
+    "event_1": 0.8728642432003079
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Recovered each group's five transfer matrices up to similarity from the readings: border detectors (d+1 rows/cols) fix the per-detector affine maps up to one global mixing; the two-letter product law with reversal probability p then isolates each group (direction scan + linearised solve + Levenberg-Marquardt polish, max fit residual 4.9e-13, p in (0,1/2): True). Groups ordered by tr(A). Exact evaluation by height-bounded recursion over leaf counts for the preorder word matrix. All 6 short logZ_0 checks reproduced to max abs error 4.9e-10. Limits: double precision, similarity class only (traces are invariant); a purely mathematical model property, no biological or clinical claim."
+  },
+  "link_m1": {
+   "values": {
+    "logZ_0": 164.86705516897086,
+    "event_0": 0.8809631152075542,
+    "logZ_1": 160.3335017828186,
+    "event_1": 0.883171691550079,
+    "logZ_2": 168.98590248518707,
+    "event_2": 0.8711739662579951
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Recovered each group's five transfer matrices up to similarity from the readings: border detectors (d+1 rows/cols) fix the per-detector affine maps up to one global mixing; the two-letter product law with reversal probability p then isolates each group (direction scan + linearised solve + Levenberg-Marquardt polish, max fit residual 1.1e-12, p in (0,1/2): True). Groups ordered by tr(A). Exact evaluation by exponential formula with cycle weights tr(K^l) from a 3d block transfer matrix (cyclic distinct neighbours), cycle lengths 2..cap. All 6 short logZ_0 checks reproduced to max abs error 4.6e-10. Limits: double precision, similarity class only (traces are invariant); a purely mathematical model property, no biological or clinical claim."
+  }
+ }
+}

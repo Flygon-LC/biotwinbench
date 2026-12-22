@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.11", "3.12", "3.13"]
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
 
     steps:
       - uses: actions/checkout@v4
@@ -33,8 +33,46 @@ jobs:
       - name: Run automated shortcut, leakage, and key-completeness audit
         run: biotwinbench audit
 
-      - name: Smoke-test all 8 simulation/lab engines and multiformat/sealed exporters
+      - name: Require 50 successful challenge recoveries and zero passing shortcut probes per family
         run: |
+          biotwinbench audit --challenge > "$RUNNER_TEMP/calibration.json"
+          diff -u evals/challenge_calibration.json "$RUNNER_TEMP/calibration.json"
+
+      - name: Verify biophysics labels and shortcut rejection on 50 draws
+        run: |
+          biotwinbench audit --biophysics > "$RUNNER_TEMP/biophysics_calibration.json"
+          diff -u evals/biophysics_calibration.json "$RUNNER_TEMP/biophysics_calibration.json"
+
+      - name: Verify inquiry calibration and replay every retired experiment
+        run: |
+          biotwinbench audit --inquiry > "$RUNNER_TEMP/inquiry.json"
+          diff -u evals/inquiry_calibration.json "$RUNNER_TEMP/inquiry.json"
+          for pilot in evals/inquiry*_pilot; do
+            python -m biotwinbench.challenge.inquiry_replay "$pilot" > "$RUNNER_TEMP/replay.json"
+            diff -u "$pilot/results.json" "$RUNNER_TEMP/replay.json"
+          done
+
+      - name: Verify packaged data and CLI outside the checkout
+        run: |
+          python -m pip wheel --no-deps . -w "$RUNNER_TEMP/wheels"
+          cd "$RUNNER_TEMP"
+          python -m venv wheel-env
+          wheel-env/bin/python -m pip install --no-deps wheels/biotwinbench-*.whl
+          export PATH="$RUNNER_TEMP/wheel-env/bin:$PATH"
+          python -I -c 'from biotwinbench.challenge.biophysics import DATA_PATH; assert "OATML-Markslab" in DATA_PATH.with_name("ATTRIBUTION.txt").read_text()'
+          biotwinbench life-course --cohort 2 > cohort.json
+          biotwinbench audit --life-course > population-comparison.json
+          biotwinbench inquiry --seed ci-wheel --reference > reference.json
+          biotwinbench export-blind --seed ci-wheel --suites biophysics -o packet
+          python -I -c 'import json; p=json.load(open("packet/blind_tasks.json")); assert len(p["tasks"]) == 12; print(json.dumps({"packet_id":p["packet_id"],"answers":{}}))' > answer.json
+          biotwinbench grade-challenge answer.json --seed ci-wheel --suites biophysics > result.json
+          python -I -c 'import json; r=json.load(open("result.json")); assert r["missing"]==12 and r["attempted"]==0'
+
+      - name: Smoke-test simulation engines and life-course bridge
+        run: |
+          biotwinbench simulate --engine lifecourse > /dev/null
+          biotwinbench simulate --engine development --list-protocols > /dev/null
+          biotwinbench simulate --engine development --protocol inheritance_to_birth > /dev/null
           biotwinbench simulate --engine telomere --list-protocols > /dev/null
           biotwinbench simulate --engine polymerase --list-protocols > /dev/null
           biotwinbench simulate --engine ddr --list-protocols > /dev/null
@@ -58,5 +96,6 @@ jobs:
         run: |
           python3 benchmarks/polfidelitybench/verify.py
           python3 benchmarks/mitobench/verify.py
+          python3 benchmarks/ontogenybench/verify.py
           python3 benchmarks/senescencebench/compute_gold.py > /dev/null
           python3 benchmarks/coupling_pilot/compute_gold.py > /dev/null

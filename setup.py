@@ -10,6 +10,8 @@ for top in ("benchmarks", "spec"):
         continue
     by_dir: dict[str, list[str]] = {}
     for p in sorted(base.rglob("*")):
+        if top == "spec" and "proposals" in p.parts:
+            continue
         if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc":
             rel_dir = str(Path("share/biotwinbench") / p.parent.relative_to(root))
             by_dir.setdefault(rel_dir, []).append(str(p.relative_to(root)))

@@ -40,6 +40,8 @@ import random
 from dataclasses import asdict, dataclass
 from typing import Any
 
+from .lifecourse import Endowment, adult_reserves
+
 
 def _clamp(x: float, lo: float, hi: float) -> float:
     return lo if x < lo else (hi if x > hi else x)
@@ -687,7 +689,6 @@ def _rhs(age: float, y: list[float], p: HumanBodyProtocol) -> list[float]:
     raas = org["renal"]["raas_tone"]
     aec2 = org["pulmonary"]["aec2_telo_reserve"]
     pfib = y[_IDX["pulm_fibrosis"]]
-    lean_kg = org["musculoskeletal"]["lean_mass_kg"]
     cox_intact = org["musculoskeletal"]["myofiber_cox_intact"]
     grip_kg = org["musculoskeletal"]["grip_strength_kg"]
     crypt = org["gi_microbiome"]["crypt_integrity"]
@@ -885,7 +886,9 @@ def _round_nested(obj: Any, digits: int = 6) -> Any:
     return obj
 
 
-def run_human_body_experiment(protocol: HumanBodyProtocol | str, seed: int = 42) -> dict[str, Any]:
+def run_human_body_experiment(
+    protocol: HumanBodyProtocol | str, seed: int = 42, *, age20: Endowment | None = None
+) -> dict[str, Any]:
     """Run closed-loop 10-organ whole-human simulation (`Age 20 -> 115+`).
 
     Integrates the 22-state coupled physiology ODE via classical RK4, tracks competing
@@ -909,6 +912,15 @@ def run_human_body_experiment(protocol: HumanBodyProtocol | str, seed: int = 42)
     sim_end_age = max(int(p.end_age), 135)
 
     y = _initial_state(p)
+    if age20 is not None:
+        if p.start_age != 20:
+            raise ValueError("Developmental handoff requires start_age=20")
+        # Preserve the protocol's baseline vulnerability relative to wild type.
+        baseline = _initial_state(HumanBodyProtocol())
+        for key, value in adult_reserves(age20).items():
+            value += y[_IDX[key]] - baseline[_IDX[key]]
+            y[_IDX[key]] = value
+        y = _clamp_state(y)
     cum_hazard = 0.0
     survival = 1.0
     cif = {c: 0.0 for c in CAUSE_NAMES}
@@ -941,6 +953,8 @@ def run_human_body_experiment(protocol: HumanBodyProtocol | str, seed: int = 42)
         }
 
     snap0 = _pack_snapshot(p.start_age, survival, ev0)
+    if age20 is not None:
+        snap0["applied_reserves"] = {key: y[_IDX[key]] for key in adult_reserves(age20)}
     trajectory.append(snap0)
     if p.start_age == 80:
         age_80_snapshot = snap0

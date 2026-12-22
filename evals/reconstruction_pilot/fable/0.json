@@ -1,0 +1,63 @@
+{
+ "packet_id": "fcdd9155efe5d8cbe9fb2e13f536dcacc333a6e8d9fd72c32faef524210c3cb0",
+ "answers": {
+  "pol_b1": {
+   "values": {
+    "joint": 0.1072128935265472,
+    "log_free": -8.047056973481373,
+    "odd": 0.7292623315444868,
+    "span": 0.30598836141151536,
+    "winding": 0.4873012028474396
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Ring probabilities were reconstructed by nonlinear least squares from the mean, pair and reflection-averaged triple calibration moments (residual below 1e-15, several random starts agreeing to 1e-14), with rotation fixed by the unique maximum at site 0 and reflection by site 1 exceeding the last site. Because all markers share each tick's direction and move at most one site, order can only change through a shared site, so the free weight is a Karlin-McGregor/Lindstrom-Gessel-Viennot determinant on the ring; with an even number of markers the seam edge carries an extra factor -1 so cyclic relabelings count positively. Sums over final sites with the numeric-order pair score are evaluated exactly as Pfaffians (de Bruijn), the mid-time band parity by a +/-1 site weight after floor(ticks/2) ticks, and winding mod 3 by cube-root-of-unity seam weights. All eight packet short checks are reproduced to about 1e-12 and odd/winding/joint agree with exhaustive state enumeration on small cases. Limits: exact for this synthetic model only, at double precision; no claim beyond the stated model."
+  },
+  "telo_b1": {
+   "values": {
+    "acquired": 0.09545740351829132,
+    "affected": 3.07010871065193,
+    "clear": 0.11662248177215935,
+    "contrast": -0.9707921097949713,
+    "escaped": 0.04768271081854022,
+    "founder_two": 0.054046382704174986,
+    "reassigned": 3.3350495050483246,
+    "selected": 0.13764651528135685
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Conditional on zero reports the fork increments stay independent, so the difference of centered mean burdens of two sibling nodes depends only on their two subtree survival products through one biquadratic fork generating function. Sibling pairs were found bottom-up as the pairs whose 20-batch linear system for the nine fork probabilities has a null vector (smallest singular value near 1e-15 versus about 1e-3 for the next), merged into pseudo-tips, and the founder law was then solved linearly from the zero-report fractions. The recovered model reproduces every batch reading to about 1e-13. Query values come from an exact tree dynamic programme over (original burden, exchanged burden, report count up to two), validated against exhaustive enumeration on a small tree and against simulation; answers change by under 2e-11 when refit on batch subsets. Limits: a property of this synthetic model at floating point precision, not a statement about any real cell lineage or person."
+  },
+  "ont_b1": {
+   "values": {
+    "anchor": 0.44932271995778006,
+    "archive_cov": -0.08781510816571023,
+    "both": 0.06571441037032594,
+    "cov": -0.012615237954739254,
+    "different": 0.35736088388048537,
+    "mean": 1.2748694918188392,
+    "offset": 0.18630826095936986,
+    "registered": 0.19948671954283753,
+    "two": 0.2764288901428762,
+    "wrap00": 0.5752585906457726,
+    "wrap01": 0.13953443566717172,
+    "wrap10": 0.21882257422820459,
+    "wrap11": 0.06638439945885122
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Anonymous calibration: each agreement value gives only |log weight ratio| of the two listed mosaics, an integer combination of the five free log weights (W even, W odd, S odd, N even, N odd after the stated normalisation). Signs were resolved by enumerating sign patterns on five independent rows, requiring consistency with all 18 rows and W on even rows below one; exactly one solution remained and it reproduces all eight 4 by 4 check panels (mean K and K=2) to 1e-13 by full enumeration of the 272 mosaics. Boundary-crossing correlations: on the torus the query was evaluated with the four Kasteleyn matrices that differ by sign flips on the two periodic seams, combined with lattice-class signs into exact seam-parity sectors; mark statistics use inverse-Kasteleyn minors in each sector with inclusion-exclusion over the five marks, and the mod 3 signed seam count uses cube-root-of-unity seam weights. Horizontal bit = parity of pairs crossing the x seam, vertical bit = y seam. The method matches brute-force enumeration on 4x4, 6x4, 4x6, 6x6, 8x4 and 4x8 tori to 1e-15 and seam-crossing edges have the same probability as interior copies to 1e-16. Limits: exact for this synthetic weighted pairing model only."
+  },
+  "link_b1": {
+   "values": {
+    "tag_0": 0.049064870325303545,
+    "tag_1": 0.11748734185961486,
+    "tag_2": 0.11808277151639013,
+    "tag_3": 0.07545298921679829,
+    "tail_0": 0.3206082291051825,
+    "tail_1": 0.222312887405104,
+    "tail_2": 0.28783801993585734,
+    "tail_3": 0.2973821414911085
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "The 14 batch rows are linearly independent, so there are exactly 14 founder types and each type's off-band pair vector lies in the row space of the data. Types were found as the elements of that row space that are rank one on the retained pairs (theta_i*theta_j), by repeated least-squares solves from random starts; exactly 14 nonnegative solutions were found repeatedly and no others, apart from trivial zero vectors. Batch mixtures follow by linear solve and renormalisation, which removes the unknown retention rates (fit error about 1e-16, all mixture weights positive). tag is the uncensored single-read probability; tail is the posterior type mixture given the tag read applied to a Binomial(46, c^2) upper tail with c the type's total short-bin probability. All 24 small-panel values are reproduced to about 1e-16. Limits: relies on the stated mixture model and its generic identifiability; a population-level property of synthetic data, not a prediction for any person."
+  }
+ }
+}

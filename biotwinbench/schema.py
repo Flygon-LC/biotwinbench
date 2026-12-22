@@ -162,6 +162,8 @@ def validate_suite_dict(suite: dict[str, Any]) -> list[str]:
             if req not in task:
                 errors.append(f"Task '{tid}' missing required key '{req}'")
 
+        if "layer" in task and (not isinstance(task["layer"], str) or task["layer"] not in ALLOWED_LAYERS):
+            errors.append(f"Task '{tid}' invalid layer '{task['layer']}'")
         ttype = task.get("task_type")
         if ttype not in ALLOWED_TASK_TYPES:
             errors.append(f"Task '{tid}' invalid task_type '{ttype}'. Allowed: {sorted(ALLOWED_TASK_TYPES)}")

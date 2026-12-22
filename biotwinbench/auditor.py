@@ -113,6 +113,14 @@ def audit_suite(suite_id: str, root: Path | None = None, seed: int = 2026) -> di
     rng = random.Random(seed)
     findings: list[dict[str, Any]] = []
 
+    if suite_id == "ontogenybench":
+        from .development_audit import probe
+        from .loader import load_json
+
+        examples = load_json(suite_dir / "examples" / "gold.json")["answers"]
+        for tid, issue in probe(suite, suite_dir, examples):
+            findings.append({"severity": "high", "task_id": tid, "issue": issue})
+
     naive_rep = grade_submission(suite, build_naive_baseline_submission(suite))
     if naive_rep.passed_tasks > 0:
         findings.append({
@@ -394,3 +402,45 @@ def audit_all_suites(root: Path | None = None) -> dict[str, Any]:
         "total_medium_findings": sum(r["medium_severity_findings"] for r in reports),
         "reports": reports,
     }
+
+
+def audit_challenge(families=None):
+    """Release gate on a fixed predeclared stream. Never discard a losing draw."""
+    from .challenge.rounds import FAMILIES, check, draw, task_for
+
+    # The coverage contract is independent of what any particular draw returns.
+    # Losing a complete family on all fifty seeds must also fail calibration.
+    inventory = {
+        "polfidelitybench": {f"pol_x{i}" for i in range(15, 19)},
+        "telobench": {f"telo_x{i}" for i in range(19, 22)},
+        "ontogenybench": {f"ont_x{i}" for i in range(1, 9)},
+        "wholebody_organs": {"life_x1", "life_x2"},
+        "observed": {f"ont_real{i}" for i in range(1, 5)},
+        "discovery": {f"{topic}_d{i}" for topic in ("pol", "telo", "ont") for i in (1, 2)},
+        "reconstruction": {"pol_b1", "telo_b1", "ont_b1", "link_b1"},
+        "multiplex": {"pol_m1", "telo_m1", "ont_m1", "link_m1"},
+        "pulses": {"pol_p1", "telo_p1", "ont_p1", "link_p1"},
+    }
+    selected = list(FAMILIES if families is None else families)
+    expected = {(name, tid) for name in selected for tid in inventory[name]}
+    counts = {}
+    failures = []
+    for i in range(50):
+        seen = set()
+        for family, case in draw(f"calibration/{i}", selected):
+            if (family, case.id) in seen:
+                raise ValueError(f"{case.id}: repeated challenge case")
+            seen.add((family, case.id))
+            results = check(case, task_for(family, case))
+            if len(results) != (2 if family == "observed" else 10):
+                raise ValueError(f"{case.id}: missing regression controls")
+            row = counts.setdefault(case.id, dict.fromkeys(results, 0))
+            for name, passed in results.items():
+                row[name] += int(passed)
+                if passed != (name == "oracle"):
+                    failures.append({"case": case.id, "draw": i, "probe": name})
+        if seen != expected:
+            failures.append({"issue": "unexpected inventory", "draw": i, "difference": sorted(expected ^ seen)})
+    if not counts or any(row["oracle"] != 50 for row in counts.values()):
+        failures.append({"issue": "incomplete oracle coverage"})
+    return {"trials": 50, "passes": counts, "failures": failures}

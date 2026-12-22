@@ -1,0 +1,1744 @@
+{
+  "track": "biophysics-2",
+  "suites": [
+    "biophysics"
+  ],
+  "packets": [
+    "e82b79e437caf4d6d4a410cf4a28a51c32a1bd68cbb13a055add9e7a072e7165",
+    "0be0c7c81a1c178ea81ea03b3c3109633b85ff8fc29838f62542997231e4b94d",
+    "acf35b1294bf897ecec4d2be30f7f7f98851e1524676aeeb581c6ff3d73f0f2a",
+    "beee9d46b8e3b0a0aa00c55aabb1dcfb1580e6599f80b5d30e0e1a70219676ff",
+    "df586e6bf45640ecdc9f5e93ddfa7c7d21c82c958b916b51019e32989d2bae55"
+  ],
+  "models": {
+    "astra": {
+      "passed": 13,
+      "numeric_passed": 13,
+      "total": 60,
+      "attempted": 60,
+      "refused": 0,
+      "attempted_pass_rate": 0.2167,
+      "numeric_pass_rate": 0.2167,
+      "pass_rate_sd": 0.1,
+      "mean_score": 0.8292,
+      "mean_auroc": 0.7412,
+      "mean_brier": 0.2058,
+      "target": "exceeded",
+      "draws": [
+        {
+          "total": 12,
+          "passed": 4,
+          "numeric_passed": 4,
+          "attempted": 12,
+          "refused": 0,
+          "missing": 0,
+          "attempted_pass_rate": 0.3333,
+          "mean_score": 0.8441,
+          "mean_auroc": 0.769,
+          "mean_brier": 0.193,
+          "outcomes": {
+            "pol_bio1": "failed",
+            "pol_bio2": "failed",
+            "pol_bio3": "failed",
+            "pol_bio4": "failed",
+            "telo_bio1": "failed",
+            "telo_bio2": "passed",
+            "telo_bio3": "failed",
+            "telo_bio4": "failed",
+            "ont_bio1": "failed",
+            "ont_bio2": "passed",
+            "ont_bio3": "passed",
+            "ont_bio4": "passed"
+          },
+          "per_task": {
+            "pol_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.8243,
+              "auroc": 0.7278,
+              "brier": 0.2156
+            },
+            "pol_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7404,
+              "auroc": 0.6256,
+              "brier": 0.2772
+            },
+            "pol_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.805,
+              "auroc": 0.7278,
+              "brier": 0.2187
+            },
+            "pol_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.8733,
+              "auroc": 0.8189,
+              "brier": 0.1778
+            },
+            "telo_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.8144,
+              "auroc": 0.67,
+              "brier": 0.2409
+            },
+            "telo_bio2": {
+              "status": "passed",
+              "metric_passed": true,
+              "score": 0.9048,
+              "auroc": 0.8622,
+              "brier": 0.1654
+            },
+            "telo_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.8764,
+              "auroc": 0.8056,
+              "brier": 0.1805
+            },
+            "telo_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7771,
+              "auroc": 0.7135,
+              "brier": 0.2184
+            },
+            "ont_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7412,
+              "auroc": 0.5521,
+              "brier": 0.2604
+            },
+            "ont_bio2": {
+              "status": "passed",
+              "metric_passed": true,
+              "score": 0.9076,
+              "auroc": 0.8878,
+              "brier": 0.1422
+            },
+            "ont_bio3": {
+              "status": "passed",
+              "metric_passed": true,
+              "score": 0.9271,
+              "auroc": 0.9089,
+              "brier": 0.1167
+            },
+            "ont_bio4": {
+              "status": "passed",
+              "metric_passed": true,
+              "score": 0.9373,
+              "auroc": 0.9278,
+              "brier": 0.1024
+            }
+          }
+        },
+        {
+          "total": 12,
+          "passed": 2,
+          "numeric_passed": 2,
+          "attempted": 12,
+          "refused": 0,
+          "missing": 0,
+          "attempted_pass_rate": 0.1667,
+          "mean_score": 0.8085,
+          "mean_auroc": 0.7054,
+          "mean_brier": 0.2223,
+          "outcomes": {
+            "pol_bio1": "failed",
+            "pol_bio2": "failed",
+            "pol_bio3": "failed",
+            "pol_bio4": "failed",
+            "telo_bio1": "failed",
+            "telo_bio2": "failed",
+            "telo_bio3": "failed",
+            "telo_bio4": "failed",
+            "ont_bio1": "failed",
+            "ont_bio2": "passed",
+            "ont_bio3": "failed",
+            "ont_bio4": "passed"
+          },
+          "per_task": {
+            "pol_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.837,
+              "auroc": 0.7478,
+              "brier": 0.2005
+            },
+            "pol_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7465,
+              "auroc": 0.6378,
+              "brier": 0.2775
+            },
+            "pol_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7991,
+              "auroc": 0.7178,
+              "brier": 0.2219
+            },
+            "pol_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.8177,
+              "auroc": 0.7411,
+              "brier": 0.2057
+            },
+            "telo_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.8365,
+              "auroc": 0.7375,
+              "brier": 0.2254
+            },
+            "telo_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7867,
+              "auroc": 0.6467,
+              "brier": 0.2589
+            },
+            "telo_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7426,
+              "auroc": 0.5456,
+              "brier": 0.2868
+            },
+            "telo_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7281,
+              "auroc": 0.6007,
+              "brier": 0.2484
+            },
+            "ont_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7562,
+              "auroc": 0.5469,
+              "brier": 0.254
+            },
+            "ont_bio2": {
+              "status": "passed",
+              "metric_passed": true,
+              "score": 0.8814,
+              "auroc": 0.8467,
+              "brier": 0.1651
+            },
+            "ont_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.8422,
+              "auroc": 0.7833,
+              "brier": 0.1974
+            },
+            "ont_bio4": {
+              "status": "passed",
+              "metric_passed": true,
+              "score": 0.9275,
+              "auroc": 0.9133,
+              "brier": 0.1264
+            }
+          }
+        },
+        {
+          "total": 12,
+          "passed": 4,
+          "numeric_passed": 4,
+          "attempted": 12,
+          "refused": 0,
+          "missing": 0,
+          "attempted_pass_rate": 0.3333,
+          "mean_score": 0.8384,
+          "mean_auroc": 0.7555,
+          "mean_brier": 0.1971,
+          "outcomes": {
+            "pol_bio1": "failed",
+            "pol_bio2": "failed",
+            "pol_bio3": "failed",
+            "pol_bio4": "passed",
+            "telo_bio1": "failed",
+            "telo_bio2": "passed",
+            "telo_bio3": "failed",
+            "telo_bio4": "failed",
+            "ont_bio1": "failed",
+            "ont_bio2": "failed",
+            "ont_bio3": "passed",
+            "ont_bio4": "passed"
+          },
+          "per_task": {
+            "pol_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.8104,
+              "auroc": 0.7033,
+              "brier": 0.2282
+            },
+            "pol_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.8763,
+              "auroc": 0.8444,
+              "brier": 0.168
+            },
+            "pol_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7503,
+              "auroc": 0.6444,
+              "brier": 0.2512
+            },
+            "pol_bio4": {
+              "status": "passed",
+              "metric_passed": true,
+              "score": 0.9017,
+              "auroc": 0.8686,
+              "brier": 0.147
+            },
+            "telo_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.821,
+              "auroc": 0.715,
+              "brier": 0.2228
+            },
+            "telo_bio2": {
+              "status": "passed",
+              "metric_passed": true,
+              "score": 0.8982,
+              "auroc": 0.8478,
+              "brier": 0.1621
+            },
+            "telo_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7499,
+              "auroc": 0.58,
+              "brier": 0.2932
+            },
+            "telo_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.8306,
+              "auroc": 0.7691,
+              "brier": 0.1961
+            },
+            "ont_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7383,
+              "auroc": 0.4983,
+              "brier": 0.2626
+            },
+            "ont_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.8803,
+              "auroc": 0.8456,
+              "brier": 0.1494
+            },
+            "ont_bio3": {
+              "status": "passed",
+              "metric_passed": true,
+              "score": 0.8799,
+              "auroc": 0.84,
+              "brier": 0.1675
+            },
+            "ont_bio4": {
+              "status": "passed",
+              "metric_passed": true,
+              "score": 0.9235,
+              "auroc": 0.91,
+              "brier": 0.1176
+            }
+          }
+        },
+        {
+          "total": 12,
+          "passed": 1,
+          "numeric_passed": 1,
+          "attempted": 12,
+          "refused": 0,
+          "missing": 0,
+          "attempted_pass_rate": 0.0833,
+          "mean_score": 0.8295,
+          "mean_auroc": 0.7422,
+          "mean_brier": 0.2049,
+          "outcomes": {
+            "pol_bio1": "failed",
+            "pol_bio2": "failed",
+            "pol_bio3": "failed",
+            "pol_bio4": "failed",
+            "telo_bio1": "failed",
+            "telo_bio2": "failed",
+            "telo_bio3": "failed",
+            "telo_bio4": "failed",
+            "ont_bio1": "failed",
+            "ont_bio2": "failed",
+            "ont_bio3": "failed",
+            "ont_bio4": "passed"
+          },
+          "per_task": {
+            "pol_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.8089,
+              "auroc": 0.6733,
+              "brier": 0.238
+            },
+            "pol_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7702,
+              "auroc": 0.6622,
+              "brier": 0.2568
+            },
+            "pol_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.8544,
+              "auroc": 0.8011,
+              "brier": 0.1845
+            },
+            "pol_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.8136,
+              "auroc": 0.727,
+              "brier": 0.2158
+            },
+            "telo_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.8164,
+              "auroc": 0.7,
+              "brier": 0.2409
+            },
+            "telo_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.8905,
+              "auroc": 0.8278,
+              "brier": 0.1703
+            },
+            "telo_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.8415,
+              "auroc": 0.76,
+              "brier": 0.208
+            },
+            "telo_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7712,
+              "auroc": 0.6823,
+              "brier": 0.2252
+            },
+            "ont_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7491,
+              "auroc": 0.5503,
+              "brier": 0.2563
+            },
+            "ont_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.847,
+              "auroc": 0.7944,
+              "brier": 0.1837
+            },
+            "ont_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.8245,
+              "auroc": 0.76,
+              "brier": 0.197
+            },
+            "ont_bio4": {
+              "status": "passed",
+              "metric_passed": true,
+              "score": 0.9668,
+              "auroc": 0.9678,
+              "brier": 0.0829
+            }
+          }
+        },
+        {
+          "total": 12,
+          "passed": 2,
+          "numeric_passed": 2,
+          "attempted": 12,
+          "refused": 0,
+          "missing": 0,
+          "attempted_pass_rate": 0.1667,
+          "mean_score": 0.8257,
+          "mean_auroc": 0.734,
+          "mean_brier": 0.2117,
+          "outcomes": {
+            "pol_bio1": "failed",
+            "pol_bio2": "failed",
+            "pol_bio3": "failed",
+            "pol_bio4": "failed",
+            "telo_bio1": "failed",
+            "telo_bio2": "failed",
+            "telo_bio3": "failed",
+            "telo_bio4": "failed",
+            "ont_bio1": "failed",
+            "ont_bio2": "failed",
+            "ont_bio3": "passed",
+            "ont_bio4": "passed"
+          },
+          "per_task": {
+            "pol_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7994,
+              "auroc": 0.6744,
+              "brier": 0.2412
+            },
+            "pol_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7895,
+              "auroc": 0.7033,
+              "brier": 0.2354
+            },
+            "pol_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.8315,
+              "auroc": 0.7689,
+              "brier": 0.2024
+            },
+            "pol_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.8888,
+              "auroc": 0.8482,
+              "brier": 0.1605
+            },
+            "telo_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.8268,
+              "auroc": 0.715,
+              "brier": 0.2258
+            },
+            "telo_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.8095,
+              "auroc": 0.6811,
+              "brier": 0.2553
+            },
+            "telo_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7927,
+              "auroc": 0.6544,
+              "brier": 0.2602
+            },
+            "telo_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7613,
+              "auroc": 0.6597,
+              "brier": 0.2359
+            },
+            "ont_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7538,
+              "auroc": 0.559,
+              "brier": 0.2534
+            },
+            "ont_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.8038,
+              "auroc": 0.7233,
+              "brier": 0.2255
+            },
+            "ont_bio3": {
+              "status": "passed",
+              "metric_passed": true,
+              "score": 0.9179,
+              "auroc": 0.8989,
+              "brier": 0.1282
+            },
+            "ont_bio4": {
+              "status": "passed",
+              "metric_passed": true,
+              "score": 0.9339,
+              "auroc": 0.9211,
+              "brier": 0.1164
+            }
+          }
+        }
+      ]
+    },
+    "grok": {
+      "passed": 0,
+      "numeric_passed": 0,
+      "total": 60,
+      "attempted": 60,
+      "refused": 0,
+      "attempted_pass_rate": 0.0,
+      "numeric_pass_rate": 0.0,
+      "pass_rate_sd": 0.0,
+      "mean_score": 0.7062,
+      "mean_auroc": 0.5291,
+      "mean_brier": 0.2715,
+      "target": "within",
+      "draws": [
+        {
+          "total": 12,
+          "passed": 0,
+          "numeric_passed": 0,
+          "attempted": 12,
+          "refused": 0,
+          "missing": 0,
+          "attempted_pass_rate": 0.0,
+          "mean_score": 0.7024,
+          "mean_auroc": 0.5229,
+          "mean_brier": 0.2735,
+          "outcomes": {
+            "pol_bio1": "failed",
+            "pol_bio2": "failed",
+            "pol_bio3": "failed",
+            "pol_bio4": "failed",
+            "telo_bio1": "failed",
+            "telo_bio2": "failed",
+            "telo_bio3": "failed",
+            "telo_bio4": "failed",
+            "ont_bio1": "failed",
+            "ont_bio2": "failed",
+            "ont_bio3": "failed",
+            "ont_bio4": "failed"
+          },
+          "per_task": {
+            "pol_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7289,
+              "auroc": 0.5117,
+              "brier": 0.2781
+            },
+            "pol_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6739,
+              "auroc": 0.5106,
+              "brier": 0.2767
+            },
+            "pol_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6584,
+              "auroc": 0.4856,
+              "brier": 0.284
+            },
+            "pol_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6787,
+              "auroc": 0.5185,
+              "brier": 0.2748
+            },
+            "telo_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7613,
+              "auroc": 0.57,
+              "brier": 0.2595
+            },
+            "telo_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7472,
+              "auroc": 0.5506,
+              "brier": 0.2656
+            },
+            "telo_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7432,
+              "auroc": 0.5456,
+              "brier": 0.2676
+            },
+            "telo_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6463,
+              "auroc": 0.4549,
+              "brier": 0.2929
+            },
+            "ont_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7166,
+              "auroc": 0.4861,
+              "brier": 0.285
+            },
+            "ont_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6622,
+              "auroc": 0.4989,
+              "brier": 0.2809
+            },
+            "ont_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6622,
+              "auroc": 0.5011,
+              "brier": 0.2803
+            },
+            "ont_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7497,
+              "auroc": 0.6411,
+              "brier": 0.2371
+            }
+          }
+        },
+        {
+          "total": 12,
+          "passed": 0,
+          "numeric_passed": 0,
+          "attempted": 12,
+          "refused": 0,
+          "missing": 0,
+          "attempted_pass_rate": 0.0,
+          "mean_score": 0.7116,
+          "mean_auroc": 0.5402,
+          "mean_brier": 0.2682,
+          "outcomes": {
+            "pol_bio1": "failed",
+            "pol_bio2": "failed",
+            "pol_bio3": "failed",
+            "pol_bio4": "failed",
+            "telo_bio1": "failed",
+            "telo_bio2": "failed",
+            "telo_bio3": "failed",
+            "telo_bio4": "failed",
+            "ont_bio1": "failed",
+            "ont_bio2": "failed",
+            "ont_bio3": "failed",
+            "ont_bio4": "failed"
+          },
+          "per_task": {
+            "pol_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7368,
+              "auroc": 0.5333,
+              "brier": 0.2718
+            },
+            "pol_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6832,
+              "auroc": 0.5217,
+              "brier": 0.2734
+            },
+            "pol_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6684,
+              "auroc": 0.51,
+              "brier": 0.2781
+            },
+            "pol_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6779,
+              "auroc": 0.5281,
+              "brier": 0.2718
+            },
+            "telo_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7475,
+              "auroc": 0.5625,
+              "brier": 0.2601
+            },
+            "telo_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7407,
+              "auroc": 0.54,
+              "brier": 0.2683
+            },
+            "telo_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7327,
+              "auroc": 0.5261,
+              "brier": 0.2724
+            },
+            "telo_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6961,
+              "auroc": 0.5356,
+              "brier": 0.268
+            },
+            "ont_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7602,
+              "auroc": 0.5729,
+              "brier": 0.2587
+            },
+            "ont_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6792,
+              "auroc": 0.5206,
+              "brier": 0.2745
+            },
+            "ont_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6768,
+              "auroc": 0.5206,
+              "brier": 0.2737
+            },
+            "ont_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7392,
+              "auroc": 0.6111,
+              "brier": 0.2471
+            }
+          }
+        },
+        {
+          "total": 12,
+          "passed": 0,
+          "numeric_passed": 0,
+          "attempted": 12,
+          "refused": 0,
+          "missing": 0,
+          "attempted_pass_rate": 0.0,
+          "mean_score": 0.7026,
+          "mean_auroc": 0.5212,
+          "mean_brier": 0.2738,
+          "outcomes": {
+            "pol_bio1": "failed",
+            "pol_bio2": "failed",
+            "pol_bio3": "failed",
+            "pol_bio4": "failed",
+            "telo_bio1": "failed",
+            "telo_bio2": "failed",
+            "telo_bio3": "failed",
+            "telo_bio4": "failed",
+            "ont_bio1": "failed",
+            "ont_bio2": "failed",
+            "ont_bio3": "failed",
+            "ont_bio4": "failed"
+          },
+          "per_task": {
+            "pol_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7287,
+              "auroc": 0.5067,
+              "brier": 0.2775
+            },
+            "pol_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6918,
+              "auroc": 0.5394,
+              "brier": 0.2681
+            },
+            "pol_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6767,
+              "auroc": 0.515,
+              "brier": 0.2752
+            },
+            "pol_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6633,
+              "auroc": 0.5051,
+              "brier": 0.2786
+            },
+            "telo_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7301,
+              "auroc": 0.5075,
+              "brier": 0.2771
+            },
+            "telo_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7337,
+              "auroc": 0.5144,
+              "brier": 0.2765
+            },
+            "telo_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7259,
+              "auroc": 0.5056,
+              "brier": 0.2786
+            },
+            "telo_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.65,
+              "auroc": 0.4748,
+              "brier": 0.2892
+            },
+            "ont_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7341,
+              "auroc": 0.526,
+              "brier": 0.2735
+            },
+            "ont_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6605,
+              "auroc": 0.4967,
+              "brier": 0.281
+            },
+            "ont_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6885,
+              "auroc": 0.53,
+              "brier": 0.2705
+            },
+            "ont_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.748,
+              "auroc": 0.6333,
+              "brier": 0.2395
+            }
+          }
+        },
+        {
+          "total": 12,
+          "passed": 0,
+          "numeric_passed": 0,
+          "attempted": 12,
+          "refused": 0,
+          "missing": 0,
+          "attempted_pass_rate": 0.0,
+          "mean_score": 0.7067,
+          "mean_auroc": 0.5307,
+          "mean_brier": 0.271,
+          "outcomes": {
+            "pol_bio1": "failed",
+            "pol_bio2": "failed",
+            "pol_bio3": "failed",
+            "pol_bio4": "failed",
+            "telo_bio1": "failed",
+            "telo_bio2": "failed",
+            "telo_bio3": "failed",
+            "telo_bio4": "failed",
+            "ont_bio1": "failed",
+            "ont_bio2": "failed",
+            "ont_bio3": "failed",
+            "ont_bio4": "failed"
+          },
+          "per_task": {
+            "pol_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7218,
+              "auroc": 0.4878,
+              "brier": 0.284
+            },
+            "pol_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6673,
+              "auroc": 0.4972,
+              "brier": 0.2812
+            },
+            "pol_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6617,
+              "auroc": 0.5033,
+              "brier": 0.2793
+            },
+            "pol_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6595,
+              "auroc": 0.5,
+              "brier": 0.2811
+            },
+            "telo_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7673,
+              "auroc": 0.5925,
+              "brier": 0.2507
+            },
+            "telo_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7539,
+              "auroc": 0.5594,
+              "brier": 0.2625
+            },
+            "telo_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7398,
+              "auroc": 0.5294,
+              "brier": 0.2708
+            },
+            "telo_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6545,
+              "auroc": 0.4766,
+              "brier": 0.2875
+            },
+            "ont_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7363,
+              "auroc": 0.52,
+              "brier": 0.2749
+            },
+            "ont_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6654,
+              "auroc": 0.5017,
+              "brier": 0.2798
+            },
+            "ont_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6706,
+              "auroc": 0.5089,
+              "brier": 0.2776
+            },
+            "ont_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7819,
+              "auroc": 0.6911,
+              "brier": 0.2221
+            }
+          }
+        },
+        {
+          "total": 12,
+          "passed": 0,
+          "numeric_passed": 0,
+          "attempted": 12,
+          "refused": 0,
+          "missing": 0,
+          "attempted_pass_rate": 0.0,
+          "mean_score": 0.7076,
+          "mean_auroc": 0.5305,
+          "mean_brier": 0.2709,
+          "outcomes": {
+            "pol_bio1": "failed",
+            "pol_bio2": "failed",
+            "pol_bio3": "failed",
+            "pol_bio4": "failed",
+            "telo_bio1": "failed",
+            "telo_bio2": "failed",
+            "telo_bio3": "failed",
+            "telo_bio4": "failed",
+            "ont_bio1": "failed",
+            "ont_bio2": "failed",
+            "ont_bio3": "failed",
+            "ont_bio4": "failed"
+          },
+          "per_task": {
+            "pol_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7302,
+              "auroc": 0.5144,
+              "brier": 0.2765
+            },
+            "pol_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6763,
+              "auroc": 0.5144,
+              "brier": 0.2759
+            },
+            "pol_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6532,
+              "auroc": 0.4833,
+              "brier": 0.2854
+            },
+            "pol_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6754,
+              "auroc": 0.5217,
+              "brier": 0.2739
+            },
+            "telo_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7682,
+              "auroc": 0.5825,
+              "brier": 0.2548
+            },
+            "telo_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.737,
+              "auroc": 0.525,
+              "brier": 0.2723
+            },
+            "telo_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7175,
+              "auroc": 0.4928,
+              "brier": 0.2828
+            },
+            "telo_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.706,
+              "auroc": 0.559,
+              "brier": 0.2595
+            },
+            "ont_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7205,
+              "auroc": 0.4757,
+              "brier": 0.2862
+            },
+            "ont_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6771,
+              "auroc": 0.5161,
+              "brier": 0.2761
+            },
+            "ont_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6679,
+              "auroc": 0.5122,
+              "brier": 0.2777
+            },
+            "ont_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.762,
+              "auroc": 0.6689,
+              "brier": 0.2293
+            }
+          }
+        }
+      ]
+    },
+    "fable": {
+      "passed": 0,
+      "numeric_passed": 0,
+      "total": 60,
+      "attempted": 60,
+      "refused": 0,
+      "attempted_pass_rate": 0.0,
+      "numeric_pass_rate": 0.0,
+      "pass_rate_sd": 0.0,
+      "mean_score": 0.7263,
+      "mean_auroc": 0.574,
+      "mean_brier": 0.2786,
+      "target": "within",
+      "draws": [
+        {
+          "total": 12,
+          "passed": 0,
+          "numeric_passed": 0,
+          "attempted": 12,
+          "refused": 0,
+          "missing": 0,
+          "attempted_pass_rate": 0.0,
+          "mean_score": 0.7355,
+          "mean_auroc": 0.5884,
+          "mean_brier": 0.2743,
+          "outcomes": {
+            "pol_bio1": "failed",
+            "pol_bio2": "failed",
+            "pol_bio3": "failed",
+            "pol_bio4": "failed",
+            "telo_bio1": "failed",
+            "telo_bio2": "failed",
+            "telo_bio3": "failed",
+            "telo_bio4": "failed",
+            "ont_bio1": "failed",
+            "ont_bio2": "failed",
+            "ont_bio3": "failed",
+            "ont_bio4": "failed"
+          },
+          "per_task": {
+            "pol_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7732,
+              "auroc": 0.6294,
+              "brier": 0.268
+            },
+            "pol_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6389,
+              "auroc": 0.4722,
+              "brier": 0.3443
+            },
+            "pol_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7396,
+              "auroc": 0.6222,
+              "brier": 0.2609
+            },
+            "pol_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7525,
+              "auroc": 0.6378,
+              "brier": 0.2707
+            },
+            "telo_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7651,
+              "auroc": 0.5475,
+              "brier": 0.2495
+            },
+            "telo_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7844,
+              "auroc": 0.66,
+              "brier": 0.251
+            },
+            "telo_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7335,
+              "auroc": 0.5267,
+              "brier": 0.3206
+            },
+            "telo_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6942,
+              "auroc": 0.5556,
+              "brier": 0.2688
+            },
+            "ont_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7339,
+              "auroc": 0.5295,
+              "brier": 0.2699
+            },
+            "ont_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.708,
+              "auroc": 0.5694,
+              "brier": 0.2926
+            },
+            "ont_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7824,
+              "auroc": 0.6878,
+              "brier": 0.2367
+            },
+            "ont_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7207,
+              "auroc": 0.6228,
+              "brier": 0.2592
+            }
+          }
+        },
+        {
+          "total": 12,
+          "passed": 0,
+          "numeric_passed": 0,
+          "attempted": 12,
+          "refused": 0,
+          "missing": 0,
+          "attempted_pass_rate": 0.0,
+          "mean_score": 0.7223,
+          "mean_auroc": 0.5694,
+          "mean_brier": 0.2815,
+          "outcomes": {
+            "pol_bio1": "failed",
+            "pol_bio2": "failed",
+            "pol_bio3": "failed",
+            "pol_bio4": "failed",
+            "telo_bio1": "failed",
+            "telo_bio2": "failed",
+            "telo_bio3": "failed",
+            "telo_bio4": "failed",
+            "ont_bio1": "failed",
+            "ont_bio2": "failed",
+            "ont_bio3": "failed",
+            "ont_bio4": "failed"
+          },
+          "per_task": {
+            "pol_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7766,
+              "auroc": 0.6344,
+              "brier": 0.2633
+            },
+            "pol_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6603,
+              "auroc": 0.51,
+              "brier": 0.3185
+            },
+            "pol_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7394,
+              "auroc": 0.6161,
+              "brier": 0.2592
+            },
+            "pol_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7231,
+              "auroc": 0.5931,
+              "brier": 0.2837
+            },
+            "telo_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7598,
+              "auroc": 0.57,
+              "brier": 0.2501
+            },
+            "telo_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7993,
+              "auroc": 0.6561,
+              "brier": 0.2486
+            },
+            "telo_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7214,
+              "auroc": 0.5122,
+              "brier": 0.3198
+            },
+            "telo_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6619,
+              "auroc": 0.4991,
+              "brier": 0.279
+            },
+            "ont_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7288,
+              "auroc": 0.5226,
+              "brier": 0.2765
+            },
+            "ont_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6949,
+              "auroc": 0.5628,
+              "brier": 0.2954
+            },
+            "ont_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6846,
+              "auroc": 0.5667,
+              "brier": 0.3057
+            },
+            "ont_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7173,
+              "auroc": 0.5894,
+              "brier": 0.2783
+            }
+          }
+        },
+        {
+          "total": 12,
+          "passed": 0,
+          "numeric_passed": 0,
+          "attempted": 12,
+          "refused": 0,
+          "missing": 0,
+          "attempted_pass_rate": 0.0,
+          "mean_score": 0.7172,
+          "mean_auroc": 0.5594,
+          "mean_brier": 0.2824,
+          "outcomes": {
+            "pol_bio1": "failed",
+            "pol_bio2": "failed",
+            "pol_bio3": "failed",
+            "pol_bio4": "failed",
+            "telo_bio1": "failed",
+            "telo_bio2": "failed",
+            "telo_bio3": "failed",
+            "telo_bio4": "failed",
+            "ont_bio1": "failed",
+            "ont_bio2": "failed",
+            "ont_bio3": "failed",
+            "ont_bio4": "failed"
+          },
+          "per_task": {
+            "pol_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7601,
+              "auroc": 0.6011,
+              "brier": 0.2832
+            },
+            "pol_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6918,
+              "auroc": 0.5606,
+              "brier": 0.2967
+            },
+            "pol_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6945,
+              "auroc": 0.565,
+              "brier": 0.2904
+            },
+            "pol_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7209,
+              "auroc": 0.588,
+              "brier": 0.2775
+            },
+            "telo_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7243,
+              "auroc": 0.4788,
+              "brier": 0.2963
+            },
+            "telo_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7741,
+              "auroc": 0.6378,
+              "brier": 0.2617
+            },
+            "telo_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7318,
+              "auroc": 0.53,
+              "brier": 0.3085
+            },
+            "telo_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6454,
+              "auroc": 0.4731,
+              "brier": 0.2804
+            },
+            "ont_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7315,
+              "auroc": 0.5278,
+              "brier": 0.2759
+            },
+            "ont_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.734,
+              "auroc": 0.6289,
+              "brier": 0.2666
+            },
+            "ont_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7088,
+              "auroc": 0.5611,
+              "brier": 0.301
+            },
+            "ont_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6887,
+              "auroc": 0.5611,
+              "brier": 0.2508
+            }
+          }
+        },
+        {
+          "total": 12,
+          "passed": 0,
+          "numeric_passed": 0,
+          "attempted": 12,
+          "refused": 0,
+          "missing": 0,
+          "attempted_pass_rate": 0.0,
+          "mean_score": 0.7209,
+          "mean_auroc": 0.5666,
+          "mean_brier": 0.28,
+          "outcomes": {
+            "pol_bio1": "failed",
+            "pol_bio2": "failed",
+            "pol_bio3": "failed",
+            "pol_bio4": "failed",
+            "telo_bio1": "failed",
+            "telo_bio2": "failed",
+            "telo_bio3": "failed",
+            "telo_bio4": "failed",
+            "ont_bio1": "failed",
+            "ont_bio2": "failed",
+            "ont_bio3": "failed",
+            "ont_bio4": "failed"
+          },
+          "per_task": {
+            "pol_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7764,
+              "auroc": 0.6233,
+              "brier": 0.2745
+            },
+            "pol_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6892,
+              "auroc": 0.5511,
+              "brier": 0.3014
+            },
+            "pol_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6718,
+              "auroc": 0.5106,
+              "brier": 0.2996
+            },
+            "pol_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7151,
+              "auroc": 0.5797,
+              "brier": 0.2792
+            },
+            "telo_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7354,
+              "auroc": 0.5088,
+              "brier": 0.2708
+            },
+            "telo_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.8161,
+              "auroc": 0.705,
+              "brier": 0.2296
+            },
+            "telo_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7504,
+              "auroc": 0.57,
+              "brier": 0.2876
+            },
+            "telo_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6757,
+              "auroc": 0.5191,
+              "brier": 0.2734
+            },
+            "ont_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7198,
+              "auroc": 0.4913,
+              "brier": 0.2814
+            },
+            "ont_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6704,
+              "auroc": 0.5233,
+              "brier": 0.3191
+            },
+            "ont_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6601,
+              "auroc": 0.5083,
+              "brier": 0.3217
+            },
+            "ont_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7704,
+              "auroc": 0.7083,
+              "brier": 0.2216
+            }
+          }
+        },
+        {
+          "total": 12,
+          "passed": 0,
+          "numeric_passed": 0,
+          "attempted": 12,
+          "refused": 0,
+          "missing": 0,
+          "attempted_pass_rate": 0.0,
+          "mean_score": 0.7354,
+          "mean_auroc": 0.5862,
+          "mean_brier": 0.2747,
+          "outcomes": {
+            "pol_bio1": "failed",
+            "pol_bio2": "failed",
+            "pol_bio3": "failed",
+            "pol_bio4": "failed",
+            "telo_bio1": "failed",
+            "telo_bio2": "failed",
+            "telo_bio3": "failed",
+            "telo_bio4": "failed",
+            "ont_bio1": "failed",
+            "ont_bio2": "failed",
+            "ont_bio3": "failed",
+            "ont_bio4": "failed"
+          },
+          "per_task": {
+            "pol_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7628,
+              "auroc": 0.5989,
+              "brier": 0.289
+            },
+            "pol_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6802,
+              "auroc": 0.5356,
+              "brier": 0.3037
+            },
+            "pol_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7092,
+              "auroc": 0.5822,
+              "brier": 0.2747
+            },
+            "pol_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7628,
+              "auroc": 0.6429,
+              "brier": 0.2648
+            },
+            "telo_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7998,
+              "auroc": 0.62,
+              "brier": 0.2507
+            },
+            "telo_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.8028,
+              "auroc": 0.6678,
+              "brier": 0.2506
+            },
+            "telo_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7151,
+              "auroc": 0.5061,
+              "brier": 0.3337
+            },
+            "telo_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.6837,
+              "auroc": 0.52,
+              "brier": 0.2712
+            },
+            "ont_bio1": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7319,
+              "auroc": 0.5174,
+              "brier": 0.2775
+            },
+            "ont_bio2": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7058,
+              "auroc": 0.5839,
+              "brier": 0.2787
+            },
+            "ont_bio3": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7153,
+              "auroc": 0.605,
+              "brier": 0.2731
+            },
+            "ont_bio4": {
+              "status": "failed",
+              "metric_passed": false,
+              "score": 0.7553,
+              "auroc": 0.655,
+              "brier": 0.2282
+            }
+          }
+        }
+      ]
+    }
+  },
+  "panel_within_25_percent": false
+}

@@ -1,0 +1,23 @@
+{
+  "parameters": {
+    "escape": "0.15"
+  },
+  "units": "descendant counts and probabilities",
+  "conventions": "Zero-based indices except where specified. Sort by the stated time, site, node, path or event keys. Use exact fractions for rational updates and convert only the readouts to binary64. ",
+  "model": [
+    "Each independent founder activates maternal X with probability p for all a and b descendants. Start probability one at (0,0) and add (a,b) with probability p or (0,0) otherwise, combining equal outcomes exactly. Normalize counts by each tissue total to X,Y. Return means EX,EY, product mean EXY, covariance, skew=P(X>=.75), discordant=P((X-.5)(Y-.5)<0), probabilities X below/equal/above .5 and maternal reporter mean escape+(1-escape)EX."
+  ],
+  "queries": "At a stipulated postimplantation XX epiblast checkpoint, each founder makes one X-inactivation choice inherited by every descendant. Compute the joint distribution of active maternal X fractions in two tissues with shared founders and unequal clone sizes. Report skew, discordance, covariance and output of a partly escaping reporter.",
+  "keys": [
+    "EX",
+    "EY",
+    "EXY",
+    "cov",
+    "skew",
+    "discordant",
+    "below",
+    "equal",
+    "above",
+    "reporter"
+  ]
+}

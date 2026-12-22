@@ -1,0 +1,28 @@
+{
+  "parameters": {
+    "T": 8.0484,
+    "K": 47.7
+  },
+  "units": "local time, nuclear equivalents and area index",
+  "conventions": "Zero-based indices except where specified. Sort by the stated time, site, node, path or event keys. Use the fixed grid. Binary64 classical vector RK4, simultaneous stages with weights (1,2,2,1)/6, including cumulative fluxes. Hold the left forcing through stage four, land, apply jumps, then observe. No clipping or renormalization. Reduce by math.fsum in index order. First qualifying sampled tick, including equality, without interpolation. ",
+  "model": [
+    "Start C,S,V,D,B=(T,0,0,0,0) in nuclear equivalents. b=.35C(1-(C+S+V)/K), s=.16C, v=.09C, d=.04S. Derivatives in order are b-s-v,s-d,v,d,b. Integrate with step 1/16 to local time 10. At 5 and 10 return states, live=C+S+V and area_index=S/10."
+  ],
+  "queries": "At a modeled attachment checkpoint, pass a TE-derived pool into cytotrophoblast renewal, syncytial fusion and extravillous allocation. Integrate both production and shedding. Report an exchange-area proxy and the nuclear budget through early villous development.",
+  "keys": [
+    "t5_C",
+    "t5_S",
+    "t5_V",
+    "t5_D",
+    "t5_B",
+    "t5_live",
+    "t5_area_index",
+    "t10_C",
+    "t10_S",
+    "t10_V",
+    "t10_D",
+    "t10_B",
+    "t10_live",
+    "t10_area_index"
+  ]
+}

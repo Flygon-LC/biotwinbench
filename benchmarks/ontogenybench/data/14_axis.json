@@ -1,0 +1,75 @@
+{
+  "parameters": {
+    "weights": [
+      0.039168815374095015,
+      0.0250925876035135,
+      0.0353687929511171,
+      0.0181113943858064,
+      0.029593996861713014,
+      0.03822038728826583,
+      0.037811424628226196,
+      0.03503268212638886,
+      0.018779249859019975,
+      0.03936537886784959,
+      0.04014524051218335,
+      0.030045388197925713,
+      0.02437365227420374,
+      0.02771119604409541,
+      0.04241288031262349,
+      0.027908651032389546,
+      0.03564122020699802,
+      0.02725996960384679,
+      0.01927007127360155,
+      0.03645637633181727,
+      0.024321571324755237,
+      0.03702627990757759,
+      0.0427590737757955,
+      0.041634565887831265,
+      0.032661419400795394,
+      0.028703436894987427,
+      0.02582521407338114,
+      0.029287758206996885,
+      0.02326542044776581,
+      0.03800900169462272,
+      0.02052262746888374,
+      0.02821427518092691
+    ],
+    "mass": 19.4,
+    "reserve": 0.37,
+    "gates": [
+      0.24,
+      0.73,
+      0.62,
+      0.31
+    ],
+    "gain": 1.193,
+    "source": [
+      0.47,
+      0.86,
+      0.36,
+      0.57
+    ]
+  },
+  "units": "unit-width sites, local time, mass units and mass times site",
+  "conventions": "Zero-based indices except where specified. Sort by the stated time, site, node, path or event keys. H(x,k)=x²/(x²+k²). Use the fixed grid. Binary64 classical vector RK4, simultaneous stages with weights (1,2,2,1)/6, including cumulative fluxes. Hold the left forcing through stage four, land, apply jumps, then observe. No clipping or renormalization. Reduce by math.fsum in index order. First qualifying sampled tick, including equality, without interpolation. ",
+  "model": [
+    "32 sites 0..31. Copy boundary values into ghosts, Lap x_i=x_(i-1)-2x_i+x_(i+1). Initially A_i,B_i,E_i,P,D are zero. p_i=source_i+g H(A_i,.35)/(1+B_i), unspecified sources zero. A_i'=.25 Lap A_i+p_i-.45A_i, B_i'=1.4 Lap B_i+.35H(A_i,.4)-.24B_i, E_i'=A_i, P'=sum p_i, D'=.45 sum A_i. Step 1/32 to local time 32. Use g=gain for relay and zero for passive. Report summed exposure E at times 8 and 16. At time 32 give E at sites 8 and 16, front=max i with A_i>=.5, sum_A, sum_B, moment=sum i*A_i, centroid=moment/sum_A, P,D.",
+    "Use the preceding field dynamics only, with relay. Ignore standalone field reporting instructions. Source is the rate at each of sites 0 and 1 in successive eight-unit windows. Do not reset fields. U starts as weights*(mass-reserve). At each window w=0..3 first advect uncommitted row U by the sparse matrix (i to j, missing entries zero). For local incremental E=e in that window compute z=U*gates[w]*H(e,2). Commit z H(e,5) to definitive endoderm and the rest of z to mesoderm at the current site. Subtract z from U. At closure remaining U is ectoderm. Ignore extraembryonic tissues. Repeat swapping only exposure windows 1 and 3 (zero-based). Report layer masses, PGC reserve, mesoderm moment=sum i*meso_i, centroid=moment/mesoderm and delta=original minus swapped mesoderm."
+  ],
+  "queries": "Reconstruct three germ-layer budgets from time-integrated fields, a migrating epiblast population and a time-limited primitive streak. Keep extraembryonic hypoblast and a separately reserved PGC cohort out of definitive endoderm. Quantify the effect of reversing the order of two field windows.",
+  "keys": [
+    "original_ectoderm",
+    "original_mesoderm",
+    "original_endoderm",
+    "original_reserve",
+    "original_moment",
+    "original_centroid",
+    "swapped_ectoderm",
+    "swapped_mesoderm",
+    "swapped_endoderm",
+    "swapped_reserve",
+    "swapped_moment",
+    "swapped_centroid",
+    "delta"
+  ]
+}

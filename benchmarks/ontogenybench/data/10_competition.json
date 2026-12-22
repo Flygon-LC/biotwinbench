@@ -1,0 +1,32 @@
+{
+  "parameters": {},
+  "units": "local time, normalized cell pools and signals",
+  "conventions": "Zero-based indices except where specified. Sort by the stated time, site, node, path or event keys. H(x,k)=x²/(x²+k²). Use the fixed grid. Binary64 classical vector RK4, simultaneous stages with weights (1,2,2,1)/6, including cumulative fluxes. Hold the left forcing through stage four, land, apply jumps, then observe. No clipping or renormalization. Reduce by math.fsum in index order. First qualifying sampled tick, including equality, without interpolation. ",
+  "model": [
+    "From U,E,B,F,R=(1,0,0,.05,.1) step 1/32 to local time 12. Use u from early or late on [start,end). F'=u+.4E-.6F, R'=.8(H(F,.35)-R), jE=.35U(1-R), jB=.45UR, U'=-jE-jB, E'=jE, B'=jB. At 4 and 12 report U,E,B,R. At 12 committed=E+B and share=E/committed. Delta is early minus late share. B denotes hypoblast."
+  ],
+  "queries": "Starting with uncommitted ICM, resolve epiblast and hypoblast allocation with a delayed paracrine signal and feedback. Compare two input histories with equal integrated signal and opposite temporal order. Quantify the remaining uncommitted pool and lineage shares.",
+  "keys": [
+    "early_4_U",
+    "early_4_E",
+    "early_4_B",
+    "early_4_R",
+    "early_12_U",
+    "early_12_E",
+    "early_12_B",
+    "early_12_R",
+    "early_committed",
+    "early_share",
+    "late_4_U",
+    "late_4_E",
+    "late_4_B",
+    "late_4_R",
+    "late_12_U",
+    "late_12_E",
+    "late_12_B",
+    "late_12_R",
+    "late_committed",
+    "late_share",
+    "delta"
+  ]
+}

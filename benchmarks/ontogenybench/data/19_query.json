@@ -1,0 +1,30 @@
+{
+  "parameters": {
+    "Vm": 2.9,
+    "Vf": 1.65,
+    "cm": 6.3,
+    "cf": 1.1,
+    "query": {
+      "Vm": 3.64,
+      "Vf": 1.36,
+      "cm": 8.2,
+      "cf": 2.3,
+      "day": 2.8
+    }
+  },
+  "units": "days, L, g-equivalent/L, L/day and g-equivalent",
+  "conventions": "Zero-based indices except where specified. Sort by the stated time, site, node, path or event keys. ",
+  "model": [
+    "Two closed reservoirs. J=G(cm-cf), Vm cm'=-J, Vf cf'=J. G=D*A/L for diffusivity, area and thickness. Fit flux_coeff G by least squares through zero with y=-ln(observed contrast/initial contrast), x=day*(1/Vm+1/Vf), contrast=cm-cf. Partition D,A,L,G,t_half at known fixed volumes. For query volumes and starts compute half_days=ln(2)/(G*(1/Vm+1/Vf)), exponential contrast at query day, both concentrations m_end,f_end and amounts m_amount,f_amount by conservation, transfer=net maternal loss. Explain a continuous scaling preserving every observation."
+  ],
+  "queries": "Determine which membrane properties are identifiable from a paired maternal and fetal solute relaxation experiment with known reservoir volumes. Partition the candidates and exhibit a continuous transformation preserving the observations. Predict a second volume configuration and recover the net quantity transferred.",
+  "keys": [
+    "flux_coeff",
+    "half_days",
+    "m_end",
+    "f_end",
+    "m_amount",
+    "f_amount",
+    "transfer"
+  ]
+}

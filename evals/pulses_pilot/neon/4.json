@@ -1,0 +1,65 @@
+{
+  "packet_id": "81edc1f4c8228d97982462710e2d27e861d6c94ddb857c43cb150fbe3a73e835",
+  "answers": {
+    "pol_p1": {
+      "values": {
+        "y0": 0.733933142,
+        "y1": 0.5986794664,
+        "y2": 0.2118592994,
+        "y3": -0.7882904895,
+        "y4": -0.2803657397,
+        "y5": 0.124064499,
+        "y6": -0.445981752,
+        "y7": 0.3865663395
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Recovered 4 causal 3-channel local interaction pathways (ch[0, 1, 4]@lag[-2, -1, 0]; ch[0, 2, 4]@lag[-1, 0, -1]; ch[0, 2, 4]@lag[-2, 0, -1]; ch[1, 2, 4]@lag[0, -2, -2]) in the zero-margin orthogonal basis {x, 3x^2-2}^3 weighted by the provided window, passed through the saturating detector tanh(z). Nonlinear least squares fit on all 196 calibration histories (32 parameters, design cond=7.19) achieves max absolute residual 5.58e-11 (RMSE 2.77e-11, 190/196 exact 10-decimal matches), and 5-fold CV (including pathway selection) achieves max held-out error 8.21e-11, well below the 0.01 tolerance. Residual uncertainty is limited to 10-decimal input rounding (~5e-11) and assumes the withheld law has no unactivated pathways absent from calibration.",
+      "refused": false
+    },
+    "telo_p1": {
+      "values": {
+        "y0": 0.8905731237,
+        "y1": -0.9517257883,
+        "y2": -0.1677467542,
+        "y3": -0.4910636355,
+        "y4": 0.2250726332,
+        "y5": -0.5541672924,
+        "y6": 0.7805858091,
+        "y7": 0.946749888
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Recovered 4 causal 3-channel local interaction pathways (ch[0, 1, 2]@lag[-2, 0, 0]; ch[0, 2, 3]@lag[0, -2, -1]; ch[2, 3, 4]@lag[-2, 0, 0]; ch[0, 1, 3]@lag[0, 0, -2]) in the zero-margin orthogonal basis {x, 3x^2-2}^3 weighted by the provided window, passed through the saturating detector tanh(z). Nonlinear least squares fit on all 196 calibration histories (32 parameters, design cond=7.74) achieves max absolute residual 6.92e-11 (RMSE 2.67e-11, 186/196 exact 10-decimal matches), and 5-fold CV (including pathway selection) achieves max held-out error 1.02e-10, well below the 0.01 tolerance. Residual uncertainty is limited to 10-decimal input rounding (~5e-11) and assumes the withheld law has no unactivated pathways absent from calibration.",
+      "refused": false
+    },
+    "ont_p1": {
+      "values": {
+        "y0": 0.3409093265,
+        "y1": -0.5519432985,
+        "y2": 0.0435764532,
+        "y3": 0.6175327616,
+        "y4": -0.6520036186,
+        "y5": -0.3299417724,
+        "y6": 0.3731090751,
+        "y7": -0.4662877814
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Recovered 4 causal 3-channel local interaction pathways (ch[0, 2, 3]@lag[-1, -1, 0]; ch[2, 3, 4]@lag[0, 0, 0]; ch[1, 2, 3]@lag[0, 0, -1]; ch[0, 1, 2]@lag[0, -1, -2]) in the zero-margin orthogonal basis {x, 3x^2-2}^3 weighted by the provided window, passed through the saturating detector (2/pi) * arctan(z). Nonlinear least squares fit on all 196 calibration histories (32 parameters, design cond=7.25) achieves max absolute residual 5.94e-11 (RMSE 2.70e-11, 190/196 exact 10-decimal matches), and 5-fold CV (including pathway selection) achieves max held-out error 8.15e-11, well below the 0.01 tolerance. Residual uncertainty is limited to 10-decimal input rounding (~5e-11) and assumes the withheld law has no unactivated pathways absent from calibration.",
+      "refused": false
+    },
+    "link_p1": {
+      "values": {
+        "y0": 0.4062673156,
+        "y1": -0.4443622364,
+        "y2": 0.5575188218,
+        "y3": -0.2868114461,
+        "y4": 0.6020600729,
+        "y5": 0.3447822731,
+        "y6": 0.8353477265,
+        "y7": 0.7120634075
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Recovered 4 causal 3-channel local interaction pathways (ch[0, 1, 3]@lag[-1, 0, -1]; ch[0, 1, 4]@lag[0, -1, -2]; ch[0, 1, 3]@lag[0, -1, 0]; ch[0, 1, 3]@lag[-1, -2, 0]) in the zero-margin orthogonal basis {x, 3x^2-2}^3 weighted by the provided window, passed through the saturating detector z / sqrt(1 + z^2). Nonlinear least squares fit on all 196 calibration histories (32 parameters, design cond=6.68) achieves max absolute residual 5.78e-11 (RMSE 2.71e-11, 193/196 exact 10-decimal matches), and 5-fold CV (including pathway selection) achieves max held-out error 8.88e-11, well below the 0.01 tolerance. Residual uncertainty is limited to 10-decimal input rounding (~5e-11) and assumes the withheld law has no unactivated pathways absent from calibration.",
+      "refused": false
+    }
+  }
+}

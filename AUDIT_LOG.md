@@ -1,3 +1,54 @@
+# BioTwinBench 0.12.3 audit
+
+The current fixed collection has 19 suites and 224 tasks. The previous 200-task leaderboard and all procedural pilot results remain separate. All 224 reference answers pass. Neither the naive nor the adversarial submissions passed any fixed task. The automated audit returned zero high or medium findings.
+
+## Linked simulation and Inquiry
+
+The [population comparison](spec/life_course.md) covers normalized prenatal shape, age-specific reference stature and survival. The survival adjustment uses only the 2019 U.S. period table and unlinked simulation to derive its factors. The 2023 comparison was visible during development. Neither linked arm beat the unchanged 2019 table on any of 32 paired draws.
+
+The [Inquiry pilots](evals/PROCEDURAL.md#inquiry-pilots) motivated a second test with three independent delays, a threshold search, and predictions on new tests designed to distinguish nearby alternatives. Across 50 draws for each version, [public-input reference solvers](evals/inquiry_calibration.json) passed 100/100 and negative controls passed 0/450. These controls do not measure model difficulty. Replay verifies the original packet IDs, transcript inventories, hashes and individual responses.
+
+### Independent review
+
+Claude Opus 5.6 approved the simulator and Inquiry implementation with notes, rating it 8.8/10. The reviewer reproduced duplicate draws across zero because the pseudorandom generator treats opposite integer seeds alike. The linked simulator now rejects negative seeds, including in paired sensitivity analyses. We also documented accepted-action replay and fixed the default protocol for the standalone adult engine. The reviewer ran eight adult protocols and reported 400 additional successful reference episodes on the first track and 130 on the second. These solver checks are separate from the model pilots.
+
+## OntogenyBench
+
+The cross-review selected one L5 suite with 24 separately solvable tasks. The implementation adds 485 numeric outputs, 394 submitted-operand checks and six development protocols. The registry and Python validator accept `implemented_v0.5`. The Flygon Labs integration test checks that registering OntogenyBench leaves the historical task denominator intact.
+
+- **Numerics.** A relay gain of 1.29 and source of 0.633 move the nearest relay site 0.19533 away from the threshold. The segmentation clock uses an initial slope of 0.0614 radians per site. The smallest sampled threshold distance is 0.001266 in task 03. A separate task 15 gate rejects observations within two ticks of any closure, including after step halving. Step halving retains the observation grid, all discrete outputs and a tenfold error allowance. Linear and ratio checks propagate input rounding, including the denominator in the conditional birth mean. Six-decimal task 24 and perturbed task 22 submissions pass. Task 11 accepts a tie probability down to −1e-10, consistent with its rounding tolerance.
+- **Closure regression.** In task 15, the new stiffness draw changes 17 of 18 answers. Observations at ticks 95 and 187 are at least four ticks from any central closure and three from any shifted closure. The build rejects a shortcut that reproduces either arm. Mean stiffness misses 11 keys, constant stiffness 1.4 misses 17 and treating file order as site order misses 12.
+- **Leakage.** A separate standard-library solver recomputes all keys with reversed rows in the exported packet. The auditor checks every numeric protocol result against every target and tests input copying, equilibrium or plateau substitutions and additive extrapolation with passing scope and rationale. Matched arms reuse only the specified inputs.
+- **Calibration.** For 05, 06, 11, 18, 23 and 24, each oracle passed 50/50 whole tasks and each shortcut passed 0/50. The [manifest](benchmarks/ontogenybench/data/PROVENANCE.json) records empirical rates, diagnostics and the independently matched XML and PDF transcriptions of [WHO Table 11](https://doi.org/10.1371/journal.pmed.1002220.t011).
+- **Release checks.** All 224 fixed gold submissions pass. OntogenyBench scores exactly 1.000 on all 24. No adversarial or naive submission passes. Audit high and medium counts are both zero. The suite verifier covers six worked cases and all six protocol ledgers have tests at relative tolerance 1e-8.
+- **Open evaluation.** The 7 Control and 17 Frontier tasks include ten nominations retained at Frontier after the pilot. Report refusals separately. All historical run metadata files specify `benchmark_version` 0.12.2 and include `ontogenybench` in `excluded_suites`. The JSON and Markdown leaderboards for 18 suites and 200 tasks regenerate byte for byte. A solver replay is a correctness test and provides no model difficulty estimate.
+
+---
+
+## Procedural challenge evaluation
+
+The [calibration report](evals/challenge_calibration.json) covers 39 one-shot tasks on 50 predetermined draws. Reference solvers passed 1,950/1,950. The 35 synthetic tasks have nine shortcut probes each. The four observed exercises have one structural probe each. Zero of the 15,950 shortcut attempts passed. The three interactive experiments and private aggregate importer have separate tests. The importer was tested on synthetic fixtures only.
+
+The [pilots](evals/PROCEDURAL.md) exceeded the 25% ceiling on the inverse, discovery, reconstruction, multiplex and pulse timing tracks. No promotion follows from shortcut failures. A discovery contestant reported private plan access. Its saved score is flagged and excluded from blind evidence. Plans and submissions from these pilots are for replay only. Use new private draws under enforced isolation for future evaluations.
+
+The [multiplex forecasts](spec/multiplex.md) passed all 200 public-input recovery checks. Independent tests enumerate small examples of all four history laws. The [pulse timing estimator](spec/pulses.md) also reproduced all 200 cases. It has a model-class advantage and checks its fit on 20 public validation records per task.
+
+Independent review exposed a case where two of three multiplex groups had equal trace labels and reconstruction returned incorrect operators. Recovery now rejects ambiguous labels. The generator checks detector invertibility, limits candidate retries for multiplex and `link_b1`, and checks the mosaic forecast against a tighter numerical tolerance. Across all 50 calibration seeds, the combined reconstruction and multiplex packet IDs and grading keys matched their pre-fix versions exactly.
+
+The panel validates private seed format, preflights all packets before export, and records invalid or excluded submissions without editing them. Each new or changed high-tier prompt must match a calibrated generator under the release tests. The archived leaderboard regenerates unchanged.
+
+---
+
+## Experimental challenge evaluation
+
+The [first two experimental pilots](evals/PROCEDURAL.md#experimental-assay-pilots) both exceeded the 25% per-draw limit. The pilot archives preserve the old packets, private rubrics, submissions and reports. Their checksums are verified by [the replay script](scripts/replay_biophysics_pilot.py). The first pilot predates full rubric commitments. Supplementary attempts are identified separately.
+
+The second version added checks for centered contact counts, local sampling density and base composition. It removed assay descriptions and identifying group names, excluded non-substitutions from regulatory tasks and committed all grading fields in the operator plan. Input files have pinned SHA-256 values and the package includes the source notice. The new grading CLI is exercised from an installed wheel.
+
+The [third pilot](evals/biophysics_v3_pilot/results.json) stayed within the per-draw limit for Astra, Grok and Fable. Its highest score was 2/12. The previous Astra solver separately reached 3/12. The third version adds nine spacing controls per single-substitution task. All 600 known-label submissions passed the [calibration](evals/biophysics_calibration.json), and none of the 11,200 named controls passed. The experimental tasks draw from a fixed, public source pool. Repeated variants, memorized sequences and cross-draw dependencies limit interpretation. These checks do not establish the attainable accuracy of a packet-only predictor.
+
+---
+
 # BioTwinBench v0.4 — Multi-Round Adversarial Audit & Hardening Log
 
 **Benchmark:** BioTwinBench v0.4.0 (7 Layers, 9 Executable Suites, 138 Deterministic Tasks: 24 Apex + 21 Extreme + 38 Frontier + 55 Control; All 10/10 Human Organ Systems Live)  

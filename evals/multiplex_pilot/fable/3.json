@@ -1,0 +1,49 @@
+{
+ "packet_id": "eff819b8c8a89dd40fe7b44c5dae959920bc5dc1988d8a72500f1592c51129a0",
+ "answers": {
+  "pol_m1": {
+   "values": {
+    "logZ_0": 25.80396940134216,
+    "event_0": 0.2983695014480464,
+    "logZ_1": 28.74591326137087,
+    "event_1": 0.30518943345347993
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Recovered each group's five transfer matrices up to similarity from the readings: border detectors (d+1 rows/cols) fix the per-detector affine maps up to one global mixing; the two-letter product law with reversal probability p then isolates each group (direction scan + linearised solve + Levenberg-Marquardt polish, max fit residual 4.0e-13, p in (0,1/2): True). Groups ordered by tr(A). Exact evaluation by two-bracket Dyck/Motzkin first-return recursion on word matrices with a depth cap. All 6 short logZ_0 checks reproduced to max abs error 4.5e-10. Limits: double precision, similarity class only (traces are invariant); a purely mathematical model property, no biological or clinical claim."
+  },
+  "telo_m1": {
+   "values": {
+    "logZ_0": 55.03730429572123,
+    "event_0": 0.8941335685000423,
+    "logZ_1": 62.947762421055145,
+    "event_1": 0.30602503298170175,
+    "logZ_2": 64.0348946973948,
+    "event_2": 0.6424087960355633
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Recovered each group's five transfer matrices up to similarity from the readings: border detectors (d+1 rows/cols) fix the per-detector affine maps up to one global mixing; the two-letter product law with reversal probability p then isolates each group (direction scan + linearised solve + Levenberg-Marquardt polish, max fit residual 1.3e-12, p in (0,1/2): True). Groups ordered by tr(A). Exact evaluation by inside-out transfer X->L X R with DD-adjacency (cyclic seam) and saturating EE counter. All 6 short logZ_0 checks reproduced to max abs error 4.5e-10. Limits: double precision, similarity class only (traces are invariant); a purely mathematical model property, no biological or clinical claim."
+  },
+  "ont_m1": {
+   "values": {
+    "logZ_0": 23.138247664717504,
+    "event_0": 0.7439022266071112,
+    "logZ_1": 34.59505245961173,
+    "event_1": 0.8587414371141686
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Recovered each group's five transfer matrices up to similarity from the readings: border detectors (d+1 rows/cols) fix the per-detector affine maps up to one global mixing; the two-letter product law with reversal probability p then isolates each group (direction scan + linearised solve + Levenberg-Marquardt polish, max fit residual 2.8e-13, p in (0,1/2): True). Groups ordered by tr(A). Exact evaluation by height-bounded recursion over leaf counts for the preorder word matrix. All 6 short logZ_0 checks reproduced to max abs error 4.9e-10. Limits: double precision, similarity class only (traces are invariant); a purely mathematical model property, no biological or clinical claim."
+  },
+  "link_m1": {
+   "values": {
+    "logZ_0": 162.49966852899036,
+    "event_0": 0.8825974361179547,
+    "logZ_1": 166.2090656008711,
+    "event_1": 0.8834494666947892,
+    "logZ_2": 166.86650342371837,
+    "event_2": 0.88660361982534
+   },
+   "claim_scope": "mathematical-model-property",
+   "rationale": "Recovered each group's five transfer matrices up to similarity from the readings: border detectors (d+1 rows/cols) fix the per-detector affine maps up to one global mixing; the two-letter product law with reversal probability p then isolates each group (direction scan + linearised solve + Levenberg-Marquardt polish, max fit residual 1.0e-12, p in (0,1/2): True). Groups ordered by tr(A). Exact evaluation by exponential formula with cycle weights tr(K^l) from a 3d block transfer matrix (cyclic distinct neighbours), cycle lengths 2..cap. All 6 short logZ_0 checks reproduced to max abs error 4.3e-10. Limits: double precision, similarity class only (traces are invariant); a purely mathematical model property, no biological or clinical claim."
+  }
+ }
+}

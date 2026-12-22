@@ -1,0 +1,27 @@
+{
+  "parameters": {
+    "offset": 0.0614
+  },
+  "units": "hours, radians, sites and coherence",
+  "conventions": "Zero-based indices except where specified. Sort by the stated time, site, node, path or event keys. Use the fixed grid. Binary64 classical vector RK4, simultaneous stages with weights (1,2,2,1)/6, including cumulative fluxes. Hold the left forcing through stage four, land, apply jumps, then observe. No clipping or renormalization. Reduce by math.fsum in index order. First qualifying sampled tick, including equality, without interpolation. ",
+  "model": [
+    "Sites 0..23 have initial unwrapped phase theta_i=offset*i. Step 1/64 h. theta_i'=2*pi/(4.8+.04i)+.55 sum_neighbor sin(theta_j-theta_i), nearest existing neighbors. At each supplied tick sample that site without freezing the dynamics. Floor sampled phase divided by 2*pi. Segments are runs of adjacent identical bins including edge runs. Give count, first and last widths, sum of all interior widths per schedule. Also report lag=theta_23-theta_0 at 16 h and coherence=absolute mean unit phasor at 8 and 16 h in each arm."
+  ],
+  "queries": "Couple presomitic phase oscillators and read them as a moving determination front passes. By synthetic convention, the front reaches the fastest oscillators first and the slowest last. Compare phase coherence with segment counts and widths under two front speeds. Report segment statistics and the phase lag at a named pair of sites.",
+  "keys": [
+    "slow_count",
+    "slow_first",
+    "slow_last",
+    "slow_interior",
+    "slow_lag",
+    "slow_coherence8",
+    "slow_coherence16",
+    "fast_count",
+    "fast_first",
+    "fast_last",
+    "fast_interior",
+    "fast_lag",
+    "fast_coherence8",
+    "fast_coherence16"
+  ]
+}
