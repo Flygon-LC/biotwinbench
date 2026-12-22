@@ -1,0 +1,55 @@
+{
+  "scope": "Exploratory sampling sensitivity of held-out MAE differences. Fitted readouts are fixed. Negative favors tissue calibration.",
+  "method": "Within each age band, sample held-out donors with replacement. All their tissues and both genes travel together. Recompute reference means. Omit draws missing any tissue-band combination.",
+  "seed": 42,
+  "held_out_donors_by_band": [
+    73,
+    74,
+    139,
+    152
+  ],
+  "bands": [
+    "20\u201339",
+    "40\u201349",
+    "50\u201359",
+    "60\u201369"
+  ],
+  "attempts": 2000,
+  "skipped": 0,
+  "coupled_minus": {
+    "CDKN2A": {
+      "shared": {
+        "p025": -0.0759476,
+        "p500": -0.0647223,
+        "p975": -0.0450364
+      },
+      "linear": {
+        "p025": -0.0008904,
+        "p500": 0.0016356,
+        "p975": 0.0034291
+      },
+      "training": {
+        "p025": -0.0118061,
+        "p500": 0.0262545,
+        "p975": 0.059437
+      }
+    },
+    "CDKN1A": {
+      "shared": {
+        "p025": -0.0390272,
+        "p500": -0.0176649,
+        "p975": 0.0114085
+      },
+      "linear": {
+        "p025": -0.0028565,
+        "p500": -0.0007709,
+        "p975": 0.0019204
+      },
+      "training": {
+        "p025": -0.0518848,
+        "p500": -0.0139044,
+        "p975": 0.0271273
+      }
+    }
+  }
+}

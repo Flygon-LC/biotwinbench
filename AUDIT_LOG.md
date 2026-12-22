@@ -1,3 +1,15 @@
+# BioTwinBench 0.12.10 audit
+
+## Tissue-specific aging signals
+
+We recorded the [evaluation plan](spec/aging_rna_plan.md) before extracting the expression outcomes. The [GTEx comparison](spec/aging_rna.md) uses 3,363 donor–tissue observations from eight systems. Fitting and test donors are disjoint. Brain and kidney cortex lack sufficient coverage. The importer publishes aggregate moments only.
+
+For CDKN2A, tissue calibration reduced held-out mean absolute error from 0.16375 to 0.09396. For CDKN1A it reduced error from 0.29106 to 0.26557. The direction held for both genes after exchanging donor halves and across all single-tissue omissions. A tissue-specific linear age control was competitive on both genes. In [2,000 donor resamples](evals/aging_rna_sampling.json) the central 95% of error differences against linear age spans zero for both genes. Against the shared slope, the CDKN1A range also spans zero (−0.03903 to +0.01141). The CDKN2A range stays below zero (−0.07595 to −0.04504).
+
+The calibrated readout failed to transfer to p16 staining. The [score archive](evals/aging_rna.json) retains all three disagreements with the Park et al. ordering, along with the small-sample and cross-assay caveats. We left the underlying aging dynamics and the earlier recovery contest unchanged.
+
+---
+
 # BioTwinBench 0.12.9 audit
 
 ## Checks against human measurements

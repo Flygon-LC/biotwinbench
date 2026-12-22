@@ -271,6 +271,20 @@ def cmd_leaderboard(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_aging_rna(args):
+    from .simulators import aging_rna
+
+    report = aging_rna.validate()
+    if args.html:
+        from .simulators.aging_rna_view import render
+
+        page = render(report)
+        args.html.parent.mkdir(parents=True, exist_ok=True)
+        args.html.write_text(page, encoding="utf-8")
+    print(json.dumps(report, indent=2, allow_nan=False))
+    return 0
+
+
 def cmd_aging_validation(args):
     from .simulators.aging_validation import validate
 
@@ -287,6 +301,9 @@ def cmd_aging_validation(args):
 
 def cmd_aging(args):
     from .simulators import aging
+
+    if args.rna and args.html:
+        raise ValueError("Use aging-rna --html for the RNA comparison report")
 
     options = {
         "seed": args.seed,
@@ -347,6 +364,10 @@ def cmd_aging(args):
         return 0
 
     result = aging.simulate(args.scenario or "baseline", **options, **event)
+    if args.rna:
+        from .simulators.aging_rna import project
+
+        result["rna"] = project(result)
     if not args.full:
         result = aging.summary(result)
     print(json.dumps(result, indent=2, allow_nan=False))
@@ -639,6 +660,10 @@ def main(argv: list[str] | None = None) -> int:
     p_board.add_argument("--html", type=Path, help="Write a self-contained interactive leaderboard")
     p_board.set_defaults(func=recovery_leaderboard)
 
+    p_rna = sub.add_parser("aging-rna", help="Test tissue RNA readouts against held-out GTEx donor groups")
+    p_rna.add_argument("--html", type=Path, help="Write a self-contained tissue and age comparison")
+    p_rna.set_defaults(func=cmd_aging_rna)
+
     p_evidence = sub.add_parser("aging-validation", help="Compare organ and senescence profiles with human measurements")
     p_evidence.add_argument("--html", type=Path, help="Write a self-contained interactive report")
     p_evidence.set_defaults(func=cmd_aging_validation)
@@ -685,6 +710,7 @@ def main(argv: list[str] | None = None) -> int:
     p_age.add_argument("--injury-organ", choices=PROFILES, help="Add a single local injury to the selected scenario")
     p_age.add_argument("--injury-age", type=int, help="Injury age, default 50")
     p_age.add_argument("--injury-fraction", type=float, help="Fraction of functioning sites affected, default 0.15")
+    p_age.add_argument("--rna", action="store_true", help="Include GTEx-calibrated RNA changes for ages 20–69 in uninjured baseline JSON")
     output = p_age.add_mutually_exclusive_group()
     output.add_argument("--full", action="store_true", help="Include annual states and fluxes")
     output.add_argument("--html", type=Path, help="Write an offline comparison with an uninjured baseline")

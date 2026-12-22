@@ -2,6 +2,10 @@
 
 This model asks what happens to organ function when damaged tissue accumulates, signals to other organs and competes for repair capacity. It represents ten broad systems with 182 dynamic variables. All rate constants and inter-system weights are hypotheses. A tissue site is an abstract unit of local capacity. It has no fixed conversion to a cell count, sample volume, biomarker or clinical threshold.
 
+## Compare a baseline with human tissue RNA
+
+Use `biotwinbench aging --rna --end-age 69` for calibrated RNA changes in eight systems. The readout uses ages 20–69 and requires an uninjured baseline. It leaves the tissue dynamics unchanged. See the [donor split, age controls and staining discrepancies](aging_rna.md) for interpretation.
+
 ## Run a paired experiment
 
 ```sh

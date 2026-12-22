@@ -82,6 +82,8 @@ jobs:
           test -s aging.html
           biotwinbench aging-validation --html validation.html > validation.json
           test -s validation.html
+          biotwinbench aging-rna --html rna.html > rna.json
+          test -s rna.html
           biotwinbench life-course --cohort 2 > cohort.json
           biotwinbench audit --life-course > population-comparison.json
           biotwinbench inquiry --seed ci-wheel --reference > reference.json

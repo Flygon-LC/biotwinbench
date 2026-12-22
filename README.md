@@ -4,14 +4,25 @@
 
 [![Repo](https://img.shields.io/badge/GitHub-Flygon--LC%2Fbiotwinbench-blue)](https://github.com/Flygon-LC/biotwinbench)
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-Flygon%20Labs-emerald)](https://labs.flygonlc.com/aging/bench#biotwinbench)
-[![Version](https://img.shields.io/badge/Version-0.12.9%20(Bradshaw)-purple)](devlog.json)
+[![Version](https://img.shields.io/badge/Version-0.12.10%20(Bradshaw)-purple)](devlog.json)
 [![License](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
 BioTwinBench is an open-source Python project for studying aging across scales, from molecular damage and cell turnover to organ function. It includes reproducible simulators, model evaluation suites and offline reports. The core package runs on Python 3.11 or later without third-party dependencies.
 
-*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 9).*
+*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 10).*
 
 ---
+
+## Version 0.12.10 · Tissue RNA and senescence
+
+**Can the simulation distinguish how tissues age?** The [new comparison](spec/aging_rna.md) fits RNA readouts on 451 GTEx donors and tests them on 438 other donors across eight tissue systems. Tissue-specific calibration lowered error relative to a single shared slope by 42.6% for CDKN2A and 8.8% for CDKN1A. Only the CDKN2A gain held up across the central 95% of [donor resamples](evals/aging_rna_sampling.json). A tissue-specific linear age trend did about as well as the simulator for both genes. The calibrated CDKN2A ordering reversed all three comparisons against independent p16 staining. These results support a limited RNA readout and leave the cell transition rates unchanged.
+
+```sh
+biotwinbench aging-rna --html exports/aging_rna.html > tissue_report.json
+biotwinbench aging --rna --end-age 69 > body_with_rna.json
+```
+
+Explore each tissue, switch genes and compare all six methods offline. [Scores and curves](evals/aging_rna.json) · [Donor resampling](evals/aging_rna_sampling.json) · [Evaluation plan](spec/aging_rna_plan.md) · [Aging recovery leaderboard](evals/aging_recovery/LEADERBOARD.md)
 
 ## Version 0.12.9 · Human measurements and the aging recovery leaderboard
 
@@ -192,7 +203,7 @@ Full blueprint: [`spec/architecture.md`](spec/architecture.md) and [`spec/regist
 
 ## Universal Multiformat Ecosystem & Cryptographic Sealed Holdouts
 
-BioTwinBench `0.12.9` is language-, platform-, and modality-agnostic:
+BioTwinBench `0.12.10` is language-, platform-, and modality-agnostic:
 
 - **Hugging Face Datasets & `lm-evaluation-harness`:** `biotwinbench export-hf --out exports/hf` emits blind and reference JSONL files with attachments, a Hugging Face Dataset Card (`README.md`), and `lm_eval_biotwinbench.yaml`.
 - **Native Bioinformatics Formats:** `biotwinbench export-bio --out exports/bio` exports **11 VCF v4.2** variant panels (`524` real human variants), **14 atomic PDB** files, **48-read FASTQ** telomeric nanopore reads, and **4 executable SBML Level 3 v2** ODE models with valid W3C MathML `<rateRule>` equations (verified zero `libSBML` errors).
@@ -231,7 +242,7 @@ biotwinbench export-kaggle clinical_longitudinal -o exports/clinical_kaggle.py -
 biotwinbench export-inspect vision_bio -o exports/vision_bio_inspect.py
 
 # Export gold-stripped blind evaluation packets & rebuild leaderboard
-biotwinbench export-blind --out exports/blind-0.12.9
+biotwinbench export-blind --out exports/blind-0.12.10
 biotwinbench leaderboard --runs-dir evals/runs
 ```
 
