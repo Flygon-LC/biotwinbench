@@ -1,3 +1,19 @@
+# BioTwinBench 0.12.9 audit
+
+## Checks against human measurements
+
+The [human measurements report](evals/aging_validation.json) keeps the seven age profiles separate. Starting from matched developmental reserves, the coupled simulator has lower mean absolute error than the earlier body model for six profiles across all ten paired runs. It has higher error for female kidney filtration. A constant curve beats both models for hemoglobin in both groups. The [organ comparison](spec/aging_organs.md) gives the original measurements, transformations and reference groups. These are cross-sectional comparisons of shape, with no parameter fitting.
+
+A straight line in age gives the same ordering as the simulator on [tissue marker changes](spec/aging_markers.md). Reassigning simulated tissues while keeping the human donor age bands fixed does at least as well in 4,032 of 5,040 assignments for p16 and 99 of 120 for p21. The current marker comparisons cannot distinguish tissue-specific aging from this age effect.
+
+## Synthetic recovery
+
+The [aging recovery leaderboard](evals/aging_recovery/LEADERBOARD.md) uses a single shared packet with 60 labeled cases and 24 test cases. Each case compares matched injured and uninjured runs. The [protocol](spec/aging_recovery.md) gives the error scales, six hidden changes and two controls. The results separate mechanism identification from the errors in functional recovery and persistent senescence. These are synthetic outcomes. Scores provide no evidence of clinical validity.
+
+The replay checks the archived inputs and raw submissions, recomputes every score and tests whether omitting one organ changes the lead. Optional regeneration recreates the packet and answer key from 168 simulations. The older [leaderboard](evals/LEADERBOARD.md) retains its original grading scale.
+
+---
+
 # BioTwinBench 0.12.8 audit
 
 ## What the simulator can distinguish

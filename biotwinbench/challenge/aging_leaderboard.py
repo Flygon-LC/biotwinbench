@@ -1,0 +1,275 @@
+"""Replay the retired aging pilot from locked cases, labels and raw entries."""
+
+import hashlib
+import json
+import re
+from pathlib import Path
+from statistics import fmean
+
+from .aging_recovery import CLASSES, controls, digest, generate, grade
+from .rounds import load_object
+
+
+def _read(path):
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f"Expected a regular file at {path}")
+    try:
+        return load_object(path)
+    except RecursionError as exc:
+        raise ValueError(f"Excessive nesting in {path}") from exc
+
+
+def _stability(models):
+    """Drop each organ once, keeping matched cases for all contestants."""
+    if not models:
+        return {}
+    organs = sorted({case["organ"] for case in models[0]["cases"].values()})
+
+    def excluding(row, organ):
+        return fmean(c["score"] for c in row["cases"].values() if c["organ"] != organ)
+
+    result = {}
+    for organ in organs:
+        scores = {row["model"]: excluding(row, organ) for row in models}
+        result[organ] = {
+            "leaders": [
+                name for name, v in scores.items() if v == max(scores.values())
+            ],
+            "scores": scores,
+        }
+    return result
+
+
+def _age_split(rows, packet):
+    """Describe extrapolation after grading, keeping the full-packet ranking."""
+    cutoff = max(case["age"] for case in packet["train"])
+    groups = {}
+    for name, older in (("through_max", False), ("above_max", True)):
+        ids = [r["id"] for r in packet["test"] if (r["age"] > cutoff) == older]
+        errors = {}
+        for row in rows:
+            cases = [row["cases"][key] for key in ids]
+            if cases:
+                errors[row["model"]] = {
+                    "recovery_mae_pp": fmean(c["recovery_error_pp"] for c in cases),
+                    "persistent_mae_pp": fmean(c["persistent_error_pp"] for c in cases),
+                }
+        groups[name] = {"n": len(ids), "errors": errors}
+    return {"max_train_age": cutoff, **groups}
+
+
+def replay(directory, *, regenerate=False, workers=1):
+    """Recompute every score. Optionally integrate all pairs from the retired seed."""
+    directory = Path(directory)
+    plan = _read(directory / "plan.json")
+    required = {"packet_id", "key_sha256", "seed", "models", "submissions", "unscored"}
+    if (
+        not required <= plan.keys()
+        or not all(
+            isinstance(plan[k], dict) for k in ("models", "submissions", "unscored")
+        )
+        or not isinstance(plan.get("isolation"), str)
+        or not plan["isolation"].strip()
+        or not isinstance(plan["seed"], str)
+    ):
+        raise ValueError("Invalid recovery plan")
+    packet = _read(directory / "packet.json")
+    truth = _read(directory / "key.json")
+    expected = digest({k: v for k, v in packet.items() if k != "packet_id"})
+    if (
+        packet.get("packet_id") != expected
+        or expected != plan.get("packet_id")
+        or digest(truth) != plan.get("key_sha256")
+    ):
+        raise ValueError("Packet or answer key does not match the pilot plan")
+    if (
+        not isinstance(packet.get("test"), list)
+        or not isinstance(packet.get("train"), list)
+        or not isinstance(packet.get("choices"), dict)
+        or not all(
+            isinstance(row, dict) and isinstance(row.get("id"), str)
+            for row in packet["train"] + packet["test"]
+        )
+        or len(truth) != 24
+        or len(packet["test"]) != 24
+        or len(packet["train"]) != 60
+        or {row["id"] for row in packet["test"]} != set(truth)
+        or any("answer" in row for row in packet["test"])
+        or len({row["id"] for row in packet["train"] + packet["test"]}) != 84
+        or packet["choices"] != {name: list(spec) for name, spec in CLASSES.items()}
+    ):
+        raise ValueError("Invalid case inventory")
+    if regenerate:
+        regenerated, answers = generate(plan["seed"], workers=workers)
+        if regenerated != packet or answers != truth:
+            raise ValueError(
+                "Case generation disagrees with the archived observations or labels"
+            )
+    folder = directory / "submissions"
+    entries = plan["submissions"]
+    missing = plan["unscored"]
+    comparison = controls(packet)
+    if list(comparison) != plan.get("controls"):
+        raise ValueError("Unexpected control inventory")
+    names = plan["models"]
+    notes = plan.get("protocol_notes", {})
+    if (
+        set(names) != set(entries) | set(missing)
+        or set(entries) & set(missing)
+        or not all(
+            isinstance(v, str) and v.strip()
+            for v in [*names.values(), *missing.values()]
+        )
+        or not entries
+        or not isinstance(notes, dict)
+        or not notes.keys() <= entries.keys()
+        or not all(isinstance(note, str) and note.strip() for note in notes.values())
+        or len(set(names.values())) != len(names)
+        or set(names.values()) & set(plan["controls"])
+        or not all(re.fullmatch(r"[a-z0-9_]+", slug) for slug in names)
+        or folder.is_symlink()
+        or not folder.is_dir()
+        or {path.name for path in folder.iterdir() if path.suffix.lower() == ".json"}
+        != {f"{slug}.json" for slug in entries}
+    ):
+        raise ValueError("Invalid model inventory")
+    rows = []
+    for slug, signature in entries.items():
+        path = folder / f"{slug}.json"
+        entry = _read(path)
+        if hashlib.sha256(path.read_bytes()).hexdigest() != signature:
+            raise ValueError(f"Archive digest mismatch for {slug}")
+        rows.append({"model": names[slug], **grade(packet, truth, entry)})
+    rows.sort(key=lambda row: (-row["score"], row["model"]))
+    baselines = []
+    for name, answers in comparison.items():
+        submission = {"packet_id": expected, "answers": answers}
+        baselines.append({"model": name, **grade(packet, truth, submission)})
+    return {
+        "packet_id": expected,
+        "isolation": plan["isolation"],
+        "n": len(truth),
+        "models": rows,
+        "controls": baselines,
+        "unscored": {names[k]: v for k, v in missing.items()},
+        "protocol_notes": {names[k]: v for k, v in notes.items()},
+        "leave_one_organ_out": _stability(rows),
+        "by_age": _age_split(rows + baselines, packet),
+    }
+
+
+def markdown(result):
+    n = result["n"]
+    lines = [
+        "# Aging recovery leaderboard",
+        "",
+        (
+            f"Each model saw the same 60 labeled examples and {n} held-out synthetic cases. "
+            "The task was to infer the changed mechanism and estimate two tissue outcomes five years after injury using the first year of data."
+        ),
+        "",
+        (
+            "The score awards 40 points for the mechanism and up to 30 per numerical target. "
+            "Error columns are mean absolute errors in percentage points. Lower is better. "
+            "The outcomes refer to the functional deficit closed and the excess persistent senescent fraction relative to a matched uninjured run."
+        ),
+        "",
+        "**Internal pilot.** " + result["isolation"],
+        "",
+        "| Rank | Model | Points / 100 | Mechanism | Recovery error | Persistent error |",
+        "|---:|---|---:|---:|---:|---:|",
+    ]
+
+    def display(rank, row):
+        return (
+            f"| {rank} | {row['model']} | {row['score']:.2f} | {row['correct']}/{n} | "
+            f"{row['recovery_mae_pp']:.3f} | {row['persistent_mae_pp']:.4f} |"
+        )
+
+    for row in result["models"]:
+        rank = 1 + sum(other["score"] > row["score"] for other in result["models"])
+        lines.append(display(rank, row))
+    for row in result["controls"]:
+        lines.append(display("Control", row))
+    for name, note in result["protocol_notes"].items():
+        lines.extend(["", f"**{name}** — {note}"])
+    for name, reason in result["unscored"].items():
+        lines.extend(["", f"{name} was unscored. {reason}"])
+    if result["models"]:
+        first = result["models"][0]["model"]
+        trials = list(result["leave_one_organ_out"].values())
+        wins = sum(first in trial["leaders"] for trial in trials)
+        lines.extend(
+            [
+                "",
+                (
+                    f"{first} led or tied in {wins} of {len(trials)} checks that each omitted one organ system. "
+                    "These checks reuse cases. This single round cannot establish a durable ordering of models."
+                ),
+            ]
+        )
+    ages = result["by_age"]
+    within, beyond = ages["through_max"], ages["above_max"]
+    if within["n"] and beyond["n"]:
+        cutoff = ages["max_train_age"]
+        lines.extend(
+            [
+                "",
+                "## Extrapolation to later ages",
+                "",
+                (
+                    f"The oldest training example was {cutoff}. Of the hidden injuries, "
+                    f"{within['n']} occurred by that age and {beyond['n']} occurred later. "
+                    "This exploratory split was added after submissions began. "
+                    "The groups contain different organs and mechanisms. "
+                    "These errors have no extra weight in the ranking."
+                ),
+                "",
+                f"| Model or control | Recovery ≤{cutoff} | Recovery >{cutoff} | Persistent ≤{cutoff} | Persistent >{cutoff} |",
+                "|---|---:|---:|---:|---:|",
+            ]
+        )
+        for name, first_group in within["errors"].items():
+            later = beyond["errors"][name]
+            lines.append(
+                f"| {name} | {first_group['recovery_mae_pp']:.3f} | {later['recovery_mae_pp']:.3f} | "
+                f"{first_group['persistent_mae_pp']:.4f} | {later['persistent_mae_pp']:.4f} |"
+            )
+    lines.extend(
+        [
+            "",
+            (
+                "This pilot measures reconstruction of a simulator. It provides no evidence of human treatment effects. "
+                "The cases are retired and the answers are public."
+            ),
+            "",
+            (
+                "[Methods and limitations](../../spec/aging_recovery.md) · [Packet](packet.json) · "
+                "[Raw responses](submissions/) · [Scores by case](results.json) · [Recorded settings](plan.json)"
+            ),
+            "",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def command(args):
+    from .aging_board_view import render
+
+    result = replay(args.archive, regenerate=args.regenerate, workers=args.workers)
+    text = markdown(result)
+    if args.check and (
+        result != _read(args.archive / "results.json")
+        or text != (args.archive / "LEADERBOARD.md").read_text(encoding="utf-8")
+    ):
+        raise ValueError("Saved scores or leaderboard differ from replay")
+    for path, content in (
+        (args.json_out, json.dumps(result, indent=2, allow_nan=False) + "\n"),
+        (args.md_out, text),
+        (args.html, render(result) if args.html else None),
+    ):
+        if path:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding="utf-8")
+    print(text, end="")
+    return 0

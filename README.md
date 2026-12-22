@@ -4,14 +4,27 @@
 
 [![Repo](https://img.shields.io/badge/GitHub-Flygon--LC%2Fbiotwinbench-blue)](https://github.com/Flygon-LC/biotwinbench)
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-Flygon%20Labs-emerald)](https://labs.flygonlc.com/aging/bench#biotwinbench)
-[![Version](https://img.shields.io/badge/Version-0.12.8%20(Bradshaw)-purple)](devlog.json)
+[![Version](https://img.shields.io/badge/Version-0.12.9%20(Bradshaw)-purple)](devlog.json)
 [![License](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
 BioTwinBench is an open-source Python project for studying aging across scales, from molecular damage and cell turnover to organ function. It includes reproducible simulators, model evaluation suites and offline reports. The core package runs on Python 3.11 or later without third-party dependencies.
 
-*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 8).*
+*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 9).*
 
 ---
+
+## Version 0.12.9 · Human measurements and the aging recovery leaderboard
+
+**How well does the simulator match people?** The coupled model follows six of seven [human age profiles](spec/aging_organs.md) more closely than the earlier body model. Female kidney filtration is the exception. Both models predict too much hemoglobin loss. For [senescence markers](spec/aging_markers.md), a simple line based on age alone matches the simulator's ordering of tissues. The [full comparison](evals/aging_validation.json) includes the errors and controls.
+
+**Can AI models predict the simulation?** The [new leaderboard](evals/aging_recovery/LEADERBOARD.md) compares agents on the same 24 hidden cases covering ten organ systems. They saw the first year after an injury and estimated recovery and persistent senescence at year five. [The cases, grading rules and raw answers](spec/aging_recovery.md) are open for replay. This internal pilot used synthetic data. Instructions restricted access to the answer key, which was readable on the shared host.
+
+From the repository root, generate both offline reports with an installed copy of BioTwinBench.
+
+```sh
+biotwinbench aging-validation --html exports/aging_validation.html > aging_validation.json
+biotwinbench aging-leaderboard --check --html exports/aging_leaderboard.html
+```
 
 ## Version 0.12.8 · Whole-body aging and cellular senescence
 
@@ -179,7 +192,7 @@ Full blueprint: [`spec/architecture.md`](spec/architecture.md) and [`spec/regist
 
 ## Universal Multiformat Ecosystem & Cryptographic Sealed Holdouts
 
-BioTwinBench `0.12.8` is language-, platform-, and modality-agnostic:
+BioTwinBench `0.12.9` is language-, platform-, and modality-agnostic:
 
 - **Hugging Face Datasets & `lm-evaluation-harness`:** `biotwinbench export-hf --out exports/hf` emits blind and reference JSONL files with attachments, a Hugging Face Dataset Card (`README.md`), and `lm_eval_biotwinbench.yaml`.
 - **Native Bioinformatics Formats:** `biotwinbench export-bio --out exports/bio` exports **11 VCF v4.2** variant panels (`524` real human variants), **14 atomic PDB** files, **48-read FASTQ** telomeric nanopore reads, and **4 executable SBML Level 3 v2** ODE models with valid W3C MathML `<rateRule>` equations (verified zero `libSBML` errors).
@@ -218,7 +231,7 @@ biotwinbench export-kaggle clinical_longitudinal -o exports/clinical_kaggle.py -
 biotwinbench export-inspect vision_bio -o exports/vision_bio_inspect.py
 
 # Export gold-stripped blind evaluation packets & rebuild leaderboard
-biotwinbench export-blind --out exports/blind-0.12.8
+biotwinbench export-blind --out exports/blind-0.12.9
 biotwinbench leaderboard --runs-dir evals/runs
 ```
 

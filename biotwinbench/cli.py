@@ -271,6 +271,20 @@ def cmd_leaderboard(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_aging_validation(args):
+    from .simulators.aging_validation import validate
+
+    report = validate()
+    if args.html:
+        from .simulators.aging_validation_view import render
+
+        page = render(report)
+        args.html.parent.mkdir(parents=True, exist_ok=True)
+        args.html.write_text(page, encoding="utf-8")
+    print(json.dumps(report, indent=2, allow_nan=False))
+    return 0
+
+
 def cmd_aging(args):
     from .simulators import aging
 
@@ -612,6 +626,22 @@ def main(argv: list[str] | None = None) -> int:
     p_active.add_argument("family", choices=["pol_x8", "telo_x8", "ont_x"])
     _seed_options(p_active)
     p_active.set_defaults(func=cmd_experiment)
+
+    from .challenge.aging_leaderboard import command as recovery_leaderboard
+
+    p_board = sub.add_parser("aging-leaderboard", help="Replay the retired matched tissue recovery pilot")
+    p_board.add_argument("--archive", type=Path, default=Path("evals/aging_recovery"))
+    p_board.add_argument("--check", action="store_true", help="Require the saved report and scores to match")
+    p_board.add_argument("--regenerate", action="store_true", help="Resimulate all cases from the retired seed")
+    p_board.add_argument("--workers", type=int, choices=range(1, 9), default=1, help="Workers for regeneration")
+    p_board.add_argument("--json-out", type=Path)
+    p_board.add_argument("--md-out", type=Path)
+    p_board.add_argument("--html", type=Path, help="Write a self-contained interactive leaderboard")
+    p_board.set_defaults(func=recovery_leaderboard)
+
+    p_evidence = sub.add_parser("aging-validation", help="Compare organ and senescence profiles with human measurements")
+    p_evidence.add_argument("--html", type=Path, help="Write a self-contained interactive report")
+    p_evidence.set_defaults(func=cmd_aging_validation)
 
     p_lb = sub.add_parser("leaderboard", help="Grade blind model runs and build leaderboard JSON/Markdown")
     p_lb.add_argument("--runs-dir", default="evals/runs", help="Directory containing per-model run subdirectories")

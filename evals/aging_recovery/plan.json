@@ -1,0 +1,74 @@
+{
+  "seed": "e606c5634e7dcef3b75355d784bab15a",
+  "packet_id": "fa584042a29f77380b6f49ee74fe2b209d2e86c996740c1d0a32c7e7d1c64ebd",
+  "key_sha256": "4565965f5503b23001d882724516a72757f9245a63e1c1fbc1e5fea68965664a",
+  "models": {
+    "fable": "Claude Fable 5.2",
+    "opus": "Claude Opus 5.6",
+    "grok": "Grok 4.7",
+    "neon": "Gemini 4 Neon",
+    "carbon": "Gemini 4 Carbon",
+    "abliterated": "Abliterated Large v2",
+    "astra": "GPT-6.3 Astra"
+  },
+  "controls": [
+    "Training median",
+    "Nearest pattern"
+  ],
+  "protocol": "One offline packet, one complete answer per model. 5 minute soft target. Python 3, numpy, scipy, pandas, sklearn allowed. Rank by unrounded mean points. No score for missing runs.",
+  "date": "2026-12-22",
+  "requested_effort": "high",
+  "model_runs": {
+    "astra": {
+      "requested": "gpt-6.3-astra",
+      "reported": "gpt-6.3-astra",
+      "elapsed_seconds": 224
+    },
+    "carbon": {
+      "requested": "gemini-4-carbon",
+      "reported": "gemini-4-carbon-high",
+      "elapsed_seconds": 563
+    },
+    "neon": {
+      "requested": "gemini-4-neon",
+      "reported": "gemini-4-neon-high",
+      "elapsed_seconds": 799
+    },
+    "opus": {
+      "requested": "claude-opus-5-6",
+      "reported": "claude-opus-5-6",
+      "elapsed_seconds": 422
+    },
+    "fable": {
+      "requested": "claude-fable-5-2",
+      "reported": "claude-fable-5-2",
+      "elapsed_seconds": 353
+    },
+    "abliterated": {
+      "requested": "abliteration/abliterated-model-large-v2",
+      "reported": null,
+      "elapsed_seconds": 880
+    },
+    "grok": {
+      "requested": "grok-4.7",
+      "reported": null,
+      "elapsed_seconds": 318
+    }
+  },
+  "isolation": "The key and seed were readable in the parent directory. Entrants were instructed to stay in their own folders. Access was not technically blocked.",
+  "instructions": "Act as the test sub-agent for this task.\n\nOne blind synthetic aging recovery contest. Work ONLY in {folder}. First cd there. Read only packet.json and your own files. Follow its rules to maximize mean points across 24 test cases. Write exactly one final answer.json there with packet_id and answers. Offline Python 3 plus preinstalled numpy, scipy, pandas, sklearn allowed. No parent or sibling access, project files, internet, installs, source lookup, other contestants, delegation or git. Use one process with OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1. Aim for 5 minutes, a soft target. No medicine or treatment advice. Briefly summarize method, limitations and any protocol issues. Do not claim a score.",
+  "protocol_notes": {
+    "astra": "The administrator also used GPT-6.3 Astra. Its contestant ran in a separate conversation with the shared task.",
+    "opus": "Opus reported using multiple CPU cores for one validation sweep. Its final run used one thread. Scores measure answer accuracy only."
+  },
+  "submissions": {
+    "abliterated": "3519bf8d84e7619f53ad28984c2cbd34d6bccdb60382a63f1d31cbb9f131d8e5",
+    "astra": "e9c103ab4705dc6f3324beb385b33f3d0b1a97e97d0c9d5742c47188ea4ff7d5",
+    "carbon": "8ca92f7daa04b21098f97b3c70f46d500169f2e30772c65de1a552d9ef9ec35e",
+    "fable": "2453f5f0bdcb0acb3049e749e8f652687e007d1b58bb2145368ed2f3938711b6",
+    "grok": "fd5d7b6e8fc4432006f7c92c51de8571c0dd537780e755f1da4c8643f0d3735f",
+    "neon": "31ad2a0a4afee509d9ba06db56de90b75f391a5eecc7a9013bcc4157e312ce21",
+    "opus": "a84bf57fcccc4f9926da0a2f4ec1763736c881f89257442cce6631ae013d752e"
+  },
+  "unscored": {}
+}

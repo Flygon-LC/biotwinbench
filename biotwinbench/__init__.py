@@ -1,6 +1,6 @@
 """BioTwinBench: Multi-scale whole-human computational biology & aging benchmark suite."""
 
-__version__ = "0.12.8"
+__version__ = "0.12.9"
 
 from .grader import grade_submission, grade_task
 from .loader import discover_suites, load_registry, load_suite

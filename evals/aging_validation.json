@@ -1,0 +1,2041 @@
+{
+  "scope": "Descriptive checks against cross-sectional human measurements. No fitting, individual predictions or treatment inference.",
+  "default": {
+    "seed": 42,
+    "arm": "original",
+    "steps_per_year": 12
+  },
+  "organs": {
+    "scope": "Cross-sectional shape checks only. One simulated trajectory is compared separately with each source stratum. Filtration indexing by body surface area differs. No model calibration or individual prediction.",
+    "scoring": "Each series equals 100 at its own anchor. Errors are prediction minus reference in index points. MAE, bias and RMSE omit the anchor and weight the remaining ages or bands equally. Constant stays at 100. Linear passes through 100 at the anchor and the final simulated index.",
+    "profiles": {
+      "grip": {
+        "source": "Dodds et al. (2014), Table 2, median kg. https://doi.org/10.1371/journal.pone.0113637",
+        "ages": [
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80
+        ],
+        "anchor": 30,
+        "n_scored": 6,
+        "predictions": {
+          "model": [
+            105.83461469383913,
+            100.0,
+            93.97608210493263,
+            87.13074874414583,
+            78.80243210388763,
+            70.27253153480673,
+            61.441680851693484
+          ],
+          "constant": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "linear": [
+            107.7116638296613,
+            100.0,
+            92.2883361703387,
+            84.57667234067739,
+            76.8650085110161,
+            69.15334468135478,
+            61.441680851693484
+          ]
+        },
+        "strata": {
+          "male": {
+            "reference": [
+              78.43137254901961,
+              100.0,
+              98.0392156862745,
+              94.11764705882352,
+              88.23529411764706,
+              76.47058823529412,
+              62.745098039215684
+            ],
+            "scores": {
+              "model": {
+                "mae": 9.231268323768015,
+                "bias": -0.09685427549484397,
+                "rmse": 12.552271850179798,
+                "signed_errors": [
+                  27.403242144819515,
+                  0.0,
+                  -4.063133581341873,
+                  -6.986898314677688,
+                  -9.432862013759433,
+                  -6.198056700487385,
+                  -1.3034171875222
+                ]
+              },
+              "constant": {
+                "mae": 16.99346405228758,
+                "bias": 16.99346405228758,
+                "rmse": 20.750990675016396,
+                "signed_errors": [
+                  21.568627450980387,
+                  0.0,
+                  1.9607843137254974,
+                  5.882352941176478,
+                  11.764705882352942,
+                  23.529411764705884,
+                  37.254901960784316
+                ]
+              },
+              "linear": {
+                "mae": 10.760515310469353,
+                "bias": -1.0004182169221234,
+                "rmse": 13.940125630872734,
+                "signed_errors": [
+                  29.28029128064169,
+                  0.0,
+                  -5.750879515935807,
+                  -9.540974718146131,
+                  -11.370285606630958,
+                  -7.317243553939335,
+                  -1.3034171875222
+                ]
+              }
+            }
+          },
+          "female": {
+            "reference": [
+              90.32258064516128,
+              100.0,
+              100.0,
+              93.54838709677419,
+              87.09677419354838,
+              77.41935483870968,
+              61.29032258064516
+            ],
+            "scores": {
+              "model": {
+                "mae": 7.257685660164268,
+                "bias": -2.036554886922211,
+                "rmse": 8.543935203042402,
+                "signed_errors": [
+                  15.512034048677847,
+                  0.0,
+                  -6.02391789506737,
+                  -6.417638352628359,
+                  -8.29434208966076,
+                  -7.1468233039029485,
+                  0.15135827104832345
+                ]
+              },
+              "constant": {
+                "mae": 15.053763440860218,
+                "bias": 15.053763440860218,
+                "rmse": 19.621814613865226,
+                "signed_errors": [
+                  9.677419354838719,
+                  0.0,
+                  0.0,
+                  6.451612903225808,
+                  12.903225806451616,
+                  22.58064516129032,
+                  38.70967741935484
+                ]
+              },
+              "linear": {
+                "mae": 8.786932646865607,
+                "bias": -2.9401188283494903,
+                "rmse": 10.127359814827418,
+                "signed_errors": [
+                  17.389083184500024,
+                  0.0,
+                  -7.711663829661305,
+                  -8.971714756096802,
+                  -10.231765682532284,
+                  -8.266010157354899,
+                  0.15135827104832345
+                ]
+              }
+            }
+          }
+        }
+      },
+      "filtration": {
+        "source": "Fenton et al. (2018), Table 1, mean measured GFR. https://doi.org/10.1186/s12882-018-1126-8",
+        "ages": [
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80
+        ],
+        "anchor": 30,
+        "n_scored": 6,
+        "predictions": {
+          "model": [
+            106.55865080437663,
+            100.0,
+            93.89476411330654,
+            88.04784139475379,
+            82.00717786217852,
+            75.71670275274045,
+            69.05644022228931
+          ],
+          "constant": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "linear": [
+            106.18871195554213,
+            100.0,
+            93.81128804445787,
+            87.62257608891572,
+            81.43386413337359,
+            75.24515217783144,
+            69.05644022228931
+          ]
+        },
+        "strata": {
+          "male": {
+            "reference": [
+              100.0,
+              100.0,
+              96.0,
+              90.0,
+              83.0,
+              77.0,
+              70.0
+            ],
+            "scores": {
+              "model": {
+                "mae": 2.3059540765180038,
+                "bias": -0.11973714172579501,
+                "rmse": 3.021635716205568,
+                "signed_errors": [
+                  6.558650804376626,
+                  0.0,
+                  -2.105235886693464,
+                  -1.9521586052462112,
+                  -0.9928221378214772,
+                  -1.2832972472595543,
+                  -0.9435597777106892
+                ]
+              },
+              "constant": {
+                "mae": 14.0,
+                "bias": 14.0,
+                "rmse": 17.483325389257807,
+                "signed_errors": [
+                  0.0,
+                  0.0,
+                  4.0,
+                  10.0,
+                  17.0,
+                  23.0,
+                  30.0
+                ]
+              },
+              "linear": {
+                "mae": 2.5032318814457,
+                "bias": -0.44032789626498925,
+                "rmse": 3.0321977077090274,
+                "signed_errors": [
+                  6.188711955542132,
+                  0.0,
+                  -2.188711955542132,
+                  -2.3774239110842785,
+                  -1.5661358666264107,
+                  -1.754847822168557,
+                  -0.9435597777106892
+                ]
+              }
+            }
+          },
+          "female": {
+            "reference": [
+              100.0,
+              100.0,
+              95.95959595959596,
+              87.87878787878788,
+              79.7979797979798,
+              71.71717171717171,
+              63.63636363636363
+            ],
+            "scores": {
+              "model": {
+                "mae": 3.4035569753875152,
+                "bias": 2.7152796932910412,
+                "rmse": 4.032411288693533,
+                "signed_errors": [
+                  6.558650804376626,
+                  0.0,
+                  -2.0648318462894224,
+                  0.16905351596591345,
+                  2.2091980641987163,
+                  3.9995310355687366,
+                  5.420076585925678
+                ]
+              },
+              "constant": {
+                "mae": 16.835016835016834,
+                "bias": 16.835016835016834,
+                "rmse": 21.188057538790943,
+                "signed_errors": [
+                  0.0,
+                  0.0,
+                  4.0404040404040416,
+                  12.121212121212125,
+                  20.202020202020194,
+                  28.28282828282829,
+                  36.36363636363637
+                ]
+              },
+              "linear": {
+                "mae": 3.196195507088595,
+                "bias": 2.394688938751847,
+                "rmse": 3.8183988995185745,
+                "signed_errors": [
+                  6.188711955542132,
+                  0.0,
+                  -2.1483079151380906,
+                  -0.25621178987215387,
+                  1.6358843353937829,
+                  3.527980460659734,
+                  5.420076585925678
+                ]
+              }
+            }
+          }
+        }
+      },
+      "pulse_wave_velocity": {
+        "source": "Bia & Z\u00f3calo (2021), Table 8, carotid\u2013femoral median. https://doi.org/10.3390/jcdd8010003",
+        "ages": [
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80
+        ],
+        "anchor": 30,
+        "n_scored": 12,
+        "predictions": {
+          "model": [
+            89.64317698245222,
+            94.76745362488951,
+            100.0,
+            105.34922233782184,
+            110.87219223025984,
+            116.58140966592924,
+            122.48172270783213,
+            128.58145808156468,
+            134.89283045039562,
+            141.4313086639385,
+            148.2327288624422,
+            155.40133538637642,
+            162.9939412531957
+          ],
+          "constant": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "linear": [
+            87.40121174936087,
+            93.70060587468043,
+            100.0,
+            106.29939412531957,
+            112.59878825063913,
+            118.8981823759587,
+            125.19757650127828,
+            131.49697062659783,
+            137.7963647519174,
+            144.095758877237,
+            150.39515300255655,
+            156.69454712787612,
+            162.9939412531957
+          ]
+        },
+        "strata": {
+          "all": {
+            "reference": [
+              86.11111111111111,
+              93.05555555555556,
+              100.0,
+              104.16666666666667,
+              106.94444444444444,
+              108.33333333333333,
+              109.72222222222223,
+              112.5,
+              115.27777777777779,
+              119.44444444444444,
+              126.38888888888889,
+              138.88888888888889,
+              156.94444444444443
+            ],
+            "scores": {
+              "model": {
+                "mae": 11.120916872443344,
+                "bias": 11.120916872443344,
+                "rmse": 13.466822720056305,
+                "signed_errors": [
+                  3.5320658713411035,
+                  1.7118980693339552,
+                  0.0,
+                  1.1825556711551712,
+                  3.9277477858153986,
+                  8.248076332595915,
+                  12.759500485609905,
+                  16.081458081564676,
+                  19.615052672617836,
+                  21.986864219494052,
+                  21.843839973553315,
+                  16.51244649748753,
+                  6.0494968087512575
+                ]
+              },
+              "constant": {
+                "mae": 18.287037037037035,
+                "bias": -14.814814814814815,
+                "rmse": 23.611111111111107,
+                "signed_errors": [
+                  13.888888888888886,
+                  6.944444444444443,
+                  0.0,
+                  -4.166666666666671,
+                  -6.944444444444443,
+                  -8.333333333333329,
+                  -9.722222222222229,
+                  -12.5,
+                  -15.277777777777786,
+                  -19.444444444444443,
+                  -26.388888888888886,
+                  -38.888888888888886,
+                  -56.94444444444443
+                ]
+              },
+              "linear": {
+                "mae": 12.482559728236646,
+                "bias": 12.482559728236646,
+                "rmse": 15.262428690634154,
+                "signed_errors": [
+                  1.2901006382497542,
+                  0.6450503191248771,
+                  0.0,
+                  2.1327274586528944,
+                  5.654343806194689,
+                  10.564849042625369,
+                  15.475354279056049,
+                  18.99697062659783,
+                  22.51858697413961,
+                  24.651314432792546,
+                  24.00626411366767,
+                  17.805658238987235,
+                  6.0494968087512575
+                ]
+              }
+            }
+          }
+        },
+        "levels": {
+          "units": "m/s",
+          "model": [
+            5.8,
+            6.131545640466916,
+            6.470096437049925,
+            6.816196280939215,
+            7.173537759169186,
+            7.542929633057865,
+            7.924685576956816,
+            8.319344338042159,
+            8.727696216806843,
+            9.150742062738566,
+            9.59080050867075,
+            10.054616263961945,
+            10.545865185630262
+          ],
+          "reference": {
+            "all": [
+              6.2,
+              6.7,
+              7.2,
+              7.5,
+              7.7,
+              7.8,
+              7.9,
+              8.1,
+              8.3,
+              8.6,
+              9.1,
+              10.0,
+              11.3
+            ]
+          },
+          "limit": "The aortic proxy has no instrument or path-length model."
+        }
+      },
+      "hemoglobin": {
+        "source": "NCHS, NHANES II (1976\u201380), Tables 1\u20132, means. https://www.cdc.gov/nchs/data/series/sr_11/sr11_232.pdf#page=21",
+        "ages": [
+          [
+            25,
+            34
+          ],
+          [
+            35,
+            44
+          ],
+          [
+            45,
+            54
+          ],
+          [
+            55,
+            64
+          ],
+          [
+            65,
+            74
+          ]
+        ],
+        "anchor": [
+          25,
+          34
+        ],
+        "n_scored": 4,
+        "predictions": {
+          "model": [
+            100.0,
+            98.2953421218675,
+            96.44559088625748,
+            92.55302275948303,
+            87.88443699887316
+          ],
+          "constant": [
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "linear": [
+            100.0,
+            96.9711092497183,
+            93.94221849943658,
+            90.91332774915486,
+            87.88443699887316
+          ]
+        },
+        "strata": {
+          "male": {
+            "reference": [
+              100.0,
+              99.34640522875816,
+              98.69281045751633,
+              98.69281045751633,
+              96.73202614379085
+            ],
+            "scores": {
+              "model": {
+                "mae": 4.571414880275125,
+                "bias": -4.571414880275125,
+                "rmse": 5.525657338957553,
+                "signed_errors": [
+                  0.0,
+                  -1.051063106890652,
+                  -2.247219571258853,
+                  -6.139787698033302,
+                  -8.847589144917691
+                ]
+              },
+              "constant": {
+                "mae": 1.6339869281045836,
+                "bias": 1.6339869281045836,
+                "rmse": 1.9055398349167703,
+                "signed_errors": [
+                  0.0,
+                  0.653594771241842,
+                  1.3071895424836697,
+                  1.3071895424836697,
+                  3.267973856209153
+                ]
+              },
+              "linear": {
+                "mae": 5.938239947599694,
+                "bias": -5.938239947599694,
+                "rmse": 6.461624018526137,
+                "signed_errors": [
+                  0.0,
+                  -2.375295979039862,
+                  -4.750591958079752,
+                  -7.779482708361471,
+                  -8.847589144917691
+                ]
+              }
+            }
+          },
+          "female": {
+            "reference": [
+              100.0,
+              100.75187969924812,
+              102.25563909774435,
+              103.00751879699249,
+              103.00751879699249
+            ],
+            "scores": {
+              "model": {
+                "mae": 8.461040906124069,
+                "bias": -8.461040906124069,
+                "rmse": 9.718478887662847,
+                "signed_errors": [
+                  0.0,
+                  -2.4565375773806153,
+                  -5.810048211486873,
+                  -10.454496037509458,
+                  -15.12308179811933
+                ]
+              },
+              "constant": {
+                "mae": 2.2556390977443606,
+                "bias": -2.2556390977443606,
+                "rmse": 2.4363686836119776,
+                "signed_errors": [
+                  0.0,
+                  -0.7518796992481214,
+                  -2.25563909774435,
+                  -3.0075187969924855,
+                  -3.0075187969924855
+                ]
+              },
+              "linear": {
+                "mae": 9.827865973448638,
+                "bias": -9.827865973448638,
+                "rmse": 10.70495501404151,
+                "signed_errors": [
+                  0.0,
+                  -3.7807704495298253,
+                  -8.313420598307772,
+                  -12.094191047837626,
+                  -15.12308179811933
+                ]
+              }
+            }
+          }
+        },
+        "levels": {
+          "units": "g/dL",
+          "model": [
+            14.411675508011081,
+            14.166005746092878,
+            13.899425600311337,
+            13.338441312952337,
+            12.66561988232003
+          ],
+          "reference": {
+            "male": [
+              15.3,
+              15.2,
+              15.1,
+              15.1,
+              14.8
+            ],
+            "female": [
+              13.3,
+              13.4,
+              13.6,
+              13.7,
+              13.7
+            ]
+          },
+          "limit": "Model ages weighted uniformly in each inclusive band. Survey weights differ."
+        }
+      }
+    }
+  },
+  "markers": {
+    "scope": "Exploratory ordering of cross-sectional marker changes. No fitting or clinical inference.",
+    "source": {
+      "citation": "Idda et al. (2020), Tables 1\u20132 and Figures 1\u20139",
+      "url": "https://doi.org/10.18632/aging.102903",
+      "cores_per_tissue_per_age_group": 5,
+      "measurement": "Old divided by middle-aged fold in percentage positive for each stain."
+    },
+    "design": {
+      "run": "Uninjured baseline, seed 42, original arm, ages 20\u2013100.",
+      "model": "Persistent plus transient fractions of all tissue sites.",
+      "age_only": "Age divided by 1000, identical across systems.",
+      "pooled_age_only": "Mean model burden across all ten systems at each age.",
+      "ratio": "Old mean divided by middle-aged mean, equal weight per integer age.",
+      "age_sensitivity": "Strictly separated ratio ranges under arbitrary weights within each age band.",
+      "regions": "Geometric mean within system. Also report each duplicate region alone.",
+      "concordance": "One point per matching system pair, half for a predicted tie. Exclude observed ties. Relative tie tolerance 1e-12."
+    },
+    "limitations": [
+      "A stain cannot identify a latent cell state or the duration of senescence.",
+      "Different donor ages alone can rank systems. Age ranges are not confidence intervals.",
+      "Published folds are rounded. Unmarked contrasts are included regardless of significance.",
+      "Pairs share systems. Small samples and cell composition can change the ordering."
+    ],
+    "markers": {
+      "p16": {
+        "systems": {
+          "integumentary_sensory": {
+            "middle_ages": [
+              41,
+              46
+            ],
+            "old_ages": [
+              70,
+              90
+            ],
+            "regions": [
+              {
+                "panel": "2A",
+                "tissue": "Epidermis",
+                "middle_fold_vs_young": 0.73,
+                "old_fold_vs_young": 21.41,
+                "marker_ratio": 29.328767123287673,
+                "old_vs_middle_p_less_than": 0.05
+              }
+            ],
+            "model": {
+              "ratio": 4.753482233966839,
+              "min_ratio": 2.753718455976726,
+              "max_ratio": 7.773602471055585
+            },
+            "age_only": {
+              "ratio": 1.839080459770115,
+              "min_ratio": 1.5217391304347827,
+              "max_ratio": 2.195121951219512
+            },
+            "pooled_age_only": {
+              "ratio": 4.796204493460035,
+              "min_ratio": 2.757393743938547,
+              "max_ratio": 7.8942803989859796
+            },
+            "marker_ratio": 29.328767123287673
+          },
+          "renal": {
+            "middle_ages": [
+              41,
+              50
+            ],
+            "old_ages": [
+              71,
+              79
+            ],
+            "regions": [
+              {
+                "panel": "3A",
+                "tissue": "Renal cortex",
+                "middle_fold_vs_young": 2.67,
+                "old_fold_vs_young": 7.21,
+                "marker_ratio": 2.700374531835206,
+                "old_vs_middle_p_less_than": null
+              }
+            ],
+            "model": {
+              "ratio": 3.7023844412373954,
+              "min_ratio": 2.5553184828721704,
+              "max_ratio": 5.379376026993601
+            },
+            "age_only": {
+              "ratio": 1.6483516483516483,
+              "min_ratio": 1.4199999999999997,
+              "max_ratio": 1.9268292682926829
+            },
+            "pooled_age_only": {
+              "ratio": 3.462490757141558,
+              "min_ratio": 2.4214768813847027,
+              "max_ratio": 4.978853910376914
+            },
+            "marker_ratio": 2.700374531835206
+          },
+          "metabolic_hepatic": {
+            "middle_ages": [
+              41,
+              54
+            ],
+            "old_ages": [
+              70,
+              84
+            ],
+            "regions": [
+              {
+                "panel": "4A",
+                "tissue": "Liver",
+                "middle_fold_vs_young": 0.37,
+                "old_fold_vs_young": 2.16,
+                "marker_ratio": 5.837837837837839,
+                "old_vs_middle_p_less_than": 0.01
+              }
+            ],
+            "model": {
+              "ratio": 3.6358451597679284,
+              "min_ratio": 2.0077875893901633,
+              "max_ratio": 6.56745856332504
+            },
+            "age_only": {
+              "ratio": 1.6210526315789473,
+              "min_ratio": 1.2962962962962965,
+              "max_ratio": 2.048780487804878
+            },
+            "pooled_age_only": {
+              "ratio": 3.4668767075468936,
+              "min_ratio": 1.9574230507658454,
+              "max_ratio": 6.1391904805844035
+            },
+            "marker_ratio": 5.837837837837839
+          },
+          "gi_microbiome": {
+            "middle_ages": [
+              43,
+              59
+            ],
+            "old_ages": [
+              71,
+              77
+            ],
+            "regions": [
+              {
+                "panel": "5A",
+                "tissue": "Colon",
+                "middle_fold_vs_young": 1.67,
+                "old_fold_vs_young": 1.73,
+                "marker_ratio": 1.035928143712575,
+                "old_vs_middle_p_less_than": null
+              }
+            ],
+            "model": {
+              "ratio": 2.535632111112751,
+              "min_ratio": 1.6271457745548914,
+              "max_ratio": 4.122588816483457
+            },
+            "age_only": {
+              "ratio": 1.4509803921568627,
+              "min_ratio": 1.2033898305084745,
+              "max_ratio": 1.7906976744186047
+            },
+            "pooled_age_only": {
+              "ratio": 2.5797610377561977,
+              "min_ratio": 1.6461017493484755,
+              "max_ratio": 4.193742351722667
+            },
+            "marker_ratio": 1.035928143712575
+          },
+          "immune_hematopoietic": {
+            "middle_ages": [
+              41,
+              48
+            ],
+            "old_ages": [
+              70,
+              83
+            ],
+            "regions": [
+              {
+                "panel": "6A",
+                "tissue": "Spleen",
+                "middle_fold_vs_young": 0.5,
+                "old_fold_vs_young": 4.17,
+                "marker_ratio": 8.34,
+                "old_vs_middle_p_less_than": 0.05
+              }
+            ],
+            "model": {
+              "ratio": 3.8635165816849524,
+              "min_ratio": 2.517559335913058,
+              "max_ratio": 5.859279018781382
+            },
+            "age_only": {
+              "ratio": 1.7191011235955056,
+              "min_ratio": 1.4583333333333335,
+              "max_ratio": 2.024390243902439
+            },
+            "pooled_age_only": {
+              "ratio": 3.8911741797349957,
+              "min_ratio": 2.5318678010054763,
+              "max_ratio": 5.887197913141359
+            },
+            "marker_ratio": 8.34
+          },
+          "neuro_brain": {
+            "middle_ages": [
+              40,
+              55
+            ],
+            "old_ages": [
+              66,
+              79
+            ],
+            "regions": [
+              {
+                "panel": "7A",
+                "tissue": "Brain cortex",
+                "middle_fold_vs_young": 2.81,
+                "old_fold_vs_young": 3.27,
+                "marker_ratio": 1.1637010676156583,
+                "old_vs_middle_p_less_than": null
+              }
+            ],
+            "model": {
+              "ratio": 2.89260328386908,
+              "min_ratio": 1.6034476418579142,
+              "max_ratio": 5.270012502577608
+            },
+            "age_only": {
+              "ratio": 1.526315789473684,
+              "min_ratio": 1.2,
+              "max_ratio": 1.975
+            },
+            "pooled_age_only": {
+              "ratio": 2.8551966987948,
+              "min_ratio": 1.5906276327828341,
+              "max_ratio": 5.207141641170403
+            },
+            "marker_ratio": 1.1637010676156583
+          },
+          "pulmonary": {
+            "middle_ages": [
+              51,
+              55
+            ],
+            "old_ages": [
+              74,
+              76
+            ],
+            "regions": [
+              {
+                "panel": "8A",
+                "tissue": "Lung",
+                "middle_fold_vs_young": 1.43,
+                "old_fold_vs_young": 1.37,
+                "marker_ratio": 0.9580419580419581,
+                "old_vs_middle_p_less_than": null
+              }
+            ],
+            "model": {
+              "ratio": 2.4116349201681127,
+              "min_ratio": 2.136936780493039,
+              "max_ratio": 2.7271352602539425
+            },
+            "age_only": {
+              "ratio": 1.4150943396226414,
+              "min_ratio": 1.3454545454545455,
+              "max_ratio": 1.4901960784313726
+            },
+            "pooled_age_only": {
+              "ratio": 2.5120633956711798,
+              "min_ratio": 2.2134671670153514,
+              "max_ratio": 2.857200655879183
+            },
+            "marker_ratio": 0.9580419580419581
+          }
+        },
+        "scores": {
+          "model": {
+            "pairs": 21,
+            "observed_ties_excluded": 0,
+            "concordant": 20,
+            "discordant": 1,
+            "discordant_pairs_higher_marker_first": [
+              [
+                "metabolic_hepatic",
+                "renal"
+              ]
+            ],
+            "ties": 0,
+            "concordance": 0.9523809523809523,
+            "age_sensitivity": {
+              "always_concordant": 1,
+              "always_discordant": 0,
+              "unresolved": 20
+            }
+          },
+          "age_only": {
+            "pairs": 21,
+            "observed_ties_excluded": 0,
+            "concordant": 20,
+            "discordant": 1,
+            "discordant_pairs_higher_marker_first": [
+              [
+                "metabolic_hepatic",
+                "renal"
+              ]
+            ],
+            "ties": 0,
+            "concordance": 0.9523809523809523,
+            "age_sensitivity": {
+              "always_concordant": 1,
+              "always_discordant": 0,
+              "unresolved": 20
+            }
+          },
+          "pooled_age_only": {
+            "pairs": 21,
+            "observed_ties_excluded": 0,
+            "concordant": 21,
+            "discordant": 0,
+            "discordant_pairs_higher_marker_first": [],
+            "ties": 0,
+            "concordance": 1.0,
+            "age_sensitivity": {
+              "always_concordant": 0,
+              "always_discordant": 0,
+              "unresolved": 21
+            }
+          }
+        },
+        "label_permutation": {
+          "scope": "All curve assignments including identity. Descriptive counts only, no p-value.",
+          "permutations": 5040,
+          "at_least_observed": 4032,
+          "equal_observed": 2514,
+          "below_observed": 1008,
+          "identity_concordance": 0.9523809523809523,
+          "mean_concordance": 0.9569160997732427
+        },
+        "region_sensitivity": {},
+        "excluded": [
+          {
+            "panel": "1A",
+            "tissue": "Exocrine pancreas",
+            "reason": "unmapped_tissue"
+          },
+          {
+            "panel": "1C",
+            "tissue": "Endocrine pancreas",
+            "reason": "unmapped_tissue"
+          },
+          {
+            "panel": "2C",
+            "tissue": "Dermis",
+            "reason": "undetected"
+          },
+          {
+            "panel": "9A",
+            "tissue": "Skeletal muscle",
+            "reason": "undetected"
+          },
+          {
+            "panel": "9C",
+            "tissue": "Cardiac muscle",
+            "reason": "undetected"
+          }
+        ]
+      },
+      "p21": {
+        "systems": {
+          "integumentary_sensory": {
+            "middle_ages": [
+              41,
+              46
+            ],
+            "old_ages": [
+              70,
+              90
+            ],
+            "regions": [
+              {
+                "panel": "2B",
+                "tissue": "Epidermis",
+                "middle_fold_vs_young": 3.41,
+                "old_fold_vs_young": 4.8,
+                "marker_ratio": 1.407624633431085,
+                "old_vs_middle_p_less_than": null
+              },
+              {
+                "panel": "2D",
+                "tissue": "Dermis",
+                "middle_fold_vs_young": 2.47,
+                "old_fold_vs_young": 7.73,
+                "marker_ratio": 3.1295546558704452,
+                "old_vs_middle_p_less_than": 0.01
+              }
+            ],
+            "model": {
+              "ratio": 4.753482233966839,
+              "min_ratio": 2.753718455976726,
+              "max_ratio": 7.773602471055585
+            },
+            "age_only": {
+              "ratio": 1.839080459770115,
+              "min_ratio": 1.5217391304347827,
+              "max_ratio": 2.195121951219512
+            },
+            "pooled_age_only": {
+              "ratio": 4.796204493460035,
+              "min_ratio": 2.757393743938547,
+              "max_ratio": 7.8942803989859796
+            },
+            "marker_ratio": 2.0988659378988883
+          },
+          "renal": {
+            "middle_ages": [
+              41,
+              50
+            ],
+            "old_ages": [
+              71,
+              79
+            ],
+            "regions": [
+              {
+                "panel": "3B",
+                "tissue": "Renal cortex",
+                "middle_fold_vs_young": 3.89,
+                "old_fold_vs_young": 10.97,
+                "marker_ratio": 2.8200514138817483,
+                "old_vs_middle_p_less_than": 0.05
+              }
+            ],
+            "model": {
+              "ratio": 3.7023844412373954,
+              "min_ratio": 2.5553184828721704,
+              "max_ratio": 5.379376026993601
+            },
+            "age_only": {
+              "ratio": 1.6483516483516483,
+              "min_ratio": 1.4199999999999997,
+              "max_ratio": 1.9268292682926829
+            },
+            "pooled_age_only": {
+              "ratio": 3.462490757141558,
+              "min_ratio": 2.4214768813847027,
+              "max_ratio": 4.978853910376914
+            },
+            "marker_ratio": 2.8200514138817483
+          },
+          "metabolic_hepatic": {
+            "middle_ages": [
+              41,
+              54
+            ],
+            "old_ages": [
+              70,
+              84
+            ],
+            "regions": [
+              {
+                "panel": "4B",
+                "tissue": "Liver",
+                "middle_fold_vs_young": 0.19,
+                "old_fold_vs_young": 0.99,
+                "marker_ratio": 5.2105263157894735,
+                "old_vs_middle_p_less_than": null
+              }
+            ],
+            "model": {
+              "ratio": 3.6358451597679284,
+              "min_ratio": 2.0077875893901633,
+              "max_ratio": 6.56745856332504
+            },
+            "age_only": {
+              "ratio": 1.6210526315789473,
+              "min_ratio": 1.2962962962962965,
+              "max_ratio": 2.048780487804878
+            },
+            "pooled_age_only": {
+              "ratio": 3.4668767075468936,
+              "min_ratio": 1.9574230507658454,
+              "max_ratio": 6.1391904805844035
+            },
+            "marker_ratio": 5.2105263157894735
+          },
+          "gi_microbiome": {
+            "middle_ages": [
+              43,
+              59
+            ],
+            "old_ages": [
+              71,
+              77
+            ],
+            "regions": [
+              {
+                "panel": "5B",
+                "tissue": "Colon",
+                "middle_fold_vs_young": 1.4,
+                "old_fold_vs_young": 1.68,
+                "marker_ratio": 1.2,
+                "old_vs_middle_p_less_than": null
+              }
+            ],
+            "model": {
+              "ratio": 2.535632111112751,
+              "min_ratio": 1.6271457745548914,
+              "max_ratio": 4.122588816483457
+            },
+            "age_only": {
+              "ratio": 1.4509803921568627,
+              "min_ratio": 1.2033898305084745,
+              "max_ratio": 1.7906976744186047
+            },
+            "pooled_age_only": {
+              "ratio": 2.5797610377561977,
+              "min_ratio": 1.6461017493484755,
+              "max_ratio": 4.193742351722667
+            },
+            "marker_ratio": 1.2
+          },
+          "pulmonary": {
+            "middle_ages": [
+              51,
+              55
+            ],
+            "old_ages": [
+              74,
+              76
+            ],
+            "regions": [
+              {
+                "panel": "8B",
+                "tissue": "Lung",
+                "middle_fold_vs_young": 0.85,
+                "old_fold_vs_young": 0.98,
+                "marker_ratio": 1.1529411764705881,
+                "old_vs_middle_p_less_than": null
+              }
+            ],
+            "model": {
+              "ratio": 2.4116349201681127,
+              "min_ratio": 2.136936780493039,
+              "max_ratio": 2.7271352602539425
+            },
+            "age_only": {
+              "ratio": 1.4150943396226414,
+              "min_ratio": 1.3454545454545455,
+              "max_ratio": 1.4901960784313726
+            },
+            "pooled_age_only": {
+              "ratio": 2.5120633956711798,
+              "min_ratio": 2.2134671670153514,
+              "max_ratio": 2.857200655879183
+            },
+            "marker_ratio": 1.1529411764705881
+          }
+        },
+        "scores": {
+          "model": {
+            "pairs": 10,
+            "observed_ties_excluded": 0,
+            "concordant": 7,
+            "discordant": 3,
+            "discordant_pairs_higher_marker_first": [
+              [
+                "metabolic_hepatic",
+                "integumentary_sensory"
+              ],
+              [
+                "renal",
+                "integumentary_sensory"
+              ],
+              [
+                "metabolic_hepatic",
+                "renal"
+              ]
+            ],
+            "ties": 0,
+            "concordance": 0.7,
+            "age_sensitivity": {
+              "always_concordant": 1,
+              "always_discordant": 0,
+              "unresolved": 9
+            }
+          },
+          "age_only": {
+            "pairs": 10,
+            "observed_ties_excluded": 0,
+            "concordant": 7,
+            "discordant": 3,
+            "discordant_pairs_higher_marker_first": [
+              [
+                "metabolic_hepatic",
+                "integumentary_sensory"
+              ],
+              [
+                "renal",
+                "integumentary_sensory"
+              ],
+              [
+                "metabolic_hepatic",
+                "renal"
+              ]
+            ],
+            "ties": 0,
+            "concordance": 0.7,
+            "age_sensitivity": {
+              "always_concordant": 1,
+              "always_discordant": 0,
+              "unresolved": 9
+            }
+          },
+          "pooled_age_only": {
+            "pairs": 10,
+            "observed_ties_excluded": 0,
+            "concordant": 8,
+            "discordant": 2,
+            "discordant_pairs_higher_marker_first": [
+              [
+                "metabolic_hepatic",
+                "integumentary_sensory"
+              ],
+              [
+                "renal",
+                "integumentary_sensory"
+              ]
+            ],
+            "ties": 0,
+            "concordance": 0.8,
+            "age_sensitivity": {
+              "always_concordant": 0,
+              "always_discordant": 0,
+              "unresolved": 10
+            }
+          }
+        },
+        "label_permutation": {
+          "scope": "All curve assignments including identity. Descriptive counts only, no p-value.",
+          "permutations": 120,
+          "at_least_observed": 99,
+          "equal_observed": 60,
+          "below_observed": 21,
+          "identity_concordance": 0.7,
+          "mean_concordance": 0.715
+        },
+        "region_sensitivity": {
+          "2B": {
+            "model": 0.7,
+            "age_only": 0.7,
+            "pooled_age_only": 0.8
+          },
+          "2D": {
+            "model": 0.8,
+            "age_only": 0.8,
+            "pooled_age_only": 0.9
+          }
+        },
+        "excluded": [
+          {
+            "panel": "1B",
+            "tissue": "Exocrine pancreas",
+            "reason": "unmapped_tissue"
+          },
+          {
+            "panel": "1D",
+            "tissue": "Endocrine pancreas",
+            "reason": "unmapped_tissue"
+          },
+          {
+            "panel": "6B",
+            "tissue": "Spleen",
+            "reason": "undetected"
+          },
+          {
+            "panel": "7B",
+            "tissue": "Brain cortex",
+            "reason": "undetected"
+          },
+          {
+            "panel": "9B",
+            "tissue": "Skeletal muscle",
+            "reason": "undetected"
+          },
+          {
+            "panel": "9D",
+            "tissue": "Cardiac muscle",
+            "reason": "undetected"
+          }
+        ]
+      }
+    }
+  },
+  "sensitivity": {
+    "design": "Five seeds on both developmental arms. Both body engines receive identical age-20 reserves. MAE in index points, difference = coupled minus legacy. Negative favors the coupled simulator. Counts are paired checks, not independent donors.",
+    "pairs": [
+      {
+        "seed": 42,
+        "arm": "original",
+        "mae": {
+          "grip": {
+            "male": {
+              "model": 9.231268323768015,
+              "constant": 16.99346405228758,
+              "linear": 10.760515310469353,
+              "legacy": 10.943497421732445
+            },
+            "female": {
+              "model": 7.257685660164268,
+              "constant": 15.053763440860218,
+              "linear": 8.786932646865607,
+              "legacy": 8.91946200111259
+            }
+          },
+          "filtration": {
+            "male": {
+              "model": 2.3059540765180038,
+              "constant": 14.0,
+              "linear": 2.5032318814457,
+              "legacy": 3.589126202094697
+            },
+            "female": {
+              "model": 3.4035569753875152,
+              "constant": 16.835016835016834,
+              "linear": 3.196195507088595,
+              "legacy": 2.223496895325732
+            }
+          },
+          "pulse_wave_velocity": {
+            "all": {
+              "model": 11.120916872443344,
+              "constant": 18.287037037037035,
+              "linear": 12.482559728236646,
+              "legacy": 19.22733979906833
+            }
+          },
+          "hemoglobin": {
+            "male": {
+              "model": 4.571414880275125,
+              "constant": 1.6339869281045836,
+              "linear": 5.938239947599694,
+              "legacy": 6.8632852586397775
+            },
+            "female": {
+              "model": 8.461040906124069,
+              "constant": 2.2556390977443606,
+              "linear": 9.827865973448638,
+              "legacy": 10.752911284488722
+            }
+          }
+        }
+      },
+      {
+        "seed": 42,
+        "arm": "reciprocal",
+        "mae": {
+          "grip": {
+            "male": {
+              "model": 10.241430025488592,
+              "constant": 16.99346405228758,
+              "linear": 11.821198594486816,
+              "legacy": 12.472252827261192
+            },
+            "female": {
+              "model": 8.217394604868737,
+              "constant": 15.053763440860218,
+              "linear": 9.797163173866961,
+              "legacy": 10.448217406641335
+            }
+          },
+          "filtration": {
+            "male": {
+              "model": 2.716087632002131,
+              "constant": 14.0,
+              "linear": 3.0595534888389913,
+              "legacy": 4.388590870018497
+            },
+            "female": {
+              "model": 3.040599308106232,
+              "constant": 16.835016835016834,
+              "linear": 2.9180347033919496,
+              "legacy": 1.7786331900212662
+            }
+          },
+          "pulse_wave_velocity": {
+            "all": {
+              "model": 12.692783188928923,
+              "constant": 18.287037037037035,
+              "linear": 14.138505431618816,
+              "legacy": 22.252165582849525
+            }
+          },
+          "hemoglobin": {
+            "male": {
+              "model": 5.568143675535826,
+              "constant": 1.6339869281045836,
+              "linear": 6.956137842274565,
+              "legacy": 8.301258841042895
+            },
+            "female": {
+              "model": 9.45776970138477,
+              "constant": 2.2556390977443606,
+              "linear": 10.845763868123509,
+              "legacy": 12.190884866891839
+            }
+          }
+        }
+      },
+      {
+        "seed": 0,
+        "arm": "original",
+        "mae": {
+          "grip": {
+            "male": {
+              "model": 8.952068942728092,
+              "constant": 16.99346405228758,
+              "linear": 10.452356757876002,
+              "legacy": 10.481480143365287
+            },
+            "female": {
+              "model": 7.171085374495188,
+              "constant": 15.053763440860218,
+              "linear": 8.6713731896431,
+              "legacy": 8.45744472274543
+            }
+          },
+          "filtration": {
+            "male": {
+              "model": 2.1802082872469413,
+              "constant": 14.0,
+              "linear": 2.3340048075552056,
+              "legacy": 3.327880046625547
+            },
+            "female": {
+              "model": 3.5143350334603993,
+              "constant": 16.835016835016834,
+              "linear": 3.280809044033848,
+              "legacy": 2.3913031781957663
+            }
+          },
+          "pulse_wave_velocity": {
+            "all": {
+              "model": 10.770908924896425,
+              "constant": 18.287037037037035,
+              "linear": 12.089446003481022,
+              "legacy": 18.351450549626644
+            }
+          },
+          "hemoglobin": {
+            "male": {
+              "model": 4.204054500001998,
+              "constant": 1.6339869281045836,
+              "linear": 5.551579172942333,
+              "legacy": 6.34220788778293
+            },
+            "female": {
+              "model": 8.093680525850942,
+              "constant": 2.2556390977443606,
+              "linear": 9.441205198791277,
+              "legacy": 10.231833913631874
+            }
+          }
+        }
+      },
+      {
+        "seed": 0,
+        "arm": "reciprocal",
+        "mae": {
+          "grip": {
+            "male": {
+              "model": 9.933399038504612,
+              "constant": 16.99346405228758,
+              "linear": 11.495671652711115,
+              "legacy": 11.949571819108158
+            },
+            "female": {
+              "model": 7.909363617884757,
+              "constant": 15.053763440860218,
+              "linear": 9.471636232091258,
+              "legacy": 9.925536398488301
+            }
+          },
+          "filtration": {
+            "male": {
+              "model": 2.5789911282248283,
+              "constant": 14.0,
+              "linear": 2.8754425538335604,
+              "legacy": 4.10065032496955
+            },
+            "female": {
+              "model": 3.1541111210912773,
+              "constant": 16.835016835016834,
+              "linear": 3.0100901708946672,
+              "legacy": 1.8881562228365532
+            }
+          },
+          "pulse_wave_velocity": {
+            "all": {
+              "model": 12.337658209108753,
+              "constant": 18.287037037037035,
+              "linear": 13.737336860952263,
+              "legacy": 21.323950905319144
+            }
+          },
+          "hemoglobin": {
+            "male": {
+              "model": 5.181939336638887,
+              "constant": 1.6339869281045836,
+              "linear": 6.573168954148819,
+              "legacy": 7.745393702540852
+            },
+            "female": {
+              "model": 9.071565362487831,
+              "constant": 2.2556390977443606,
+              "linear": 10.462794979997764,
+              "legacy": 11.635019728389796
+            }
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "arm": "original",
+        "mae": {
+          "grip": {
+            "male": {
+              "model": 9.415881629213796,
+              "constant": 16.99346405228758,
+              "linear": 10.964621411645993,
+              "legacy": 11.24883604481341
+            },
+            "female": {
+              "model": 7.3918462085939405,
+              "constant": 15.053763440860218,
+              "linear": 8.940585991026136,
+              "legacy": 9.224800624193554
+            }
+          },
+          "filtration": {
+            "male": {
+              "model": 2.3894477846854962,
+              "constant": 14.0,
+              "linear": 2.6158555348928068,
+              "legacy": 3.763195320936674
+            },
+            "female": {
+              "model": 3.329414740076403,
+              "constant": 16.835016835016834,
+              "linear": 3.139883680365042,
+              "legacy": 2.1120379320029166
+            }
+          },
+          "pulse_wave_velocity": {
+            "all": {
+              "model": 11.355386855971664,
+              "constant": 18.287037037037035,
+              "linear": 12.745291884178485,
+              "legacy": 19.809721054431023
+            }
+          },
+          "hemoglobin": {
+            "male": {
+              "model": 4.811310711543598,
+              "constant": 1.6339869281045836,
+              "linear": 6.185562107027977,
+              "legacy": 7.205338454207933
+            },
+            "female": {
+              "model": 8.700936737392542,
+              "constant": 2.2556390977443606,
+              "linear": 10.07518813287692,
+              "legacy": 11.094964480056877
+            }
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "arm": "reciprocal",
+        "mae": {
+          "grip": {
+            "male": {
+              "model": 10.45221838463956,
+              "constant": 16.99346405228758,
+              "linear": 12.043882258776813,
+              "legacy": 12.829402969901517
+            },
+            "female": {
+              "model": 8.428182964019703,
+              "constant": 15.053763440860218,
+              "linear": 10.01984683815696,
+              "legacy": 10.805367549281664
+            }
+          },
+          "filtration": {
+            "male": {
+              "model": 2.8104353176932926,
+              "constant": 14.0,
+              "linear": 3.185794291274943,
+              "legacy": 4.584439692870039
+            },
+            "female": {
+              "model": 2.971784337336434,
+              "constant": 16.835016835016834,
+              "linear": 2.8549143021739796,
+              "legacy": 1.7494228578532034
+            }
+          },
+          "pulse_wave_velocity": {
+            "all": {
+              "model": 12.944255559350387,
+              "constant": 18.287037037037035,
+              "linear": 14.41981066375853,
+              "legacy": 22.89472799071851
+            }
+          },
+          "hemoglobin": {
+            "male": {
+              "model": 5.823294730988277,
+              "constant": 1.6339869281045836,
+              "linear": 7.204020440222031,
+              "legacy": 8.671728679820092
+            },
+            "female": {
+              "model": 9.712920756837221,
+              "constant": 2.2556390977443606,
+              "linear": 11.093646466070975,
+              "legacy": 12.561354705669036
+            }
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "arm": "original",
+        "mae": {
+          "grip": {
+            "male": {
+              "model": 9.147005694943,
+              "constant": 16.99346405228758,
+              "linear": 10.667591437580322,
+              "legacy": 10.804570874562856
+            },
+            "female": {
+              "model": 7.231500451894896,
+              "constant": 15.053763440860218,
+              "linear": 8.75208619453222,
+              "legacy": 8.780535453943001
+            }
+          },
+          "filtration": {
+            "male": {
+              "model": 2.2679843072580965,
+              "constant": 14.0,
+              "linear": 2.452134923641642,
+              "legacy": 3.5104254609984573
+            },
+            "female": {
+              "model": 3.4370474840576137,
+              "constant": 16.835016835016834,
+              "linear": 3.2217439859906243,
+              "legacy": 2.2739994158816814
+            }
+          },
+          "pulse_wave_velocity": {
+            "all": {
+              "model": 11.013428300358337,
+              "constant": 18.287037037037035,
+              "linear": 12.362300069390523,
+              "legacy": 18.962385684639795
+            }
+          },
+          "hemoglobin": {
+            "male": {
+              "model": 4.462090869523827,
+              "constant": 1.6339869281045836,
+              "linear": 5.824241138572614,
+              "legacy": 6.707980877189424
+            },
+            "female": {
+              "model": 8.351716895372771,
+              "constant": 2.2556390977443606,
+              "linear": 9.713867164421558,
+              "legacy": 10.597606903038368
+            }
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "arm": "reciprocal",
+        "mae": {
+          "grip": {
+            "male": {
+              "model": 10.150464093844388,
+              "constant": 16.99346405228758,
+              "linear": 11.725064522057693,
+              "legacy": 12.316530522257557
+            },
+            "female": {
+              "model": 8.126428673224533,
+              "constant": 15.053763440860218,
+              "linear": 9.701029101437838,
+              "legacy": 10.2924951016377
+            }
+          },
+          "filtration": {
+            "male": {
+              "model": 2.6753915048537302,
+              "constant": 14.0,
+              "linear": 3.005001714445669,
+              "legacy": 4.303234421161626
+            },
+            "female": {
+              "model": 3.070292317760567,
+              "constant": 16.835016835016834,
+              "linear": 2.9453105905886154,
+              "legacy": 1.8007789864826538
+            }
+          },
+          "pulse_wave_velocity": {
+            "all": {
+              "model": 12.587930876468526,
+              "constant": 18.287037037037035,
+              "linear": 14.020101341444567,
+              "legacy": 21.977355797778188
+            }
+          },
+          "hemoglobin": {
+            "male": {
+              "model": 5.454530081143954,
+              "constant": 1.6339869281045836,
+              "linear": 6.8443126327504835,
+              "legacy": 8.137616439123438
+            },
+            "female": {
+              "model": 9.344156106992898,
+              "constant": 2.2556390977443606,
+              "linear": 10.733938658599428,
+              "legacy": 12.027242464972382
+            }
+          }
+        }
+      },
+      {
+        "seed": 3,
+        "arm": "original",
+        "mae": {
+          "grip": {
+            "male": {
+              "model": 9.090547230678228,
+              "constant": 16.99346405228758,
+              "linear": 10.605354033727368,
+              "legacy": 10.711593363893831
+            },
+            "female": {
+              "model": 7.213940365038222,
+              "constant": 15.053763440860218,
+              "linear": 8.728747168087361,
+              "legacy": 8.687557943273976
+            }
+          },
+          "filtration": {
+            "male": {
+              "model": 2.2426275382564973,
+              "constant": 14.0,
+              "linear": 2.4180001212151034,
+              "legacy": 3.457922008215185
+            },
+            "female": {
+              "model": 3.4594065844060005,
+              "constant": 16.835016835016834,
+              "linear": 3.2388113872038993,
+              "legacy": 2.3077308209303964
+            }
+          },
+          "pulse_wave_velocity": {
+            "all": {
+              "model": 10.941470858312869,
+              "constant": 18.287037037037035,
+              "linear": 12.281805372681257,
+              "legacy": 18.78524847422895
+            }
+          },
+          "hemoglobin": {
+            "male": {
+              "model": 4.388211737979002,
+              "constant": 1.6339869281045836,
+              "linear": 5.747332458206586,
+              "legacy": 6.603306738743349
+            },
+            "female": {
+              "model": 8.277837763827947,
+              "constant": 2.2556390977443606,
+              "linear": 9.63695848405553,
+              "legacy": 10.492932764592293
+            }
+          }
+        }
+      },
+      {
+        "seed": 3,
+        "arm": "reciprocal",
+        "mae": {
+          "grip": {
+            "male": {
+              "model": 10.089747350268548,
+              "constant": 16.99346405228758,
+              "linear": 11.66090269434027,
+              "legacy": 12.212538482226236
+            },
+            "female": {
+              "model": 8.06571192964869,
+              "constant": 15.053763440860218,
+              "linear": 9.636867273720416,
+              "legacy": 10.18850306160638
+            }
+          },
+          "filtration": {
+            "male": {
+              "model": 2.648308764114226,
+              "constant": 14.0,
+              "linear": 2.9686541385776457,
+              "legacy": 4.246323217009258
+            },
+            "female": {
+              "model": 3.0917086846613593,
+              "constant": 16.835016835016834,
+              "linear": 2.963484378522621,
+              "legacy": 1.8155551659489706
+            }
+          },
+          "pulse_wave_velocity": {
+            "all": {
+              "model": 12.51820436443325,
+              "constant": 18.287037037037035,
+              "linear": 13.941264932993397,
+              "legacy": 21.794349083063477
+            }
+          },
+          "hemoglobin": {
+            "male": {
+              "model": 5.377815939660248,
+              "constant": 1.6339869281045836,
+              "linear": 6.76886300062915,
+              "legacy": 8.02747944424046
+            },
+            "female": {
+              "model": 9.267441965509192,
+              "constant": 2.2556390977443606,
+              "linear": 10.658489026478094,
+              "legacy": 11.917105470089403
+            }
+          }
+        }
+      }
+    ],
+    "summary": {
+      "grip": {
+        "male": {
+          "paired_mae_difference": {
+            "min": -2.3771845852619577,
+            "median": -1.9245635981015798,
+            "max": -1.5294112006371954
+          },
+          "lower_mae_counts": {
+            "legacy": 10,
+            "linear": 10,
+            "constant": 10
+          }
+        },
+        "female": {
+          "paired_mae_difference": {
+            "min": -2.3771845852619613,
+            "median": -1.924563598101579,
+            "max": -1.286359348250242
+          },
+          "lower_mae_counts": {
+            "legacy": 10,
+            "linear": 10,
+            "constant": 10
+          }
+        }
+      },
+      "filtration": {
+        "male": {
+          "paired_mae_difference": {
+            "min": -1.7740043751767467,
+            "median": -1.4477033664979497,
+            "max": -1.1476717593786057
+          },
+          "lower_mae_counts": {
+            "legacy": 10,
+            "linear": 10,
+            "constant": 10
+          }
+        },
+        "female": {
+          "paired_mae_difference": {
+            "min": 1.123031855264633,
+            "median": 1.2198691437783586,
+            "max": 1.2761535187123887
+          },
+          "lower_mae_counts": {
+            "legacy": 0,
+            "linear": 0,
+            "constant": 10
+          }
+        }
+      },
+      "pulse_wave_velocity": {
+        "all": {
+          "paired_mae_difference": {
+            "min": -9.950472431368125,
+            "median": -8.720313447334874,
+            "max": -7.58054162473022
+          },
+          "lower_mae_counts": {
+            "legacy": 10,
+            "linear": 10,
+            "constant": 10
+          }
+        }
+      },
+      "hemoglobin": {
+        "male": {
+          "paired_mae_difference": {
+            "min": -2.848433948831815,
+            "median": -2.47874105428315,
+            "max": -2.138153387780932
+          },
+          "lower_mae_counts": {
+            "legacy": 10,
+            "linear": 10,
+            "constant": 0
+          }
+        },
+        "female": {
+          "paired_mae_difference": {
+            "min": -2.848433948831815,
+            "median": -2.47874105428315,
+            "max": -2.138153387780932
+          },
+          "lower_mae_counts": {
+            "legacy": 10,
+            "linear": 10,
+            "constant": 0
+          }
+        }
+      }
+    }
+  }
+}
