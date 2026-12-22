@@ -1,0 +1,39 @@
+{
+ "packet_id": "412ad7d57f97f4a7776448face8783a5c014227a622fdb97eb1a20870baedf5e",
+ "hypothesis": "Replicative attrition: each passage erodes telomere reserve and adds unrepaired copying errors; short telomeres and burden raise conversion of cycling cells to a partly reversible stressed pool, which locks into arrest with slight turnover. Growth is proportional to the cycling pool, whose P22 value is set from smoothed recent growth and trend. Image texture, cell size and telomere forecasts start from line-level early averages shrunk toward cohort typical values and drift as arrest rises (sparser, flatter, less aligned, larger cells). x stores the P22 arrest reference. A mitochondrial background slightly raises error load. Constants are judgement priors plus rough early-data checks, not identified molecular rates. The likely source study is recognisable in kind, but no source values were recalled or used.",
+ "initial": {
+  "stress": "0.45*(1-max(0.12,min(0.85,(0.6*growth+0.25*avg_growth+1.5*slope_growth+0.03)/0.75)))",
+  "arrest": "0.55*(1-max(0.12,min(0.85,(0.6*growth+0.25*avg_growth+1.5*slope_growth+0.03)/0.75)))",
+  "tel": "max(0.2,0.65*avg_telomere+0.21+1.5*max(-0.05,min(0.02,slope_telomere)))",
+  "burden": "0.5+0.1*group",
+  "x": "0.55*(1-max(0.12,min(0.85,(0.6*growth+0.25*avg_growth+1.5*slope_growth+0.03)/0.75)))"
+ },
+ "rates": {
+  "loss": "0.03*tel*(0.6+cycling)",
+  "extension": 0.002,
+  "errors": "0.3+0.05*group",
+  "proof": 0.5,
+  "repair": "0.5*exp(-0.1*burden)",
+  "damage": "cycling*min(0.5,0.05+0.05*exp(-2*tel)+0.03*burden)",
+  "recover": "0.012*stress",
+  "lock": "stress*min(0.5,0.04+0.03*exp(-2*tel)+0.02*burden)",
+  "renew": "0.003*arrest",
+  "next_x": "x"
+ },
+ "readout": {
+  "contrast": "max(0.01,0.35*contrast+0.35*avg_contrast+0.3*(0.038-0.005*group)-0.006*(arrest-x))",
+  "scale": "max(1,0.3*scale+0.35*avg_scale+0.35*(3.55-0.35*group)-0.45*(arrest-x))",
+  "alignment": "max(0.1,0.35*alignment+0.35*avg_alignment+0.3*(0.415-0.06*group)-0.06*(arrest-x))",
+  "growth": "0.75*cycling",
+  "diameter": "0.4*diameter+0.35*avg_diameter+0.25*25.6+2.5*(arrest-x)",
+  "telomere": "tel"
+ },
+ "radius": {
+  "contrast": "0.006+0.004*max(0,arrest-x)",
+  "scale": "0.38+0.2*max(0,arrest-x)",
+  "alignment": "0.05+0.04*max(0,arrest-x)",
+  "growth": "0.07+0.12*cycling",
+  "diameter": "1.4+2*max(0,arrest-x)",
+  "telomere": "0.13+0.04*tel"
+ }
+}

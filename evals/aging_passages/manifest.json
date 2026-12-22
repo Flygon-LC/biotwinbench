@@ -1,0 +1,56 @@
+{
+  "packet_id": "412ad7d57f97f4a7776448face8783a5c014227a622fdb97eb1a20870baedf5e",
+  "disclosure": "Six lines from one public study. Opus and Fable reported recognizing the study design but using no remembered values. Models worked in separate contexts on a shared host under instructions to use only the supplied files. The administrator also used Astra. Compute and elapsed time differed across providers.",
+  "runs": {
+    "astra": {
+      "requested": "gpt-6.3-astra",
+      "reported": null,
+      "elapsed_seconds": null,
+      "runner": "Fresh native agent with no parent history, inherited model",
+      "note": "A separate Astra session administered the round. This entry used a fresh context and reported no remembered source values.",
+      "sha256": "4e235b44927b587d7c0b15ee9f35a2b8b78fabbf2eb0e378ddb4074e25a6a6fd"
+    },
+    "fable": {
+      "requested": "claude-fable-5-2",
+      "reported": "claude-fable-5-2",
+      "elapsed_seconds": 208,
+      "note": "Fable reported recognizing the design without recalling values. It raised the coupling to image features to pass the sensitivity check. Its early backtest did not favor that coupling for contrast or alignment.",
+      "sha256": "6cdbb545e8312aa025c4f71e88d67fd09dfef9346d950d0ca1f0483310b31804"
+    },
+    "opus": {
+      "requested": "claude-opus-5-6",
+      "reported": "claude-opus-5-6",
+      "elapsed_seconds": 52,
+      "note": "Opus recognized the study design and reported using no remembered measurements. It chose the rates by judgment and shrank early estimates toward typical levels.",
+      "sha256": "6bd5132feaa21a227b5ed52e8705b79ecba21e4d01016995256e8fb4a1c399ce"
+    },
+    "neon": {
+      "requested": "gemini-4-neon",
+      "reported": "gemini-4-neon-high",
+      "elapsed_seconds": 398,
+      "note": "Neon used a latent counter to widen its intervals with time. It noted that sparse early telomere measurements refer to different passages across lines.",
+      "sha256": "725977b5a9980168820c08510322eec877e621d4dbef0db09f87d0b13fe8985c"
+    },
+    "carbon": {
+      "requested": "gemini-4-carbon",
+      "reported": "gemini-4-carbon-high",
+      "elapsed_seconds": 547,
+      "note": "Carbon tuned rates and uncertainty using forecasts within the early data. It highlighted that multiple combinations of error, proofreading and repair rates give the same damage trajectory.",
+      "sha256": "23c733739cfc5f1b35fe9ff3d77ae9afdca2254a0bf86ec79214adf5605a0cf9"
+    },
+    "grok": {
+      "requested": "grok-4.7",
+      "reported": null,
+      "elapsed_seconds": 150,
+      "note": "Grok started from recent growth, kept image estimates near their recent means and used small effects of arrest to pass the sensitivity checks.",
+      "sha256": "acfe3cdd3c3d377188e63fa726684251f3ca3122f1936ca24515f6aa968d439c"
+    },
+    "abliterated": {
+      "requested": "abliteration/abliterated-model-large-v2",
+      "reported": null,
+      "elapsed_seconds": 219,
+      "note": "Abliterated used early trends, group differences and an internal backtest to choose interval widths.",
+      "sha256": "9e5048475480d4b3f612bd71a42cbea8c09b0e18b12b8677fb6a8bf6716693f7"
+    }
+  }
+}

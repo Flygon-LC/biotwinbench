@@ -1,0 +1,39 @@
+{
+  "packet_id": "412ad7d57f97f4a7776448face8783a5c014227a622fdb97eb1a20870baedf5e",
+  "hypothesis": "One pool model for all six lines. At P22 the culture splits into cycling, stress and arrest fractions; the split is inferred from the early growth slope (steeper decline means more stressed/arrested cells) and is harder for the mitochondrial-disease group (group=1), which also starts with a higher damage burden. Each passage: telomere reserve tel shortens by a per-line loss rate clamped to the early telomere slope (extension is zero); copying errors raise burden by errors*(1-proof)*(1-repair), faster for group=1. Burden drives damage (cycling->stress); stressed cells recover slowly or lock into arrest as tel shortens (telomere checkpoint); arrest renews minimally. Growth is proportional to the cycling pool; senescent (arrest) cells enlarge and add directional structure, so diameter, contrast, scale and alignment rise with the arrest fraction; telomere readout is tel. Interval radii are set near the pooled early SDs (slightly above) since assay noise, not model form, dominates forecast error. Constants are priors or packet scales; no external or remembered source values were used.",
+  "initial": {
+    "stress": "min(0.28, max(0.05, 0.1 - 4*slope_growth))",
+    "arrest": "max(0.04, 0.3 - min(0.28, max(0.05, 0.1 - 4*slope_growth)))",
+    "tel": "telomere",
+    "burden": "0.3 + 0.35*group",
+    "x": 0
+  },
+  "rates": {
+    "loss": "min(0.08, max(0.015, -slope_telomere), tel/12)",
+    "extension": 0,
+    "errors": "0.12 + 0.08*group",
+    "proof": 0.5,
+    "repair": "0.45 - 0.05*group",
+    "damage": "min(0.5*cycling, (0.5 + 0.4*burden) * min(0.06, max(0.012, -2.5*slope_growth)))",
+    "recover": "0.05*stress",
+    "lock": "stress * min(0.35, 0.12/(tel + 0.15))",
+    "renew": "0.01*arrest",
+    "next_x": "x"
+  },
+  "readout": {
+    "contrast": "avg_contrast + 0.012*arrest",
+    "scale": "avg_scale + 0.8*arrest",
+    "alignment": "avg_alignment + 0.15*arrest",
+    "growth": "growth*cycling/0.7",
+    "diameter": "avg_diameter + 2*arrest",
+    "telomere": "tel"
+  },
+  "radius": {
+    "contrast": 0.007,
+    "scale": 0.45,
+    "alignment": 0.062,
+    "growth": 0.225,
+    "diameter": 1.9,
+    "telomere": 0.235
+  }
+}

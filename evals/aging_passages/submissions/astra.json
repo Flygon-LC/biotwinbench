@@ -1,0 +1,39 @@
+{
+  "packet_id": "412ad7d57f97f4a7776448face8783a5c014227a622fdb97eb1a20870baedf5e",
+  "hypothesis": "Growth reflects the cycling pool, estimated with a damped lag correction to recent growth. Both short telomere reserve and accumulated damage raise stress entry and subsequent arrest. Turnover sustains a small cycling tail. The telomere signal blends shrunk early levels and slopes, with slower attrition as growth declines. Optical measurements partially pool within groups and respond to declining cycling, most strongly for image scale. Early diameter declines motivate a damped trend. Group differences may include imaging conditions. Cell pools and rates are latent proxies, not identifiable measurements. Radii describe window means, allowing for field variation, sparse telomere data, and uncertainty increasing with horizon. No external data or remembered source values used.",
+  "initial": {
+    "stress": "0.15 + 0.025*group",
+    "arrest": "0.85 - 0.025*group - min(0.8,max(0.104,(growth+0.58*slope_growth+0.006)/0.72))",
+    "tel": "max(0.23,0.78*telomere+0.22*0.64+1.5*slope_telomere-0.044)",
+    "burden": "0.25+0.12*group+0.5*(0.6-avg_growth)",
+    "x": 0
+  },
+  "rates": {
+    "loss": "min(0.1*tel,0.007+0.023*cycling)",
+    "extension": 0.001,
+    "errors": "0.8*cycling+0.08",
+    "proof": 0.7,
+    "repair": 0.65,
+    "damage": "cycling*min(0.65,0.064+0.032*group+0.045*burden+0.052*(0.55/tel)**2+0.06/(1+exp(19*(cycling-0.4))))",
+    "recover": "0.1*stress",
+    "lock": "stress*min(0.75,0.13+0.09*burden+0.075*(0.55/tel)**2)",
+    "renew": "0.009*arrest",
+    "next_x": "x+1"
+  },
+  "readout": {
+    "contrast": "0.42*contrast+0.22*avg_contrast+0.36*(0.039-0.007*group)+0.007*(cycling-growth/0.72)",
+    "scale": "0.52*scale+0.15*avg_scale+0.33*(3.44-0.38*group)+0.81*(cycling-growth/0.72)",
+    "alignment": "0.48*alignment+0.19*avg_alignment+0.33*(0.415-0.07*group)+0.066*(cycling-growth/0.72)",
+    "growth": "0.72*cycling",
+    "diameter": "0.64*diameter+0.26*avg_diameter+0.1*25.2+0.8*max(-0.3,min(0.3,slope_diameter))+0.75*(cycling-growth/0.72)",
+    "telomere": "tel"
+  },
+  "radius": {
+    "contrast": "0.005+0.00014*x",
+    "scale": "0.283+0.009*x",
+    "alignment": "0.045-0.011*group+0.001*x",
+    "growth": "0.069+0.045*cycling+0.002*x",
+    "diameter": "1.08+0.46*group+0.047*x",
+    "telomere": "0.18+0.004*x"
+  }
+}

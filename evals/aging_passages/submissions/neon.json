@@ -1,0 +1,39 @@
+{
+  "packet_id": "412ad7d57f97f4a7776448face8783a5c014227a622fdb97eb1a20870baedf5e",
+  "hypothesis": "Mechanistic replicative-aging model for human fibroblasts with mitochondrial disease (group=1) versus reference lines (group=0). Cycling cells lose telomere reserve via replication and stress while accumulating unrepaired copying and metabolic damage (burden). Short telomeres, rising burden, and mitochondrial dysfunction accelerate transitions from cycling through reversible stress into nearly irreversible arrest, yielding ~0.20/passage growth decay in group=1 and ~0.09/passage in group=0. Growth scales with cycling fraction (adjusted from P21 mean to P22); telomere tracks latent tel reserve (shrunk and stepped from the early P18 center to P22); brightfield contrast, scale, and alignment decline modestly as arrested cells accumulate and disrupt confluent spindle structure; diameter anchors to a shrunk recent baseline with mild senescent enlargement. Half-widths combine window-averaged measurement noise and growing horizon uncertainty for central 80% intervals.",
+  "initial": {
+    "stress": "min(0.30, max(0.06, 0.10 + 0.06 * group))",
+    "arrest": "min(0.75 - min(0.30, max(0.06, 0.10 + 0.06 * group)), max(0.08, 0.76 - 1.20 * growth))",
+    "tel": "max(0.18, (0.90 * telomere + 0.10 * 0.64) * 0.88 + 0.60 * min(0.02, max(-0.08, slope_telomere)))",
+    "burden": "max(0.0, 0.20 + 0.40 * group + 0.80 * max(0.0, 0.50 - growth))",
+    "x": "0.0"
+  },
+  "rates": {
+    "loss": "tel * (0.012 + 0.068 * cycling + 0.012 * stress)",
+    "extension": "0.004",
+    "errors": "0.12 + 0.28 * cycling + 0.22 * group + 0.08 * stress",
+    "proof": "0.60",
+    "repair": "0.55 / (1.0 + 0.20 * burden)",
+    "damage": "cycling * min(0.55, 0.065 + 0.095 * group + 0.055 * burden + 0.032 / (tel + 0.20))",
+    "recover": "stress * (0.20 / (1.0 + 0.50 * burden + 0.50 * group))",
+    "lock": "stress * min(0.70, 0.22 + 0.10 * group + 0.08 * burden + 0.06 / (tel + 0.20))",
+    "renew": "arrest * 0.004",
+    "next_x": "x + 1.0"
+  },
+  "readout": {
+    "contrast": "max(0.005, 0.80 * contrast + 0.20 * avg_contrast - 0.0060 * (arrest - min(0.75 - min(0.30, max(0.06, 0.10 + 0.06 * group)), max(0.08, 0.76 - 1.20 * growth))))",
+    "scale": "max(0.5, 0.80 * scale + 0.20 * avg_scale - 0.40 * (arrest - min(0.75 - min(0.30, max(0.06, 0.10 + 0.06 * group)), max(0.08, 0.76 - 1.20 * growth))))",
+    "alignment": "max(0.05, 0.65 * alignment + 0.35 * avg_alignment - 0.060 * (arrest - min(0.75 - min(0.30, max(0.06, 0.10 + 0.06 * group)), max(0.08, 0.76 - 1.20 * growth))))",
+    "growth": "max(0.0, growth * exp(-(0.09 + 0.10 * group)) * cycling / max(0.12, 1.0 - min(0.30, max(0.06, 0.10 + 0.06 * group)) - min(0.75 - min(0.30, max(0.06, 0.10 + 0.06 * group)), max(0.08, 0.76 - 1.20 * growth))))",
+    "diameter": "max(10.0, 0.80 * diameter + 0.20 * avg_diameter + 0.30 * (arrest - min(0.75 - min(0.30, max(0.06, 0.10 + 0.06 * group)), max(0.08, 0.76 - 1.20 * growth))))",
+    "telomere": "max(0.05, tel)"
+  },
+  "radius": {
+    "contrast": "sqrt(0.0058**2 + 0.0022**2 * x)",
+    "scale": "sqrt(0.37**2 + 0.13**2 * x)",
+    "alignment": "sqrt(0.041**2 + 0.017**2 * x)",
+    "growth": "sqrt((0.048 + 0.07 * cycling)**2 + 0.025**2 * x)",
+    "diameter": "sqrt(1.62**2 + 0.56**2 * x)",
+    "telomere": "sqrt(0.155**2 + 0.048**2 * x)"
+  }
+}

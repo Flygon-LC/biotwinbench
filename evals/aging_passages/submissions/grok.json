@@ -1,0 +1,39 @@
+{
+  "packet_id": "412ad7d57f97f4a7776448face8783a5c014227a622fdb97eb1a20870baedf5e",
+  "hypothesis": "Shared replicative-aging model for all six fibroblast lines. Last-three growth sets the cycling pool at P22; remaining cells are stress or arrest. Each passage, cycling cells shorten telomeres and add unrepaired copy errors. Burden and short telomeres raise damage and locking into arrest, so growth falls without a passage index. Growth is proportional to cycling. Diameter and image features persist near last-three means, with small arrest shifts for sensitivity. Mitochondrial-disease group raises errors and damage. Priors recalled: Hayflick finite lifespan, replication-linked telomere loss, and enlargement of arrested fibroblasts. No remembered source measurements.",
+  "initial": {
+    "stress": "min(0.22, max(0.10, 0.12 + 0.03*group + 0.25*max(0, -slope_growth)))",
+    "arrest": "min(0.78, max(0.05, 1 - (min(0.22, max(0.10, 0.12 + 0.03*group + 0.25*max(0, -slope_growth)))) - min(0.82, max(0.12, growth/0.84))))",
+    "tel": "max(0.08, telomere)",
+    "burden": "max(0.04, 0.12 + 0.10*group + 0.65*max(0, 0.30-growth))",
+    "x": "growth"
+  },
+  "rates": {
+    "loss": "min(tel, 0.026 + 0.012*cycling)",
+    "extension": 0.002,
+    "errors": "0.028 + 0.014*group + 0.008*stress",
+    "proof": 0.64,
+    "repair": "min(0.80, max(0.40, 0.58 - 0.06*group))",
+    "damage": "min(cycling, cycling*(0.18 + 0.03*group + 0.03*burden + 0.04*max(0, 0.50-tel)))",
+    "recover": "min(stress, stress*0.06)",
+    "lock": "min(stress*0.88, stress*(0.16 + 0.10*burden + 0.12*max(0, 0.55-tel)))",
+    "renew": "min(arrest, arrest*0.006)",
+    "next_x": "0.70*x + 0.30*cycling"
+  },
+  "readout": {
+    "contrast": "max(0.004, contrast + 0.008*(arrest-0.55) - 0.004*cycling)",
+    "scale": "max(0.15, scale + 0.26*(arrest-0.55) - 0.06*cycling)",
+    "alignment": "max(0.04, alignment - 0.06*(arrest-0.55) + 0.025*cycling)",
+    "growth": "max(0, 0.84*cycling)",
+    "diameter": "max(8, diameter + 0.9*(arrest-0.55) + 0.35*stress)",
+    "telomere": "max(0.04, tel)"
+  },
+  "radius": {
+    "contrast": 0.007,
+    "scale": 0.4,
+    "alignment": 0.055,
+    "growth": 0.15,
+    "diameter": 1.6,
+    "telomere": 0.2
+  }
+}
