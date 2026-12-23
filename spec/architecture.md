@@ -1,10 +1,10 @@
 # BioTwinBench research design
 
-The long-term goal is to connect molecular damage, cell state and organ function in a simulation that can forecast changes in a person. This document describes that design. The [registry](registry.json) lists the individual tests and the [leaderboard](../evals/personal/LEADERBOARD.md) shows what has actually been evaluated.
+The long-term goal is to connect molecular damage, cell state and organ function in a simulation that can forecast changes in a person. This document describes that design. The [registry](registry.json) lists the individual tests and the [leaderboard](../evals/visit/LEADERBOARD.md) shows what has actually been evaluated.
 
 The seven layers below propose which measurements one part of a simulator could pass to the next. Each link needs separate validation. The current human studies cover different populations and time spans. They do not follow the full chain from changes in DNA maintenance to organ function in the same people.
 
-The first three executable suites were TeloBench, PolFidelityBench and the coupling pilot. The [current protocol](personal_plan.md) retains the molecular tests in Transfer and checks the simulator against repeated physical measurements.
+The first three executable suites were TeloBench, PolFidelityBench and the coupling pilot. The [current protocol](visit_plan.md) retains the molecular tests in Transfer and checks the simulator against repeated physical measurements.
 
 ---
 

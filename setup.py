@@ -19,11 +19,13 @@ published = {
     "paired.json",
 }
 data_files: list[tuple[str, list[str]]] = []
-for top in ("benchmarks", "spec", "evals/transfer_v3", "evals/personal"):
+for top in ("benchmarks", "spec", "evals/transfer_v3", "evals/personal", "evals/visit"):
     base = root / top
     if not base.exists():
         continue
     allowed = set(published)
+    if top == "evals/visit":
+        allowed.add("model.json")
     if top == "evals/personal":
         allowed.add("linear.json")
     if top.startswith("evals/") and (base / "manifest.json").is_file():

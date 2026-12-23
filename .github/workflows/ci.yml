@@ -32,6 +32,8 @@ jobs:
           biotwinbench twin-v2 --check > "$RUNNER_TEMP/twin-v2.json"
           biotwinbench linked --check > "$RUNNER_TEMP/linked.json"
           biotwinbench transfer --check > "$RUNNER_TEMP/transfer.json"
+          biotwinbench visit --check > "$RUNNER_TEMP/visit.json"
+          biotwinbench visit --example > "$RUNNER_TEMP/demo.json"
           biotwinbench personal --check > "$RUNNER_TEMP/personal.json"
           python -m scripts.linear_personal --check
           biotwinbench personal --init "$RUNNER_TEMP/individual"
@@ -117,6 +119,8 @@ jobs:
           biotwinbench twin-v2 --archive "$GITHUB_WORKSPACE/evals/twin_v2" --check > twin-v2.json
           biotwinbench linked --archive "$GITHUB_WORKSPACE/evals/linked_v21" --check > linked.json
           biotwinbench transfer --check > transfer.json
+          biotwinbench visit --check > visit.json
+          biotwinbench visit --example > physical-demo.json
           biotwinbench personal --check > personal.json
           biotwinbench overall --archive "$GITHUB_WORKSPACE/evals/overall" --check > overall.json
           biotwinbench aging-function --archive "$GITHUB_WORKSPACE/evals/aging_function" --check > function.json

@@ -4,36 +4,35 @@
 
 [![Repo](https://img.shields.io/badge/GitHub-Flygon--LC%2Fbiotwinbench-blue)](https://github.com/Flygon-LC/biotwinbench)
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-Flygon%20Labs-emerald)](https://labs.flygonlc.com/aging/bench)
-[![Version](https://img.shields.io/badge/Version-0.12.21%20(Bradshaw)-purple)](devlog.json)
+[![Version](https://img.shields.io/badge/Version-0.12.22%20(Bradshaw)-purple)](devlog.json)
 [![License](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
 BioTwinBench is an open-source Python project for studying aging across scales, from molecular damage and cell turnover to organ function. It includes reproducible simulators, model evaluation suites and offline reports. The core package runs on Python 3.11 or later without third-party dependencies.
 
 ## BioTwinBench · Research preview
 
-[Live scores](https://labs.flygonlc.com/aging/bench) · [All nine tests](https://labs.flygonlc.com/aging/bench#btb-suites) · [Score archive](evals/personal/LEADERBOARD.md) · [Results and limitations](spec/personal_results.md) · [Locked protocol](spec/personal_plan.md)
+[Live scores](https://labs.flygonlc.com/aging/bench) · [All ten tests](https://labs.flygonlc.com/aging/bench#btb-suites) · [Score archive](evals/visit/LEADERBOARD.md) · [Results and limitations](spec/visit_results.md) · [Locked protocol](spec/visit_plan.md)
 
-**Can a model tell who will lose more strength or lung function than their peers?** We use the same person's early visits to forecast later measurements. We also test whether the existing ten-system simulator or blood measurements help beyond earlier clinical readings.
+**Does a simulation of aging improve a forecast beyond a person's earlier measurements?** We used two early visits to predict grip strength, lean mass and fat mass in 224 adults. The calibrated simulator scored **50.45**, up from 48.12 for the original. Refitting without the simulated age trend scored 50.58. Both fits can learn a linear age trend. Calibration improved lean and fat forecasts relative to the original simulator. Repeating the last reading still gave smaller errors for both. A separate grip forecast in 55 people did worse than repeating the last reading.
 
-**One Overall score out of 100.** The six Transfer tests keep two thirds of the weight, including TeloBench and PolFidelityBench. The new Individual change tests contribute one third. A score of 50 matches the reference. Points measure relative forecast error. They do not measure the percentage of human aging explained.
+**One Overall score out of 100.** The six Transfer tests contribute 60%, including TeloBench and PolFidelityBench. Individual change contributes 30% and Next visit 10%. We keep all [previous nine scores](evals/personal/LEADERBOARD.md). A score of 50 matches the reference. Points measure relative forecast error. They do not measure the percentage of aging explained.
 
-**Gemini 4 Neon led six entries at 55.30/100**, 0.05 points ahead of GPT-6.3 Astra. The small gap does not establish a reliable winner. Only Claude Fable 5.2 passed both comparisons with its own simpler fits. Those fits gave little weight to recent grip measurements. After scoring, we let those readings count more and recovered 97% of Fable's Physical gain without any simulator inputs. [See what the simulator added](spec/personal_results.md#what-did-the-simulator-add).
+**Gemini 4 Neon led six entries at 54.86/100**, just 0.04 points ahead of GPT-6.3 Astra. Fable led Next visit at 51.05. Each entrant chose a mixture of eight forecasts. Neon assigned zero weight to the new calibrated simulator on every outcome. The leaderboard cannot tell us whether those mechanisms are valid. The test is retrospective and reuses 213 earlier grip outcomes. [See the direct comparisons](spec/visit_results.md).
 
 **Versioning.** BioTwinBench is in development. We reserve 1.0 for the first formal benchmark release. Labels such as 2.0 and 3.0 identify past experiments. The package has a separate [build history](devlog.json). Earlier results remain reproducible.
 
-### Try an Individual change forecast
+### Run the simulator and replay the scores
 
-Use Python 3.11 or newer. All scoring runs locally with the standard library.
+Use Python 3.11 or newer. The demonstration and score replay run locally with the standard library.
 
 ```sh
 git clone --depth 1 https://github.com/Flygon-LC/biotwinbench.git
 cd biotwinbench
-python3 -m biotwinbench.cli personal --init my-run
-(cd my-run && python3 -B personal_engine.py)
-python3 -m biotwinbench.cli personal --submission my-run/answer.json
+python3 -m biotwinbench.cli visit --example
+python3 -m biotwinbench.cli visit --check
 ```
 
-The last command scores your method and two simpler versions on the published test summaries. [Change a model and share your work](community/personal/README.md). These runs are unranked. Run `python3 -m biotwinbench.cli personal --check` to reproduce the official scores.
+[Change the example or submit a local blend](community/visit/README.md) · [Try an Individual change forecast](community/personal/README.md) · [Earlier simulator checks](spec/personal_results.md)
 
 ## Transfer · Six retained tests
 

@@ -1,0 +1,292 @@
+{
+  "checks": [
+    {
+      "name": "Repeat last reading",
+      "parts": {
+        "fat": 50.0,
+        "grip": 50.0,
+        "lean": 50.0
+      },
+      "rmse": {
+        "fat": 3.551749,
+        "grip": 3.561345,
+        "lean": 2.043443
+      },
+      "slug": "reference",
+      "visit": 50.0
+    },
+    {
+      "name": "Original simulator",
+      "parts": {
+        "fat": 44.409512,
+        "grip": 53.616148,
+        "lean": 46.344805
+      },
+      "rmse": {
+        "fat": 4.24091,
+        "grip": 3.203543,
+        "lean": 2.446518
+      },
+      "slug": "original",
+      "visit": 48.123488
+    },
+    {
+      "name": "Combined simulator",
+      "parts": {
+        "fat": 44.392543,
+        "grip": 53.842367,
+        "lean": 45.083379
+      },
+      "rmse": {
+        "fat": 4.244575,
+        "grip": 3.172279,
+        "lean": 2.636734
+      },
+      "slug": "combined",
+      "visit": 47.772763
+    },
+    {
+      "name": "Last reading ridge",
+      "parts": {
+        "fat": 50.220108,
+        "grip": 50.106301,
+        "lean": 50.123119
+      },
+      "rmse": {
+        "fat": 3.518047,
+        "grip": 3.581032,
+        "lean": 2.028021
+      },
+      "slug": "level",
+      "visit": 50.149843
+    },
+    {
+      "name": "Local ridge",
+      "parts": {
+        "fat": 49.524518,
+        "grip": 53.66906,
+        "lean": 48.781136
+      },
+      "rmse": {
+        "fat": 3.560771,
+        "grip": 3.26456,
+        "lean": 2.096479
+      },
+      "slug": "local",
+      "visit": 50.658238
+    },
+    {
+      "name": "Joint ridge",
+      "parts": {
+        "fat": 49.222623,
+        "grip": 53.27453,
+        "lean": 49.157196
+      },
+      "rmse": {
+        "fat": 3.582466,
+        "grip": 3.28838,
+        "lean": 2.084826
+      },
+      "slug": "ridge",
+      "visit": 50.55145
+    },
+    {
+      "name": "Calibrated simulator",
+      "parts": {
+        "fat": 48.50959,
+        "grip": 53.83136,
+        "lean": 49.014597
+      },
+      "rmse": {
+        "fat": 3.633919,
+        "grip": 3.255892,
+        "lean": 2.069748
+      },
+      "slug": "calibrated",
+      "visit": 50.451849
+    },
+    {
+      "name": "No age drift from simulator",
+      "parts": {
+        "fat": 48.505573,
+        "grip": 53.947947,
+        "lean": 49.272954
+      },
+      "rmse": {
+        "fat": 3.634181,
+        "grip": 3.25557,
+        "lean": 2.07128
+      },
+      "slug": "neutral",
+      "visit": 50.575491
+    }
+  ],
+  "controls": [
+    {
+      "name": "Persistence",
+      "parts": {
+        "fat": 50.0,
+        "grip": 50.0,
+        "lean": 50.0
+      },
+      "previous": 50.0,
+      "score": 50.0,
+      "slug": "reference",
+      "visit": 50.0
+    },
+    {
+      "name": "Local ridge",
+      "parts": {
+        "fat": 49.524518,
+        "grip": 53.66906,
+        "lean": 48.781136
+      },
+      "previous": 53.039231,
+      "score": 52.801132,
+      "slug": "local",
+      "visit": 50.658238
+    },
+    {
+      "name": "Joint ridge",
+      "parts": {
+        "fat": 49.222623,
+        "grip": 53.27453,
+        "lean": 49.157196
+      },
+      "previous": 54.200542,
+      "score": 53.835633,
+      "slug": "ridge",
+      "visit": 50.55145
+    }
+  ],
+  "date": "2026-12-23",
+  "packet_id": "de6ac68a9d95a8f7a9eba5e862c66848f549666a68e25703b383e43df81091e4",
+  "paired": {
+    "combined": {
+      "delta": 2.679086,
+      "lower": 0.670482,
+      "upper": 4.750536
+    },
+    "local": {
+      "delta": -0.206388,
+      "lower": -0.954814,
+      "upper": 0.38667
+    },
+    "neutral": {
+      "delta": -0.123642,
+      "lower": -0.29039,
+      "upper": 0.032138
+    },
+    "original": {
+      "delta": 2.328361,
+      "lower": 0.368343,
+      "upper": 4.310061
+    },
+    "reference": {
+      "delta": 0.451849,
+      "lower": -1.601401,
+      "upper": 2.45855
+    },
+    "ridge": {
+      "delta": -0.0996,
+      "lower": -0.811778,
+      "upper": 0.501623
+    }
+  },
+  "rows": [
+    {
+      "name": "Gemini 4 Neon",
+      "note": "Used local ridge heavily for grip and lean, and more diverse weights for fat. Suggested testing two-reading averages separately to distinguish noise reduction from a useful age curve. Recognized the setting without certainty. Reported no use of remembered measurements.",
+      "parts": {
+        "fat": 49.525401,
+        "grip": 53.903066,
+        "lean": 49.240143
+      },
+      "previous": 55.301129,
+      "rank": 1,
+      "score": 54.85997,
+      "slug": "neon",
+      "visit": 50.889537
+    },
+    {
+      "name": "GPT-6.3 Astra",
+      "note": "A separate session of the administrator\u2019s model. Tempered optimized weights after checking fold sensitivity and mean error shifts. Flagged the similarity of calibrated and neutral forecasts. Reported a tool interruption before the final write and a successful recheck. No results recalled.",
+      "parts": {
+        "fat": 49.244768,
+        "grip": 53.965166,
+        "lean": 49.601147
+      },
+      "previous": 55.250182,
+      "rank": 2,
+      "score": 54.818866,
+      "slug": "astra",
+      "visit": 50.937027
+    },
+    {
+      "name": "Claude Opus 5.6",
+      "note": "Tested shrinkage toward equal weights across folds, then rounded the final blends by hand. Flagged similar errors with and without simulated drift and the limited effect of systematic bias on scores. Recognized the setting but recalled no results.",
+      "parts": {
+        "fat": 49.023341,
+        "grip": 54.199718,
+        "lean": 49.839174
+      },
+      "previous": 55.125193,
+      "rank": 3,
+      "score": 54.714748,
+      "slug": "opus",
+      "visit": 51.020744
+    },
+    {
+      "name": "Gemini 4 Carbon",
+      "note": "Relied mostly on local ridge for grip and lean. Shared the fat forecast between local and joint ridge with small weights on two alternatives. Flagged log back-transformation bias and uneven visit gaps. Recognized Rancho Bernardo, reported no remembered outcomes and exceeded the soft time target.",
+      "parts": {
+        "fat": 49.511499,
+        "grip": 53.86842,
+        "lean": 49.057487
+      },
+      "previous": 55.141895,
+      "rank": 4,
+      "score": 54.708952,
+      "slug": "carbon",
+      "visit": 50.812469
+    },
+    {
+      "name": "Claude Fable 5.2",
+      "note": "Checked weights on omitted folds, favored local ridge for grip and lean, and spread fat weights nearly evenly. Noted the small folds and systematic errors of the old simulator. Recognized the setting in general terms. No results recalled.",
+      "parts": {
+        "fat": 49.361259,
+        "grip": 54.024334,
+        "lean": 49.771535
+      },
+      "previous": 54.79136,
+      "rank": 5,
+      "score": 54.417462,
+      "slug": "fable",
+      "visit": 51.052376
+    },
+    {
+      "name": "Grok 4.7",
+      "note": "Used local ridge for lean, mostly local ridge for grip and a blend for fat. Flagged biased original curves, incomplete follow-up and weak evidence for simulated drift. Recognized the study setting without looking it up.",
+      "parts": {
+        "fat": 49.077745,
+        "grip": 53.903066,
+        "lean": 48.781136
+      },
+      "previous": 53.979256,
+      "rank": 6,
+      "score": 53.640062,
+      "slug": "grok",
+      "visit": 50.587316
+    },
+    {
+      "name": "Abliterated Large v2",
+      "note": "The provider declined the run for billing. No submission or rank.",
+      "parts": null,
+      "previous": null,
+      "rank": null,
+      "score": null,
+      "slug": "abliterated",
+      "visit": null
+    }
+  ]
+}

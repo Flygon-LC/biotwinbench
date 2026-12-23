@@ -694,9 +694,12 @@ def main(argv: list[str] | None = None) -> int:
     from .challenge.twin_v2 import configure as configure_twin
 
     configure_twin(sub.add_parser("twin-v2", help="Replay BioTwinBench 2.0 forecasting scores"))
+    from .challenge.visit import configure as configure_visit
+
+    configure_visit(sub.add_parser("visit", help="Run the physical simulator or replay all ten forecast tests"))
     from .challenge.personal import configure as configure_personal
 
-    configure_personal(sub.add_parser("personal", help="Replay the BioTwinBench overall leaderboard or test an individual-change forecast"))
+    configure_personal(sub.add_parser("personal", help="Replay the previous nine tests or test an individual-change forecast"))
 
     from .challenge.transfer import configure as configure_transfer
 

@@ -1,4 +1,10 @@
-# BioTwinBench 0.12.21 audit
+# BioTwinBench 0.12.22 audit
+
+## Next visit and calibrated physical forecasts
+
+[Protocol and digest](https://github.com/Flygon-LC/biotwinbench/commit/aebfd0c) preceded invitations. [Six raw submissions](https://github.com/Flygon-LC/biotwinbench/commit/8ad41f6) preceded test scoring. Overall retains 90% of the previous nine-test score. The 224-person extension reuses 213 grip outcome measurements from Mobility. The calibrated simulator beat the original by 2.33 points but trailed the refit without simulated drift by 0.12. The separate 55-person grip check lost to persistence. [Results, limits and reproducibility](spec/visit_results.md).
+
+## Previous build 0.12.21
 
 ## Individual change and cumulative scores
 

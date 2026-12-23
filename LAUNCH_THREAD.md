@@ -1,6 +1,6 @@
 # BioTwinBench research preview
 
-The current [results and limits](spec/personal_results.md) cover nine tests. The project is in development. The first formal benchmark release will be 1.0.
+The current [results and limits](spec/visit_results.md) cover ten tests. The project is in development. The first formal benchmark release will be 1.0.
 
 ## Archived draft from an earlier experiment
 
