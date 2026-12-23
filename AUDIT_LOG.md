@@ -1,4 +1,14 @@
-# BioTwinBench 0.12.18 audit
+# BioTwinBench 0.12.19 audit
+
+## BioTwinBench 2.1 linked follow-up
+
+[Commit f88d741](https://github.com/Flygon-LC/biotwinbench/commit/f88d741) fixed the [protocol](spec/linked_plan.md), source loaders, estimator and scoring before invitations. [Commit e8a3cb7](https://github.com/Flygon-LC/biotwinbench/commit/e8a3cb7) added a separate split sensitivity check after invitations. [Commit 8039896](https://github.com/Flygon-LC/biotwinbench/commit/8039896) froze six submissions before deriving the folds. The seventh provider declined the request for billing reasons. The time limit was a soft target. Some runs took longer. Sessions relied on instructions for isolation. Opus reported that project notes had loaded automatically. A separate Astra session administered the trial.
+
+[Five public studies](spec/linked_results.md) yielded 1,388 eligible participant records. We checked source digests, reconstructed the folds and checked aggregate scoring against participant-level squared errors. The archive excludes raw rows and participant IDs. Exposure to public data before the trial cannot be excluded.
+
+Astra led Overall with 53.362 and Follow-up with 50.215. None of the six entrants benefited from the extra inputs in the official split. Every entrant’s paired range included zero. Astra led Follow-up in 19 of 20 alternate partitions but gained from the extra inputs in 13. The other entrants gained in zero to eight partitions each. The alternate partitions and paired analysis have no effect on rank.
+
+A separate Opus session approved with notes. Opus also ranked second in this trial. We clarified the narrow Follow-up spread and results across splits. An invalid policy on a held-out fold now leaves the other policies ranked. File integrity errors still stop replay. No archived scores changed.
 
 ## BioTwinBench 2.0 pilot
 

@@ -1,0 +1,235 @@
+{
+  "controls": [
+    {
+      "followup": 50.0,
+      "name": "Clinical ridge",
+      "parts": {
+        "cognition": 50.0,
+        "graft": 50.0,
+        "kidney": 50.0,
+        "mobility": 50.0,
+        "walk": 50.0
+      },
+      "slug": "clinical"
+    },
+    {
+      "followup": 49.636234,
+      "name": "All inputs",
+      "parts": {
+        "cognition": 49.369149,
+        "graft": 49.901224,
+        "kidney": 50.085503,
+        "mobility": 48.694395,
+        "walk": 50.130901
+      },
+      "slug": "ridge"
+    },
+    {
+      "followup": 47.142548,
+      "name": "Mean change",
+      "parts": {
+        "cognition": 44.96355,
+        "graft": 49.493443,
+        "kidney": 48.847323,
+        "mobility": 44.738589,
+        "walk": 47.669834
+      },
+      "slug": "mean"
+    },
+    {
+      "followup": 44.911465,
+      "name": "No change",
+      "parts": {
+        "cognition": 44.96355,
+        "graft": 46.029474,
+        "kidney": 45.517891,
+        "mobility": 43.432055,
+        "walk": 44.614354
+      },
+      "slug": "persistence"
+    }
+  ],
+  "counts": {
+    "cognition": 112,
+    "graft": 360,
+    "kidney": 456,
+    "mobility": 124,
+    "walk": 336
+  },
+  "date": "2026-12-23",
+  "edition": "2.1",
+  "packet_id": "0c707286ab50426c73ff58e107cdd62c750c3e5ca9713fa1f95dd49c76a0d05f",
+  "rows": [
+    {
+      "clinical": 50.234387,
+      "followup": 50.215192,
+      "name": "GPT-6.3 Astra",
+      "note": "Used study-specific penalties and negative priors for the matching initial measurement. Reported no recalled values. A separate Astra session administered the trial.",
+      "parts": {
+        "cognition": 49.805009,
+        "graft": 50.001274,
+        "kidney": 50.209918,
+        "mobility": 50.547568,
+        "walk": 50.512189
+      },
+      "pilot": 56.507892,
+      "polymerase": 49.660542,
+      "rank": 1,
+      "score": 53.361542,
+      "slug": "astra",
+      "telomere": 49.622202,
+      "without": {
+        "cognition": 50.098084,
+        "graft": 49.970065,
+        "kidney": 50.087161,
+        "mobility": 50.612587,
+        "walk": 50.40404
+      }
+    },
+    {
+      "clinical": 50.239716,
+      "followup": 50.194114,
+      "name": "Claude Opus 5.6",
+      "note": "Shrank most additional inputs toward zero and relaxed penalties for stronger training correlations. Automatic project notes were present. The entrant reported no use of them or recalled study values.",
+      "parts": {
+        "cognition": 49.99254,
+        "graft": 49.989619,
+        "kidney": 50.129261,
+        "mobility": 50.348552,
+        "walk": 50.5106
+      },
+      "pilot": 55.408124,
+      "polymerase": 49.321356,
+      "rank": 2,
+      "score": 52.801119,
+      "slug": "opus",
+      "telomere": 47.124919,
+      "without": {
+        "cognition": 50.228098,
+        "graft": 49.979516,
+        "kidney": 50.02801,
+        "mobility": 50.602266,
+        "walk": 50.360692
+      }
+    },
+    {
+      "clinical": 50.191754,
+      "followup": 50.080622,
+      "name": "Claude Fable 5.2",
+      "note": "Used the same correlation-based penalty in all five studies, selected on synthetic data. Reported no specific recall and a likely overrun of the soft time target.",
+      "parts": {
+        "cognition": 50.222364,
+        "graft": 49.953688,
+        "kidney": 49.825251,
+        "mobility": 49.935674,
+        "walk": 50.466132
+      },
+      "pilot": 51.488846,
+      "polymerase": 50.0,
+      "rank": 3,
+      "score": 50.784734,
+      "slug": "fable",
+      "telomere": 46.185716,
+      "without": {
+        "cognition": 50.406338,
+        "graft": 49.936387,
+        "kidney": 49.808721,
+        "mobility": 50.45608,
+        "walk": 50.351243
+      }
+    },
+    {
+      "clinical": 50.181466,
+      "followup": 50.10598,
+      "name": "Gemini 4 Carbon",
+      "note": "Used study-specific shrinkage based on predictor overlap, sample size and training correlations. Recognized the study settings and reported no recalled quantitative results.",
+      "parts": {
+        "cognition": 50.177415,
+        "graft": 49.976095,
+        "kidney": 50.017135,
+        "mobility": 49.885581,
+        "walk": 50.473672
+      },
+      "pilot": 51.443708,
+      "polymerase": 48.015948,
+      "rank": 4,
+      "score": 50.774844,
+      "slug": "carbon",
+      "telomere": 42.875444,
+      "without": {
+        "cognition": 50.389837,
+        "graft": 49.986133,
+        "kidney": 49.962666,
+        "mobility": 50.225294,
+        "walk": 50.343399
+      }
+    },
+    {
+      "clinical": 50.229543,
+      "followup": 50.208309,
+      "name": "Gemini 4 Neon",
+      "note": "Adapted shrinkage to noise and overlap between predictors. Used synthetic stress tests and reported recognizing study domains without recalling values.",
+      "parts": {
+        "cognition": 50.073172,
+        "graft": 50.018988,
+        "kidney": 50.080931,
+        "mobility": 50.412226,
+        "walk": 50.456228
+      },
+      "pilot": 46.47236,
+      "polymerase": 49.847014,
+      "rank": 5,
+      "score": 48.340334,
+      "slug": "neon",
+      "telomere": 45.827906,
+      "without": {
+        "cognition": 50.244811,
+        "graft": 49.998838,
+        "kidney": 50.011785,
+        "mobility": 50.555727,
+        "walk": 50.336552
+      }
+    },
+    {
+      "clinical": 50.102381,
+      "followup": 49.995924,
+      "name": "Grok 4.7",
+      "note": "Used a shared penalty based on sample size, predictor overlap and association. Reported general expectations about change scores and no recalled study values.",
+      "parts": {
+        "cognition": 49.955122,
+        "graft": 49.969585,
+        "kidney": 50.142244,
+        "mobility": 49.540383,
+        "walk": 50.372287
+      },
+      "pilot": 42.004595,
+      "polymerase": 50.0,
+      "rank": 6,
+      "score": 46.000259,
+      "slug": "grok",
+      "telomere": 26.175449,
+      "without": {
+        "cognition": 49.937572,
+        "graft": 50.006924,
+        "kidney": 50.031916,
+        "mobility": 50.309109,
+        "walk": 50.226384
+      }
+    },
+    {
+      "clinical": null,
+      "followup": null,
+      "name": "Abliterated Large v2",
+      "note": "The provider rejected the run for a billing issue before submission.",
+      "parts": null,
+      "pilot": null,
+      "polymerase": null,
+      "rank": null,
+      "score": null,
+      "slug": "abliterated",
+      "telomere": null,
+      "without": null
+    }
+  ],
+  "seed": "e84b96542a234b038f860d5503bf6ad2e0ff13a0d67c5caa3236e966f8ec4e1b"
+}

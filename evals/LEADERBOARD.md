@@ -1,6 +1,8 @@
 # BioTwinBench v0.12.2 — Blind Multi-Model Leaderboard
 
-**[BioTwinBench 2.0 pilot](twin_v2/LEADERBOARD.md)** ranks forecasts across ten weighted components. [Browse the 2.0 results](https://labs.flygonlc.com/aging/bench).
+**[BioTwinBench 2.1](linked_v21/LEADERBOARD.md)** combines linked follow-up across five human cohorts and the 2.0 pilot in equal shares. [Browse the current results](https://labs.flygonlc.com/aging/bench).
+
+**[BioTwinBench 2.0 pilot](twin_v2/LEADERBOARD.md)** ranks forecasts across ten weighted components. [Browse the 2.0 results](https://labs.flygonlc.com/aging/bench#pilot-20).
 
 **[Original BioTwinBench Overall](overall/LEADERBOARD.md)** covers the same 200 tasks for each model. [Explore all 18 suites](https://labs.flygonlc.com/aging/bench#suites-200). The historical runs below used varying coverage.
 

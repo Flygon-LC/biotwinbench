@@ -4,18 +4,32 @@
 
 [![Repo](https://img.shields.io/badge/GitHub-Flygon--LC%2Fbiotwinbench-blue)](https://github.com/Flygon-LC/biotwinbench)
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-Flygon%20Labs-emerald)](https://labs.flygonlc.com/aging/bench)
-[![Version](https://img.shields.io/badge/Version-0.12.18%20(Bradshaw)-purple)](devlog.json)
+[![Version](https://img.shields.io/badge/Version-0.12.19%20(Bradshaw)-purple)](devlog.json)
 [![License](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
 BioTwinBench is an open-source Python project for studying aging across scales, from molecular damage and cell turnover to organ function. It includes reproducible simulators, model evaluation suites and offline reports. The core package runs on Python 3.11 or later without third-party dependencies.
 
-*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 18).*
+*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 19).*
 
 ---
 
+## BioTwinBench 2.1 · linked follow-up · software release 0.12.19
+
+[Live scores](https://labs.flygonlc.com/aging/bench) · [By study](https://labs.flygonlc.com/aging/bench#btb-suites) · [Results and limits](spec/linked_results.md) · [Scoring rules](spec/linked_plan.md) · [Reproducible archive](evals/linked_v21/LEADERBOARD.md)
+
+**Do extra lab, genetic and cellular measurements help forecast later function?** We linked measurements across visits for 1,388 participants in five independent public studies. Each entrant submitted a regression rule before we assigned participants to five folds. We scored ten outcomes on held-out people, then repeated every fit with clinical predictors alone.
+
+**Astra led Overall at 53.36/100.** On Follow-up it scored 50.215, just 0.007 ahead of Neon. All six models scored slightly lower with extra measurements than with their own clinical-only fits. Every entrant’s paired range included zero. The extra predictors helped Astra in 13 of 20 alternate splits, with an average gain of 0.010 points. They helped each other model in zero to eight splits. All six models kept their pilot rank.
+
+Overall averages Follow-up and the previous pilot. A reference forecast earns 50 out of 100 on its test. TeloBench and PolFidelityBench come from the pilot and count once. The split is new, but the studies were already public. These results measure predictive performance in particular cohorts. They cannot validate a simulation of human aging.
+
+```sh
+python3 -m biotwinbench.cli linked --check
+```
+
 ## BioTwinBench 2.0 pilot · software release 0.12.18
 
-[Live leaderboard](https://labs.flygonlc.com/aging/bench) · [Ten components](https://labs.flygonlc.com/aging/bench#btb-suites) · [Scoring rules](spec/twin_v2_plan.md) · [Results](spec/twin_v2.md) · [Reproducible archive](evals/twin_v2/LEADERBOARD.md)
+[Pilot leaderboard](https://labs.flygonlc.com/aging/bench#pilot-20) · [Ten components](https://labs.flygonlc.com/aging/bench#pilot-components) · [Scoring rules](spec/twin_v2_plan.md) · [Results](spec/twin_v2.md) · [Reproducible archive](evals/twin_v2/LEADERBOARD.md)
 
 **How well can a model forecast later measurements from earlier ones?** Each entrant submits one executable program with equations for several scales. The driver forecasts two later visits for the same people, withholds one biomarker’s history at a time and repeats forecasts with links disabled. The three cohorts include 247 people, 124 held out. Separate panels test telomere distributions, mutation counts, cell aging and muscle recovery. The last ten points come from a synthetic ten-system stress test.
 
