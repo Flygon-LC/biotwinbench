@@ -1,4 +1,14 @@
-# BioTwinBench 0.12.19 audit
+# BioTwinBench 0.12.20 audit
+
+## BioTwinBench 3.0 transfer
+
+[Commit e9b6dd0](https://github.com/Flygon-LC/biotwinbench/commit/e9b6dd0) fixed the protocol, data builders, engine, packet, reference, roster and test digest before invitations. [Commit 3a28bb5](https://github.com/Flygon-LC/biotwinbench/commit/3a28bb5) recorded six submissions before scoring. The provider declined Abliterated Large v2 for billing. Sessions were separate by instruction. The administrator and first-ranked entrant were different sessions of GPT-6.3 Astra. Public sources could have been familiar.
+
+We rebuilt the aggregate moments from the source files and reproduced each entrant’s scores by iterating the equations directly on individual records. Both molecular tests weight the same six test donors equally. No individual records enter the archive. The main replay uses compensated weighted sums to match the collection runtime across Python versions. Python 3.11’s ordinary summation had changed the final decimal in two disconnected diagnostics. The locked engine and rankings stayed unchanged.
+
+[Joint ridge led all six entries](spec/transfer_results.md). The top two entrants were separated by 0.054 points, with a paired range across zero. The prespecified connection check failed for all six. We added supplementary pairwise Overall ranges for all entrants. The main replay verifies the digest of the paired file, and recomputing it requires the original study files.
+
+A separate Claude Opus 5.6 session reproduced the submitted scores and approved with notes. That model also ranked fourth. We clarified that the comparison with local ridge concerns full-history forecasts, updated the registry version and corrected links to the separate Open Aging Bench submission form. Packaging checks also identified local proposal drafts in a test source archive. We excluded that directory and verified the rebuilt archives before publishing.
 
 ## BioTwinBench 2.1 linked follow-up
 

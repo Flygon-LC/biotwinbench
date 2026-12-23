@@ -1,0 +1,7 @@
+# Include the 3.0 rebuild tools in source distributions and omit local drafts.
+include scripts/build_transfer.py scripts/paired_transfer.py
+include scripts/build_linked_sources.py
+include scripts/build_lung_change.py scripts/build_lung_transfer.py
+include scripts/build_v2_clinical.py scripts/build_v2_crypt.py scripts/build_v2_ipop.py
+include scripts/build_v3_physical.py scripts/build_v3_vitals.py
+prune spec/proposals

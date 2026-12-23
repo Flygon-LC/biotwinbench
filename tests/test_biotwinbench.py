@@ -259,7 +259,7 @@ class TestRegistryAndSuites(unittest.TestCase):
     def test_adapter_exports_compile_cleanly(self) -> None:
         import biotwinbench
 
-        self.assertEqual(biotwinbench.__version__, "0.12.19")
+        self.assertEqual(biotwinbench.__version__, "0.12.20")
         with tempfile.TemporaryDirectory() as tmp:
             tdir = Path(tmp)
             for sid in discover_suites():

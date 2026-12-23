@@ -1,0 +1,192 @@
+{
+  "controls": [
+    {
+      "name": "Persistence",
+      "parts": {
+        "mobility": 50.0,
+        "polymerase": 50.0,
+        "systems": 50.0,
+        "telomere": 50.0,
+        "trajectory": 50.0,
+        "vitals": 50.0
+      },
+      "score": 50.0,
+      "slug": "reference"
+    },
+    {
+      "name": "Joint ridge",
+      "parts": {
+        "mobility": 52.729225,
+        "polymerase": 76.182515,
+        "systems": 50.928791,
+        "telomere": 48.254228,
+        "trajectory": 60.123044,
+        "vitals": 53.124186
+      },
+      "score": 56.174666,
+      "slug": "ridge"
+    },
+    {
+      "name": "Local ridge",
+      "parts": {
+        "mobility": 52.028544,
+        "polymerase": 50.0,
+        "systems": 52.434533,
+        "telomere": 50.0,
+        "trajectory": 55.306267,
+        "vitals": 53.079679
+      },
+      "score": 52.681134,
+      "slug": "local"
+    },
+    {
+      "name": "Linear trend",
+      "parts": {
+        "mobility": 50.0,
+        "polymerase": 50.0,
+        "systems": 29.131488,
+        "telomere": 50.0,
+        "trajectory": 32.682068,
+        "vitals": 29.597355
+      },
+      "score": 38.436418,
+      "slug": "trend"
+    }
+  ],
+  "counts": {
+    "mobility": {
+      "test": 328,
+      "train": 124
+    },
+    "polymerase": {
+      "test": 6,
+      "train": 7
+    },
+    "systems": {
+      "test": 55,
+      "train": 145
+    },
+    "telomere": {
+      "test": 6,
+      "train": 7
+    },
+    "trajectory": {
+      "test": 161,
+      "train": 160
+    },
+    "vitals": {
+      "test": 606,
+      "train": 754
+    }
+  },
+  "date": "2026-12-23",
+  "edition": "3.0",
+  "packet_id": "43e20eef7c9723684b4b589f1b0eec660d61cbe4984f25e8f168fcfc31efd1a2",
+  "rows": [
+    {
+      "name": "GPT-6.3 Astra",
+      "note": "A separate session of the administering model fit both forecast modes, assumed different population statistics for transfer and shrank molecular effects. No test values recalled.",
+      "parts": {
+        "mobility": 53.075505,
+        "polymerase": 78.257306,
+        "systems": 53.837181,
+        "telomere": 49.9868,
+        "trajectory": 54.634285,
+        "vitals": 53.291876
+      },
+      "rank": 1,
+      "score": 55.8593,
+      "slug": "astra",
+      "unlinked": 54.554062
+    },
+    {
+      "name": "Gemini 4 Neon",
+      "note": "Fit with simulated population shifts. Removed drift and links for the blood panel. Recognized possible source studies and reported no use of remembered values.",
+      "parts": {
+        "mobility": 53.94719,
+        "polymerase": 76.418578,
+        "systems": 53.539982,
+        "telomere": 50.113786,
+        "trajectory": 54.655493,
+        "vitals": 53.272809
+      },
+      "rank": 2,
+      "score": 55.805465,
+      "slug": "neon",
+      "unlinked": 54.346824
+    },
+    {
+      "name": "Gemini 4 Carbon",
+      "note": "Fit on development moments and simulated population shifts. Reduced drift for the blood panel and used stronger shrinkage for telomeres. Recognized several study designs.",
+      "parts": {
+        "mobility": 54.083302,
+        "polymerase": 76.711936,
+        "systems": 53.594515,
+        "telomere": 48.319126,
+        "trajectory": 54.594552,
+        "vitals": 53.262347
+      },
+      "rank": 3,
+      "score": 55.67666,
+      "slug": "carbon",
+      "unlinked": 54.438941
+    },
+    {
+      "name": "Claude Opus 5.6",
+      "note": "Regularized forecasts combined the development data with assumptions about mobility and blood tests. Recognized study settings and reported no remembered values. Saved once at the end.",
+      "parts": {
+        "mobility": 54.024855,
+        "polymerase": 73.111861,
+        "systems": 54.383963,
+        "telomere": 49.958937,
+        "trajectory": 54.515387,
+        "vitals": 53.153166
+      },
+      "rank": 4,
+      "score": 55.590665,
+      "slug": "opus",
+      "unlinked": 54.167627
+    },
+    {
+      "name": "Claude Fable 5.2",
+      "note": "Fit both modes by coordinate search and shrank changes toward repeating the last reading. Recognized the general study designs and reported no remembered values.",
+      "parts": {
+        "mobility": 53.455336,
+        "polymerase": 74.302217,
+        "systems": 51.978423,
+        "telomere": 49.761802,
+        "trajectory": 54.697135,
+        "vitals": 53.27986
+      },
+      "rank": 5,
+      "score": 55.159416,
+      "slug": "fable",
+      "unlinked": 53.961381
+    },
+    {
+      "name": "Grok 4.7",
+      "note": "Optimized both modes and fit the two DNA tests with different amounts of shrinkage. Recognized public study designs and reported no remembered coefficients. Exceeded the soft time target.",
+      "parts": {
+        "mobility": 52.051813,
+        "polymerase": 77.464183,
+        "systems": 51.523718,
+        "telomere": 47.593423,
+        "trajectory": 54.522415,
+        "vitals": 53.055245
+      },
+      "rank": 6,
+      "score": 54.809757,
+      "slug": "grok",
+      "unlinked": 53.590789
+    },
+    {
+      "name": "Abliterated Large v2",
+      "note": "The provider rejected the run over billing. No submission was saved.",
+      "parts": null,
+      "rank": null,
+      "score": null,
+      "slug": "abliterated",
+      "unlinked": null
+    }
+  ]
+}

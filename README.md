@@ -1,21 +1,45 @@
 # BioTwinBench
 
-**Whole-body aging simulation and benchmarks for computational biology**
+**Can models forecast how human function changes over time?**
 
 [![Repo](https://img.shields.io/badge/GitHub-Flygon--LC%2Fbiotwinbench-blue)](https://github.com/Flygon-LC/biotwinbench)
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-Flygon%20Labs-emerald)](https://labs.flygonlc.com/aging/bench)
-[![Version](https://img.shields.io/badge/Version-0.12.19%20(Bradshaw)-purple)](devlog.json)
+[![Version](https://img.shields.io/badge/Version-0.12.20%20(Bradshaw)-purple)](devlog.json)
 [![License](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
 BioTwinBench is an open-source Python project for studying aging across scales, from molecular damage and cell turnover to organ function. It includes reproducible simulators, model evaluation suites and offline reports. The core package runs on Python 3.11 or later without third-party dependencies.
 
-*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 19).*
+*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 20).*
 
 ---
 
+## BioTwinBench 3.0 · Forecasting across populations · software release 0.12.20
+
+[Overall scores](https://labs.flygonlc.com/aging/bench) · [Six tests and controls](https://labs.flygonlc.com/aging/bench#btb-suites) · [Results and limits](spec/transfer_results.md) · [Locked plan](spec/transfer_plan.md) · [Replay archive](evals/transfer_v3/LEADERBOARD.md)
+
+**Can a model trained in one population forecast measurements in another?** We tested fixed equations against 1,150 held-out records across four follow-up panels. These tests count for 80% of Overall. TeloBench and PolFidelityBench each count for 10% and use measurements from the same six test donors. No earlier scores or synthetic cases carry over.
+
+**Joint ridge scored 56.17/100, above every entrant.** Astra led the six entries at 55.86, just 0.054 points ahead of Neon. Their order varied across resamples. On follow-up forecasts with full histories, all six models beat their own forecasts with links removed. None showed a clear gain over a regression fitted separately to each outcome’s own history. [See the paired checks](spec/transfer_results.md#what-did-the-links-add).
+
+### Run your own forecast
+
+Use Python 3.11 or newer. You need only the standard library and the checkout.
+
+```sh
+git clone --depth 1 https://github.com/Flygon-LC/biotwinbench.git
+cd biotwinbench
+python3 -m biotwinbench.cli transfer --init my-run
+(cd my-run && python3 -B transfer_engine.py)
+python3 -m biotwinbench.cli transfer --submission my-run/answer.json
+```
+
+Start at **50/100** by repeating the last reading and predicting no molecular differences. Edit the coefficients in `my-run/answer.json` and repeat the last two commands. The first checks development performance. The second gives an unranked score on the published test summaries. [See the format](evals/transfer_v3/INSTRUCTIONS.md) or [share a method](spec/transfer_results.md#try-it-locally).
+
+Run `python3 -m biotwinbench.cli transfer --check` to reproduce all official ranks. The studies are public and some sources appeared in earlier rounds. The tests measure retrospective prediction. Linking molecular damage to later function in the same individual remains an open problem.
+
 ## BioTwinBench 2.1 · linked follow-up · software release 0.12.19
 
-[Live scores](https://labs.flygonlc.com/aging/bench) · [By study](https://labs.flygonlc.com/aging/bench#btb-suites) · [Results and limits](spec/linked_results.md) · [Scoring rules](spec/linked_plan.md) · [Reproducible archive](evals/linked_v21/LEADERBOARD.md)
+[2.1 scores](https://labs.flygonlc.com/aging/bench#linked-21) · [By study](https://labs.flygonlc.com/aging/bench#linked-studies) · [Results and limits](spec/linked_results.md) · [Scoring rules](spec/linked_plan.md) · [Reproducible archive](evals/linked_v21/LEADERBOARD.md)
 
 **Do extra lab, genetic and cellular measurements help forecast later function?** We linked measurements across visits for 1,388 participants in five independent public studies. Each entrant submitted a regression rule before we assigned participants to five folds. We scored ten outcomes on held-out people, then repeated every fit with clinical predictors alone.
 
