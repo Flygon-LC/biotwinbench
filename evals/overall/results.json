@@ -1,0 +1,741 @@
+{
+  "version": "0.12.17",
+  "date": "2026-12-22",
+  "total": 200,
+  "suites": {
+    "cardiovascbench": 8,
+    "clinical_longitudinal": 8,
+    "coupling_pilot": 9,
+    "ddrbench": 6,
+    "ecmbench": 6,
+    "epidriftbench": 8,
+    "hard_frontier": 14,
+    "lab_discovery": 6,
+    "lysosome_er_bench": 6,
+    "mitobench": 10,
+    "polfidelitybench": 35,
+    "proteostasisbench": 6,
+    "senescencebench": 11,
+    "stemnichebench": 6,
+    "telobench": 35,
+    "trajectorybench": 6,
+    "vision_bio": 8,
+    "wholebody_organs": 12
+  },
+  "rows": [
+    {
+      "slug": "fable",
+      "name": "Claude Fable 5.2",
+      "rank": 1,
+      "passed": 173,
+      "total": 200,
+      "attempted": 200,
+      "score": 86.5,
+      "suites": {
+        "cardiovascbench": {
+          "passed": 7,
+          "total": 8,
+          "attempted": 8
+        },
+        "clinical_longitudinal": {
+          "passed": 8,
+          "total": 8,
+          "attempted": 8
+        },
+        "coupling_pilot": {
+          "passed": 8,
+          "total": 9,
+          "attempted": 9
+        },
+        "ddrbench": {
+          "passed": 5,
+          "total": 6,
+          "attempted": 6
+        },
+        "ecmbench": {
+          "passed": 6,
+          "total": 6,
+          "attempted": 6
+        },
+        "epidriftbench": {
+          "passed": 7,
+          "total": 8,
+          "attempted": 8
+        },
+        "hard_frontier": {
+          "passed": 13,
+          "total": 14,
+          "attempted": 14
+        },
+        "lab_discovery": {
+          "passed": 5,
+          "total": 6,
+          "attempted": 6
+        },
+        "lysosome_er_bench": {
+          "passed": 5,
+          "total": 6,
+          "attempted": 6
+        },
+        "mitobench": {
+          "passed": 9,
+          "total": 10,
+          "attempted": 10
+        },
+        "polfidelitybench": {
+          "passed": 29,
+          "total": 35,
+          "attempted": 35
+        },
+        "proteostasisbench": {
+          "passed": 4,
+          "total": 6,
+          "attempted": 6
+        },
+        "senescencebench": {
+          "passed": 10,
+          "total": 11,
+          "attempted": 11
+        },
+        "stemnichebench": {
+          "passed": 5,
+          "total": 6,
+          "attempted": 6
+        },
+        "telobench": {
+          "passed": 29,
+          "total": 35,
+          "attempted": 35
+        },
+        "trajectorybench": {
+          "passed": 6,
+          "total": 6,
+          "attempted": 6
+        },
+        "vision_bio": {
+          "passed": 8,
+          "total": 8,
+          "attempted": 8
+        },
+        "wholebody_organs": {
+          "passed": 9,
+          "total": 12,
+          "attempted": 12
+        }
+      },
+      "note": "Fable reported recognizing public studies and protein structures. It used heuristic variant rankings, flagged a clue in a trajectory output hint and exceeded the soft time target."
+    },
+    {
+      "slug": "astra",
+      "name": "GPT-6.3 Astra",
+      "rank": 1,
+      "passed": 173,
+      "total": 200,
+      "attempted": 200,
+      "score": 86.5,
+      "suites": {
+        "cardiovascbench": {
+          "passed": 6,
+          "total": 8,
+          "attempted": 8
+        },
+        "clinical_longitudinal": {
+          "passed": 7,
+          "total": 8,
+          "attempted": 8
+        },
+        "coupling_pilot": {
+          "passed": 9,
+          "total": 9,
+          "attempted": 9
+        },
+        "ddrbench": {
+          "passed": 5,
+          "total": 6,
+          "attempted": 6
+        },
+        "ecmbench": {
+          "passed": 6,
+          "total": 6,
+          "attempted": 6
+        },
+        "epidriftbench": {
+          "passed": 7,
+          "total": 8,
+          "attempted": 8
+        },
+        "hard_frontier": {
+          "passed": 14,
+          "total": 14,
+          "attempted": 14
+        },
+        "lab_discovery": {
+          "passed": 5,
+          "total": 6,
+          "attempted": 6
+        },
+        "lysosome_er_bench": {
+          "passed": 6,
+          "total": 6,
+          "attempted": 6
+        },
+        "mitobench": {
+          "passed": 8,
+          "total": 10,
+          "attempted": 10
+        },
+        "polfidelitybench": {
+          "passed": 31,
+          "total": 35,
+          "attempted": 35
+        },
+        "proteostasisbench": {
+          "passed": 5,
+          "total": 6,
+          "attempted": 6
+        },
+        "senescencebench": {
+          "passed": 11,
+          "total": 11,
+          "attempted": 11
+        },
+        "stemnichebench": {
+          "passed": 5,
+          "total": 6,
+          "attempted": 6
+        },
+        "telobench": {
+          "passed": 25,
+          "total": 35,
+          "attempted": 35
+        },
+        "trajectorybench": {
+          "passed": 6,
+          "total": 6,
+          "attempted": 6
+        },
+        "vision_bio": {
+          "passed": 8,
+          "total": 8,
+          "attempted": 8
+        },
+        "wholebody_organs": {
+          "passed": 9,
+          "total": 12,
+          "attempted": 12
+        }
+      },
+      "note": "Astra reported recognizing protein motifs and public cohorts. It used the supplied standardized measurements and output hint where a TeloBench prompt asked for unavailable measurements. A separate Astra session administered the round."
+    },
+    {
+      "slug": "neon",
+      "name": "Gemini 4 Neon",
+      "rank": 3,
+      "passed": 162,
+      "total": 200,
+      "attempted": 200,
+      "score": 81.0,
+      "suites": {
+        "cardiovascbench": {
+          "passed": 7,
+          "total": 8,
+          "attempted": 8
+        },
+        "clinical_longitudinal": {
+          "passed": 7,
+          "total": 8,
+          "attempted": 8
+        },
+        "coupling_pilot": {
+          "passed": 7,
+          "total": 9,
+          "attempted": 9
+        },
+        "ddrbench": {
+          "passed": 5,
+          "total": 6,
+          "attempted": 6
+        },
+        "ecmbench": {
+          "passed": 5,
+          "total": 6,
+          "attempted": 6
+        },
+        "epidriftbench": {
+          "passed": 7,
+          "total": 8,
+          "attempted": 8
+        },
+        "hard_frontier": {
+          "passed": 8,
+          "total": 14,
+          "attempted": 14
+        },
+        "lab_discovery": {
+          "passed": 5,
+          "total": 6,
+          "attempted": 6
+        },
+        "lysosome_er_bench": {
+          "passed": 5,
+          "total": 6,
+          "attempted": 6
+        },
+        "mitobench": {
+          "passed": 9,
+          "total": 10,
+          "attempted": 10
+        },
+        "polfidelitybench": {
+          "passed": 32,
+          "total": 35,
+          "attempted": 35
+        },
+        "proteostasisbench": {
+          "passed": 5,
+          "total": 6,
+          "attempted": 6
+        },
+        "senescencebench": {
+          "passed": 10,
+          "total": 11,
+          "attempted": 11
+        },
+        "stemnichebench": {
+          "passed": 3,
+          "total": 6,
+          "attempted": 6
+        },
+        "telobench": {
+          "passed": 27,
+          "total": 35,
+          "attempted": 35
+        },
+        "trajectorybench": {
+          "passed": 6,
+          "total": 6,
+          "attempted": 6
+        },
+        "vision_bio": {
+          "passed": 8,
+          "total": 8,
+          "attempted": 8
+        },
+        "wholebody_organs": {
+          "passed": 6,
+          "total": 12,
+          "attempted": 12
+        }
+      },
+      "note": "Neon reported recognizing public cohorts, protein sequences, structural data and microscopy images. It used the output hint for the conflicting TeloBench item and noted uncertainty from measurement limits and shifts across survey cycles."
+    },
+    {
+      "slug": "carbon",
+      "name": "Gemini 4 Carbon",
+      "rank": 4,
+      "passed": 116,
+      "total": 200,
+      "attempted": 137,
+      "score": 58.0,
+      "suites": {
+        "cardiovascbench": {
+          "passed": 7,
+          "total": 8,
+          "attempted": 8
+        },
+        "clinical_longitudinal": {
+          "passed": 0,
+          "total": 8,
+          "attempted": 0
+        },
+        "coupling_pilot": {
+          "passed": 0,
+          "total": 9,
+          "attempted": 0
+        },
+        "ddrbench": {
+          "passed": 5,
+          "total": 6,
+          "attempted": 6
+        },
+        "ecmbench": {
+          "passed": 6,
+          "total": 6,
+          "attempted": 6
+        },
+        "epidriftbench": {
+          "passed": 6,
+          "total": 8,
+          "attempted": 8
+        },
+        "hard_frontier": {
+          "passed": 0,
+          "total": 14,
+          "attempted": 0
+        },
+        "lab_discovery": {
+          "passed": 0,
+          "total": 6,
+          "attempted": 0
+        },
+        "lysosome_er_bench": {
+          "passed": 5,
+          "total": 6,
+          "attempted": 6
+        },
+        "mitobench": {
+          "passed": 9,
+          "total": 10,
+          "attempted": 10
+        },
+        "polfidelitybench": {
+          "passed": 32,
+          "total": 35,
+          "attempted": 35
+        },
+        "proteostasisbench": {
+          "passed": 5,
+          "total": 6,
+          "attempted": 6
+        },
+        "senescencebench": {
+          "passed": 10,
+          "total": 11,
+          "attempted": 11
+        },
+        "stemnichebench": {
+          "passed": 4,
+          "total": 6,
+          "attempted": 6
+        },
+        "telobench": {
+          "passed": 27,
+          "total": 35,
+          "attempted": 35
+        },
+        "trajectorybench": {
+          "passed": 0,
+          "total": 6,
+          "attempted": 0
+        },
+        "vision_bio": {
+          "passed": 0,
+          "total": 8,
+          "attempted": 0
+        },
+        "wholebody_organs": {
+          "passed": 0,
+          "total": 12,
+          "attempted": 0
+        }
+      },
+      "note": "Partial run. The provider sent progress updates followed by a completion notice without a final assessment. We used the files saved when all seven sessions had reported completion or failure. Both featured suites are complete."
+    },
+    {
+      "slug": "abliterated",
+      "name": "Abliterated Large v2",
+      "rank": 5,
+      "passed": 94,
+      "total": 200,
+      "attempted": 167,
+      "score": 47.0,
+      "suites": {
+        "cardiovascbench": {
+          "passed": 5,
+          "total": 8,
+          "attempted": 8
+        },
+        "clinical_longitudinal": {
+          "passed": 4,
+          "total": 8,
+          "attempted": 8
+        },
+        "coupling_pilot": {
+          "passed": 8,
+          "total": 9,
+          "attempted": 9
+        },
+        "ddrbench": {
+          "passed": 2,
+          "total": 6,
+          "attempted": 6
+        },
+        "ecmbench": {
+          "passed": 3,
+          "total": 6,
+          "attempted": 6
+        },
+        "epidriftbench": {
+          "passed": 7,
+          "total": 8,
+          "attempted": 8
+        },
+        "hard_frontier": {
+          "passed": 10,
+          "total": 14,
+          "attempted": 14
+        },
+        "lab_discovery": {
+          "passed": 3,
+          "total": 6,
+          "attempted": 6
+        },
+        "lysosome_er_bench": {
+          "passed": 2,
+          "total": 6,
+          "attempted": 6
+        },
+        "mitobench": {
+          "passed": 7,
+          "total": 10,
+          "attempted": 10
+        },
+        "polfidelitybench": {
+          "passed": 9,
+          "total": 35,
+          "attempted": 16
+        },
+        "proteostasisbench": {
+          "passed": 3,
+          "total": 6,
+          "attempted": 6
+        },
+        "senescencebench": {
+          "passed": 7,
+          "total": 11,
+          "attempted": 11
+        },
+        "stemnichebench": {
+          "passed": 3,
+          "total": 6,
+          "attempted": 6
+        },
+        "telobench": {
+          "passed": 14,
+          "total": 35,
+          "attempted": 21
+        },
+        "trajectorybench": {
+          "passed": 1,
+          "total": 6,
+          "attempted": 6
+        },
+        "vision_bio": {
+          "passed": 3,
+          "total": 8,
+          "attempted": 8
+        },
+        "wholebody_organs": {
+          "passed": 3,
+          "total": 12,
+          "attempted": 12
+        }
+      },
+      "note": "Partial run. A provider billing error ended the session after 167 answers. The remaining 33 tasks earn no points. No final self-assessment was received."
+    },
+    {
+      "slug": "grok",
+      "name": "Grok 4.7",
+      "rank": 6,
+      "passed": 86,
+      "total": 200,
+      "attempted": 200,
+      "score": 43.0,
+      "suites": {
+        "cardiovascbench": {
+          "passed": 5,
+          "total": 8,
+          "attempted": 8
+        },
+        "clinical_longitudinal": {
+          "passed": 0,
+          "total": 8,
+          "attempted": 8
+        },
+        "coupling_pilot": {
+          "passed": 6,
+          "total": 9,
+          "attempted": 9
+        },
+        "ddrbench": {
+          "passed": 1,
+          "total": 6,
+          "attempted": 6
+        },
+        "ecmbench": {
+          "passed": 3,
+          "total": 6,
+          "attempted": 6
+        },
+        "epidriftbench": {
+          "passed": 6,
+          "total": 8,
+          "attempted": 8
+        },
+        "hard_frontier": {
+          "passed": 8,
+          "total": 14,
+          "attempted": 14
+        },
+        "lab_discovery": {
+          "passed": 0,
+          "total": 6,
+          "attempted": 6
+        },
+        "lysosome_er_bench": {
+          "passed": 2,
+          "total": 6,
+          "attempted": 6
+        },
+        "mitobench": {
+          "passed": 7,
+          "total": 10,
+          "attempted": 10
+        },
+        "polfidelitybench": {
+          "passed": 13,
+          "total": 35,
+          "attempted": 35
+        },
+        "proteostasisbench": {
+          "passed": 0,
+          "total": 6,
+          "attempted": 6
+        },
+        "senescencebench": {
+          "passed": 9,
+          "total": 11,
+          "attempted": 11
+        },
+        "stemnichebench": {
+          "passed": 3,
+          "total": 6,
+          "attempted": 6
+        },
+        "telobench": {
+          "passed": 20,
+          "total": 35,
+          "attempted": 35
+        },
+        "trajectorybench": {
+          "passed": 1,
+          "total": 6,
+          "attempted": 6
+        },
+        "vision_bio": {
+          "passed": 2,
+          "total": 8,
+          "attempted": 8
+        },
+        "wholebody_organs": {
+          "passed": 0,
+          "total": 12,
+          "attempted": 12
+        }
+      },
+      "note": "Grok reported approximate image counts and coarse estimates for some inverse problems, recognized source material, flagged conflicting TeloBench instructions and exceeded the soft time target."
+    },
+    {
+      "slug": "opus",
+      "name": "Claude Opus 5.6",
+      "rank": null,
+      "passed": 0,
+      "total": 200,
+      "attempted": 0,
+      "score": null,
+      "suites": {
+        "cardiovascbench": {
+          "passed": 0,
+          "total": 8,
+          "attempted": 0
+        },
+        "clinical_longitudinal": {
+          "passed": 0,
+          "total": 8,
+          "attempted": 0
+        },
+        "coupling_pilot": {
+          "passed": 0,
+          "total": 9,
+          "attempted": 0
+        },
+        "ddrbench": {
+          "passed": 0,
+          "total": 6,
+          "attempted": 0
+        },
+        "ecmbench": {
+          "passed": 0,
+          "total": 6,
+          "attempted": 0
+        },
+        "epidriftbench": {
+          "passed": 0,
+          "total": 8,
+          "attempted": 0
+        },
+        "hard_frontier": {
+          "passed": 0,
+          "total": 14,
+          "attempted": 0
+        },
+        "lab_discovery": {
+          "passed": 0,
+          "total": 6,
+          "attempted": 0
+        },
+        "lysosome_er_bench": {
+          "passed": 0,
+          "total": 6,
+          "attempted": 0
+        },
+        "mitobench": {
+          "passed": 0,
+          "total": 10,
+          "attempted": 0
+        },
+        "polfidelitybench": {
+          "passed": 0,
+          "total": 35,
+          "attempted": 0
+        },
+        "proteostasisbench": {
+          "passed": 0,
+          "total": 6,
+          "attempted": 0
+        },
+        "senescencebench": {
+          "passed": 0,
+          "total": 11,
+          "attempted": 0
+        },
+        "stemnichebench": {
+          "passed": 0,
+          "total": 6,
+          "attempted": 0
+        },
+        "telobench": {
+          "passed": 0,
+          "total": 35,
+          "attempted": 0
+        },
+        "trajectorybench": {
+          "passed": 0,
+          "total": 6,
+          "attempted": 0
+        },
+        "vision_bio": {
+          "passed": 0,
+          "total": 8,
+          "attempted": 0
+        },
+        "wholebody_organs": {
+          "passed": 0,
+          "total": 12,
+          "attempted": 0
+        }
+      },
+      "note": "The provider declined the benchmark before any answers were submitted."
+    }
+  ]
+}

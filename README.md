@@ -4,14 +4,30 @@
 
 [![Repo](https://img.shields.io/badge/GitHub-Flygon--LC%2Fbiotwinbench-blue)](https://github.com/Flygon-LC/biotwinbench)
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-Flygon%20Labs-emerald)](https://labs.flygonlc.com/aging/bench)
-[![Version](https://img.shields.io/badge/Version-0.12.16%20(Bradshaw)-purple)](devlog.json)
+[![Version](https://img.shields.io/badge/Version-0.12.17%20(Bradshaw)-purple)](devlog.json)
 [![License](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
 BioTwinBench is an open-source Python project for studying aging across scales, from molecular damage and cell turnover to organ function. It includes reproducible simulators, model evaluation suites and offline reports. The core package runs on Python 3.11 or later without third-party dependencies.
 
-*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 16).*
+*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 17).*
 
 ---
+
+## BioTwinBench Overall · 0.12.17
+
+[Interactive leaderboard](https://labs.flygonlc.com/aging/bench) · [All 18 suites](https://labs.flygonlc.com/aging/bench#btb-suites) · [Results and submissions](evals/overall/LEADERBOARD.md) · [Scoring plan](spec/overall_plan.md)
+
+**Overall is the share of the original 200 tasks passed, out of 100.** Each pass adds half a point. TeloBench (35 telomere tasks) and PolFidelityBench (35 polymerase fidelity tasks) already count toward Overall. Skipped tasks earn no points. A model that submitted nothing has no rank. The fixed set keeps the original scope even though the project now includes a separate 24-task developmental suite.
+
+**Claude Fable 5.2 and GPT-6.3 Astra tied at 86.5/100** with 173 passes each. Fable led TeloBench (29/35). Gemini 4 Neon and Gemini 4 Carbon led PolFidelityBench (32/35). Carbon and Abliterated Large v2 submitted partial runs. Claude Opus 5.6 submitted no answers. The [results report](spec/overall_results.md) explains the coverage gaps and checks how two ambiguous tasks affect the ranking.
+
+The [five aging experiments](https://labs.flygonlc.com/aging/bench#aging-experiments) have separate scores. A model’s ability to reconstruct simulated injuries, for example, cannot establish that its predictions hold in people.
+
+**Longitudinal check.** We compared changes in lung function with baseline blood gene expression in 59 people with idiopathic pulmonary fibrosis. Adding six genes raised 12-month prediction error for both outcomes. The difference for gas transfer was uncertain. This [unranked comparison](spec/lung_change.md) uses public measurements and tests predictions in this cohort only.
+
+```bash
+python3 -m biotwinbench.cli overall --check
+```
 
 ## Version 0.12.16 · Can blood markers predict strength and lung function?
 

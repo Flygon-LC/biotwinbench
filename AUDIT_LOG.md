@@ -1,3 +1,19 @@
+# BioTwinBench 0.12.17 audit
+
+## Overall coverage
+
+[Commit 36b331a](https://github.com/Flygon-LC/biotwinbench/commit/36b331a) fixed the 200-task denominator, pass weighting, roster and [common instructions](evals/overall/INSTRUCTIONS.md) before invitations. The public prompts and data match all 260 files from 0.12.2. Regenerating the 18 packets from the current suites gave identical bytes. The fixed set excludes the later 24-task developmental extension. The grading code includes the 0.12.3 changes to negation handling. Replaying the historical Grok 4.6 answers reproduced 156/200 overall, including 25/35 on TeloBench and 27/35 on PolFidelityBench.
+
+[Commit b91a7e2](https://github.com/Flygon-LC/biotwinbench/commit/b91a7e2) froze 101 submission files and their digests before grading. Four models attempted all 200 tasks. Carbon saved 137 answers and Abliterated saved 167. Opus returned none. Fable and Astra tied at 173/200. A second aggregation with the existing leaderboard command reproduced all 126 model and suite counts. Replaying the archive on Python 3.11 through 3.14 and from an installed wheel reproduced the reports. Removing a conflicting telomere prompt and a trajectory item with a revealing hint [left the order unchanged](spec/overall_results.md).
+
+The [five aging experiments](https://labs.flygonlc.com/aging/bench#aging-experiments) remain separate. Changing their display units does not add tasks to Overall.
+
+An Opus 5.6 review of the scorer, site and longitudinal analysis approved the changes with notes. It used test fixtures and did not inspect the final submissions. A separate Opus entry was declined by its provider. The review identified clicks lost during document transitions, an interrupted transition error, mobile page overflow and inconsistent disclosure length limits. Sorting and tab selection now update immediately with element fades. The rapid-click check passed at 360 and 1280 pixels. The scorer and site accept at most 1,500 UTF-16 code units for each note.
+
+## Lung function in the same participants
+
+[Commit 2992789](https://github.com/Flygon-LC/biotwinbench/commit/2992789) set the within-person change targets, six baseline genes, controls, penalty, exclusions and decision rule after inspecting metadata and before scoring. The [results](spec/lung_change.md) reproduced from the public series matrix and platform table. Among 59 people followed for 12 months, adding blood RNA increased root mean squared error for both outcomes. The paired resampling range for the change in gas transfer error included zero. A second least-squares implementation reproduced all 54 reported prediction metrics and 12 percentile limits. Only aggregate results are archived. No leaderboard points depend on this cohort.
+
 # BioTwinBench 0.12.16 audit
 
 ## Organ function across survey cycles
