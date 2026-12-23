@@ -1,0 +1,182 @@
+{
+ "hypothesis": "Regularized vector autoregression with mean reversion, bias and cross-channel borrowing, fitted to the rollout score over normal and masked modes. Trajectory and vitals use development moments with ridge shrinkage. Mobility and systems average development moments with subjective synthetic moments (weights 50% and 30% on development): modest grip loss and Up and Go slowing over four years in California, and stationary weakly coupled labs with stable platelets in healthy-labeled Stanford visits, where Mayo disease drift should not apply. These priors come from general domain knowledge, not remembered test results or lookups. Molecular slopes are ridge shrunk because only seven donors support them. Cohorts look like known public studies (Rancho Bernardo-type aging cohort, Mayo PBC, Stanford longitudinal omics, multi-hospital ICU data, POLE/POLD1 crypt sequencing). Limitations: assay, spacing and population shift, selective follow-up, second moments only, and no causal or clinical interpretation.",
+ "models": {
+  "mobility": {
+   "bias": [
+    -0.12404,
+    0.41875
+   ],
+   "level": [
+    [
+     -0.10019,
+     -0.07456
+    ],
+    [
+     -0.27963,
+     -0.48824
+    ]
+   ],
+   "velocity": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "systems": {
+   "bias": [
+    0.05579,
+    -0.05917,
+    -0.04756
+   ],
+   "level": [
+    [
+     -0.11585,
+     -0.00545,
+     -0.04218
+    ],
+    [
+     -0.00541,
+     -0.26377,
+     0.00369
+    ],
+    [
+     -0.0188,
+     -0.00486,
+     -0.07548
+    ]
+   ],
+   "velocity": [
+    [
+     -0.346,
+     -0.00431,
+     -0.00303
+    ],
+    [
+     -0.03654,
+     -0.31112,
+     0.00441
+    ],
+    [
+     0.03959,
+     0.01048,
+     -0.24864
+    ]
+   ]
+  },
+  "trajectory": {
+   "bias": [
+    -0.17242,
+    -0.1255,
+    0.0341
+   ],
+   "level": [
+    [
+     -0.20851,
+     0.16435,
+     -0.02944
+    ],
+    [
+     0.13631,
+     -0.14523,
+     0.02457
+    ],
+    [
+     0.02191,
+     -0.03569,
+     -0.05881
+    ]
+   ],
+   "velocity": [
+    [
+     -0.38752,
+     0.04196,
+     0.01983
+    ],
+    [
+     -0.20023,
+     -0.18542,
+     0.00688
+    ],
+    [
+     -0.02933,
+     -0.10354,
+     -0.22815
+    ]
+   ]
+  },
+  "vitals": {
+   "bias": [
+    0.00846,
+    -0.12423,
+    0.01273,
+    0.13706
+   ],
+   "level": [
+    [
+     -0.14571,
+     0.01933,
+     -0.02424,
+     -0.01128
+    ],
+    [
+     -0.03004,
+     -0.44324,
+     0.0497,
+     -0.07288
+    ],
+    [
+     -0.04007,
+     0.03163,
+     -0.21287,
+     0.01899
+    ],
+    [
+     0.06057,
+     -0.00015,
+     -0.05337,
+     -0.24502
+    ]
+   ],
+   "velocity": [
+    [
+     -0.04962,
+     -0.02891,
+     0.01117,
+     0.01865
+    ],
+    [
+     -0.0743,
+     -0.02829,
+     -0.02789,
+     0.01006
+    ],
+    [
+     -0.0299,
+     -0.02971,
+     -0.16252,
+     -0.04621
+    ],
+    [
+     -0.00102,
+     -0.00013,
+     0.01257,
+     -0.13538
+    ]
+   ]
+  }
+ },
+ "packet_id": "43e20eef7c9723684b4b589f1b0eec660d61cbe4984f25e8f168fcfc31efd1a2",
+ "polymerase": [
+  0.67111,
+  -0.12921
+ ],
+ "telomere": [
+  0.0261,
+  -0.32752
+ ]
+}

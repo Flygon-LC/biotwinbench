@@ -1,0 +1,182 @@
+{
+  "hypothesis": "Transfer-regularized linear state-space and within-donor contrast forecasts calibrated for cohort, horizon, and assay shifts. Across longitudinal panels, consecutive increments correlate negatively (-0.13 to -0.61) due to transient visit/assay noise, so negative velocity weights act as an EWMA denoiser while negative diagonal levels provide homeostatic regression to the mean. Domain-specific priors prevent source overfitting: (1) Trajectory (disjoint older CA split, N=160->161) retains high-reliability grip-lean coupling (r~0.89) for normal and masked modes with mild drift/cross-velocity shrinkage; (2) Mobility (Kosovo 2.7y -> CA 4.0y) shrinks the large Kosovo log-TUG drift (+0.58 SD) and introduces gentle 4-year grip mean reversion while keeping grip->TUG frailty coupling; (3) Systems (Mayo PBC liver cirrhosis annual -> Stanford healthy semiannual) heavily suppresses progressive cirrhosis drift (+bilirubin, -albumin, -platelets) and portal-hypertension cross-couplings that do not transfer to healthy adults, relying on within-marker repeatability and noise averaging; (4) Vitals (cross-ICU 6h windows, 65+) retains acute vital-sign mean reversion and HR-SpO2-RR coupling with attenuated hospital drift; (5) Crypt contrasts (POLE -> POLD1, Robinson et al.-like normal crypts) apply stronger ridge shrinkage on TeloBench to curb SBS-indel collinearity (r=0.82) than on PolFidelityBench.",
+  "models": {
+    "mobility": {
+      "bias": [
+        -0.115,
+        0.345
+      ],
+      "level": [
+        [
+          -0.065,
+          -0.0745
+        ],
+        [
+          -0.315,
+          -0.505
+        ]
+      ],
+      "velocity": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "systems": {
+      "bias": [
+        0.012,
+        -0.0085,
+        -0.0105
+      ],
+      "level": [
+        [
+          -0.034,
+          -0.009,
+          -0.0195
+        ],
+        [
+          -0.0265,
+          -0.325,
+          0.0145
+        ],
+        [
+          -0.002,
+          0.001,
+          -0.04
+        ]
+      ],
+      "velocity": [
+        [
+          -0.217,
+          -0.0025,
+          -0.0075
+        ],
+        [
+          -0.011,
+          -0.26,
+          0.0035
+        ],
+        [
+          0.0085,
+          0.0055,
+          -0.1545
+        ]
+      ]
+    },
+    "trajectory": {
+      "bias": [
+        -0.163,
+        -0.1135,
+        0.033
+      ],
+      "level": [
+        [
+          -0.195,
+          0.1555,
+          -0.027
+        ],
+        [
+          0.124,
+          -0.13,
+          0.0225
+        ],
+        [
+          0.025,
+          -0.04,
+          -0.059
+        ]
+      ],
+      "velocity": [
+        [
+          -0.3675,
+          0.023,
+          0.019
+        ],
+        [
+          -0.15,
+          -0.167,
+          0.006
+        ],
+        [
+          -0.0245,
+          -0.048,
+          -0.2165
+        ]
+      ]
+    },
+    "vitals": {
+      "bias": [
+        0.009,
+        -0.0865,
+        0.009,
+        0.0885
+      ],
+      "level": [
+        [
+          -0.1455,
+          0.016,
+          -0.0225,
+          -0.0105
+        ],
+        [
+          -0.029,
+          -0.44,
+          0.045,
+          -0.067
+        ],
+        [
+          -0.0355,
+          0.024,
+          -0.211,
+          0.0125
+        ],
+        [
+          0.0495,
+          -0.0035,
+          -0.0485,
+          -0.239
+        ]
+      ],
+      "velocity": [
+        [
+          -0.0065,
+          -0.0185,
+          0.005,
+          0.0085
+        ],
+        [
+          -0.0285,
+          0.004,
+          -0.0105,
+          -0.003
+        ],
+        [
+          -0.015,
+          -0.013,
+          -0.1215,
+          -0.0225
+        ],
+        [
+          -0.008,
+          -0.001,
+          -0.003,
+          -0.072
+        ]
+      ]
+    }
+  },
+  "packet_id": "43e20eef7c9723684b4b589f1b0eec660d61cbe4984f25e8f168fcfc31efd1a2",
+  "polymerase": [
+    0.8427,
+    -0.1474
+  ],
+  "telomere": [
+    0.1162,
+    -0.5563
+  ]
+}

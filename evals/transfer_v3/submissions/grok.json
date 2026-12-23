@@ -1,0 +1,60 @@
+{
+  "packet_id": "43e20eef7c9723684b4b589f1b0eec660d61cbe4984f25e8f168fcfc31efd1a2",
+  "hypothesis": "Frozen residual maps use next = current + bias + level*current + velocity*(current-previous), fit only to development moments. Two history visits make the first forecast affine in those visits; the same coefficients are reused after predictions are fed forward, so the second horizon is a compromise rather than a separate map. Search maximized the mixed 75/25 normal/masked development score. Cross-channel terms help when a target history is zeroed; isolated trajectory nearly collapses to persistence because grip and lean move together. Mobility has one input visit, so velocity is unused; Timed Up and Go shows mean reversion and a large development drift. Systems albumin mean-reverts more than bilirubin or platelets. Vitals oxygen saturation is the most forecastable channel. Molecular slopes have no intercept. Telomere uses light ridge because SBS and indel contrasts are collinear and only seven POLE donors contribute; polymerase indel slopes stay at OLS. Transfer risks: Kosovo-to-California interval and grip protocol, Mayo annual PBC-like labs versus Stanford healthy semiannual labs, ICU hospital shift, and POLE-to-POLD1 covariance change. History standardization makes persistence strong; linear trend continuation is poor on these moments. No test matrix was available.",
+  "models": {
+    "trajectory": {
+      "bias": [-0.178, -0.131, 0.03],
+      "level": [
+        [-0.23, 0.182, -0.033],
+        [0.139, -0.15, 0.025],
+        [0.022, -0.034, -0.057]
+      ],
+      "velocity": [
+        [-0.414, 0.071, 0.017],
+        [-0.225, -0.149, 0.005],
+        [-0.031, -0.202, -0.211]
+      ]
+    },
+    "mobility": {
+      "bias": [-0.085796843486, 0.582220167255],
+      "level": [
+        [-0.0016666695407644774, -0.06594089794054261],
+        [-0.4543005438676211, -0.6480342975441301]
+      ],
+      "velocity": [
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    "systems": {
+      "bias": [0.19054062067598088, -0.2006742323382071, -0.12328363858923184],
+      "level": [
+        [0.03699130411904872, -0.007769010546121859, -0.032857333403350376],
+        [-0.11913226428450228, -0.3988231172124518, 0.039161264014648776],
+        [-0.015864313735601775, -0.026549952530135874, -0.011347944073051452]
+      ],
+      "velocity": [
+        [-0.1639336207203598, 0.023813287816989805, 0.036985379432600364],
+        [-0.30534691912360523, -0.24515120382575123, -0.044937967051982636],
+        [0.16152838785374835, 0.05594084327155644, -0.05159930176701228]
+      ]
+    },
+    "vitals": {
+      "bias": [0.01100002707681058, -0.1289135828580398, 0.016309769406861428, 0.13975626480897346],
+      "level": [
+        [-0.1482106234281505, 0.018308436699928442, -0.024575849816296076, -0.011769007679982391],
+        [-0.029229457599843293, -0.4669687712148283, 0.053219987272072174, -0.07952723683065725],
+        [-0.03987792903436617, 0.03550087314649833, -0.219964946396606, 0.01948219095860551],
+        [0.06508759056926135, -0.0012132279718185396, -0.05468261910258325, -0.2566485294389693]
+      ],
+      "velocity": [
+        [-0.010541205776463287, -0.02483807738730049, 0.010599567945251073, 0.011786897856149458],
+        [-0.08461425803946802, -0.0008182610683461116, -0.031032337830215286, 0.026170934770029897],
+        [-0.038877569902390295, -0.03440419971346642, -0.13217115089284392, -0.058830363746004366],
+        [-0.01592484808337522, 0.0047212328261031335, 0.016458850168153395, -0.10061006571093997]
+      ]
+    }
+  },
+  "telomere": [0.24976259723316074, -0.6929823424879695],
+  "polymerase": [0.8930433772372608, -0.1479778613254005]
+}
