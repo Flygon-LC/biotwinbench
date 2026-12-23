@@ -1,0 +1,114 @@
+{
+  "instructions_sha256": "dba06ea682c3836a9a23504e5f1313bbd92d0b72b18aaf5a1c71d1e023368d68",
+  "packet_id": "0c707286ab50426c73ff58e107cdd62c750c3e5ca9713fa1f95dd49c76a0d05f",
+  "panels": {
+    "cognition": {
+      "binary": true,
+      "clinical": [
+        "mmse_score",
+        "cdr_sum_of_box",
+        "age",
+        "sex",
+        "education"
+      ],
+      "count": 112,
+      "description": "Cognitive cohort. Annualized CDR sum-of-boxes progression at last follow-up, variable horizons. Cell period, deviation and two log plasma measurements.",
+      "extra": [
+        "cellular_period",
+        "cellular_delta_period",
+        "ln_nfl",
+        "ln_gfap"
+      ],
+      "targets": [
+        "clinical_progression_yn"
+      ]
+    },
+    "graft": {
+      "binary": false,
+      "clinical": [
+        "egfr3",
+        "ageattx",
+        "sex"
+      ],
+      "count": 360,
+      "description": "Transplant, month 3 to month 12. Extra features are mismatch count, panel-reactive antibody and two CMV serostatus flags.",
+      "extra": [
+        "totalmm",
+        "pra",
+        "dcmv",
+        "rcmv"
+      ],
+      "targets": [
+        "egfr12"
+      ]
+    },
+    "kidney": {
+      "binary": false,
+      "clinical": [
+        "egfr",
+        "ln_acr",
+        "age",
+        "sex",
+        "bmi"
+      ],
+      "count": 456,
+      "description": "Coronary angiography cohort, mean 3.5 years. Albumin-creatinine ratio and glypican-4 use natural logs.",
+      "extra": [
+        "ln_gpc4"
+      ],
+      "targets": [
+        "egfr",
+        "ln_acr"
+      ]
+    },
+    "mobility": {
+      "binary": false,
+      "clinical": [
+        "grip_kg",
+        "chair_stands",
+        "up_and_go_s",
+        "walk_6min_m",
+        "age",
+        "sex",
+        "bmi"
+      ],
+      "count": 124,
+      "description": "Older adults, about 2.7 years. Five fixed genotype codes 1 to 3. Up-and-go is a time.",
+      "extra": [
+        "rs7975232_ApaI",
+        "rs2228570_FokI",
+        "rs731236_TaqI",
+        "rs4588_GC_1",
+        "rs2282679_GC_2"
+      ],
+      "targets": [
+        "grip_kg",
+        "chair_stands",
+        "up_and_go_s",
+        "walk_6min_m"
+      ]
+    },
+    "walk": {
+      "binary": false,
+      "clinical": [
+        "walk_6min_ft",
+        "recovery_hr_bpm",
+        "age",
+        "sex",
+        "bmi",
+        "rest_hr_bpm",
+        "end_hr_bpm"
+      ],
+      "count": 336,
+      "description": "Cardiac rehabilitation, age 65 and older, three months. Walk distance in feet and heart rate after five minutes of recovery. Extra predictors are log baseline blood measurements.",
+      "extra": [
+        "ln_creatinine",
+        "ln_glucose"
+      ],
+      "targets": [
+        "walk_6min_ft",
+        "recovery_hr_bpm"
+      ]
+    }
+  }
+}
