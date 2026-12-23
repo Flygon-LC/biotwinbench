@@ -1,0 +1,327 @@
+{
+  "packet_id": "3f597888ca0d0e550abb36b4f0e15e098efe7e61e0cf566491d2318060d9b901",
+  "hypothesis": "Multi-scale aging forecast combining regularized linear dynamics with bounded biophysical rate laws. Public sources recognized: COMET (IPF lung function/blood RNA), Stanford iPOP (longitudinal clinical labs), Mayo PBC (liver progression), fibroblast Cellular Lifespan Study (control vs SURF1 mitochondrial disease), Flow-FISH leukocyte telomere nomograms (TERT/TERC carrier deficits), colonic crypt somatic mutations in inherited POLE/POLD1 proofreading deficiency, human muscle disuse-recovery trials (Rejc and related retraining studies), and the 10-organ synthetic tissue-pool simulator. Methods: Cohorts fit pooled-transition + two-step VAR(2) ridge models with stronger off-diagonal shrinkage and masked-input dropout consistency on iPOP to capture cross-channel coupling without overfitting disjoint participants. Body blends systemic SASP/age kinetics with convex shrinkage toward year 0->1 organ-level system identification of vacant-site refill and baseline damage while enforcing simplex conservation. Cells model division-coupled telomere attrition, zero-doubling replicative arrest saturation, epigenetic/SASP drift, and respiratory mean reversion. Blood scales width and telomerase deficits with age-18 length and adult slope with childhood attrition; crypt integrates constant mitotic mutation rates and slow telomere decay; muscle uses age- and mode-dependent exponential recovery. Limitations: small sample sizes, proxy endpoints, donor variance, and domain shift.",
+  "cohorts": {
+    "comet": {
+      "bias": [
+        -0.046144,
+        -0.119372,
+        0.027775,
+        0.139007
+      ],
+      "a": [
+        [
+          -0.022293,
+          -1.4e-05,
+          -0.012867,
+          0.020993
+        ],
+        [
+          0.000127,
+          -0.076005,
+          -0.02293,
+          0.001537
+        ],
+        [
+          -0.062491,
+          -0.009027,
+          -0.338093,
+          -0.05401
+        ],
+        [
+          -0.029277,
+          -0.012129,
+          -0.002481,
+          -0.221204
+        ]
+      ],
+      "b": [
+        [
+          -0.013501,
+          -0.002585,
+          0.00575,
+          0.002818
+        ],
+        [
+          -0.002735,
+          -0.050239,
+          0.002361,
+          -0.007627
+        ],
+        [
+          0.001863,
+          -0.006676,
+          -0.129239,
+          -0.0255
+        ],
+        [
+          0.007497,
+          0.021627,
+          -0.010436,
+          -0.142062
+        ]
+      ]
+    },
+    "ipop": {
+      "bias": [
+        -0.065988,
+        -0.117792,
+        0.013305,
+        -0.041469,
+        0.133737,
+        -0.119864
+      ],
+      "a": [
+        [
+          -0.176987,
+          0.018144,
+          -0.025402,
+          -0.041562,
+          0.058322,
+          0.066727
+        ],
+        [
+          -0.092746,
+          -0.099466,
+          -0.041003,
+          0.058035,
+          -0.087386,
+          -0.019064
+        ],
+        [
+          0.04146,
+          -0.006073,
+          -0.199323,
+          0.100883,
+          -0.085072,
+          0.029076
+        ],
+        [
+          -0.155119,
+          -0.012288,
+          0.040143,
+          -0.249313,
+          -0.100257,
+          -0.014689
+        ],
+        [
+          -0.050775,
+          -0.079134,
+          -0.0179,
+          -0.114291,
+          -0.12975,
+          -0.061238
+        ],
+        [
+          -0.012527,
+          0.007593,
+          0.082188,
+          -0.135492,
+          -0.021008,
+          -0.131855
+        ]
+      ],
+      "b": [
+        [
+          -0.046656,
+          0.024796,
+          -0.059752,
+          -0.008121,
+          0.02971,
+          -0.029736
+        ],
+        [
+          -0.001369,
+          -0.095246,
+          0.038878,
+          -0.011402,
+          0.005537,
+          -0.024352
+        ],
+        [
+          0.022924,
+          0.003237,
+          -0.028876,
+          -0.007,
+          0.022314,
+          0.019831
+        ],
+        [
+          -0.004171,
+          -0.048179,
+          0.035139,
+          -0.037585,
+          0.00368,
+          0.007037
+        ],
+        [
+          0.001015,
+          0.005158,
+          0.014081,
+          -0.007324,
+          -0.009383,
+          0.029926
+        ],
+        [
+          -0.045321,
+          0.018859,
+          0.002738,
+          -0.004595,
+          -0.016421,
+          -0.079154
+        ]
+      ]
+    },
+    "pbc": {
+      "bias": [
+        0.143861,
+        -0.131773,
+        -0.128759,
+        0.160241
+      ],
+      "a": [
+        [
+          -0.004365,
+          -0.020471,
+          -0.02621,
+          -0.022045
+        ],
+        [
+          -0.097794,
+          -0.311254,
+          0.057473,
+          0.036989
+        ],
+        [
+          0.037266,
+          0.036879,
+          -0.012236,
+          0.000926
+        ],
+        [
+          0.141111,
+          -0.075853,
+          -0.104384,
+          -0.252638
+        ]
+      ],
+      "b": [
+        [
+          0.009179,
+          -0.002848,
+          0.028169,
+          -0.011227
+        ],
+        [
+          -0.034735,
+          -0.135943,
+          0.002576,
+          -0.0149
+        ],
+        [
+          0.009758,
+          0.007739,
+          -0.039397,
+          0.015372
+        ],
+        [
+          0.019433,
+          0.016977,
+          0.019005,
+          -0.215409
+        ]
+      ]
+    }
+  },
+  "sigma": {
+    "blood": [
+      6.5,
+      0.2,
+      0.32,
+      0.32
+    ],
+    "crypt": [
+      0.26,
+      0.27,
+      0.21
+    ],
+    "cell": [
+      0.674,
+      0.5256,
+      0.52,
+      1.0819,
+      1.5381,
+      0.5688,
+      0.6
+    ],
+    "muscle": [
+      0.036,
+      0.064
+    ],
+    "body": [
+      0.006044,
+      0.000822,
+      0.002405
+    ],
+    "comet": [
+      0.31672,
+      0.540325,
+      1.095554,
+      1.396844
+    ],
+    "ipop": [
+      0.619035,
+      0.734764,
+      0.711349,
+      0.657361,
+      0.589953,
+      0.694848
+    ],
+    "masked": [
+      0.919462,
+      1.097521,
+      0.836341,
+      0.851179,
+      0.921645,
+      0.973798
+    ],
+    "pbc": [
+      0.613146,
+      0.799266,
+      0.717498,
+      1.294595
+    ]
+  },
+  "cell": {
+    "tel": "tel - 0.24 - 0.26*min(3.0, max(0.0, growth + 2.13))",
+    "growth": "max(-2.12, growth - 0.30 - 0.30*min(3.5, max(0.0, growth + 2.13)))",
+    "sen": "sen + 0.04 + 0.24*group",
+    "basal": "0.72*basal + 0.16 - 0.34*group",
+    "peak": "0.74*peak + 0.22*group",
+    "clock": "clock + 0.26 + 0.10*min(1.5, max(-1.5, d_clock))",
+    "il6": "0.92*il6 + 0.26 + 0.56*group"
+  },
+  "blood": {
+    "slope": "min(-5.0, max(-90.0, -7.0 + 0.285*child))",
+    "width": "min(5.0, max(1.0, 0.3103*length))",
+    "tert": "min(-0.5, max(-6.0, -0.333*length))",
+    "terc": "min(-0.5, max(-6.0, -1.10 - 0.212*length))"
+  },
+  "crypt": {
+    "sbs": "sbs0/age0",
+    "indel": "indel0/age0",
+    "content": "-0.0065*content"
+  },
+  "muscle": {
+    "ds": "(0.084 - 0.044*usual - 0.026*aerobic)*min(1.15, max(0.55, 1.0 - 0.0055*max(0.0, age - 25.0)))*(1.006 - 0.006*usual - 0.003*aerobic - s)",
+    "df": "(0.098 - 0.052*usual - 0.033*aerobic)*min(1.15, max(0.60, 1.0 - 0.0035*max(0.0, age - 25.0)))*(1.015 - 0.015*usual - 0.008*aerobic - f)"
+  },
+  "body": {
+    "damage": "min(0.35,max(0,(0.45+0.55*hit)*(0.0094+0.0003*(age-30)+0.0000025*(age-30)**2+0.28*remote_p+0.03*remote_v)+0.55*(1-hit)*(min(0.15,max(0,(o1-o0*(0.926-0.48*repair))/max(f0,0.5)))+0.0010)))",
+    "heal": "min(0.75,max(0.02,(0.48+0.00013*(age-30))*repair))",
+    "arrest": "min(0.10,max(0,0.014+0.0004*(age-30)+0.85*remote_p+0.55*p))",
+    "loss": "min(0.12,max(0.005,0.059+0.021*(1-repair)))",
+    "clear": "min(0.85,max(0,0.126*clearance))",
+    "refill": "min(0.88,max(0.03,0.56*min(0.88,max(0.03,(v0-v1+(0.059+0.021*(1-repair))*o0+0.126*clearance*p0)/max(v0,0.0015)))+0.061))"
+  }
+}

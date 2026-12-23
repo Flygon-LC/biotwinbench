@@ -1,0 +1,327 @@
+{
+  "blood": {
+    "slope": "-35.5 + 0.084*(child+100) + 3*(length-8.25)",
+    "width": "2.56+0.25*(length-8.25)",
+    "tert": "-2.75-0.1*(length-8.25)",
+    "terc": "-2.85-0.08*(length-8.25)"
+  },
+  "body": {
+    "arrest": "max(0,min(.12,((1.142-.015*hit)*(p1-p0)+(.00102*age-.0118-.00045*age*hit)*(o-o1)-.028*(p-p1)+.03*hit*(v-v1)+.08*p+.023*(p-p0)*(1-clearance))/max(.001,o)))",
+    "damage": "max(0,min(.5,(.27*o+.35*v+.00038+(.94-.48*repair)*(o1-o0)-.448*(o-o1)+.589*(p-p1)+(.132-.56*hit)*(v-v1)+1.834*(1-hit)*(p1-p0)+(.725-.516*hit)*(v1-v0))/max(.1,f)))",
+    "loss": "min(.6,max(0,(.00028+.00087*hit+.953*(v1-v0)+.35*v+.102*hit*(v-v1)+.0526*(o-o0)+.137*p-.203*p1-(.094*o0+.897*(v0-v1))/max(.001,v0)*(v-v0))/max(.001,o)))",
+    "refill": 0.35,
+    "heal": 0.27,
+    "clear": 0.08
+  },
+  "cell": {
+    "growth": "max(-2.07, growth - min(0.92,0.43*(growth+2.1)) + 0.12*d_growth)",
+    "sen": "0.965*sen-0.17*d_sen+0.18",
+    "tel": "0.9*tel-0.478-0.16*d_tel-0.157*growth",
+    "clock": "0.985*clock+0.305+0.064*growth+0.12*d_clock",
+    "basal": "0.77*basal-0.18*d_basal+0.13-0.21*group",
+    "peak": "0.63*peak-0.14*d_peak+0.18*basal+0.08",
+    "il6": "0.925*il6+0.26*d_il6+0.36+0.13*group"
+  },
+  "cohorts": {
+    "comet": {
+      "a": [
+        [
+          -0.02002,
+          0.00852,
+          -0.01387,
+          0.01537
+        ],
+        [
+          0.04255,
+          -0.06958,
+          -0.01123,
+          -0.00047
+        ],
+        [
+          -0.04208,
+          -0.00949,
+          -0.4299,
+          -0.03921
+        ],
+        [
+          -0.01833,
+          -0.02145,
+          0.00106,
+          -0.44194
+        ]
+      ],
+      "b": [
+        [
+          -0.25922,
+          -0.00602,
+          0.00365,
+          0.00139
+        ],
+        [
+          -0.02172,
+          -0.37151,
+          0.00046,
+          -0.00167
+        ],
+        [
+          -0.00035,
+          -0.00253,
+          -0.3074,
+          -0.00957
+        ],
+        [
+          0.00124,
+          0.00445,
+          -0.00035,
+          -0.30558
+        ]
+      ],
+      "bias": [
+        -0.05696,
+        -0.09658,
+        0.01241,
+        0.03252
+      ]
+    },
+    "ipop": {
+      "a": [
+        [
+          -0.1618,
+          -0.01139,
+          -0.00926,
+          -0.03778,
+          0.01024,
+          0.05182
+        ],
+        [
+          -0.0457,
+          -0.10402,
+          -0.0175,
+          0.0747,
+          -0.06095,
+          -0.00527
+        ],
+        [
+          0.01056,
+          0.0005,
+          -0.22062,
+          0.076,
+          -0.07203,
+          0.00188
+        ],
+        [
+          -0.05744,
+          0.05452,
+          0.0377,
+          -0.20018,
+          -0.07776,
+          -0.01997
+        ],
+        [
+          -0.01322,
+          -0.05526,
+          -0.0562,
+          -0.07494,
+          -0.10696,
+          -0.04371
+        ],
+        [
+          0.03834,
+          -0.00783,
+          0.01137,
+          -0.03884,
+          -0.01895,
+          -0.15281
+        ]
+      ],
+      "b": [
+        [
+          -0.39569,
+          0.00212,
+          -0.00846,
+          -0.00111,
+          0.00193,
+          -0.01854
+        ],
+        [
+          -0.00258,
+          -0.43811,
+          0.00848,
+          -0.04298,
+          0.02367,
+          -0.0018
+        ],
+        [
+          0.0026,
+          0.00053,
+          -0.3002,
+          -0.03267,
+          0.02811,
+          -0.00128
+        ],
+        [
+          0.00148,
+          -0.0468,
+          -0.01048,
+          -0.4313,
+          0.03225,
+          -0.00108
+        ],
+        [
+          0.00022,
+          0.01544,
+          0.01711,
+          0.03588,
+          -0.41618,
+          0.01869
+        ],
+        [
+          -0.01911,
+          -0.00103,
+          0.003,
+          -0.00112,
+          0.01524,
+          -0.44343
+        ]
+      ],
+      "bias": [
+        -0.01492,
+        -0.05698,
+        0.00157,
+        -0.02373,
+        0.07966,
+        -0.05279
+      ]
+    },
+    "pbc": {
+      "a": [
+        [
+          -0.01238,
+          -0.04757,
+          -0.00861,
+          0.00161
+        ],
+        [
+          -0.11206,
+          -0.31885,
+          0.05871,
+          0.02135
+        ],
+        [
+          -0.00456,
+          0.01413,
+          -0.01343,
+          0.01162
+        ],
+        [
+          0.15785,
+          -0.0957,
+          -0.09749,
+          -0.22126
+        ]
+      ],
+      "b": [
+        [
+          -0.02235,
+          0.01784,
+          0.01842,
+          -0.02314
+        ],
+        [
+          0.03091,
+          -0.28779,
+          -0.02398,
+          -0.0057
+        ],
+        [
+          0.02265,
+          0.00389,
+          -0.1203,
+          0.00548
+        ],
+        [
+          -0.06158,
+          0.0378,
+          0.04298,
+          -0.33128
+        ]
+      ],
+      "bias": [
+        0.15199,
+        -0.16514,
+        -0.15351,
+        0.17301
+      ]
+    }
+  },
+  "crypt": {
+    "content": "-0.006*content",
+    "indel": "indel0/age0",
+    "sbs": "sbs0/age0"
+  },
+  "hypothesis": "Longitudinal markers combine a stable individual baseline, measurement noise and drift. I regularized the two-step moment fit toward marker-specific persistence and a few modest correlations. Recovery relaxes toward mode-dependent targets. Cell growth approaches a floor while noisy assays partially revert and the clock advances. Blood attrition carries a weak early-life signal. Crypt mutations accumulate approximately linearly with allowance for donor differences. Synthetic tissue recovery depends on early changes and global repair and clearance multipliers. I fit bounded local transfers with no explicit remote terms. These describe net changes, not uniquely identified rates. I recognize the named cohorts and general published study settings, but recall no specific withheld measurements. All estimates use supplied development data and qualitative priors. Sparse lines, cross-sectional aggregates, unlabeled older crypts and age or intervention shifts make uncertainty estimates approximate. These forecasts do not establish causality or clinical validity.",
+  "muscle": {
+    "ds": "(0.072-0.027*usual-0.013*aerobic)*(1.016-0.016*usual-0.01*aerobic-s)",
+    "df": "(0.095-0.047*usual-0.033*aerobic)*(1.03-0.03*usual-0.025*aerobic-f)"
+  },
+  "packet_id": "3f597888ca0d0e550abb36b4f0e15e098efe7e61e0cf566491d2318060d9b901",
+  "sigma": {
+    "blood": [
+      11.7,
+      0.425,
+      0.48,
+      0.45
+    ],
+    "body": [
+      0.0046,
+      0.00125,
+      0.0035
+    ],
+    "cell": [
+      0.71,
+      0.45,
+      0.73,
+      1.3,
+      1.54,
+      0.64,
+      1.1
+    ],
+    "comet": [
+      0.34,
+      0.53,
+      1.08,
+      1.28
+    ],
+    "crypt": [
+      0.38,
+      0.42,
+      0.29
+    ],
+    "ipop": [
+      0.63,
+      0.71,
+      0.78,
+      0.66,
+      0.58,
+      0.66
+    ],
+    "masked": [
+      1.01,
+      1.09,
+      1.03,
+      0.97,
+      0.99,
+      1.01
+    ],
+    "muscle": [
+      0.042,
+      0.078
+    ],
+    "pbc": [
+      0.6066,
+      0.79144,
+      0.71926,
+      1.26552
+    ]
+  }
+}

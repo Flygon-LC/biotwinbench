@@ -1,0 +1,327 @@
+{
+  "blood": {
+    "slope": "-5.0 + 0.3*child",
+    "terc": "-1.45 - 0.17*length",
+    "tert": "-0.85 - 0.23*length",
+    "width": "0.3103*length"
+  },
+  "body": {
+    "arrest": "min(0.10,max(0.0005,0.005723+2.45070*p+2.58303*remote_p))",
+    "clear": "min(0.60,max(0.01,0.13709*clearance))",
+    "damage": "min(0.6,max(0.0005,0.009072+0.0000638*(age-30)+1.23389*remote_p+0.09261*remote_v))",
+    "heal": "min(0.75,max(0.05,0.42609*repair))",
+    "loss": "min(0.14,max(0.005,0.09167))",
+    "refill": "min(0.95,max(0.005,0.01425+0.73411*(v0-v1+0.08745*0.5*(o0+o1)+0.12703*0.5*(p0+p1)*clearance)/max(0.5*(v0+v1),0.001)))"
+  },
+  "cell": {
+    "basal": "0.7*basal - 0.2*max(-1.5, min(1.5, d_basal))",
+    "clock": "clock + 0.26",
+    "growth": "-2.129 + (0.66 - 0.15*group)*max(0, growth + 2.129)",
+    "il6": "il6 + 0.24 + 0.54*group + 0.1*max(-0.5, min(0.8, d_il6))",
+    "peak": "0.8*peak + 0.5*group",
+    "sen": "sen + 0.1 + 0.25*group - 0.1*max(-1, min(1, d_sen))",
+    "tel": "-2.6 + 0.74*max(0, tel + 2.6)"
+  },
+  "cohorts": {
+    "comet": {
+      "a": [
+        [
+          -0.048407,
+          0.020151,
+          -0.072536,
+          0.083889
+        ],
+        [
+          -0.002009,
+          -0.099937,
+          -0.111803,
+          -0.003376
+        ],
+        [
+          -0.208479,
+          -0.007813,
+          -0.385438,
+          -0.197757
+        ],
+        [
+          -0.067956,
+          -0.051119,
+          -0.003068,
+          -0.325503
+        ]
+      ],
+      "b": [
+        [
+          -0.238151,
+          -0.028403,
+          0.077606,
+          -0.026681
+        ],
+        [
+          0.011233,
+          -0.289342,
+          0.05592,
+          -0.084309
+        ],
+        [
+          0.003833,
+          -0.045265,
+          -0.249378,
+          -0.142326
+        ],
+        [
+          0.011361,
+          0.125162,
+          -0.032023,
+          -0.286937
+        ]
+      ],
+      "bias": [
+        -0.062742,
+        -0.133769,
+        0.022835,
+        0.144056
+      ]
+    },
+    "ipop": {
+      "a": [
+        [
+          -0.198009,
+          0.027765,
+          -0.016195,
+          -0.043361,
+          0.094713,
+          0.083325
+        ],
+        [
+          -0.098878,
+          -0.093362,
+          -0.075879,
+          0.07709,
+          -0.095332,
+          -0.003167
+        ],
+        [
+          0.072529,
+          -0.026789,
+          -0.307797,
+          0.161206,
+          -0.107136,
+          0.039288
+        ],
+        [
+          -0.189661,
+          -0.00089,
+          0.081357,
+          -0.351288,
+          -0.169061,
+          -0.006287
+        ],
+        [
+          -0.070096,
+          -0.08962,
+          -0.011013,
+          -0.141097,
+          -0.196588,
+          -0.080901
+        ],
+        [
+          -0.04564,
+          -0.007661,
+          0.128767,
+          -0.203352,
+          -0.059525,
+          -0.150162
+        ]
+      ],
+      "b": [
+        [
+          -0.085957,
+          0.038688,
+          -0.163599,
+          -0.01484,
+          0.143278,
+          -0.068542
+        ],
+        [
+          -0.011777,
+          -0.239938,
+          0.075855,
+          -0.022174,
+          0.024333,
+          -0.052542
+        ],
+        [
+          0.051691,
+          0.01899,
+          -0.001949,
+          -0.040902,
+          0.051075,
+          0.01668
+        ],
+        [
+          0.006255,
+          -0.123161,
+          0.064757,
+          -0.058429,
+          0.05727,
+          0.080676
+        ],
+        [
+          -0.000209,
+          0.005379,
+          0.022395,
+          -0.013727,
+          -0.017425,
+          0.080788
+        ],
+        [
+          -0.14057,
+          0.015187,
+          0.026887,
+          -0.005279,
+          -0.014632,
+          -0.265353
+        ]
+      ],
+      "bias": [
+        -0.090522,
+        -0.122112,
+        0.01333,
+        -0.043263,
+        0.138505,
+        -0.129795
+      ]
+    },
+    "pbc": {
+      "a": [
+        [
+          0.003175,
+          -0.032171,
+          -0.04444,
+          -0.045514
+        ],
+        [
+          -0.13545,
+          -0.355184,
+          0.079725,
+          0.071029
+        ],
+        [
+          0.037852,
+          0.040512,
+          2.6e-05,
+          0.015866
+        ],
+        [
+          0.103945,
+          -0.092677,
+          -0.095383,
+          -0.163932
+        ]
+      ],
+      "b": [
+        [
+          0.01132,
+          -0.004291,
+          0.112568,
+          -0.047697
+        ],
+        [
+          -0.083647,
+          -0.205521,
+          -0.002031,
+          -0.030221
+        ],
+        [
+          0.03801,
+          0.024127,
+          -0.087432,
+          0.046234
+        ],
+        [
+          0.03769,
+          0.040189,
+          0.037863,
+          -0.208566
+        ]
+      ],
+      "bias": [
+        0.163885,
+        -0.146399,
+        -0.138062,
+        0.163465
+      ]
+    }
+  },
+  "crypt": {
+    "content": "-0.006*content",
+    "indel": "indel0/age0",
+    "sbs": "sbs0/age0"
+  },
+  "hypothesis": "Mechanistic and shrinkage-regularized dynamical models across scales. Body: synchronous 10-organ site-transfer model where systemic senescence and vacancy (remote_p, remote_v) and local bystander load (p) drive damage and arrest, while per-organ refill rates are inferred from the observed year 0-1 vacancy change. Cohorts (COMET, PBC, iPOP): Wishart-CV ridge-regularized second-order affine recurrences with stronger off-diagonal and velocity shrinkage to prevent finite-sample overfitting (n=24-72) while jointly fitting iPOP masked cross-channel coupling. Cells (recognized as Cellular Lifespan Study fibroblast series with mitochondrial disease group): physically bounded exponential decay toward zero-growth arrest (-2.129 z) and telomere floor (-2.60 z), steady Horvath2 clock drift, group-accelerated IL6 SASP and DNAmSen, and mean-reverting respiration. Blood (recognized as Flow-FISH leukocyte telomere subsets): linear adult-to-childhood slope scaling and constant-CV width/length scaling with length-scaled TERT/TERC deficits. Crypt (recognized as POLE/POLD1 colonic crypts): constant lifetime SBS/indel mutation rates and gentle 0.6%/yr telomere attrition. Muscle (disuse recovery): mode- and age-dependent exponential recovery for size and force. Limitations: small n in cells/blood/crypt/muscle, unobserved older crypt labels, extrapolation risk to ages 60-83 in body, and cross-sectional proxies.",
+  "muscle": {
+    "df": "(0.105 - 0.045*aerobic - 0.058*usual)*max(0.6, 1 - 0.004*(age - 25))*(1.01 - 0.01*usual - 0.01*aerobic - f)",
+    "ds": "(0.082 - 0.032*aerobic - 0.047*usual)*max(0.55, 1 - 0.005*(age - 25))*(1 - s)"
+  },
+  "packet_id": "3f597888ca0d0e550abb36b4f0e15e098efe7e61e0cf566491d2318060d9b901",
+  "sigma": {
+    "blood": [
+      7.5,
+      0.22,
+      0.35,
+      0.35
+    ],
+    "body": [
+      0.0075,
+      0.0011,
+      0.0025
+    ],
+    "cell": [
+      0.72,
+      0.5,
+      0.7,
+      0.95,
+      1.25,
+      0.58,
+      0.62
+    ],
+    "comet": [
+      0.304683,
+      0.50059,
+      0.969798,
+      1.295559
+    ],
+    "crypt": [
+      0.32,
+      0.32,
+      0.22
+    ],
+    "ipop": [
+      0.594383,
+      0.734481,
+      0.707345,
+      0.618952,
+      0.598898,
+      0.635144
+    ],
+    "masked": [
+      0.885198,
+      1.113852,
+      0.819389,
+      0.781031,
+      0.895431,
+      0.964813
+    ],
+    "muscle": [
+      0.045,
+      0.08
+    ],
+    "pbc": [
+      0.610039,
+      0.783524,
+      0.730259,
+      1.272467
+    ]
+  }
+}

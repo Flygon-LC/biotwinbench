@@ -1,0 +1,327 @@
+{
+ "blood": {
+  "slope": "-10.5+0.25*child",
+  "width": 2.55,
+  "tert": -2.7,
+  "terc": -2.85
+ },
+ "body": {
+  "damage": "min(0.4,max(0,0.58536*(f0-f1+0.54412*repair*o0+v0-v1+0.065709*o0+0.0083288*clearance*p0)/f0+0.0042744+2.3431e-05*(age-30)+0.62858*remote_p+0.047056*remote_v))",
+  "heal": "min(0.8,0.54412*repair)",
+  "arrest": "min(0.1,max(0,1.1082*(p1-p0+0.0083288*clearance*p0)/o0+0.0016431+7.5619e-05*(age-30)+0.12127*remote_p))",
+  "loss": 0.06570869968113054,
+  "clear": "0.0083288*clearance",
+  "refill": "min(0.95,max(0.01,0.73706*(v0-v1+0.065709*o0+0.0083288*clearance*p0)/v0+(-0.0086784)))"
+ },
+ "cell": {
+  "tel": "tel-0.3*(max(tel,-2.1)+2.1)+0.1*max(-1,min(1,d_tel))",
+  "growth": "growth-0.45*(max(growth,-2.1)+2.1)",
+  "sen": "0.9*sen+0.2",
+  "basal": "0.65*basal",
+  "peak": "0.6*peak+0.15",
+  "clock": "clock+0.22+0.1*max(-1,min(1,d_clock))",
+  "il6": "0.8*il6+0.35"
+ },
+ "cohorts": {
+  "comet": {
+   "bias": [
+    -0.0589,
+    -0.1197,
+    0.0028,
+    0.0502
+   ],
+   "a": [
+    [
+     -0.0408,
+     0.0116,
+     -0.0382,
+     0.0601
+    ],
+    [
+     0.0031,
+     -0.0972,
+     -0.0415,
+     -0.0017
+    ],
+    [
+     -0.0387,
+     -0.0077,
+     -0.3049,
+     -0.0268
+    ],
+    [
+     -0.0104,
+     -0.0087,
+     0.0002,
+     -0.2556
+    ]
+   ],
+   "b": [
+    [
+     -0.2481,
+     -0.0094,
+     0.0341,
+     -0.0029
+    ],
+    [
+     0.0018,
+     -0.3093,
+     0.0079,
+     -0.02
+    ],
+    [
+     0.0015,
+     -0.0035,
+     -0.2727,
+     -0.0236
+    ],
+    [
+     0.003,
+     0.0141,
+     -0.0018,
+     -0.3329
+    ]
+   ]
+  },
+  "ipop": {
+   "bias": [
+    -0.0605,
+    -0.1105,
+    0.0047,
+    -0.0381,
+    0.1297,
+    -0.1129
+   ],
+   "a": [
+    [
+     -0.1911,
+     0.0012,
+     -0.033,
+     -0.0413,
+     0.0313,
+     0.0457
+    ],
+    [
+     -0.0713,
+     -0.0669,
+     -0.0225,
+     0.0387,
+     -0.035,
+     -0.0088
+    ],
+    [
+     0.0263,
+     0.0043,
+     -0.2463,
+     0.0778,
+     -0.0592,
+     0.0082
+    ],
+    [
+     -0.088,
+     -0.0121,
+     0.0112,
+     -0.2657,
+     -0.0699,
+     -0.0143
+    ],
+    [
+     -0.0413,
+     -0.046,
+     -0.0269,
+     -0.0513,
+     -0.1223,
+     -0.0483
+    ],
+    [
+     0.004,
+     -0.0058,
+     0.0216,
+     -0.0564,
+     0.0053,
+     -0.1492
+    ]
+   ],
+   "b": [
+    [
+     -0.2825,
+     0.02,
+     -0.0701,
+     -0.0094,
+     0.0258,
+     -0.0219
+    ],
+    [
+     -0.0063,
+     -0.3604,
+     0.0307,
+     -0.0014,
+     0.005,
+     -0.0085
+    ],
+    [
+     0.0244,
+     -0.0019,
+     -0.1427,
+     -0.0043,
+     0.0332,
+     0.0092
+    ],
+    [
+     0.0034,
+     -0.0598,
+     0.0562,
+     -0.3452,
+     -0.0007,
+     0.0104
+    ],
+    [
+     -0.0009,
+     -0.0073,
+     0.0082,
+     -0.008,
+     -0.2082,
+     0.0244
+    ],
+    [
+     -0.027,
+     0.0034,
+     0.0051,
+     0.0003,
+     -0.0074,
+     -0.3817
+    ]
+   ]
+  },
+  "pbc": {
+   "bias": [
+    0.1354,
+    -0.134,
+    -0.1247,
+    0.1214
+   ],
+   "a": [
+    [
+     -0.0002,
+     -0.021,
+     -0.0231,
+     -0.0293
+    ],
+    [
+     -0.0657,
+     -0.3088,
+     0.0401,
+     0.0187
+    ],
+    [
+     0.0244,
+     0.0266,
+     -0.0045,
+     0.013
+    ],
+    [
+     0.0441,
+     -0.0395,
+     -0.0402,
+     -0.105
+    ]
+   ],
+   "b": [
+    [
+     -0.0248,
+     -0.0131,
+     0.0526,
+     -0.0209
+    ],
+    [
+     -0.0431,
+     -0.266,
+     -0.0016,
+     -0.017
+    ],
+    [
+     0.0167,
+     0.0174,
+     -0.0947,
+     0.0238
+    ],
+    [
+     0.0144,
+     0.0053,
+     0.0059,
+     -0.2712
+    ]
+   ]
+  }
+ },
+ "crypt": {
+  "content": "-0.01*content",
+  "indel": "indel0/age0",
+  "sbs": "sbs0/age0"
+ },
+ "hypothesis": "Aging as coupled recovery and damage. Clinical: affine recurrences fit to training second moments by two-step likelihood with ridge priors toward mild mean reversion; weak cross-links also trained on masked targets. Body: six conserved flows whose tissue-specific damage, arrest and refill are inferred from the two input visits by mass balance, blended with shared age and remote-load terms fit on synthetic training cases. Cells: decline toward telomere and division floors, clock advance, shrinkage of noisy respiration. Muscle: exponential recovery, faster and slightly overshooting with resistance training. Crypts: constant lifetime mutation rates. Cell, blood, muscle and crypt values are judgment from very few development rows, not validated. Recognition: panels are named public studies (COMET, PBC, iPOP, Rejc) and the blood, fibroblast and crypt rows resemble published work; general background knowledge informed priors, no withheld value was knowingly recalled or entered. Limits: small samples, assumed SDs, cross-sectional crypt and blood data, proxies only, synthetic body; not medical advice.",
+ "muscle": {
+  "ds": "(0.075-0.015*usual-0.01*aerobic)*(1.01-0.01*usual-s)",
+  "df": "(0.085-0.025*usual-0.015*aerobic)*(1.03-0.03*usual-0.02*aerobic-f)"
+ },
+ "packet_id": "3f597888ca0d0e550abb36b4f0e15e098efe7e61e0cf566491d2318060d9b901",
+ "sigma": {
+  "blood": [
+   10,
+   0.3,
+   0.35,
+   0.35
+  ],
+  "body": [
+   0.0035,
+   0.0008,
+   0.0016
+  ],
+  "cell": [
+   0.6,
+   0.65,
+   0.65,
+   1.0,
+   1.1,
+   0.55,
+   0.9
+  ],
+  "comet": [
+   0.305,
+   0.5162,
+   1.1,
+   1.3469
+  ],
+  "crypt": [
+   0.28,
+   0.3,
+   0.22
+  ],
+  "ipop": [
+   0.564,
+   0.692,
+   0.6918,
+   0.5993,
+   0.5503,
+   0.6352
+  ],
+  "masked": [
+   0.9778,
+   1.1891,
+   0.9065,
+   0.9459,
+   1.029,
+   1.0501
+  ],
+  "muscle": [
+   0.04,
+   0.08
+  ],
+  "pbc": [
+   0.6041,
+   0.7972,
+   0.7196,
+   1.298
+  ]
+ }
+}

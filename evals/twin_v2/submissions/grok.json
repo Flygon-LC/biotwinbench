@@ -1,0 +1,327 @@
+{
+  "packet_id": "3f597888ca0d0e550abb36b4f0e15e098efe7e61e0cf566491d2318060d9b901",
+  "hypothesis": "One shared rule set. COMET, PBC and iPOP each use a single affine second-order recurrence fit to four-visit second moments; iPOP keeps cross-lab terms for the masked coupling test, and COMET FVC is shrunk toward persistence. Recognized public panels: COMET lung function with IL6/GDF15 RNA, Mayo PBC bilirubin/albumin/platelet/protime, iPOP A1C/creatinine/ALT/hemoglobin/HDL/WBC. Aggregates only. Cell windows look like serial fibroblast assays: T/S and growth fall across passages, Horvath2 and IL6 rise, respiration is noisy; mitochondrial-background lines carry higher IL6. Blood uses length at 18 and childhood slope for adult LTL slope and width; TERT/TERC offsets stay near -2.8 kb. Crypt equations accumulate SBS and indels linearly from the young proofreading-background means and slowly lower telomere content. Muscle recovers size and force toward pre-disuse ratios after disuse, faster with resistance than usual or aerobic activity. Body uses synthetic ten-organ site pools with age- and remote-load damage, repair-scaled healing and clearance-scaled exit from persistence. Limits: small development n, no older crypt labels, withheld muscle studies and modes, older paired repair/clearance shifts, approximate visit spacing. Retrospective forecasting only.",
+  "cohorts": {
+    "comet": {
+      "bias": [
+        -0.035836,
+        -0.098221,
+        -0.015609,
+        0.176626
+      ],
+      "a": [
+        [
+          -0.061312,
+          0.022141,
+          -0.03386,
+          -0.051126
+        ],
+        [
+          0.007305,
+          -0.094022,
+          -0.097285,
+          0.002319
+        ],
+        [
+          -0.474483,
+          0.111556,
+          -0.485028,
+          -0.285757
+        ],
+        [
+          -0.20224,
+          0.019238,
+          -0.049274,
+          -0.145222
+        ]
+      ],
+      "b": [
+        [
+          -0.417232,
+          -0.198205,
+          0.019104,
+          0.049766
+        ],
+        [
+          0.396356,
+          0.031313,
+          -0.02962,
+          -0.168607
+        ],
+        [
+          -1.141478,
+          -0.162658,
+          -0.273722,
+          -0.168986
+        ],
+        [
+          -0.10264,
+          1.449623,
+          -0.110424,
+          -0.483549
+        ]
+      ]
+    },
+    "ipop": {
+      "bias": [
+        -0.171264,
+        -0.154806,
+        -0.044537,
+        -0.062068,
+        0.144229,
+        -0.159123
+      ],
+      "a": [
+        [
+          -0.232459,
+          0.038059,
+          0.008583,
+          -0.004483,
+          0.151599,
+          0.132799
+        ],
+        [
+          -0.118833,
+          -0.067464,
+          -0.16946,
+          0.173868,
+          -0.072162,
+          0.086756
+        ],
+        [
+          0.036873,
+          -0.053629,
+          -0.350478,
+          0.229307,
+          -0.106223,
+          0.105159
+        ],
+        [
+          -0.274544,
+          0.03193,
+          0.15801,
+          -0.487454,
+          -0.218629,
+          0.017575
+        ],
+        [
+          -0.118132,
+          -0.107316,
+          0.064476,
+          -0.297274,
+          -0.297454,
+          -0.128181
+        ],
+        [
+          -0.041058,
+          0.016932,
+          0.21385,
+          -0.302926,
+          -0.069294,
+          -0.187532
+        ]
+      ],
+      "b": [
+        [
+          -0.083315,
+          0.076102,
+          -0.334228,
+          -0.311476,
+          0.825396,
+          -0.213322
+        ],
+        [
+          -0.022944,
+          -0.426397,
+          0.223329,
+          -0.181063,
+          0.322738,
+          -0.183634
+        ],
+        [
+          0.107357,
+          0.013622,
+          0.00879,
+          -0.388671,
+          0.51282,
+          0.024682
+        ],
+        [
+          -0.003847,
+          -0.210744,
+          0.235626,
+          -0.306463,
+          0.317781,
+          0.172253
+        ],
+        [
+          -0.026072,
+          0.000604,
+          0.083503,
+          -0.069674,
+          -0.026103,
+          0.166981
+        ],
+        [
+          -0.424417,
+          -0.081335,
+          -0.121508,
+          0.072778,
+          0.148172,
+          -0.226552
+        ]
+      ]
+    },
+    "pbc": {
+      "bias": [
+        0.204738,
+        -0.138872,
+        -0.138174,
+        0.218968
+      ],
+      "a": [
+        [
+          -0.009167,
+          -0.052668,
+          -0.059752,
+          -0.01484
+        ],
+        [
+          -0.153758,
+          -0.355354,
+          0.106407,
+          0.119306
+        ],
+        [
+          0.031105,
+          0.039569,
+          -0.002899,
+          0.020886
+        ],
+        [
+          0.159194,
+          -0.187306,
+          -0.138338,
+          -0.262714
+        ]
+      ],
+      "b": [
+        [
+          0.016505,
+          0.103575,
+          0.216045,
+          -0.116017
+        ],
+        [
+          -0.293732,
+          -0.256548,
+          0.018753,
+          -0.061733
+        ],
+        [
+          0.074249,
+          0.049802,
+          -0.10165,
+          0.038772
+        ],
+        [
+          0.304879,
+          0.135074,
+          0.281505,
+          -0.48112
+        ]
+      ]
+    }
+  },
+  "sigma": {
+    "blood": [
+      12,
+      0.3,
+      0.4,
+      0.4
+    ],
+    "body": [
+      0.013,
+      0.0028,
+      0.009
+    ],
+    "cell": [
+      0.47505728,
+      0.40788871,
+      0.35,
+      1.19962603,
+      1.55286302,
+      0.47252603,
+      0.35
+    ],
+    "comet": [
+      0.3624822,
+      0.56077602,
+      1.02704283,
+      1.21915136
+    ],
+    "crypt": [
+      0.35,
+      0.35,
+      0.25
+    ],
+    "ipop": [
+      0.61432016,
+      0.71335321,
+      0.7105449,
+      0.63941842,
+      0.65641181,
+      0.66470023
+    ],
+    "masked": [
+      0.90961099,
+      1.20600814,
+      0.87463064,
+      0.80603539,
+      0.93435923,
+      0.9972215
+    ],
+    "muscle": [
+      0.045,
+      0.075
+    ],
+    "pbc": [
+      0.67912699,
+      0.86912832,
+      0.80852132,
+      1.40908464
+    ]
+  },
+  "cell": {
+    "tel": "tel-0.82",
+    "growth": "growth-0.95",
+    "sen": "sen-0.05+0.12*group",
+    "basal": "basal-0.15",
+    "peak": "peak+0.40",
+    "clock": "clock+0.30",
+    "il6": "il6+0.35+0.70*group"
+  },
+  "blood": {
+    "slope": "-43+0.2884615*(child+126)",
+    "width": "max(1.2,2.45+0.314286*(length-7.9))",
+    "tert": "-2.6-0.30*(length-7.9)",
+    "terc": "-2.8-0.10*(length-7.9)"
+  },
+  "crypt": {
+    "sbs": "sbs0/age0",
+    "indel": "indel0/age0",
+    "content": "-0.008*content"
+  },
+  "muscle": {
+    "ds": "(0.09-0.00045*(age-23)-0.03*usual-0.018*aerobic)*(1.0-s)",
+    "df": "(0.1-0.04*usual-0.028*aerobic)*(1-f)+0.00010*(age-23)"
+  },
+  "body": {
+    "damage": "0.01100+0.000270*(age-30)+0.1600*remote_p+0.0200*remote_v",
+    "heal": "min(0.95,0.4800*repair)",
+    "arrest": "0.01200+0.000600*(age-30)",
+    "loss": 0.05,
+    "clear": "0.1000*clearance",
+    "refill": 0.18
+  }
+}
