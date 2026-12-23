@@ -27,11 +27,15 @@ jobs:
       - name: Validate 7-layer registry and all suites
         run: biotwinbench validate
 
-      - name: Replay BioTwinBench 3.0, linked follow-up and the 2.0 pilot
+      - name: Replay cumulative scores and previous forecasting studies
         run: |
           biotwinbench twin-v2 --check > "$RUNNER_TEMP/twin-v2.json"
           biotwinbench linked --check > "$RUNNER_TEMP/linked.json"
           biotwinbench transfer --check > "$RUNNER_TEMP/transfer.json"
+          biotwinbench personal --check > "$RUNNER_TEMP/personal.json"
+          python -m scripts.linear_personal --check
+          biotwinbench personal --init "$RUNNER_TEMP/individual"
+          biotwinbench personal --submission "$RUNNER_TEMP/individual/answer.json" > "$RUNNER_TEMP/community.json"
           biotwinbench transfer --init "$RUNNER_TEMP/trial"
           biotwinbench transfer --submission "$RUNNER_TEMP/trial/answer.json" > "$RUNNER_TEMP/unranked.json"
           python -m scripts.draw_v2 --check
@@ -113,6 +117,7 @@ jobs:
           biotwinbench twin-v2 --archive "$GITHUB_WORKSPACE/evals/twin_v2" --check > twin-v2.json
           biotwinbench linked --archive "$GITHUB_WORKSPACE/evals/linked_v21" --check > linked.json
           biotwinbench transfer --check > transfer.json
+          biotwinbench personal --check > personal.json
           biotwinbench overall --archive "$GITHUB_WORKSPACE/evals/overall" --check > overall.json
           biotwinbench aging-function --archive "$GITHUB_WORKSPACE/evals/aging_function" --check > function.json
           biotwinbench aging-muscle --archive "$GITHUB_WORKSPACE/evals/aging_muscle" --check > muscle.json

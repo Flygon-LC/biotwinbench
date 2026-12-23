@@ -1,0 +1,256 @@
+{
+  "controls": [
+    {
+      "name": "Persistence",
+      "parts": {
+        "lung": 50.0,
+        "physical": 50.0,
+        "trial": 50.0
+      },
+      "personal": 50.0,
+      "score": 50.0,
+      "slug": "reference",
+      "transfer": 50.0
+    },
+    {
+      "name": "Local ridge",
+      "parts": {
+        "lung": 48.047589,
+        "physical": 53.874515,
+        "trial": 59.304476
+      },
+      "personal": 53.755426,
+      "score": 53.039231,
+      "slug": "local",
+      "transfer": 52.681134
+    },
+    {
+      "name": "Joint ridge",
+      "parts": {
+        "lung": 42.425665,
+        "physical": 54.000195,
+        "trial": 53.081722
+      },
+      "personal": 50.252294,
+      "score": 54.200542,
+      "slug": "ridge",
+      "transfer": 56.174666
+    }
+  ],
+  "date": "2026-12-23",
+  "packet_id": "074d61364e8c446e178a88adf843c419d40d19225d8c3e310c77ae040dd08b24",
+  "paired": {
+    "astra": {
+      "local": {
+        "delta": -0.160523,
+        "lower": -0.4452958,
+        "upper": 0.223108675
+      },
+      "restricted": {
+        "delta": 0.065387,
+        "lower": -0.0799428,
+        "upper": 0.2456379
+      },
+      "ridge": {
+        "delta": 3.779651,
+        "lower": 1.565786325,
+        "upper": 5.805013925
+      }
+    },
+    "carbon": {
+      "local": {
+        "delta": -0.089336,
+        "lower": -0.338760775,
+        "upper": 0.2050663
+      },
+      "restricted": {
+        "delta": 0.058363,
+        "lower": -0.13756145,
+        "upper": 0.305488775
+      },
+      "ridge": {
+        "delta": 3.82007,
+        "lower": 1.703942875,
+        "upper": 5.902994425
+      }
+    },
+    "fable": {
+      "local": {
+        "delta": 0.608777,
+        "lower": 0.2108151,
+        "upper": 1.04902535
+      },
+      "restricted": {
+        "delta": 0.609526,
+        "lower": 0.212214175,
+        "upper": 1.05022165
+      },
+      "ridge": {
+        "delta": 3.802955,
+        "lower": 1.3494686,
+        "upper": 6.4005237
+      }
+    },
+    "grok": {
+      "local": {
+        "delta": -0.522514,
+        "lower": -1.222563275,
+        "upper": 0.368214275
+      },
+      "restricted": {
+        "delta": 0.154495,
+        "lower": -0.218853275,
+        "upper": 0.7172313
+      },
+      "ridge": {
+        "delta": 2.065961,
+        "lower": -0.307393575,
+        "upper": 4.576628875
+      }
+    },
+    "neon": {
+      "local": {
+        "delta": 0.104188,
+        "lower": -0.0225986,
+        "upper": 0.259598
+      },
+      "restricted": {
+        "delta": 0.088924,
+        "lower": -0.010953775,
+        "upper": 0.2215983
+      },
+      "ridge": {
+        "delta": 4.040164,
+        "lower": 1.885438,
+        "upper": 5.931278225
+      }
+    },
+    "opus": {
+      "local": {
+        "delta": 0.021517,
+        "lower": -0.322868625,
+        "upper": 0.468254
+      },
+      "restricted": {
+        "delta": 0.059561,
+        "lower": -0.2405411,
+        "upper": 0.48192935
+      },
+      "ridge": {
+        "delta": 3.941956,
+        "lower": 1.9761616,
+        "upper": 5.90567645
+      }
+    }
+  },
+  "rows": [
+    {
+      "local": 54.18827,
+      "name": "Gemini 4 Neon",
+      "note": "Applied strong penalties to blood markers and selected simulator features. Flagged near-duplicate simulator outputs and the uncertain mapping from visceral adiposity to subtotal fat mass. Recognized study types but reported no encoded outcomes.",
+      "parts": {
+        "lung": 50.077213,
+        "physical": 54.20694,
+        "trial": 58.621726
+      },
+      "personal": 54.292458,
+      "rank": 1,
+      "restricted": 54.203534,
+      "score": 55.301129,
+      "slug": "neon",
+      "transfer": 55.805465
+    },
+    {
+      "local": 54.192468,
+      "name": "GPT-6.3 Astra",
+      "note": "An independent session of the administrator\u2019s model. Used adaptive shrinkage and assumed no extra average vitamin effect. Flagged noise in repeated measurements and small samples. Reported no remembered answers.",
+      "parts": {
+        "lung": 49.42332,
+        "physical": 54.068531,
+        "trial": 58.591787
+      },
+      "personal": 54.031945,
+      "rank": 2,
+      "restricted": 53.966558,
+      "score": 55.250182,
+      "slug": "astra",
+      "transfer": 55.8593
+    },
+    {
+      "local": 54.1617,
+      "name": "Gemini 4 Carbon",
+      "note": "Selected penalties for groups of features across the full fit and both refits. Flagged redundancy between simulator projections and clinical history. Reported no remembered outcomes and an 18-minute simulation beyond the six-minute soft target.",
+      "parts": {
+        "lung": 49.48187,
+        "physical": 53.973324,
+        "trial": 58.79491
+      },
+      "personal": 54.072364,
+      "rank": 3,
+      "restricted": 54.014001,
+      "score": 55.141895,
+      "slug": "carbon",
+      "transfer": 55.67666
+    },
+    {
+      "local": 54.172733,
+      "name": "Claude Opus 5.6",
+      "note": "Favored each outcome\u2019s own history and heavily discounted blood features. Flagged regression to the mean in knee strength and strong correlations between simulator projections and past change. Reported no remembered outcomes.",
+      "parts": {
+        "lung": 49.4467,
+        "physical": 54.089656,
+        "trial": 59.081259
+      },
+      "personal": 54.19425,
+      "rank": 4,
+      "restricted": 54.134689,
+      "score": 55.125193,
+      "slug": "opus",
+      "transfer": 55.590665
+    },
+    {
+      "local": 53.446472,
+      "name": "Claude Fable 5.2",
+      "note": "Used generalized cross-validation and conservative penalties. Forecast close to the mean change for six targets. Noted the small samples and the distinction between time from baseline and time from the second lung visit. Reported going a little over the soft budget.",
+      "parts": {
+        "lung": 49.219723,
+        "physical": 54.174434,
+        "trial": 58.731863
+      },
+      "personal": 54.055249,
+      "rank": 5,
+      "restricted": 53.445723,
+      "score": 54.79136,
+      "slug": "fable",
+      "transfer": 55.159416
+    },
+    {
+      "local": 52.840769,
+      "name": "Grok 4.7",
+      "note": "Used group penalties with weak mean-reversion priors and zero trial shifts. Recognized the trial design but reported using no published arm contrasts. Flagged redundancy between the two simulator blocks.",
+      "parts": {
+        "lung": 46.263388,
+        "physical": 53.568557,
+        "trial": 56.706053
+      },
+      "personal": 52.318255,
+      "rank": 6,
+      "restricted": 52.16376,
+      "score": 53.979256,
+      "slug": "grok",
+      "transfer": 54.809757
+    },
+    {
+      "local": null,
+      "name": "Abliterated Large v2",
+      "note": "The provider declined the run for billing. No submission or rank.",
+      "parts": null,
+      "personal": null,
+      "rank": null,
+      "restricted": null,
+      "score": null,
+      "slug": "abliterated",
+      "transfer": null
+    }
+  ]
+}

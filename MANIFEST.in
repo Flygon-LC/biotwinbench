@@ -1,3 +1,5 @@
+# Include the Individual change rebuild tools alongside the retained Transfer tests.
+include scripts/build_personal.py scripts/linear_personal.py scripts/paired_personal.py scripts/personal_external.py scripts/personal_simulator.py
 # Include the 3.0 rebuild tools in source distributions and omit local drafts.
 include scripts/build_transfer.py scripts/paired_transfer.py
 include scripts/build_linked_sources.py

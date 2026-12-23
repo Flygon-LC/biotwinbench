@@ -256,10 +256,17 @@ class TestRegistryAndSuites(unittest.TestCase):
         self.assertEqual(grok["suites"]["vision_bio"]["passed"], 5)
         self.assertEqual(rows["naive-constant-baseline"]["total_tasks"], board["total_tasks"])
 
-    def test_adapter_exports_compile_cleanly(self) -> None:
+    def test_package_registry_and_build_history_agree(self) -> None:
+        import tomllib
+
         import biotwinbench
 
-        self.assertEqual(biotwinbench.__version__, "0.12.20")
+        version = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
+        self.assertEqual(biotwinbench.__version__, version)
+        self.assertEqual(load_registry()["version"], version)
+        self.assertEqual(json.loads(Path("devlog.json").read_text())["releases"][0]["version"], version)
+
+    def test_adapter_exports_compile_cleanly(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tdir = Path(tmp)
             for sid in discover_suites():

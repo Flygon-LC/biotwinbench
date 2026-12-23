@@ -4,38 +4,48 @@
 
 [![Repo](https://img.shields.io/badge/GitHub-Flygon--LC%2Fbiotwinbench-blue)](https://github.com/Flygon-LC/biotwinbench)
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-Flygon%20Labs-emerald)](https://labs.flygonlc.com/aging/bench)
-[![Version](https://img.shields.io/badge/Version-0.12.20%20(Bradshaw)-purple)](devlog.json)
+[![Version](https://img.shields.io/badge/Version-0.12.21%20(Bradshaw)-purple)](devlog.json)
 [![License](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
 BioTwinBench is an open-source Python project for studying aging across scales, from molecular damage and cell turnover to organ function. It includes reproducible simulators, model evaluation suites and offline reports. The core package runs on Python 3.11 or later without third-party dependencies.
 
-*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 20).*
+## BioTwinBench · Research preview
 
----
+[Live scores](https://labs.flygonlc.com/aging/bench) · [All nine tests](https://labs.flygonlc.com/aging/bench#btb-suites) · [Score archive](evals/personal/LEADERBOARD.md) · [Results and limitations](spec/personal_results.md) · [Locked protocol](spec/personal_plan.md)
 
-## BioTwinBench 3.0 · Forecasting across populations · software release 0.12.20
+**Can a model tell who will lose more strength or lung function than their peers?** We use the same person's early visits to forecast later measurements. We also test whether the existing ten-system simulator or blood measurements help beyond earlier clinical readings.
 
-[Overall scores](https://labs.flygonlc.com/aging/bench) · [Six tests and controls](https://labs.flygonlc.com/aging/bench#btb-suites) · [Results and limits](spec/transfer_results.md) · [Locked plan](spec/transfer_plan.md) · [Replay archive](evals/transfer_v3/LEADERBOARD.md)
+**One Overall score out of 100.** The six Transfer tests keep two thirds of the weight, including TeloBench and PolFidelityBench. The new Individual change tests contribute one third. A score of 50 matches the reference. Points measure relative forecast error. They do not measure the percentage of human aging explained.
 
-**Can a model trained in one population forecast measurements in another?** We tested fixed equations against 1,150 held-out records across four follow-up panels. These tests count for 80% of Overall. TeloBench and PolFidelityBench each count for 10% and use measurements from the same six test donors. No earlier scores or synthetic cases carry over.
+**Gemini 4 Neon led six entries at 55.30/100**, 0.05 points ahead of GPT-6.3 Astra. The small gap does not establish a reliable winner. Only Claude Fable 5.2 passed both comparisons with its own simpler fits. Those fits gave little weight to recent grip measurements. After scoring, we let those readings count more and recovered 97% of Fable's Physical gain without any simulator inputs. [See what the simulator added](spec/personal_results.md#what-did-the-simulator-add).
 
-**Joint ridge scored 56.17/100, above every entrant.** Astra led the six entries at 55.86, just 0.054 points ahead of Neon. Their order varied across resamples. On follow-up forecasts with full histories, all six models beat their own forecasts with links removed. None showed a clear gain over a regression fitted separately to each outcome’s own history. [See the paired checks](spec/transfer_results.md#what-did-the-links-add).
+**Versioning.** BioTwinBench is in development. We reserve 1.0 for the first formal benchmark release. Labels such as 2.0 and 3.0 identify past experiments. The package has a separate [build history](devlog.json). Earlier results remain reproducible.
 
-### Run your own forecast
+### Try an Individual change forecast
 
-Use Python 3.11 or newer. You need only the standard library and the checkout.
+Use Python 3.11 or newer. All scoring runs locally with the standard library.
 
 ```sh
 git clone --depth 1 https://github.com/Flygon-LC/biotwinbench.git
 cd biotwinbench
-python3 -m biotwinbench.cli transfer --init my-run
-(cd my-run && python3 -B transfer_engine.py)
-python3 -m biotwinbench.cli transfer --submission my-run/answer.json
+python3 -m biotwinbench.cli personal --init my-run
+(cd my-run && python3 -B personal_engine.py)
+python3 -m biotwinbench.cli personal --submission my-run/answer.json
 ```
 
-Start at **50/100** by repeating the last reading and predicting no molecular differences. Edit the coefficients in `my-run/answer.json` and repeat the last two commands. The first checks development performance. The second gives an unranked score on the published test summaries. [See the format](evals/transfer_v3/INSTRUCTIONS.md) or [share a method](spec/transfer_results.md#try-it-locally).
+The last command scores your method and two simpler versions on the published test summaries. [Change a model and share your work](community/personal/README.md). These runs are unranked. Run `python3 -m biotwinbench.cli personal --check` to reproduce the official scores.
 
-Run `python3 -m biotwinbench.cli transfer --check` to reproduce all official ranks. The studies are public and some sources appeared in earlier rounds. The tests measure retrospective prediction. Linking molecular damage to later function in the same individual remains an open problem.
+## Transfer · Six retained tests
+
+[Scores by test](https://labs.flygonlc.com/aging/bench#transfer) · [Results and limits](spec/transfer_results.md) · [Locked plan](spec/transfer_plan.md) · [Original archive](evals/transfer_v3/LEADERBOARD.md)
+
+The four follow-up panels cover 1,150 held-out records and account for 80% of Transfer. TeloBench and PolFidelityBench each account for 10% and use samples from the same six test donors. The [founding suites](evals/overall/LEADERBOARD.md) and synthetic experiments retain separate archives.
+
+**Joint ridge scored 56.17/100 on Transfer**, above all six entrants. Astra led the entries with 55.86, just 0.054 points ahead of Neon. Their order varied across resamples. On follow-up forecasts with full histories, all six models beat their own forecasts with links removed. None showed a clear gain over a regression fitted separately to each outcome’s own history. [See the paired checks](spec/transfer_results.md#what-did-the-links-add).
+
+To run this part separately, use `python3 -m biotwinbench.cli transfer --init my-transfer`. [See the format](evals/transfer_v3/INSTRUCTIONS.md) and [local scoring guide](spec/transfer_results.md#try-it-locally).
+
+## Archived experiments
 
 ## BioTwinBench 2.1 · linked follow-up · software release 0.12.19
 
@@ -349,7 +359,7 @@ biotwinbench lab benchmark --agent reference --seed 42
 
 ---
 
-## Architecture: The 7-Layer Whole-Human Benchmark Array (19 Live Suites, 224 Tasks, 86 Apex, 38 Registered Sub-Benchmarks)
+## Research design and suite inventory
 
 Full blueprint: [`spec/architecture.md`](spec/architecture.md) and [`spec/registry.json`](spec/registry.json).
 

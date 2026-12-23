@@ -1,0 +1,863 @@
+{
+  "drift": {
+    "details": {
+      "lung": {
+        "absolute": 51.293155,
+        "individual": 50.0,
+        "rmse": [
+          5.664232,
+          7.796689,
+          6.965412,
+          6.810016
+        ],
+        "score": 50.323289
+      },
+      "physical": {
+        "absolute": 55.127635,
+        "individual": 50.0,
+        "rmse": [
+          3.199463,
+          1.452463,
+          2.209953,
+          4.189057,
+          2.494361,
+          4.094407
+        ],
+        "score": 51.281909
+      },
+      "trial": {
+        "absolute": 64.494291,
+        "individual": 50.0,
+        "rmse": [
+          2.726261,
+          1.857986,
+          2.325072,
+          0.382656
+        ],
+        "score": 53.623573
+      }
+    },
+    "parts": {
+      "lung": 50.323289,
+      "physical": 51.281909,
+      "trial": 53.623573
+    },
+    "score": 51.696822
+  },
+  "external": {
+    "models": {
+      "astra": {
+        "mae": 3.539225,
+        "mean_change": 0.922588,
+        "rmse": 4.530316
+      },
+      "carbon": {
+        "mae": 3.521565,
+        "mean_change": 0.952151,
+        "rmse": 4.529898
+      },
+      "fable": {
+        "mae": 3.478456,
+        "mean_change": 1.105572,
+        "rmse": 4.525231
+      },
+      "grok": {
+        "mae": 3.530308,
+        "mean_change": 0.948139,
+        "rmse": 4.52189
+      },
+      "neon": {
+        "mae": 3.493858,
+        "mean_change": 1.015035,
+        "rmse": 4.523575
+      },
+      "opus": {
+        "mae": 3.518696,
+        "mean_change": 0.96234,
+        "rmse": 4.525417
+      },
+      "reference": {
+        "mae": 4.01125,
+        "mean_change": 0.0,
+        "rmse": 5.076716
+      },
+      "ridge": {
+        "mae": 3.464649,
+        "mean_change": 1.111939,
+        "rmse": 4.485284
+      }
+    },
+    "n": 72,
+    "observed_mean": 2.947361
+  },
+  "intervals": {
+    "astra": {
+      "lung": {
+        "4mo:DLCO": {
+          "coverage": 0.875,
+          "mean_width": 18.136194
+        },
+        "4mo:FVC": {
+          "coverage": 0.833333,
+          "mean_width": 14.009406
+        },
+        "8mo:DLCO": {
+          "coverage": 0.791667,
+          "mean_width": 13.39353
+        },
+        "8mo:FVC": {
+          "coverage": 0.791667,
+          "mean_width": 11.635666
+        }
+      },
+      "physical": {
+        "4y:fat": {
+          "coverage": 0.84472,
+          "mean_width": 5.958614
+        },
+        "4y:grip": {
+          "coverage": 0.84472,
+          "mean_width": 7.339723
+        },
+        "4y:lean": {
+          "coverage": 0.869565,
+          "mean_width": 4.146904
+        },
+        "8y:fat": {
+          "coverage": 0.745342,
+          "mean_width": 8.682073
+        },
+        "8y:grip": {
+          "coverage": 0.795031,
+          "mean_width": 8.283133
+        },
+        "8y:lean": {
+          "coverage": 0.838509,
+          "mean_width": 5.713053
+        }
+      },
+      "trial": {
+        "12wk:TUG": {
+          "coverage": 0.633333,
+          "mean_width": 0.650166
+        },
+        "12wk:grip": {
+          "coverage": 0.333333,
+          "mean_width": 4.052005
+        },
+        "12wk:knee": {
+          "coverage": 0.8,
+          "mean_width": 3.995055
+        },
+        "12wk:lean": {
+          "coverage": 0.9,
+          "mean_width": 7.402936
+        }
+      }
+    },
+    "carbon": {
+      "lung": {
+        "4mo:DLCO": {
+          "coverage": 0.833333,
+          "mean_width": 17.841576
+        },
+        "4mo:FVC": {
+          "coverage": 0.833333,
+          "mean_width": 13.427844
+        },
+        "8mo:DLCO": {
+          "coverage": 0.791667,
+          "mean_width": 13.28239
+        },
+        "8mo:FVC": {
+          "coverage": 0.791667,
+          "mean_width": 11.503446
+        }
+      },
+      "physical": {
+        "4y:fat": {
+          "coverage": 0.826087,
+          "mean_width": 5.905861
+        },
+        "4y:grip": {
+          "coverage": 0.826087,
+          "mean_width": 7.309337
+        },
+        "4y:lean": {
+          "coverage": 0.869565,
+          "mean_width": 4.127333
+        },
+        "8y:fat": {
+          "coverage": 0.757764,
+          "mean_width": 8.660384
+        },
+        "8y:grip": {
+          "coverage": 0.819876,
+          "mean_width": 8.28152
+        },
+        "8y:lean": {
+          "coverage": 0.838509,
+          "mean_width": 5.765342
+        }
+      },
+      "trial": {
+        "12wk:TUG": {
+          "coverage": 0.633333,
+          "mean_width": 0.582851
+        },
+        "12wk:grip": {
+          "coverage": 0.3,
+          "mean_width": 3.723289
+        },
+        "12wk:knee": {
+          "coverage": 0.633333,
+          "mean_width": 3.108766
+        },
+        "12wk:lean": {
+          "coverage": 0.9,
+          "mean_width": 6.594405
+        }
+      }
+    },
+    "fable": {
+      "lung": {
+        "4mo:DLCO": {
+          "coverage": 0.833333,
+          "mean_width": 18.561807
+        },
+        "4mo:FVC": {
+          "coverage": 0.833333,
+          "mean_width": 14.023868
+        },
+        "8mo:DLCO": {
+          "coverage": 0.666667,
+          "mean_width": 13.113502
+        },
+        "8mo:FVC": {
+          "coverage": 0.75,
+          "mean_width": 11.907172
+        }
+      },
+      "physical": {
+        "4y:fat": {
+          "coverage": 0.850932,
+          "mean_width": 5.928436
+        },
+        "4y:grip": {
+          "coverage": 0.832298,
+          "mean_width": 7.248921
+        },
+        "4y:lean": {
+          "coverage": 0.857143,
+          "mean_width": 4.108663
+        },
+        "8y:fat": {
+          "coverage": 0.801242,
+          "mean_width": 8.72293
+        },
+        "8y:grip": {
+          "coverage": 0.807453,
+          "mean_width": 8.357338
+        },
+        "8y:lean": {
+          "coverage": 0.826087,
+          "mean_width": 5.770654
+        }
+      },
+      "trial": {
+        "12wk:TUG": {
+          "coverage": 0.566667,
+          "mean_width": 0.594889
+        },
+        "12wk:grip": {
+          "coverage": 0.3,
+          "mean_width": 3.752316
+        },
+        "12wk:knee": {
+          "coverage": 0.6,
+          "mean_width": 3.123167
+        },
+        "12wk:lean": {
+          "coverage": 0.966667,
+          "mean_width": 6.882866
+        }
+      }
+    },
+    "grok": {
+      "lung": {
+        "4mo:DLCO": {
+          "coverage": 0.75,
+          "mean_width": 15.783489
+        },
+        "4mo:FVC": {
+          "coverage": 0.833333,
+          "mean_width": 12.056544
+        },
+        "8mo:DLCO": {
+          "coverage": 0.666667,
+          "mean_width": 12.027047
+        },
+        "8mo:FVC": {
+          "coverage": 0.708333,
+          "mean_width": 10.439281
+        }
+      },
+      "physical": {
+        "4y:fat": {
+          "coverage": 0.813665,
+          "mean_width": 5.702187
+        },
+        "4y:grip": {
+          "coverage": 0.813665,
+          "mean_width": 7.108928
+        },
+        "4y:lean": {
+          "coverage": 0.863354,
+          "mean_width": 4.003626
+        },
+        "8y:fat": {
+          "coverage": 0.73913,
+          "mean_width": 8.33438
+        },
+        "8y:grip": {
+          "coverage": 0.795031,
+          "mean_width": 8.020065
+        },
+        "8y:lean": {
+          "coverage": 0.807453,
+          "mean_width": 5.546027
+        }
+      },
+      "trial": {
+        "12wk:TUG": {
+          "coverage": 0.566667,
+          "mean_width": 0.537018
+        },
+        "12wk:grip": {
+          "coverage": 0.233333,
+          "mean_width": 3.453127
+        },
+        "12wk:knee": {
+          "coverage": 0.533333,
+          "mean_width": 2.743662
+        },
+        "12wk:lean": {
+          "coverage": 0.8,
+          "mean_width": 5.821965
+        }
+      }
+    },
+    "neon": {
+      "lung": {
+        "4mo:DLCO": {
+          "coverage": 0.833333,
+          "mean_width": 18.509072
+        },
+        "4mo:FVC": {
+          "coverage": 0.833333,
+          "mean_width": 14.141427
+        },
+        "8mo:DLCO": {
+          "coverage": 0.708333,
+          "mean_width": 13.647999
+        },
+        "8mo:FVC": {
+          "coverage": 0.791667,
+          "mean_width": 11.826393
+        }
+      },
+      "physical": {
+        "4y:fat": {
+          "coverage": 0.863354,
+          "mean_width": 5.945358
+        },
+        "4y:grip": {
+          "coverage": 0.832298,
+          "mean_width": 7.295807
+        },
+        "4y:lean": {
+          "coverage": 0.869565,
+          "mean_width": 4.128754
+        },
+        "8y:fat": {
+          "coverage": 0.763975,
+          "mean_width": 8.705278
+        },
+        "8y:grip": {
+          "coverage": 0.813665,
+          "mean_width": 8.31622
+        },
+        "8y:lean": {
+          "coverage": 0.832298,
+          "mean_width": 5.791976
+        }
+      },
+      "trial": {
+        "12wk:TUG": {
+          "coverage": 0.633333,
+          "mean_width": 0.625535
+        },
+        "12wk:grip": {
+          "coverage": 0.333333,
+          "mean_width": 3.98718
+        },
+        "12wk:knee": {
+          "coverage": 0.7,
+          "mean_width": 3.279688
+        },
+        "12wk:lean": {
+          "coverage": 0.966667,
+          "mean_width": 7.261066
+        }
+      }
+    },
+    "opus": {
+      "lung": {
+        "4mo:DLCO": {
+          "coverage": 0.875,
+          "mean_width": 18.043892
+        },
+        "4mo:FVC": {
+          "coverage": 0.833333,
+          "mean_width": 13.471438
+        },
+        "8mo:DLCO": {
+          "coverage": 0.666667,
+          "mean_width": 13.168859
+        },
+        "8mo:FVC": {
+          "coverage": 0.791667,
+          "mean_width": 11.466442
+        }
+      },
+      "physical": {
+        "4y:fat": {
+          "coverage": 0.857143,
+          "mean_width": 5.989721
+        },
+        "4y:grip": {
+          "coverage": 0.838509,
+          "mean_width": 7.396183
+        },
+        "4y:lean": {
+          "coverage": 0.869565,
+          "mean_width": 4.160658
+        },
+        "8y:fat": {
+          "coverage": 0.763975,
+          "mean_width": 8.776249
+        },
+        "8y:grip": {
+          "coverage": 0.807453,
+          "mean_width": 8.381093
+        },
+        "8y:lean": {
+          "coverage": 0.832298,
+          "mean_width": 5.842579
+        }
+      },
+      "trial": {
+        "12wk:TUG": {
+          "coverage": 0.633333,
+          "mean_width": 0.589821
+        },
+        "12wk:grip": {
+          "coverage": 0.3,
+          "mean_width": 3.723824
+        },
+        "12wk:knee": {
+          "coverage": 0.6,
+          "mean_width": 3.06245
+        },
+        "12wk:lean": {
+          "coverage": 0.9,
+          "mean_width": 6.666071
+        }
+      }
+    }
+  },
+  "method": "Individual points, full minus comparator. Draw participants within each panel, jointly for all models and targets. Recompute raw and centered persistence errors each time. Linear 2.5th and 97.5th percentiles condition on fixed development data and fits, without multiplicity adjustment. Both own-policy refits (local and restricted) must have positive lower endpoints to pass. Pairwise gaps are first minus second.",
+  "packet_id": "074d61364e8c446e178a88adf843c419d40d19225d8c3e310c77ae040dd08b24",
+  "paired": {
+    "astra": {
+      "local": {
+        "delta": -0.160523,
+        "lower": -0.4452958,
+        "upper": 0.223108675
+      },
+      "restricted": {
+        "delta": 0.065387,
+        "lower": -0.0799428,
+        "upper": 0.2456379
+      },
+      "ridge": {
+        "delta": 3.779651,
+        "lower": 1.565786325,
+        "upper": 5.805013925
+      }
+    },
+    "carbon": {
+      "local": {
+        "delta": -0.089336,
+        "lower": -0.338760775,
+        "upper": 0.2050663
+      },
+      "restricted": {
+        "delta": 0.058363,
+        "lower": -0.13756145,
+        "upper": 0.305488775
+      },
+      "ridge": {
+        "delta": 3.82007,
+        "lower": 1.703942875,
+        "upper": 5.902994425
+      }
+    },
+    "fable": {
+      "local": {
+        "delta": 0.608777,
+        "lower": 0.2108151,
+        "upper": 1.04902535
+      },
+      "restricted": {
+        "delta": 0.609526,
+        "lower": 0.212214175,
+        "upper": 1.05022165
+      },
+      "ridge": {
+        "delta": 3.802955,
+        "lower": 1.3494686,
+        "upper": 6.4005237
+      }
+    },
+    "grok": {
+      "local": {
+        "delta": -0.522514,
+        "lower": -1.222563275,
+        "upper": 0.368214275
+      },
+      "restricted": {
+        "delta": 0.154495,
+        "lower": -0.218853275,
+        "upper": 0.7172313
+      },
+      "ridge": {
+        "delta": 2.065961,
+        "lower": -0.307393575,
+        "upper": 4.576628875
+      }
+    },
+    "neon": {
+      "local": {
+        "delta": 0.104188,
+        "lower": -0.0225986,
+        "upper": 0.259598
+      },
+      "restricted": {
+        "delta": 0.088924,
+        "lower": -0.010953775,
+        "upper": 0.2215983
+      },
+      "ridge": {
+        "delta": 4.040164,
+        "lower": 1.885438,
+        "upper": 5.931278225
+      }
+    },
+    "opus": {
+      "local": {
+        "delta": 0.021517,
+        "lower": -0.322868625,
+        "upper": 0.468254
+      },
+      "restricted": {
+        "delta": 0.059561,
+        "lower": -0.2405411,
+        "upper": 0.48192935
+      },
+      "ridge": {
+        "delta": 3.941956,
+        "lower": 1.9761616,
+        "upper": 5.90567645
+      }
+    }
+  },
+  "pairwise": [
+    {
+      "delta": -0.040419,
+      "first": "astra",
+      "lower": -1.07759795,
+      "second": "carbon",
+      "upper": 0.81858625
+    },
+    {
+      "delta": -0.023304,
+      "first": "astra",
+      "lower": -2.837109525,
+      "second": "fable",
+      "upper": 1.936815375
+    },
+    {
+      "delta": 1.71369,
+      "first": "astra",
+      "lower": 0.495792075,
+      "second": "grok",
+      "upper": 2.558387975
+    },
+    {
+      "delta": -0.260513,
+      "first": "astra",
+      "lower": -1.259524825,
+      "second": "neon",
+      "upper": 0.68580175
+    },
+    {
+      "delta": -0.162305,
+      "first": "astra",
+      "lower": -0.9786236,
+      "second": "opus",
+      "upper": 0.5832196
+    },
+    {
+      "delta": 0.017115,
+      "first": "carbon",
+      "lower": -2.050988,
+      "second": "fable",
+      "upper": 1.30241475
+    },
+    {
+      "delta": 1.754109,
+      "first": "carbon",
+      "lower": -0.06995835,
+      "second": "grok",
+      "upper": 3.265613825
+    },
+    {
+      "delta": -0.220094,
+      "first": "carbon",
+      "lower": -0.54916985,
+      "second": "neon",
+      "upper": 0.24790235
+    },
+    {
+      "delta": -0.121886,
+      "first": "carbon",
+      "lower": -0.5512555,
+      "second": "opus",
+      "upper": 0.453972225
+    },
+    {
+      "delta": 1.736994,
+      "first": "fable",
+      "lower": -1.1732967,
+      "second": "grok",
+      "upper": 5.03565615
+    },
+    {
+      "delta": -0.237209,
+      "first": "fable",
+      "lower": -1.35707045,
+      "second": "neon",
+      "upper": 1.8148465
+    },
+    {
+      "delta": -0.139001,
+      "first": "fable",
+      "lower": -1.5986601,
+      "second": "opus",
+      "upper": 2.164845875
+    },
+    {
+      "delta": -1.974203,
+      "first": "grok",
+      "lower": -3.49402555,
+      "second": "neon",
+      "upper": -0.052908025
+    },
+    {
+      "delta": -1.875995,
+      "first": "grok",
+      "lower": -3.1982775,
+      "second": "opus",
+      "upper": -0.195693425
+    },
+    {
+      "delta": 0.098208,
+      "first": "neon",
+      "lower": -0.41480105,
+      "second": "opus",
+      "upper": 0.53887845
+    }
+  ],
+  "passes": {
+    "astra": false,
+    "carbon": false,
+    "fable": true,
+    "grok": false,
+    "neon": false,
+    "opus": false
+  },
+  "reference": {
+    "astra": {
+      "delta": 4.031945,
+      "lower": 0.479470275,
+      "upper": 7.293422475
+    },
+    "carbon": {
+      "delta": 4.072364,
+      "lower": 1.236788825,
+      "upper": 6.984833125
+    },
+    "fable": {
+      "delta": 4.055249,
+      "lower": 2.589522125,
+      "upper": 5.962925475
+    },
+    "grok": {
+      "delta": 2.318255,
+      "lower": -1.65178705,
+      "upper": 6.502093275
+    },
+    "neon": {
+      "delta": 4.292458,
+      "lower": 1.5519673,
+      "upper": 7.010593125
+    },
+    "opus": {
+      "delta": 4.19425,
+      "lower": 1.161978075,
+      "upper": 7.24645375
+    }
+  },
+  "resamples": 2000,
+  "seed": 20261223,
+  "simulator": {
+    "combined": {
+      "absolute": 47.738326,
+      "individual": 49.543115,
+      "mean_change": [
+        -1.030756,
+        -2.20182,
+        1.370942,
+        -2.520656,
+        -3.92633,
+        2.264268
+      ],
+      "rmse": [
+        2.973033,
+        2.582696,
+        3.037916,
+        4.012157,
+        2.646936,
+        4.616088
+      ],
+      "score": 49.091918
+    },
+    "original": {
+      "absolute": 48.759693,
+      "individual": 49.608473,
+      "mean_change": [
+        -0.870047,
+        -1.974664,
+        1.364499,
+        -2.232975,
+        -3.504132,
+        2.252454
+      ],
+      "rmse": [
+        2.948553,
+        2.387668,
+        3.034085,
+        4.077452,
+        2.451906,
+        4.612698
+      ],
+      "score": 49.396278
+    },
+    "reference": {
+      "absolute": 50.0,
+      "individual": 50.0,
+      "mean_change": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rmse": [
+        3.197461,
+        1.455206,
+        2.219836,
+        5.116958,
+        3.603827,
+        4.347591
+      ],
+      "score": 50.0
+    }
+  },
+  "trial": {
+    "observed": {
+      "12wk:TUG": -0.157411,
+      "12wk:grip": 2.558889,
+      "12wk:knee": 1.348333,
+      "12wk:lean": 0.389233
+    },
+    "predicted": {
+      "astra": {
+        "12wk:TUG": -0.004094,
+        "12wk:grip": 0.028571,
+        "12wk:knee": -0.089306,
+        "12wk:lean": -0.112243
+      },
+      "carbon": {
+        "12wk:TUG": -0.007097,
+        "12wk:grip": 0.026928,
+        "12wk:knee": -0.08841,
+        "12wk:lean": -0.216356
+      },
+      "fable": {
+        "12wk:TUG": 3.6e-05,
+        "12wk:grip": -5.4e-05,
+        "12wk:knee": -0.082125,
+        "12wk:lean": -0.000754
+      },
+      "grok": {
+        "12wk:TUG": 0.001257,
+        "12wk:grip": -0.00183,
+        "12wk:knee": -0.136389,
+        "12wk:lean": -0.20766
+      },
+      "local": {
+        "12wk:TUG": -0.006797,
+        "12wk:grip": 0.029052,
+        "12wk:knee": -0.082045,
+        "12wk:lean": -0.037935
+      },
+      "neon": {
+        "12wk:TUG": -0.003109,
+        "12wk:grip": 0.013678,
+        "12wk:knee": -0.092193,
+        "12wk:lean": -0.036188
+      },
+      "opus": {
+        "12wk:TUG": -0.005922,
+        "12wk:grip": 0.01967,
+        "12wk:knee": -0.101819,
+        "12wk:lean": -0.137019
+      },
+      "reference": {
+        "12wk:TUG": 0.203367,
+        "12wk:grip": -1.105556,
+        "12wk:knee": -0.928333,
+        "12wk:lean": -1.541167
+      },
+      "ridge": {
+        "12wk:TUG": 0.03632,
+        "12wk:grip": -0.030356,
+        "12wk:knee": -0.144987,
+        "12wk:lean": -0.773578
+      }
+    }
+  }
+}

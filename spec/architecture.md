@@ -1,15 +1,10 @@
-# BioTwinBench 7-Layer Whole-Human Benchmark Array
+# BioTwinBench research design
 
-**Umbrella:** BioTwinBench  
-**Version:** 0.1.0  
-**As of:** 2026-12-20  
-**Registry:** [`spec/registry.json`](registry.json)
+The long-term goal is to connect molecular damage, cell state and organ function in a simulation that can forecast changes in a person. This document describes that design. The [registry](registry.json) lists the individual tests and the [leaderboard](../evals/personal/LEADERBOARD.md) shows what has actually been evaluated.
 
-BioTwinBench measures whether a model, simulator, or scientific agent can carry human biology across scales: from genome-maintenance machines, through organelles and cell fate, into the ten major organ systems, and finally into closed-loop whole-body trajectories. The array is a hierarchy of state contracts. Each layer consumes a small set of physically meaningful variables from the layer below and emits a small set of variables the layer above can use.
+The seven layers below propose which measurements one part of a simulator could pass to the next. Each link needs separate validation. The current human studies cover different populations and time spans. They do not follow the full chain from changes in DNA maintenance to organ function in the same people.
 
-A whole human is not recovered by brute-force atomistic simulation, and it is not recovered by a static omics snapshot. Atomistic models cannot integrate decades of organ feedback. Static clocks and embeddings can rank samples, but they do not conserve mass, close hemodynamic loops, or update state after an intervention. BioTwinBench therefore scores **hierarchical multi-scale coupling**: molecular damage rates become cellular fate, cellular fate becomes organ reserve, organ reserve becomes coupled physiology, and every emitted state must remain physically possible and epistemically scoped.
-
-This document is the architectural specification. The machine-readable inventory lives in `registry.json`. Founding executable suites in v0.1 are `telobench`, `polfidelitybench`, and `coupling_pilot`.
+The first three executable suites were TeloBench, PolFidelityBench and the coupling pilot. The [current protocol](personal_plan.md) retains the molecular tests in Transfer and checks the simulator against repeated physical measurements.
 
 ---
 

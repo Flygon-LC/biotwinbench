@@ -1,4 +1,10 @@
-# X Launch Thread Draft — BioTwinBench v0.3
+# BioTwinBench research preview
+
+The current [results and limits](spec/personal_results.md) cover nine tests. The project is in development. The first formal benchmark release will be 1.0.
+
+## Archived draft from an earlier experiment
+
+The text below described an early design. Its counts, claims and release labels are obsolete. Keep it for historical context only.
 
 ---
 

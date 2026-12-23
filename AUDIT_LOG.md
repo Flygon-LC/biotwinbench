@@ -1,4 +1,12 @@
-# BioTwinBench 0.12.20 audit
+# BioTwinBench 0.12.21 audit
+
+## Individual change and cumulative scores
+
+[Commit f3b764f](https://github.com/Flygon-LC/biotwinbench/commit/f3b764f) fixed the protocol, cohort selection, engine, simulator, packet, roster, Transfer scores and held-out digest before invitations. [Commit 7ac8d0c](https://github.com/Flygon-LC/biotwinbench/commit/7ac8d0c) preserved six policies and the billing-related absence before scoring. The [collection notes](spec/personal_results.md#collection-and-review) cover model overlap, timing and isolation limits. The earlier six scores keep their relative weights. We reserve benchmark 1.0 for the first formal release.
+
+We rebuilt the summaries from the source files, recomputed errors on the same participants and repeated the paired analysis. A separate numerical check using augmented least squares reproduced all 294 endpoint errors across entries, controls and refits, the component scores and Overall. The workbook differs slightly from the paper on the number of records and mean changes. The [results](spec/personal_results.md) explain the age filter and report both sources. Only aggregate data and the submitted policies are published.
+
+Neon led the cumulative score. Fable passed both refit checks. After viewing results we added an unranked [linear comparison](evals/personal/linear.json) to test whether Fable's gain on Physical required the nonlinear projections. The linear approximation recovered almost all of it. A separate Opus 5.6 review identified how strongly Fable penalized grip history. We repeated the reduced fit with lighter penalties and recovered 97% of the Physical gain. We also checked a regression using only the most recent reading. These post-scoring checks and the separate external grip comparison have no effect on ranks. Opus also entered in another session. The review caught a stale asset version in a site test and a source-only script in the installed-wheel CI step. Both were corrected.
 
 ## BioTwinBench 3.0 transfer
 
