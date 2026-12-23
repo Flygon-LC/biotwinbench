@@ -1,0 +1,23 @@
+# BioTwinBench 3.0 protocol
+
+Can a shared set of equations for a panel forecast later function in other people, and what do connections between measurements add? The [entrant instructions](../evals/transfer_v3/INSTRUCTIONS.md) and [engine](../biotwinbench/challenge/transfer_engine.py) define scoring. Rankings use only the six new measured components. Scores are relative points. There is no historical or synthetic contribution.
+
+## Lock, collection and replay
+
+Commit the source loaders, selection rules, scoring code, identical development materials, roster and SHA-256 digest of held-out aggregate moments before inviting participants. Sources are public. The operator has inspected data, units, coverage and ranges. The split is deterministic. Parts of several datasets informed earlier rounds. This exercise cannot guarantee novel measurements or absence from training.
+
+Invite seven separate sessions using the roster in the commitment. Supply only the four listed files and no earlier solutions or evaluation feedback. Instructions separate sessions in different folders on one machine. Provider time limits, tools and automatic project context differ. One attempt per model. On interruption use the last saved answer, if present. Preserve submissions and their digests in Git before scoring. Missing or invalid entries have no score or rank. The administering model may compete in a separate session. Ties use competition ranking on the rounded score and alphabetical display order.
+
+## People and measurements
+
+[Physical function](v3_physical.md) includes a four-visit test within a California aging cohort and transfer from Kosovo to different people in California. The latter shares the target population with trajectory development. [Hospital transfer](v3_vitals.md) measures short-term stability under a change of site. [Lab panels and crypts](v3_assays.md) test generalization to a different population or inherited background. No records link these studies. Neither an acute hospital stay nor a tissue contrast measures a person's rate of aging.
+
+In each longitudinal panel we use separate population calibration. The two early visits (one for mobility) from all eligible people in each population set that population's location and scale. This includes measured histories of the test population before masking. No future reading sets the scale. A missing-history test removes target readings from prediction inputs after standardization. Selection requires complete follow-up. All results condition on survival, return and availability. The independent test unit is a person or hospital record, never a single visit or crypt. Do not publish records or identifiers.
+
+## Comparisons
+
+Use channel and horizon means, component weights and rounding in the instructions. These weights prioritize long-term physical function and were chosen by the team. Compare persistence, the last trend continued recursively, and direct per-horizon ridge regressions trained on development moments. Regress the difference from persistence with an unpenalized intercept and 0.1 penalty per squared slope on mean squared error. Refit with only the target channel for local ridge. Refit without target histories for the masked controls. Joint ridge also fits the two molecular contrasts using 0.1 times each predictor's second moment as its diagonal penalty. The other controls use zero contrasts. Each entrant's unlinked comparison removes all off-diagonal coefficients without refitting, leaving its molecular terms intact. Report full-history and masked scores separately to distinguish forecasts from reconstruction. Report the weight-normalized longitudinal score over the four panels as well as Overall.
+
+Resample whole test records 2,000 times with replacement within each panel. Resample donors once per draw for both assay tasks, preserving all their crypts. Keep models paired and recompute persistence error in every draw. Use NumPy default_rng(20261223), in panel order followed by donors, and linear percentile endpoints at 2.5% and 97.5%. Compare each entrant to its unlinked version and to both ridge controls. These descriptive ranges condition on fixed scaling, fit and cohort selection. They exclude model selection, training variability and new sites. No resample changes ranks.
+
+For an exploratory test of cross-channel value require a positive gain in unmasked longitudinal points over both the same entry without links and local ridge, with both paired ranges above zero. Also compare with joint ridge on identical inputs. Even passing the check would establish predictive value in this sample only. Report failures and avoid inferring causality, clinical utility or a validated whole-body simulation.
