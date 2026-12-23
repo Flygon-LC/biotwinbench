@@ -1,6 +1,8 @@
 # BioTwinBench v0.12.2 — Blind Multi-Model Leaderboard
 
-**[Current BioTwinBench Overall](overall/LEADERBOARD.md)** covers the same 200 tasks for each model. [Explore all 18 suites](https://labs.flygonlc.com/aging/bench#btb-suites). The historical runs below used varying coverage.
+**[BioTwinBench 2.0 pilot](twin_v2/LEADERBOARD.md)** ranks forecasts across ten weighted components. [Browse the 2.0 results](https://labs.flygonlc.com/aging/bench).
+
+**[Original BioTwinBench Overall](overall/LEADERBOARD.md)** covers the same 200 tasks for each model. [Explore all 18 suites](https://labs.flygonlc.com/aging/bench#suites-200). The historical runs below used varying coverage.
 
 [Fibroblast simulations](https://github.com/Flygon-LC/biotwinbench/blob/main/evals/aging_passages/LEADERBOARD.md) compare predictions with newly sampled microscopy regions and published assays. [Interactive results](https://labs.flygonlc.com/aging/bench#passages)
 

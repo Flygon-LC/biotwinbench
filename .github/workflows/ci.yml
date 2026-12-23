@@ -27,6 +27,11 @@ jobs:
       - name: Validate 7-layer registry and all suites
         run: biotwinbench validate
 
+      - name: Reproduce BioTwinBench 2.0 forecasts and regenerate the synthetic cases
+        run: |
+          biotwinbench twin-v2 --check > "$RUNNER_TEMP/twin-v2.json"
+          python -m scripts.draw_v2 --check
+
       - name: Replay all 200 BioTwinBench tasks
         run: biotwinbench overall --check > "$RUNNER_TEMP/overall.json"
 
@@ -101,6 +106,7 @@ jobs:
           test -s rna.html
           biotwinbench aging-feedback --html feedback.html > feedback.json
           test -s feedback.html
+          biotwinbench twin-v2 --archive "$GITHUB_WORKSPACE/evals/twin_v2" --check > twin-v2.json
           biotwinbench overall --archive "$GITHUB_WORKSPACE/evals/overall" --check > overall.json
           biotwinbench aging-function --archive "$GITHUB_WORKSPACE/evals/aging_function" --check > function.json
           biotwinbench aging-muscle --archive "$GITHUB_WORKSPACE/evals/aging_muscle" --check > muscle.json

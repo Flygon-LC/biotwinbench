@@ -1,3 +1,17 @@
+# BioTwinBench 0.12.18 audit
+
+## BioTwinBench 2.0 pilot
+
+[Commit 2dcea33](https://github.com/Flygon-LC/biotwinbench/commit/2dcea33) locked the [protocol](spec/twin_v2_plan.md), inputs, roster, reference, forecast engine, simulator and aggregate observation digest before invitations. The team had access to published measurements, including older crypt donor means, during task design. Rebuilding from the pinned source files, transcribed blood table and archived muscle summaries reproduced the observations and public packet byte for byte. Source checks verify the pinned inputs, not independent transcription from every paper.
+
+[Commit 9867d4a](https://github.com/Flygon-LC/biotwinbench/commit/9867d4a) froze six unedited submissions and [disclosures](evals/twin_v2/manifest.json) before grading and drawing the synthetic test. The seven invitation directories had identical input files. Abliterated Large v2 had a provider billing failure and received no rank. Separate sessions used the same host with instruction-based isolation and a soft time target. Entrants recognized the public studies. Two reported remembering approximate mutation rates. An Astra session administered the comparison and a separate Astra session entered it.
+
+Replaying the [results](spec/twin_v2.md) and regenerating both synthetic samples succeeded on Python 3.11–3.14. The installed wheel also replayed the archive. A separate calculation from the reported losses reproduced the weighted scores, ranks and component omissions. Direct forecasts on 124 held-out people matched the aggregate clinical checks within 1e-8. Only aggregate data leave the participant-level checker. The paired resampling and common-uncertainty results are supplementary. Neither changes official scores.
+
+Astra led with 56.51, falling to 52.87 after omitting the simulation and rescaling. No entry beat the fixed forecast on either molecular component. All six used identical mutation-count equations. The [original 200 tasks](evals/overall/LEADERBOARD.md) still replay unchanged.
+
+A separate Claude Opus 5.6 session reviewed the data flow, scoring, clinical checks and leaderboard and approved with notes. Its model also placed second. We checked the body equations and the loss differences, and clarified the penalty for links that hurt forecasts, Astra’s use of local signals only in the simulation, and the fixed uncertainty assigned to controls. Rankings stayed unchanged.
+
 # BioTwinBench 0.12.17 audit
 
 ## Overall coverage

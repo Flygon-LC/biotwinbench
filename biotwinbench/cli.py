@@ -691,6 +691,10 @@ def main(argv: list[str] | None = None) -> int:
     _seed_options(p_active)
     p_active.set_defaults(func=cmd_experiment)
 
+    from .challenge.twin_v2 import configure as configure_twin
+
+    configure_twin(sub.add_parser("twin-v2", help="Replay BioTwinBench 2.0 forecasting scores"))
+
     from .challenge.overall import configure as configure_overall
 
     configure_overall(sub.add_parser("overall", help="Replay the 200-task BioTwinBench leaderboard"))

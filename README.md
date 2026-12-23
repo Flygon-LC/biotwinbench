@@ -4,18 +4,33 @@
 
 [![Repo](https://img.shields.io/badge/GitHub-Flygon--LC%2Fbiotwinbench-blue)](https://github.com/Flygon-LC/biotwinbench)
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-Flygon%20Labs-emerald)](https://labs.flygonlc.com/aging/bench)
-[![Version](https://img.shields.io/badge/Version-0.12.17%20(Bradshaw)-purple)](devlog.json)
+[![Version](https://img.shields.io/badge/Version-0.12.18%20(Bradshaw)-purple)](devlog.json)
 [![License](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
 BioTwinBench is an open-source Python project for studying aging across scales, from molecular damage and cell turnover to organ function. It includes reproducible simulators, model evaluation suites and offline reports. The core package runs on Python 3.11 or later without third-party dependencies.
 
-*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 17).*
+*Versioned using [Bradshaw Versioning 1.0](devlog.json) (year 0, month 12, update 18).*
 
 ---
 
-## BioTwinBench Overall · 0.12.17
+## BioTwinBench 2.0 pilot · software release 0.12.18
 
-[Interactive leaderboard](https://labs.flygonlc.com/aging/bench) · [All 18 suites](https://labs.flygonlc.com/aging/bench#btb-suites) · [Results and submissions](evals/overall/LEADERBOARD.md) · [Scoring plan](spec/overall_plan.md)
+[Live leaderboard](https://labs.flygonlc.com/aging/bench) · [Ten components](https://labs.flygonlc.com/aging/bench#btb-suites) · [Scoring rules](spec/twin_v2_plan.md) · [Results](spec/twin_v2.md) · [Reproducible archive](evals/twin_v2/LEADERBOARD.md)
+
+**How well can a model forecast later measurements from earlier ones?** Each entrant submits one executable program with equations for several scales. The driver forecasts two later visits for the same people, withholds one biomarker’s history at a time and repeats forecasts with links disabled. The three cohorts include 247 people, 124 held out. Separate panels test telomere distributions, mutation counts, cell aging and muscle recovery. The last ten points come from a synthetic ten-system stress test.
+
+**Astra scored 56.51/100 and Opus 55.41.** Omitting the synthetic component and rescaling gives 52.87 and 52.53. Astra used no cross-organ signals in that simulation. No entrant beat the reference on TeloBench or PolFidelityBench. All six used the same mutation-count forecasts, with different uncertainty estimates. A separate Astra session administered the pilot. Public sources may be familiar to entrants.
+
+The Overall score combines forecast error and uncertainty on a 100-point scale. Matching the fixed reference earns 50. Scores cannot be compared with the original pass rate. This pilot cannot tell us what fraction of human aging can be simulated.
+
+```sh
+python3 -m biotwinbench.cli twin-v2 --check
+python3 -m scripts.draw_v2 --check
+```
+
+## Original 200-task Overall · 0.12.17
+
+[Interactive leaderboard](https://labs.flygonlc.com/aging/bench#overall-200) · [All 18 suites](https://labs.flygonlc.com/aging/bench#suites-200) · [Results and submissions](evals/overall/LEADERBOARD.md) · [Scoring plan](spec/overall_plan.md)
 
 **Overall is the share of the original 200 tasks passed, out of 100.** Each pass adds half a point. TeloBench (35 telomere tasks) and PolFidelityBench (35 polymerase fidelity tasks) already count toward Overall. Skipped tasks earn no points. A model that submitted nothing has no rank. The fixed set keeps the original scope even though the project now includes a separate 24-task developmental suite.
 
