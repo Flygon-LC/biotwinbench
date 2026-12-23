@@ -1,0 +1,31 @@
+{
+ "packet_id": "0c707286ab50426c73ff58e107cdd62c750c3e5ca9713fa1f95dd49c76a0d05f",
+ "hypothesis": "Empirical-Bayes ridge. Penalty is noise variance over a prior coefficient variance: wide for the matching baseline, narrow for other clinical inputs, narrower for genotypes and transplant mismatch/serostatus inputs, and widened when the training correlation exceeds sampling noise. The matching baseline has a negative prior for regression to the mean; age has a small negative prior in graft only. Extras get mild extra shrinkage. Prior sizes are general domain judgement, chosen without data. No dataset values or outcomes recalled.",
+ "rules": {
+  "cognition": {
+   "penalty": "min(50,noise**2/(own*0.1+(1-own)*((1-extra)*0.015+extra*0.01+0.4*max(0,r**2-1.5*noise**2))))",
+   "prior": 0,
+   "retain": "1-0.08*extra"
+  },
+  "graft": {
+   "penalty": "min(50,noise**2/(own*0.1+(1-own)*((1-extra)*0.006+extra*0.002+0.4*max(0,r**2-1.5*noise**2))))",
+   "prior": "-0.3*own-0.05*age",
+   "retain": "1-0.1*extra"
+  },
+  "kidney": {
+   "penalty": "min(50,noise**2/(own*0.1+(1-own)*((1-extra)*0.008+extra*0.008+0.4*max(0,r**2-1.5*noise**2))))",
+   "prior": "-0.25*own",
+   "retain": 1
+  },
+  "mobility": {
+   "penalty": "min(50,noise**2/(own*0.1+(1-own)*((1-extra)*0.008+extra*0.0015+0.4*max(0,r**2-1.5*noise**2))))",
+   "prior": "-0.35*own",
+   "retain": "1-0.25*extra"
+  },
+  "walk": {
+   "penalty": "min(50,noise**2/(own*0.1+(1-own)*((1-extra)*0.01+extra*0.004+0.4*max(0,r**2-1.5*noise**2))))",
+   "prior": "-0.35*own",
+   "retain": "1-0.1*extra"
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+  "hypothesis": "Empirical-Bayes diagonal generalized ridge tailored to panel dimensionality and predictor class. In standardized second-moment units, optimal ridge penalty scales as residual variance over (n * prior signal variance): numerator scales with max(0.3, 1 - base^2) * (1 + c_p * p + c_red * extra * redundancy^2), while denominator combines class-specific baseline variance (largest for own clinical baseline due to regression-to-the-mean in signed change scores, moderate for clinical covariates and age, skeptical for extra predictors—especially candidate SNPs in mobility), an ANCOVA suppressor-protection term (redundancy * base)^2 for correlated clinical covariates (e.g., baseline resting/end heart rates alongside recovery heart rate), and a smooth C-infinity empirical-Bayes marginal signal ramp r^4 / (c / n + r^2) that suppresses 1-1.5 sigma noise while releasing strong signals without over-shrinkage. Continuous panels include a sign-guarded negative own prior active only when base < 0. Recollections disclosure: from variable names and descriptions I recognize general biomedical study motifs (circadian period plus plasma NfL/GFAP in cognitive decline, month 3-to-12 renal allograft eGFR with HLA/PRA/CMV, serum glypican-4 in coronary-angiography renal follow-up, VDR/GC vitamin-D SNPs in older-adult mobility, and geriatric cardiac-rehab 6MWT/HR recovery), but I recall and encode zero numeric outcomes, correlations, or fold statistics.",
+  "packet_id": "0c707286ab50426c73ff58e107cdd62c750c3e5ca9713fa1f95dd49c76a0d05f",
+  "rules": {
+    "cognition": {
+      "penalty": "min(500, max(0.035, (1 + 0.07 * p + 0.35 * redundancy**2) / (n * (0.0065 + 0.002 * age - 0.003 * extra + r**4 / ((3.1 + 2.6 * extra) / n + r**2)))))",
+      "prior": 0,
+      "retain": 1
+    },
+    "graft": {
+      "penalty": "min(500, max(0.015, max(0.3, 1 - base**2) * (1 + 0.05 * p + 0.5 * extra * redundancy**2) / (n * (0.0045 + 0.011 * own + 0.002 * age - 0.0032 * extra + 0.11 * (1 - extra) * (redundancy * base)**2 + r**4 / ((3.2 + 4.6 * extra) / n + r**2)))))",
+      "prior": "-0.05 * own * max(0, -base) / (0.1 + abs(base))",
+      "retain": 1
+    },
+    "kidney": {
+      "penalty": "min(500, max(0.012, max(0.3, 1 - base**2) * (1 + 0.04 * p + 0.3 * extra * redundancy**2) / (n * (0.0055 + 0.011 * own + 0.002 * age - 0.0025 * extra + 0.13 * (redundancy * base)**2 + r**4 / ((2.9 + 2.4 * extra) / n + 0.95 * r**2)))))",
+      "prior": "-0.05 * own * max(0, -base) / (0.1 + abs(base))",
+      "retain": 1
+    },
+    "mobility": {
+      "penalty": "min(500, max(0.02, max(0.3, 1 - base**2) * (1 + 0.09 * p + 1.0 * extra * redundancy**2) / (n * (0.0042 + 0.011 * own + 0.002 * age - 0.0036 * extra + 0.12 * (1 - extra) * (redundancy * base)**2 + r**4 / ((3.5 + 6.8 * extra) / n + r**2)))))",
+      "prior": "-0.05 * own * max(0, -base) / (0.1 + abs(base))",
+      "retain": 1
+    },
+    "walk": {
+      "penalty": "min(500, max(0.015, max(0.3, 1 - base**2) * (1 + 0.06 * p + 0.45 * extra * redundancy**2) / (n * (0.005 + 0.012 * own + 0.002 * age - 0.0035 * extra + 0.15 * (1 - extra) * (redundancy * base)**2 + r**4 / ((3.2 + 4.2 * extra) / n + r**2)))))",
+      "prior": "-0.05 * own * max(0, -base) / (0.1 + abs(base))",
+      "retain": 1
+    }
+  }
+}

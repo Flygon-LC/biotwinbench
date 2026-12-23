@@ -1,0 +1,31 @@
+{
+  "packet_id": "0c707286ab50426c73ff58e107cdd62c750c3e5ca9713fa1f95dd49c76a0d05f",
+  "hypothesis": "Adaptive ridge for standardized change scores and an unclipped linear cognition score. The clinical baseline that matches a continuous target is the main change predictor and is penalized less; extra-block columns are penalized more, especially when p is large or the outcome is binary. Penalty also rises with redundancy and sampling noise and falls with larger |r|. The own-column prior is a fraction of the training baseline-change moment, a mild regression-to-the-mean tilt that the joint fit can override. Retain shrinks slightly when p/n is large or the target is binary. Recollections: these look like generic public clinical panels (cognition, transplant graft function, kidney markers, mobility, rehab walk). I know change scores often mean-revert and that genotype extras are usually weak, but I do not recall participant values, folds, coefficients or scores, and I encoded none. Retrospective prediction only.",
+  "rules": {
+    "cognition": {
+      "penalty": "min(1000,max(0.001,(0.12+5*noise**2+0.012*p)*(1+extra*(0.7+0.10*p+0.4*binary))*(1+0.5*redundancy)*(1-0.45*own)*(1+0.25*binary)/(1+0.7*abs(r))))",
+      "prior": "0.4*own*base",
+      "retain": "min(1,max(0.84,1-0.10*binary-0.45*noise**2*p))"
+    },
+    "graft": {
+      "penalty": "min(1000,max(0.001,(0.12+5*noise**2+0.012*p)*(1+extra*(0.7+0.10*p+0.4*binary))*(1+0.5*redundancy)*(1-0.45*own)*(1+0.25*binary)/(1+0.7*abs(r))))",
+      "prior": "0.4*own*base",
+      "retain": "min(1,max(0.84,1-0.10*binary-0.45*noise**2*p))"
+    },
+    "kidney": {
+      "penalty": "min(1000,max(0.001,(0.12+5*noise**2+0.012*p)*(1+extra*(0.7+0.10*p+0.4*binary))*(1+0.5*redundancy)*(1-0.45*own)*(1+0.25*binary)/(1+0.7*abs(r))))",
+      "prior": "0.4*own*base",
+      "retain": "min(1,max(0.84,1-0.10*binary-0.45*noise**2*p))"
+    },
+    "mobility": {
+      "penalty": "min(1000,max(0.001,(0.12+5*noise**2+0.012*p)*(1+extra*(0.7+0.10*p+0.4*binary))*(1+0.5*redundancy)*(1-0.45*own)*(1+0.25*binary)/(1+0.7*abs(r))))",
+      "prior": "0.4*own*base",
+      "retain": "min(1,max(0.84,1-0.10*binary-0.45*noise**2*p))"
+    },
+    "walk": {
+      "penalty": "min(1000,max(0.001,(0.12+5*noise**2+0.012*p)*(1+extra*(0.7+0.10*p+0.4*binary))*(1+0.5*redundancy)*(1-0.45*own)*(1+0.25*binary)/(1+0.7*abs(r))))",
+      "prior": "0.4*own*base",
+      "retain": "min(1,max(0.84,1-0.10*binary-0.45*noise**2*p))"
+    }
+  }
+}

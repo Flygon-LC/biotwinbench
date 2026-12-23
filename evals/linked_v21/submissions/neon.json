@@ -1,0 +1,31 @@
+{
+  "hypothesis": "Empirical-Bayes diagonal ridge policy calibrated to standardized correlation-moment geometry (C + diag(penalty))w = b + penalty*prior, with prior variance tau_i^2 adaptive to feature role (own baseline, clinical covariate, age, extra), sample correlation r^2 above noise floor 1/n, and baseline-denoising collinearity (redundancy*base)^2. For continuous change targets, own baseline receives light adaptive shrinkage and a James-Stein shrinkage prior toward univariate base correlation to remove the heavy downward bias of starter penalty=0.25 while remaining sign-agnostic and safe under null signal. Clinical non-own predictors retain moderate shrinkage relaxed by signal excess and (redundancy*base)^2 so correlated covariates can denoise baseline measurement error; age receives a small biological prior variance boost. Extra predictors receive stronger prior shrinkage and higher excess-signal thresholds tailored to panel sample size and feature multiplicity (strictest for 5 candidate SNPs in mobility and 4 immunologic flags in graft; gentler for 1 renal marker in kidney, 2 labs in walk, and plasma/cell markers in binary cognition). Disclosures: cohort variable schemas resemble published biomedical cohorts (AD circadian/NfL/GFAP, transplant eGFR, angiography eGFR/ACR/GPC4, older-adult mobility VDR/GC SNPs, cardiac-rehab 6MWT/HR); no specific dataset values, coefficients, outcomes, or fold splits are recalled or encoded.",
+  "packet_id": "0c707286ab50426c73ff58e107cdd62c750c3e5ca9713fa1f95dd49c76a0d05f",
+  "rules": {
+    "cognition": {
+      "penalty": "min(1000, max(0.001, (1 - 0.35*r**2) / (n * ((1-extra)*(0.008 + 0.005*age + 0.40*max(0, r**2 - 1.8/n) + 0.015*redundancy**2) + extra*(0.0025 + 0.40*max(0, r**2 - 2.8/n))))))",
+      "prior": 0,
+      "retain": 1
+    },
+    "graft": {
+      "penalty": "min(1000, max(0.001, (1 - 0.6*base**2) / (n * (own*(0.012 + r**2) + (1-own-extra)*(0.006 + 0.008*age + 0.45*max(0, r**2 - 1.8/n) + 0.09*(redundancy*base)**2) + extra*(0.0012 + 0.45*max(0, r**2 - 3.8/n))))))",
+      "prior": "min(2, max(-2, own * base * base**2 / (base**2 + 1.5*noise**2)))",
+      "retain": 1
+    },
+    "kidney": {
+      "penalty": "min(1000, max(0.001, (1 - 0.6*base**2) / (n * (own*(0.012 + r**2) + (1-own-extra)*(0.010 + 0.006*age + 0.50*max(0, r**2 - 1.5/n) + 0.09*(redundancy*base)**2) + extra*(0.003 + 0.50*max(0, r**2 - 2.5/n))))))",
+      "prior": "min(2, max(-2, own * base * base**2 / (base**2 + 1.5*noise**2)))",
+      "retain": 1
+    },
+    "mobility": {
+      "penalty": "min(1000, max(0.001, (1 - 0.6*base**2) / (n * (own*(0.012 + r**2) + (1-own-extra)*(0.005 + 0.008*age + 0.45*max(0, r**2 - 2.0/n) + 0.11*(redundancy*base)**2) + extra*(0.0007 + 0.40*max(0, r**2 - 4.5/n))))))",
+      "prior": "min(2, max(-2, own * base * base**2 / (base**2 + 1.5*noise**2)))",
+      "retain": 1
+    },
+    "walk": {
+      "penalty": "min(1000, max(0.001, (1 - 0.6*base**2) / (n * (own*(0.012 + r**2) + (1-own-extra)*(0.010 + 0.006*age + 0.50*max(0, r**2 - 1.5/n) + 0.10*(redundancy*base)**2) + extra*(0.0025 + 0.48*max(0, r**2 - 2.8/n))))))",
+      "prior": "min(2, max(-2, own * base * base**2 / (base**2 + 1.5*noise**2)))",
+      "retain": 1
+    }
+  }
+}

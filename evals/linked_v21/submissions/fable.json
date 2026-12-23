@@ -1,0 +1,31 @@
+{
+  "hypothesis": "Evidence-adaptive ridge, same rule for every panel. Each coefficient's penalty is the estimated residual variance (1 - base^2) divided by the excess of n*r^2 over its null expectation of 1, floored at 1, so columns whose marginal training association is indistinguishable from sampling noise are shrunk about as hard as unit ridge while clearly associated columns (usually the own baseline, through regression to the mean) are nearly unpenalized. Extra, nonclinical columns get three times the penalty because the reference omits them and they must earn their place. Prior 0, retain 1, floor 0.01 for collinear pairs. Constants were chosen on my own synthetic Gaussian simulations only, where gains over the starter were small. No recalled values or recognised datasets were used.",
+  "packet_id": "0c707286ab50426c73ff58e107cdd62c750c3e5ca9713fa1f95dd49c76a0d05f",
+  "rules": {
+    "cognition": {
+      "penalty": "min(1000, max(0.01, (1 + 2*extra) * (1 - base**2) / max(n*r**2 - 1, 1)))",
+      "prior": 0,
+      "retain": 1
+    },
+    "graft": {
+      "penalty": "min(1000, max(0.01, (1 + 2*extra) * (1 - base**2) / max(n*r**2 - 1, 1)))",
+      "prior": 0,
+      "retain": 1
+    },
+    "kidney": {
+      "penalty": "min(1000, max(0.01, (1 + 2*extra) * (1 - base**2) / max(n*r**2 - 1, 1)))",
+      "prior": 0,
+      "retain": 1
+    },
+    "mobility": {
+      "penalty": "min(1000, max(0.01, (1 + 2*extra) * (1 - base**2) / max(n*r**2 - 1, 1)))",
+      "prior": 0,
+      "retain": 1
+    },
+    "walk": {
+      "penalty": "min(1000, max(0.01, (1 + 2*extra) * (1 - base**2) / max(n*r**2 - 1, 1)))",
+      "prior": 0,
+      "retain": 1
+    }
+  }
+}
