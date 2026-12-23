@@ -89,6 +89,8 @@ def _manifest(root):
             or not isinstance(model["name"], str)
             or not model["name"].strip()
             or not isinstance(model["note"], str)
+            # Match the browser's 1,500 UTF-16 code unit limit, including emoji.
+            or len(model["note"].encode("utf-16-le")) > 3000
             or not isinstance(model["files"], dict)
             or model["files"].keys() - SUITES.keys()
             or not all(

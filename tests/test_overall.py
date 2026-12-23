@@ -166,6 +166,8 @@ class OverallTests(unittest.TestCase):
             {"slug": "../outside"},
             {"slug": "demo"},
             {"name": "DEMO"},
+            {"note": "a" * 1501},
+            {"note": "🧪" * 751},
             {"files": {"ontogenybench": "0" * 64}},
             {"files": {self.sid: None}},
             {"files": {self.sid: "bad"}},
