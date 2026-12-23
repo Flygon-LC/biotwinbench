@@ -1,0 +1,5 @@
+# Diagnostic for sensitivity to the split
+
+This supplemental check was specified after invitations and before scoring. It does not alter the locked test, scores or ranks. The primary paired bootstrap keeps predictions fixed. This diagnostic asks what changes if we refit every policy after changing only which people are held out together.
+
+Use the same eligible participants and preprocessing as the main run. For indices 1 through 20, use the SHA-256 hex digest of the UTF-8 string `seed|repeat|index`, with the original seed and an unpadded decimal index, as the new seed for all five panels. Refit both versions of every scored policy in all five folds. Save aggregate Follow-up scores, clinical-only scores and the number of times each model ties or leads on Follow-up. If a policy fails outside the official folds, report the failed repeat and omit its winner comparison for everyone. Report changes in order without selecting a favorable partition. These draws reuse the same participants. Their spread measures partition dependence, not uncertainty in a new population.
