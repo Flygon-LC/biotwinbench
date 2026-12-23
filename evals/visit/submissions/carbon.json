@@ -1,0 +1,36 @@
+{
+  "hypothesis": "LOFO-CV across the 5 folds (n=32) shows unconstrained simplex optimization overfits sample covariances (53.24 OOF vs 54.12 for local), whereas conservative shrinkage around parsimonious empirical models beats local in all 5/5 folds. Comparing calibrated vs neutral (error r>=0.999; neutral slightly higher overall) shows linear ridge terms largely absorb the simulator's age drift. Grip (0.86 local, 0.09 combined, 0.05 calibrated): local has lowest variance/MSE; combined has 2nd-lowest error variance (8.36, r=0.964 with local) and its negative dev bias (-1.00 kg) hedges survivor shift if 3-visit test subjects missing Wave 4 decline faster than 4-wave dev completers; calibrated adds multiplicative lean*(grip/lean) dynamics. Lean (0.82 local, 0.13 neutral, 0.05 reference): blends additive local with log-space neutral and mild no-change damping, avoiding uncalibrated simulators (-1.9 to -2.1 kg bias). Fat (0.43 local, 0.45 ridge, 0.08 reference, 0.04 original): local+ridge wins in LOFO-CV via cross-channel body-composition coupling and benefits from N=160 refitting; small reference+original weights reduce variance while capping bias from original's visceral-to-subtotal fat proxy. Uncertainty: 4-wave survivor selection vs 224 test subjects, variable visit intervals, N=160 moment noise. Setting resembles public CA older-adult DXA/grip cohorts (e.g. Rancho Bernardo Study); no external lookup or remembered results used.",
+  "packet_id": "de6ac68a9d95a8f7a9eba5e862c66848f549666a68e25703b383e43df81091e4",
+  "weights": {
+    "fat": [
+      0.08,
+      0.04,
+      0.0,
+      0.0,
+      0.43,
+      0.45,
+      0.0,
+      0.0
+    ],
+    "grip": [
+      0.0,
+      0.0,
+      0.09,
+      0.0,
+      0.86,
+      0.0,
+      0.05,
+      0.0
+    ],
+    "lean": [
+      0.05,
+      0.0,
+      0.0,
+      0.0,
+      0.82,
+      0.0,
+      0.0,
+      0.13
+    ]
+  }
+}

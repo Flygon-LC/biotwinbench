@@ -1,0 +1,36 @@
+{
+  "hypothesis": "I optimized each channel's score on the simplex using the pooled second moments and means. I also centered errors within each fold, omitted one fold at a time, and varied average errors to assess sensitivity. I rounded and tempered the fitted weights. Local ridge captured much of the predictable variation in grip and lean. Centering within folds lowered the preferred combined weight for grip from 28% to 9%, so I used 20%. The original lean forecast had a large negative mean error. A small contribution allows for more decline among participants missing a later visit, while some persistence limits overreaction. For fat, the original forecast's errors covaried relatively little with persistence errors. I reduced its weight from 29% to 24% given its positive bias and uncertain fat proxy, then mixed in calibrated and joint regressions. Calibrated and neutral predictions were nearly identical, so selecting calibrated here provides little evidence for simulator drift. These are choices based on 160 complete cases with overlapping training folds. Their outcomes may differ systematically from those of people with incomplete follow-up. I do not recognize the source with confidence or recall any results.",
+  "packet_id": "de6ac68a9d95a8f7a9eba5e862c66848f549666a68e25703b383e43df81091e4",
+  "weights": {
+    "grip": [
+      0,
+      0,
+      0.2,
+      0,
+      0.8,
+      0,
+      0,
+      0
+    ],
+    "lean": [
+      0.1,
+      0.1,
+      0,
+      0,
+      0.8,
+      0,
+      0,
+      0
+    ],
+    "fat": [
+      0.36,
+      0.24,
+      0,
+      0,
+      0,
+      0.1,
+      0.3,
+      0
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "packet_id": "de6ac68a9d95a8f7a9eba5e862c66848f549666a68e25703b383e43df81091e4",
+  "hypothesis": "I trusted local ridge most: it had the best or near-best single-method development scores and stayed competitive on the five folds. Uncalibrated original/combined curves were heavily biased (lean under, fat over) so I did not use them alone. Calibrated and neutral were almost identical, so simulated age drift added little after the ridge correction. Grip: 0.85 local + 0.15 combined, a small mix that improved pooled development error without giving the biased simulator much weight. Lean: pure local; small original/reference mixes barely changed development error and were unstable across folds. Fat: 0.39 reference + 0.30 original + 0.31 calibrated. Original fat errors were less correlated with the empirical methods, so a minority weight reduced variance even though original is biased high; reference offsets some of that bias and calibrated keeps a fitted body-composition forecast. Uncertainty: n=160, folds of 32, development requires four complete waves while test needs only three, and intervals varied. I did not look up the public source or insert remembered cohort numbers. Blend weights are fixed across people and ignore visit spacing.",
+  "weights": {
+    "fat": [
+      0.39,
+      0.3,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.31,
+      0.0
+    ],
+    "grip": [
+      0.0,
+      0.0,
+      0.15,
+      0.0,
+      0.85,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "lean": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

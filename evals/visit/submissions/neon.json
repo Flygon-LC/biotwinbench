@@ -1,0 +1,36 @@
+{
+  "hypothesis": "Regularized, low-variance blends anchored on local ridge, chosen via 5-fold LOFO CV, covariance analysis, and survivor-shift stress tests. Unregularized simplex optimization on dev overfits in LOFO CV on all three outcomes because 8 methods collapse into 4 collinear families (r>0.985 within pairs). Local is the strongest single model (5/5 LOFO wins on grip and lean) because own prior change denoises visit-2 measurement error; calibrated and neutral are nearly identical (r>=0.999) with neutral slightly better overall, showing simulator age drift adds little after ridge calibration. Grip (0.85 local, 0.15 combined): small parameter-free simulator weight lowers variance, peaks mean/worst-fold scores, and hedges against faster grip decline in 3-wave test attritors. Lean (0.85 local, 0.05 neutral, 0.05 reference, 0.05 original): preserves local backbone, adds modest log-space and persistence shrinkage, and limits original to 5% due to its -1.91 kg bias while hedging extra lean loss. Fat (0.30 local, 0.30 ridge, 0.20 reference, 0.10 original, 0.10 neutral): fat is noisier (excluding fold-1 outlier, regressions trail reference); combining local+ridge (cross-channel signal, helped by N=160 refit), neutral, reference shrinkage, and capped 10% original (visceral-fat proxy has +1.63 kg bias) cuts variance across folds and stays flat under +/-1 kg shifts. Uncertainty: 4-wave completers to 3-wave attritors shift is unobserved. No external data or remembered cohort results were used.",
+  "packet_id": "de6ac68a9d95a8f7a9eba5e862c66848f549666a68e25703b383e43df81091e4",
+  "weights": {
+    "fat": [
+      0.2,
+      0.1,
+      0.0,
+      0.0,
+      0.3,
+      0.3,
+      0.0,
+      0.1
+    ],
+    "grip": [
+      0.0,
+      0.0,
+      0.15,
+      0.0,
+      0.85,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "lean": [
+      0.05,
+      0.05,
+      0.0,
+      0.0,
+      0.85,
+      0.0,
+      0.0,
+      0.05
+    ]
+  }
+}

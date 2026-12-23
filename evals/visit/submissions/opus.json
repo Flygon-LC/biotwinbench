@@ -1,0 +1,36 @@
+{
+ "packet_id": "de6ac68a9d95a8f7a9eba5e862c66848f549666a68e25703b383e43df81091e4",
+ "hypothesis": "Fixed blends chosen from the development error moments. I maximised the scoring formula with varying shrinkage toward equal weights, compared settings by leaving out one fold, then rounded by hand between the lightly and heavily shrunk solutions. Grip leans on local ridge plus the simulator curves, whose errors differ from the regressions. Lean leans on local ridge with some persistence and state-transition models, and little of the original curve because of its roughly -1.9 kg bias. Fat is spread broadly because the unshrunk optimum did worse on left-out folds than near-equal weights. Uncertainty: 160 people, folds of 32 with overlapping fits, noisy fold comparisons, and development only includes people who completed wave four, while most test people did not, so bias and decline may differ. The calibrated and neutral versions have nearly identical errors, so these weights are not evidence for simulated drift. The setting resembles a known public ageing cohort, but I recalled and used no results from it.",
+ "weights": {
+  "grip": [
+   0,
+   0.08,
+   0.2,
+   0,
+   0.42,
+   0.05,
+   0.15,
+   0.1
+  ],
+  "lean": [
+   0.14,
+   0.08,
+   0,
+   0,
+   0.42,
+   0.04,
+   0.14,
+   0.18
+  ],
+  "fat": [
+   0.2,
+   0.17,
+   0.13,
+   0.1,
+   0.08,
+   0.12,
+   0.11,
+   0.09
+  ]
+ }
+}
