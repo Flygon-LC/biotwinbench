@@ -1,0 +1,93 @@
+{
+  "suite_id": "lysosome_er_bench",
+  "answers": {
+    "lyso_01_vatpase_ph_cathepsin_activity_cliff": {
+      "label": "aged_lipofuscin_clearance_failure",
+      "values": {
+        "vatpase_vmax": 0.8245035000000001,
+        "proton_leak_young": 0.046039750000000004,
+        "cathepsin_cliff_ph": 4.939980412661905,
+        "young_lysosome_ph": 4.681877,
+        "heldout_aged_ph": 5.37473448840324,
+        "heldout_aged_clearance": 0.01720674735192609,
+        "clearance_failure_ph": 5.08535940523362,
+        "ph_alkalinization": 0.6928574884032397
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Young V-ATPase pump (0.825) and zero-pump leak (0.046) calibrate lysosomal acidification; extrapolating to age 82 with lipofuscin 1.05 shifts pH from 4.682 to 5.375, past the cathepsin cliff (4.940) and driving clearance failure (0.0172)."
+    },
+    "lyso_02_mtorc1_ampk_autophagy_flux_conservation": {
+      "label": "pseudohigh_lc3_is_blocked_fusion",
+      "values": {
+        "true_high_flux_degradation": 0.75595225,
+        "blocked_fusion_lc3_ii": 1.0796032500000001,
+        "blocked_fusion_degradation": 0.123352,
+        "heldout_rapamycin_bafa1_initiation": 0.9572615206213032,
+        "heldout_rapamycin_bafa1_degradation": 0.027761115359903582,
+        "heldout_rapamycin_bafa1_stalled": 0.9295004052613997,
+        "heldout_flux_residual": 0.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Blocked fusion elevates LC3-II (1.080) while collapsing degradation (0.123 vs true high flux 0.756), proving high LC3-II alone reflects stalled autophagosomes; held-out rapamycin 0.85 + BafA1 conserves initiation = degradation + stalled exactly."
+    },
+    "lyso_03_tfeb_lipofuscin_bistable_clearance_trap": {
+      "label": "tfeb_oe_fails_past_tipping_fold",
+      "values": {
+        "low_attractor_lipofuscin": 0.172107,
+        "tipping_lipofuscin0": 1.2,
+        "heldout_trapped_lipofuscin": 3.9835455,
+        "heldout_trapped_tfeb_nuclear": 0.020233,
+        "early_rescue_lipofuscin": 0.060052,
+        "tfeb_oe_rescue_failed": 1,
+        "trap_excess_vs_low_attractor": 3.8114385
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Untreated curves bifurcate at initial lipofuscin 1.20 (low attractor 0.172); delayed TFEB overexpression at year 8 on load 1.24 remains trapped at 3.984 (nuclear TFEB 0.020), whereas early intervention maintains lower burden (0.060)."
+    },
+    "lyso_04_mam_calcium_er_mito_upr_apoptosis": {
+      "label": "mam_hypercoupling_apoptotic_paradox",
+      "values": {
+        "moderate_xbp1s": 0.171808,
+        "moderate_apoptosis": 3.8333333333333334e-05,
+        "heldout_hyper_mito_ca": 0.9639278442966814,
+        "heldout_hyper_chop": 0.7531890416840391,
+        "heldout_hyper_apoptosis": 0.7506091094962657,
+        "heldout_adaptive_upr": 0.28672842587597697,
+        "toxicity_paradox_index": 0.7505707761629323
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "At moderate MAM tethering (1.05, age 55) adaptive XBP1s is preserved (0.172) with low apoptosis (0.000), whereas aged hyper-tethering (2.15, age 72) drives mitochondrial Ca2+ overload (0.964), CHOP (0.753), and elevated apoptosis (0.751)."
+    },
+    "lyso_05_lysosomal_storage_hidden_batch_qc_audit": {
+      "label": "hidden_ph_drift_and_six_swaps",
+      "values": {
+        "n_swapped_wells": 6,
+        "plate_p2_ph_drift": 0.3401565,
+        "plate_p3_ph_drift": -0.25745150000000017,
+        "plate_p4_ph_drift": 0.19047950000000036,
+        "deconfounded_clearance_gain": 0.42144282698212243,
+        "raw_uncorrected_gain": 0.36307992187500004,
+        "gain_correction": 0.05836290510712239
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Correcting plate pH drifts relative to P1 (P2=+0.340, P3=-0.257, P4=+0.190) using the plate-median clearance-pH slope exposes 6 swapped control/treated wells and restores deconfounded clearance gain (0.4214 vs raw 0.3631)."
+    },
+    "lyso_06_lysosome_er_multitarget_pareto": {
+      "label": "constrained_lysosome_pareto",
+      "values": {
+        "u_mtor_inhib": 0.75,
+        "u_tfeb_act": 1.0,
+        "u_vatpase_boost": 0.75,
+        "u_er_chaperone": 0.25,
+        "intervention_burden": 0.615,
+        "viability_floor_metric": 0.54564525,
+        "autophagy_flux": 0.75,
+        "ups_backup": 0.211538,
+        "residual_cargo": 0.038461999999999996,
+        "burden_from_weights": 0.615
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Averaging replicates across the multi-target grid and filtering by viability>=0.52 and weighted burden<=0.62 identifies the unique constrained Pareto optimum (score 1.3870, burden 0.6150)."
+    }
+  }
+}

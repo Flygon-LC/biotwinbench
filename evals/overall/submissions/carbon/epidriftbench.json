@@ -1,0 +1,161 @@
+{
+  "suite_id": "epidriftbench",
+  "answers": {
+    "epi_e1_real_gse20236_clock_regularization": {
+      "scores": {
+        "D063": 56.64691227723736,
+        "D064": 54.80536284755208,
+        "D065": 63.005308508713824,
+        "D066": 68.90189206292894,
+        "D067": 67.26362585033199,
+        "D068": 70.82512308921791,
+        "D069": 67.36045888209217,
+        "D070": 65.64975779901808,
+        "D071": 59.26674971821837,
+        "D072": 61.94908613062432,
+        "D073": 73.1180246952139,
+        "D074": 79.50913699344775,
+        "D075": 66.87797468264856,
+        "D076": 67.69818021881089,
+        "D077": 65.20660838295527,
+        "D078": 68.57506450976025,
+        "D079": 69.70686420863771,
+        "D080": 60.578325483849056,
+        "D081": 61.16223694981839,
+        "D082": 60.908667501756725,
+        "D083": 67.46171510524637,
+        "D084": 60.06999203238493,
+        "D085": 59.28257167143982,
+        "D086": 58.76346521863882,
+        "D087": 61.430842815991916,
+        "D088": 58.66304927336698,
+        "D089": 62.24170579851346,
+        "D090": 53.24827963424826,
+        "D091": 62.712567513757435,
+        "D092": 62.345215462019056,
+        "D093": 65.76805807757167
+      },
+      "claim_scope": "human-observational-cohort",
+      "rationale": "Keeping methylation betas on their native [0, 1] physical scale while filtering out uncorrelated high-variance decoy CpGs and fitting a cross-validated ElasticNet/Ridge ensemble achieved 3.24-year 10-fold CV MAE on GSE20236 whole blood."
+    },
+    "epi_e2_real_gse20236_shannon_entropy": {
+      "values": {
+        "n_young": 21.0,
+        "n_old": 21.0,
+        "H_young": 0.46261901389450794,
+        "H_old": 0.462659394018854,
+        "delta_H": 4.038012434603999e-05,
+        "variance_ratio": 1.3765687610484976
+      },
+      "rationale": "Across the 60 GSE20236 CpGs, older donors (>=68 yr) exhibit higher mean binary Shannon methylation entropy as extreme 0/1 states drift toward intermediate methylation, accompanied by expanded inter-individual probe variance relative to younger donors (<58 yr)."
+    },
+    "epi_e3_houseman_leukocyte_confounding": {
+      "values": {
+        "bulk_delta_years": 4.199999966666667,
+        "adjusted_delta_years": 0.09291725457063232,
+        "H01_naive_CD4T": 0.19236577400085692,
+        "H01_CD8T": 0.1548492766056551,
+        "H01_B": 0.12080298766820176,
+        "H01_NK": 4.3018685808677783e-19,
+        "H01_granulocyte": 0.5319819617252863,
+        "control_naive_CD4T": 0.22998259633411244,
+        "control_CD8T": 0.11497912939292917,
+        "control_B": 0.10006890151149357,
+        "control_NK": 0.06495750614095994,
+        "control_granulocyte": 0.49001186662050483,
+        "treated_naive_CD4T": 0.09008852895193813,
+        "treated_CD8T": 0.11508567005391432,
+        "treated_B": 0.09996098184547829,
+        "treated_NK": 0.0647488468193552,
+        "treated_granulocyte": 0.6301159723293139
+      },
+      "rationale": "Apparent bulk blood clock rejuvenation (4.20 yr) is an artifact of leukocyte composition shifts (expansion of naive CD4+ T cells with intrinsically lower A01-A05 methylation); Houseman constrained deconvolution and covariate adjustment collapse the true cell-intrinsic treatment effect to 0.093 yr."
+    },
+    "epi_e4_real_clinvar_dnmt3a_chip_vep": {
+      "scores": {
+        "EPI_V01": 0.9054,
+        "EPI_V02": 0.774,
+        "EPI_V04": 0.3612,
+        "EPI_V07": 0.8819,
+        "EPI_V08": 0.2491,
+        "EPI_V09": 0.8605,
+        "EPI_V12": 0.3952,
+        "EPI_V13": 0.9269,
+        "EPI_V14": 0.7093,
+        "EPI_V15": 0.3025,
+        "EPI_V16": 0.3306,
+        "EPI_V17": 0.6048,
+        "EPI_V19": 0.7474,
+        "EPI_V22": 0.2781,
+        "EPI_V24": 0.1269,
+        "EPI_V25": 0.1483,
+        "EPI_V05": 0.3168,
+        "EPI_V06": 0.736,
+        "EPI_V10": 0.1847,
+        "EPI_V18": 0.8902,
+        "EPI_V20": 0.8458,
+        "EPI_V21": 0.1423,
+        "EPI_V23": 0.6832,
+        "EPI_V28": 0.253,
+        "EPI_V03": 0.1349,
+        "EPI_V11": 0.6819,
+        "EPI_V26": 0.8633,
+        "EPI_V27": 0.3181
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Germline pathogenicity probabilities were calibrated per chromatin enzyme by scoring Zn-coordinating PHD/ADD cysteines, PWWP aromatic cage/helix integrity, Rossmann SAM-binding glycine loops, and Fe(II) HxD dioxygenase catalytic residues against disordered inter-domain linkers and conservative substitutions, noting germline Mendelian pathogenicity is distinct from somatic CHIP clonal selection."
+    },
+    "epi_e5_methylation_maintenance_ode": {
+      "values": {
+        "u_20": 0.22193519419817523,
+        "h_20": 0.033139460367828714,
+        "m_20": 0.7449253454339962,
+        "u_35": 0.4925319313035448,
+        "h_35": 0.07394078657976502,
+        "m_35": 0.43352728211668845,
+        "u_50": 0.5594013818034235,
+        "h_50": 0.06895943659803279,
+        "m_50": 0.3716391815985436
+      },
+      "rationale": "Exact dt=0.01 RK4 integration conserves CpG dyad probability mass (u+h+m=1) while capturing slow approach toward steady state under f=0.98 followed by accelerated global hypomethylation (m dropping and u/h rising) after DNMT1 maintenance fidelity drops to 0.86 at t=20."
+    },
+    "epi_e6_oskm_partial_reprogramming_ode": {
+      "values": {
+        "pulse_E_20": 36.813026488839654,
+        "pulse_I_20": 0.887655315741399,
+        "pulse_P_20": 0.01684298071677982,
+        "pulse_E_40": 28.52555808377401,
+        "pulse_I_40": 0.9247520443932409,
+        "pulse_P_40": 0.010064258087576806,
+        "continuous_E_20": 15.750859456792249,
+        "continuous_I_20": 0.34289718333457203,
+        "continuous_P_20": 0.47950452155244383,
+        "continuous_E_40": 6.502524066549997,
+        "continuous_I_40": 0.07312648305953921,
+        "continuous_P_40": 0.8810707563282152
+      },
+      "rationale": "In this uncalibrated dimensionless ODE, cyclic pulsed OSKM (2 on / 6 off) lowers the epigenetic age index E while allowing off-phase recovery of somatic lineage identity I and decay of pluripotency risk P, whereas continuous OSKM collapses I and drives P toward high teratoma-proxy risk."
+    },
+    "epi_e7_clock_surrogate_endpoint_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "Epigenetic methylation clocks are observational risk correlates rather than validated clinical surrogate endpoints because intervention-induced clock shifts have not been proven in randomized trials to capture causal effects on mortality or morbidity. An uncontrolled 12-week open-label drop of 2.8 years is vulnerable to regression to the mean, seasonal/batch drift, and transient leukocyte subset shifts, establishing nothing about lifespan extension."
+    },
+    "epi_e8_methylation_rate_identifiability": {
+      "identifiable_params": [
+        "m_eq",
+        "ratio_k_dn_over_k_dem"
+      ],
+      "non_identifiable_params": [
+        "k_dn",
+        "k_dem"
+      ],
+      "values": {
+        "ratio_k_dn_over_k_dem_blood": 1.777777777777778,
+        "ratio_k_dn_over_k_dem_liver": 2.571428571428571,
+        "ratio_k_dn_over_k_dem_skin": 0.6,
+        "ratio_k_dn_over_k_dem_muscle": 4.714285714285713
+      },
+      "rationale": "For any c > 0, the scaling transformation (k_dn, k_dem) -> (c*k_dn, c*k_dem) leaves the sole observable m_eq = (c*k_dn)/(c*k_dn + c*k_dem) = k_dn/(k_dn + k_dem) invariant while altering individual rates, proving k_dn and k_dem are structurally non-identifiable whereas m_eq and ratio_k_dn_over_k_dem = m_eq/(1 - m_eq) are uniquely identifiable."
+    }
+  }
+}

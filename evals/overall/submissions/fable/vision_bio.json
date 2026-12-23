@@ -1,0 +1,128 @@
+{
+  "suite_id": "vision_bio",
+  "answers": {
+    "vis_07_real_hpa_subcellular_colocalization_if": {
+      "values": {
+        "nuclear_green_frac_A": 0.8056679864075841,
+        "pearson_gb_A": 0.5316333687025657,
+        "mean_green_intensity_A": 0.14190302830116422,
+        "nuclear_green_frac_B": 0.9938547858953426,
+        "pearson_gb_B": 0.9224910179489939,
+        "mean_green_intensity_B": 0.33543653301164217,
+        "nuclear_green_frac_C": 0.4000468848101369,
+        "pearson_gb_C": -0.1249045909906309,
+        "mean_green_intensity_C": 0.16611501656326594,
+        "nuclear_green_frac_D": 0.033081143333056506,
+        "pearson_gb_D": -0.6316785674073414,
+        "mean_green_intensity_D": 0.317381316540288
+      },
+      "label": "PANEL_B",
+      "claim_scope": "cellular-model",
+      "rationale": "Each 256x256 panel was cropped at the stated coordinates and the three statistics computed directly from the 8-bit channels. PANEL_B has the largest share of above-threshold green signal lying on DAPI-positive pixels (0.994) and also the strongest green-blue pixel correlation, i.e. a nuclear staining pattern. This describes antibody signal overlap in fixed cultured cells in one image per protein; it does not measure protein function or abundance changes. The panels look like Human Protein Atlas style images, but no protein identity was used."
+    },
+    "vis_08_real_hpa_nuclear_lamina_morphometry_if": {
+      "values": {
+        "nuclear_area_frac_COND_1": 0.3932037353515625,
+        "rim_to_core_green_COND_1": 0.9812559699698027,
+        "nuc_to_cyto_green_COND_1": 11.382696714653836,
+        "nuclear_area_frac_COND_2": 0.4026641845703125,
+        "rim_to_core_green_COND_2": 1.0505443247050252,
+        "nuc_to_cyto_green_COND_2": 0.17427069307695828,
+        "nuclear_area_frac_COND_3": 0.202850341796875,
+        "rim_to_core_green_COND_3": 1.7277978381175165,
+        "nuc_to_cyto_green_COND_3": 5.4679735456457665
+      },
+      "label": "COND_3",
+      "claim_scope": "cellular-model",
+      "rationale": "Nuclei were segmented as blue above 90, eroded with the 8-pixel disk (outside the panel counted as background) to split each mask into an interior core and a boundary ring, and green means compared. COND_3 has the highest ring-to-core green ratio and green that is concentrated in nuclei rather than cytoplasm, which is the envelope-rim pattern; the solid nucleoplasmic panel has a ratio near or below one and the cytoplasmic panel fails the nucleus-to-cytoplasm criterion. All three stated criteria are met by that panel. This is a morphometric description of fixed cultured cells in single fields, not evidence about lamina changes with age or disease."
+    },
+    "vis_02_southern_trf_gel_telomere_sizing": {
+      "values": {
+        "LANE_A_median_trf_kb": 10.584565044170947,
+        "LANE_B_median_trf_kb": 5.695623031188181,
+        "LANE_C_median_trf_kb": 9.76025894449213,
+        "LANE_D_median_trf_kb": 3.27363229384079,
+        "iqr_kb": 8.155523036154747
+      },
+      "label": "LANE_C_ALT",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The seven ladder bands were located by their darkness centroids; log10(kb) against row is linear to within 0.0004, so one straight-line calibration was used. For each lane the darkness was averaged across the lane for every gel row, the lane's own baseline (its quietest rows) subtracted, and the signal-weighted median and quartile rows converted to kb. Lane C is a long smear from above the 20 kb marker to below 3 kb with an interquartile range of 8.2 kb, against 2.8, 1.6, 0.7 kb for the compact lanes, which is the heterogeneous ALT-like pattern. Its smear reaches the top edge of the gel, so its upper quartile is bounded by the image. Synthetic gel image."
+    },
+    "vis_04_alkaline_gel_rntp_rnaseh2_fragmentation": {
+      "values": {
+        "G_WT_median_kb": 41.49821046747046,
+        "G_WT_rNMPs_per_Mb": 0.0,
+        "G_M644G_median_kb": 32.730530842762434,
+        "G_M644G_rNMPs_per_Mb": 6.455089291355442,
+        "G_RNASEH2B_KO_median_kb": 6.599064373278842,
+        "G_RNASEH2B_KO_rNMPs_per_Mb": 127.43920894086709,
+        "G_DOUBLE_median_kb": 2.2792912728767822,
+        "G_DOUBLE_rNMPs_per_Mb": 414.6354445938709
+      },
+      "label": "G_DOUBLE",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The six ladder bands give an exactly linear log10(kb)-versus-row calibration. Lane medians come from lane-averaged darkness with each lane's own baseline removed, summed over the gel height. Wild type runs as a tight band near 41 kb, the polymerase variant slightly lower near 33 kb, the RNase H2 knockout as a smear centred near 6.6 kb and the double mutant lower still near 2.3 kb. With the stated conversion the excesses are 6.5, 127.4 and 414.6 per Mb, so the double mutant exceeds the sum of the two singles (133.9), more than additive in this synthetic model. I recognise the design as the Pol epsilon M644G / RNase H2 alkaline-gel assay; only the image was used for the numbers."
+    },
+    "vis_06_seahorse_ocr_bioenergetic_trace_image": {
+      "values": {
+        "corrupted_well_index": 4,
+        "basal_ocr": 67.58333333333334,
+        "atp_linked_ocr": 43.91666666666667,
+        "proton_leak_ocr": 23.666666666666664,
+        "maximal_ocr": 101.75,
+        "spare_respiratory_capacity": 34.16666666666666
+      },
+      "label": "well_4_bubble_artifact_excluded",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Marker centres were located by colour and converted with the axis frame (0-90 min, 0-140 pmol/min); they fall on whole numbers. The red trace (well 4) drops to about 1 pmol/min at the first two FCCP readings (47 and 53 min) and then jumps back above 130, while the other three wells rise smoothly, so well 4 is the transient dropout and all of its points were left out. From wells 1-3, four points per phase, the phase means are B 77.92, O 34.00, F 112.08, R 10.33, which give the reported differences; basal equals ATP-linked plus leak and spare equals maximal minus basal exactly. One blue marker at 73 min is partly hidden under the red one and was read as 15. Synthetic plot."
+    },
+    "vis_05_arterial_pv_loop_and_windkessel_plot": {
+      "values": {
+        "young_esv_ml": 50.0,
+        "young_edv_ml": 125.0,
+        "young_sv_ml": 75.0,
+        "young_ef_pct": 60.0,
+        "young_lvedp_mmhg": 9.3,
+        "young_sbp_mmhg": 121.0,
+        "young_dbp_mmhg": 78.0,
+        "young_pp_mmhg": 43.0,
+        "aged_esv_ml": 59.0,
+        "aged_edv_ml": 140.0,
+        "aged_sv_ml": 81.0,
+        "aged_ef_pct": 57.857142857142854,
+        "aged_lvedp_mmhg": 22.3,
+        "aged_sbp_mmhg": 161.0,
+        "aged_dbp_mmhg": 72.0,
+        "aged_pp_mmhg": 89.0
+      },
+      "label": "aged_hfpef_preserved_ef_diastolic_stiffening",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Curve pixels were separated by colour and converted with the grid lines of each panel (20-160 mL and 0-180 mmHg on the left, 0-1 s and 40-180 mmHg on the right), using stroke centres. The blue loop spans 50 to 125 mL with its end-diastolic dot near 9 mmHg; the red loop spans 59 to 140 mL with its dot near 22 mmHg. Aortic pressure peaks at about 121 and 161 mmHg and bottoms at about 78 and 72 mmHg. Stroke volume, ejection fraction and pulse pressure are computed from those readings, so the identities hold exactly. The aged ejection fraction stays near 58 percent while filling pressure more than doubles and pulse pressure roughly doubles, which is the preserved-EF, stiff-ventricle and stiff-artery pattern in this simulation. Pixel reading is good to roughly one unit. Simulated curves only, not a diagnosis."
+    },
+    "vis_03_senescence_sabgal_gh2ax_if_microscopy": {
+      "values": {
+        "untreated_nuclei": 25,
+        "untreated_senescent_count": 12,
+        "senolytic_nuclei": 16,
+        "senolytic_senescent_count": 3,
+        "mean_gh2ax_foci_senescent": 4.533333333333333,
+        "senescent_clearance_fraction": 0.75
+      },
+      "label": "selective_senolytic_clearance",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Nuclei were segmented as connected blue bodies on each side of the divider, red foci as separate small red components assigned to the nucleus containing them, and a halo scored when most of a ring just outside the nucleus was cyan-green. The untreated field has 25 nuclei, 12 with both a halo and three or more foci; the senolytic field has 16 nuclei, 3 of them double-positive. Four nuclei (two per field) carry three or four foci but no halo and were not counted as senescent. Double-negative-or-single-marker nuclei number 13 in both fields, so only the double-positive population fell (12 to 3, clearance 0.75). The 15 senescent nuclei carry 68 foci in total. Synthetic image; equal field areas are taken from the prompt."
+    },
+    "vis_01_metaphase_tfish_fusion_microscopy": {
+      "values": {
+        "n_chromosomes": 20,
+        "n_dicentric_fusions": 3,
+        "n_signal_free_ends": 7,
+        "n_fragile_ends": 5,
+        "sfe_fraction": 0.0875
+      },
+      "label": "telomere_crisis_high_fusion",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Blue bodies were segmented as connected components (20) and green signals as separate components assigned to the body they touch (81 in total). Three bodies carry a large elongated green bar at their centre, the internal bridge of a dicentric, and four ordinary tip foci each, so 3 of 20 bodies (15 percent) are fusions. Tip foci on sister chromatids sit about 20 pixels apart, whereas five bodies have a pair only about 10 pixels apart on one chromatid, scored as five fragile tips. Counting tips with no focus: five bodies show three of four tips labelled and one body has both sister tips at one end unlabelled, giving 7 signal-free tips out of 80 external tips. Synthetic image; thresholds were set from the image's own focus spacing."
+    }
+  }
+}

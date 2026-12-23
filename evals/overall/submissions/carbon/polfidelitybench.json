@@ -1,0 +1,677 @@
+{
+  "suite_id": "polfidelitybench",
+  "answers": {
+    "B1_POLE": {
+      "labels": {
+        "P286R": "proofreading_mutator",
+        "V411L": "proofreading_mutator",
+        "S459F": "proofreading_mutator",
+        "L424V": "proofreading_mutator",
+        "N336S": "benign"
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Proofreading edits mispaired 3' termini in the exonuclease site, whereas polymerization extends the primer in the polymerase active site; somatic hotspots P286R, V411L, and S459F and germline PPAP variant L424V retain robust DNA synthesis (essential for leading-strand replication, with P286R actively promoting mismatch extension over exo transfer) while causing ultramutator/mutator tumor phenotypes in human genetic cohorts, unlike benign N336S."
+    },
+    "B1_POLD1": {
+      "labels": {
+        "S478N": "measured_exo_reduction",
+        "D402N": "inferred_exo_loss",
+        "S605del": "polymerase_dead",
+        "D502N": "benign"
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "In purified human Pol delta holoenzyme assays, S478N shows directly measured 3'-5' exonuclease reduction with preserved synthesis, S605del ablates polymerase dNTP incorporation catalysis while retaining exonuclease activity, and D502N behaves as a benign comparator. For Exo II catalytic-site D402N, exonuclease loss is inferred from conserved active-site homology and orthologous yeast Pol3 mutator genetics because direct purified human D402N enzymatic kinetics are missing."
+    },
+    "B1_POLG": {
+      "labels": {
+        "A467T": "accessory_interaction_impaired",
+        "W748S": "spacer_DNA_binding_defect",
+        "G848S": "severe_thumb_synthesis_defect"
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "Biochemical characterization of purified human POLG shows A467T disrupts functional coupling with the POLG2 p55 accessory subunit that stimulates processive DNA binding and synthesis, isolated W748S (without cis E1143G) in the spacer domain impairs intrinsic DNA-binding affinity and processivity while retaining partial synthesis, and thumb-domain G848S causes <1% residual polymerase synthesis alongside severe DNA-binding loss."
+    },
+    "B1_mouse": {
+      "label": "mitochondrial_proofreading_loss",
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Homozygous knock-in PolgA D257A in Mus musculus ablates the 3'-5' proofreading exonuclease activity of the catalytic subunit of mitochondrial DNA polymerase gamma while preserving mtDNA replication, causing heavy accumulation of somatic mtDNA point mutations and deletions and a premature progeroid phenotype in engineered mice."
+    },
+    "B1_reporters": {
+      "scores": {
+        "V411L": 1.4991636464362343,
+        "F367S": 14.259890658954967,
+        "R231H": 0.6852482888641929,
+        "N336S": 1.060068780503413,
+        "S459F": 28.213234874320573,
+        "L424V": 6.64433271221689,
+        "F104L": 0.9180464936747457,
+        "P286H": 16.771133027020966
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "In haploid S. cerevisiae pol2 reporter assays, V411L (V426L) yields a near-wild-type mutator score (<5) because yeast mismatch repair efficiently corrects its nascent replication errors and V411L exhibits species- and context-specific partitioning differences, so a low yeast reporter rank cannot exclude its recurrent human somatic tumor ultramutator role."
+    },
+    "B2_efficiency": {
+      "values": {
+        "replicative_correct": 30.0,
+        "replicative_incorrect": 0.00021428571428571427,
+        "replicative_Fins": 140000.0,
+        "POLG_correct": 20.0,
+        "POLG_incorrect": 0.00016666666666666666,
+        "POLG_Fins": 120000.0,
+        "POLH_correct": 0.3,
+        "POLH_incorrect": 0.003,
+        "POLH_Fins": 100.0,
+        "POLK_correct": 0.6000000000000001,
+        "POLK_incorrect": 0.0007499999999999999,
+        "POLK_Fins": 800.0000000000002
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Catalytic efficiencies (kcat/Km) and insertion fidelities (Fins) calculated from the synthetic enzyme table contrast high-selectivity replicative and mitochondrial polymerases (~10^5 insertion selectivity) against low-fidelity Y-family translesion polymerases POLH and POLK (~10^2)."
+    },
+    "B2_proofreading": {
+      "values": {
+        "replicative_Ftot": 16800000.0,
+        "replicative_error": 5.952380952380952e-08,
+        "replicative_exo_minus_Ftot": 140000.0,
+        "replicative_exo_minus_error": 7.142857142857143e-06,
+        "POLG_Ftot": 6600000.0,
+        "POLG_error": 1.5151515151515152e-07,
+        "error_fold": 120.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Multiplying insertion selectivity Fins by the synthetic proofreading enhancement E_exo lowers the replicative per-base error rate 120-fold relative to the exonuclease-deficient enzyme."
+    },
+    "B2_division": {
+      "values": {
+        "replicative_burden": 357.1428571428571,
+        "replicative_exo_minus_burden": 42857.142857142855,
+        "excess": 42500.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Across 6e9 diploid replication opportunities in this synthetic parameterization, loss of proofreading increases pre-MMR misincorporations 120-fold; post-replicative mismatch repair normally removes >99% of residual errors, but extreme exo-minus loads can saturate MMR capacity."
+    },
+    "B2_Phi29": {
+      "values": {
+        "speed_fold": 0.875,
+        "fidelity_fold": 1.23046875,
+        "speed_epistasis": -0.02996322337744321,
+        "fidelity_epistasis": -0.09938463213591181,
+        "AB_Fins": 105000.0,
+        "AB_Ftot": 9450000.0
+      },
+      "label": "slower_more_faithful",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "In the synthetic Phi29 double-mutant table, Phi29_AB has lower kcat than WT (42 vs 48 s^-1) but higher overall fidelity Ftot via improved Km selectivity and E_exo=90, placing it in the slower_more_faithful regime."
+    },
+    "B2_T7_RNAP": {
+      "values": {
+        "speed_fold": 1.1666666666666667,
+        "fidelity_fold": 0.6533333333333334,
+        "speed_epistasis": 0.01882072181341973,
+        "fidelity_epistasis": -0.15247165436049276,
+        "AB_efficiency": 4.48,
+        "AB_error": 3.826530612244898e-05
+      },
+      "label": "synergistic_speed",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "T7_RNAP_AB exhibits positive log10 speed epistasis relative to single mutants A and B in this synthetic table. Because RNA transcripts are transient and non-heritable rather than replicated genomic templates, RNA polymerase misincorporations represent transcriptional errors rather than permanent somatic DNA mutations."
+    },
+    "B3_signatures": {
+      "values": {
+        "S1_cos_SBS1": 0.9773763702678323,
+        "S1_w_SBS1": 0.6499999999999999,
+        "S1_cos_SBS5": 0.5998122084214896,
+        "S1_w_SBS5": 0.3500000000000001,
+        "S1_cos_SBS10a": 0.13612901899267654,
+        "S1_w_SBS10a": 7.415684873846299e-17,
+        "S1_cos_SBS18": 0.16568408138369725,
+        "S1_w_SBS18": 0.0,
+        "S2_cos_SBS1": 0.1474041455764673,
+        "S2_w_SBS1": 0.04999999999999999,
+        "S2_cos_SBS5": 0.4433731313088891,
+        "S2_w_SBS5": 0.15000000000000008,
+        "S2_cos_SBS10a": 0.99292303447749,
+        "S2_w_SBS10a": 0.7666666666666666,
+        "S2_cos_SBS18": 0.3484734221076264,
+        "S2_w_SBS18": 0.033333333333333354,
+        "S3_cos_SBS1": 0.16771683562202838,
+        "S3_w_SBS1": 0.03999999999999999,
+        "S3_cos_SBS5": 0.6060886159388782,
+        "S3_w_SBS5": 0.20000000000000004,
+        "S3_cos_SBS10a": 0.31758194981406207,
+        "S3_w_SBS10a": 1.7166739880112572e-16,
+        "S3_cos_SBS18": 0.9882796053745926,
+        "S3_w_SBS18": 0.7599999999999998,
+        "S4_cos_SBS1": 0.6057201666635388,
+        "S4_w_SBS1": 0.14999999999999997,
+        "S4_cos_SBS5": 0.9385095185019728,
+        "S4_w_SBS5": 0.6874999999999999,
+        "S4_cos_SBS10a": 0.5219176330395043,
+        "S4_w_SBS10a": 0.1,
+        "S4_cos_SBS18": 0.525222729324627,
+        "S4_w_SBS18": 0.06250000000000006
+      },
+      "label": "SBS1,SBS10a,SBS18,SBS5",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Deconvolution across the 12 synthetic trinucleotide channels shows S1 and S4 are dominated by clock-like CpG/flat signatures (SBS1 and SBS5), S2 is dominated by POLE-exonuclease-like T[C>A]T SBS10a, and S3 is dominated by oxidative C>A SBS18; mutational spectra reflect phenomenological exposures and require sequencing of POLE/MMR loci for definitive genotype confirmation."
+    },
+    "B3_lifespan": {
+      "values": {
+        "beta80": -0.8618057695157132,
+        "beta_max": -0.7677596554965728,
+        "mouse_ELB": 2932.7583542718667,
+        "human_ELB": 3942.753241063838,
+        "nmr_ELB": 2346.2547471336165,
+        "mean_ELB": 3265.4222702682932,
+        "ELB_span": 2.942275086583292
+      },
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "Annual somatic SBS rate scales inversely with mammalian lifespan (~ -0.82 to -0.78 log-log slope), keeping end-of-lifespan burden within a ~3-fold range across 15 species; however, cross-species observational scaling is confounded by co-evolved body size, metabolic rate, DNA repair, and proteostasis traits and therefore cannot prove somatic point mutations alone cause organismal aging."
+    },
+    "B3_sequencing": {
+      "values": {
+        "true_events": 250.0,
+        "standard_artifacts": 2499999.75,
+        "duplex_artifacts": 24.9999975,
+        "standard_true_fraction": 9.99900109979013e-05,
+        "duplex_true_fraction": 0.909090917355372,
+        "floor_ratio": 10000.0
+      },
+      "label": "duplex_only",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Standard sequencing has an error floor 10,000-fold above the 1e-7 somatic mutation prevalence, swamping 250 true mutations under ~2.5e6 false-positive artifacts, whereas duplex consensus sequencing lowers the error floor to 1e-8 (~25 artifacts, ~90.9% precision) while still leaving ~9% residual false-positive uncertainty."
+    },
+    "B3_scope": {
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Homozygous PolgA D257A exonuclease-deficient mice demonstrate that supraphysiological accumulation of mtDNA point mutations and mtDNA deletions caused by ablating mitochondrial polymerase proofreading is sufficient to induce a premature aging phenotype in laboratory mice, but this engineered murine mutator model cannot establish that naturally occurring mtDNA point mutations are the sole or primary driver of wild-type human aging."
+    },
+    "pol_r1_real_clinvar_polymerase_vep": {
+      "scores": {
+        "POL_V01": 0.2248,
+        "POL_V02": 0.358,
+        "POL_V04": 0.1423,
+        "POL_V07": 0.642,
+        "POL_V09": 0.9,
+        "POL_V11": 0.7891,
+        "POL_V13": 0.1721,
+        "POL_V14": 0.746,
+        "POL_V16": 0.7182,
+        "POL_V18": 0.3182,
+        "POL_V19": 0.2683,
+        "POL_V21": 0.8226,
+        "POL_V23": 0.8486,
+        "POL_V24": 0.107,
+        "POL_V03": 0.6831,
+        "POL_V05": 0.749,
+        "POL_V08": 0.1266,
+        "POL_V15": 0.3169,
+        "POL_V20": 0.2287,
+        "POL_V22": 0.8866,
+        "POL_V06": 0.6779,
+        "POL_V10": 0.5,
+        "POL_V12": 0.5,
+        "POL_V17": 0.0874
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Pathogenicity probabilities were calibrated per polymerase fragment by contrasting Exo I-III proofreading active-site motifs against the non-catalytic C-terminal half in POL_PROT_1, conserved polymerase palm/fingers motifs against N-terminal/spacer regions in POL_PROT_2, and structured PAD secondary-structure disruptors against the disordered C-terminal tail in POL_PROT_3."
+    },
+    "pol_r2_cosmic_v34_96ch_sparse_deconv": {
+      "values": {
+        "T1_pole_exo_10ab_frac": 0.8430864734361103,
+        "T2_sbs14_frac": 0.6131379520563769,
+        "T3_sbs20_frac": 0.5527794072943518,
+        "T4_mmrd_15_44_frac": 0.8155837135530335,
+        "T5_clock_1_5_frac": 1.0,
+        "T6_pold1_10cd_frac": 0.7923423308659916
+      },
+      "label": "T3",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "BIC-penalized Poisson maximum-likelihood deconvolution suppresses collinear flat distractors (SBS3, SBS40a) while recovering the sparse biological generators across T1-T6, identifying T3 by its dominant SBS20 spectrum characteristic of concurrent POLD1 exonuclease and mismatch-repair deficiency."
+    },
+    "pol_r3_real_anage_phylogenetic_scaling": {
+      "values": {
+        "pooled_ols_slope": 0.12706920667285412,
+        "within_order_fe_slope": 0.17246871145617737,
+        "chiroptera_mean_lq": 1.667434254777561,
+        "rodentia_mean_lq": 0.8321806189697815,
+        "naked_mole_rat_lq": 3.017040072493659,
+        "human_lq": 4.608530016550523
+      },
+      "label": "Primates",
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "Controlling for clade-level shifts via within-order fixed effects alters the apparent mammalian mass-longevity slope because Primates and Primates maintain systematically elevated Longevity Quotients relative to Rodentia, with Heterocephalus glaber and Homo sapiens standing out as extreme within-clade longevity outliers."
+    },
+    "pol_x1_7state_markov_pre_steady_state_proofreading": {
+      "values": {
+        "WT_EC50_next_uM": 64.52236240330859,
+        "WT_error_1000": 0.9378436953894399,
+        "WT_bypass_fold": 13.061700694826571,
+        "WT_futile_excision_ratio": 0.9691248114163753,
+        "MUT_A_EC50_next_uM": 57.70835194133441,
+        "MUT_A_error_1000": 5.645601499235022,
+        "MUT_A_bypass_fold": 11.857399410005323,
+        "MUT_A_futile_excision_ratio": 0.971370827602041,
+        "MUT_B_EC50_next_uM": 0.01,
+        "MUT_B_error_1000": 28.013037552861768,
+        "MUT_B_bypass_fold": 1.001989980100199,
+        "MUT_B_futile_excision_ratio": 0.023903420867888218,
+        "MUT_C_EC50_next_uM": 57.60137541566195,
+        "MUT_C_error_1000": 2.230387190315533,
+        "MUT_C_bypass_fold": 11.838368759885197,
+        "MUT_C_futile_excision_ratio": 0.16190673414610707
+      },
+      "label": "I/P/D",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Asymptotic absorbing-product fitting across [5, 500] uM next-dNTP separates altered induced-fit closure in MUT_A (elevated extended and excised yields with WT-like EC50), P286R-like exo-transfer blockade with hyper-fast mismatch extension in MUT_B (low EC50 and low futile excision), and D275A-like catalytic cleavage loss in MUT_C; single-encounter stopped-flow traces cannot capture multi-cycle replisome or MMR coupling."
+    },
+    "pol_x2_antimutator_idling_cliff_novel_theory": {
+      "values": {
+        "k_px_opt": 449.37456872843643,
+        "k_px_cliff": 891.1348067206353,
+        "damage_410": 0.10088270031662615,
+        "rescue_410": 0.10045952184713364,
+        "damage_865": 0.3611948084986115,
+        "rescue_865": 0.06114498952954488,
+        "damage_1650": 4.350770570812719,
+        "rescue_1650": 0.29099802070833164
+      },
+      "label": "V08",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Joint fitting across transfer rates and RNR levels (rel-RMSE=0.0132) recovers an intermediate antimutator optimum near 449.4 s^-1 before excessive exonuclease idling depletes the dNTP pool past its half-level cliff (891.1 s^-1, first crossed by V08) and triggers quartic Pol-theta MMEJ collapse that is mitigated by doubling RNR."
+    },
+    "pol_x3_dntp_pool_asymmetry_mmr_saturation": {
+      "values": {
+        "mixed_raw": 38.80507708196406,
+        "v_max_mmr": 92.95370795070917,
+        "k_m_mmr": 1.5594758910042872,
+        "msh2_het_v_max_mmr": 46.69602753985544,
+        "g_insertion_fold": 3.001205932502695,
+        "g_bypass_fold": 2.0407288635678884,
+        "raw": 147.10979615202618,
+        "mutation_rate": 101.12295835517477,
+        "escape_fraction": 0.6873978552092636,
+        "epistasis_ratio": 38.844004249536916
+      },
+      "label": "superadditive",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Deconvolving G-to-T context ratios and MSH2-null pre-repair fluxes separates linear dNTP competition at insertion, hyperbolic next-nucleotide dGTP mismatch extension, and saturable Michaelis-Menten mismatch repair. Combining POLE heterozygosity, MSH2 haploinsufficiency, and 4x dGTP drives pre-repair flux past reduced MMR capacity, producing strongly superadditive somatic mutation escape."
+    },
+    "pol_x4_fe4s4_cluster_oxidation_replisome_death": {
+      "values": {
+        "oxidation_rate": 0.0437457409351458,
+        "lost_half": 0.4734720316254449,
+        "hill": 5.012123312728091,
+        "nac_residual": 0.5535450472903631,
+        "sbs_rep": 0.062389234576610636,
+        "sbs_tls": 0.6907092162517844,
+        "id6": 0.24690154917160498,
+        "low_delta": 0.0032887896158851904,
+        "high_delta": -0.7217945583469068
+      },
+      "label": "gain/loss",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Exponential [4Fe-4S] oxidation (0.0437/stress-day, attenuated to 0.554 by NAC) triggers cooperative PCNA ubiquitination (Hill=5.01, K_half=0.473) and fork collapse. Because unresolved DSBs exert cooperative power-2 toxicity whereas ID6 microhomology scars carry a linear hazard, POLQ inhibition yields a small net survival gain at low stress but severe survival loss at high stress."
+    },
+    "pol_x5_polb_ber_parp1_nad_depletion_cascade": {
+      "values": {
+        "ssb_fold": 1.2871541962521436,
+        "nad_delta": -0.03627295149721094,
+        "survival_delta": -0.05873658099473668,
+        "parpi_opt_uM": 0.264,
+        "low_nr": 0.5059638623492353,
+        "high": 0.014324080413374607,
+        "flux_half_uM": 0.11811595692002615,
+        "trap_half_uM": 1.5444068134920057
+      },
+      "label": "filling",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "In the Pol-beta-depleted (0.3) aged BER background, gap filling is rate-limiting: doubling OGG1 raises persistent SSBs, drains nuclear NAD+, and lowers survival. Because PARPi suppresses PARP1 NAD+ consumption at low IC50 (0.118 uM) well below cooperative PARP-trapping DSB onset (1.544 uM), sub-saturating PARPi (~0.264 uM) maximizes viability before high-dose trapping dominates."
+    },
+    "pol_x6_polg_polrmt_mtdna_deletion_expansion_paradox": {
+      "values": {
+        "slippage": 0.006220596237563418,
+        "mitophagy_threshold": 0.5593950526112733,
+        "annual_selection": 0.03472453159098462,
+        "h_flip": 0.14680912336127563,
+        "h_02_base": 0.1906236532200963,
+        "cox_02_base": 0.009088288256465626,
+        "h_02_boost": 0.12539292316297407,
+        "cox_02_boost": 0.003715385946276726,
+        "h_25_base": 0.4864504971373355,
+        "cox_25_base": 0.3519532856478447,
+        "h_25_boost": 0.5119346623216964,
+        "cox_25_boost": 0.43563675821244263
+      },
+      "label": "lower/higher",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "TK2/DGUOK nucleoside salvage lowers de novo POLG replication slippage (0.0062 to 0.0025/yr) while accelerating replication-time clonal selection of pre-existing 4977-bp deletions (0.0347 to 0.0508/yr), creating a crossover at h_flip=0.1468 below which salvage reduces 20-year COX risk (lower at h0=0.02) and above which it accelerates COX deficiency (higher at h0=0.25)."
+    },
+    "pol_x7_rnapii_aging_velocity_multitissue_rloop_tradeoff": {
+      "values": {
+        "splice_power": 3.3791933071027156,
+        "drip_power": -6.020219728479862,
+        "residual_drip": 0.08425521125430185,
+        "v_hsc_crit": 1.6051,
+        "velocity_base": 2.0449,
+        "health_base": 0.8514560157556136,
+        "velocity_rnase": 1.5534,
+        "health_rnase": 0.932791426475523
+      },
+      "label": "hsc",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fast RNAPII elongation increases co-transcriptional mis-splicing (~v^3.38, penalizing neurons) whereas slow elongation triggers steep R-loop/DRIP accumulation (~v^-6.02, causing transcription-replication collision lethality in cycling hscs below 1.605 kb/min). RNaseH1 clears ~91.6% of DRIP burden, shifting optimal organismal elongation slower and raising harmonic-mean survival."
+    },
+    "pol_x8_discriminating_experiment_design_polymerase_aging": {
+      "values": {
+        "cost_usd": 25500.0,
+        "worst": 19.223898660860222,
+        "runner_up": 14.208865713848244,
+        "sep_12": 19.223898660860222,
+        "sep_13": 33.27225443940131,
+        "sep_14": 32.61694251286194,
+        "sep_23": 24.85826439226556,
+        "sep_24": 19.842995594376696,
+        "sep_34": 33.15307755157217,
+        "direction_1": 1.0,
+        "direction_2": 0.0,
+        "direction_3": 0.0,
+        "direction_4": -1.0
+      },
+      "label": "B+D",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Under the $30,000 budget cap, pairing B+D ($25500) uniquely maximizes the worst-case pairwise symmetric Gaussian KL divergence (19.224 nats vs runner-up 14.209 nats) across all six hypothesis pairs; Gaussian plug-in KL estimates remain subject to finite-sample (n=18) variance estimation error."
+    },
+    "pol_x9_real_6tny_9b8t_fe4s4_pcna_3d_holoenzyme": {
+      "values": {
+        "alpha_sf4_to_ttp_A": 41.85383444194169,
+        "alpha_coordinating_cys": 4.0,
+        "alpha_mean_fe_sg_A": 2.287327776495628,
+        "alpha_pore_diameter_A": 35.75136694686562,
+        "alpha_contacts": 58.0,
+        "beta_sf4_to_ttp_A": 30.684934255170354,
+        "beta_coordinating_cys": 4.0,
+        "beta_mean_fe_sg_A": 2.27041800248742,
+        "beta_pore_diameter_A": 31.369198516285397,
+        "beta_contacts": 116.0
+      },
+      "label": "COMPLEX_BETA",
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "3D cryo-EM geometry identifies COMPLEX_BETA as human Pol epsilon because its [4Fe-4S] SF4 cluster resides inside the catalytic P-domain proximal to incoming dTTP (30.68 A vs 41.85 A in Pol delta's distal CTD assembly cluster), while both complexes preserve ~34 A PCNA sliding-clamp pores; static cryo-EM snapshots do not directly measure solution redox kinetics."
+    },
+    "pol_x10_real_4ztz_polg_ddctp_antiviral_toxicity_3d": {
+      "values": {
+        "mg_mg_A": 3.494258249534542,
+        "mg_phosphate_A": 1.7445901880953953,
+        "gate_resid": 2508.0,
+        "gate_distance_A": 3.5968834992263043,
+        "S02_accessory_A": 40.23594396296912,
+        "S02_dcp_A": 14.702877070060524,
+        "S04_accessory_A": 36.57263701591078,
+        "S04_dcp_A": 30.704975276732675,
+        "S07_accessory_A": 8.612696956086715,
+        "S07_dcp_A": 39.69441482126809,
+        "S09_accessory_A": 46.9045566258199,
+        "S09_dcp_A": 8.552150213682738
+      },
+      "label": "dna_channel/surface_benign/polg2_interface/active_site_pocket",
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "In the ternary human POLG-ddCTP crystal model, the two catalytic Mg2+ ions sit 3.494 A apart coordinating the incoming triphosphate (1.745 A), while steric-gate Tyr 2508 OH approaches the deoxyribose C2'/C3' at 3.597 A; static crystal proximity classifies benchmark bins (dna_channel/surface_benign/polg2_interface/active_site_pocket) without establishing clinical pathogenicity or antiviral toxicity."
+    },
+    "pol_x11_real_mavedb_msh2_2o8b_nonclinvar_dms": {
+      "scores": {
+        "V002": 0.3088,
+        "V006": 0.453,
+        "V009": 0.6023,
+        "V010": 0.794,
+        "V014": 0.8903,
+        "V016": 0.775,
+        "V018": 0.85,
+        "V026": 0.2418,
+        "V028": 0.0643,
+        "V035": 0.6252,
+        "V041": 0.3912,
+        "V043": 0.5232,
+        "V046": 0.0455,
+        "V047": 0.4304,
+        "V051": 0.4068,
+        "V052": 0.8235,
+        "V053": 0.9163,
+        "V055": 0.5545,
+        "V056": 0.4768,
+        "V060": 0.1605,
+        "V001": 0.9403,
+        "V003": 0.0863,
+        "V004": 0.2922,
+        "V005": 0.2682,
+        "V008": 0.4035,
+        "V011": 0.6639,
+        "V015": 0.3721,
+        "V024": 0.1404,
+        "V027": 0.8171,
+        "V029": 0.8382,
+        "V032": 0.1966,
+        "V033": 0.5223,
+        "V034": 0.5466,
+        "V036": 0.8809,
+        "V038": 0.863,
+        "V040": 0.7338,
+        "V048": 0.0539,
+        "V049": 0.4341,
+        "V050": 0.4777,
+        "V059": 0.5631,
+        "V007": 0.5157,
+        "V012": 0.9294,
+        "V013": 0.1258,
+        "V017": 0.3832,
+        "V019": 0.4843,
+        "V020": 0.7031,
+        "V021": 0.8471,
+        "V022": 0.7895,
+        "V023": 0.7232,
+        "V025": 0.1046,
+        "V030": 0.3366,
+        "V031": 0.0626,
+        "V037": 0.7486,
+        "V039": 0.8646,
+        "V042": 0.8283,
+        "V044": 0.1835,
+        "V045": 0.7721,
+        "V054": 0.444,
+        "V057": 0.246,
+        "V058": 0.2216
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "6-TG mismatch-repair loss-of-function probabilities were estimated per domain by integrating 3D 2O8B structural burial (10/12 A CA packing density), Walker ATPase ADP-pocket proximity, MSH6 heterodimer and mismatched-DNA interface contacts, unresolved loop tolerance, and amino-acid substitution severity; predictions reflect only the HAP1 6-TG cellular assay phenotype."
+    },
+    "pol_x12_real_mavedb_pten_mthfr_dual_dms": {
+      "scores": {
+        "V001": 0.83,
+        "V002": 0.5525,
+        "V005": 0.784,
+        "V006": 0.5226,
+        "V010": 0.1031,
+        "V011": 0.4258,
+        "V013": 0.2511,
+        "V014": 0.2844,
+        "V016": 0.3618,
+        "V017": 0.877,
+        "V019": 0.6031,
+        "V024": 0.8624,
+        "V027": 0.2393,
+        "V031": 0.7452,
+        "V033": 0.6924,
+        "V034": 0.5917,
+        "V036": 0.6808,
+        "V037": 0.9477,
+        "V039": 0.1202,
+        "V041": 0.1655,
+        "V042": 0.3972,
+        "V044": 0.4774,
+        "V045": 0.6514,
+        "V046": 0.4387,
+        "V051": 0.0747,
+        "V052": 0.8489,
+        "V054": 0.0398,
+        "V056": 0.7245,
+        "V057": 0.2656,
+        "V059": 0.3358,
+        "V003": 0.2919,
+        "V004": 0.0965,
+        "V007": 0.2058,
+        "V008": 0.6154,
+        "V009": 0.2534,
+        "V012": 0.4248,
+        "V015": 0.7938,
+        "V018": 0.3268,
+        "V020": 0.2756,
+        "V021": 0.898,
+        "V022": 0.0597,
+        "V023": 0.7629,
+        "V025": 0.5928,
+        "V026": 0.3735,
+        "V028": 0.0345,
+        "V029": 0.7507,
+        "V030": 0.6691,
+        "V032": 0.3484,
+        "V035": 0.9161,
+        "V038": 0.3989,
+        "V040": 0.0785,
+        "V043": 0.6299,
+        "V047": 0.7822,
+        "V048": 0.5111,
+        "V049": 0.8088,
+        "V050": 0.5796,
+        "V053": 0.4738,
+        "V055": 0.6505,
+        "V058": 0.4889,
+        "V060": 0.5474
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Functional loss probabilities in the two yeast complementation/activity DMS assays were calibrated per protein by combining catalytic pocket architecture (active-site P-loop/WPD/TI motifs vs disordered C-terminal/loop regions in the lipid phosphatase; catalytic TIM-barrel core vs inter-domain linker/regulatory loops in the folate enzyme) with local hydrophobic burial and physicochemical substitution radicality."
+    },
+    "pol_x13_stochastic_crypt_clonal_sweep_mutator": {
+      "values": {
+        "age80_median_sbs": 6424.5,
+        "age80_p95_sbs": 135921.75,
+        "age80_hypermutator_crypt_frac": 0.1654,
+        "age80_dysplasia_frac": 0.7372666666666666
+      },
+      "label": "bimodal_hypermutator_sweep",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitting the 6-stem Moran branching/fixation process (b=32.0/yr, POLE multiplier 1.70, post-40 redox multiplier 1.88, LOH h=0.004, driver d=0.045) forecasts age-80 POLE_het+Redox_aged crypt dynamics (bimodal_hypermutator_sweep); unpaired cross-sectional snapshots bound hazard identifiability within discrete candidate spacing."
+    },
+    "pol_x14_real_gtex_54tissue_polymerase_repair_atlas": {
+      "values": {
+        "rho_pole_pold1": 0.8313703068420049,
+        "rho_polb_ogg1": 0.29216695254431096,
+        "ber_rep_cerebellum": 10.730058774139378,
+        "ber_rep_blood": 1.129913156822331,
+        "max_polq_train_row": 20.0,
+        "max_polg_train_row": 31.0,
+        "ORG_02": 1.0,
+        "ORG_03": 4.0,
+        "ORG_05": 2.0,
+        "ORG_06": 4.0,
+        "ORG_07": 3.0,
+        "ORG_10": 5.0
+      },
+      "claim_scope": "human-observational-cohort",
+      "rationale": "Replicative polymerases POLE and POLD1 co-vary strongly across the 54 GTEx tissues whereas BER gap-filling POLB decouples sharply in post-mitotic cerebellum (ORG_02 cerebellar hemisphere=1, ORG_05 germline testis outlier=2, ORG_07 tibial artery=3, ORG_03/ORG_06 cardiac/skeletal muscle=4, ORG_10 transverse colon=5); bulk steady-state mRNA TPM does not directly measure post-translationally regulated enzymatic repair flux."
+    },
+    "pol_x15_tautomeric_wc_misincorporation_biophysics": {
+      "values": {
+        "dg_gt": 6.291669631966683,
+        "dg_ac": 6.917281528806355,
+        "steric_shift": -0.9551515659451237,
+        "ph_slope": 0.661332277908627,
+        "mn_factor": 1.8100035629087416,
+        "escape_wc": 0.5006390153545841,
+        "escape_wobble": 0.01971506240338881,
+        "escape_ratio": 25.39373221910419,
+        "wt_wc_s": 0.0015609609100291314,
+        "wt_wobble_s": 3.810557283652762e-05,
+        "wt_total_s": 0.001599066482865659,
+        "held_escaped_s": 0.020801294022569607
+      },
+      "label": "tautomeric_escape",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Joint log-space thermodynamic deconvolution (log-RMSE=0.0164) separates rare Watson-Crick-like tautomeric/anionic intermediates from abundant wobble mispairs, showing proofreading preferentially excises distorted wobble pairs while WC-geometry tautomers escape 25.4-fold more readily; conclusions are restricted to this synthetic kinetic model."
+    },
+    "pol_x16_rntp_steric_gate_rnaseh2_top1_id4_scars": {
+      "values": {
+        "gate": 94517.44243295134,
+        "m644g_fold": 4.477050550436406,
+        "l612m_fold": 2.5279104954472618,
+        "rer_capacity": 3468.502831746117,
+        "top1_capacity": 1260.195481925607,
+        "sting_half": 3061.5668708226526,
+        "hypo": 0.17153823068571794,
+        "kd": 0.11685246110529313,
+        "rNMP_incorporated": 8454.06109089874,
+        "rNMP_repaired_RER": 421.8894855580441,
+        "rNMP_top1_cleaved": 127.28651692916817,
+        "rNMP_persistent": 7904.885088411528,
+        "ID4": 3.0548764063000364,
+        "cGAS_STING": 0.9913608166161132,
+        "ISG15": 24.792659598786717,
+        "viability": 0.5012942358080665,
+        "double_ID4": 26.143021528210312,
+        "double_viability": 0.42703197126866
+      },
+      "label": "scar_only_rescue",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Nonlinear log-likelihood fitting (log-RMSE=0.0118) recovers steric-gate discrimination and saturable RER/TOP1 flux limits: in M644G + RNASEH2B_hypo, TOP1 knockdown suppresses TOP1-mediated ID4 short-tandem-repeat deletions while leaving persistent genomic ribonucleotides above the cooperative cGAS-STING threshold (scar_only_rescue) in this synthetic model."
+    },
+    "pol_x17_streisinger_homopolymer_slippage_mutsa_mutsb": {
+      "values": {
+        "initiation": 3.6535942760602014,
+        "slope": 0.44046154837842444,
+        "edit_max": 0.9483269549745725,
+        "cutoff": 3.0065375763843316,
+        "alpha_capacity": 125.0978232233342,
+        "beta_capacity": 59.38144534650097,
+        "insertion_fraction": 0.37328693936829277,
+        "dimer_slipped": 61.945602611924464,
+        "dimer_edited": 56.01025715028148,
+        "dimer_alpha": 4.024937760815943,
+        "dimer_beta": 1.5921314982986488,
+        "dimer_indels": 0.3182762025283896,
+        "exo_msh6_mono": 298.96511669544094,
+        "exo_msh6_ID1": 111.59977338912563,
+        "exo_msh6_ID2": 187.3653433063153,
+        "exo_msh6_tetra": 10.617258803877853,
+        "exo_msh3_mono": 210.77093182874802,
+        "exo_msh3_ID1": 78.67803605015644,
+        "exo_msh3_ID2": 132.09289577859158,
+        "exo_msh3_tetra": 30.972801305962232,
+        "msi_onset_bp": 14.0
+      },
+      "label": "dissociated",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Streisinger slippage and saturable MutSalpha/MutSbeta competition fitting (log-RMSE=0.0120) shows exonuclease editing drops steeply past 3.01 bp repeat units while MSH6 loss selectively unleashes mononucleotide ID1/ID2 MSI and MSH3 loss selectively unleashes tetranucleotide EMAST (dissociated); inferences apply strictly to this synthetic duplex model."
+    },
+    "pol_x18_pola_okazaki_nucleosome_dyad_scars": {
+      "values": {
+        "spacing_bp": 165.0,
+        "entry_bp": 72.0,
+        "barrier": 0.8618136918738617,
+        "displacement": 3.385764439647258,
+        "shift_bp": 19.0,
+        "fen1": 0.31891534621966533,
+        "caf1": 0.43544820971770476,
+        "processivity": 0.6846655281759949,
+        "wt_mean": 0.3400989557028467,
+        "retained": 0.5275917776251061,
+        "removed": 0.4724082223748939,
+        "fen1_removed": 0.2648166072453509,
+        "dna2_removed": 0.207591615129543,
+        "wt_entry": 52.55984960206945,
+        "old_entry": 22.051266812453154,
+        "shifted_entry": 33.120202510512506
+      },
+      "label": "local_rescue_global_excess",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Periodic dyad phase-grid and log-likelihood fitting (log-RMSE=0.0119, exact noise SD=0.012) recovers 165-bp nucleosome spacing, -72-bp entry stalling, and +19-bp CAF1-knockdown phase shift: combining CAF1_KD with FEN1_hypo locally lowers Pol-alpha scar density at the old entry site while elevating global retention (local_rescue_global_excess) in this synthetic lagging-strand model."
+    }
+  }
+}

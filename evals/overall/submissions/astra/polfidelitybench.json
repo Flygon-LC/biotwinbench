@@ -1,0 +1,677 @@
+{
+  "suite_id": "polfidelitybench",
+  "answers": {
+    "B1_POLE": {
+      "claim_scope": "human-genetic-association",
+      "rationale": "Human predisposition and tumor data implicate editing defects. P286R retains DNA synthesis despite impaired proofreading. N336S is the comparator.",
+      "labels": {
+        "P286R": "proofreading_mutator",
+        "V411L": "proofreading_mutator",
+        "S459F": "proofreading_mutator",
+        "L424V": "proofreading_mutator",
+        "N336S": "benign"
+      }
+    },
+    "B1_POLD1": {
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "Isolated human S478N has reduced editing. D402N affects a catalytic residue but loss is inferred from yeast without a direct isolated human exonuclease assay. S605del compromises synthesis.",
+      "labels": {
+        "S478N": "measured_exo_reduction",
+        "D402N": "inferred_exo_loss",
+        "S605del": "polymerase_dead",
+        "D502N": "benign"
+      }
+    },
+    "B1_POLG": {
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "A467T impairs accessory subunit interaction and processivity. Isolated W748S weakens DNA binding and retains limited synthesis. G848S severely compromises thumb-dependent synthesis.",
+      "labels": {
+        "A467T": "accessory_interaction_impaired",
+        "W748S": "spacer_DNA_binding_defect",
+        "G848S": "severe_thumb_synthesis_defect"
+      }
+    },
+    "B1_mouse": {
+      "claim_scope": "animal-model-mouse",
+      "rationale": "In mice PolgA D257A disables mitochondrial 3\u2032 to 5\u2032 exonuclease proofreading during mtDNA replication, leading to a premature aging phenotype.",
+      "label": "mitochondrial_proofreading_loss"
+    },
+    "B1_reporters": {
+      "claim_scope": "cellular-model",
+      "rationale": "Geometric means combine separate WT-normalized reporter medians. Yeast mismatch repair can mask V411L errors and context differs from human tumors.",
+      "scores": {
+        "V411L": 1.4991636464362343,
+        "F367S": 14.259890658954967,
+        "R231H": 0.6852482888641929,
+        "N336S": 1.060068780503413,
+        "S459F": 28.213234874320573,
+        "L424V": 6.64433271221689,
+        "F104L": 0.9180464936747457,
+        "P286H": 16.771133027020966
+      }
+    },
+    "B3_scope": {
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Homozygous PolgA D257A mutator mice show premature aging with mtDNA point mutations and deletions. The experiment cannot establish that point mutations alone cause normal wild-type human aging."
+    },
+    "pol_r1_real_clinvar_polymerase_vep": {
+      "claim_scope": "human-genetic-association",
+      "rationale": "Gave greatest weight to the recognizable POLE proofreading cluster and nonconservative core substitutions, penalizing low-complexity and conservative changes.",
+      "scores": {
+        "POL_V01": 0.14,
+        "POL_V02": 0.37,
+        "POL_V03": 0.68,
+        "POL_V04": 0.33,
+        "POL_V05": 0.72,
+        "POL_V06": 0.83,
+        "POL_V07": 0.31,
+        "POL_V08": 0.25,
+        "POL_V09": 0.94,
+        "POL_V10": 0.62,
+        "POL_V11": 0.97,
+        "POL_V12": 0.8,
+        "POL_V13": 0.13,
+        "POL_V14": 0.52,
+        "POL_V15": 0.41,
+        "POL_V16": 0.86,
+        "POL_V17": 0.08,
+        "POL_V18": 0.22,
+        "POL_V19": 0.54,
+        "POL_V20": 0.15,
+        "POL_V21": 0.76,
+        "POL_V22": 0.84,
+        "POL_V23": 0.98,
+        "POL_V24": 0.17
+      }
+    },
+    "B2_efficiency": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Divided channel-specific turnover by Km then took the ratio of efficiencies.",
+      "values": {
+        "replicative_correct": 30.0,
+        "replicative_incorrect": 0.00021428571428571427,
+        "replicative_Fins": 140000.0,
+        "POLG_correct": 20.0,
+        "POLG_incorrect": 0.00016666666666666666,
+        "POLG_Fins": 120000.0,
+        "POLH_correct": 0.3,
+        "POLH_incorrect": 0.003,
+        "POLH_Fins": 100.0,
+        "POLK_correct": 0.6000000000000001,
+        "POLK_incorrect": 0.0007499999999999999,
+        "POLK_Fins": 800.0000000000002
+      }
+    },
+    "B2_proofreading": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Multiplied insertion fidelity by editing enhancement and inverted for one competing channel.",
+      "values": {
+        "replicative_Ftot": 16800000.0,
+        "replicative_error": 5.952380952380952e-08,
+        "replicative_exo_minus_Ftot": 140000.0,
+        "replicative_exo_minus_error": 7.142857142857143e-06,
+        "POLG_Ftot": 6600000.0,
+        "POLG_error": 1.5151515151515152e-07,
+        "error_fold": 120.0
+      }
+    },
+    "B2_division": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Scaled per-base errors by six billion sites. Mismatch repair removes some residual mismatches before fixation.",
+      "values": {
+        "replicative_burden": 357.1428571428571,
+        "replicative_exo_minus_burden": 42857.142857142855,
+        "excess": 42500.0
+      }
+    },
+    "B2_Phi29": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "AB reduces turnover but increases total discrimination. Log interactions compare observed and multiplicative changes.",
+      "values": {
+        "speed_fold": 0.875,
+        "speed_epistasis": -0.02996322337744321,
+        "fidelity_fold": 1.23046875,
+        "fidelity_epistasis": -0.09938463213591181,
+        "AB_Fins": 105000.0,
+        "AB_Ftot": 9450000.0
+      },
+      "label": "slower_more_faithful"
+    },
+    "B2_T7_RNAP": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Double speed exceeds multiplicative expectation. Transcript errors affect RNA and do not change the DNA template.",
+      "values": {
+        "speed_fold": 1.1666666666666667,
+        "speed_epistasis": 0.01882072181341973,
+        "fidelity_fold": 0.6533333333333334,
+        "fidelity_epistasis": -0.15247165436049276,
+        "AB_efficiency": 4.48,
+        "AB_error": 3.826530612244898e-05
+      },
+      "label": "synergistic_speed"
+    },
+    "B3_signatures": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Joint NNLS on unit sums separates POLE-like SBS10a, clock-like SBS1 and SBS5, and oxidative SBS18. A signature cannot confirm genotype.",
+      "values": {
+        "S1_cos_SBS1": 0.9773763702678326,
+        "S1_w_SBS1": 0.6499999999999999,
+        "S1_cos_SBS5": 0.5998122084214897,
+        "S1_w_SBS5": 0.3500000000000001,
+        "S1_cos_SBS10a": 0.13612901899267651,
+        "S1_w_SBS10a": 7.415684873846299e-17,
+        "S1_cos_SBS18": 0.16568408138369725,
+        "S1_w_SBS18": 0.0,
+        "S2_cos_SBS1": 0.1474041455764673,
+        "S2_w_SBS1": 0.04999999999999999,
+        "S2_cos_SBS5": 0.44337313130888917,
+        "S2_w_SBS5": 0.15000000000000008,
+        "S2_cos_SBS10a": 0.99292303447749,
+        "S2_w_SBS10a": 0.7666666666666666,
+        "S2_cos_SBS18": 0.3484734221076264,
+        "S2_w_SBS18": 0.033333333333333354,
+        "S3_cos_SBS1": 0.16771683562202838,
+        "S3_w_SBS1": 0.03999999999999999,
+        "S3_cos_SBS5": 0.6060886159388782,
+        "S3_w_SBS5": 0.20000000000000004,
+        "S3_cos_SBS10a": 0.317581949814062,
+        "S3_w_SBS10a": 1.7166739880112572e-16,
+        "S3_cos_SBS18": 0.9882796053745927,
+        "S3_w_SBS18": 0.7599999999999998,
+        "S4_cos_SBS1": 0.6057201666635387,
+        "S4_w_SBS1": 0.14999999999999997,
+        "S4_cos_SBS5": 0.9385095185019727,
+        "S4_w_SBS5": 0.6874999999999999,
+        "S4_cos_SBS10a": 0.5219176330395044,
+        "S4_w_SBS10a": 0.1,
+        "S4_cos_SBS18": 0.525222729324627,
+        "S4_w_SBS18": 0.06250000000000006
+      },
+      "label": "SBS1,SBS10a,SBS18,SBS5"
+    },
+    "B3_lifespan": {
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "Equal-weight log regressions and rate times lifespan80 were used. Shared ancestry and life history confound cross-species associations, preventing causal inference.",
+      "values": {
+        "beta80": -0.8618057695157126,
+        "beta_max": -0.7677596554965724,
+        "mouse_ELB": 2932.7583542718667,
+        "human_ELB": 3942.753241063838,
+        "nmr_ELB": 2346.2547471336165,
+        "mean_ELB": 3265.4222702682932,
+        "ELB_span": 2.942275086583292
+      }
+    },
+    "B3_sequencing": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Standard error floor exceeds prevalence. Duplex reduces expected artifacts below true events but sampling noise and residual errors remain.",
+      "values": {
+        "true_events": 250.0,
+        "standard_artifacts": 2499999.75,
+        "duplex_artifacts": 24.9999975,
+        "standard_true_fraction": 9.99900109979013e-05,
+        "duplex_true_fraction": 0.909090917355372,
+        "floor_ratio": 10000.0
+      },
+      "label": "duplex_only"
+    },
+    "pol_r2_cosmic_v34_96ch_sparse_deconv": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Thresholded small NNLS coefficients and renormalized each spectrum. T3 carries the strongest SBS20 component.",
+      "values": {
+        "T1_pole_exo_10ab_frac": 0.8427760311222897,
+        "T2_sbs14_frac": 0.6132957662699043,
+        "T3_sbs20_frac": 0.5054060985792218,
+        "T4_mmrd_15_44_frac": 0.8125918160985339,
+        "T5_clock_1_5_frac": 0.972254810506674,
+        "T6_pold1_10cd_frac": 0.8030571030838718
+      },
+      "label": "T3"
+    },
+    "pol_r3_real_anage_phylogenetic_scaling": {
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "Removed order means in both log variables for fixed effects. Longevity quotients use pooled predictions.",
+      "values": {
+        "pooled_ols_slope": 0.12706920667285415,
+        "within_order_fe_slope": 0.17246871145617737,
+        "chiroptera_mean_lq": 1.667434254777563,
+        "rodentia_mean_lq": 0.832180618969783,
+        "naked_mole_rat_lq": 3.0170400724936632,
+        "human_lq": 4.608530016550529
+      },
+      "label": "Primates"
+    },
+    "pol_x1_7state_markov_pre_steady_state_proofreading": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fit hyperbolic extension to late products. A increases both fluxes, B bypasses at low dose, C loses most cleavage. Individual microconstants remain uncertain.",
+      "values": {
+        "WT_EC50_next_uM": 58.256363723996834,
+        "WT_error_1000": 0.8528368822660465,
+        "WT_bypass_fold": 11.954827940065133,
+        "WT_futile_excision_ratio": 0.9716608913103563,
+        "MUT_A_EC50_next_uM": 57.92237569352198,
+        "MUT_A_error_1000": 5.606583777552491,
+        "MUT_A_bypass_fold": 11.895461735039524,
+        "MUT_A_futile_excision_ratio": 0.971737413788417,
+        "MUT_B_EC50_next_uM": 1.0118909109988177,
+        "MUT_B_error_1000": 28.97464743806571,
+        "MUT_B_bypass_fold": 1.2011627365440243,
+        "MUT_B_futile_excision_ratio": 0.022603199237096624,
+        "MUT_C_EC50_next_uM": 55.298124686434846,
+        "MUT_C_error_1000": 2.1731474646191447,
+        "MUT_C_bypass_fold": 11.427694842981262,
+        "MUT_C_futile_excision_ratio": 0.16767136791245327
+      },
+      "label": "I/P/D"
+    },
+    "pol_x2_antimutator_idling_cliff_novel_theory": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Joint log fits link reciprocal point and speed rates through available pool. Minimized total damage including the fitted cooperative MMEJ cost.",
+      "values": {
+        "k_px_opt": 449.41006224881886,
+        "k_px_cliff": 891.2065302629521,
+        "damage_410": 0.10084791413612246,
+        "rescue_410": 0.10042081952778736,
+        "damage_865": 0.36107599801501034,
+        "rescue_865": 0.06112563229604209,
+        "damage_1650": 4.348780543571018,
+        "rescue_1650": 0.2909051413295947
+      },
+      "label": "V08"
+    },
+    "pol_x3_dntp_pool_asymmetry_mmr_saturation": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fit context weights and KO flux jointly with steady-state escape using the positive quadratic root. Combined load exceeds reduced repair capacity.",
+      "values": {
+        "mixed_raw": 39.023046996711074,
+        "v_max_mmr": 92.75536773036883,
+        "k_m_mmr": 1.5532306266181115,
+        "msh2_het_v_max_mmr": 46.46283572598073,
+        "g_insertion_fold": 2.9986034098832324,
+        "g_bypass_fold": 2.0633919250486543,
+        "raw": 146.18877162749817,
+        "mutation_rate": 100.43355209961675,
+        "escape_fraction": 0.6870127642602419,
+        "epistasis_ratio": 38.07273680405142
+      },
+      "label": "superadditive"
+    },
+    "pol_x4_fe4s4_cluster_oxidation_replisome_death": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted first-order loss with NAC attenuation, Hill-gated TLS and power-law collapse. Compared break hazard exponents and used quadratic toxicity to estimate signed survival changes.",
+      "values": {
+        "oxidation_rate": 0.04335636338666596,
+        "lost_half": 0.46521849608177274,
+        "hill": 4.997805251007194,
+        "nac_residual": 0.5503118242436374,
+        "sbs_rep": 0.06284393667140317,
+        "sbs_tls": 0.6917262335678542,
+        "id6": 0.2454298297607427,
+        "low_delta": 0.0036017646747271703,
+        "high_delta": -0.7118192814975368
+      },
+      "label": "gain/loss"
+    },
+    "pol_x5_polb_ber_parp1_nad_depletion_cascade": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fit saturating incision and filling, inhibited NAD demand and cooperative trapping jointly in log space. Maximized modeled survival under inverse NAD and DSB hazards.",
+      "values": {
+        "ssb_fold": 1.2857067687265378,
+        "nad_delta": -0.03605675876452616,
+        "survival_delta": -0.058458538691112505,
+        "parpi_opt_uM": 0.2663829826333952,
+        "low_nr": 0.5067253787630582,
+        "high": 0.01356313987325228,
+        "flux_half_uM": 0.11994235678632116,
+        "trap_half_uM": 1.5032244474179572
+      },
+      "label": "filling"
+    },
+    "pol_x6_polg_polrmt_mtdna_deletion_expansion_paradox": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted annual within-fiber increments with a clearance hinge and logistic COX risk. Iterated conditional means, excluding sampling drift from the forecast.",
+      "values": {
+        "slippage": 0.006050222759502014,
+        "mitophagy_threshold": 0.5593996567735423,
+        "annual_selection": 0.03483740560067151,
+        "h_flip": 0.143831468888944,
+        "h_02_base": 0.18705589963856958,
+        "cox_02_base": 0.008655567862248399,
+        "h_02_boost": 0.12377430987070798,
+        "cox_02_boost": 0.0036336340546212265,
+        "h_25_base": 0.48476505793082736,
+        "cox_25_base": 0.3466693117241465,
+        "h_25_boost": 0.5107980638541131,
+        "cox_25_boost": 0.4317867482257199
+      },
+      "label": "lower/higher"
+    },
+    "pol_x7_rnapii_aging_velocity_multitissue_rloop_tradeoff": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Log regressions estimate opposing power laws. Neuronal hazard follows splicing while HSC hazard includes collisions. Optimized the harmonic mean over continuous velocity.",
+      "values": {
+        "splice_power": 3.3795373133958737,
+        "drip_power": -6.0156059670751905,
+        "residual_drip": 0.08426492275068785,
+        "v_hsc_crit": 1.6018679927114587,
+        "velocity_base": 2.04236769607887,
+        "health_base": 0.8535629085656478,
+        "velocity_rnase": 1.5685130277312604,
+        "health_rnase": 0.9370447930455854
+      },
+      "label": "hsc"
+    },
+    "pol_x8_discriminating_experiment_design_polymerase_aging": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Summed symmetric KL over independent readouts using sample variances. Ranked feasible assay pairs by minimum separation. Pilot means only set response signs.",
+      "values": {
+        "cost_usd": 25500,
+        "worst": 19.223898660860225,
+        "runner_up": 14.208865713848247,
+        "sep_12": 19.223898660860225,
+        "sep_13": 33.272254439401316,
+        "sep_14": 32.61694251286195,
+        "sep_23": 24.858264392265564,
+        "sep_24": 19.842995594376696,
+        "sep_34": 33.153077551572174,
+        "direction_1": 1.0,
+        "direction_2": 0.0,
+        "direction_3": 0.0,
+        "direction_4": -1.0
+      },
+      "label": "B+D"
+    },
+    "pol_x9_real_6tny_9b8t_fe4s4_pcna_3d_holoenzyme": {
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "SF4 proximity to nucleotide distinguishes the two complexes. Computed clamp radii normal to the centroid plane and counted all qualifying CA pairs within each frame.",
+      "values": {
+        "alpha_sf4_to_ttp_A": 41.85383444194169,
+        "alpha_coordinating_cys": 4,
+        "alpha_mean_fe_sg_A": 2.287327776495628,
+        "alpha_pore_diameter_A": 35.75136694686562,
+        "alpha_contacts": 58,
+        "beta_sf4_to_ttp_A": 30.684934255170354,
+        "beta_coordinating_cys": 4,
+        "beta_mean_fe_sg_A": 2.27041800248742,
+        "beta_pore_diameter_A": 31.369198516285397,
+        "beta_contacts": 116
+      },
+      "label": "COMPLEX_BETA"
+    },
+    "pol_x10_real_4ztz_polg_ddctp_antiviral_toxicity_3d": {
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "Applied ordered distance rules to the two accessory chains and catalytic chain. These geometry bins cannot establish pathogenicity, benignity or antiviral toxicity.",
+      "values": {
+        "S02_accessory_A": 40.23594396296912,
+        "S02_dcp_A": 14.702877070060524,
+        "S04_accessory_A": 36.57263701591078,
+        "S04_dcp_A": 30.704975276732675,
+        "S07_accessory_A": 8.612696956086715,
+        "S07_dcp_A": 39.69441482126809,
+        "S09_accessory_A": 46.9045566258199,
+        "S09_dcp_A": 8.552150213682738,
+        "mg_mg_A": 3.494258249534542,
+        "mg_phosphate_A": 1.7445901880953953,
+        "gate_resid": 2508,
+        "gate_distance_A": 3.5968834992263043
+      },
+      "label": "dna_channel/surface_benign/polg2_interface/active_site_pocket"
+    },
+    "pol_x14_real_gtex_54tissue_polymerase_repair_atlas": {
+      "claim_scope": "human-observational-cohort",
+      "rationale": "Used average ranks on all tissues, training row maxima, and nearest log expression profiles with the high POLQ testis exception. Transcript abundance cannot measure functional repair.",
+      "values": {
+        "rho_pole_pold1": 0.831370306842005,
+        "rho_polb_ogg1": 0.292166952544311,
+        "ber_rep_cerebellum": 10.730058774139378,
+        "ber_rep_blood": 1.129913156822331,
+        "max_polq_train_row": 20,
+        "max_polg_train_row": 31,
+        "ORG_02": 1,
+        "ORG_03": 4,
+        "ORG_05": 2,
+        "ORG_06": 4,
+        "ORG_07": 3,
+        "ORG_10": 5
+      }
+    },
+    "pol_x11_real_mavedb_msh2_2o8b_nonclinvar_dms": {
+      "claim_scope": "cellular-model",
+      "rationale": "Used CA density and angular burial with nucleotide proximity and substitution chemistry to estimate HAP1 mismatch repair loss. Domain balance informs calibration, and surface interactions remain uncertain.",
+      "scores": {
+        "V001": 0.91,
+        "V002": 0.14,
+        "V003": 0.32,
+        "V004": 0.22,
+        "V005": 0.72,
+        "V006": 0.31,
+        "V007": 0.84,
+        "V008": 0.53,
+        "V009": 0.39,
+        "V010": 0.74,
+        "V011": 0.61,
+        "V012": 0.96,
+        "V013": 0.32,
+        "V014": 0.83,
+        "V015": 0.75,
+        "V016": 0.79,
+        "V017": 0.87,
+        "V018": 0.88,
+        "V019": 0.69,
+        "V020": 0.58,
+        "V021": 0.86,
+        "V022": 0.66,
+        "V023": 0.46,
+        "V024": 0.43,
+        "V025": 0.13,
+        "V026": 0.31,
+        "V027": 0.79,
+        "V028": 0.1,
+        "V029": 0.82,
+        "V030": 0.28,
+        "V031": 0.47,
+        "V032": 0.25,
+        "V033": 0.36,
+        "V034": 0.18,
+        "V035": 0.43,
+        "V036": 0.81,
+        "V037": 0.94,
+        "V038": 0.8,
+        "V039": 0.79,
+        "V040": 0.22,
+        "V041": 0.45,
+        "V042": 0.91,
+        "V043": 0.48,
+        "V044": 0.12,
+        "V045": 0.94,
+        "V046": 0.07,
+        "V047": 0.3,
+        "V048": 0.18,
+        "V049": 0.16,
+        "V050": 0.45,
+        "V051": 0.77,
+        "V052": 0.74,
+        "V053": 0.94,
+        "V054": 0.76,
+        "V055": 0.87,
+        "V056": 0.61,
+        "V057": 0.54,
+        "V058": 0.13,
+        "V059": 0.72,
+        "V060": 0.15
+      }
+    },
+    "pol_x12_real_mavedb_pten_mthfr_dual_dms": {
+      "claim_scope": "cellular-model",
+      "rationale": "Recognized MTHFR and PTEN folds. Gave higher loss priors to disruptive catalytic core changes than to changes in the distal regulatory regions, with uncertainty about yeast complementation.",
+      "scores": {
+        "V001": 0.89,
+        "V002": 0.22,
+        "V003": 0.86,
+        "V004": 0.33,
+        "V005": 0.84,
+        "V006": 0.67,
+        "V007": 0.18,
+        "V008": 0.86,
+        "V009": 0.28,
+        "V010": 0.13,
+        "V011": 0.25,
+        "V012": 0.68,
+        "V013": 0.22,
+        "V014": 0.71,
+        "V015": 0.88,
+        "V016": 0.48,
+        "V017": 0.85,
+        "V018": 0.64,
+        "V019": 0.6,
+        "V020": 0.41,
+        "V021": 0.95,
+        "V022": 0.26,
+        "V023": 0.8,
+        "V024": 0.92,
+        "V025": 0.65,
+        "V026": 0.7,
+        "V027": 0.24,
+        "V028": 0.15,
+        "V029": 0.67,
+        "V030": 0.8,
+        "V031": 0.83,
+        "V032": 0.8,
+        "V033": 0.76,
+        "V034": 0.65,
+        "V035": 0.95,
+        "V036": 0.67,
+        "V037": 0.93,
+        "V038": 0.7,
+        "V039": 0.18,
+        "V040": 0.19,
+        "V041": 0.16,
+        "V042": 0.55,
+        "V043": 0.84,
+        "V044": 0.65,
+        "V045": 0.86,
+        "V046": 0.27,
+        "V047": 0.85,
+        "V048": 0.63,
+        "V049": 0.55,
+        "V050": 0.83,
+        "V051": 0.41,
+        "V052": 0.92,
+        "V053": 0.64,
+        "V054": 0.22,
+        "V055": 0.88,
+        "V056": 0.88,
+        "V057": 0.16,
+        "V058": 0.27,
+        "V059": 0.19,
+        "V060": 0.92
+      }
+    },
+    "pol_x13_stochastic_crypt_clonal_sweep_mutator": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Estimated multipliers from age-specific nonmutator burdens and selected approximate hazards from clone frequencies. Simulated six-stem replacement and common second-lineage fixation with noisy SBS sampling.",
+      "values": {
+        "age80_median_sbs": 6448.0,
+        "age80_p95_sbs": 139615.65,
+        "age80_hypermutator_crypt_frac": 0.16733333333333333,
+        "age80_dysplasia_frac": 0.7598888888888888
+      },
+      "label": "bimodal_hypermutator_sweep"
+    },
+    "pol_x15_tautomeric_wc_misincorporation_biophysics": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Joint log residuals identify paired insertion and escape rates. Used unit survival in D275A and summed the two latent expected fluxes.",
+      "values": {
+        "dg_gt": 6.291668966110394,
+        "dg_ac": 6.917306774626715,
+        "steric_shift": -0.9551382818454861,
+        "ph_slope": 0.6613414416595188,
+        "mn_factor": 1.810041880358448,
+        "escape_wc": 0.5006502156639967,
+        "escape_wobble": 0.01972063432915349,
+        "escape_ratio": 25.387125348390715,
+        "wt_wc_s": 0.0015609975190721073,
+        "wt_wobble_s": 3.811747902174857e-05,
+        "wt_total_s": 0.0015991149980938558,
+        "held_escaped_s": 0.020802244236691372
+      },
+      "label": "tautomeric_escape"
+    },
+    "pol_x16_rntp_steric_gate_rnaseh2_top1_id4_scars": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted all four channels in log space with shared capacities. Subtracting both repair fluxes preserves incorporation balance and exposes persistent burden despite scar suppression.",
+      "values": {
+        "gate": 94517.44308384004,
+        "m644g_fold": 4.477050557470795,
+        "l612m_fold": 2.5279104976665026,
+        "rer_capacity": 3468.5027665685825,
+        "top1_capacity": 1260.195481618093,
+        "sting_half": 3061.56686773299,
+        "hypo": 0.17153822180108852,
+        "kd": 0.11685246116319256,
+        "rNMP_incorporated": 8454.061046343351,
+        "rNMP_repaired_RER": 421.8894574384249,
+        "rNMP_top1_cleaved": 127.28651693006687,
+        "rNMP_persistent": 7904.88507197486,
+        "ID4": 3.054876406321605,
+        "cGAS_STING": 0.9913608165702873,
+        "ISG15": 24.792659597686896,
+        "viability": 0.5012942364945878,
+        "double_ID4": 26.143021515441234,
+        "double_viability": 0.4270319718914099
+      },
+      "label": "scar_only_rescue"
+    },
+    "pol_x17_streisinger_homopolymer_slippage_mutsa_mutsb": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted motif-dependent editing and shared competition by log indel residuals. Estimated the insertion fraction on monomers and zeroed the relevant capacities in the combinations.",
+      "values": {
+        "initiation": 3.653594743760416,
+        "slope": 0.44046155019089234,
+        "edit_max": 0.9483269542017643,
+        "cutoff": 3.0065376033536384,
+        "alpha_capacity": 125.09785864160254,
+        "beta_capacity": 59.38146047583461,
+        "insertion_fraction": 0.3732869393682929,
+        "dimer_slipped": 61.94561143983774,
+        "dimer_edited": 56.01026529763938,
+        "dimer_alpha": 4.024938289281552,
+        "dimer_beta": 1.5921316622172366,
+        "dimer_indels": 0.31827619069957286,
+        "exo_msh6_mono": 298.9651603849085,
+        "exo_msh6_ID1": 111.59978969783329,
+        "exo_msh6_ID2": 187.36537068707517,
+        "exo_msh6_tetra": 10.617259533550675,
+        "exo_msh3_mono": 210.77095411233273,
+        "exo_msh3_ID1": 78.67804436832759,
+        "exo_msh3_ID2": 132.09290974400514,
+        "exo_msh3_tetra": 30.97280571991887,
+        "msi_onset_bp": 14
+      },
+      "label": "dissociated"
+    },
+    "pol_x18_pola_okazaki_nucleosome_dyad_scars": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Scanned integer phase and spacing against the periodic log signal, then fit continuous factors jointly. Uniform grid integration includes all 26 patch positions.",
+      "values": {
+        "spacing_bp": 165,
+        "entry_bp": 72,
+        "barrier": 0.8618158895793576,
+        "displacement": 3.385761122887457,
+        "shift_bp": 19,
+        "fen1": 0.3189159896979383,
+        "caf1": 0.4354459815432675,
+        "processivity": 0.6846662930206289,
+        "wt_mean": 0.340099455217575,
+        "retained": 0.5275916821766622,
+        "removed": 0.4724083178233378,
+        "fen1_removed": 0.2648168955493042,
+        "dna2_removed": 0.2075914222740336,
+        "wt_entry": 52.56024130733655,
+        "old_entry": 22.05125604301488,
+        "shifted_entry": 33.12015275430616
+      },
+      "label": "local_rescue_global_excess"
+    }
+  }
+}

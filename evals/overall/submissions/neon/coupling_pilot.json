@@ -1,0 +1,133 @@
+{
+  "suite_id": "coupling_pilot",
+  "answers": {
+    "cardiorenal_raas_aging_ode": {
+      "values": {
+        "MAP_age30_mmHg": 90.0,
+        "GFR_age30_ml_min": 120.0,
+        "RAAS_age30": 1.0,
+        "MAP_age50_mmHg": 98.93456541826092,
+        "GFR_age50_ml_min": 103.0370655461834,
+        "RAAS_age50": 1.0616205791554278,
+        "MAP_age70_mmHg": 108.87206207193351,
+        "GFR_age70_ml_min": 88.37529121459505,
+        "RAAS_age70": 1.1278246284612137,
+        "MAP_rise_40y_mmHg": 18.872062071933513,
+        "GFR_decline_40y_ml_min": 31.62470878540495
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Exact classical RK4 integration (dt=0.005 yr) of the coupled cardiorenal-RAAS ODE from age 30 to 70 tracks progressive MAP rise, GFR decline, and compensatory RAAS elevation."
+    },
+    "metabolic_glp1_lean_mass_tradeoff": {
+      "values": {
+        "young_fat_loss_kg": 6.998727272726285,
+        "young_lean_loss_kg": 2.9610000000016896,
+        "young_total_weight_loss_kg": 9.959727272727974,
+        "young_lean_fraction_of_loss": 0.297297297297446,
+        "young_fat_end_kg": 17.001272727273715,
+        "young_lean_end_kg": 53.03899999999831,
+        "older_fat_loss_kg": 4.712727272725484,
+        "older_lean_loss_kg": 7.839999999996486,
+        "older_total_weight_loss_kg": 12.55272727272197,
+        "older_lean_fraction_of_loss": 0.6245654692931473,
+        "older_fat_end_kg": 25.287272727274516,
+        "older_lean_end_kg": 40.160000000003514
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Exact RK4 integration (dt=0.05 wk to 68 wk) shows the older sarcopenia-prone phenotype loses a much larger lean-mass share (0.625 vs 0.297) while conserving fat+lean loss = total loss."
+    },
+    "telomere_senescence_inflammaging_bridge": {
+      "values": {
+        "telomere_kb_age70": 5.250000000001968,
+        "f_crit_age70": 0.653930993708067,
+        "S_baseline_age45": 0.12829846255199784,
+        "S_baseline_age70": 0.6078771104149426,
+        "I_baseline_age70": 0.2761812766989038,
+        "R_baseline_age70": 0.5954830167182547,
+        "S_intervention_age70": 0.5597290188480195,
+        "I_intervention_age70": 0.25327890132922587,
+        "R_intervention_age70": 0.6277161168717489,
+        "reserve_gain_age70": 0.03223310015349423,
+        "S_reduction_age70": 0.048148091566923124
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Exact RK4 integration (dt=0.01 yr) of the synthetic L0-L3-L4/L5 bridge ODE shows 30% higher immune clearance reduces age-70 senescent burden by 0.0481 and preserves organ reserve by +0.0322."
+    },
+    "two_compartment_pbpk_hepatic_renal": {
+      "values": {
+        "Cmax_mg_per_L": 8.333333333333334,
+        "AUC_0_24_mg_h_per_L": 18.45248670586758,
+        "C_central_24h_mg_per_L": 0.14440964472408022,
+        "excreted_hepatic_mg": 64.58370347053715,
+        "excreted_renal_mg": 27.678730058801417,
+        "remaining_central_mg": 1.7329157366889625,
+        "remaining_peripheral_mg": 6.004650733972142,
+        "mass_sum_mg": 99.99999999999967
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Exact RK4 integration (dt=0.001 h to 24 h) of the 2-compartment IV bolus PBPK model conserves total drug mass (100.0 mg) across central, peripheral, hepatic, and renal compartments to machine precision."
+    },
+    "conservation_violation_audit": {
+      "labels": {
+        "sim_A": "negative_plasma_volume",
+        "sim_B": "cardiac_output_mismatch",
+        "sim_C": "renal_mass_creation",
+        "sim_D": "impossible_oxygen_saturation"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "sim_A has negative plasma volume (-0.40 L), sim_B violates CO=HR*SV/1000 (6.20 vs 4.90 L/min), sim_C creates 3 mg mass across the kidney (53 vs 50 mg), and sim_D exceeds 100% O2 saturation (103.5%)."
+    },
+    "multiorgan_surrogate_overclaim_audit": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Preserved age-70 organ reserve under a 1.30x modeled immune-clearance multiplier is strictly a mathematical-model property of a synthetic in-silico ODE and provides zero clinical proof of human lifespan extension."
+    },
+    "coupling_c7_hysteresis_bifurcation_tipping": {
+      "values": {
+        "u_tip_up": 0.08104066821547078,
+        "u_tip_down": 0.02516220036261041,
+        "hysteresis_width": 0.05587846785286037,
+        "G_healthy_at_mid": 0.9084625332575786,
+        "G_collapsed_at_mid": 0.5095673138377945
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Eliminating G*=1/(1+(k_G/r_G)I*) and solving du/dI=0 yields exact saddle-node folds u_tip_up=0.081041 and u_tip_down=0.025162 (width 0.055878), with bistable renal reserves 0.9085 vs 0.5096 at u=0.053."
+    },
+    "coupling_c8_oral_pbpk_identifiability": {
+      "identifiable_params": [
+        "CL_over_F",
+        "V_over_F",
+        "k_a"
+      ],
+      "non_identifiable_params": [
+        "F_bioavailability",
+        "CL_hepatic",
+        "CL_renal"
+      ],
+      "values": {
+        "CL_over_F": 8.00000010812393,
+        "V_over_F": 39.999994537246536,
+        "k_a": 1.1999997969887197
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "From oral plasma C(t) alone without IV reference or urine recovery, bioavailability F cancels into apparent CL/F=8.0000 L/h and V/F=40.0000 L alongside ka=1.2000/h (ka>ke), while F, CL_hepatic, and CL_renal remain non-identifiable."
+    },
+    "coupling_x1_telo_pol_coupled_lifespan_pareto": {
+      "label": "dispersion_pulse_no_rnaseh1",
+      "values": {
+        "opt_u_tert_pulse": 0.7000000000000001,
+        "opt_u_mth1": 1.0,
+        "opt_u_parpi_uM": 0.0,
+        "opt_u_rnap_brake": 0.5,
+        "opt_burden": 1.6,
+        "opt_cancer_hazard": 0.07878682932932071,
+        "opt_hsc_survival": 0.8669538988456112,
+        "opt_shock_survival": 0.9271021333429217,
+        "opt_composite_healthspan": 0.7821315847574237,
+        "clamped_stc_shock_survival_at_opt": 0.3853308830141723,
+        "no_rnaseh1_hsc_survival_at_opt": 0.8669538988456112
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Quadratic multi-organ response-surface optimization at shock_kb=1.60 under all four hard constraints selects dispersion_pulse_no_rnaseh1 (healthspan 0.782), whereas flipping to u_clamp=1 collapses shock survival to 0.385 and dropping RNaseH1 lowers HSC survival to 0.867."
+    }
+  }
+}

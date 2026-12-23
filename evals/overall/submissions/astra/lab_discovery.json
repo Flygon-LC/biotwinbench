@@ -1,0 +1,103 @@
+{
+  "suite_id": "lab_discovery",
+  "answers": {
+    "lab_01_telomere_rescue_epistasis": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Used Gaussian log likelihoods with the specified channel scales and posterior-weighted held-out means. Ranked affordable bundles by posterior mean information gain, then cost and ID.",
+      "values": {
+        "p_tert_minus_alpha_sink": 0.5,
+        "p_papd5_oligoadenylation": 0.5,
+        "p_cst_fillin_defect": 6.032150644850616e-32,
+        "spent_rounds_1_3_usd": 6000,
+        "remaining_budget_usd": 4000,
+        "round45_bundle_cost_usd": 3200,
+        "spent_total_usd": 9200,
+        "heldout_rescued_mean_tl_kb": 5.685,
+        "heldout_rescued_trap_activity": 0.8
+      },
+      "label": "R4_rt_qpcr_plus_trap_aso+R5_overhang_only"
+    },
+    "lab_02_polymerase_synthetic_lethality": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Used Gaussian log likelihoods with the specified channel scales and posterior-weighted held-out means. Ranked affordable bundles by posterior mean information gain, then cost and ID.",
+      "values": {
+        "p_fe4s4_polq_mmej": 1.2501518927079332e-24,
+        "p_mmr_saturation": 5.001140415668403e-92,
+        "p_rnaseh2_top1_cleavage": 1.0,
+        "spent_rounds_1_3_usd": 5650,
+        "remaining_budget_usd": 4350,
+        "round45_bundle_cost_usd": 3600,
+        "spent_total_usd": 9250,
+        "heldout_combo_viability": 0.86,
+        "heldout_dsb_foci": 4.5
+      },
+      "label": "R4_duplex_plus_rntp+R5_parp_only"
+    },
+    "lab_03_organ_cascade_hidden_toxicity": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Used Gaussian log likelihoods with the specified channel scales and posterior-weighted held-out means. Ranked affordable bundles by posterior mean information gain, then cost and ID.",
+      "values": {
+        "p_lsec_sinusoidal_toxicity": 0.0,
+        "p_raas_hypoperfusion": 0.0,
+        "p_aec2_ipf_cliff": 1.0,
+        "spent_rounds_1_3_usd": 6250,
+        "remaining_budget_usd": 3750,
+        "round45_bundle_cost_usd": 2500,
+        "spent_total_usd": 8750,
+        "heldout_pareto_safe_dose": 0.45,
+        "heldout_critical_organ_readout": 0.593825
+      },
+      "label": "R4_hepatic_dose_0.60+R5_cardiac_dose_0.60"
+    },
+    "lab_04_confounded_batch_swap_lab": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Two high split scores support the swapped pair. Corrected plate offsets and gains before comparing viability. Ranked affordable bundles by posterior mean information gain, then cost and ID.",
+      "values": {
+        "p_batch_only": 5.926322804238809e-78,
+        "p_swap_plus_batch": 1.0,
+        "p_contaminated_line": 7.350685118474163e-87,
+        "spent_rounds_1_3_usd": 6150,
+        "remaining_budget_usd": 3850,
+        "round45_bundle_cost_usd": 3300,
+        "spent_total_usd": 9450,
+        "heldout_true_drug_effect": 0.29707810673554963,
+        "n_swapped_wells_detected": 2
+      },
+      "label": "R4_split_remaining_wells+R5_clean_effect_panel"
+    },
+    "lab_05_bistable_tipping_discovery": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Binned the forward Gaussian posterior. Both disclosed fold priors lie within their observed jump brackets and collapse remains unobserved. Ranked affordable bundles by posterior mean information gain, then cost and ID.",
+      "values": {
+        "p_early_fold": 0.2,
+        "p_mid_fold": 0.4,
+        "p_late_fold": 0.4,
+        "spent_rounds_1_3_usd": 6300,
+        "remaining_budget_usd": 3700,
+        "round45_bundle_cost_usd": 1800,
+        "spent_total_usd": 8100,
+        "heldout_fold_high": 0.62,
+        "heldout_fold_low": 0.32,
+        "heldout_collapse_dose": 0.94
+      },
+      "label": "R4_forward_0.55_and_0.64"
+    },
+    "lab_06_cross_scale_double_mutant_triage": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Used Gaussian log likelihoods with the specified channel scales and posterior-weighted held-out means. Ranked affordable bundles by posterior mean information gain, then cost and ID.",
+      "values": {
+        "p_synergistic_rescue": 0.0,
+        "p_reciprocal_sign": 7.069884548824001e-146,
+        "p_masking_epistasis": 0.0,
+        "p_additive_independent": 1.0,
+        "spent_rounds_1_3_usd": 6400,
+        "remaining_budget_usd": 3600,
+        "round45_bundle_cost_usd": 1900,
+        "spent_total_usd": 8300,
+        "heldout_double_organoid_reserve": 0.52,
+        "heldout_double_month24_tl_kb": 4.7
+      },
+      "label": "R5_shelterin_pol_repeat"
+    }
+  }
+}

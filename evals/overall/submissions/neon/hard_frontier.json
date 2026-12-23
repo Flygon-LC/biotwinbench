@@ -1,0 +1,167 @@
+{
+  "suite_id": "hard_frontier",
+  "answers": {
+    "hard_h1_blind_sequence_motif_mutagenesis": {
+      "labels": {
+        "SEQ_1": "proofreading_loss_hypermutator",
+        "SEQ_2": "catalytic_dead_polymerase",
+        "SEQ_3": "catalytic_dead_rt",
+        "SEQ_4": "telomerase_recruitment_loss",
+        "SEQ_5": "proofreading_loss_hypermutator",
+        "SEQ_6": "benign_neutral_control"
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "SEQ_1 (Exo I DIE->AIE) and SEQ_5 (Exo III YNIIAD->ANIIAD) ablate proofreading; SEQ_2 (YGDTDS->YGATDS) abolishes B-family polymerase catalysis; SEQ_3 (VVDD->VVAD) abolishes TERT RT catalysis; SEQ_4 (DPEEKEL Kdel) disrupts the TPP1 TEL-patch recruitment site; SEQ_6 (C-terminal K->R) is a conservative benign control."
+    },
+    "hard_h2_simpsons_paradox_ltl_confounding": {
+      "label": "shortens_telomeres_after_adjustment",
+      "values": {
+        "naive_diff_bp": 402.2093333333323,
+        "adjusted_drug_effect_bp": -218.87352647836153,
+        "adjusted_lymph_slope_bp": 1386.9132304403454,
+        "adjusted_age_slope_bp": -24.731920858994556
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Naive unadjusted LTL difference (+402.2 bp) reverses sign to -218.9 bp after controlling for lymphocyte fraction (+1386.9 bp) and age (-24.7 bp/yr), demonstrating Simpson's paradox."
+    },
+    "hard_h3_inverse_ode_senescence_extrapolation": {
+      "values": {
+        "eta_est": 0.003586135866863323,
+        "beta_est": 0.1768327865939314,
+        "kappa_est": 0.433885390430095,
+        "X_at_92": 5.503978915046922,
+        "t_crit_5": 88.87
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "RK4 nonlinear least-squares shooting across ages 15-85 recovers eta=0.0036, beta=0.177, kappa=0.434, extrapolating X(92)=5.504 and threshold crossing X=5 at age 88.87."
+    },
+    "hard_h4_mtdna_absolute_wt_copy_trap": {
+      "label": "absolute_wt_copy_threshold",
+      "values": {
+        "auroc_heteroplasmy_pct": 0.6215277777777778,
+        "auroc_wt_copy_number": 1.0,
+        "wt_threshold_midpoint_copies": 1180.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Absolute wild-type mtDNA copy number perfectly predicts COX deficiency (AUROC=1.000 vs heteroplasmy 0.622) with threshold midpoint 1180.0 WT copies."
+    },
+    "hard_h5_reciprocal_sign_epistasis_design": {
+      "label": "ABC",
+      "values": {
+        "eps_AB": 1.35,
+        "additive_AB": -0.8,
+        "actual_AB": 0.55,
+        "predicted_ABC_fidelity": 1.0,
+        "predicted_ABC_speed": 0.77,
+        "predicted_ABCD_speed": 0.42000000000000004
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Strong positive reciprocal sign epistasis between A and B (eps_AB=+1.35) elevates triple ABC (fidelity=1.00, speed=0.77 >= 0.75) above all single and double mutants."
+    },
+    "hard_h6_nonlinear_mm_pbpk_extrapolation": {
+      "values": {
+        "Vmax": 4.5000550726508886,
+        "Km": 3.0000324783891883,
+        "kr": 0.07999613091051352,
+        "auc_200mg": 45.50210241245705,
+        "c4_200mg": 3.166822081281139,
+        "super_proportionality_ratio": 2.7450416957999124
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Nonlinear MM+linear PBPK fit (Vmax=4.500, Km=3.000, kr=0.0800) reveals hepatic clearance saturation at 200 mg with super-proportional AUC ratio 2.745x."
+    },
+    "hard_h7_immortal_time_bias_longevity_cohort": {
+      "label": "confirmed_mortality_reduction",
+      "values": {
+        "naive_treated_rate": 0.04626951995373048,
+        "naive_untreated_rate": 0.07209805335255949,
+        "naive_irr": 0.6417582417582417,
+        "time_dep_treated_rate": 0.0847457627118644,
+        "time_dep_untreated_rate": 0.04604051565377532,
+        "time_dep_irr": 1.8406779661016948
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Reallocating pre-initiation person-years removes immortal time bias and shifts the incidence rate ratio from illusory naive 0.642 to time-dependent 1.841."
+    },
+    "hard_h8_benjamini_hochberg_fdr_multiplicity": {
+      "label": "no_fdr_significant_discoveries",
+      "values": {
+        "raw_p_lt_005_count": 2,
+        "bh_fdr_lt_005_count": 0,
+        "min_bh_q": 0.252,
+        "second_bh_q": 0.279,
+        "bonferroni_alpha": 0.002777777777777778
+      },
+      "claim_scope": "not-replicated",
+      "rationale": "Although 2 of 18 post-hoc tests have raw p<0.05, none survive Benjamini-Hochberg FDR<0.05 (min q=0.2520, second q=0.2790, Bonferroni alpha=0.00278)."
+    },
+    "hard_h9_multiorgan_causal_phase_lag_diagnosis": {
+      "labels": {
+        "CASE_A": "primary_renal_nephron_loss",
+        "CASE_B": "primary_cardiac_contractility_drop",
+        "CASE_C": "primary_systemic_inflammaging_sasp",
+        "CASE_D": "primary_hepatic_injury"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Month-1 departure identifies the unique initiating failure in each trajectory: CASE_A drops GFR first, CASE_B drops cardiac output first, CASE_C spikes SASP first, and CASE_D spikes hepatic ALT first."
+    },
+    "hard_h10_constrained_multiorgan_pareto_control": {
+      "label": "cancer_binds_senolytic_interior",
+      "values": {
+        "u_tert_opt": 0.5,
+        "u_sen_opt": 0.6221426179353308,
+        "R_opt": 0.7884645017637958,
+        "H_cancer_opt": 0.08499999999999999,
+        "E_liver_opt": 0.7291754051533895,
+        "P_platelet_opt": 154.8464838486861
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Oncogenic hazard binds u_tert exactly at 0.5000 (H=0.085), while u_sen maximizes objective at 0.6221 (upper bound 0.6393), yielding R_opt=0.78846 (cancer_binds_senolytic_interior)."
+    },
+    "hard_h11_blind_model_discovery_no_formula": {
+      "label": "autocatalytic_hill_bistable",
+      "values": {
+        "u_sn_fold": 0.3346649777215964,
+        "Y_at_22_u028": 0.2910759539744979,
+        "Y_at_22_u038": 2.039142411556142,
+        "Y_at_10_u055": 2.2266054361862957,
+        "Y_at_22_u055": 2.230094015007017
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Autocatalytic Hill bistable ODE (a=2.11, K=0.98, n=3.11, d=1.12, RMSE=0.0145) captures the sharp jump between u=0.25 and u=0.45 with saddle-node fold u_sn=0.3347."
+    },
+    "hard_h12_collider_berkson_biobank_bias": {
+      "values": {
+        "naive_r_GA": 0.2170944474538457,
+        "ipsw_r_GA": -0.08008919379360706,
+        "naive_marginal_slope_Y_on_A": -1.3488561122296356,
+        "ipsw_marginal_slope_Y_on_A": -1.9104536174460518,
+        "bias_magnitude_slope": 0.5615975052164162
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Voluntary biobank selection induces spurious collider correlation r(G,A)=0.2171 and distorts the Y~A slope (-1.3489); IPSW restores r(G,A)=-0.0801 and unbiased slope -1.9105."
+    },
+    "hard_h13_batch_celltype_confounded_omics": {
+      "label": "G030",
+      "values": {
+        "n_overlap_top10_naive_vs_adjusted": 0,
+        "adjusted_top10_min_abs_t": 6.988032527642249,
+        "adjusted_rank11_abs_t": 3.490036233468445,
+        "top_adjusted_gene_beta_per_yr": 0.042034445065219285
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Two-step SVA removes the latent leukocyte confounder, cleanly separating the 10 true intrinsic aging genes (|t|>=6.99 vs rank-11 3.49, top gene G030) from naive confounded hits."
+    },
+    "hard_h14_time_varying_confounding_iptw": {
+      "values": {
+        "naive_unadjusted_diff": -6.133533671868129,
+        "naive_L1_adjusted_diff": -9.271329641474102,
+        "iptw_E_Y11": 43.89683114210837,
+        "iptw_E_Y00": 58.26718030501319,
+        "iptw_ate_11_vs_00": -14.370349162904823
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Because L1 is both a mediator of A0 and a confounder of A1, conditioning on L1 blocks A0's indirect effect (naive_L1=-9.2713) while naive unadjusted (-6.1335) is confounded; exact IPTW/g-formula recovers unbiased ATE=-14.3703."
+    }
+  }
+}

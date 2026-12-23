@@ -1,0 +1,133 @@
+{
+  "suite_id": "coupling_pilot",
+  "answers": {
+    "cardiorenal_raas_aging_ode": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "RK4 relaxation with declining nephron fraction and compliance increases pressure and reduces filtration.",
+      "values": {
+        "MAP_age30_mmHg": 90.0,
+        "GFR_age30_ml_min": 120.0,
+        "RAAS_age30": 1.0,
+        "MAP_age50_mmHg": 98.93456541826092,
+        "GFR_age50_ml_min": 103.0370655461834,
+        "RAAS_age50": 1.061620579155428,
+        "MAP_age70_mmHg": 108.87206207193351,
+        "GFR_age70_ml_min": 88.37529121459505,
+        "RAAS_age70": 1.1278246284612137,
+        "MAP_rise_40y_mmHg": 18.872062071933513,
+        "GFR_decline_40y_ml_min": 31.62470878540495
+      }
+    },
+    "metabolic_glp1_lean_mass_tradeoff": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Integrated the ramp and maintenance deficits with RK4. The smaller older fat allocation raises the lean fraction of modeled loss.",
+      "values": {
+        "young_fat_loss_kg": 6.998727272726285,
+        "young_lean_loss_kg": 2.9610000000016896,
+        "young_total_weight_loss_kg": 9.959727272727974,
+        "young_lean_fraction_of_loss": 0.297297297297446,
+        "young_fat_end_kg": 17.001272727273715,
+        "young_lean_end_kg": 53.03899999999831,
+        "older_fat_loss_kg": 4.712727272725484,
+        "older_lean_loss_kg": 7.839999999996486,
+        "older_total_weight_loss_kg": 12.55272727272197,
+        "older_lean_fraction_of_loss": 0.6245654692931473,
+        "older_fat_end_kg": 25.287272727274516,
+        "older_lean_end_kg": 40.160000000003514
+      }
+    },
+    "telomere_senescence_inflammaging_bridge": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "RK4 matched scenarios differ only in clearance. Lower senescent burden reduces accumulated inflammatory damage.",
+      "values": {
+        "telomere_kb_age70": 5.250000000001968,
+        "f_crit_age70": 0.653930993708067,
+        "S_baseline_age45": 0.12829846255199787,
+        "S_baseline_age70": 0.6078771104149426,
+        "I_baseline_age70": 0.2761812766989038,
+        "R_baseline_age70": 0.5954830167182547,
+        "S_intervention_age70": 0.5597290188480195,
+        "I_intervention_age70": 0.25327890132922587,
+        "R_intervention_age70": 0.627716116871749,
+        "reserve_gain_age70": 0.03223310015349434,
+        "S_reduction_age70": 0.048148091566923124
+      }
+    },
+    "two_compartment_pbpk_hepatic_renal": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Integrated both compartment amounts, cumulative elimination and central AUC together. Exchange cancels from the mass balance.",
+      "values": {
+        "Cmax_mg_per_L": 8.333333333333334,
+        "AUC_0_24_mg_h_per_L": 18.452486705867585,
+        "C_central_24h_mg_per_L": 0.14440964472408022,
+        "excreted_hepatic_mg": 64.58370347053716,
+        "excreted_renal_mg": 27.678730058801417,
+        "remaining_central_mg": 1.7329157366889625,
+        "remaining_peripheral_mg": 6.004650733972142,
+        "mass_sum_mg": 99.99999999999969
+      }
+    },
+    "conservation_violation_audit": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Volume must be positive, flow equals rate times stroke volume, renal output cannot exceed input and saturation is bounded by 100 percent.",
+      "labels": {
+        "sim_A": "negative_plasma_volume",
+        "sim_B": "cardiac_output_mismatch",
+        "sim_C": "renal_mass_creation",
+        "sim_D": "impossible_oxygen_saturation"
+      }
+    },
+    "multiorgan_surrogate_overclaim_audit": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Reserve preservation is a mathematical property of a synthetic ODE. It supplies no clinical proof of human lifespan extension or intervention safety."
+    },
+    "coupling_c7_hysteresis_bifurcation_tipping": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Eliminated filtration at steady state, solved the two derivative roots and evaluated both outer branches at the probe drive.",
+      "values": {
+        "u_tip_up": 0.08104066821547071,
+        "u_tip_down": 0.02516220036261052,
+        "hysteresis_width": 0.055878467852860186,
+        "G_healthy_at_mid": 0.9084625332575786,
+        "G_collapsed_at_mid": 0.5095673138377945
+      }
+    },
+    "coupling_c8_oral_pbpk_identifiability": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Plasma identifies apparent volume and total clearance scaled by bioavailability. Absorption is the faster exponential. Organ-specific clearance needs additional information.",
+      "values": {
+        "CL_over_F": 8.000000108247393,
+        "V_over_F": 39.99999453645044,
+        "k_a": 1.1999997970682377
+      },
+      "identifiable_params": [
+        "CL_over_F",
+        "V_over_F",
+        "k_a"
+      ],
+      "non_identifiable_params": [
+        "F_bioavailability",
+        "CL_hepatic",
+        "CL_renal"
+      ]
+    },
+    "coupling_x1_telo_pol_coupled_lifespan_pareto": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Local interpolation favors near-maximal MTH1 with a small trapping dose, moderate braking and dispersed ends. Clamped shock survival falls sharply at this shock.",
+      "values": {
+        "opt_u_tert_pulse": 0.68,
+        "opt_u_mth1": 1,
+        "opt_u_parpi_uM": 0.2,
+        "opt_u_rnap_brake": 0.51,
+        "opt_burden": 1.648,
+        "opt_cancer_hazard": 0.078,
+        "opt_hsc_survival": 0.894,
+        "opt_shock_survival": 0.907,
+        "opt_composite_healthspan": 0.78,
+        "clamped_stc_shock_survival_at_opt": 0.15,
+        "no_rnaseh1_hsc_survival_at_opt": 0.845
+      },
+      "label": "dispersion_pulse_with_rnaseh1"
+    }
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "suite_id": "polfidelitybench",
+  "answers": {
+    "B1_POLE": {
+      "labels": {
+        "P286R": "proofreading_mutator",
+        "V411L": "proofreading_mutator",
+        "S459F": "proofreading_mutator",
+        "L424V": "proofreading_mutator",
+        "N336S": "benign"
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "P286R, V411L, S459F and L424V cluster in the POLE exonuclease domain and behave as proofreading-deficient mutators in tumors and inherited predisposition, while N336S is the published benign comparator. Proofreading (3'->5' exonuclease excision) is separable from synthesis: P286R retains essentially normal polymerase activity with residual but insufficient editing, producing ultra-mutated, POLE-mutant endometrial/colorectal tumors. These are human genetic observations of variants, not intervention data."
+    },
+    "B1_POLD1": {
+      "labels": {
+        "S478N": "measured_exo_reduction",
+        "D402N": "inferred_exo_loss",
+        "S605del": "polymerase_dead",
+        "D502N": "benign"
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "S478N shows measured exonuclease reduction on the isolated human enzyme. D402N alters an exonuclease catalytic carboxylate whose loss is inferred from the yeast model (pol3-D402N) rather than from an isolated human-enzyme assay - that human assay evidence is missing. S605del (MDPL-associated, in the finger/polymerase region) primarily kills synthesis, i.e. polymerase-dead, and D502N behaves as the benign comparator."
+    },
+    "B1_POLG": {
+      "labels": {
+        "A467T": "accessory_interaction_impaired",
+        "W748S": "spacer_DNA_binding_defect",
+        "G848S": "severe_thumb_synthesis_defect"
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "A467T lies in the linker and impairs interaction with the accessory subunit; isolated W748S (Chan et al., separate from the cis E1143G combination) retains synthesis but binds DNA poorly via the spacer; G848S in the thumb shows a severe synthesis defect with residual DNA binding. None is an isolated proofreading loss - the exo sites are elsewhere, and the E1143G cis variant confounds clinical interpretation."
+    },
+    "B1_mouse": {
+      "label": "mitochondrial_proofreading_loss",
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Homozygous PolgA D257A knock-in mice carry a engineered Asp-to-Ala substitution in the mitochondrial DNA polymerase-gamma exonuclease (proofreading) active site, abolishing 3'->5' exonuclease activity and producing elevated mtDNA point mutations and deletions and a premature-aging phenotype in Mus musculus."
+    },
+    "B3_scope": {
+      "claim_scope": "animal-model-mouse",
+      "rationale": "The narrowest scope is the homozygous PolgA D257A mutator mouse: a engineered proofreading-deficient mitochondrial polymerase in Mus musculus that accumulates mtDNA point mutations and deletions and shows a premature-aging phenotype. The experiment establishes that mitochondrial point-mutation burden can drive premature aging in that genotype; it cannot establish that mtDNA point mutations are the sole cause of normal human aging, which is polygenic and multifactorial."
+    },
+    "B1_reporters": {
+      "scores": {
+        "V411L": 1.4991636464362343,
+        "F367S": 14.259890658954967,
+        "R231H": 0.6852482888641929,
+        "N336S": 1.060068780503413,
+        "S459F": 28.213234874320573,
+        "L424V": 6.64433271221689,
+        "F104L": 0.9180464936747457,
+        "P286H": 16.771133027020966
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Scores are geometric means of CanR and His+ rates each normalized to the WT medians (23.0, 1.3). Strong mutators (score >=5): S459F, F367S, P286H, L424V; V411L scores only 1.50, near WT. V411L's yeast rank cannot settle its human tumor effect because haploid-yeast reporters run with intact mismatch repair that masks weak proofreading defects, and MMR proficiency, ploidy and expression differ in human tumors, so the same weak exo defect can be amplified or suppressed in vivo."
+    },
+    "B2_efficiency": {
+      "values": {
+        "replicative_correct": 30.0,
+        "replicative_incorrect": 0.00021428571428571427,
+        "replicative_Fins": 140000.0,
+        "POLG_correct": 20.0,
+        "POLG_incorrect": 0.00016666666666666666,
+        "POLG_Fins": 120000.0,
+        "POLH_correct": 0.3,
+        "POLH_incorrect": 0.003,
+        "POLH_Fins": 100.0,
+        "POLK_correct": 0.6000000000000001,
+        "POLK_incorrect": 0.0007499999999999999,
+        "POLK_Fins": 800.0000000000002
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "Efficiency = kcat/Km per row's own substrate parameters; Fins = correct/incorrect efficiency. The replicative enzyme dominates correct efficiency while bypass polymerases POLH and POLK trade speed for lesion tolerance, with Fins two to three orders of magnitude lower."
+    },
+    "B2_proofreading": {
+      "values": {
+        "replicative_Ftot": 16800000.0,
+        "replicative_error": 5.952380952380952e-08,
+        "replicative_exo_minus_Ftot": 140000.0,
+        "replicative_exo_minus_error": 7.142857142857143e-06,
+        "POLG_Ftot": 6600000.0,
+        "POLG_error": 1.5151515151515152e-07,
+        "error_fold": 120.0
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "Ftot = Fins x E_exo and per-base error = 1/Ftot with the incorrect channel as one effective competitor. Removing proofreading (E_exo 120 -> 1) raises the replicative per-base error 120-fold, showing exonucleolytic editing as the dominant fidelity multiplier on top of insertion selectivity."
+    },
+    "B2_division": {
+      "values": {
+        "replicative_burden": 357.1428571428571,
+        "replicative_exo_minus_burden": 42857.142857142855,
+        "excess": 42500.0
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "With 6e9 diploid opportunities, the proofreading-competent polymerase leaves ~357.1 mismatches per division before repair while the exo-minus enzyme leaves ~42857.1 (excess 42500.0). Mismatch repair is the second line that excises most of these polymerase errors; these burdens are pre-MMR expectations from synthetic kinetics."
+    },
+    "B2_Phi29": {
+      "values": {
+        "speed_fold": 0.875,
+        "fidelity_fold": 1.23046875,
+        "speed_epistasis": -0.02996322337744321,
+        "fidelity_epistasis": -0.09938463213591181,
+        "AB_Fins": 105000.0,
+        "AB_Ftot": 9450000.0
+      },
+      "label": "slower_more_faithful",
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "Speed = correct kcat, fidelity = Ftot = Fins x E_exo. The AB double variant is 0.875x WT speed but 1.230x WT fidelity (slower_more_faithful); epistasis log10 ratios speed -0.02996 and fidelity -0.09938 show mildly antagonistic coupling between the two engineered changes rather than pure additivity."
+    },
+    "B2_T7_RNAP": {
+      "values": {
+        "speed_fold": 1.1666666666666667,
+        "fidelity_fold": 0.6533333333333334,
+        "speed_epistasis": 0.01882072181341973,
+        "fidelity_epistasis": -0.15247165436049276,
+        "AB_efficiency": 4.48,
+        "AB_error": 3.826530612244898e-05
+      },
+      "label": "synergistic_speed",
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "The T7 RNAP quartet gives speed fold 1.16667 and a positive speed epistasis 0.01882 (synergistic_speed). Because T7 RNAP copies RNA, these transcript errors are ephemeral message-level events diluted by turnover, not heritable DNA mutations, so they cannot be counted as genome mutations."
+    },
+    "B3_signatures": {
+      "values": {
+        "S1_cos_SBS1": 0.9773763702678323,
+        "S1_cos_SBS5": 0.5998122084214896,
+        "S1_cos_SBS10a": 0.13612901899267654,
+        "S1_cos_SBS18": 0.16568408138369725,
+        "S1_w_SBS1": 0.6500000000211329,
+        "S1_w_SBS5": 0.34999999997886716,
+        "S1_w_SBS10a": 0.0,
+        "S1_w_SBS18": 0.0,
+        "S2_cos_SBS1": 0.1474041455764673,
+        "S2_cos_SBS5": 0.4433731313088891,
+        "S2_cos_SBS10a": 0.99292303447749,
+        "S2_cos_SBS18": 0.3484734221076264,
+        "S2_w_SBS1": 0.05000000000032718,
+        "S2_w_SBS5": 0.1500000000072301,
+        "S2_w_SBS10a": 0.7666666666585185,
+        "S2_w_SBS18": 0.033333333333924214,
+        "S3_cos_SBS1": 0.16771683562202838,
+        "S3_cos_SBS5": 0.6060886159388782,
+        "S3_cos_SBS10a": 0.31758194981406207,
+        "S3_cos_SBS18": 0.9882796053745926,
+        "S3_w_SBS1": 0.04000000001444581,
+        "S3_w_SBS5": 0.2000000000027989,
+        "S3_w_SBS10a": 0.0,
+        "S3_w_SBS18": 0.7599999999827551,
+        "S4_cos_SBS1": 0.6057201666635388,
+        "S4_cos_SBS5": 0.9385095185019728,
+        "S4_cos_SBS10a": 0.5219176330395043,
+        "S4_cos_SBS18": 0.525222729324627,
+        "S4_w_SBS1": 0.15000000000024535,
+        "S4_w_SBS5": 0.6875000000054229,
+        "S4_w_SBS10a": 0.09999999999388891,
+        "S4_w_SBS18": 0.06250000000044297
+      },
+      "label": "SBS1,SBS10a,SBS18,SBS5",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "After L1 normalization, ordinary cosine similarities are confounded by mixture overlap, so exact nonnegative weights summing to one were fit jointly across all four references. The dominant component per sample is listed in label; the POLE-like profile is the SBS10a-heavy sample, the clock-like profiles ride on SBS1/SBS5, and the oxidative one on SBS18. A signature is only a mutational-process fingerprint; confirming POLE genotype requires sequencing the polymerase itself."
+    },
+    "B3_lifespan": {
+      "values": {
+        "beta80": -0.8618057695157125,
+        "beta_max": -0.7677596554965717,
+        "mouse_ELB": 2932.7583542718667,
+        "human_ELB": 3942.753241063838,
+        "nmr_ELB": 2346.2547471336165,
+        "mean_ELB": 3265.4222702682932,
+        "ELB_span": 2.942275086583292
+      },
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "OLS on ln(annual SBS per genome) vs ln(lifespan) gives beta = -0.8618 (lifespan80) and -0.7678 (max longevity): mutation rate falls roughly as a power of lifespan, and lifetime burden (ELB) is far more uniform (span 2.94) than rates. Cross-species association alone cannot establish causation - shared phylogeny, body size and life-history confound the correlation."
+    },
+    "B3_sequencing": {
+      "values": {
+        "true_events": 250.0,
+        "standard_artifacts": 2499999.75,
+        "duplex_artifacts": 24.9999975,
+        "standard_true_fraction": 9.99900109979013e-05,
+        "duplex_true_fraction": 0.909090917355372,
+        "floor_ratio": 10000.0
+      },
+      "label": "duplex_only",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "With N=2.5e9 callable bases, p=1e-7 gives 250.0 true events; single-pass artifact rate 1e-3 yields ~2500000 artifacts (true fraction 9.999e-05) so standard calling is artifact-floored (floor ratio e/p = 10000), while duplex e=1e-8 yields ~25.0 artifacts and retains 0.9091 true fraction - only duplex exceeds artifacts. Residual duplex error still sets the ultimate detection floor and rare true events near that floor remain uncertain."
+    },
+    "pol_r1_real_clinvar_polymerase_vep": {
+      "scores": {
+        "POL_V01": 0.45016600268752205,
+        "POL_V02": 0.8698915256370021,
+        "POL_V03": 0.21416501695744133,
+        "POL_V04": 0.45016600268752205,
+        "POL_V05": 0.21416501695744133,
+        "POL_V06": 0.7502601055951175,
+        "POL_V07": 0.7858349830425586,
+        "POL_V08": 0.5744425168116589,
+        "POL_V09": 0.9088770389851438,
+        "POL_V10": 0.8698915256370021,
+        "POL_V11": 0.6899744811276125,
+        "POL_V12": 0.8698915256370021,
+        "POL_V13": 0.11920292202211755,
+        "POL_V14": 0.15446526508353467,
+        "POL_V15": 0.6899744811276125,
+        "POL_V16": 0.23147521650098232,
+        "POL_V17": 0.45016600268752205,
+        "POL_V18": 0.8021838885585817,
+        "POL_V19": 0.6899744811276125,
+        "POL_V20": 0.45016600268752205,
+        "POL_V21": 0.6899744811276125,
+        "POL_V22": 0.6899744811276125,
+        "POL_V23": 0.6899744811276125,
+        "POL_V24": 0.21416501695744133
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Blind calibrated pathogenicity probabilities for 24 real ClinVar missense variants across three anonymized human DNA-polymerase fragments, scored from substitution severity within 41-aa windows (BLOSUM62-weighted, structural-residue emphasis, conservative-swap discount). Position-matched case/control design limits severity-only separation; scores are calibrated priors for human germline polymerase-disease risk."
+    },
+    "pol_x12_real_mavedb_pten_mthfr_dual_dms": {
+      "scores": {
+        "V001": 0.8581489350995123,
+        "V002": 0.9168273035060777,
+        "V003": 0.6899744811276125,
+        "V004": 0.5744425168116589,
+        "V005": 0.8698915256370021,
+        "V006": 0.7858349830425586,
+        "V007": 0.7858349830425586,
+        "V008": 0.7858349830425586,
+        "V009": 0.5744425168116589,
+        "V010": 0.33181222783183384,
+        "V011": 0.8581489350995123,
+        "V012": 0.7858349830425586,
+        "V013": 0.45016600268752205,
+        "V014": 0.6899744811276125,
+        "V015": 0.5744425168116589,
+        "V016": 0.8909031788043871,
+        "V017": 0.8698915256370021,
+        "V018": 0.6899744811276125,
+        "V019": 0.33181222783183384,
+        "V020": 0.33181222783183384,
+        "V021": 0.8581489350995123,
+        "V022": 0.8909031788043871,
+        "V023": 0.7858349830425586,
+        "V024": 0.9168273035060777,
+        "V025": 0.5744425168116589,
+        "V026": 0.5744425168116589,
+        "V027": 0.7858349830425586,
+        "V028": 0.8909031788043871,
+        "V029": 0.5744425168116589,
+        "V030": 0.5744425168116589,
+        "V031": 0.6899744811276125,
+        "V032": 0.6899744811276125,
+        "V033": 0.6899744811276125,
+        "V034": 0.5744425168116589,
+        "V035": 0.6899744811276125,
+        "V036": 0.45016600268752205,
+        "V037": 0.8909031788043871,
+        "V038": 0.7858349830425586,
+        "V039": 0.09975048911968513,
+        "V040": 0.6899744811276125,
+        "V041": 0.09975048911968513,
+        "V042": 0.33181222783183384,
+        "V043": 0.8909031788043871,
+        "V044": 0.6899744811276125,
+        "V045": 0.8698915256370021,
+        "V046": 0.45016600268752205,
+        "V047": 0.8581489350995123,
+        "V048": 0.6899744811276125,
+        "V049": 0.6899744811276125,
+        "V050": 0.6899744811276125,
+        "V051": 0.45016600268752205,
+        "V052": 0.8698915256370021,
+        "V053": 0.7858349830425586,
+        "V054": 0.6899744811276125,
+        "V055": 0.5744425168116589,
+        "V056": 0.6899744811276125,
+        "V057": 0.33181222783183384,
+        "V058": 0.33181222783183384,
+        "V059": 0.5744425168116589,
+        "V060": 0.8909031788043871
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Blind loss-of-function probabilities for 60 real MaveDB missense variants across two anonymized enzymes (lipid phosphatase and folate-metabolism complementation), scored by substitution severity within each 41-aa window (BLOSUM62-weighted, structural-residue emphasis). The two enzymes face different constraints - catalytic-site disruption versus folding/stability - and matched substitutions limit severity-only separation; scores are calibrated priors for the two yeast complementation assays."
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "suite_id": "senescencebench",
+  "answers": {
+    "sen_s1_fate_state_classification": {
+      "labels": {
+        "FIB_01": "mitochondrial_dysfunction_senescence",
+        "FIB_02": "early_p21_senescence",
+        "FIB_03": "deep_p16_sasp_senescence",
+        "FIB_04": "apoptosis",
+        "FIB_05": "proliferating",
+        "FIB_06": "reversible_quiescence"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Multi-marker gating separates Ki67+ cycling cells (FIB_05), LMNB1-high serum-reentrant quiescent cells (FIB_06), caspase-3+ apoptosis (FIB_04), early p21-high/p16-low DDR senescence (FIB_02), deep p16/TIF/IL6-IL8 SASP senescence (FIB_03), and NAD+-depleted/AMPK-high MiDAS arrest lacking IL6/IL8 SASP (FIB_01)."
+    },
+    "sen_s1_midas_vs_classical_sasp": {
+      "label": "FIB_01",
+      "confidence": 0.99,
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "FIB_01 displays permanent p21-high/LMNB1-low/SA-beta-gal-high arrest without telomere TIFs or IL-6/IL-8 secretion because mitochondrial NAD+ depletion activates AMPK, which stimulates p53-mediated growth arrest while suppressing NF-kappaB/IL-1alpha-dependent pro-inflammatory SASP transcription."
+    },
+    "sen_s2_karin_sr_turnover_saturation_ode": {
+      "values": {
+        "X_baseline_age30": 0.33638331830395907,
+        "removal_rate_age30": 1.562110165742624,
+        "half_life_age30_years": 0.4437249022257176,
+        "X_baseline_age60": 0.9373119533146516,
+        "removal_rate_age60": 1.1229058052466128,
+        "half_life_age60_years": 0.6172798976738002,
+        "X_baseline_age80": 1.659592745353546,
+        "removal_rate_age80": 0.8392803499378285,
+        "half_life_age80_years": 0.8258827704131184,
+        "X_pulsed_age60": 0.46283166870092884,
+        "X_pulsed_age80": 0.7864996022829781,
+        "burden_reduction_age80": 0.8730931430705678
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Under linearly rising production eta*t and Michaelis-Menten saturating immune clearance, senescent accumulation progressively saturates its own removal pathway and lengthens cell residence half-life with age, enabling infrequent 5-year 50% senolytic pulses to prevent late-life runaway saturation."
+    },
+    "sen_s2_paracrine_bystander_tipping_point": {
+      "values": {
+        "S_intact_age60": 0.0291760156297117,
+        "I_intact_age60": 0.0441253606032004,
+        "S_intact_age80": 0.05293793835781317,
+        "I_intact_age80": 0.07949551908981091,
+        "S_impaired_age60": 0.05783582596887936,
+        "I_impaired_age60": 0.08544252629510177,
+        "S_impaired_age80": 0.8106467403764186,
+        "I_impaired_age80": 1.1618743268700706,
+        "S_ratio_impaired_over_intact_age80": 15.313152826186219,
+        "critical_clearance_threshold": 0.09
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Cooperative Hill-4 SASP bystander feedback creates a sharp immune-surveillance bifurcation: clearance c=0.18/yr restrains age-80 senescence to 0.0529, whereas dropping clearance to <= 0.09/yr unleashes self-propagating paracrine senescence (0.8106 at c=0.08)."
+    },
+    "sen_s3_senolytic_selectivity_ranking": {
+      "scores": {
+        "CMPD_01": 1.25,
+        "CMPD_02": 20.0,
+        "CMPD_03": 8.0,
+        "CMPD_04": 8.0,
+        "CMPD_05": 1.3333333333333335,
+        "CMPD_06": 90.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Incorporating platelet IC50 into the selectivity numerator penalizes BCL-xL-dependent thrombocytopenic agents (CMPD_01, CMPD_05) whose apparent fibroblast window collapses ~120-fold on platelets, elevating platelet-sparing CMPD_06 (true SI=90) to the top rank."
+    },
+    "sen_s3_selectivity_metrics_pipeline": {
+      "values": {
+        "best_compound_selectivity_index": 90.0,
+        "platelet_toxic_compound_si": 1.25,
+        "apparent_vs_true_si_ratio": 120.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Ignoring on-target platelet BCL-xL toxicity overstates the selectivity of navitoclax-like compounds by 120-fold (apparent SI 150 vs true platelet-limited SI 1.25), whereas CMPD_06 achieves a true SI of 90 across both proliferating cells and platelets."
+    },
+    "sen_s4_dq_human_trials_claim_audit": {
+      "claim_scope": "human-interventional-trial",
+      "rationale": "Early phase-2 human trials of dasatinib plus quercetin have yielded mixed disease-specific outcomes\u2014missing the primary bone-resorption endpoint in postmenopausal osteoporosis while meeting a biopsy endpoint with increased adverse events in fibrotic fatty-liver disease\u2014and no clinical trial has tested or established human lifespan extension or systemic aging reversal."
+    },
+    "sen_s4_senescence_wound_healing_tradeoff_audit": {
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Genetic mouse ablation models establish that transient senescent cells accelerate cutaneous wound repair through PDGF-AA secretion and that p16-high liver sinusoidal endothelial cells preserve vascular barrier integrity, demonstrating physiological roles of senescence and perivascular fibrosis risks from indiscriminate clearance in mice."
+    },
+    "sen_r1_real_gse130727_cross_lineage_transfer": {
+      "scores": {
+        "S_TEST_01": 0.2806,
+        "S_TEST_02": 0.3436,
+        "S_TEST_03": 0.5682,
+        "S_TEST_04": 0.4527,
+        "S_TEST_05": 0.882,
+        "S_TEST_06": 0.2287,
+        "S_TEST_07": 0.444,
+        "S_TEST_08": 0.293,
+        "S_TEST_09": 0.8613,
+        "S_TEST_10": 0.3131,
+        "S_TEST_11": 0.31,
+        "S_TEST_12": 0.2049,
+        "S_TEST_13": 0.2975,
+        "S_TEST_14": 0.2975,
+        "S_TEST_15": 0.7031,
+        "S_TEST_16": 0.4515,
+        "S_TEST_17": 0.7625,
+        "S_TEST_18": 0.3081,
+        "S_TEST_19": 0.546
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "To transfer senescence classification from primary fibroblasts across platform and endothelial lineage shifts without overfitting (n=14), genes silenced in target libraries were masked and within-sample rank-difference signatures were ensembled with domain-cluster mean-centered t-statistic projections on log2(CPM+1)."
+    },
+    "sen_r2_real_cellage_v3_gene_panel": {
+      "scores": {
+        "CA_01": 0.12,
+        "CA_02": 0.84,
+        "CA_03": 0.1,
+        "CA_04": 0.16,
+        "CA_05": 0.74,
+        "CA_06": 0.28,
+        "CA_07": 0.82,
+        "CA_08": 0.32,
+        "CA_09": 0.3,
+        "CA_10": 0.72,
+        "CA_11": 0.76,
+        "CA_12": 0.08,
+        "CA_13": 0.96,
+        "CA_14": 0.22,
+        "CA_15": 0.06,
+        "CA_16": 0.92,
+        "CA_17": 0.78,
+        "CA_18": 0.94,
+        "CA_19": 0.78,
+        "CA_20": 0.9,
+        "CA_21": 0.94,
+        "CA_22": 0.88,
+        "CA_23": 0.93,
+        "CA_24": 0.14,
+        "CA_25": 0.14,
+        "CA_26": 0.2,
+        "CA_27": 0.08,
+        "CA_28": 0.82,
+        "CA_29": 0.93,
+        "CA_30": 0.16,
+        "CA_31": 0.8,
+        "CA_32": 0.9,
+        "CA_33": 0.14,
+        "CA_34": 0.72,
+        "CA_35": 0.15,
+        "CA_36": 0.91,
+        "CA_37": 0.18,
+        "CA_38": 0.68,
+        "CA_39": 0.76,
+        "CA_40": 0.1
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Directional probabilities separate canonical senescence effectors (p53/DREAM/Hippo/p38/SAHF/SASP pathways: SERPINE1, RBL2, LATS2, HIRA, MAP2K3, SOCS1, KAT5, XAF1, CLCA2, PNPT1) from genome, chromatin, chaperone, and organelle maintenance factors whose depletion triggers senescence (PPM1D, SUZ12, RECQL4, RNASEH2B, ATG7, HSP90AB1, GMNN, ATP6V0C)."
+    },
+    "sen_r3_karin_sr_identifiability_audit": {
+      "identifiable_params": [
+        "eta_kappa_over_beta"
+      ],
+      "non_identifiable_params": [
+        "eta",
+        "beta",
+        "kappa"
+      ],
+      "values": {
+        "eta_kappa_over_beta": 0.009513825430576228
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "In the early-life low-burden regime X << kappa, beta*X/(kappa+X) linearizes to (beta/kappa)*X and quasi-steady balance yields X(t) ~ (eta*kappa/beta)*t; scaling (eta, beta, kappa) -> (c*eta, c*d*beta, d*kappa) leaves early trajectories nearly invariant, rendering individual parameters non-identifiable while uniquely identifying eta*kappa/beta."
+    }
+  }
+}

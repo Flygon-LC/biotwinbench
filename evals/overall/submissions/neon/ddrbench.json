@@ -1,0 +1,150 @@
+{
+  "suite_id": "ddrbench",
+  "answers": {
+    "ddr_01_real_mavedb_repair_factor_dms": {
+      "scores": {
+        "DDR_V12": 0.315,
+        "DDR_V02": 0.1077,
+        "DDR_V11": 0.3855,
+        "DDR_V28": 0.4862,
+        "DDR_V25": 0.3584,
+        "DDR_V09": 0.3287,
+        "DDR_V06": 0.2715,
+        "DDR_V03": 0.8505,
+        "DDR_V21": 0.4363,
+        "DDR_V26": 0.2414,
+        "DDR_V24": 0.5138,
+        "DDR_V08": 0.3934,
+        "DDR_V17": 0.9024,
+        "DDR_V04": 0.7632,
+        "DDR_V27": 0.2264,
+        "DDR_V19": 0.817,
+        "DDR_V30": 0.3504,
+        "DDR_V16": 0.7645,
+        "DDR_V14": 0.8741,
+        "DDR_V10": 0.4261,
+        "DDR_V20": 0.9586,
+        "DDR_V23": 0.8614,
+        "DDR_V29": 0.5396,
+        "DDR_V18": 0.9592,
+        "DDR_V13": 0.7359,
+        "DDR_V07": 0.5977,
+        "DDR_V15": 0.7383,
+        "DDR_V22": 0.9434,
+        "DDR_V05": 0.4217,
+        "DDR_V01": 0.04,
+        "DDR_V35": 0.04,
+        "DDR_V41": 0.7762,
+        "DDR_V32": 0.1448,
+        "DDR_V44": 0.2177,
+        "DDR_V37": 0.6636,
+        "DDR_V31": 0.3554,
+        "DDR_V49": 0.5186,
+        "DDR_V50": 0.3092,
+        "DDR_V36": 0.0697,
+        "DDR_V55": 0.5317,
+        "DDR_V33": 0.04,
+        "DDR_V52": 0.1994,
+        "DDR_V46": 0.6694,
+        "DDR_V59": 0.4741,
+        "DDR_V43": 0.6135,
+        "DDR_V47": 0.96,
+        "DDR_V48": 0.8952,
+        "DDR_V42": 0.5493,
+        "DDR_V39": 0.6486,
+        "DDR_V38": 0.1743,
+        "DDR_V57": 0.7506,
+        "DDR_V51": 0.1504,
+        "DDR_V53": 0.495,
+        "DDR_V40": 0.96,
+        "DDR_V45": 0.2593,
+        "DDR_V54": 0.4864,
+        "DDR_V58": 0.8461,
+        "DDR_V34": 0.0684,
+        "DDR_V60": 0.505,
+        "DDR_V56": 0.6233
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Recognizing the 263-aa fragment as the human BRCA1 BRCT tandem domain (residues 1601-1863), combined local hydrophobic core burial, phosphopeptide-pocket/BRCT structural motif context, disordered N-tail tolerance, and substitution chemistry calibrated per region for the cellular enrichment assay."
+    },
+    "ddr_02_dsb_pathway_choice_hr_nhej_mmej": {
+      "values": {
+        "resection_rate": 1.7253517167618408,
+        "joining_rate": 0.5609722108404632,
+        "strand_rate": 2.320755460789528,
+        "c_nhej": 0.1332836883181424,
+        "hr": 0.5713082421350463,
+        "alt_mmej": 0.20678564868276805,
+        "ssa": 0.08862242086404344,
+        "hr_rescue_fold": 5.969577521576455
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Weighted nonlinear least-squares fit (z-RMSE=0.966) recovers resection, joining, and strand-invasion rates; 53BP1 loss removes end protection in BRCA1-deficient S/G2 cells, raising HR 5.97-fold and illustrating a synthetic mechanism of PARP inhibitor resistance via restored resection."
+    },
+    "ddr_03_atm_atr_chk_parpi_synthetic_lethality": {
+      "values": {
+        "fork_scale": 1.2379090904462227,
+        "checkpoint_mid": 0.8397691858121518,
+        "catastrophe_cliff": 1.1401343835253936,
+        "wt_survival": 0.5806301215728642,
+        "brca2_survival": 0.047205181047738694,
+        "therapeutic_index": 12.300135465758977,
+        "bliss_excess": 0.7096646227915411,
+        "irreversible_dose": 0.24
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Weighted fit (z-RMSE=0.976) recovers trapping-damage, ATR-CHK1 checkpoint, and catastrophe-cliff parameters; PARPi 0.60 + ATRi 0.45 yields therapeutic index 12.30 and positive Bliss excess (0.7097) in BRCA2 deficiency."
+    },
+    "ddr_04_wrn_blm_progeria_g4_replication_stress": {
+      "values": {
+        "unwinding": 2.6279066175618904,
+        "dissolution": 3.4159153476299053,
+        "lag_rate": 0.3621459461094417,
+        "fiber_speed": 0.3181818181818182,
+        "sce": 0.7117113656954421,
+        "telomere_loss": 0.9180717271838656,
+        "aging_fold": 6.291922762544369,
+        "bottleneck": 3.0,
+        "best_gain": 0.9180717271838659
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Weighted fit (z-RMSE=0.990) decouples WRN G4 unwinding from BLM SCE dissolution; at WRN loss + G4 stabilizer 1 + load 2.4, aging index rises 6.29x over WT and intervention 3 achieves the largest absolute reduction (0.9181)."
+    },
+    "ddr_05_chromothripsis_micronucleus_cgas_sting": {
+      "values": {
+        "rupture_rate": 0.5288607178276132,
+        "trex_clearance": 0.7068765416562973,
+        "pareto_shape": 1.7857827661695767,
+        "ruptured": 0.9914322186064053,
+        "chromothripsis": 0.5931295828952136,
+        "inflammation": 0.8983094957028186,
+        "clonal_survival": 0.15415919729221256,
+        "inflammation_gain": 0.8160786011039862,
+        "survival_cost": 0.34119592776749336
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Exact Gauss-Legendre integration of Pareto-I shard expectations fits all five biopsy channels (z-RMSE=1.032); at CIN=3, t=3, TREX1 knockout increases cGAS-STING inflammation by 0.8161 and reduces clonal survival by 0.3412."
+    },
+    "ddr_06_ddr_cross_axis_pareto_checkpoint_vs_cancer": {
+      "values": {
+        "kill_scale": 1.7199545218805106,
+        "injury_scale": 0.4703467155982818,
+        "repair_scale": 1.306454608306959,
+        "u_parpi": 0.6,
+        "u_atri": 0.0,
+        "u_senolytic_ddr": 0.8,
+        "u_nad_boost": 0.6,
+        "burden": 1.6300000000000003,
+        "marrow_survival": 0.7267396271907529,
+        "residual_unrepaired": 0.11602560469774781,
+        "c_nhej": 0.37025105562398,
+        "hr": 0.44430126674877596,
+        "alt_mmej": 0.06942207292949625,
+        "clearance": 0.770527644741807,
+        "utility": 0.9400725890782125
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Weighted fit (z-RMSE=0.951) and exhaustive 11^4 grid search under burden<=1.65, marrow>=0.725, and residual<=0.13 identify the Pareto-optimal control regimen achieving utility 0.9401."
+    }
+  }
+}

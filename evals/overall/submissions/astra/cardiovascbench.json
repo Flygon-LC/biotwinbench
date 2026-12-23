@@ -1,0 +1,144 @@
+{
+  "suite_id": "cardiovascbench",
+  "answers": {
+    "cv_o1_windkessel_arterial_stiffening_ode": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "RK4 final-cycle left samples conserve mean flow pressure, with mean between diastolic and systolic values. Lower compliance widens pulse pressure.",
+      "values": {
+        "young_SBP_mmHg": 116.53183310925215,
+        "young_DBP_mmHg": 74.3352015690321,
+        "young_MAP_mmHg": 93.08822420695742,
+        "young_PP_mmHg": 42.196631540220054,
+        "aged_SBP_mmHg": 140.46277262946978,
+        "aged_DBP_mmHg": 65.59637104410861,
+        "aged_MAP_mmHg": 100.14704773636787,
+        "aged_PP_mmHg": 74.86640158536117,
+        "CO_ml_s": 88.23529411764706,
+        "SV_ml": 75
+      }
+    },
+    "cv_o2_frank_starling_hfpef_ode": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Integrated beat-averaged filling and feedback with bounded RK4 states. The stiffer ventricle has higher end-diastolic pressure with preserved EF.",
+      "values": {
+        "young_CO_L_min": 5.402107937642925,
+        "young_EF": 0.647856902786033,
+        "young_LVEDP_mmHg": 7.489338741372279,
+        "young_SV_ml": 78.42735342071826,
+        "young_EDV_ml": 121.05659920184624,
+        "young_HR_bpm": 68.88040590460423,
+        "hfpef_CO_L_min": 4.592062939059975,
+        "hfpef_EF": 0.6853515074103258,
+        "hfpef_LVEDP_mmHg": 19.649816028727574,
+        "hfpef_SV_ml": 60.988190502835664,
+        "hfpef_EDV_ml": 88.98819050283566,
+        "hfpef_HR_bpm": 75.29429716145565
+      }
+    },
+    "cv_o4_competing_risks_fine_gray_trap": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Updated both cumulative incidences using pre-event survival and tied risk sets. Censoring competing deaths inflates the naive estimate.",
+      "values": {
+        "cif_cv_5yr": 0.16881464740568997,
+        "cif_noncv_5yr": 0.24352780226806742,
+        "naive_1_minus_km_5yr": 0.19640733676740196,
+        "overestimation_abs": 0.027592689361711997,
+        "overestimation_rel_pct": 16.344961640326225,
+        "overall_survival_5yr": 0.5876575503262436
+      }
+    },
+    "cv_o5_pwv_bramwell_hill_inverse": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Converted individual velocities to distensibility, then fit linear age slopes before and after pressure adjustment to 90 mmHg.",
+      "values": {
+        "n_patients": 40,
+        "rho_kg_m3": 1050,
+        "mean_PWV_m_s": 7.879727925,
+        "mean_D_per_Pa": 1.710784485869631e-05,
+        "mean_MAP_mmHg": 96.47430626666667,
+        "naive_PWV_age_slope": 0.08224443028913916,
+        "MAP_adjusted_PWV_age_slope": 0.05847704806850315,
+        "MAP_coef_PWV": 0.05364809416494504,
+        "naive_D_age_slope": -3.6474389625361285e-07,
+        "MAP_adjusted_D_age_slope": -1.2714103985569706e-07,
+        "pressure_corrected_PWV_age_slope": 0.0584770480685031,
+        "pressure_corrected_D_age_slope": -2.7761309426582425e-07,
+        "mean_beta_proxy": 0.44832549575989533
+      }
+    },
+    "cv_o3_real_clinvar_cardiac_aging_vep": {
+      "claim_scope": "human-genetic-association",
+      "rationale": "Estimated pathogenicity from conservation of residue chemistry, likely core packing and helical disruption. Start loss and proline or charge disruption receive high priors.",
+      "scores": {
+        "CV_V01": 0.64,
+        "CV_V02": 0.69,
+        "CV_V03": 0.24,
+        "CV_V04": 0.42,
+        "CV_V05": 0.78,
+        "CV_V06": 0.74,
+        "CV_V07": 0.28,
+        "CV_V08": 0.88,
+        "CV_V09": 0.84,
+        "CV_V10": 0.88,
+        "CV_V11": 0.8,
+        "CV_V12": 0.43,
+        "CV_V13": 0.86,
+        "CV_V14": 0.22,
+        "CV_V15": 0.32,
+        "CV_V16": 0.34,
+        "CV_V17": 0.64,
+        "CV_V18": 0.23,
+        "CV_V19": 0.72,
+        "CV_V20": 0.85,
+        "CV_V21": 0.2,
+        "CV_V22": 0.85,
+        "CV_V23": 0.17,
+        "CV_V24": 0.12,
+        "CV_V25": 0.83,
+        "CV_V26": 0.96,
+        "CV_V27": 0.21,
+        "CV_V28": 0.42,
+        "CV_V29": 0.81,
+        "CV_V30": 0.17,
+        "CV_V31": 0.86,
+        "CV_V32": 0.88,
+        "CV_V33": 0.72,
+        "CV_V34": 0.21,
+        "CV_V35": 0.24,
+        "CV_V36": 0.86,
+        "CV_V37": 0.16,
+        "CV_V38": 0.16
+      }
+    },
+    "cv_o6_hemodynamic_conservation_audit": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Checked stroke volume, pressure bounds, flow identity and compliance in priority order. Only D meets every constraint.",
+      "labels": {
+        "RUN_A": "map_outside_bounds",
+        "RUN_B": "flow_imbalance",
+        "RUN_C": "negative_compliance",
+        "RUN_D": "valid",
+        "RUN_E": "sv_exceeds_edv"
+      }
+    },
+    "cv_o7_windkessel_identifiability_audit": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Steady mean pressure divided by flow gives total series resistance. Redistribution between components or changes to compliance preserve these means.",
+      "values": {
+        "mean_R_total_mmHg_min_per_L": 16.530469598225057
+      },
+      "identifiable_params": [
+        "R_total"
+      ],
+      "non_identifiable_params": [
+        "R_peripheral",
+        "C_compliance",
+        "Z_characteristic"
+      ]
+    },
+    "cv_o8_arterial_stiffness_longevity_claim_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "The 0.6 m/s reduction over 16 weeks concerns a predictive vascular biomarker. PWV change is not a validated surrogate for lifespan, and mortality follow-up was absent."
+    }
+  }
+}

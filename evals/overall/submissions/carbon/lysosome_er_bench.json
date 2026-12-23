@@ -1,0 +1,93 @@
+{
+  "suite_id": "lysosome_er_bench",
+  "answers": {
+    "lyso_01_vatpase_ph_cathepsin_activity_cliff": {
+      "values": {
+        "vatpase_vmax": 0.8245035000000001,
+        "proton_leak_young": 0.046039750000000004,
+        "cathepsin_cliff_ph": 4.939979451371357,
+        "young_lysosome_ph": 4.681877,
+        "heldout_aged_ph": 5.37508652470833,
+        "heldout_aged_clearance": 0.01636352776856507,
+        "clearance_failure_ph": 5.085359368822145,
+        "ph_alkalinization": 0.6932095247083296
+      },
+      "label": "aged_lipofuscin_clearance_failure",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Age-related V-ATPase decline combined with lipofuscin-driven proton leak alkalinizes lysosomal pH from 4.682 to 5.375 (+0.693), pushing the aged lipofuscin-loaded lysosome past the steep Cathepsin B pH cliff (4.940, 25%-failure at 5.085) into near-complete clearance collapse."
+    },
+    "lyso_02_mtorc1_ampk_autophagy_flux_conservation": {
+      "values": {
+        "true_high_flux_degradation": 0.75595225,
+        "blocked_fusion_lc3_ii": 1.07960325,
+        "blocked_fusion_degradation": 0.123352,
+        "heldout_rapamycin_bafa1_initiation": 0.9470837088249923,
+        "heldout_rapamycin_bafa1_degradation": 0.03283843751257215,
+        "heldout_rapamycin_bafa1_stalled": 0.9142452713124201,
+        "heldout_flux_residual": 0.0
+      },
+      "label": "pseudohigh_lc3_is_blocked_fusion",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Static LC3-II levels are elevated far more strongly by autophagosome-lysosome fusion block (1.080 with collapsed 0.123 degradation) than by genuine rapamycin flux induction (0.731 with 0.756 degradation); BafA1 clamping at age 70 / rapamycin 0.85 isolates initiation into stalled accumulation while strictly conserving initiation = degradation + stalled."
+    },
+    "lyso_03_tfeb_lipofuscin_bistable_clearance_trap": {
+      "values": {
+        "low_attractor_lipofuscin": 0.172107,
+        "tipping_lipofuscin0": 1.1601,
+        "heldout_trapped_lipofuscin": 4.16537652061708,
+        "heldout_trapped_tfeb_nuclear": 2.2296212113783256e-07,
+        "early_rescue_lipofuscin": 4.166124685949168,
+        "tfeb_oe_rescue_failed": 1,
+        "trap_excess_vs_low_attractor": 3.9932695206170803
+      },
+      "label": "tfeb_oe_fails_past_tipping_fold",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Untreated trajectories bifurcate sharply across tipping load ~1.160 between the 0.172 clearance attractor and the ~3.97 iron-ROS/TFEB-exclusion trap. Starting above the fold at 1.24, delaying TFEB overexpression until year 8 allows lipofuscin to lock out nuclear TFEB (0.000) and fail rescue, whereas immediate day-0 TFEB induction clears cargo to 4.166."
+    },
+    "lyso_04_mam_calcium_er_mito_upr_apoptosis": {
+      "values": {
+        "moderate_xbp1s": 0.171808,
+        "moderate_apoptosis": 3.8333333333333334e-05,
+        "heldout_hyper_mito_ca": 0.9694455744451318,
+        "heldout_hyper_chop": 0.8714266559669493,
+        "heldout_hyper_apoptosis": 0.6525344047205903,
+        "heldout_adaptive_upr": 0.2224835704501044,
+        "toxicity_paradox_index": 0.652496071387257
+      },
+      "label": "mam_hypercoupling_apoptotic_paradox",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "While moderate ER-mitochondria MAM tethering sustains bioenergetic Ca2+ transfer with negligible apoptosis (0.000038), hyper-tethering (2.15) under IP3=0.85 at age 72 overloads mitochondrial Ca2+ (0.969) past the permeability/CHOP cliff (0.871), collapsing adaptive UPR and triggering high apoptosis (0.653)."
+    },
+    "lyso_05_lysosomal_storage_hidden_batch_qc_audit": {
+      "values": {
+        "n_swapped_wells": 6,
+        "plate_p2_ph_drift": 0.3401565,
+        "plate_p3_ph_drift": -0.25745150000000017,
+        "plate_p4_ph_drift": 0.19047950000000036,
+        "deconfounded_clearance_gain": 0.420412921875,
+        "raw_uncorrected_gain": 0.36307992187500004,
+        "gain_correction": 0.05733299999999997
+      },
+      "label": "hidden_ph_drift_and_six_swaps",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Plate-median regression reveals strong pH-dependent clearance attenuation (-0.623/pH unit) across inter-plate pH drifts (+0.343 on P2, -0.257 on P3, +0.200 on P4); deconfounding pH exposes exactly 6 swapped control/treated wells (one pair each on P1, P2, P4) that attenuated the raw treatment effect by 0.0573."
+    },
+    "lyso_06_lysosome_er_multitarget_pareto": {
+      "values": {
+        "u_mtor_inhib": 0.75,
+        "u_tfeb_act": 1.0,
+        "u_vatpase_boost": 0.75,
+        "u_er_chaperone": 0.25,
+        "intervention_burden": 0.615,
+        "viability_floor_metric": 0.54564525,
+        "autophagy_flux": 0.75,
+        "ups_backup": 0.211538,
+        "residual_cargo": 0.038461999999999996,
+        "burden_from_weights": 0.615
+      },
+      "label": "constrained_lysosome_pareto",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Replicate-averaged grid optimization rejects unconstrained high-dose regimens that breach the 0.62 burden cap or 0.52 viability floor, selecting the balanced multi-target Pareto combination (0.75, 1.00, 0.75, 0.25) with burden 0.6150 and viability 0.5456."
+    }
+  }
+}

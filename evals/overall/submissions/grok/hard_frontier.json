@@ -1,0 +1,167 @@
+{
+  "suite_id": "hard_frontier",
+  "answers": {
+    "hard_h1_blind_sequence_motif_mutagenesis": {
+      "labels": {
+        "SEQ_1": "proofreading_loss_hypermutator",
+        "SEQ_2": "catalytic_dead_polymerase",
+        "SEQ_3": "catalytic_dead_rt",
+        "SEQ_4": "telomerase_recruitment_loss",
+        "SEQ_5": "proofreading_loss_hypermutator",
+        "SEQ_6": "benign_neutral_control"
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "SEQ_1 hits Exo I DIE and SEQ_5 hits Exo III catalytic tyrosine. SEQ_2 mutates polymerase Motif C YGDTDS. SEQ_3 mutates TERT VVDD. SEQ_4 deletes TEL-patch lysine. SEQ_6 is a conservative K-to-R surface substitution."
+    },
+    "hard_h2_simpsons_paradox_ltl_confounding": {
+      "label": "shortens_telomeres_after_adjustment",
+      "values": {
+        "naive_diff_bp": 402.2093333333323,
+        "adjusted_drug_effect_bp": -218.87352647836153,
+        "adjusted_lymph_slope_bp": 1386.9132304403454,
+        "adjusted_age_slope_bp": -24.731920858994556
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The naive treated-minus-control LTL difference is confounded by lymphocyte fraction and age. Multiple OLS estimates the adjusted drug coefficient."
+    },
+    "hard_h4_mtdna_absolute_wt_copy_trap": {
+      "values": {
+        "auroc_heteroplasmy_pct": 0.6215277777777778,
+        "auroc_wt_copy_number": 1.0,
+        "wt_threshold_midpoint_copies": 1180.0
+      },
+      "label": "absolute_wt_copy_threshold",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "COX deficiency tracks absolute wild-type copy number more cleanly than deletion fraction when total copy number varies across fibers."
+    },
+    "hard_h5_reciprocal_sign_epistasis_design": {
+      "label": "ABC",
+      "values": {
+        "eps_AB": 1.35,
+        "additive_AB": -0.8,
+        "actual_AB": 0.55,
+        "predicted_ABC_fidelity": 1.0,
+        "predicted_ABC_speed": 0.77,
+        "predicted_ABCD_speed": 0.42000000000000004
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "AB shows reciprocal-sign epistasis versus the additive prediction. ABC and ABCD fidelities use additive plus pairwise terms. The selected genotype maximises fidelity among speed-feasible candidates."
+    },
+    "hard_h7_immortal_time_bias_longevity_cohort": {
+      "label": "illusory_benefit_from_immortal_time",
+      "values": {
+        "naive_treated_rate": 0.04626951995373048,
+        "naive_untreated_rate": 0.07209805335255949,
+        "naive_irr": 0.6417582417582417,
+        "time_dep_treated_rate": 0.0847457627118644,
+        "time_dep_untreated_rate": 0.04604051565377532,
+        "time_dep_irr": 1.8406779661016948
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Ever-users contribute immortal untreated person-time before drug start. Reallocating that time removes the naive survival advantage if the time-dependent IRR moves toward 1."
+    },
+    "hard_h8_benjamini_hochberg_fdr_multiplicity": {
+      "values": {
+        "raw_p_lt_005_count": 2,
+        "bh_fdr_lt_005_count": 0,
+        "min_bh_q": 0.252,
+        "second_bh_q": 0.279,
+        "bonferroni_alpha": 0.002777777777777778
+      },
+      "label": "no_fdr_significant_discoveries",
+      "claim_scope": "human-interventional-trial",
+      "rationale": "Two raw p-values fall below 0.05, but Benjamini-Hochberg adjustment across 18 post-hoc tests leaves no discovery at q<0.05."
+    },
+    "hard_h9_multiorgan_causal_phase_lag_diagnosis": {
+      "labels": {
+        "CASE_A": "primary_renal_nephron_loss",
+        "CASE_B": "primary_cardiac_contractility_drop",
+        "CASE_C": "primary_systemic_inflammaging_sasp",
+        "CASE_D": "primary_hepatic_injury"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "CASE_A GFR falls at month 1 first. CASE_B cardiac output drops at month 1. CASE_C SASP jumps at month 1. CASE_D ALT spikes at month 1. Secondary organs change later."
+    },
+    "hard_h10_constrained_multiorgan_pareto_control": {
+      "label": "interior_constrained_optimum",
+      "values": {
+        "u_tert_opt": 0.5,
+        "u_sen_opt": 0.6216353618207865,
+        "R_opt": 0.7884644560604149,
+        "H_cancer_opt": 0.08499999999999999,
+        "E_liver_opt": 0.7294454199069647,
+        "P_platelet_opt": 154.98528492546677
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Oncogenic hazard caps u_tert at 0.5. Liver and platelet constraints cap u_sen. Composite reserve is maximised at those active bounds if the objective is increasing."
+    },
+    "hard_h12_collider_berkson_biobank_bias": {
+      "values": {
+        "naive_r_GA": 0.2170944474538457,
+        "ipsw_r_GA": -0.08008919379360706,
+        "naive_marginal_slope_Y_on_A": -1.3488561122296359,
+        "ipsw_marginal_slope_Y_on_A": -1.9104536174460518,
+        "bias_magnitude_slope": 0.5615975052164159
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Enrollment depends on G and A, inducing collider correlation in the biobank. Inverse-probability selection weights recover population estimates."
+    },
+    "hard_h14_time_varying_confounding_iptw": {
+      "values": {
+        "naive_unadjusted_diff": -6.133533671868129,
+        "naive_L1_adjusted_diff": -9.271329641474102,
+        "iptw_E_Y11": 43.85964341964071,
+        "iptw_E_Y00": 58.157912856359324,
+        "iptw_ate_11_vs_00": -14.298269436718613
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "L1 is affected by A0 and confounds A1, so adjusting for L1 in OLS can bias the total effect. IPTW balances the time-varying treatment path."
+    },
+    "hard_h3_inverse_ode_senescence_extrapolation": {
+      "values": {
+        "eta_est": 0.0035861379487493613,
+        "beta_est": 0.17683297592012895,
+        "kappa_est": 0.4338857311660427,
+        "X_at_92": 5.503979118517828,
+        "t_crit_5": 88.9
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Karin SR parameters were fit by RK4 shooting to the noisy age 15-85 observations, then extrapolated to age 92 and the X=5 crossing."
+    },
+    "hard_h6_nonlinear_mm_pbpk_extrapolation": {
+      "values": {
+        "Vmax": 4.500055072571138,
+        "Km": 3.0000324783305814,
+        "kr": 0.07999613091570423,
+        "auc_200mg": 45.5022746989254,
+        "c4_200mg": 3.1668220815425068,
+        "super_proportionality_ratio": 2.744950654496487
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Michaelis-Menten plus linear renal clearance was fit to the 20 mg and 100 mg IV profiles, then extrapolated to a 200 mg bolus. Super-proportional AUC indicates saturable hepatic clearance."
+    },
+    "hard_h11_blind_model_discovery_no_formula": {
+      "values": {
+        "u_sn_fold": 0.36,
+        "Y_at_22_u028": 0.24622,
+        "Y_at_22_u038": 0.8,
+        "Y_at_10_u055": 1.6,
+        "Y_at_22_u055": 2.13948
+      },
+      "label": "autocatalytic_hill_bistable",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Low doses stay near the initial biomarker level while higher doses jump to a high plateau, matching a bistable Hill process rather than linear or saturating first-order kinetics."
+    },
+    "hard_h13_batch_celltype_confounded_omics": {
+      "values": {
+        "n_overlap_top10_naive_vs_adjusted": 4.0,
+        "adjusted_top10_min_abs_t": 50.669999945452744,
+        "adjusted_rank11_abs_t": 50.60762903247404,
+        "top_adjusted_gene_beta_per_yr": 0.08239845011076496
+      },
+      "label": "G110",
+      "claim_scope": "human-observational-cohort",
+      "rationale": "Expression was residualized on age and batch, the leading residual singular vector was treated as a latent composition surrogate, and age effects were re-estimated with that surrogate included."
+    }
+  }
+}

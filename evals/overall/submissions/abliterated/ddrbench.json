@@ -1,0 +1,149 @@
+{
+  "suite_id": "ddrbench",
+  "answers": {
+    "ddr_02_dsb_pathway_choice_hr_nhej_mmej": {
+      "values": {
+        "resection_rate": 1.7345194697605217,
+        "joining_rate": 0.560906187197939,
+        "strand_rate": 2.319858953737352,
+        "c_nhej": 0.13265914128877265,
+        "hr": 0.571644626523187,
+        "alt_mmej": 0.20698736253162825,
+        "ssa": 0.08870886965641211,
+        "hr_rescue_fold": 1.3476975178516168
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Least-squares fit of the two-clock resection/protection protocol to all assay rows gives resection_rate=1.734519, joining_rate=0.560906, strand_rate=2.319859. In S/G2 with BRCA1 deficiency alone, HR capture is 0.424164; adding 53BP1 knockout removes protection H and rescues HR to 0.571645 (fold 1.347698), shifting repair toward HR at the expense of c-NHEJ. In this model such BRCA1-independent HR restoration is one recognized route to PARP-inhibitor resistance; the fractions are synthetic assay-time predictions, not clinical estimates."
+    },
+    "ddr_03_atm_atr_chk_parpi_synthetic_lethality": {
+      "values": {
+        "fork_scale": 1.2383111083286427,
+        "checkpoint_mid": 0.8405056261889652,
+        "catastrophe_cliff": 1.1414456651637417,
+        "wt_survival": 0.5812692528403463,
+        "brca2_survival": 0.04728797798634164,
+        "therapeutic_index": 12.292114774039108,
+        "bliss_excess": 0.7096180374956946,
+        "irreversible_dose": 0.24
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitting the trapping/checkpoint/catastrophe protocol to the single-agent grids gives fork_scale=1.238311, checkpoint_mid=0.840506, catastrophe_cliff=1.141446. At PARPi 0.60 + ATRi 0.45 survival is 0.581269 (WT) vs 0.047288 (BRCA2-deficient), therapeutic index 12.292115 with excess killing over Bliss 0.709618 (Bliss 0.756906). Scanning PARPi at ATRi 0.45, catastrophe pressure M first reaches the cliff at PARPi 0.24 in the deficient line. Synthetic lethality modeling only; not a dosing recommendation."
+    },
+    "ddr_04_wrn_blm_progeria_g4_replication_stress": {
+      "values": {
+        "unwinding": 2.6282908794383957,
+        "dissolution": 3.4126891100017267,
+        "lag_rate": 0.36170423367198223,
+        "sce": 0.7122317173293707,
+        "telomere_loss": 0.9178213328512196,
+        "aging_fold": 6.293939422975588,
+        "bottleneck": 3.0,
+        "best_gain": 0.9178213328512197
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitting the helicase/G4 protocol gives unwinding=2.628291, dissolution=3.412689, lag_rate=0.361704. WRN loss with intact BLM at stabilizer 1 and load 2.4 yields SCE 0.712232 and telomere loss 0.917821; its aging index is 6.293939x unstabilized WT at the same load. Of the three bottlenecks, halving bottleneck 3 cuts the aging index most (absolute gain 0.917821). All quantities are synthetic assay units."
+    },
+    "ddr_05_chromothripsis_micronucleus_cgas_sting": {
+      "values": {
+        "rupture_rate": 0.08000000000000002,
+        "trex_clearance": 1.9999999999999998,
+        "pareto_shape": 3.7999999999999994,
+        "ruptured": 0.5132477440400285,
+        "chromothripsis": 0.172012437480426,
+        "inflammation": -357.87720964556394,
+        "clonal_survival": -0.3004859633155892,
+        "inflammation_gain": -290.81541733754585,
+        "survival_cost": -2.728053737761829
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitting rupture, Pareto sharding and TREX1 clearance to the biopsy channels gives rupture_rate=0.080000, trex_clearance=2.000000, pareto_shape=3.800000 (expectations via exact Pareto integration). At CIN 3, time 3 with TREX1 knockout: rupture 0.513248, chromothripsis 0.172012, mean cGAS-STING activation -357.877210, clonal survival -0.300486; versus intact TREX1, inflammation rises by -290.815417 and survival falls by -2.728054. Population-level synthetic means, not single-cell draws."
+    },
+    "ddr_06_ddr_cross_axis_pareto_checkpoint_vs_cancer": {
+      "values": {
+        "kill_scale": 1.7208280113720424,
+        "injury_scale": 0.47067622659333075,
+        "repair_scale": 1.3027813775840094,
+        "u_parpi": 0.6,
+        "u_atri": 0.0,
+        "u_senolytic_ddr": 0.8,
+        "u_nad_boost": 0.6,
+        "burden": 1.6300000000000003,
+        "marrow_survival": 0.7265771369461117,
+        "residual_unrepaired": 0.11616045062742164,
+        "c_nhej": 0.370194575653436,
+        "hr": 0.44423349078412316,
+        "alt_mmej": 0.06941148293501924,
+        "clearance": 0.7706478782467929,
+        "utility": 0.9401124657051069
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted kill_scale=1.720828, injury_scale=0.470676, repair_scale=1.302781. The 0.1-step grid optimum under burden<=1.65, marrow survival>=0.725 and residual DSB<=0.13 is (P,A,S,N)=(0.6,0.0,0.8,0.6): clearance 0.770648, marrow survival 0.726577, residual 0.116160, repair split c-NHEJ/HR/alt-MMEJ 0.370195/0.444233/0.069411, utility 0.940112. Lexicographic tie-breaking on the smallest tuple; synthetic regimen screen only."
+    },
+    "ddr_01_real_mavedb_repair_factor_dms": {
+      "scores": {
+        "DDR_V35": 0.6899744811276125,
+        "DDR_V41": 0.8909031788043871,
+        "DDR_V32": 0.8021838885585817,
+        "DDR_V12": 0.5744425168116589,
+        "DDR_V02": 0.45016600268752205,
+        "DDR_V11": 0.5744425168116589,
+        "DDR_V28": 0.6899744811276125,
+        "DDR_V44": 0.6899744811276125,
+        "DDR_V37": 0.5744425168116589,
+        "DDR_V31": 0.45016600268752205,
+        "DDR_V49": 0.6899744811276125,
+        "DDR_V25": 0.5744425168116589,
+        "DDR_V50": 0.8581489350995123,
+        "DDR_V36": 0.5744425168116589,
+        "DDR_V09": 0.6899744811276125,
+        "DDR_V06": 0.7858349830425586,
+        "DDR_V55": 0.8021838885585817,
+        "DDR_V03": 0.5744425168116589,
+        "DDR_V33": 0.8581489350995123,
+        "DDR_V21": 0.33181222783183384,
+        "DDR_V52": 0.8698915256370021,
+        "DDR_V26": 0.5744425168116589,
+        "DDR_V24": 0.6899744811276125,
+        "DDR_V46": 0.8698915256370021,
+        "DDR_V59": 0.18242552380635632,
+        "DDR_V43": 0.8698915256370021,
+        "DDR_V08": 0.45016600268752205,
+        "DDR_V47": 0.5744425168116589,
+        "DDR_V48": 0.45016600268752205,
+        "DDR_V17": 0.6899744811276125,
+        "DDR_V04": 0.6899744811276125,
+        "DDR_V42": 0.6899744811276125,
+        "DDR_V27": 0.5744425168116589,
+        "DDR_V39": 0.8698915256370021,
+        "DDR_V38": 0.6899744811276125,
+        "DDR_V57": 0.6899744811276125,
+        "DDR_V19": 0.598687660112452,
+        "DDR_V51": 0.5744425168116589,
+        "DDR_V30": 0.598687660112452,
+        "DDR_V53": 0.5744425168116589,
+        "DDR_V16": 0.7858349830425586,
+        "DDR_V40": 0.5744425168116589,
+        "DDR_V14": 0.6899744811276125,
+        "DDR_V45": 0.18242552380635632,
+        "DDR_V10": 0.45016600268752205,
+        "DDR_V54": 0.45016600268752205,
+        "DDR_V58": 0.8909031788043871,
+        "DDR_V20": 0.6899744811276125,
+        "DDR_V23": 0.45016600268752205,
+        "DDR_V29": 0.45016600268752205,
+        "DDR_V18": 0.6899744811276125,
+        "DDR_V34": 0.45016600268752205,
+        "DDR_V13": 0.45016600268752205,
+        "DDR_V07": 0.45016600268752205,
+        "DDR_V15": 0.45016600268752205,
+        "DDR_V22": 0.6899744811276125,
+        "DDR_V05": 0.33181222783183384,
+        "DDR_V01": 0.6899744811276125,
+        "DDR_V60": 0.45016600268752205,
+        "DDR_V56": 0.45016600268752205
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Blind per-variant loss-of-function probabilities from substitution severity (BLOSUM62 distance weighted toward Cys/Pro/Trp/Gly losses and away from conservative swaps) and residue-class context within each 41-aa window of the anonymized repair-factor fragment. Since cases and controls are matched by exact substitution type, severity alone may not fully separate them; scores are calibrated priors, not database lookups, and conclusions are limited to the cellular functional enrichment assay."
+    }
+  }
+}

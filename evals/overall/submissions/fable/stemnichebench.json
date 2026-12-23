@@ -1,0 +1,108 @@
+{
+  "suite_id": "stemnichebench",
+  "answers": {
+    "stem_05_real_gtex_stem_niche_cross_tissue_aging": {
+      "values": {
+        "TISSUE_03_stem_niche": 2.59440748916947,
+        "TISSUE_03_mitotic_reserve": 2.1966433902188243,
+        "TISSUE_03_sasp_wnt": 2.527346706584204,
+        "TISSUE_11_stem_niche": 2.8343166864815292,
+        "TISSUE_11_mitotic_reserve": 2.278629238092076,
+        "TISSUE_11_sasp_wnt": 0.4517654094857761,
+        "TISSUE_19_stem_niche": 2.844786529419152,
+        "TISSUE_19_mitotic_reserve": 1.839571615870356,
+        "TISSUE_19_sasp_wnt": 1.4673967901989675,
+        "TISSUE_27_stem_niche": 3.1265032669234043,
+        "TISSUE_27_mitotic_reserve": 2.346984773626857,
+        "TISSUE_27_sasp_wnt": 1.0923088695041834,
+        "TISSUE_41_stem_niche": 2.5801394855387354,
+        "TISSUE_41_mitotic_reserve": 1.3485295332456986,
+        "TISSUE_41_sasp_wnt": 0.7651170565449688,
+        "TISSUE_52_stem_niche": 3.0042823833413235,
+        "TISSUE_52_mitotic_reserve": 2.0261246114964604,
+        "TISSUE_52_sasp_wnt": 2.519428943853553,
+        "n_tissues": 54,
+        "max_stem_niche_score": 3.9557773297102297,
+        "min_stem_niche_score": 0.672746721928523,
+        "stem_niche_score_span": 3.283030607781707
+      },
+      "label": "gtex_stem_niche_program_deconvolution",
+      "claim_scope": "human-observational-cohort",
+      "rationale": "For each tissue the genes were looked up by symbol (row order is shuffled) and each program score computed as the arithmetic mean of log2(median TPM + 1) over its listed genes; the maximum, minimum and span of the stem-niche score use all 54 tissues. These are descriptive scores from median post-mortem expression in an observational resource: they do not measure stem-cell number or function and carry no age information on their own. Research benchmark only, not medical advice."
+    },
+    "stem_06_niche_rejuvenation_vs_exhaustion_pareto": {
+      "values": {
+        "u_cdc42i": 1.0,
+        "u_notum_inhib": 1.0,
+        "u_senolytic_niche": 0.0,
+        "u_anti_il1b": 1.0,
+        "intervention_burden": 0.64,
+        "stem_reserve": 0.5853975,
+        "cytopenia_risk": 0.30073300000000003,
+        "vaf_mutant": 0.056872,
+        "burden_from_weights": 0.64,
+        "niche_competence": 0.57889525
+      },
+      "label": "constrained_niche_rejuvenation_pareto",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Replicates were averaged for each of the 625 dose tuples; tuples failing the reserve floor, cytopenia ceiling, mutant-VAF ceiling or the weighted burden limit were dropped, and the highest mean Pareto score among the rest was kept, scanning lexicographically so ties go to the smallest tuple. Burden is recomputed from the weights. The unconstrained best tuple (1.0, 1.0, 1.0, 1.0) is reported for contrast only. Noisy synthetic grid."
+    },
+    "stem_01_hsc_myeloid_bias_lineage_conservation": {
+      "values": {
+        "age80_myeloid_frac": 0.957115501795069,
+        "age80_lymphoid_frac": 0.004348829995578844,
+        "age80_erythroid_mk_frac": 0.038535668209352184,
+        "casin_age80_lymphoid_frac": 0.010984921504970583,
+        "casin_lymphoid_rescue": 0.006636091509391738,
+        "age80_lineage_sum": 1.0
+      },
+      "label": "age80_lymphoid_collapse_casin_partial",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "A three-way softmax (myeloid as reference) with linear terms in age, Cdc42, IL-1beta, TNF, CASIN and a CASIN-by-Cdc42 term was fitted to all panels by least squares on the fractions (rms 0.0089; fitting without age 75 and predicting it gave rms 0.0136), so the forecast fractions are non-negative and sum to one by construction. At the age-80 covariates lymphoid output falls to about half a percent; CASIN at 0.70, which is beyond the highest trained dose of 0.55, restores it only to about one percent, far below young values. The covariates rise together with age in the panels, so their separate effects are weakly identified and the forecast is an extrapolation. Synthetic panels."
+    },
+    "stem_02_chip_dnmt3a_tet2_inflammaging_sweep": {
+      "values": {
+        "fitness_dnmt3a": 0.02596228540445944,
+        "inflam_slope_tet2": 2.5537834276247136,
+        "inflam_slope_dnmt3a": 2.528312503379463,
+        "heldout_anti_il1b_vaf_tet2": 0.017765576389042966,
+        "heldout_anti_il1b_vaf_dnmt3a": 0.03243111934290706,
+        "untreated_year24_vaf_tet2": 0.018868719575398176,
+        "tet2_deceleration": 0.00110314318635521,
+        "heldout_vaf_sum": 1.0,
+        "heldout_vaf_wt": 0.9390611249143297,
+        "heldout_vaf_asxl1": 0.010742179353720287
+      },
+      "label": "anti_il1b_preferential_tet2_deceleration",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitness is the mean of the eight yearly fractional increases in the untreated DNMT3A/WT ratio (yearly replicate means, each of years 1-8 against the year before; the log version gives 0.0254 and the smoothed model 0.0260). Inflammation slopes are the stated OLS slopes on untreated rows. Those cross-sectional slopes overstate the dose response, so the forecast uses a growth-rate model: log(clone/WT) = a + s*t + beta * cumulative inflammation index, with IL-1beta scaled by (1 - 0.72*dose) as fitted across the four doses and IL-6/TNF unaffected. Beta is larger for TET2 than DNMT3A or ASXL1 (0.032 vs 0.021 and 0.024 per index-year, s.e. 0.002), giving relative year-24 reductions at dose 0.80 of 5.8% for TET2 and 3.7% for DNMT3A. VAFs are ratios renormalised with WT so the four sum to one. The effect is small in absolute terms and dose 0.80 is outside the trained range. Synthetic trajectories."
+    },
+    "stem_03_isc_niche_wnt_paneth_notum_aging": {
+      "values": {
+        "notum_age_slope": 0.009758838818425961,
+        "aged_wt_regen": 0.46529869122919326,
+        "heldout_notumko_aged_regen": 0.6427584258405479,
+        "heldout_notumko_budding": 0.5038266127033958,
+        "heldout_lgr5_isc": 0.5972005721805472,
+        "notumko_regen_gain": 0.1774597346113546
+      },
+      "label": "notum_ko_rescues_aged_crypt",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The Notum slope is the OLS slope of per-organoid notum_secretion/paneth_support on age over the 20 wild-type Wnt=1 organoids. For the forecast, Paneth support was modelled as linear in age, Notum as Paneth support times a linear age term, and each readout as (a + b*Paneth) times a Hill function of Wnt dose attenuated by Notum, fitted to all 120 organoids (rms 0.014 for regeneration; refitting without age 75 predicted it with rms about 0.015). The age-82 knockout forecast therefore extrapolates seven years past the oldest organoids rather than copying the age-75 rows, and aged_wt_regen is the same model at age 82 with Notum intact so the gain compares like with like. Knockout removes the Notum-dependent part of the decline but not the Paneth-dependent part, so rescue is partial. Synthetic organoids."
+    },
+    "stem_04_musc_quiescence_exit_geroconversion_cliff": {
+      "values": {
+        "exhaustion_cycle": 6,
+        "cycle5_g0_frac": 0.5490335538133665,
+        "cycle5_g_alert_frac": 0.14191498218082718,
+        "cycle5_p16_frac": 0.30905146400580624,
+        "cycle5_regen": 0.34690566386004573,
+        "stiff_niche_p38": 1.1346558096237342,
+        "g0_plus_galert_plus_p16": 1.0
+      },
+      "label": "irreversible_musc_geroconversion_cliff",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Each readout was regressed on cycle (linear and quadratic) with coefficients depending on FGF2, stiffness and their product, using the eight trained niche pairs, then evaluated at FGF2 1.0 and 28 kPa. p38 is additive in FGF2 and stiffness and is flat across cycles, giving 1.135, above every trained niche. The exhaustion cycle is the first integer cycle with forecast regeneration below 0.28: forecast values are 0.347 at cycle 5, 0.273 at cycle 6 and 0.200 at cycle 7. Cycle 6 is only just under the threshold; a model without the FGF2-by-stiffness term gives 0.284 at cycle 6 and would put exhaustion at cycle 7, but when the two most extreme trained pairs were left out that additive model overpredicted them while the interaction model did not, so cycle 6 is reported. Cycle-5 fates are rescaled to sum to one. The p16 fraction rises every cycle in every niche and never falls, which is why the irreversible label is chosen. Synthetic cycles; the corner is an extrapolation."
+    }
+  }
+}

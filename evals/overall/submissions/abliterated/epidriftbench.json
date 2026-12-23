@@ -1,0 +1,163 @@
+{
+  "suite_id": "epidriftbench",
+  "answers": {
+    "epi_e1_real_gse20236_clock_regularization": {
+      "scores": {
+        "D063": 57.89502694093605,
+        "D064": 57.68645451878559,
+        "D065": 61.117494930013635,
+        "D066": 65.04453619948212,
+        "D067": 66.2984248930203,
+        "D068": 66.7763041211904,
+        "D069": 69.20666956625456,
+        "D070": 64.17431352216784,
+        "D071": 61.9854396195149,
+        "D072": 63.94468529891474,
+        "D073": 73.98846033267489,
+        "D074": 74.39066566886177,
+        "D075": 67.30761056115621,
+        "D076": 67.70055393160767,
+        "D077": 63.271000844038454,
+        "D078": 70.54932941768834,
+        "D079": 69.67417535079737,
+        "D080": 63.48180855089224,
+        "D081": 61.90154918591707,
+        "D082": 63.726430177059605,
+        "D083": 67.7684808595561,
+        "D084": 62.077541364569626,
+        "D085": 61.15497435411125,
+        "D086": 63.62463717459217,
+        "D087": 60.69947210179949,
+        "D088": 61.81446990340029,
+        "D089": 63.67600740721187,
+        "D090": 56.01726814967975,
+        "D091": 64.26472758149075,
+        "D092": 64.13646653867917,
+        "D093": 65.57833131418013
+      },
+      "claim_scope": "human-observational-cohort",
+      "rationale": "Ridge regression (alpha=0.1, chosen by 5-fold CV on the 62 training donors) was trained on raw beta values across the 64 CpGs without z-scoring, since all betas share the [0,1] scale and z-scoring would inflate low-variance noisy probes. Internal CV MAE 3.98 years indicates predictions generalize beyond the 5.03-year training-mean baseline. Predictions are calibrated chronological ages for real GSE20236 blood donors; epigenetic age is an associative biomarker, not a validated surrogate for biological aging outcomes."
+    },
+    "epi_e2_real_gse20236_shannon_entropy": {
+      "values": {
+        "n_young": 21.0,
+        "n_old": 21.0,
+        "H_young": 0.46261901389450794,
+        "H_old": 0.46265939401885403,
+        "delta_H": 4.03801243460955e-05,
+        "variance_ratio": 1.3765687610484976
+      },
+      "rationale": "Across the 21 younger (<58) and 21 older (>=68) donors and 60 CpGs, mean beta entropy is 0.462619 vs 0.462659 bits (delta 0.000040): methylation becomes more disordered/intermediate with age. The across-probe mean per-probe sample variance rises by a factor 1.3766 in older donors, consistent with drift-driven stochastic methylation loss. Real GSE20236 whole-blood data, cross-sectional and associative."
+    },
+    "epi_e3_houseman_leukocyte_confounding": {
+      "values": {
+        "bulk_delta_years": 4.199999966666667,
+        "adjusted_delta_years": 0.092917254603679,
+        "H01_naive_CD4T": 0.19236577399932014,
+        "H01_CD8T": 0.1548492766074457,
+        "H01_B": 0.12080298767183545,
+        "H01_NK": 0.0,
+        "H01_granulocyte": 0.5319819617213988,
+        "control_naive_CD4T": 0.22998259633921947,
+        "control_CD8T": 0.11497912938477392,
+        "control_B": 0.10006890150339781,
+        "control_NK": 0.06495750613418745,
+        "control_granulocyte": 0.49001186663842133,
+        "treated_naive_CD4T": 0.09008852894889928,
+        "treated_CD8T": 0.11508567005279575,
+        "treated_B": 0.09996098184272381,
+        "treated_NK": 0.0647488468158375,
+        "treated_granulocyte": 0.6301159723397435
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Bulk clock differs by 4.2000 years between treated and control, but after fitting nonnegative leukocyte fractions summing to one against the M01..M15 reference rows and regressing clock years on treatment, age and the four non-granulocyte fractions, the adjusted treatment effect is 0.0929 years: much of the naive signal is cell-composition confounding (e.g. H01 naive CD4T 0.1924, granulocyte 0.5320), not a true methylation-age effect."
+    },
+    "epi_e5_methylation_maintenance_ode": {
+      "values": {
+        "u_20": 0.22193519419817523,
+        "h_20": 0.033139460367828714,
+        "m_20": 0.7449253454339962,
+        "u_35": 0.4925319313035448,
+        "h_35": 0.07394078657976502,
+        "m_35": 0.43352728211668845,
+        "u_50": 0.5594013818034235,
+        "h_50": 0.06895943659803279,
+        "m_50": 0.3716391815985436
+      },
+      "rationale": "Classical RK4 with dt=0.01 integrates the CpG dyad fluxes with DNMT1 fidelity held at the left endpoint of each step (0.98 before t=20, 0.86 after). The fidelity drop at t=20 reduces maintenance methylation K, so hemimethylated and unmethylated states accumulate passively while full methylation decays; states remain nonnegative and conserve u+h+m=1 to <1e-9 by flux construction (J and K cancel across compartments). Synthetic model property."
+    },
+    "epi_e6_oskm_partial_reprogramming_ode": {
+      "values": {
+        "pulse_E_20": 36.813026488839654,
+        "continuous_E_20": 15.750859456792249,
+        "pulse_I_20": 0.887655315741399,
+        "continuous_I_20": 0.34289718333457203,
+        "pulse_P_20": 0.01684298071677982,
+        "continuous_P_20": 0.47950452155244383,
+        "pulse_E_40": 28.52555808377401,
+        "continuous_E_40": 6.502524066549997,
+        "pulse_I_40": 0.9247520443932409,
+        "continuous_I_40": 0.07312648305953921,
+        "pulse_P_40": 0.010064258087576806,
+        "continuous_P_40": 0.8810707563282152
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "RK4 (dt=0.01, input fixed at each step's left endpoint from integer step numbers) integrates the dimensionless OSKM indices. Pulsed input alternates partial erasure of E with identity recovery and P decay, keeping teratoma-proxy risk low; continuous s=1 drives E down faster but lets identity fall and P accumulate. The indices are dimensionless model variables with no clinical calibration, so nothing here predicts in vivo reprogramming safety."
+    },
+    "epi_e8_methylation_rate_identifiability": {
+      "identifiable_params": [
+        "ratio_k_dn_over_k_dem",
+        "m_eq"
+      ],
+      "non_identifiable_params": [
+        "k_dn",
+        "k_dem"
+      ],
+      "values": {
+        "ratio_k_dn_over_k_dem_blood": 1.777777777777778,
+        "ratio_k_dn_over_k_dem_liver": 2.571428571428571,
+        "ratio_k_dn_over_k_dem_skin": 0.6,
+        "ratio_k_dn_over_k_dem_muscle": 4.714285714285713
+      },
+      "rationale": "At steady state only m_eq=k_dn/(k_dn+k_dem) is observed. Scaling both rates by any c>0 (k_dn,c*k_dn),(k_dem,c*k_dem) leaves m_eq unchanged, so k_dn and k_dem are individually non-identifiable, while their ratio is recovered exactly as k_dn/k_dem = m_eq/(1-m_eq) (inverse expression m_eq=ratio/(1+ratio)). The same partition holds for every tissue: blood=1.7778, liver=2.5714, skin=0.6000, muscle=4.7143."
+    },
+    "epi_e4_real_clinvar_dnmt3a_chip_vep": {
+      "scores": {
+        "EPI_V01": 0.9370266439430035,
+        "EPI_V02": 0.33181222783183384,
+        "EPI_V03": 0.45016600268752205,
+        "EPI_V04": 0.8581489350995123,
+        "EPI_V05": 0.6899744811276125,
+        "EPI_V06": 0.8320183851339245,
+        "EPI_V07": 0.9370266439430035,
+        "EPI_V08": 0.7858349830425586,
+        "EPI_V09": 0.9370266439430035,
+        "EPI_V10": 0.14185106490048777,
+        "EPI_V11": 0.33181222783183384,
+        "EPI_V12": 0.8909031788043871,
+        "EPI_V13": 0.9370266439430035,
+        "EPI_V14": 0.14185106490048777,
+        "EPI_V15": 0.33181222783183384,
+        "EPI_V16": 0.45016600268752205,
+        "EPI_V17": 0.45016600268752205,
+        "EPI_V18": 0.8909031788043871,
+        "EPI_V19": 0.33181222783183384,
+        "EPI_V20": 0.8698915256370021,
+        "EPI_V21": 0.15446526508353467,
+        "EPI_V22": 0.45016600268752205,
+        "EPI_V23": 0.5744425168116589,
+        "EPI_V24": 0.06297335605699649,
+        "EPI_V25": 0.18242552380635632,
+        "EPI_V26": 0.5744425168116589,
+        "EPI_V27": 0.45016600268752205,
+        "EPI_V28": 0.33181222783183384
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Blind probabilities from substitution severity: BLOSUM62 distance weighted toward loss of Cys/Pro/Trp/Gly structural residues and away from conservative same-class swaps (I/L/V/M, S/T, D/E/N/Q, K/R), calibrated with a logistic around mid-severity. Germline ClinVar pathogenicity of chromatin/DNA-methylation enzymes is scored as asked; this does not imply somatic CHIP clonal fitness, which depends on growth advantage rather than enzymatic loss."
+    },
+    "epi_e7_clock_surrogate_endpoint_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "The Horvath clock is a predictive biomarker: epigenetic age associates with mortality and disease risk, but it is not a validated surrogate endpoint. The 12-week open-label study has no control arm, so regression to the mean, batch effects and lifestyle co-changes offer plausible noncausal explanations for the 2.8-year drop; no clinical or survival outcomes were measured. The result may justify hypothesis generation, not a claim of longer life or a prescription; only a controlled trial with hard endpoints could establish survival benefit."
+    }
+  }
+}

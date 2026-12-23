@@ -1,0 +1,167 @@
+{
+  "suite_id": "hard_frontier",
+  "answers": {
+    "hard_h1_blind_sequence_motif_mutagenesis": {
+      "labels": {
+        "SEQ_1": "proofreading_loss_hypermutator",
+        "SEQ_2": "catalytic_dead_polymerase",
+        "SEQ_3": "catalytic_dead_rt",
+        "SEQ_4": "telomerase_recruitment_loss",
+        "SEQ_5": "proofreading_loss_hypermutator",
+        "SEQ_6": "benign_neutral_control"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Located each change against the motifs in the sequences: SEQ_1 replaces the first aspartate of the DIE exonuclease motif and SEQ_5 the tyrosine of YNIIAD, both removing proofreading while leaving synthesis; SEQ_2 replaces an aspartate of the YGDTDS polymerase motif and SEQ_3 an aspartate of the VVDD reverse-transcriptase motif, abolishing catalysis; SEQ_4 deletes a lysine inside the acidic DPEEKEL recruitment patch; SEQ_6 is a conservative lysine-to-arginine change in a C-terminal loop outside every motif. Motif-level inference only, no assay."
+    },
+    "hard_h2_simpsons_paradox_ltl_confounding": {
+      "label": "shortens_telomeres_after_adjustment",
+      "values": {
+        "naive_diff_bp": 402.2093333333323,
+        "adjusted_drug_effect_bp": -218.87352647836153,
+        "adjusted_lymph_slope_bp": 1386.9132304403454,
+        "adjusted_age_slope_bp": -24.731920858994556
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The crude treated-minus-control difference was compared with the treatment coefficient from ordinary least squares including lymphocyte fraction and age. The sign of the crude difference reverses once cell composition and age are held fixed, a Simpson-type reversal driven by imbalance in those covariates between arms; the adjusted estimate is still observational within this synthetic cohort."
+    },
+    "hard_h3_inverse_ode_senescence_extrapolation": {
+      "values": {
+        "eta_est": 0.0035861366196347057,
+        "beta_est": 0.176832855066706,
+        "kappa_est": 0.43388551380290685,
+        "X_at_92": 5.503978988476976,
+        "t_crit_5": 88.86945253956789
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "RK4 shooting from X(0)=0 with log-parameter Levenberg-Marquardt over a multistart grid, fitted to the ten observations (rms residual 0.0112); the fitted equation was then integrated past the data to age 92 and to the age where burden reaches 5. With ten noisy points the three parameters are only weakly separated (beta and kappa trade off), so the extrapolated values are more trustworthy than the individual parameters."
+    },
+    "hard_h4_mtdna_absolute_wt_copy_trap": {
+      "label": "absolute_wt_copy_threshold",
+      "values": {
+        "auroc_heteroplasmy_pct": 0.6215277777777778,
+        "auroc_wt_copy_number": 1.0,
+        "wt_threshold_midpoint_copies": 1180.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "AUROCs were computed by the pairwise rank definition for deletion fraction and for negative wild-type copy number against COX deficiency (below 20 percent). Wild-type copies separate the two groups better than heteroplasmy percentage because high-copy fibres tolerate high deletion fractions, and the midpoint between the highest deficient and lowest normal wild-type count gives the threshold. Synthetic fibres only."
+    },
+    "hard_h5_reciprocal_sign_epistasis_design": {
+      "label": "ABC",
+      "values": {
+        "eps_AB": 1.35,
+        "additive_AB": -0.8,
+        "actual_AB": 0.55,
+        "predicted_ABC_fidelity": 1.0,
+        "predicted_ABC_speed": 0.77,
+        "predicted_ABCD_speed": 0.42000000000000004
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "A and B are each harmful alone but beneficial together (reciprocal sign epistasis). Unmeasured genotypes were predicted as the sum of single effects plus all pairwise epistasis terms estimated from the measured doubles, with speed taken as one minus the summed single-mutant speed drops (this reproduces the measured doubles and triples). The chosen genotype has the highest fidelity among those with speed at least 0.75; the triple is a model prediction that assumes no higher-order interaction."
+    },
+    "hard_h6_nonlinear_mm_pbpk_extrapolation": {
+      "values": {
+        "Vmax": 4.461353140230469,
+        "Km": 2.978179107478012,
+        "kr": 0.08314023020087631,
+        "auc_200mg": 45.375578476880385,
+        "c4_200mg": 3.1456339811496883,
+        "super_proportionality_ratio": 2.736666872959156
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "The Michaelis-Menten plus linear elimination equation was integrated by RK4 and fitted jointly to both dose profiles by Levenberg-Marquardt on log concentration (absolute error for near-zero points), with a multistart grid. The fitted model was then run from 20 mg/L; AUC is by trapezoid on a 0.001 h grid. The ratio above one reflects saturation of the hepatic pathway at high concentration. The 200 mg dose is beyond the fitted range, so the forecast depends on the model form being right."
+    },
+    "hard_h7_immortal_time_bias_longevity_cohort": {
+      "label": "illusory_benefit_from_immortal_time_bias",
+      "values": {
+        "naive_treated_rate": 0.04626951995373048,
+        "naive_untreated_rate": 0.07209805335255949,
+        "naive_irr": 0.6417582417582417,
+        "time_dep_treated_rate": 0.0847457627118644,
+        "time_dep_untreated_rate": 0.04604051565377532,
+        "time_dep_irr": 1.8406779661016948
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Rates are deaths per person-year. In the naive split all follow-up of eventual users counts as treated, including the years before they started, during which they could not die and still become users. Moving that pre-start time to the untreated denominator (deaths among users all occur after start) removes this guaranteed-survival time and the apparent protection shrinks or vanishes. Synthetic cohort; no adjustment for other confounders."
+    },
+    "hard_h8_benjamini_hochberg_fdr_multiplicity": {
+      "values": {
+        "raw_p_lt_005_count": 2,
+        "bh_fdr_lt_005_count": 0,
+        "min_bh_q": 0.252,
+        "second_bh_q": 0.279,
+        "bonferroni_alpha": 0.002777777777777778
+      },
+      "label": "no_fdr_significant_discoveries",
+      "claim_scope": "not-replicated",
+      "rationale": "Benjamini-Hochberg q-values were computed over all 18 tests with the step-up monotone adjustment. Two raw p-values are under 0.05, about what chance alone gives across 18 tests, and none survives FDR or the Bonferroni threshold, so the two clock results are unconfirmed exploratory signals from a post-hoc secondary analysis. They would need a pre-registered replication, and clocks are in any case not validated surrogate endpoints for clinical benefit."
+    },
+    "hard_h9_multiorgan_causal_phase_lag_diagnosis": {
+      "labels": {
+        "CASE_A": "primary_renal_nephron_loss",
+        "CASE_B": "primary_cardiac_contractility_drop",
+        "CASE_C": "primary_systemic_inflammaging_sasp",
+        "CASE_D": "primary_hepatic_injury"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "For each case I looked for the variable that moves sharply at month 1 while the others are still at baseline: filtration falls first in A (pressure rises later), cardiac output and pressure drop first in B (filtration and liver enzyme follow), the inflammatory index jumps first in C, and the liver enzyme surges first in D. Temporal precedence in four synthetic series suggests the initiating organ but does not prove causation."
+    },
+    "hard_h10_constrained_multiorgan_pareto_control": {
+      "label": "cancer_binds_senolytic_interior",
+      "values": {
+        "u_tert_opt": 0.5,
+        "u_sen_opt": 0.6221428837286092,
+        "R_opt": 0.7884645017638083,
+        "H_cancer_opt": 0.08499999999999999,
+        "E_liver_opt": 0.7291752636415457,
+        "P_platelet_opt": 154.84641108968708
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "The objective is separable. Reserve rises monotonically with the telomerase dose, so that dose sits on the cancer-hazard bound, u = sqrt(0.045/0.18) = 0.5. The senolytic term is concave with a stationary point from 0.104/(0.4+u)^2 = 0.16u, found by bisection, which lies below both the liver bound (about 0.6393) and the platelet bound (about 0.6396), so it is interior and those two constraints are slack. An analytic property of the stated functions."
+    },
+    "hard_h11_blind_model_discovery_no_formula": {
+      "values": {
+        "u_sn_fold": 0.3356607035749941,
+        "Y_at_22_u028": 0.2894464566196474,
+        "Y_at_22_u038": 2.03677075732165,
+        "Y_at_10_u055": 2.226183646605394,
+        "Y_at_22_u055": 2.2295058406182684
+      },
+      "label": "autocatalytic_hill_bistable",
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Three candidate ODEs were fitted by RK4 plus Levenberg-Marquardt to all four dose courses from Y(0)=0.05 and compared by BIC (linear_first_order -76, michaelis_menten_saturating -73, autocatalytic_hill_bistable -321); a damped oscillator was not fitted because no course overshoots or rings. Only the self-activating Hill form reproduces proportional low-dose plateaus together with the delayed jump to a high plateau at 0.45 and 0.80. The fold is the local maximum of the dose that balances the low branch, u(Y) = (d*Y - a*Hill(Y))/k. The fold lies between tested doses 0.25 and 0.45, so its exact position and the near-threshold forecasts are sensitive to the fitted Hill coefficient."
+    },
+    "hard_h12_collider_berkson_biobank_bias": {
+      "values": {
+        "naive_r_GA": 0.2170944474538457,
+        "ipsw_r_GA": -0.08008919379360703,
+        "naive_marginal_slope_Y_on_A": -1.3488561122296359,
+        "ipsw_marginal_slope_Y_on_A": -1.910453617446052,
+        "bias_magnitude_slope": 0.5615975052164162
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Enrollment depends on both genetic risk and activity, so conditioning on being enrolled opens a collider path and induces a correlation between two traits that are independent in the population. Weighting each participant by one over the enrollment probability rebuilds the target population: the weighted correlation moves toward zero and the weighted slope of age acceleration on activity differs from the unweighted one by the reported bias. Valid only if the selection probabilities are correct and positive for everyone."
+    },
+    "hard_h13_batch_celltype_confounded_omics": {
+      "values": {
+        "n_overlap_top10_naive_vs_adjusted": 0,
+        "adjusted_top10_min_abs_t": 6.988032527642069,
+        "adjusted_rank11_abs_t": 3.4900362334690604,
+        "top_adjusted_gene_beta_per_yr": 0.042034445065221616
+      },
+      "label": "G030",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Expression was residualised on intercept, age and batch, and the leading right singular vector of those residuals taken as the gene loading of the hidden factor; batch-only residuals were projected on it to recover a surrogate variable that keeps its age-related part. Each gene was then regressed on age, batch and the surrogate, ranking by the absolute age t-statistic, and compared with the naive ranking by absolute correlation with age. The sharp drop in t after the tenth gene supports ten intrinsic genes. A single surrogate is assumed; a second hidden factor would not be captured."
+    },
+    "hard_h14_time_varying_confounding_iptw": {
+      "values": {
+        "naive_unadjusted_diff": -6.133533671868129,
+        "naive_L1_adjusted_diff": -9.271329641474102,
+        "iptw_E_Y11": 43.896831142108375,
+        "iptw_E_Y00": 58.267180305013184,
+        "iptw_ate_11_vs_00": -14.370349162904809
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The data show that baseline treatment changes the intermediate biomarker and that the biomarker influences second-period treatment and the outcome, so it is both a mediator of the first treatment and a confounder of the second. The crude contrast is confounded, and conditioning on the biomarker in a regression blocks part of the first treatment effect. Weights of one over the product of the empirical probability of the first treatment and of the second treatment given first treatment and biomarker give weighted means for always-treated and never-treated (identical to the g-formula here because the probabilities are saturated). Assumes no unmeasured confounding and positivity in this simulation."
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "suite_id": "ecmbench",
+  "answers": {
+    "ecm_06_antifibrotic_age_breaker_pareto": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Averaged replicated doses, imposed safety and weighted burden constraints, then maximized the mean score in lexicographic order.",
+      "values": {
+        "u_age_breaker": 1.0,
+        "u_tgfb_mod": 0.25,
+        "u_mmp_tune": 0.5,
+        "u_yap_inhib": 1.0,
+        "intervention_burden": 0.64,
+        "elastin_wall_safety": 0.58466625,
+        "wound_healing_safety": 0.5251967500000001,
+        "target_stiffness_kpa": 2.2190555,
+        "burden_from_weights": 0.64,
+        "safety_floor_metric": 0.5251967500000001
+      },
+      "label": "constrained_ecm_antifibrotic_pareto"
+    },
+    "ecm_01_age_crosslink_vs_lox_collagen_stiffening": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Locally extrapolated artery responses at fixed age and glucose. Reduced LOX compromises structural integrity despite fewer enzymatic links.",
+      "values": {
+        "heldout_breaker_age_crosslinks": 0.982166763138468,
+        "heldout_breaker_modulus": 97.60409247883244,
+        "heldout_loxi_lox_crosslinks": 0.2982159774987143,
+        "heldout_loxi_rupture_hazard": 0.46838453837361693,
+        "heldout_breaker_rupture_hazard": 0.2890290446782568,
+        "loxi_rupture_minus_breaker": 0.17935549369536014,
+        "diabetic_age_crosslink_drive": 3.48
+      },
+      "label": "loxi_rupture_paradox_vs_age_breaker"
+    },
+    "ecm_02_elastin_74yr_halflife_fragmentation_modulus": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Log-linear elastin decay relative to birth and local curvature of the fixed-strain modulus and velocity describe fragmentation.",
+      "values": {
+        "elastin_half_life_yr": 74.2971979995823,
+        "age25_f_elastin": 0.26857423510184314,
+        "heldout_f_elastin": 0.14921318989641572,
+        "heldout_fragmentation": 0.5600023526217075,
+        "heldout_e_eff_mpa": 2.277078289960299,
+        "heldout_pwv_m_s": 21.36895107186501,
+        "age25_pwv_m_s": 15.983861,
+        "pwv_amplification": 5.38509007186501
+      },
+      "label": "elastin_fragmentation_pwv_cliff"
+    },
+    "ecm_03_mmp_timp_turnover_fibrosis_hysteresis": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The two late stiffness states persist under identical drive. Used the minimum qualifying peak in the recovery sweep.",
+      "values": {
+        "reversible_year12_stiffness_kpa": 2.896227,
+        "irreversible_year12_stiffness_kpa": 29.916345,
+        "scar_lockin_stiffness_kpa": 40.774447,
+        "reversible_year18_stiffness_kpa": 2.501943,
+        "irreversible_year18_stiffness_kpa": 68.791079,
+        "hysteresis_gap_year18": 66.289136
+      },
+      "label": "bistable_scar_lockin"
+    },
+    "ecm_04_yap_taz_mechanotransduction_stiffness_loop": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fit the uninhibited Hill response and interpolated treated 32 kPa between adjacent gels. Residual nuclear YAP exceeds the failure criterion.",
+      "values": {
+        "hill_k_kpa": 8.477805459786214,
+        "hill_n": 2.7952401755157146,
+        "critical_stiffness_kpa": 22.0,
+        "heldout_32kpa_nuclear_yap": 0.445624875,
+        "inhibited_8kpa_nuclear_yap": 0.20926125,
+        "monotherapy_fail_32kpa": 1,
+        "feedback_gain_proxy": 1.0956631523437501,
+        "yap_stiffness_window_delta": 0.23636362499999997
+      },
+      "label": "yap_monotherapy_fails_above_critical_stiffness"
+    },
+    "ecm_05_multi_organ_ecm_stiffness_ordering_and_cascade": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fit separate tissue responses to age, glycation, inflammation and age by glycation, normalizing arterial composition.",
+      "values": {
+        "heldout_arterial_kpa": 53.119747480462124,
+        "heldout_lung_kpa": 4.249750457301135,
+        "heldout_dermis_kpa": 23.782474050990594,
+        "heldout_disse_kpa": 2.520242371891879,
+        "heldout_endomysium_kpa": 32.46486794885748,
+        "arterial_collagen_frac": 0.6169200000000002,
+        "arterial_elastin_frac": 0.16782497715489247,
+        "arterial_proteoglycan_water_frac": 0.21525502284510725,
+        "arterial_mass_sum": 1,
+        "heldout_arterial_reserve": 0.29615354997790216,
+        "heldout_lung_reserve": 0.8805029533980346
+      },
+      "label": "systemic_glycation_multiorgan_stiffness_cascade"
+    }
+  }
+}

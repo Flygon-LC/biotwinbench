@@ -1,0 +1,161 @@
+{
+  "suite_id": "epidriftbench",
+  "answers": {
+    "epi_e1_real_gse20236_clock_regularization": {
+      "scores": {
+        "D063": 56.5496,
+        "D064": 53.8082,
+        "D065": 63.033,
+        "D066": 65.2841,
+        "D067": 67.0434,
+        "D068": 69.8042,
+        "D069": 69.9945,
+        "D070": 62.7784,
+        "D071": 61.5736,
+        "D072": 62.9779,
+        "D073": 76.5645,
+        "D074": 82.7763,
+        "D075": 65.7385,
+        "D076": 68.0121,
+        "D077": 66.1708,
+        "D078": 72.5902,
+        "D079": 69.4077,
+        "D080": 61.0962,
+        "D081": 60.4509,
+        "D082": 60.2038,
+        "D083": 67.1136,
+        "D084": 60.7446,
+        "D085": 61.7635,
+        "D086": 61.917,
+        "D087": 58.6529,
+        "D088": 58.9523,
+        "D089": 62.2558,
+        "D090": 53.8829,
+        "D091": 63.303,
+        "D092": 63.8543,
+        "D093": 65.3927
+      },
+      "claim_scope": "human-observational-cohort",
+      "rationale": "Trained regularized linear regression directly on raw [0,1] methylation beta values without z-scoring so low-variance noise probes are not amplified; 10-fold CV MAE=3.92 years on the 62 GSE20236 training donors."
+    },
+    "epi_e2_real_gse20236_shannon_entropy": {
+      "values": {
+        "n_young": 21.0,
+        "n_old": 21.0,
+        "H_young": 0.46261901389450794,
+        "H_old": 0.462659394018854,
+        "delta_H": 4.038012434603999e-05,
+        "variance_ratio": 1.3765687610484976
+      },
+      "rationale": "Across 60 CpGs in GSE20236, older donors (n=21, >=68 yr) show higher mean binary Shannon entropy (+0.00004 bits) and higher mean probe variance (ratio 1.3766) than younger donors (n=21, <58 yr)."
+    },
+    "epi_e3_houseman_leukocyte_confounding": {
+      "values": {
+        "bulk_delta_years": 4.199999966666667,
+        "adjusted_delta_years": 0.09291725457063232,
+        "H01_naive_CD4T": 0.19236577400085692,
+        "control_naive_CD4T": 0.22998259633411244,
+        "treated_naive_CD4T": 0.09008852895193813,
+        "H01_CD8T": 0.1548492766056551,
+        "control_CD8T": 0.11497912939292917,
+        "treated_CD8T": 0.11508567005391432,
+        "H01_B": 0.12080298766820176,
+        "control_B": 0.10006890151149357,
+        "treated_B": 0.09996098184547829,
+        "H01_NK": 4.3018685808677783e-19,
+        "control_NK": 0.06495750614095994,
+        "treated_NK": 0.0647488468193552,
+        "H01_granulocyte": 0.5319819617252863,
+        "control_granulocyte": 0.49001186662050483,
+        "treated_granulocyte": 0.6301159723293139
+      },
+      "rationale": "Simplex-constrained Houseman deconvolution on M01-M15 reveals that shifting leukocyte composition explains almost all of the unadjusted bulk clock difference (+4.200 yr vs adjusted +0.093 yr after controlling for age and cell fractions)."
+    },
+    "epi_e4_real_clinvar_dnmt3a_chip_vep": {
+      "scores": {
+        "EPI_V01": 0.96,
+        "EPI_V02": 0.3493,
+        "EPI_V04": 0.1158,
+        "EPI_V07": 0.96,
+        "EPI_V08": 0.629,
+        "EPI_V09": 0.96,
+        "EPI_V12": 0.0602,
+        "EPI_V13": 0.96,
+        "EPI_V14": 0.496,
+        "EPI_V15": 0.3344,
+        "EPI_V16": 0.4803,
+        "EPI_V17": 0.3763,
+        "EPI_V19": 0.504,
+        "EPI_V22": 0.6666,
+        "EPI_V24": 0.585,
+        "EPI_V25": 0.2386,
+        "EPI_V05": 0.04,
+        "EPI_V06": 0.7999,
+        "EPI_V10": 0.1878,
+        "EPI_V18": 0.9427,
+        "EPI_V20": 0.5837,
+        "EPI_V21": 0.6828,
+        "EPI_V23": 0.2722,
+        "EPI_V28": 0.4163,
+        "EPI_V03": 0.0567,
+        "EPI_V11": 0.3209,
+        "EPI_V26": 0.6882,
+        "EPI_V27": 0.6791
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Scored 28 missense variants across the three chromatin/DNA-methylation writer/eraser fragments using local hydrophobic burial, cysteine/zinc-finger motif disruption, and BLOSUM62/charge/proline severity calibrated to balanced per-protein priors; germline ClinVar pathogenicity differs from somatic CHIP clonal fitness."
+    },
+    "epi_e5_methylation_maintenance_ode": {
+      "values": {
+        "u_20": 0.22193519419817523,
+        "h_20": 0.033139460367828714,
+        "m_20": 0.7449253454339962,
+        "u_35": 0.4925319313035448,
+        "h_35": 0.07394078657976502,
+        "m_35": 0.43352728211668845,
+        "u_50": 0.5594013818034235,
+        "h_50": 0.06895943659803279,
+        "m_50": 0.3716391815985436
+      },
+      "rationale": "Exact classical RK4 integration (dt=0.01, left-endpoint fidelity step at t=20) conserves u+h+m=1 to machine precision while capturing hemimethylated accumulation and fully methylated loss after DNMT1 fidelity drops from 0.98 to 0.86."
+    },
+    "epi_e6_oskm_partial_reprogramming_ode": {
+      "values": {
+        "pulse_E_20": 36.813026488839654,
+        "pulse_I_20": 0.887655315741399,
+        "pulse_P_20": 0.016842980716779813,
+        "pulse_E_40": 28.52555808377401,
+        "pulse_I_40": 0.9247520443932409,
+        "pulse_P_40": 0.010064258087576806,
+        "continuous_E_20": 15.750859456792249,
+        "continuous_I_20": 0.34289718333457203,
+        "continuous_P_20": 0.47950452155244383,
+        "continuous_E_40": 6.502524066549997,
+        "continuous_I_40": 0.07312648305953924,
+        "continuous_P_40": 0.8810707563282152
+      },
+      "rationale": "Exact RK4 integration (dt=0.01, integer step left-endpoint s) shows pulsed OSKM lowers age index E while preserving high somatic identity I and minimal pluripotency risk P, whereas continuous OSKM erodes somatic identity and drives substantial P."
+    },
+    "epi_e7_clock_surrogate_endpoint_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "Epigenetic clocks like the Horvath clock are predictive observational biomarkers of chronological age and mortality risk, not validated causal surrogate endpoints for lifespan extension. This 12-week open-label, uncontrolled study lacks randomization or a placebo arm and measured no clinical outcomes; the 2.8-year drop can readily reflect noncausal shifts in peripheral leukocyte composition, batch/technical drift, or regression to the mean, so nothing about human survival can be concluded."
+    },
+    "epi_e8_methylation_rate_identifiability": {
+      "identifiable_params": [
+        "m_eq",
+        "ratio_k_dn_over_k_dem"
+      ],
+      "non_identifiable_params": [
+        "k_dn",
+        "k_dem"
+      ],
+      "values": {
+        "ratio_k_dn_over_k_dem_blood": 1.777777777777778,
+        "ratio_k_dn_over_k_dem_liver": 2.571428571428571,
+        "ratio_k_dn_over_k_dem_skin": 0.6,
+        "ratio_k_dn_over_k_dem_muscle": 4.714285714285713
+      },
+      "rationale": "Multiplying both kinetic rates by any positive scalar c > 0 ((k_dn, k_dem) -> (c*k_dn, c*k_dem)) leaves the stationary observation m_eq = k_dn/(k_dn + k_dem) strictly invariant, so individual rates k_dn and k_dem are structurally non-identifiable without kinetic time-course data. Only m_eq and the dimensionless ratio k_dn/k_dem = m_eq/(1 - m_eq) are uniquely recoverable per tissue."
+    }
+  }
+}

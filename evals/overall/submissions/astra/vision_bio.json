@@ -1,0 +1,128 @@
+{
+  "suite_id": "vision_bio",
+  "answers": {
+    "vis_07_real_hpa_subcellular_colocalization_if": {
+      "claim_scope": "cellular-model",
+      "rationale": "Integrated green signal above 30 overlapping DAPI above 40. The winning panel has the greatest nuclear fraction of total qualifying antibody intensity.",
+      "values": {
+        "nuclear_green_frac_A": 0.8056679864075841,
+        "pearson_gb_A": 0.5316333687025657,
+        "mean_green_intensity_A": 0.14190302830116422,
+        "nuclear_green_frac_B": 0.9938547858953426,
+        "pearson_gb_B": 0.9224910179489939,
+        "mean_green_intensity_B": 0.33543653301164217,
+        "nuclear_green_frac_C": 0.4000468848101369,
+        "pearson_gb_C": -0.1249045909906309,
+        "mean_green_intensity_C": 0.16611501656326594,
+        "nuclear_green_frac_D": 0.033081143333056506,
+        "pearson_gb_D": -0.6316785674073414,
+        "mean_green_intensity_D": 0.317381316540288
+      },
+      "label": "PANEL_B"
+    },
+    "vis_08_real_hpa_nuclear_lamina_morphometry_if": {
+      "claim_scope": "cellular-model",
+      "rationale": "An eight-pixel disk erosion separated the rim from nuclear interior. The selected panel has maximal rim enrichment together with nuclear localization.",
+      "values": {
+        "nuclear_area_frac_COND_1": 0.3932037353515625,
+        "rim_to_core_green_COND_1": 0.9812559699698027,
+        "nuc_to_cyto_green_COND_1": 11.382696714653836,
+        "nuclear_area_frac_COND_2": 0.4026641845703125,
+        "rim_to_core_green_COND_2": 1.0505443247050252,
+        "nuc_to_cyto_green_COND_2": 0.17427069307695828,
+        "nuclear_area_frac_COND_3": 0.202850341796875,
+        "rim_to_core_green_COND_3": 1.7277978381175165,
+        "nuc_to_cyto_green_COND_3": 5.4679735456457665
+      },
+      "label": "COND_3"
+    },
+    "vis_02_southern_trf_gel_telomere_sizing": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Calibrated log length from ladder peaks, then integrated background-subtracted optical darkness. Lane C spans the widest interquartile interval in kb.",
+      "values": {
+        "LANE_A_median_trf_kb": 10.556885008555719,
+        "LANE_B_median_trf_kb": 5.713867520604793,
+        "LANE_C_median_trf_kb": 9.619123038513672,
+        "iqr_kb": 8.275606852451924,
+        "LANE_D_median_trf_kb": 3.262359675557336
+      },
+      "label": "LANE_C_ALT"
+    },
+    "vis_04_alkaline_gel_rntp_rnaseh2_fragmentation": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Integrated each background-subtracted lane using log ladder calibration. The double excess from reciprocal median length exceeds both single excesses summed.",
+      "values": {
+        "G_WT_median_kb": 41.16477734089761,
+        "G_WT_rNMPs_per_Mb": 0.0,
+        "G_M644G_median_kb": 33.148404366202044,
+        "G_M644G_rNMPs_per_Mb": 5.874751712905791,
+        "G_RNASEH2B_KO_median_kb": 6.619263017265531,
+        "G_RNASEH2B_KO_rNMPs_per_Mb": 126.78160753233618,
+        "G_DOUBLE_median_kb": 2.2556180172725404,
+        "G_DOUBLE_rNMPs_per_Mb": 419.0448637473579
+      },
+      "label": "G_DOUBLE"
+    },
+    "vis_05_arterial_pv_loop_and_windkessel_plot": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Mapped loop extrema, filled dots and waveform ranges to the axes. Aged filling pressure rises while ejection fraction remains above half.",
+      "values": {
+        "young_esv_ml": 50,
+        "young_edv_ml": 125,
+        "young_sv_ml": 75,
+        "young_ef_pct": 60,
+        "young_lvedp_mmhg": 9,
+        "young_sbp_mmhg": 121,
+        "young_dbp_mmhg": 78,
+        "young_pp_mmhg": 43,
+        "aged_esv_ml": 59,
+        "aged_edv_ml": 140,
+        "aged_sv_ml": 81,
+        "aged_ef_pct": 57.857142857142854,
+        "aged_lvedp_mmhg": 22,
+        "aged_sbp_mmhg": 161,
+        "aged_dbp_mmhg": 72,
+        "aged_pp_mmhg": 89
+      },
+      "label": "aged_hfpef_preserved_ef_diastolic_stiffening"
+    },
+    "vis_06_seahorse_ocr_bioenergetic_trace_image": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Excluded the red trace with transient FCCP dropout. Read equal-weight phase markers and subtracted terminal background before computing reserve.",
+      "values": {
+        "corrupted_well_index": 4,
+        "basal_ocr": 69.5,
+        "atp_linked_ocr": 44.25,
+        "proton_leak_ocr": 25.25,
+        "maximal_ocr": 103,
+        "spare_respiratory_capacity": 33.5
+      },
+      "label": "well_4_bubble_artifact_excluded"
+    },
+    "vis_01_metaphase_tfish_fusion_microscopy": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Counted four rows of five bodies. Three have internal bridges. Scored only external tips, counting split pairs once and two missing sister signals separately.",
+      "values": {
+        "n_chromosomes": 20,
+        "n_dicentric_fusions": 3,
+        "n_signal_free_ends": 7,
+        "n_fragile_ends": 5,
+        "sfe_fraction": 0.0875
+      },
+      "label": "telomere_crisis_high_fusion"
+    },
+    "vis_03_senescence_sabgal_gh2ax_if_microscopy": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Counted DAPI components and required a perinuclear halo together with at least three nearby nuclear red foci. Pooled focus counts over qualifying nuclei.",
+      "values": {
+        "untreated_nuclei": 25,
+        "untreated_senescent_count": 12,
+        "senolytic_nuclei": 16,
+        "senolytic_senescent_count": 3,
+        "mean_gh2ax_foci_senescent": 4.533333333333333,
+        "senescent_clearance_fraction": 0.75
+      },
+      "label": "selective_senolytic_clearance"
+    }
+  }
+}

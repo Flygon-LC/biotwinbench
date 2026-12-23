@@ -1,0 +1,108 @@
+{
+  "suite_id": "stemnichebench",
+  "answers": {
+    "stem_06_niche_rejuvenation_vs_exhaustion_pareto": {
+      "values": {
+        "u_cdc42i": 1.0,
+        "u_notum_inhib": 1.0,
+        "u_senolytic_niche": 0.0,
+        "u_anti_il1b": 1.0,
+        "intervention_burden": 0.64,
+        "stem_reserve": 0.5853975,
+        "cytopenia_risk": 0.300733,
+        "vaf_mutant": 0.056872,
+        "burden_from_weights": 0.64,
+        "niche_competence": 0.57889525
+      },
+      "label": "constrained_niche_rejuvenation_pareto",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The niche grid was averaged and filtered by reserve, cytopenia, VAF and burden. The feasible maximum Pareto score was selected."
+    },
+    "stem_01_hsc_myeloid_bias_lineage_conservation": {
+      "values": {
+        "age80_myeloid_frac": 1.0538102757263914,
+        "age80_lymphoid_frac": -0.06706200582172693,
+        "age80_erythroid_mk_frac": 0.013251730095335307,
+        "casin_age80_lymphoid_frac": -0.03413018577473653,
+        "casin_lymphoid_rescue": 0.0329318200469904,
+        "age80_lineage_sum": 0.9999999999999998
+      },
+      "label": "age80_lymphoid_collapse_casin_partial",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Lineage fractions were fit by ridge regression on age, Cdc42, IL-1beta, TNF and CASIN, then evaluated at the held-out age-80 covariates. Fractions were renormalized to sum to one."
+    },
+    "stem_02_chip_dnmt3a_tet2_inflammaging_sweep": {
+      "values": {
+        "fitness_dnmt3a": 0.05,
+        "inflam_slope_tet2": 2.5537834276247127,
+        "inflam_slope_dnmt3a": 2.528312503379459,
+        "heldout_anti_il1b_vaf_tet2": 0.0161964,
+        "heldout_anti_il1b_vaf_dnmt3a": 0.032619666666666665,
+        "untreated_year24_vaf_tet2": 0.018555333333333333,
+        "tet2_deceleration": 0.04,
+        "heldout_vaf_sum": 1.0,
+        "heldout_vaf_wt": 0.55,
+        "heldout_vaf_asxl1": 0.010875999999999999
+      },
+      "label": "anti_il1b_preferential_tet2_deceleration",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "DNMT3A fitness is the untreated year-to-year VAF-ratio growth. TET2 VAF tracks the inflammatory composite more strongly, so anti-IL1B preferentially slows TET2."
+    },
+    "stem_03_isc_niche_wnt_paneth_notum_aging": {
+      "values": {
+        "notum_age_slope": 0.009758838818425958,
+        "aged_wt_regen": 0.45310525000000007,
+        "heldout_notumko_aged_regen": 0.6442515833333334,
+        "heldout_notumko_budding": 0.5573313333333333,
+        "heldout_lgr5_isc": 0.5955139166666666,
+        "notumko_regen_gain": 0.19114633333333336
+      },
+      "label": "notum_ko_rescues_aged_crypt",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Notum/Paneth ratio rises with age in wild-type organoids. Notum knockout improves aged regeneration relative to aged wild-type."
+    },
+    "stem_04_musc_quiescence_exit_geroconversion_cliff": {
+      "values": {
+        "exhaustion_cycle": 10,
+        "cycle5_g0_frac": 0.6622152489039397,
+        "cycle5_g_alert_frac": 0.14074018170774022,
+        "cycle5_p16_frac": 0.19704456938832007,
+        "cycle5_regen": 0.5309781666666666,
+        "stiff_niche_p38": 0.7676138055555556,
+        "g0_plus_galert_plus_p16": 1.0
+      },
+      "label": "irreversible_musc_geroconversion_cliff",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Repeated injury cycles raise p16 and lower regenerative capacity. Cycle-5 fate fractions were renormalized to a partition. The held-out stiff FGF2 condition is interpolated from nearby training cycles."
+    },
+    "stem_05_real_gtex_stem_niche_cross_tissue_aging": {
+      "values": {
+        "TISSUE_03_stem_niche": 2.5944074545454545,
+        "TISSUE_03_mitotic_reserve": 2.196643333333333,
+        "TISSUE_03_sasp_wnt": 2.527346625,
+        "TISSUE_11_stem_niche": 2.834316818181818,
+        "TISSUE_11_mitotic_reserve": 2.2786293333333334,
+        "TISSUE_11_sasp_wnt": 0.45176524999999995,
+        "TISSUE_19_stem_niche": 2.8447866363636365,
+        "TISSUE_19_mitotic_reserve": 1.8395715,
+        "TISSUE_19_sasp_wnt": 1.467396875,
+        "TISSUE_27_stem_niche": 3.126503090909091,
+        "TISSUE_27_mitotic_reserve": 2.3469846666666667,
+        "TISSUE_27_sasp_wnt": 1.092308875,
+        "TISSUE_41_stem_niche": 2.5801394545454546,
+        "TISSUE_41_mitotic_reserve": 1.3485295,
+        "TISSUE_41_sasp_wnt": 0.765116875,
+        "TISSUE_52_stem_niche": 3.004282272727273,
+        "TISSUE_52_mitotic_reserve": 2.0261245,
+        "TISSUE_52_sasp_wnt": 2.519429,
+        "n_tissues": 54,
+        "max_stem_niche_score": 3.955777363636363,
+        "min_stem_niche_score": 0.6727469090909092,
+        "stem_niche_score_span": 3.283030454545454
+      },
+      "label": "gtex_stem_niche_program_deconvolution",
+      "claim_scope": "human-observational-cohort",
+      "rationale": "Program scores are arithmetic means of log2(TPM+1) for the named genes after looking up each gene_symbol. Min and max stem-niche scores use all 54 tissues."
+    }
+  }
+}

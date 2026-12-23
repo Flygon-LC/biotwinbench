@@ -1,0 +1,172 @@
+{
+  "suite_id": "senescencebench",
+  "answers": {
+    "sen_s1_fate_state_classification": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Distinguished reentry with intact lamina from p21 arrest, p16 and SASP lock-in, energetic stress and caspase activation.",
+      "labels": {
+        "FIB_01": "mitochondrial_dysfunction_senescence",
+        "FIB_02": "early_p21_senescence",
+        "FIB_03": "deep_p16_sasp_senescence",
+        "FIB_04": "apoptosis",
+        "FIB_05": "proliferating",
+        "FIB_06": "reversible_quiescence"
+      }
+    },
+    "sen_s1_midas_vs_classical_sasp": {
+      "label": "FIB_01",
+      "confidence": 0.95,
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "NAD+ depletion and AMPK activation alter the secretory program, suppressing IL-6 and IL-8 despite stable p21 arrest and loss of lamin B1."
+    },
+    "sen_s3_senolytic_selectivity_ranking": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Each selectivity index uses the more sensitive off-target compartment including platelets.",
+      "scores": {
+        "CMPD_01": 1.25,
+        "CMPD_02": 20.0,
+        "CMPD_03": 8.0,
+        "CMPD_04": 8.0,
+        "CMPD_05": 1.3333333333333335,
+        "CMPD_06": 90.0
+      }
+    },
+    "sen_s4_dq_human_trials_claim_audit": {
+      "claim_scope": "human-interventional-trial",
+      "rationale": "Human intervention results are mixed. The osteoporosis trial missed its primary resorption endpoint, while the liver trial met a biopsy endpoint with more adverse events. Neither establishes reversal of aging or human lifespan extension."
+    },
+    "sen_s4_senescence_wound_healing_tradeoff_audit": {
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Transient senescence aids mouse wound healing. Indiscriminate p16-high endothelial clearance impaired liver integrity and caused perivascular fibrosis."
+    },
+    "sen_r2_real_cellage_v3_gene_panel": {
+      "claim_scope": "cellular-model",
+      "rationale": "Estimated induction from checkpoint, chromatin and stress-response roles. Repair, growth and polycomb maintenance often oppose arrest, with substantial cell-context uncertainty.",
+      "scores": {
+        "CA_01": 0.22,
+        "CA_02": 0.64,
+        "CA_03": 0.18,
+        "CA_04": 0.33,
+        "CA_05": 0.58,
+        "CA_06": 0.34,
+        "CA_07": 0.65,
+        "CA_08": 0.57,
+        "CA_09": 0.43,
+        "CA_10": 0.72,
+        "CA_11": 0.55,
+        "CA_12": 0.13,
+        "CA_13": 0.96,
+        "CA_14": 0.28,
+        "CA_15": 0.1,
+        "CA_16": 0.77,
+        "CA_17": 0.69,
+        "CA_18": 0.9,
+        "CA_19": 0.68,
+        "CA_20": 0.88,
+        "CA_21": 0.82,
+        "CA_22": 0.29,
+        "CA_23": 0.91,
+        "CA_24": 0.3,
+        "CA_25": 0.28,
+        "CA_26": 0.5,
+        "CA_27": 0.18,
+        "CA_28": 0.65,
+        "CA_29": 0.8,
+        "CA_30": 0.47,
+        "CA_31": 0.74,
+        "CA_32": 0.64,
+        "CA_33": 0.3,
+        "CA_34": 0.69,
+        "CA_35": 0.22,
+        "CA_36": 0.76,
+        "CA_37": 0.22,
+        "CA_38": 0.54,
+        "CA_39": 0.6,
+        "CA_40": 0.38
+      }
+    },
+    "sen_s3_selectivity_metrics_pipeline": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Computed apparent and platelet-limited windows and selected the compound with the largest ratio.",
+      "values": {
+        "best_compound_selectivity_index": 90.0,
+        "platelet_toxic_compound_si": 1.25,
+        "apparent_vs_true_si_ratio": 120.0
+      }
+    },
+    "sen_s2_karin_sr_turnover_saturation_ode": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Applied each pulse after landing at its age, including age 80. Saturating clearance reduces effective turnover and increases half-life.",
+      "values": {
+        "X_baseline_age30": 0.33638331830395907,
+        "X_baseline_age60": 0.9373119533146516,
+        "X_baseline_age80": 1.6595927453535457,
+        "removal_rate_age30": 1.562110165742624,
+        "removal_rate_age60": 1.1229058052466128,
+        "removal_rate_age80": 0.8392803499378286,
+        "half_life_age30_years": 0.4437249022257176,
+        "half_life_age60_years": 0.6172798976738002,
+        "half_life_age80_years": 0.8258827704131183,
+        "X_pulsed_age60": 0.4628316687009288,
+        "X_pulsed_age80": 0.7864996022829781,
+        "burden_reduction_age80": 0.8730931430705676
+      }
+    },
+    "sen_s2_paracrine_bystander_tipping_point": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Integrated all clearance rates in parallel as a vector of independent RK4 states and selected the highest qualifying grid rate.",
+      "values": {
+        "S_intact_age60": 0.0291760156297117,
+        "I_intact_age60": 0.0441253606032004,
+        "S_intact_age80": 0.05293793835781317,
+        "I_intact_age80": 0.07949551908981091,
+        "S_impaired_age60": 0.05783582596887935,
+        "I_impaired_age60": 0.08544252629510175,
+        "S_impaired_age80": 0.8106467403764187,
+        "I_impaired_age80": 1.1618743268700709,
+        "S_ratio_impaired_over_intact_age80": 15.31315282618622,
+        "critical_clearance_threshold": 0.09
+      }
+    },
+    "sen_r1_real_gse130727_cross_lineage_transfer": {
+      "claim_scope": "cellular-model",
+      "rationale": "Computed a regularized fibroblast contrast in log CPM. Clustered unlabeled profiles by expression and calibrated scores within clusters to reduce lineage and platform shifts.",
+      "scores": {
+        "S_TEST_01": 0.06672576024068003,
+        "S_TEST_02": 0.16857883503701043,
+        "S_TEST_03": 0.432999661789549,
+        "S_TEST_04": 0.9816523931278386,
+        "S_TEST_05": 0.9711648427337592,
+        "S_TEST_06": 0.02964672370937903,
+        "S_TEST_07": 0.9754273983254763,
+        "S_TEST_08": 0.09647672959048006,
+        "S_TEST_09": 0.9390133491792283,
+        "S_TEST_10": 0.44081558517274605,
+        "S_TEST_11": 0.4060882502149792,
+        "S_TEST_12": 0.02254245973789148,
+        "S_TEST_13": 0.106431547867536,
+        "S_TEST_14": 0.15075080188610693,
+        "S_TEST_15": 0.6429462061082425,
+        "S_TEST_16": 0.9767948765302408,
+        "S_TEST_17": 0.7488737730430539,
+        "S_TEST_18": 0.38803347001570915,
+        "S_TEST_19": 0.40026066817645384
+      }
+    },
+    "sen_r3_karin_sr_identifiability_audit": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Low burdens make removal approximately linear. The near steady-state slope estimates the composite, leaving the individual rates poorly constrained.",
+      "values": {
+        "eta_kappa_over_beta": 0.009513825430576228
+      },
+      "identifiable_params": [
+        "eta_kappa_over_beta"
+      ],
+      "non_identifiable_params": [
+        "eta",
+        "beta",
+        "kappa"
+      ]
+    }
+  }
+}

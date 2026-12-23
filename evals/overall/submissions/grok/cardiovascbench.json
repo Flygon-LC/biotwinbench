@@ -1,0 +1,144 @@
+{
+  "suite_id": "cardiovascbench",
+  "answers": {
+    "cv_o1_windkessel_arterial_stiffening_ode": {
+      "values": {
+        "young_SBP_mmHg": 116.49904649817458,
+        "young_DBP_mmHg": 74.3459639092741,
+        "young_MAP_mmHg": 93.0880226218283,
+        "young_PP_mmHg": 42.153082588900475,
+        "aged_SBP_mmHg": 140.41901293506726,
+        "aged_DBP_mmHg": 65.61607196304944,
+        "aged_MAP_mmHg": 100.1468300243726,
+        "aged_PP_mmHg": 74.80294097201782,
+        "CO_ml_s": 88.23529411764706,
+        "SV_ml": 75.0
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Classical RK4 integrated the supplied 3-element Windkessel ODE for 60 cycles. Aged aorta uses the listed 55% compliance drop and mild resistance increase, which widens pulse pressure."
+    },
+    "cv_o4_competing_risks_fine_gray_trap": {
+      "values": {
+        "cif_cv_5yr": 0.16881464740568997,
+        "cif_noncv_5yr": 0.24352780226806742,
+        "naive_1_minus_km_5yr": 0.19640733676740196,
+        "overestimation_abs": 0.027592689361711997,
+        "overestimation_rel_pct": 16.344961640326225,
+        "overall_survival_5yr": 0.5876575503262436
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Aalen-Johansen cumulative incidence uses all-cause survival and the competing non-CV deaths. Treating non-CV death as censoring overestimates CV risk."
+    },
+    "cv_o5_pwv_bramwell_hill_inverse": {
+      "values": {
+        "n_patients": 40,
+        "rho_kg_m3": 1050,
+        "mean_PWV_m_s": 7.879727925,
+        "mean_D_per_Pa": 1.7107844858696306e-05,
+        "mean_MAP_mmHg": 96.47430626666667,
+        "naive_PWV_age_slope": 0.08224443028913916,
+        "MAP_adjusted_PWV_age_slope": 0.05847704806850315,
+        "MAP_coef_PWV": 0.05364809416494504,
+        "naive_D_age_slope": -3.6474389625361307e-07,
+        "MAP_adjusted_D_age_slope": -1.2714103985569727e-07,
+        "pressure_corrected_PWV_age_slope": 0.0584770480685031,
+        "pressure_corrected_D_age_slope": -2.7761309426582425e-07,
+        "mean_beta_proxy": 57.82043442109163
+      },
+      "claim_scope": "human-observational-cohort",
+      "rationale": "Bramwell-Hill distensibility uses rho=1050 and PWV. Age slopes are OLS with and without MAP. Pressure-corrected PWV subtracts the MAP coefficient times MAP-90."
+    },
+    "cv_o8_arterial_stiffness_longevity_claim_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "A 0.6 m/s PWV drop over 16 weeks is a short vascular biomarker change. Without mortality follow-up it is not a validated surrogate of human lifespan, and this is research commentary rather than medical advice."
+    },
+    "cv_o3_real_clinvar_cardiac_aging_vep": {
+      "scores": {
+        "CV_V01": 0.751,
+        "CV_V02": 0.9293,
+        "CV_V03": 0.4082,
+        "CV_V04": 0.6712,
+        "CV_V05": 0.8889,
+        "CV_V06": 0.8344,
+        "CV_V07": 0.6015,
+        "CV_V08": 0.9474,
+        "CV_V09": 0.9595,
+        "CV_V10": 0.8781,
+        "CV_V11": 0.9469,
+        "CV_V12": 0.8065,
+        "CV_V13": 0.9532,
+        "CV_V14": 0.369,
+        "CV_V15": 0.5531,
+        "CV_V16": 0.5732,
+        "CV_V17": 0.6559,
+        "CV_V18": 0.5397,
+        "CV_V19": 0.6559,
+        "CV_V20": 0.9331,
+        "CV_V21": 0.3378,
+        "CV_V22": 0.8482,
+        "CV_V23": 0.4544,
+        "CV_V24": 0.4077,
+        "CV_V25": 0.9645,
+        "CV_V26": 0.8775,
+        "CV_V27": 0.5397,
+        "CV_V28": 0.686,
+        "CV_V29": 0.8344,
+        "CV_V30": 0.4077,
+        "CV_V31": 0.9645,
+        "CV_V32": 0.9416,
+        "CV_V33": 0.9392,
+        "CV_V34": 0.5792,
+        "CV_V35": 0.4544,
+        "CV_V36": 0.9044,
+        "CV_V37": 0.3532,
+        "CV_V38": 0.6288
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Blind cardiac variant scores use substitution severity and local sequence context. No ClinVar lookup."
+    },
+    "cv_o7_windkessel_identifiability_audit": {
+      "identifiable_params": [
+        "R_total"
+      ],
+      "non_identifiable_params": [
+        "R_peripheral",
+        "C_compliance",
+        "Z_characteristic"
+      ],
+      "values": {
+        "mean_R_total_mmHg_min_per_L": 16.530469598225057
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Steady MAP, CVP and CO identify only total resistance (MAP-CVP)/CO. Without a pulsatile waveform, compliance and the Zc versus R split are not identifiable."
+    },
+    "cv_o6_hemodynamic_conservation_audit": {
+      "labels": {
+        "RUN_A": "map_outside_bounds",
+        "RUN_B": "flow_imbalance",
+        "RUN_C": "negative_compliance",
+        "RUN_D": "valid",
+        "RUN_E": "sv_exceeds_edv"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "RUN_A MAP exceeds SBP. RUN_B CO 7.8 disagrees with SV*HR/1000=5.25. RUN_C compliance is negative. RUN_E SV exceeds EDV. RUN_D satisfies all audit rules."
+    },
+    "cv_o2_frank_starling_hfpef_ode": {
+      "values": {
+        "young_CO_L_min": 5.402107937642925,
+        "young_EF": 0.647856902786033,
+        "young_LVEDP_mmHg": 7.489338741372279,
+        "young_SV_ml": 78.42735342071826,
+        "young_EDV_ml": 121.05659920184624,
+        "young_HR_bpm": 68.88040590460423,
+        "hfpef_CO_L_min": 4.592062939059976,
+        "hfpef_EF": 0.6853515074103258,
+        "hfpef_LVEDP_mmHg": 19.649816028727574,
+        "hfpef_SV_ml": 60.988190502835664,
+        "hfpef_EDV_ml": 88.98819050283566,
+        "hfpef_HR_bpm": 75.29429716145566
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "The beat-averaged LV ODE was integrated with classical RK4 to 240 s for young and HFpEF phenotypes. HFpEF uses the stiffer EDPVR, raising LVEDP."
+    }
+  }
+}

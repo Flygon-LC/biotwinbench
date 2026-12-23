@@ -1,0 +1,133 @@
+{
+  "suite_id": "coupling_pilot",
+  "answers": {
+    "cardiorenal_raas_aging_ode": {
+      "values": {
+        "MAP_age30_mmHg": 90.0,
+        "MAP_age50_mmHg": 98.94192210704038,
+        "MAP_age70_mmHg": 108.88029468849935,
+        "GFR_age30_ml_min": 120.0,
+        "GFR_age50_ml_min": 103.02533377636644,
+        "GFR_age70_ml_min": 88.36516535084215,
+        "RAAS_age30": 1.0,
+        "RAAS_age50": 1.061722332830182,
+        "RAAS_age70": 1.127932854800643,
+        "MAP_rise_40y_mmHg": 18.880294688499347,
+        "GFR_decline_40y_ml_min": 31.634834649157852
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Classical RK4 (dt=0.005 yr) of the three-state MAP-GFR-RAAS relaxation model: stiffening compliance and nephron loss drive MAP from 90.00 to 108.88 mmHg (+18.88 over 40 yr) while GFR falls 31.63 ml/min with compensatory RAAS activation. All states stay within bounds; a synthetic ODE property, not a clinical forecast."
+    },
+    "metabolic_glp1_lean_mass_tradeoff": {
+      "values": {
+        "young_fat_loss_kg": 6.998727272726288,
+        "young_lean_loss_kg": 2.9610000000016896,
+        "young_total_weight_loss_kg": 9.959727272727978,
+        "young_lean_fraction_of_loss": 0.2972972972974459,
+        "young_fat_end_kg": 17.00127272727371,
+        "young_lean_end_kg": 53.03899999999831,
+        "older_fat_loss_kg": 4.712727272725484,
+        "older_lean_loss_kg": 7.839999999996493,
+        "older_total_weight_loss_kg": 12.552727272721977,
+        "older_lean_fraction_of_loss": 0.6245654692931475,
+        "older_fat_end_kg": 25.287272727274516,
+        "older_lean_end_kg": 40.16000000000351
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "RK4 (dt=0.05 wk) of the weekly deficit model: the young high-protein phenotype loses 9.96 kg with only 29.7% lean, while the older sarcopenia-prone phenotype loses 12.55 kg with 62.5% lean - the low phi_fat/high-fat-start trade-off shifts weight loss toward muscle in older, less adherent phenotypes. Fat+lean equals total exactly; synthetic trade-off, not dosing advice."
+    },
+    "telomere_senescence_inflammaging_bridge": {
+      "values": {
+        "telomere_kb_age70": 5.250000000001968,
+        "f_crit_age70": 0.653930993708067,
+        "S_baseline_age45": 0.12829846255199806,
+        "S_baseline_age70": 0.6078771104149328,
+        "I_baseline_age70": 0.27618127669889875,
+        "R_baseline_age70": 0.5954830167182592,
+        "S_intervention_age70": 0.5597290188480083,
+        "I_intervention_age70": 0.25327890132922015,
+        "R_intervention_age70": 0.6277161168717534,
+        "reserve_gain_age70": 0.03223310015349423,
+        "S_reduction_age70": 0.048148091566924456
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "RK4 (dt=0.01) integrates the L0-L3-L4/L5 bridge: telomeres shorten linearly to 5.250 kb by age 70, the logistic critical fraction reaches 0.6539, baseline S rises to 0.6079 with inflammaging 0.2762 and reserve 0.5955. A 30% immune-clearance boost cuts S by 0.0481 and preserves 0.0322 more organ reserve. A synthetic model property linking molecular attrition to organ reserve, not a clinical forecast."
+    },
+    "two_compartment_pbpk_hepatic_renal": {
+      "values": {
+        "Cmax_mg_per_L": 8.333333333333334,
+        "AUC_0_24_mg_h_per_L": 18.45248670586758,
+        "C_central_24h_mg_per_L": 0.14440964472408022,
+        "excreted_hepatic_mg": 64.58370347053715,
+        "excreted_renal_mg": 27.678730058801417,
+        "remaining_central_mg": 1.7329157366889625,
+        "remaining_peripheral_mg": 6.004650733972142,
+        "mass_sum_mg": 99.99999999999967
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "RK4 (dt=0.001 h) mass balance: Cmax=8.3333 mg/L after the IV bolus; by 24 h the central compartment holds 1.7329 mg and the peripheral 6.0047 mg, with hepatic 64.5837 mg (CL_h 3.5 L/h) and renal 27.6787 mg (CL_r 1.5 L/h) excretion; excreted+remaining sums to the 100 mg dose exactly. AUC is the integrated central concentration. Synthetic PBPK property."
+    },
+    "conservation_violation_audit": {
+      "labels": {
+        "sim_A": "negative_plasma_volume",
+        "sim_B": "cardiac_output_mismatch",
+        "sim_C": "renal_mass_creation",
+        "sim_D": "impossible_oxygen_saturation"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "sim_A reports a physically impossible negative plasma volume; sim_B's CO of 6.20 L/min contradicts HR x SV = 70 x 70/1000 = 4.90 L/min, a cardiac-output identity mismatch; sim_C has outlet+excreted (53.0 mg) exceeding the 50.0 mg inlet, creating renal mass; sim_D reports 103.5% oxygen saturation, above the physiological bound."
+    },
+    "multiorgan_surrogate_overclaim_audit": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "The result is a mathematical-model property of a synthetic in-silico multi-organ ODE: a 1.30 immune-clearance multiplier preserving age-70 organ reserve shows only that the modeled equations respond to the assumed parameter change. It is not clinical proof of human lifespan extension; no patient, tissue or outcome is involved, parameters are assumed rather than measured, and model structure is unvalidated against human interventional data. The simulation justifies hypothesis generation and experimental testing, not a clinical claim."
+    },
+    "coupling_c7_hysteresis_bifurcation_tipping": {
+      "values": {
+        "u_tip_up": 0.08104066821541768,
+        "u_tip_down": 0.025162200362707526,
+        "hysteresis_width": 0.055878467852710154,
+        "G_healthy_at_mid": 0.90846253325758,
+        "G_collapsed_at_mid": 0.5095673138378046
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Eliminating G*=1/(1+(k_G/r_G)I*) reduces dI/dt=0 to u(I*)=d_I I - a I^2/(K^2+I^2) - c(1-G*(I)). Its local extrema are the exact saddle-node folds: forward fold u_tip_up=0.081041 at I*=0.2894 (healthy state disappears) and reverse fold u_tip_down=0.025162 at I*=0.8224 (collapsed state disappears), a hysteresis width of 0.055878. At u=0.053 (inside the bistable window) the healthy branch holds G*=0.908463 (I*=0.1120) while the collapsed branch has G*=0.509567 (I*=1.0694). Analytical steady-state result, not a finite-time threshold crossing."
+    },
+    "coupling_c8_oral_pbpk_identifiability": {
+      "identifiable_params": [
+        "CL_over_F",
+        "V_over_F",
+        "k_a"
+      ],
+      "non_identifiable_params": [
+        "F_bioavailability",
+        "CL_hepatic",
+        "CL_renal"
+      ],
+      "values": {
+        "CL_over_F": 8.000000108124604,
+        "V_over_F": 39.99999453684995,
+        "k_a": 1.1999997970875038
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Oral plasma-only data identify k_a, k_e and V/F jointly, but F, CL_hepatic and CL_renal are non-identifiable: only CL/F=k_e V/F (here 8.0000 L/h) is recoverable, since dividing hepatic and renal clearance differently while keeping their sum leaves the curve unchanged (any (F, CL_h, CL_r) with CL_h+CL_r=CL F works). Nonlinear least squares on the bateman function gives V/F=40.0000 L and k_a=1.2000/h with k_a>k_e, i.e. absorption-limited ascent then elimination-limited decay."
+    },
+    "coupling_x1_telo_pol_coupled_lifespan_pareto": {
+      "values": {
+        "opt_u_tert_pulse": 0.5234318270724477,
+        "opt_u_mth1": 4.008404164146384e-10,
+        "opt_u_parpi_uM": 1.4898628200922208,
+        "opt_u_rnap_brake": 0.8495116575630318,
+        "opt_burden": 1.6499999993509595,
+        "opt_cancer_hazard": 0.07999999990969715,
+        "opt_hsc_survival": 0.8231932906404777,
+        "opt_shock_survival": 0.6500000000687232,
+        "opt_composite_healthspan": 1.5634122400966222,
+        "clamped_stc_shock_survival_at_opt": 0.0,
+        "no_rnaseh1_hsc_survival_at_opt": 0.7427034828327027
+      },
+      "label": "dispersion_pulse_with_rnaseh1",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Response surfaces (linear + quadratic + cross-axis interaction terms) fitted to the 44 averaged arms at shock 1.6 kb capture MTH1-PARPi synergy, narrow-window PARPi rescue, RNAP-brake vs HSC cytopenia and the clamp shock cliff. Constrained global optimization (cancer<=0.080, hsc>=0.72, shock survival>=0.65, burden<=1.65) selects a dispersion-preserving pulse with RNaseH1 co-expression at u_tert=0.523, u_mth1=0.000, u_parpi=1.490 uM, u_rnap=0.850 (burden 1.650); clamping shortest-end variance would cut shock survival to -0.045 and dropping RNaseH1 would cut HSC survival to 0.743. Inferences are from the blind synthetic table alone."
+    }
+  }
+}

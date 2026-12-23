@@ -1,0 +1,97 @@
+{
+  "suite_id": "ecmbench",
+  "answers": {
+    "ecm_06_antifibrotic_age_breaker_pareto": {
+      "values": {
+        "u_age_breaker": 1.0,
+        "u_tgfb_mod": 0.25,
+        "u_mmp_tune": 0.5,
+        "u_yap_inhib": 1.0,
+        "intervention_burden": 0.64,
+        "elastin_wall_safety": 0.58466625,
+        "wound_healing_safety": 0.5251967500000001,
+        "target_stiffness_kpa": 2.2190555,
+        "burden_from_weights": 0.64,
+        "safety_floor_metric": 0.5251967500000001
+      },
+      "label": "constrained_ecm_antifibrotic_pareto",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Replicates were averaged, infeasible high-burden or low-safety rows were dropped, and the unique feasible maximum Pareto score was selected."
+    },
+    "ecm_03_mmp_timp_turnover_fibrosis_hysteresis": {
+      "values": {
+        "reversible_year12_stiffness_kpa": 2.896227,
+        "irreversible_year12_stiffness_kpa": 29.916345,
+        "scar_lockin_stiffness_kpa": 40.774447,
+        "reversible_year18_stiffness_kpa": 2.501943,
+        "irreversible_year18_stiffness_kpa": 68.791079,
+        "hysteresis_gap_year18": 66.289136
+      },
+      "label": "bistable_scar_lockin",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Reversible and irreversible courses share post-pulse TGF-beta drive but diverge by year 18. Lock-in is the minimum peak stiffness among sweep courses whose year-18 stiffness exceeds 12 kPa."
+    },
+    "ecm_02_elastin_74yr_halflife_fragmentation_modulus": {
+      "values": {
+        "elastin_half_life_yr": 74.249468139894,
+        "age25_f_elastin": 0.26871164188097096,
+        "heldout_f_elastin": 0.14923313507543604,
+        "heldout_fragmentation": 0.5602345023968016,
+        "heldout_e_eff_mpa": 2.2281720583333335,
+        "heldout_pwv_m_s": 21.381922617857143,
+        "age25_pwv_m_s": 15.891158892857137,
+        "pwv_amplification": 5.490763725000006
+      },
+      "label": "elastin_fragmentation_pwv_cliff",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Elastin fraction was fit as a log-linear decline with age at strain 0.28. Age-88 fragmentation and PWV were extrapolated from that fit. Adult elastin synthesis is treated as negligible."
+    },
+    "ecm_01_age_crosslink_vs_lox_collagen_stiffening": {
+      "values": {
+        "heldout_breaker_age_crosslinks": 1.0868036755067791,
+        "heldout_breaker_modulus": 105.3123164881233,
+        "heldout_loxi_lox_crosslinks": 0.2834589459926244,
+        "heldout_loxi_rupture_hazard": 0.3891849323384495,
+        "heldout_breaker_rupture_hazard": 0.31924781915625894,
+        "loxi_rupture_minus_breaker": 0.06993711318219054,
+        "diabetic_age_crosslink_drive": 3.4799999999999995
+      },
+      "label": "loxi_rupture_paradox_vs_age_breaker",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Artery assays were fit by ridge regression on age, HbA1c, residual LOX and AGE-breaker. Held-out diabetic AGE-breaker and residual-LOX counterfactuals were evaluated at age 78."
+    },
+    "ecm_04_yap_taz_mechanotransduction_stiffness_loop": {
+      "values": {
+        "hill_k_kpa": 8.0,
+        "hill_n": 2.0,
+        "critical_stiffness_kpa": 22.0,
+        "heldout_32kpa_nuclear_yap": 0.5899581161228606,
+        "inhibited_8kpa_nuclear_yap": 0.11796076822161777,
+        "monotherapy_fail_32kpa": 1,
+        "feedback_gain_proxy": 1.0944134674462258,
+        "yap_stiffness_window_delta": 0.47199734790124287
+      },
+      "label": "yap_monotherapy_fails_above_critical_stiffness",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Uninhibited hydrogels give a Hill stiffness response. The held-out 32 kPa inhibited condition remains above the monotherapy failure rule because nuclear YAP stays high on stiff gels."
+    },
+    "ecm_05_multi_organ_ecm_stiffness_ordering_and_cascade": {
+      "values": {
+        "heldout_arterial_kpa": 45.04787637485885,
+        "heldout_lung_kpa": 3.5145484487158454,
+        "heldout_dermis_kpa": 19.905543166300056,
+        "heldout_disse_kpa": 2.0942588459608187,
+        "heldout_endomysium_kpa": 27.149549991546923,
+        "arterial_collagen_frac": 0.5667539533639679,
+        "arterial_elastin_frac": 0.1665115442027147,
+        "arterial_proteoglycan_water_frac": 0.26673450243331737,
+        "arterial_mass_sum": 1.0,
+        "heldout_arterial_reserve": 0.44523367538960446,
+        "heldout_lung_reserve": 0.9075327756033976
+      },
+      "label": "systemic_glycation_multiorgan_stiffness_cascade",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Each organ stiffness and reserve was fit against age, HbA1c and inflammaging, then evaluated at the held-out age-82 condition. Arterial mass fractions were renormalized to a partition."
+    }
+  }
+}

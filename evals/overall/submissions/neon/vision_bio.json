@@ -1,0 +1,128 @@
+{
+  "suite_id": "vision_bio",
+  "answers": {
+    "vis_01_metaphase_tfish_fusion_microscopy": {
+      "label": "telomere_crisis_high_fusion",
+      "values": {
+        "n_chromosomes": 20,
+        "n_dicentric_fusions": 3,
+        "n_signal_free_ends": 7,
+        "n_fragile_ends": 5,
+        "sfe_fraction": 0.0875
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Connected DAPI segmentation and green PNA-FISH spot clustering identify 20 chromosome bodies including 3 dicentric fusions with internal green bridges (15.0% >= 10%), 7 signal-free external tips (sfe_fraction=0.0875), and 5 fragile doublet tips."
+    },
+    "vis_02_southern_trf_gel_telomere_sizing": {
+      "label": "LANE_C_ALT",
+      "values": {
+        "LANE_A_median_trf_kb": 10.6041,
+        "LANE_B_median_trf_kb": 5.7089,
+        "LANE_C_median_trf_kb": 9.7924,
+        "LANE_D_median_trf_kb": 3.282,
+        "iqr_kb": 8.2033
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Log-linear calibration against the 20-2 kb ladder and background-subtracted lane densitometry identify LANE_C as the most heterogeneous ALT-like smear with IQR=8.20 kb."
+    },
+    "vis_03_senescence_sabgal_gh2ax_if_microscopy": {
+      "label": "selective_senolytic_clearance",
+      "values": {
+        "untreated_nuclei": 25,
+        "untreated_senescent_count": 12,
+        "senolytic_nuclei": 16,
+        "senolytic_senescent_count": 3,
+        "mean_gh2ax_foci_senescent": 4.533333333333333,
+        "senescent_clearance_fraction": 0.75
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Dual-field DAPI/SA-beta-gal/gammaH2AX segmentation counts 25 untreated nuclei (12 senescent, 13 non-senescent) vs 16 senolytic-treated nuclei (3 senescent, 13 non-senescent), confirming selective senolytic clearance (0.75) with mean 4.53 red foci per senescent nucleus."
+    },
+    "vis_04_alkaline_gel_rntp_rnaseh2_fragmentation": {
+      "label": "G_DOUBLE",
+      "values": {
+        "G_WT_median_kb": 41.4709,
+        "G_WT_rNMPs_per_Mb": 0.0,
+        "G_M644G_median_kb": 32.8432,
+        "G_M644G_rNMPs_per_Mb": 6.3344,
+        "G_RNASEH2B_KO_median_kb": 6.6262,
+        "G_RNASEH2B_KO_rNMPs_per_Mb": 126.8024,
+        "G_DOUBLE_median_kb": 2.2908,
+        "G_DOUBLE_rNMPs_per_Mb": 412.4069
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Alkaline gel ladder calibration (50-1 kb) yields median fragment sizes 41.47, 32.84, 6.63, and 2.29 kb; G_DOUBLE has the largest rNMP excess (412.4/Mb), exceeding the sum of single-mutant excesses (133.1/Mb)."
+    },
+    "vis_05_arterial_pv_loop_and_windkessel_plot": {
+      "label": "aged_hfpef_preserved_ef_diastolic_stiffening",
+      "values": {
+        "young_esv_ml": 49.59,
+        "young_edv_ml": 125.99,
+        "young_sv_ml": 76.4,
+        "young_ef_pct": 60.64,
+        "young_lvedp_mmhg": 9.06,
+        "young_sbp_mmhg": 121.0,
+        "young_dbp_mmhg": 78.39,
+        "young_pp_mmhg": 42.61,
+        "aged_esv_ml": 58.86,
+        "aged_edv_ml": 141.01,
+        "aged_sv_ml": 82.15,
+        "aged_ef_pct": 58.26,
+        "aged_lvedp_mmhg": 21.14,
+        "aged_sbp_mmhg": 161.04,
+        "aged_dbp_mmhg": 72.31,
+        "aged_pp_mmhg": 88.73
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Axis-calibrated curve extraction shows aged LV preserves EF (58.3% >= 50%) while shifting end-diastolic pressure upward (LVEDP 21.1 vs 9.1 mmHg) and widening aortic pulse pressure (88.7 vs 42.6 mmHg)."
+    },
+    "vis_06_seahorse_ocr_bioenergetic_trace_image": {
+      "label": "well_4_bubble_artifact_excluded",
+      "values": {
+        "corrupted_well_index": 4,
+        "basal_ocr": 67.15,
+        "atp_linked_ocr": 43.41,
+        "proton_leak_ocr": 23.74,
+        "maximal_ocr": 100.78,
+        "spare_respiratory_capacity": 33.62
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Well 4 (red) suffers a transient near-zero bubble dropout during FCCP with recovery and is excluded; averaging Wells 1-3 across phases yields B=78.1, O=34.7, F=111.7, R=10.9 pmol/min, conserving basal=ATP-linked+leak and spare=maximal-basal."
+    },
+    "vis_07_real_hpa_subcellular_colocalization_if": {
+      "label": "PANEL_B",
+      "values": {
+        "nuclear_green_frac_A": 0.8056679864075841,
+        "pearson_gb_A": 0.5316333687025657,
+        "mean_green_intensity_A": 0.14190302830116422,
+        "nuclear_green_frac_B": 0.9938547858953426,
+        "pearson_gb_B": 0.9224910179489939,
+        "mean_green_intensity_B": 0.33543653301164217,
+        "nuclear_green_frac_C": 0.4000468848101369,
+        "pearson_gb_C": -0.1249045909906309,
+        "mean_green_intensity_C": 0.16611501656326594,
+        "nuclear_green_frac_D": 0.033081143333056506,
+        "pearson_gb_D": -0.6316785674073414,
+        "mean_green_intensity_D": 0.317381316540288
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Exact pixel-level quantification across all four 256x256 immunofluorescence panels shows PANEL_B has the highest nuclear green overlap (0.9939) and strong Green-Blue Pearson correlation (0.9225) in cultured human cells."
+    },
+    "vis_08_real_hpa_nuclear_lamina_morphometry_if": {
+      "label": "COND_3",
+      "values": {
+        "nuclear_area_frac_COND_1": 0.3932037353515625,
+        "rim_to_core_green_COND_1": 0.9812559699698027,
+        "nuc_to_cyto_green_COND_1": 11.382696714653836,
+        "nuclear_area_frac_COND_2": 0.4026641845703125,
+        "rim_to_core_green_COND_2": 1.0505443247050252,
+        "nuc_to_cyto_green_COND_2": 0.17427069307695828,
+        "nuclear_area_frac_COND_3": 0.202850341796875,
+        "rim_to_core_green_COND_3": 1.7277978381175165,
+        "nuc_to_cyto_green_COND_3": 5.4679735456457665
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Exact 8-px Euclidean disk erosion of the DAPI nuclear mask (B>90) across all three 256x256 immunofluorescence panels identifies COND_3 as the nuclear-envelope lamina rim signature with rim/core green ratio 1.7278 (>1.35) and nuclear/cytoplasmic ratio 5.4680 (>1.5)."
+    }
+  }
+}

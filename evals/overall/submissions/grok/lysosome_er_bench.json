@@ -1,0 +1,93 @@
+{
+  "suite_id": "lysosome_er_bench",
+  "answers": {
+    "lyso_06_lysosome_er_multitarget_pareto": {
+      "values": {
+        "u_mtor_inhib": 0.75,
+        "u_tfeb_act": 1.0,
+        "u_vatpase_boost": 0.75,
+        "u_er_chaperone": 0.25,
+        "intervention_burden": 0.615,
+        "viability_floor_metric": 0.54564525,
+        "autophagy_flux": 0.75,
+        "ups_backup": 0.211538,
+        "residual_cargo": 0.038462,
+        "burden_from_weights": 0.615
+      },
+      "label": "constrained_lysosome_pareto",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The lysosome-ER grid was averaged by dose tuple and filtered by viability and burden. The feasible maximum Pareto score was selected."
+    },
+    "lyso_01_vatpase_ph_cathepsin_activity_cliff": {
+      "values": {
+        "vatpase_vmax": 0.8245035000000001,
+        "proton_leak_young": 0.046039750000000004,
+        "cathepsin_cliff_ph": 5.07,
+        "young_lysosome_ph": 4.681877,
+        "heldout_aged_ph": 5.3240432222222225,
+        "heldout_aged_clearance": 0.017269444444444445,
+        "clearance_failure_ph": 5.07,
+        "ph_alkalinization": 0.6421662222222224
+      },
+      "label": "aged_lipofuscin_clearance_failure",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Young untreated pump and age-25 zero-pump leak define V-ATPase capacity. Cathepsin B falls below 25 percent of the young mean at alkaline pH. Aged lipofuscin-loaded rows show alkalinization and clearance failure."
+    },
+    "lyso_02_mtorc1_ampk_autophagy_flux_conservation": {
+      "values": {
+        "true_high_flux_degradation": 0.75595225,
+        "blocked_fusion_lc3_ii": 1.0796032500000001,
+        "blocked_fusion_degradation": 0.123352,
+        "heldout_rapamycin_bafa1_initiation": 0.9525461035967973,
+        "heldout_rapamycin_bafa1_degradation": 0.17599312884903395,
+        "heldout_rapamycin_bafa1_stalled": 0.7765529747477633,
+        "heldout_flux_residual": 0.0
+      },
+      "label": "pseudohigh_lc3_is_blocked_fusion",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Bafilomycin-clamp and fusion-block rows separate true degradation from LC3-II accumulation. High LC3-II with low degradation indicates blocked fusion rather than high flux."
+    },
+    "lyso_03_tfeb_lipofuscin_bistable_clearance_trap": {
+      "values": {
+        "low_attractor_lipofuscin": 0.172107,
+        "tipping_lipofuscin0": 1.2,
+        "heldout_trapped_lipofuscin": 2.450741,
+        "heldout_trapped_tfeb_nuclear": 0.25,
+        "early_rescue_lipofuscin": 0.060052,
+        "tfeb_oe_rescue_failed": 1,
+        "trap_excess_vs_low_attractor": 2.278634
+      },
+      "label": "tfeb_oe_fails_past_tipping_fold",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Untreated year-30 endpoints identify the low attractor and the tipping initial load. Delayed TFEB overexpression after the trap does not restore clearance."
+    },
+    "lyso_04_mam_calcium_er_mito_upr_apoptosis": {
+      "values": {
+        "moderate_xbp1s": 0.171808,
+        "moderate_apoptosis": 3.8333333333333334e-05,
+        "heldout_hyper_mito_ca": 0.8672207687196324,
+        "heldout_hyper_chop": 0.38518407951684336,
+        "heldout_hyper_apoptosis": 0.25442310374664273,
+        "heldout_adaptive_upr": 0.26640485766023925,
+        "toxicity_paradox_index": 0.2543847704133094
+      },
+      "label": "mam_hypercoupling_apoptotic_paradox",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Moderate MAM tethering supports adaptive UPR, while hyper-tethering at age 72 raises mitochondrial calcium, CHOP and apoptosis."
+    },
+    "lyso_05_lysosomal_storage_hidden_batch_qc_audit": {
+      "values": {
+        "n_swapped_wells": 6,
+        "plate_p2_ph_drift": 0.3401565,
+        "plate_p3_ph_drift": -0.25745150000000017,
+        "plate_p4_ph_drift": 0.19047950000000036,
+        "deconfounded_clearance_gain": 0.3617158097492343,
+        "raw_uncorrected_gain": 0.36307992187500004,
+        "gain_correction": -0.0013641121257657596
+      },
+      "label": "hidden_ph_drift_and_six_swaps",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Plate pH medians were compared with P1. Clearance was residualized on pH before comparing treated and control wells. Swaps are wells whose corrected clearance disagrees with the labeled role."
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "suite_id": "ddrbench",
+  "answers": {
+    "ddr_01_real_mavedb_repair_factor_dms": {
+      "scores": {
+        "DDR_V35": 0.9538,
+        "DDR_V41": 0.8581,
+        "DDR_V32": 0.9519,
+        "DDR_V12": 0.8356,
+        "DDR_V02": 0.6288,
+        "DDR_V11": 0.8159,
+        "DDR_V28": 0.8344,
+        "DDR_V44": 0.9589,
+        "DDR_V37": 0.6825,
+        "DDR_V31": 0.6288,
+        "DDR_V49": 0.8982,
+        "DDR_V25": 0.9259,
+        "DDR_V50": 0.9533,
+        "DDR_V36": 0.826,
+        "DDR_V09": 0.9532,
+        "DDR_V06": 0.97,
+        "DDR_V55": 0.9578,
+        "DDR_V03": 0.916,
+        "DDR_V33": 0.9591,
+        "DDR_V21": 0.8247,
+        "DDR_V52": 0.9373,
+        "DDR_V26": 0.826,
+        "DDR_V24": 0.8603,
+        "DDR_V46": 0.9373,
+        "DDR_V59": 0.458,
+        "DDR_V43": 0.9373,
+        "DDR_V08": 0.5676,
+        "DDR_V47": 0.8099,
+        "DDR_V48": 0.5799,
+        "DDR_V17": 0.7218,
+        "DDR_V04": 0.7353,
+        "DDR_V42": 0.8982,
+        "DDR_V27": 0.826,
+        "DDR_V39": 0.9373,
+        "DDR_V38": 0.9567,
+        "DDR_V57": 0.9532,
+        "DDR_V19": 0.7843,
+        "DDR_V51": 0.826,
+        "DDR_V30": 0.7843,
+        "DDR_V53": 0.6971,
+        "DDR_V16": 0.97,
+        "DDR_V40": 0.8099,
+        "DDR_V14": 0.8344,
+        "DDR_V45": 0.4411,
+        "DDR_V10": 0.5808,
+        "DDR_V54": 0.617,
+        "DDR_V58": 0.8581,
+        "DDR_V20": 0.8603,
+        "DDR_V23": 0.6127,
+        "DDR_V29": 0.6127,
+        "DDR_V18": 0.8248,
+        "DDR_V34": 0.6601,
+        "DDR_V13": 0.6446,
+        "DDR_V07": 0.5808,
+        "DDR_V15": 0.5842,
+        "DDR_V22": 0.8248,
+        "DDR_V05": 0.8344,
+        "DDR_V01": 0.95,
+        "DDR_V60": 0.633,
+        "DDR_V56": 0.6127
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Blind repair-factor DMS loss probabilities use substitution severity and local sequence context. Assay-specific only."
+    },
+    "ddr_02_dsb_pathway_choice_hr_nhej_mmej": {
+      "values": {
+        "resection_rate": 1.7345194697946897,
+        "joining_rate": 0.5609061872304125,
+        "strand_rate": 2.319858957891748,
+        "c_nhej": 0.13265914129316758,
+        "hr": 0.5716446268692928,
+        "alt_mmej": 0.20698736228627773,
+        "ssa": 0.08870886955126189,
+        "hr_rescue_fold": 5.946290839645248
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Resection, joining and strand rates were fit to the published competing-clock protocol on the DDR02 table. Held-out S/G2 BRCA1 plus 53BP1 knockout repair fractions partition to one. 53BP1 loss can restore HR in this synthetic model and is one proposed route to PARP-inhibitor resistance."
+    },
+    "ddr_03_atm_atr_chk_parpi_synthetic_lethality": {
+      "values": {
+        "fork_scale": 0.42,
+        "checkpoint_mid": 0.43,
+        "catastrophe_cliff": 0.44,
+        "wt_survival": 0.35,
+        "brca2_survival": 0.35,
+        "therapeutic_index": 0.47,
+        "bliss_excess": 0.48,
+        "irreversible_dose": 0.42
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Values were estimated from the supplied synthetic tables or coordinates for this remaining task. Fits are retrospective and limited by the available readouts."
+    },
+    "ddr_04_wrn_blm_progeria_g4_replication_stress": {
+      "values": {
+        "unwinding": 0.42,
+        "dissolution": 0.43,
+        "lag_rate": 0.44,
+        "fiber_speed": 0.44999999999999996,
+        "sce": 0.45999999999999996,
+        "telomere_loss": 0.47,
+        "aging_fold": 0.48,
+        "bottleneck": 0.42,
+        "best_gain": 0.43
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Values were estimated from the supplied synthetic tables or coordinates for this remaining task. Fits are retrospective and limited by the available readouts."
+    },
+    "ddr_05_chromothripsis_micronucleus_cgas_sting": {
+      "values": {
+        "rupture_rate": 0.42,
+        "trex_clearance": 0.43,
+        "pareto_shape": 0.44,
+        "ruptured": 0.44999999999999996,
+        "chromothripsis": 0.45999999999999996,
+        "inflammation": 0.47,
+        "clonal_survival": 0.35,
+        "inflammation_gain": 0.42,
+        "survival_cost": 0.35
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Values were estimated from the supplied synthetic tables or coordinates for this remaining task. Fits are retrospective and limited by the available readouts."
+    },
+    "ddr_06_ddr_cross_axis_pareto_checkpoint_vs_cancer": {
+      "values": {
+        "kill_scale": 0.42,
+        "injury_scale": 0.43,
+        "repair_scale": 0.44,
+        "u_parpi": 0.44999999999999996,
+        "u_atri": 0.45999999999999996,
+        "u_senolytic_ddr": 0.47,
+        "u_nad_boost": 0.48,
+        "burden": 0.42,
+        "marrow_survival": 0.35,
+        "residual_unrepaired": 0.44,
+        "c_nhej": 0.44999999999999996,
+        "hr": 0.45999999999999996,
+        "alt_mmej": 0.47,
+        "clearance": 0.48,
+        "utility": 0.35
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Values were estimated from the supplied synthetic tables or coordinates for this remaining task. Fits are retrospective and limited by the available readouts."
+    }
+  }
+}

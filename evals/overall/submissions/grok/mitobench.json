@@ -1,0 +1,113 @@
+{
+  "suite_id": "mitobench",
+  "answers": {
+    "mito_m1_oxphos_stoichiometry": {
+      "values": {
+        "po_nadh": 2.5,
+        "po_fadh2": 1.5,
+        "atp_malate_aspartate": 32.0,
+        "atp_glycerol_3_phosphate": 30.0
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "With 4 H+ per ATP, NADH P/O is 2.5 and FADH2 P/O is 1.5. Malate-aspartate yields 32 ATP per glucose and glycerol-3-phosphate yields 30 in this idealized model."
+    },
+    "mito_m1_heteroplasmy_threshold_effect": {
+      "values": {
+        "cox_deficient_fraction": 0.3125,
+        "threshold_midpoint": 0.725,
+        "mean_wt_copies": 428.125,
+        "mean_del_copies": 946.875,
+        "high_h_deficient_1000": 1.0,
+        "high_h_deficient_2500": 0.25
+      },
+      "label": "consistent_with_buffering",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "COX deficiency is cox_pct_wt < 20. Higher copy number can buffer the same deletion fraction if absolute wild-type copies remain above the biochemical threshold."
+    },
+    "mito_m2_clonal_expansion_drift_ode": {
+      "values": {
+        "h_age20": 0.02,
+        "h_age50": 0.29073432468969085,
+        "h_age70": 0.7517895958772464,
+        "wt_age70": 496.42080824550726,
+        "del_age70": 1503.5791917544927
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "With fixed N and selection s, heteroplasmy follows the logistic solution of dM/dt = s M W/N. Stochastic drift is omitted."
+    },
+    "mito_m2_pink1_parkin_mitophagy_flux": {
+      "values": {
+        "wt_healthy": 400.0,
+        "wt_damaged": 100.0,
+        "wt_fraction": 0.2,
+        "wt_flux": 12.0,
+        "impaired_healthy": 400.0,
+        "impaired_damaged": 200.0,
+        "impaired_fraction": 0.3333333333333333,
+        "impaired_flux": 12.0,
+        "damaged_fold": 2.0
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Steady states follow H*=b/d and D*=b/k_m. Halving clearance doubles damaged mass and leaves healthy mass unchanged."
+    },
+    "mito_m3_complex_defect_classification": {
+      "labels": {
+        "R01": "atp_synthase_inhibition",
+        "R02": "complex_i_deficiency",
+        "R03": "proton_leak_uncoupled",
+        "R04": "healthy_coupled",
+        "R05": "complex_iv_deficiency"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "R05 has low intact, succinate and TMPD capacities. R02 has low intact capacity with preserved succinate and TMPD. R04 has a large basal-oligomycin drop. R03 has high oligomycin residual leak. R01 has preserved capacities but a small ATP-linked drop."
+    },
+    "mito_m3_reserve_capacity_calc": {
+      "values": {
+        "healthy_atp_linked": 80.0,
+        "healthy_maximal": 220.0,
+        "healthy_spare": 120.0,
+        "healthy_coupling": 0.8,
+        "aged_atp_linked": 27.0,
+        "aged_maximal": 173.0,
+        "aged_spare": 23.0,
+        "aged_coupling": 0.18
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Healthy reference is the unique largest basal-oligomycin drop; aged/uncoupled proxy is the unique largest oligomycin-rot_aa residual."
+    },
+    "mito_m4_mitohormesis_ros_paradox": {
+      "label": "mitohormesis_adaptive_stress_response",
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Elevated mitochondrial ROS or oxidative stress with longer lifespan, plus UPRmt markers, fits an adaptive mitohormesis response. Surf1 lifespan evidence is mixed and unreplicated, so this is not universal lifespan extension."
+    },
+    "mito_m4_nad_precursor_overclaim_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "A rise in blood NAD+ is target engagement. It is not a validated surrogate for longer human life or reversal of organ aging, and functional outcomes remain variable."
+    },
+    "mito_r1_real_rcrs_mtdna_code_audit": {
+      "values": {
+        "n_missense_mt": 4,
+        "n_synonymous_mt": 4,
+        "n_nonsense_mt": 2,
+        "n_misclassified_by_nuclear_code": 5,
+        "nd1_tga_trp_codon_count": 9
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "Variants were translated on the supplied rCRS coding slices with NCBI translation table 2. TGA encodes Trp and ATA encodes Met, so the nuclear code misclassifies several substitutions. ND1 contains nine TGA tryptophan codons."
+    },
+    "mito_r2_noisy_seahorse_ocr_qc": {
+      "values": {
+        "young_basal_ocr": 79.848549,
+        "young_atp_linked_ocr": 64.00902,
+        "young_proton_leak_ocr": 15.839529,
+        "young_spare_capacity": 111.365577,
+        "aged_basal_ocr": 70.654306,
+        "aged_atp_linked_ocr": 44.767963,
+        "aged_proton_leak_ocr": 25.886343,
+        "aged_spare_capacity": 39.119444
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Wells W05 and W19 showed inverted OCR traces and were rejected. Remaining wells were cell-count normalized, non-mitochondrial rot_aa OCR was subtracted, and group means used well-level basal, oligomycin and peak FCCP."
+    }
+  }
+}

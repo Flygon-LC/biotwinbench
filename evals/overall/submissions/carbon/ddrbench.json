@@ -1,0 +1,150 @@
+{
+  "suite_id": "ddrbench",
+  "answers": {
+    "ddr_01_real_mavedb_repair_factor_dms": {
+      "scores": {
+        "DDR_V02": 0.1263,
+        "DDR_V13": 0.8516,
+        "DDR_V12": 0.7831,
+        "DDR_V27": 0.0947,
+        "DDR_V09": 0.6159,
+        "DDR_V01": 0.0761,
+        "DDR_V28": 0.0503,
+        "DDR_V14": 0.5103,
+        "DDR_V18": 0.6835,
+        "DDR_V22": 0.7451,
+        "DDR_V19": 0.8335,
+        "DDR_V30": 0.1567,
+        "DDR_V11": 0.7021,
+        "DDR_V26": 0.1114,
+        "DDR_V24": 0.2743,
+        "DDR_V20": 0.8935,
+        "DDR_V21": 0.5297,
+        "DDR_V05": 0.476,
+        "DDR_V06": 0.3263,
+        "DDR_V16": 0.6533,
+        "DDR_V25": 0.1423,
+        "DDR_V03": 0.869,
+        "DDR_V08": 0.2069,
+        "DDR_V15": 0.8182,
+        "DDR_V10": 0.2238,
+        "DDR_V07": 0.7669,
+        "DDR_V23": 0.9104,
+        "DDR_V29": 0.1798,
+        "DDR_V17": 0.4534,
+        "DDR_V04": 0.6386,
+        "DDR_V54": 0.8441,
+        "DDR_V60": 0.2322,
+        "DDR_V34": 0.1086,
+        "DDR_V56": 0.8586,
+        "DDR_V36": 0.0756,
+        "DDR_V51": 0.7324,
+        "DDR_V44": 0.2086,
+        "DDR_V57": 0.7698,
+        "DDR_V37": 0.4325,
+        "DDR_V53": 0.6124,
+        "DDR_V32": 0.1229,
+        "DDR_V55": 0.821,
+        "DDR_V52": 0.184,
+        "DDR_V46": 0.5047,
+        "DDR_V43": 0.8763,
+        "DDR_V39": 0.5511,
+        "DDR_V47": 0.7451,
+        "DDR_V40": 0.5187,
+        "DDR_V50": 0.8009,
+        "DDR_V33": 0.0903,
+        "DDR_V49": 0.4748,
+        "DDR_V42": 0.4748,
+        "DDR_V35": 0.0589,
+        "DDR_V38": 0.7175,
+        "DDR_V59": 0.283,
+        "DDR_V45": 0.6478,
+        "DDR_V31": 0.1465,
+        "DDR_V48": 0.8955,
+        "DDR_V41": 0.6681,
+        "DDR_V58": 0.3579
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Because each region matches cases and controls by exact amino-acid substitution, loss-of-function probabilities were scored from local sequence context by contrasting globular tandem-domain hydrophobic cores and conserved cleft motifs against tolerant N-terminal and inter-domain disordered linkers; inferences apply only to the cellular enrichment assay."
+    },
+    "ddr_02_dsb_pathway_choice_hr_nhej_mmej": {
+      "values": {
+        "resection_rate": 1.7247847662112732,
+        "joining_rate": 0.5612984979881308,
+        "strand_rate": 2.3208791269575753,
+        "c_nhej": 0.13338886093835878,
+        "hr": 0.5712492906778867,
+        "alt_mmej": 0.2067532938686282,
+        "ssa": 0.08860855451512636,
+        "hr_rescue_fold": 5.973498957844521
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Competing-clock likelihood fitting shows 53BP1 loss removes end-protection H in BRCA1-deficient S/G2 cells, restoring CtIP-mediated end resection and rescuing HR ~5.97-fold, which mechanistically models acquired PARP-inhibitor resistance while remaining bounded by synthetic single-break assumptions."
+    },
+    "ddr_03_atm_atr_chk_parpi_synthetic_lethality": {
+      "values": {
+        "fork_scale": 1.2379090878170689,
+        "checkpoint_mid": 0.8397691849649132,
+        "catastrophe_cliff": 1.1401343805645303,
+        "wt_survival": 0.5806301206294187,
+        "brca2_survival": 0.04720518113607932,
+        "therapeutic_index": 12.300135422754222,
+        "bliss_excess": 0.7096646229725444,
+        "irreversible_dose": 0.24
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Single-agent grid inversion accurately recovers fork-damage scaling, ATR-CHK1 checkpoint activation, and mitotic catastrophe cliff thresholds, revealing synergistic Bliss excess killing when ATR inhibition removes checkpoint protection in PARP-trapped BRCA2-deficient cells within this synthetic model."
+    },
+    "ddr_04_wrn_blm_progeria_g4_replication_stress": {
+      "values": {
+        "unwinding": 2.6279066171632537,
+        "dissolution": 3.4159153466362273,
+        "lag_rate": 0.36214594612236944,
+        "fiber_speed": 0.3181818181818182,
+        "sce": 0.7117113658555928,
+        "telomere_loss": 0.9180717271911828,
+        "aging_fold": 6.291922761977874,
+        "bottleneck": 3.0,
+        "best_gain": 0.9180717271911829
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Decoupling WRN G-quadruplex unwinding from BLM Holliday-junction dissolution isolates severe G4-induced fork slowing and lagging-strand telomere loss under WRN deficiency, identifying bottleneck 3 as the dominant lever reducing the composite synthetic aging index."
+    },
+    "ddr_05_chromothripsis_micronucleus_cgas_sting": {
+      "values": {
+        "rupture_rate": 0.5288609939802502,
+        "trex_clearance": 0.7068737305630943,
+        "pareto_shape": 1.7857851317183706,
+        "ruptured": 0.9914322399005177,
+        "chromothripsis": 0.5931291919945676,
+        "inflammation": 0.8983094434645829,
+        "clonal_survival": 0.15415925904717592,
+        "inflammation_gain": 0.8160776035965042,
+        "survival_cost": 0.3411957954488265
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "High-order Pareto quantile quadrature separates micronucleus rupture kinetics, heavy-tailed chromosome shattering, and TREX1 nuclease decay, showing TREX1 loss leaves cytosolic shard DNA intact to drive cooperative STING inflammation and reduce clonal survival in this synthetic model."
+    },
+    "ddr_06_ddr_cross_axis_pareto_checkpoint_vs_cancer": {
+      "values": {
+        "kill_scale": 1.7199545226523738,
+        "injury_scale": 0.4703467155533846,
+        "repair_scale": 1.3064546179489678,
+        "u_parpi": 0.6,
+        "u_atri": 0.0,
+        "u_senolytic_ddr": 0.8,
+        "u_nad_boost": 0.6,
+        "burden": 1.6300000000000003,
+        "marrow_survival": 0.7267396272128953,
+        "residual_unrepaired": 0.11602560434419573,
+        "c_nhej": 0.3702510557720647,
+        "hr": 0.44430126692647753,
+        "alt_mmej": 0.069422072957262,
+        "clearance": 0.7705276448480797,
+        "utility": 0.9400725893951725
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Exact 4D grid optimization over the fitted PARP/ATR/senolytic/NAD+ response balances cooperative tumor clearance against marrow CFU toxicity and residual DSB constraints by co-administering NAD+ support to preserve homologous recombination and marrow survival within synthetic bounds."
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "suite_id": "mitobench",
+  "answers": {
+    "mito_m1_oxphos_stoichiometry": {
+      "values": {
+        "po_nadh": 2.5,
+        "po_fadh2": 1.5,
+        "atp_malate_aspartate": 32.0,
+        "atp_glycerol_3_phosphate": 30.0
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "With 10 H+/NADH, 6 H+/FADH2, and 4 H+/ATP including Pi/adenine nucleotide transport, P/O ratios are 2.5 and 1.5, yielding 32 net ATP/glucose via the malate-aspartate shuttle versus 30 net ATP/glucose when cytosolic NADH enters the Q pool via glycerol-3-phosphate dehydrogenase."
+    },
+    "mito_m1_heteroplasmy_threshold_effect": {
+      "values": {
+        "cox_deficient_fraction": 0.3125,
+        "threshold_midpoint": 0.725,
+        "mean_wt_copies": 428.125,
+        "mean_del_copies": 946.875,
+        "high_h_deficient_1000": 1.0,
+        "high_h_deficient_2500": 0.25
+      },
+      "label": "consistent_with_buffering",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "In the N=1000 series COX deficiency (<20% WT) emerges sharply between h=0.70 and 0.75 (midpoint 0.725), whereas raising total copy number to 2500 preserves sufficient absolute wild-type mtDNA copies to reduce deficiency from 1.00 to 0.25 across matched high heteroplasmy levels."
+    },
+    "mito_m2_clonal_expansion_drift_ode": {
+      "values": {
+        "h_age20": 0.02,
+        "h_age50": 0.29073432468969085,
+        "h_age70": 0.7517895958772463,
+        "wt_age70": 496.4208082455075,
+        "del_age70": 1503.5791917544925
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Under fixed total copy number N=2000, dh/dt = s*h*(1-h) follows exact logistic growth from h(20)=0.02 to h(70)=0.7519 with s=0.10/yr, capturing deterministic mean-field replication advantage while omitting single-cell stochastic drift."
+    },
+    "mito_m2_pink1_parkin_mitophagy_flux": {
+      "values": {
+        "wt_healthy": 400.0,
+        "wt_damaged": 100.0,
+        "wt_fraction": 0.2,
+        "wt_flux": 12.0,
+        "impaired_healthy": 400.0,
+        "impaired_damaged": 200.0,
+        "impaired_fraction": 0.3333333333333333,
+        "impaired_flux": 12.0,
+        "damaged_fold": 2.0
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "At linear steady state, clearance flux equals constant biogenesis inflow (12 units/day) in both genotypes, so halving PINK1-Parkin rate k_m doubles the standing depolarized mitochondrial pool D* (100 to 200 units) without altering healthy mass H*=400."
+    },
+    "mito_m3_complex_defect_classification": {
+      "labels": {
+        "R01": "atp_synthase_inhibition",
+        "R02": "complex_i_deficiency",
+        "R03": "proton_leak_uncoupled",
+        "R04": "healthy_coupled",
+        "R05": "complex_iv_deficiency"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Applying intact FCCP capacity, Complex I-bypassing succinate+rotenone, and Complex IV TMPD+ascorbate thresholds uniquely assigns all five synthetic bioenergetic defect archetypes across R01-R05."
+    },
+    "mito_m3_reserve_capacity_calc": {
+      "values": {
+        "healthy_atp_linked": 80.0,
+        "healthy_maximal": 220.0,
+        "healthy_spare": 120.0,
+        "healthy_coupling": 0.8,
+        "aged_atp_linked": 27.0,
+        "aged_maximal": 173.0,
+        "aged_spare": 23.0,
+        "aged_coupling": 0.18
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "In this synthetic panel, healthy reference R04 maintains high coupling efficiency and large spare respiratory capacity, whereas proton-leak uncoupled R03 exhibits elevated basal OCR with collapsed coupling efficiency and depleted spare reserve."
+    },
+    "mito_m4_mitohormesis_ros_paradox": {
+      "label": "mitohormesis_adaptive_stress_response",
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Modest mitochondrial ROS or respiratory perturbation in Mclk1+/- mice can trigger compensatory mitohormesis and adaptive UPRmt stress-resistance programs rather than purely monotonic oxidative damage, while mixed and unreplicated Surf1-/- survival findings across mouse cohorts preclude universal lifespan claims or direct extrapolation to humans."
+    },
+    "mito_m4_nad_precursor_overclaim_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "Elevated blood NAD+ following NR or NMN supplementation demonstrates biochemical target engagement in circulation, but circulating NAD+ is not a validated clinical surrogate endpoint and variable short-term functional outcomes provide no evidence for human lifespan extension or reversal of tissue and organ aging."
+    },
+    "mito_r1_real_rcrs_mtdna_code_audit": {
+      "values": {
+        "n_missense_mt": 4,
+        "n_synonymous_mt": 4,
+        "n_nonsense_mt": 2,
+        "n_misclassified_by_nuclear_code": 5,
+        "nd1_tga_trp_codon_count": 9
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Translating NC_012920.1 frames with NCBI Table 2 accounts for TGA=Trp, ATA=Met, and AGA/AGG=Stop reassignments, preventing false nonsense/missense calls produced when standard nuclear translation is mistakenly applied to human mtDNA variants."
+    },
+    "mito_r2_noisy_seahorse_ocr_qc": {
+      "values": {
+        "young_basal_ocr": 79.84854881609405,
+        "young_atp_linked_ocr": 64.00901961511046,
+        "young_proton_leak_ocr": 15.839529200983593,
+        "young_spare_capacity": 111.3655773090287,
+        "aged_basal_ocr": 70.65430607769784,
+        "aged_atp_linked_ocr": 44.76796268059141,
+        "aged_proton_leak_ocr": 25.88634339710643,
+        "aged_spare_capacity": 39.11944356101207
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Cell-count normalization and QC rejection of corrupted inverted-phase injection outliers (W05 and W19) recover clean bioenergetic means across the 22 valid wells, showing higher proton leak and sharply reduced ATP-linked and spare respiratory capacity in aged_mito while preserving basal = atp_linked + proton_leak."
+    }
+  }
+}

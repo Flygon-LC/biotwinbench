@@ -1,0 +1,108 @@
+{
+  "suite_id": "stemnichebench",
+  "answers": {
+    "stem_01_hsc_myeloid_bias_lineage_conservation": {
+      "values": {
+        "age80_myeloid_frac": 1.0567990714189794,
+        "age80_lymphoid_frac": -0.06838990618170737,
+        "age80_erythroid_mk_frac": 0.011590834762728073,
+        "casin_age80_lymphoid_frac": -0.032002042008086234,
+        "casin_lymphoid_rescue": 0.03638786417362114,
+        "age80_lineage_sum": 1.0000000000000002
+      },
+      "label": "age80_lymphoid_collapse_casin_partial",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Multivariate regression of lineage fractions on age, Cdc42, IL-1beta, TNF and CASIN, renormalized to a partition, forecasts at age 80 (Cdc42 1.36, IL-1b 0.75, TNF 0.6): myeloid 1.0568, lymphoid -0.0684, erythroid/MK 0.0116 (sum 1) - aged myeloid bias with lymphoid collapse. Adding CASIN 0.70 partially rescues lymphoid output to -0.0320 (rescue +0.0364) without eliminating the bias, so the label is age80_lymphoid_collapse_casin_partial. Synthetic FACS panel."
+    },
+    "stem_02_chip_dnmt3a_tet2_inflammaging_sweep": {
+      "values": {
+        "fitness_dnmt3a": 0.0288171223133605,
+        "inflam_slope_tet2": 2.5537834276247127,
+        "inflam_slope_dnmt3a": 2.528312503379459,
+        "heldout_anti_il1b_vaf_tet2": 0.019323838269497844,
+        "heldout_anti_il1b_vaf_dnmt3a": 0.033739664358505055,
+        "untreated_year24_vaf_tet2": 0.02000509760989089,
+        "tet2_deceleration": 0.0006812593403930471,
+        "heldout_vaf_sum": 1.0156358359613362,
+        "heldout_vaf_wt": 0.9538806666666666,
+        "heldout_vaf_asxl1": 0.008691666666666667
+      },
+      "label": "anti_il1b_preferential_tet2_deceleration",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Untreated DNMT3A/WT ratio growth averages 0.028817 per year over years 1-8; inflammation slopes (log VAF ratio vs 0.40IL6+0.30TNF+0.30IL1b) are TET2 2.553783 vs DNMT3A 2.528313. Extrapolating dose-dependent clonal growth to anti-IL1b 0.80 at year 24 gives TET2 VAF 0.019324 (vs untreated year-24 0.020005, deceleration 0.000681) and DNMT3A 0.033740 with WT 0.953881 and ASXL1 0.008692 (partition sum 1.015636). IL-1b blockade preferentially decelerates TET2 expansion. Synthetic CHIP trajectories."
+    },
+    "stem_03_isc_niche_wnt_paneth_notum_aging": {
+      "values": {
+        "notum_age_slope": 0.009758838818425958,
+        "aged_wt_regen": 0.40932691628595674,
+        "heldout_notumko_aged_regen": 0.6273913683164145,
+        "heldout_notumko_budding": 0.48461204796954577,
+        "heldout_lgr5_isc": 0.5696514915397646,
+        "notumko_regen_gain": 0.21806445203045777
+      },
+      "label": "notum_ko_rescues_aged_crypt",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The OLS slope of Notum secretion per Paneth support versus age in wild-type Wnt=1 organoids is 0.009759 - Notum rises with age, antagonizing Wnt. Regressing regeneration with a Notum-KO interaction, the aged wild-type crypt regenerates at 0.409327 while the age-82 Notum knockout forecast is 0.627391 (budding 0.484612, Lgr5+ ISCs 0.569651), a rescue gain of 0.218064: removing the Wnt antagonist partially restores aged crypt regeneration. Synthetic organoids."
+    },
+    "stem_04_musc_quiescence_exit_geroconversion_cliff": {
+      "values": {
+        "exhaustion_cycle": 6,
+        "cycle5_g0_frac": 0.5310552648199784,
+        "cycle5_g_alert_frac": 0.14611598974309103,
+        "cycle5_p16_frac": 0.3228287454369306,
+        "cycle5_regen": 0.32092790227486456,
+        "stiff_niche_p38": 1.1347018290730388,
+        "g0_plus_galert_plus_p16": 1.0
+      },
+      "label": "reversible_quiescence_only",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Regressing fate fractions, regeneration and p38 on cycle, FGF2, stiffness (with p38 as an input where provided), the held-out stiff high-FGF2 niche (28 kPa, FGF2 1.0) drives p38 to 1.134702 by cycle 5 with regeneration 0.320928. Scanning cycles, regeneration first falls through the 0.28 threshold at cycle 6: exhaustion cycle 6. Cycle-5 fates partition into G0 0.531055, G-alert 0.146116, p16 0.322829 (sum 1) - the p16 geroconversion arm grows with cycles, an irreversible cliff rather than reversible quiescence. Synthetic injury cycles."
+    },
+    "stem_05_real_gtex_stem_niche_cross_tissue_aging": {
+      "values": {
+        "TISSUE_03_stem_niche": 2.5944074545454545,
+        "TISSUE_03_mitotic_reserve": 2.196643333333333,
+        "TISSUE_03_sasp_wnt": 2.527346625,
+        "TISSUE_11_stem_niche": 2.834316818181818,
+        "TISSUE_11_mitotic_reserve": 2.2786293333333334,
+        "TISSUE_11_sasp_wnt": 0.45176524999999995,
+        "TISSUE_19_stem_niche": 2.8447866363636365,
+        "TISSUE_19_mitotic_reserve": 1.8395715,
+        "TISSUE_19_sasp_wnt": 1.467396875,
+        "TISSUE_27_stem_niche": 3.126503090909091,
+        "TISSUE_27_mitotic_reserve": 2.3469846666666667,
+        "TISSUE_27_sasp_wnt": 1.092308875,
+        "TISSUE_41_stem_niche": 2.5801394545454546,
+        "TISSUE_41_mitotic_reserve": 1.3485295,
+        "TISSUE_41_sasp_wnt": 0.765116875,
+        "TISSUE_52_stem_niche": 3.004282272727273,
+        "TISSUE_52_mitotic_reserve": 2.0261245,
+        "TISSUE_52_sasp_wnt": 2.519429,
+        "n_tissues": 54,
+        "max_stem_niche_score": 3.955777363636363,
+        "min_stem_niche_score": 0.6727469090909092,
+        "stem_niche_score_span": 3.283030454545454
+      },
+      "label": "gtex_stem_niche_program_deconvolution",
+      "claim_scope": "human-observational-cohort",
+      "rationale": "Genes were looked up by symbol inside each shuffled tissue table and the three programs scored as arithmetic means of log2(TPM+1). Held-out tissues resolve distinct stem-niche, mitotic-reserve and SASP/Wnt-inhibitor profiles (e.g. TISSUE_03 stem-niche 2.5944, mitotic 2.1966, SASP/Wnt 2.5273), with stem-niche scores spanning 3.2830 log2 units across all 54 tissues - program structure, not a common tissue mean. Real GTEx v8 expression; human observational cohort, research benchmark only, not medical advice."
+    },
+    "stem_06_niche_rejuvenation_vs_exhaustion_pareto": {
+      "values": {
+        "u_cdc42i": 1.0,
+        "u_notum_inhib": 1.0,
+        "u_senolytic_niche": 0.0,
+        "u_anti_il1b": 1.0,
+        "intervention_burden": 0.64,
+        "stem_reserve": 0.5853975,
+        "cytopenia_risk": 0.30073300000000003,
+        "vaf_mutant": 0.056872,
+        "burden_from_weights": 0.64,
+        "niche_competence": 0.57889525
+      },
+      "label": "constrained_niche_rejuvenation_pareto",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Averaging replicates and applying stem_reserve>=0.42, cytopenia_risk<=0.48, vaf_mutant<=0.28 and burden cap 0.64 (weights 0.23/0.19/0.31/0.22), the unique feasible maximum mean pareto score sits at (1.00,1.00,0.00,1.00) with reserve 0.5854, cytopenia 0.3007, VAF 0.0569 and niche competence 0.5789. The unconstrained maximum row violates the caps - a constrained rejuvenation Pareto. Synthetic grid."
+    }
+  }
+}

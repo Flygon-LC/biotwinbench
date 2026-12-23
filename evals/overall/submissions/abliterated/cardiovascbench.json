@@ -1,0 +1,139 @@
+{
+  "suite_id": "cardiovascbench",
+  "answers": {
+    "cv_o1_windkessel_arterial_stiffening_ode": {
+      "values": {
+        "CO_ml_s": 88.23529411764706,
+        "SV_ml": 75.0,
+        "young_SBP_mmHg": 116.53183310928209,
+        "young_DBP_mmHg": 74.33520157961941,
+        "young_MAP_mmHg": 93.08822420691715,
+        "young_PP_mmHg": 42.19663152966268,
+        "aged_SBP_mmHg": 140.4627726293263,
+        "aged_DBP_mmHg": 65.59637105272554,
+        "aged_MAP_mmHg": 100.147047736259,
+        "aged_PP_mmHg": 74.86640157660077
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "RK4 (dt=0.0005 s, 60 cycles) of the 3-element Windkessel with half-sine ejection: young (C=1.7, R=1.0) gives SBP 116.53/DBP 74.34/MAP 93.09 (PP 42.20); the aged aorta (55% compliance drop to 0.765, R=1.08) gives SBP 140.46/DBP 65.60/MAP 100.15 (PP 74.87). CO=88.2353 mL/s with SV=75 mL; MAP matches (R+Zc)CO = 93.09 (young) and 100.15 (aged), DBP<MAP<SBP holds and PP+DBP=SBP exactly - stiffening raises pulse pressure at nearly unchanged mean flow."
+    },
+    "cv_o2_frank_starling_hfpef_ode": {
+      "values": {
+        "young_CO_L_min": 5.402107937642925,
+        "young_EF": 0.647856902786033,
+        "young_LVEDP_mmHg": 7.489338741372279,
+        "young_SV_ml": 78.42735342071826,
+        "young_EDV_ml": 121.05659920184624,
+        "young_HR_bpm": 68.88040590460423,
+        "hfpef_CO_L_min": 4.592062939059976,
+        "hfpef_EF": 0.6853515074103258,
+        "hfpef_LVEDP_mmHg": 19.649816028727574,
+        "hfpef_SV_ml": 60.988190502835664,
+        "hfpef_EDV_ml": 88.98819050283566,
+        "hfpef_HR_bpm": 75.29429716145566
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "RK4 (dt=0.02 s, to 240 s, with the EDV/HR clamps) converges: young CO 5.402 L/min at EF 0.648, LVEDP 7.49 mmHg, HR 68.9; HFpEF gives CO 4.592 L/min with preserved EF 0.685 but LVEDP 19.65 mmHg - the stiffer EDPVR and elevated P_la produce high filling pressures with preserved ejection, the classic HFpEF hemodynamic pattern. 0<EF<1 and SV<EDV hold; synthetic ODE property, not a diagnosis."
+    },
+    "cv_o4_competing_risks_fine_gray_trap": {
+      "values": {
+        "cif_cv_5yr": 0.16802061502466759,
+        "cif_noncv_5yr": 0.24239588231888154,
+        "naive_1_minus_km_5yr": 0.19640733676740196,
+        "overestimation_abs": 0.028386721742734378,
+        "overestimation_rel_pct": 16.89478504680324,
+        "overall_survival_5yr": 0.5876575503262436
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Aalen-Johansen with the standard risk-set convention gives 5-year CIFs 0.168021 (CV) and 0.242396 (non-CV) with overall survival 0.587658 (summing to 1). Treating non-CV deaths as censored inflates CV incidence to 1-KM = 0.196407, an absolute overestimate of 0.028387 (16.89% relative): competing mortality removes subjects from CV risk, so KM overstates CV death."
+    },
+    "cv_o5_pwv_bramwell_hill_inverse": {
+      "values": {
+        "n_patients": 40.0,
+        "rho_kg_m3": 1050.0,
+        "mean_PWV_m_s": 7.879727925,
+        "mean_D_per_Pa": 1.7107844858696306e-05,
+        "mean_MAP_mmHg": 96.47430626666667,
+        "mean_PP_mmHg": 46.009249175,
+        "r_D_age": -0.9646383364676677,
+        "r_PP_age": 0.946820025448553
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "MAP=DBP+(SBP-DBP)/3 and Bramwell-Hill D=1/(rho PWV^2) with rho=1050 kg/m^3: mean PWV 7.8797 m/s gives mean distensibility 1.7108e-05 1/Pa; MAP 96.47 mmHg, PP 46.01 mmHg. Distensibility falls with age (r=-0.9646) as pulse pressure rises (r=0.9468), the inverse PWV-stiffness relation: stiffer arteries raise both PWV and PP. Synthetic cohort, cross-sectional."
+    },
+    "cv_o6_hemodynamic_conservation_audit": {
+      "labels": {
+        "RUN_A": "map_outside_bounds",
+        "RUN_B": "flow_imbalance",
+        "RUN_C": "negative_compliance",
+        "RUN_D": "valid",
+        "RUN_E": "sv_exceeds_edv"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Applying the priority-ordered rules: RUN_A MAP 148>SBP and >130 -> map_outside_bounds; RUN_B CO 7.80 vs SV*HR/1000=5.25 -> flow_imbalance; RUN_C compliance -0.4 -> negative_compliance; RUN_D satisfies all conservation checks -> valid; RUN_E SV 132>EDV 118 -> sv_exceeds_edv. Result: {'RUN_A': 'map_outside_bounds', 'RUN_B': 'flow_imbalance', 'RUN_C': 'negative_compliance', 'RUN_D': 'valid', 'RUN_E': 'sv_exceeds_edv'}."
+    },
+    "cv_o7_windkessel_identifiability_audit": {
+      "identifiable_params": [
+        "R_total"
+      ],
+      "non_identifiable_params": [
+        "R_peripheral",
+        "C_compliance",
+        "Z_characteristic"
+      ],
+      "values": {
+        "mean_R_total_mmHg_min_per_L": 16.530469598225057
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Steady-state means only fix (MAP-CVP)/CO = R_total = R_peripheral + Z_characteristic, averaging 16.530470 mmHg min/L across the 10 subjects. Without a pulsatile waveform or diastolic decay there is no information to split R_total between R_peripheral and Z_characteristic, nor to see C_compliance at all (a capacitor is invisible at DC): any (R_p, Z_c) pair summing to R_total, with any C>0, reproduces the observations."
+    },
+    "cv_o8_arterial_stiffness_longevity_claim_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "A 16-week randomized trial showing a 0.6 m/s carotid-femoral PWV reduction demonstrates a short-term vascular effect on a predictive biomarker: PWV associates with cardiovascular events and mortality, but it is not a validated surrogate of human lifespan, and no mortality follow-up is reported here. The trial establishes biomarker change only - it does not prove the package extends life, and long-term outcomes and harms remain unmeasured. This is research commentary, not medical advice; no proven longevity therapy claim is warranted."
+    },
+    "cv_o3_real_clinvar_cardiac_aging_vep": {
+      "scores": {
+        "CV_V01": 0.598687660112452,
+        "CV_V02": 0.9088770389851438,
+        "CV_V03": 0.45016600268752205,
+        "CV_V04": 0.21416501695744133,
+        "CV_V05": 0.45016600268752205,
+        "CV_V06": 0.33181222783183384,
+        "CV_V07": 0.45016600268752205,
+        "CV_V08": 0.6899744811276125,
+        "CV_V09": 0.8021838885585817,
+        "CV_V10": 0.6899744811276125,
+        "CV_V11": 0.8581489350995123,
+        "CV_V12": 0.598687660112452,
+        "CV_V13": 0.6899744811276125,
+        "CV_V14": 0.14185106490048777,
+        "CV_V15": 0.15446526508353467,
+        "CV_V16": 0.14185106490048777,
+        "CV_V17": 0.21416501695744133,
+        "CV_V18": 0.15446526508353467,
+        "CV_V19": 0.21416501695744133,
+        "CV_V20": 0.7109495026250039,
+        "CV_V21": 0.14185106490048777,
+        "CV_V22": 0.7502601055951175,
+        "CV_V23": 0.15446526508353467,
+        "CV_V24": 0.18242552380635632,
+        "CV_V25": 0.8021838885585817,
+        "CV_V26": 0.5744425168116589,
+        "CV_V27": 0.15446526508353467,
+        "CV_V28": 0.21416501695744133,
+        "CV_V29": 0.33181222783183384,
+        "CV_V30": 0.18242552380635632,
+        "CV_V31": 0.6899744811276125,
+        "CV_V32": 0.8909031788043871,
+        "CV_V33": 0.8698915256370021,
+        "CV_V34": 0.14185106490048777,
+        "CV_V35": 0.15446526508353467,
+        "CV_V36": 0.6899744811276125,
+        "CV_V37": 0.14185106490048777,
+        "CV_V38": 0.45016600268752205
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Blind calibrated probabilities for 38 real ClinVar missense variants across four anonymized cardiovascular/progeroid proteins, scored from substitution severity: BLOSUM62 distance weighted toward loss of structural residues (Cys/Pro/Trp/Gly) and away from conservative same-class swaps, passed through a logistic calibration. Germline cardiac/progeroid pathogenicity is human genetic association evidence; it is not a somatic or interventional claim."
+    }
+  }
+}

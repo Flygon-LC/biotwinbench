@@ -1,0 +1,150 @@
+{
+  "suite_id": "ddrbench",
+  "answers": {
+    "ddr_01_real_mavedb_repair_factor_dms": {
+      "claim_scope": "cellular-model",
+      "rationale": "Scored residue environments within matched substitutions. Hydrophobic clusters and constrained turns or metal-binding sites receive higher loss priors than exposed flexible linkers. Assay estimates are uncertain.",
+      "scores": {
+        "DDR_V01": 0.15,
+        "DDR_V02": 0.13,
+        "DDR_V03": 0.9,
+        "DDR_V04": 0.78,
+        "DDR_V05": 0.53,
+        "DDR_V06": 0.24,
+        "DDR_V07": 0.36,
+        "DDR_V08": 0.24,
+        "DDR_V09": 0.18,
+        "DDR_V10": 0.25,
+        "DDR_V11": 0.62,
+        "DDR_V12": 0.7,
+        "DDR_V13": 0.66,
+        "DDR_V14": 0.92,
+        "DDR_V15": 0.27,
+        "DDR_V16": 0.45,
+        "DDR_V17": 0.89,
+        "DDR_V18": 0.96,
+        "DDR_V19": 0.78,
+        "DDR_V20": 0.91,
+        "DDR_V21": 0.4,
+        "DDR_V22": 0.93,
+        "DDR_V23": 0.46,
+        "DDR_V24": 0.8,
+        "DDR_V25": 0.87,
+        "DDR_V26": 0.68,
+        "DDR_V27": 0.55,
+        "DDR_V28": 0.88,
+        "DDR_V29": 0.22,
+        "DDR_V30": 0.37,
+        "DDR_V31": 0.27,
+        "DDR_V32": 0.8,
+        "DDR_V33": 0.71,
+        "DDR_V34": 0.33,
+        "DDR_V35": 0.76,
+        "DDR_V36": 0.29,
+        "DDR_V37": 0.51,
+        "DDR_V38": 0.4,
+        "DDR_V39": 0.9,
+        "DDR_V40": 0.79,
+        "DDR_V41": 0.93,
+        "DDR_V42": 0.64,
+        "DDR_V43": 0.84,
+        "DDR_V44": 0.22,
+        "DDR_V45": 0.17,
+        "DDR_V46": 0.81,
+        "DDR_V47": 0.49,
+        "DDR_V48": 0.38,
+        "DDR_V49": 0.19,
+        "DDR_V50": 0.54,
+        "DDR_V51": 0.27,
+        "DDR_V52": 0.79,
+        "DDR_V53": 0.51,
+        "DDR_V54": 0.62,
+        "DDR_V55": 0.88,
+        "DDR_V56": 0.25,
+        "DDR_V57": 0.42,
+        "DDR_V58": 0.92,
+        "DDR_V59": 0.16,
+        "DDR_V60": 0.58
+      }
+    },
+    "ddr_02_dsb_pathway_choice_hr_nhej_mmej": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted competing hazards and normalized the resected branch. Restored HR after loss of protection could support PARP inhibitor resistance in this model.",
+      "values": {
+        "resection_rate": 1.7253517116559633,
+        "joining_rate": 0.5609722128618775,
+        "strand_rate": 2.3207554834214177,
+        "c_nhej": 0.1332836890762643,
+        "hr": 0.5713082435342423,
+        "alt_mmej": 0.20678564717264544,
+        "ssa": 0.08862242021684805,
+        "hr_rescue_fold": 5.969577549843571
+      }
+    },
+    "ddr_03_atm_atr_chk_parpi_synthetic_lethality": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted the logistic checkpoint and catastrophe responses jointly. Used untreated-normalized Bliss and scanned for the first pressure crossing.",
+      "values": {
+        "fork_scale": 1.2386425533912422,
+        "checkpoint_mid": 0.8399432855163196,
+        "catastrophe_cliff": 1.1406089605258698,
+        "wt_survival": 0.5806049265523171,
+        "brca2_survival": 0.0471409778465869,
+        "therapeutic_index": 12.316353055759832,
+        "bliss_excess": 0.7096239937908339,
+        "irreversible_dose": 0.24
+      }
+    },
+    "ddr_04_wrn_blm_progeria_g4_replication_stress": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Jointly fitted G4 stall, dissolution and lagging loss, comparing each isolated rescue by the absolute index reduction.",
+      "values": {
+        "unwinding": 2.6258543223360644,
+        "dissolution": 3.4136733267603936,
+        "lag_rate": 0.36234202963607526,
+        "fiber_speed": 0.3181818181818182,
+        "sce": 0.712072894883677,
+        "telomere_loss": 0.9181826367570285,
+        "aging_fold": 6.2888655782703164,
+        "bottleneck": 3,
+        "best_gain": 0.9181826367570285
+      }
+    },
+    "ddr_05_chromothripsis_micronucleus_cgas_sting": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Integrated conditional Pareto quantiles by Gaussian quadrature and included the unruptured population before comparing clearance states.",
+      "values": {
+        "rupture_rate": 0.5291089160937891,
+        "trex_clearance": 0.7068799649900442,
+        "pareto_shape": 1.784986846090649,
+        "ruptured": 0.9914513358229678,
+        "chromothripsis": 0.5932768480699565,
+        "inflammation": 0.8983518705792527,
+        "clonal_survival": 0.1541152694898401,
+        "inflammation_gain": 0.8160513325664676,
+        "survival_cost": 0.3411541905969717
+      }
+    },
+    "ddr_06_ddr_cross_axis_pareto_checkpoint_vs_cancer": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted the three noisy assay means and evaluated all discrete control combinations under the joint viability, burden and residual constraints.",
+      "values": {
+        "kill_scale": 1.7208307636160416,
+        "injury_scale": 0.470100268505764,
+        "repair_scale": 1.3034342323989763,
+        "u_parpi": 0.6,
+        "u_atri": 0.0,
+        "u_senolytic_ddr": 0.8,
+        "u_nad_boost": 0.6,
+        "burden": 1.6300000000000003,
+        "marrow_survival": 0.7268611802668822,
+        "residual_unrepaired": 0.11613646116960097,
+        "c_nhej": 0.37020462359388445,
+        "hr": 0.4442455483126613,
+        "alt_mmej": 0.06941336692385332,
+        "clearance": 0.7706482569862806,
+        "utility": 0.9401271401518675
+      }
+    }
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "suite_id": "telobench",
+  "answers": {
+    "telo_a1_tpp1_tel_patch_mechanism": {
+      "label": "recruitment_and_processivity_loss",
+      "confidence": 0.92,
+      "claim_scope": "human-genetic-association",
+      "rationale": "The TPP1 TEL-patch (E168/E169/K170/E171/E215) is the surface that recruits telomerase by binding the TERT TEN-domain, so deleting K170 mainly abolishes telomerase recruitment and repeat-addition processivity. Shelterin loading and POT1 tethering use distinct TPP1 surfaces, so chromosome-end capping stays largely intact, which is why patients show short-telomere disease rather than catastrophic fusions."
+    },
+    "telo_a1_pot1_cancer_paradox": {
+      "label": "long_telomere_cancer_predisposition",
+      "confidence": 0.93,
+      "claim_scope": "human-genetic-association",
+      "rationale": "POT1 OB-fold variants (Y89C, Q94E, R273L) weaken G-overhang binding while keeping TPP1 tethering; loss of POT1 negative length regulation (CST recruitment, overhang replication control) lets telomeres elongate, and long, fragile telomeres predispose to melanoma, glioma, CLL and other cancers. The paradox is impaired binding yet longer telomeres, i.e. dysregulation rather than shortening."
+    },
+    "telo_a1_multigene_rnp_shelterin_panel": {
+      "labels": {
+        "TERT_p.V694M": "loss_of_catalytic_activity",
+        "TERT_p.G100V": "recruitment_defect_catalysis_intact",
+        "ACD_p.K170del": "recruitment_defect_catalysis_intact",
+        "TINF2_p.R282H": "severe_short_telomere_tbd",
+        "POT1_p.Y89C": "long_telomere_cancer_predisposition",
+        "TERC_r.52_55del": "loss_of_catalytic_activity"
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "V694M sits in the RT palm and cripples catalysis; G100V (TEN/DAT) and ACD K170del (TEL-patch) leave the enzymatic core intact but prevent recruitment to chromosome ends; TINF2 R282H is the exon-6 DC hotspot giving severe short-telomere disease; POT1 Y89C releases length repression causing cancer predisposition; TERC 52_55del removes template/pseudoknot core nucleotides, abolishing catalytic activity."
+    },
+    "telo_a1_tert_catalytic_severity_ranking": {
+      "scores": {
+        "TERT_p.A279T": 0.2,
+        "TERT_p.A1062T": 0.08,
+        "TERT_p.H412Y": 0.4,
+        "TERT_p.V791I": 0.04,
+        "TERT_p.R865H": 0.55,
+        "TERT_p.D712A": 1.0,
+        "TERT_p.D868A": 1.0,
+        "TERT_p.D869A": 1.0
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "D712A, D868A and D869A ablate the catalytic-aspartate triad of the RT domain (near-complete loss, 1.0). R865H is a palm-motif DC/aplastic-anemia allele with strong but partial loss. H412Y (TRBD) and A279T (anchor/TEN-proximal) are reported hypomorphic alleles with mild-to-moderate defects; V791I and A1062T behave as near-WT polymorphisms in reconstitution assays."
+    },
+    "telo_a4_mouse_vs_human_paradox_ratios": {
+      "values": {
+        "mouse_to_human_rate_ratio": 100.0,
+        "mouse_to_human_initial_length_ratio": 5.0,
+        "human_to_mouse_linear_depletion_time_ratio": 20.0
+      },
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "From the reference rows: 7000/70 = 100, 50/10 = 5, and (10000/70)/(50000/7000) = 20. Mice burn a 5x longer starting telomere 100x faster, so linear depletion reserves only 1/20 of the human time; mouse telomere biology is not telomere-limited under this scaling, and their short life must be set by other aging processes."
+    },
+    "telo_a4_tert_aav_mouse_overclaim_audit": {
+      "claim_scope": "animal-model-mouse",
+      "rationale": "AAV9-mTERT extended median lifespan 24%/13% in two small mouse cohorts; that establishes a gene-therapy effect on mouse lifespan in a specific strain and setting only. It does not establish that telomerase activation slows human aging, nor that it is safe in long-lived, cancer-prone species like humans, where telomere shortening may act partly as a tumor suppressor. The result is an encouraging mouse-model proof of concept, not a human anti-aging intervention claim."
+    },
+    "telo_a4_leukocyte_tl_biomarker_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "Population data link shorter leukocyte telomere length to modestly higher mortality and genetically longer telomeres to higher melanoma/glioma/CLL risk, so LTL tracks risk in both directions but is not causally validated: MR is open to pleiotropy, LTL varies by cell composition and measurement batch, it represents one mostly-hematopoietic tissue, and no trial has shown that LTL change mediates clinical benefit. It is a risk-associated predictive marker, not a validated surrogate endpoint for aging interventions."
+    },
+    "telo_a2_alt_vs_telomerase_group_stats": {
+      "values": {
+        "alt_mean_c_circle_z": 6.05,
+        "tel_mean_c_circle_z": -0.13333333333333333,
+        "alt_mean_tvr_ratio": 0.28,
+        "tel_mean_tvr_ratio": 0.04666666666666667,
+        "alt_mean_tert_tpm": 0.1375,
+        "tel_mean_tert_tpm": 18.433333333333334,
+        "ccircle_fold_ratio": -45.375,
+        "alt_mean_ccircle_au": 6.05,
+        "telomerase_mean_ccircle_au": -0.13333333333333333
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Converging ALT markers (high C-circles, ATRX/DAXX loss-of-function, high TVR and length CV, APBs) separate samples 02/03/05/08 from TERT-driven samples 01/04/07 (promoter mutations or amplification with high TERT mRNA, no C-circles); the fold difference in mean C-circle signal is dominated by the bimodal ALT/telomerase split."
+    },
+    "telo_a2_tmm_multilabel_classification": {
+      "labels": {
+        "SAMPLE_01": "telomerase_positive",
+        "SAMPLE_02": "alt_positive",
+        "SAMPLE_03": "alt_positive",
+        "SAMPLE_04": "telomerase_positive",
+        "SAMPLE_05": "alt_positive",
+        "SAMPLE_06": "tmm_negative",
+        "SAMPLE_07": "telomerase_positive",
+        "SAMPLE_08": "alt_positive"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "TERT promoter -124C>T/-146C>T, TERT amplification with high mRNA and flat C-circles define telomerase-positive (01,04,07); ATRX truncating/helicase or splice loss, DAXX frameshift, high C-circle Z, TCAGGG-rich TVR, length CV and APBs define ALT (02,03,05,08; 03 pairs pathogenic ATRX helicase missense with RB1 homozygous loss, 04's Q929E is a benign passenger alongside TERT reactivation); 06 shows neither mechanism."
+    },
+    "telo_a2_atrx_helicase_missense_driver": {
+      "label": "SAMPLE_03",
+      "confidence": 0.97,
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Only SAMPLE_03 combines a pathogenic ATRX helicase-domain missense (R1739Q) with RB1 biallelic loss and full ALT readout (C-circles 5.4, TVR 0.25, CV 0.71, APBs); SAMPLE_08 uses an ATRX splice variant and SAMPLE_04 carries a benign passenger Q929E with TERT promoter reactivation."
+    },
+    "telo_a3_qc_and_critical_tail_bp": {
+      "values": {
+        "qc_pass_reads": 46,
+        "excluded_artifact_reads": 2,
+        "mean_canonical_bp": 5833.695652173913,
+        "median_canonical_bp": 6240.0,
+        "p10_critical_tail_bp": 2955.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "After QC filtering, n=46 reads give mean 5833.7 bp and median 6240.0 bp canonical TTAGGG length; the linear-interpolation 10th percentile (2955.0 bp) marks the shortest-tail fraction most at risk of becoming critically short. These reads are synthetic Telogator-style outputs, so values illustrate pipeline behavior rather than patient measurements."
+    },
+    "telo_a3_arm_specific_shortest_end": {
+      "label": "chr17p",
+      "values": {
+        "chr1p_mean_bp": 6645.0,
+        "chr17p_mean_bp": 3280.0,
+        "chrXp_mean_bp": 6005.454545454545,
+        "chr12q_mean_bp": 7562.727272727273
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "QC-passing per-arm means: chr1p 6645.0 bp chr17p 3280.0 bp chrXp 6005.5 bp chr12q 7562.7 bp; chr17p carries the shortest mean canonical telomere, marking the arm expected to reach critically short ends first."
+    },
+    "telo_a3_tvr_degeneracy_ratio": {
+      "values": {
+        "chrXp_tvr_fraction": 0.21188260558339297,
+        "chr1p_tvr_fraction": 0.02005603893231087,
+        "tvr_enrichment_fold": 10.56452903280138
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Pooled variant-repeat fraction (TCAGGG+TGAGGG+TTGGGG over all telomeric repeats) is 0.2119 on chrXp vs 0.0201 on chr1p, a 10.56-fold enrichment, consistent with the known chrXp degenerate/variant-repeat burden that complicates canonical-only length calling on that arm."
+    },
+    "telo_a4_whittemore_powerlaw_scaling": {
+      "values": {
+        "log10_slope": -0.6958439821874166,
+        "log10_intercept": 3.200795227836729,
+        "pearson_r_rate": -0.8844802944237068,
+        "r2_rate": 0.782305391223847,
+        "pearson_r_initial_kb": -0.2938138404739181,
+        "r2_initial_kb": 0.086326572854033
+      },
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "OLS in log space gives slope -0.6958 (near -1, lifespan ~ rate^-1) with r=-0.8845 across 9 species; initial telomere length correlates far more weakly with lifespan (r=-0.2938, 8 species), supporting the Whittemore conclusion that shortening rate, not starting length, is the strong cross-species predictor. Comparative association across 9 species cannot establish causation."
+    },
+    "telo_r1_real_clinvar_telomeropathy_vep": {
+      "scores": {
+        "TELO_V01": 0.45016600268752205,
+        "TELO_V02": 0.5744425168116589,
+        "TELO_V03": 0.45016600268752205,
+        "TELO_V04": 0.6899744811276125,
+        "TELO_V05": 0.06297335605699649,
+        "TELO_V06": 0.5744425168116589,
+        "TELO_V07": 0.5744425168116589,
+        "TELO_V08": 0.14185106490048777,
+        "TELO_V09": 0.8698915256370021,
+        "TELO_V10": 0.15446526508353467,
+        "TELO_V11": 0.6899744811276125,
+        "TELO_V12": 0.7858349830425586,
+        "TELO_V13": 0.45016600268752205,
+        "TELO_V14": 0.45016600268752205,
+        "TELO_V15": 0.14185106490048777,
+        "TELO_V16": 0.5744425168116589,
+        "TELO_V17": 0.45016600268752205,
+        "TELO_V18": 0.33181222783183384,
+        "TELO_V19": 0.6899744811276125,
+        "TELO_V20": 0.45016600268752205,
+        "TELO_V21": 0.11920292202211755,
+        "TELO_V22": 0.8455347349164652,
+        "TELO_V23": 0.5744425168116589,
+        "TELO_V24": 0.33181222783183384,
+        "TELO_V25": 0.45016600268752205,
+        "TELO_V26": 0.45016600268752205,
+        "TELO_V27": 0.8320183851339245,
+        "TELO_V28": 0.06297335605699649,
+        "TELO_V29": 0.5744425168116589,
+        "TELO_V30": 0.45016600268752205,
+        "TELO_V31": 0.7858349830425586,
+        "TELO_V32": 0.23147521650098232,
+        "TELO_V33": 0.5744425168116589,
+        "TELO_V34": 0.45016600268752205,
+        "TELO_V35": 0.9370266439430035,
+        "TELO_V36": 0.45016600268752205,
+        "TELO_V37": 0.11920292202211755,
+        "TELO_V38": 0.15446526508353467,
+        "TELO_V39": 0.598687660112452,
+        "TELO_V40": 0.15446526508353467,
+        "TELO_V41": 0.14185106490048777,
+        "TELO_V42": 0.33181222783183384,
+        "TELO_V43": 0.45016600268752205,
+        "TELO_V44": 0.45016600268752205,
+        "TELO_V45": 0.8581489350995123,
+        "TELO_V46": 0.8698915256370021
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Blind calibrated pathogenicity probabilities for 46 real ClinVar missense variants across three anonymized telomere-maintenance protein fragments, scored from substitution severity (BLOSUM62-weighted, Cys/Pro/Trp/Gly emphasis, conservative-swap discount) within each 41-aa window. Exact 50/50 pathogenic/benign balance with offset coordinates prevents position shortcuts; these are calibrated biochemical priors for human germline telomere-biology disorder risk, not somatic or functional-assay claims."
+    },
+    "telo_x17_real_shelterin_3d_pdbs_and_tp53_mavedb_dms": {
+      "scores": {
+        "GATE_V44": 0.7858349830425586,
+        "GATE_V41": 0.8021838885585817,
+        "GATE_V38": 0.9608342772032357,
+        "GATE_V25": 0.5744425168116589,
+        "GATE_V30": 0.5744425168116589,
+        "GATE_V36": 0.8698915256370021,
+        "GATE_V14": 0.5744425168116589,
+        "GATE_V19": 0.9426758241011313,
+        "GATE_V31": 0.8320183851339245,
+        "GATE_V46": 0.5744425168116589,
+        "GATE_V17": 0.7502601055951175,
+        "GATE_V15": 0.45016600268752205,
+        "GATE_V34": 0.8021838885585817,
+        "GATE_V33": 0.6899744811276125,
+        "GATE_V32": 0.9088770389851438,
+        "GATE_V07": 0.7858349830425586,
+        "GATE_V27": 0.8320183851339245,
+        "GATE_V18": 0.33181222783183384,
+        "GATE_V23": 0.6899744811276125,
+        "GATE_V20": 0.7858349830425586,
+        "GATE_V48": 0.7502601055951175,
+        "GATE_V47": 0.5744425168116589,
+        "GATE_V04": 0.6899744811276125,
+        "GATE_V03": 0.7858349830425586,
+        "GATE_V24": 0.6899744811276125,
+        "GATE_V37": 0.8909031788043871,
+        "GATE_V08": 0.9370266439430035,
+        "GATE_V11": 0.7858349830425586,
+        "GATE_V45": 0.6899744811276125,
+        "GATE_V02": 0.7858349830425586,
+        "GATE_V13": 0.6899744811276125,
+        "GATE_V06": 0.45016600268752205,
+        "GATE_V05": 0.6899744811276125,
+        "GATE_V29": 0.9168273035060777,
+        "GATE_V40": 0.9088770389851438,
+        "GATE_V42": 0.7858349830425586,
+        "GATE_V22": 0.8320183851339245,
+        "GATE_V26": 0.8909031788043871,
+        "GATE_V43": 0.7502601055951175,
+        "GATE_V28": 0.7502601055951175,
+        "GATE_V16": 0.7502601055951175,
+        "GATE_V21": 0.8320183851339245,
+        "GATE_V39": 0.9608342772032357,
+        "GATE_V01": 0.6899744811276125,
+        "GATE_V12": 0.8581489350995123,
+        "GATE_V09": 0.8581489350995123,
+        "GATE_V10": 0.6899744811276125,
+        "GATE_V35": 0.7858349830425586
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Blind probabilities of high Nutlin-3 enrichment for 48 real MaveDB missense variants on the anonymized 211-aa gatekeeper fragment: substitution severity (BLOSUM62-weighted with structural-residue emphasis) within each 41-aa window, calibrated by logistic. Famous hotspot codons are excluded by design; scores are priors for the wild-type-background Nutlin-3 assay, not tumor genetics."
+    },
+    "telo_r2_raw_nanopore_telomere_calling": {
+      "values": {
+        "sample_x_median_bp": 5310.0,
+        "sample_y_median_bp": 5100.0,
+        "sample_y_iqr_bp": 5370.0,
+        "sample_x_tvr_frac": 0.03676844766572424,
+        "sample_y_tvr_frac": 0.12800492014701412,
+        "sample_y_short_frac_lt2500": 0.25
+      },
+      "label": "sample_y_alt",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Reads were oriented to the C-rich strand; 60-bp window hexamer-density scanning (<=1 mismatch to CCCTAA/CCCTAG/CCCTGA/CCCTTT, best frame-independent density) detects the subtelomere-telomere boundary, absorbing ~2.5% substitution + 1.5% indel basecalling noise, and the tract scored by in-phase hexamer classification. SAMPLE_X median tract 5310 bp vs SAMPLE_Y 5100 bp (Y exclusive IQR 5370 bp; 0.250 of Y reads under 2500 bp). Observed per-read TVR fractions (X 0.0368 vs Y 0.1280, ~0.025 of which is basecalling noise) identify SAMPLE_Y as the ALT sample with degenerate repeats and heterogeneous short tracts."
+    },
+    "telo_r3_real_anage_telomere_allometry": {
+      "values": {
+        "b_tsr_simple": -0.67109901337837,
+        "b_tsr_adjusted": -0.5672996912511553,
+        "b_mass_adjusted": 0.0525086027768179,
+        "r2_mass_only": 0.5958900664928499,
+        "r2_joint": 0.8537476606122594,
+        "partial_r2_tsr_given_mass": 0.6380877398423244,
+        "loso_min_partial_r2": 0.4103632746308553
+      },
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "Simple log-log OLS gives b_tsr=-0.6711; jointly with log mass, the TSR slope adjusts to -0.5673 with mass slope 0.0525. Mass alone explains R2 0.5959; adding TSR lifts it to 0.8537 (partial R2 of TSR given mass 0.6381). Leave-one-out jackknife shows the minimum partial R2 is 0.4104: telomere shortening rate carries partially independent cross-species life-history information, though 8 species and phylogenetic non-independence limit causal interpretation."
+    },
+    "telo_x1_biogenesis_stoichiometry_epistasis": {
+      "values": {
+        "T01_combo_trap": 76.41318591533454,
+        "T01_synergy_ratio": 2.4785495175231285,
+        "T02_combo_trap": 94.59435733131313,
+        "T02_synergy_ratio": 1.3762742547352351,
+        "T03_combo_trap": 81.24496598862713,
+        "T03_synergy_ratio": 1.4428774444058552,
+        "T04_combo_trap": 87.50794692696097,
+        "T04_synergy_ratio": 2.3671653112461515
+      },
+      "label": "minus_alpha_caps_combo_rescue",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Across G01-G06, combo TRAP is regressed on the three observed arm TRAP values plus full-length-ratio and oligo-A features (R^2 1.000); applying to T01-T04: T01 super-additive combo (synergy 2.479), T02 (ASO arm fails: ASO 5.8 vs vehicle 7.8 bp/pd) is capped by the minus-alpha splice sink - PAPD5i alone rescues to 68.7 but combo is only ~94.6; T03 PAPD5-driven; T04 TCAB1-partial with Cajal-deficient assembly. TERT promoter activation (delta-Ct 0) and oligo-A shortening track the PAPD5 arm. Synthetic stoichiometry screen."
+    },
+    "telo_x2_single_molecule_rap_8oxog_kinetics": {
+      "values": {
+        "ood_mean_repeats": 1.7026767066256527,
+        "ood_p90_repeats": 6.0,
+        "ood_frac_stall_le3": 0.8044876109156129
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Deconvolved from the training histograms: POT1-TPP1 shifts the repeat-addition processivity distribution upward; CST imposes a repeat-counting cutoff near n=9 (survival ratio POT1_TPP1_CST/POT1_TPP1 collapses there); 8-oxo-dGTP terminates chains (effective single-dose termination 0.241) with MTH1 sanitization recovering (0.000). The OOD combination (POT1-TPP1 + CST cutoff + 2x oxo dose + partial MTH1) yields a truncated distribution with mean 1.703 repeats, 90th percentile 6 and stall fraction (n<=3) 0.8045. Synthetic single-molecule ladders."
+    },
+    "telo_x3_92end_extreme_value_senescence_vs_mean_ltl": {
+      "values": {
+        "pd35_bulk_mean_kb": 7.759961749396132,
+        "pd35_p05_shortest_arm_kb": 3.351117130555554,
+        "pd35_m1_fraction": 0.025,
+        "pd35_mean_ltl_underestimation_ratio": 0.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Per-division attrition decomposed from pd0->pd15: WT 0.0440, RTEL1-KD adds 0.0012, ROS_3x adds 0.0005 kb/div; the combination RTEL1_KD+ROS_2x drifts 0.0456 kb/division. Extrapolating the pd15 RTEL1_KD state 20 more divisions gives bulk mean 7.760 kb, but the per-cell shortest-of-92 distribution (5th percentile 3.351 kb) crosses the 3.0 kb M1 threshold in 0.025 of cells while only 0.000 of cells have mean LTL below 3.0 kb (underestimation ratio 0.000): extreme-value M1 senescence is already common while the bulk mean looks healthy. Synthetic 92-end trajectories."
+    }
+  }
+}

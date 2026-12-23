@@ -1,0 +1,113 @@
+{
+  "suite_id": "mitobench",
+  "answers": {
+    "mito_m1_oxphos_stoichiometry": {
+      "values": {
+        "po_nadh": 2.5,
+        "po_fadh2": 1.5,
+        "atp_malate_aspartate": 32.0,
+        "atp_glycerol_3_phosphate": 30.0
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "With 10 H+ per NADH (4+4+2) and 4 H+ per ATP, P/O(NADH)=10/4=2.5; FADH2 enters at Q bypassing I with 6 H+, so P/O=1.5. Per glucose the malate-aspartate shuttle moves both cytosolic NADH to matrix yield: 10 NADH*2.5 + 2 FADH2*1.5 + 4 substrate-level = 32. The glycerol-3-phosphate shuttle transfers the 2 cytosolic pairs at Q-entry yield: 8*2.5 + (2+2)*1.5 + 4 = 30 ATP. Idealized stoichiometry, leaks and rotor-slip ignored."
+    },
+    "mito_m1_heteroplasmy_threshold_effect": {
+      "values": {
+        "cox_deficient_fraction": 0.3125,
+        "threshold_midpoint": 0.725,
+        "mean_wt_copies": 428.125,
+        "mean_del_copies": 946.875,
+        "high_h_deficient_1000": 1.0,
+        "high_h_deficient_2500": 0.25
+      },
+      "label": "consistent_with_buffering",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Across all rows mean wild-type copies are 428.1 and deleted 946.9; 0.312 of fibers are COX-deficient. In the N=1000 series the deficiency boundary lies midway between the highest nondeficient and lowest deficient heteroplasmy (0.725). At matched h>=0.75 the higher-copy (N=2500) group shows a smaller deficient fraction (0.250 vs 1.000), consistent with copy-number buffering of a fixed biochemical threshold; conclusions are scoped to these synthetic fibers."
+    },
+    "mito_m2_clonal_expansion_drift_ode": {
+      "values": {
+        "h_age20": 0.02,
+        "h_age50": 0.2907343246896891,
+        "h_age70": 0.7518082556073324,
+        "wt_age70": 496.38348878532486,
+        "del_age70": 1503.6165112146648
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "RK4 integration (dt=0.001 yr) of dM/dt=sMW/N, dW/dt=-dM/dt with N=2000 fixed, s=0.1/yr, h(20)=0.02 gives h=0.290734 at 50 and 0.751808 at 70, a deterministic logistic takeover driven only by the selective replication advantage (neutral turnover contributes no drift). Stochastic clonal variance is excluded by construction."
+    },
+    "mito_m2_pink1_parkin_mitophagy_flux": {
+      "values": {
+        "wt_healthy": 400.0,
+        "wt_damaged": 100.0,
+        "wt_fraction": 0.2,
+        "wt_flux": 12.0,
+        "impaired_healthy": 400.0,
+        "impaired_damaged": 200.0,
+        "impaired_fraction": 0.3333333333333333,
+        "impaired_flux": 12.0,
+        "damaged_fold": 2.0
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "At steady state H*=b/d=400.0 in both genotypes (damage and biogenesis unchanged); WT D*=100.00 with fraction 0.2000 and flux 12.000/day. Halving PINK1-Parkin clearance doubles D* to 200.00 (fold 2.0000) and raises the damaged fraction to 0.3333, though the steady-state clearance flux itself falls to 12.000/day because the pool partially saturates the reduced capacity."
+    },
+    "mito_m3_complex_defect_classification": {
+      "labels": {
+        "R01": "atp_synthase_inhibition",
+        "R02": "complex_i_deficiency",
+        "R03": "proton_leak_uncoupled",
+        "R04": "healthy_coupled",
+        "R05": "complex_iv_deficiency"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "R05 loses all three capacities (intact FCCP-rotAA, succinate+rotenone and TMPD+ascorbate below 100) -> complex IV deficiency; R02 loses only intact-chain capacity while permeabilized I-bypass and IV assays are preserved -> complex I defect; R04 keeps all capacities and shows a >=50 basal-oligomycin drop -> healthy coupled; R03 has preserved capacities with a small drop but oligomycin-rotAA >=80 -> proton leak/uncoupled; R01 has a small drop and oligomycin-rotAA <80 -> ATP synthase inhibition."
+    },
+    "mito_m3_reserve_capacity_calc": {
+      "values": {
+        "healthy_atp_linked": 80.0,
+        "healthy_maximal": 220.0,
+        "healthy_spare": 120.0,
+        "healthy_coupling": 0.8,
+        "aged_atp_linked": 27.0,
+        "aged_maximal": 173.0,
+        "aged_spare": 23.0,
+        "aged_coupling": 0.18
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "R04 (largest basal-oligomycin drop) serves as healthy reference: ATP-linked 80.0, maximal 220.0, spare 120.0, coupling 0.8000. R03 (largest oligomycin-rotAA residual) is the aged/uncoupled proxy: ATP-linked 27.0, maximal 173.0, spare 23.0, coupling 0.1800, i.e. near-uncoupled respiration with most OCR wasted as leak."
+    },
+    "mito_m4_mitohormesis_ros_paradox": {
+      "label": "mitohormesis_adaptive_stress_response",
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Moderate mitochondrial ROS can trigger adaptive stress responses (UPRmt, antioxidant programs) that more than compensate for the damage, as suggested by long-lived Mclk1+/- mice with elevated oxidative stress and by Surf1-/- muscle UPRmt markers; however, the Surf1-/- lifespan extension was mixed/unreplicated across studies, so the evidence supports an adaptive-response hypothesis in mice without implying ROS is universally beneficial, that the response is necessary for lifespan extension, or that it transfers to humans."
+    },
+    "mito_m4_nad_precursor_overclaim_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "NR/NMN reliably raise circulating NAD+ versus placebo, but blood NAD+ is a biomarker whose functional outcomes vary; no trial shows it extends human life or reverses organ aging. The claim that the blood response establishes longevity therefore treats a predictive-not-surrogate pharmacodynamic marker as a validated surrogate endpoint, which current evidence does not support."
+    },
+    "mito_r1_real_rcrs_mtdna_code_audit": {
+      "values": {
+        "n_missense_mt": 4,
+        "n_synonymous_mt": 4,
+        "n_nonsense_mt": 2,
+        "n_misclassified_by_nuclear_code": 5,
+        "nd1_tga_trp_codon_count": 9
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "Each substitution was applied to the real rCRS coding slice and translated in-frame under NCBI Table 2 (vertebrate mitochondrial: TGA=Trp, AUA=Met, AGA/AGG=Stop), yielding 4 missense, 4 synonymous and 2 nonsense variants (10=10). 5 variants change consequence class if mistranslated with the standard nuclear code (TGA read as stop, AGA/AGG as Arg, AUA as Ile), and MT-ND1 contains 9 in-frame TGA Trp codons, illustrating why the genetic code must match the organelle."
+    },
+    "mito_r2_noisy_seahorse_ocr_qc": {
+      "values": {
+        "young_basal_ocr": 79.84854881609405,
+        "young_atp_linked_ocr": 64.00901961511046,
+        "young_proton_leak_ocr": 15.839529200983593,
+        "young_spare_capacity": 111.36557730902868,
+        "aged_basal_ocr": 70.65430607769784,
+        "aged_atp_linked_ocr": 44.76796268059141,
+        "aged_proton_leak_ocr": 25.886343397106433,
+        "aged_spare_capacity": 39.11944356101206
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Per-well OCR was cell-count normalized and wells ['W05', 'W19'] rejected as severe injection/air-bubble outliers (negative OCR excursions and MAD-based deviation from their group). Remaining wells had each well's mean rotAA non-mitochondrial OCR subtracted; group means give young basal 79.849 = ATP-linked 64.009 + leak 15.840 with spare 111.366, and aged basal 70.654 = 44.768 + 25.886 with spare 39.119, conserving basal = ATP-linked + leak exactly at the submitted-operand level."
+    }
+  }
+}

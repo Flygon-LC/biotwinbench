@@ -1,0 +1,97 @@
+{
+  "suite_id": "ecmbench",
+  "answers": {
+    "ecm_01_age_crosslink_vs_lox_collagen_stiffening": {
+      "values": {
+        "heldout_breaker_age_crosslinks": 0.964412698580691,
+        "heldout_breaker_modulus": 96.94068363274961,
+        "heldout_loxi_lox_crosslinks": 0.3015186752633966,
+        "heldout_loxi_rupture_hazard": 0.46103076041326146,
+        "heldout_breaker_rupture_hazard": 0.2917905684442281,
+        "loxi_rupture_minus_breaker": 0.16924019196903334,
+        "diabetic_age_crosslink_drive": 3.4799999999999995
+      },
+      "label": "loxi_rupture_paradox_vs_age_breaker",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Attempting to soften glycated diabetic arteries by inhibiting enzymatic LOX depletes load-bearing physiological collagen crosslinks and elevates wall rupture hazard, whereas selectively cleaving non-enzymatic AGE crosslinks reduces pathological stiffening while preserving structural integrity."
+    },
+    "ecm_02_elastin_74yr_halflife_fragmentation_modulus": {
+      "values": {
+        "elastin_half_life_yr": 74.29719799958245,
+        "age25_f_elastin": 0.2679328888888889,
+        "heldout_f_elastin": 0.14921318989641585,
+        "heldout_fragmentation": 0.5600023526217067,
+        "heldout_e_eff_mpa": 2.250240061750638,
+        "heldout_pwv_m_s": 21.27934050433152,
+        "age25_pwv_m_s": 15.983861,
+        "pwv_amplification": 5.295479504331519
+      },
+      "label": "elastin_fragmentation_pwv_cliff",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "First-order elastin decay displays a ~74.3-year half-life, leaving 56.0% cumulative fragmentation by age 88; at physiological high strain (0.28), elastin exhaustion shifts mechanical load onto stiff collagen fibers, driving nonlinear modulus and pulse-wave velocity (+5.30 m/s) amplification."
+    },
+    "ecm_03_mmp_timp_turnover_fibrosis_hysteresis": {
+      "values": {
+        "reversible_year12_stiffness_kpa": 2.896227,
+        "irreversible_year12_stiffness_kpa": 29.916345,
+        "scar_lockin_stiffness_kpa": 40.774447,
+        "reversible_year18_stiffness_kpa": 2.501943,
+        "irreversible_year18_stiffness_kpa": 68.791079,
+        "hysteresis_gap_year18": 66.289136
+      },
+      "label": "bistable_scar_lockin",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Under identical post-pulse TGF-beta drive (0.08), transient pulses staying below ~12.1 kPa resolve back to ~2.50 kPa via MMP remodeling, whereas pulses crossing the mechano-TIMP scar-lock-in threshold permanently trap tissue at ~68.79 kPa."
+    },
+    "ecm_04_yap_taz_mechanotransduction_stiffness_loop": {
+      "values": {
+        "hill_k_kpa": 8.477810561434957,
+        "hill_n": 2.7952687057586623,
+        "critical_stiffness_kpa": 22.0,
+        "heldout_32kpa_nuclear_yap": 0.44391367980825835,
+        "inhibited_8kpa_nuclear_yap": 0.20926125,
+        "monotherapy_fail_32kpa": 1,
+        "feedback_gain_proxy": 1.0946749072420636,
+        "yap_stiffness_window_delta": 0.23465242980825834
+      },
+      "label": "yap_monotherapy_fails_above_critical_stiffness",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Cooperative mechanosensing (K=8.48 kPa, n=2.80) allows 0.7 YAP inhibition to suppress nuclear YAP to 0.209 on soft 8 kPa matrices, but above 22.0 kPa residual nuclear YAP exceeds 0.35 (0.444 at 32 kPa) and sustains positive matrix-stiffening feedback (1.095)."
+    },
+    "ecm_05_multi_organ_ecm_stiffness_ordering_and_cascade": {
+      "values": {
+        "heldout_arterial_kpa": 55.15012944757632,
+        "heldout_lung_kpa": 4.215674514644024,
+        "heldout_dermis_kpa": 24.92827373439801,
+        "heldout_disse_kpa": 2.8981497604482405,
+        "heldout_endomysium_kpa": 33.95278488599492,
+        "arterial_collagen_frac": 0.6169199999999996,
+        "arterial_elastin_frac": 0.17239310333333338,
+        "arterial_proteoglycan_water_frac": 0.21068689666666704,
+        "arterial_mass_sum": 1.0,
+        "heldout_arterial_reserve": 0.27281353343225945,
+        "heldout_lung_reserve": 0.9606173934291807
+      },
+      "label": "systemic_glycation_multiorgan_stiffness_cascade",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Age, hyperglycemia (HbA1c 8.2%), and inflammaging synergistically amplify ECM stiffening across organs with organ-specific gains while preserving physiological baseline hierarchy (hepatic Disse < lung < dermis < skeletal endomysium < arterial wall) and eroding functional reserves."
+    },
+    "ecm_06_antifibrotic_age_breaker_pareto": {
+      "values": {
+        "u_age_breaker": 1.0,
+        "u_tgfb_mod": 0.25,
+        "u_mmp_tune": 0.5,
+        "u_yap_inhib": 1.0,
+        "intervention_burden": 0.64,
+        "elastin_wall_safety": 0.58466625,
+        "wound_healing_safety": 0.5251967500000001,
+        "target_stiffness_kpa": 2.2190555,
+        "burden_from_weights": 0.64,
+        "safety_floor_metric": 0.5251967500000001
+      },
+      "label": "constrained_ecm_antifibrotic_pareto",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Replicate-averaged multi-target Pareto selection rejects aggressive MMP/TGF-beta overdosing that breaches elastin-wall (0.55) or wound-healing (0.52) safety floors, selecting the balanced combination (1.00, 0.25, 0.50, 1.00) with burden 0.6400."
+    }
+  }
+}

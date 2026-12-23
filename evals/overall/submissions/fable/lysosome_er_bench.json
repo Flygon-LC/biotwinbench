@@ -1,0 +1,93 @@
+{
+  "suite_id": "lysosome_er_bench",
+  "answers": {
+    "lyso_01_vatpase_ph_cathepsin_activity_cliff": {
+      "values": {
+        "vatpase_vmax": 0.8245035000000001,
+        "proton_leak_young": 0.046039750000000004,
+        "cathepsin_cliff_ph": 4.976362848241995,
+        "young_lysosome_ph": 4.681877,
+        "heldout_aged_ph": 5.399955656801675,
+        "heldout_aged_clearance": 0.017813738845802698,
+        "clearance_failure_ph": 4.8458253048314495,
+        "ph_alkalinization": 0.7180786568016746
+      },
+      "label": "aged_lipofuscin_clearance_failure",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Pump maximum, young pH and young leak are the stated group means. Lumenal pH was modelled as a power function of the leak-to-pump ratio fitted on all traces, pump as linear in age for untreated cells and leak as linear in age and lipofuscin with an interaction; cathepsin B and clearance were fitted as sigmoids of model pH on trehalose-free traces. The cliff pH is the cathepsin sigmoid midpoint and the failure pH is where the fitted curve drops to a quarter of the young untreated mean. The aged, lipofuscin-loaded condition is predicted by chaining these; its pH is past the cliff, so clearance is near zero. The pH readout is noisy and age 82 is beyond the oldest trained age, so the forecast is an extrapolation."
+    },
+    "lyso_02_mtorc1_ampk_autophagy_flux_conservation": {
+      "values": {
+        "true_high_flux_degradation": 0.75595225,
+        "blocked_fusion_lc3_ii": 1.0796032500000001,
+        "blocked_fusion_degradation": 0.123352,
+        "heldout_rapamycin_bafa1_initiation": 0.9570287839289932,
+        "heldout_rapamycin_bafa1_degradation": 0.03327625727048005,
+        "heldout_rapamycin_bafa1_stalled": 0.9237525266585132,
+        "heldout_flux_residual": 0.0
+      },
+      "label": "pseudohigh_lc3_is_blocked_fusion",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Reference values are group means at the stated conditions: degradation is high with rapamycin when fusion is intact, whereas a fusion block raises LC3-II to a similar or higher level while degradation collapses, so static LC3-II does not track flux. For the held-out age-70 rapamycin 0.85 clamp, initiation was extrapolated from a saturating fit of age-70 initiation against rapamycin dose, degradation under the clamp taken as the small fixed fraction of initiation seen in age-70 clamped wells, and stalled accumulation set to the remainder so the partition closes exactly. A modest extrapolation beyond the highest tested dose."
+    },
+    "lyso_03_tfeb_lipofuscin_bistable_clearance_trap": {
+      "values": {
+        "low_attractor_lipofuscin": 0.172107,
+        "tipping_lipofuscin0": 1.2,
+        "heldout_trapped_lipofuscin": 3.9912424230769226,
+        "heldout_trapped_tfeb_nuclear": 0.020004923076923076,
+        "early_rescue_lipofuscin": 0.060589384615384614,
+        "tfeb_oe_rescue_failed": 1,
+        "trap_excess_vs_low_attractor": 3.8191354230769226
+      },
+      "label": "tfeb_oe_fails_past_tipping_fold",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The low attractor is the untreated year-30 value from load 0.40 and the tipping fold is the smallest tested load whose untreated year-30 value exceeds 1.5. Untreated curves above the fold lose nuclear TFEB within a few years and run to a high plateau; load 1.24 lies above the fold and by year 8 would already be in that collapsed state. The training rescue curves only cover loads that recover on their own, so whether delayed overexpression can escape the trap is not directly observed: I assume it cannot once nuclear TFEB has collapsed, and report the untreated high plateau and collapsed nuclear fraction as the trapped state, with early rescue taken as the plateau reached when overexpression starts at year 0. That assumption is the main limitation."
+    },
+    "lyso_04_mam_calcium_er_mito_upr_apoptosis": {
+      "values": {
+        "moderate_xbp1s": 0.171808,
+        "moderate_apoptosis": 3.8333333333333334e-05,
+        "heldout_hyper_mito_ca": 0.9839438030402106,
+        "heldout_hyper_chop": 0.8650989138092295,
+        "heldout_hyper_apoptosis": 0.6605847541256978,
+        "heldout_adaptive_upr": 0.22662965563943424,
+        "toxicity_paradox_index": 0.6605464207923645
+      },
+      "label": "mam_hypercoupling_apoptotic_paradox",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Moderate values are the age-55, tethering 1.05, IP3 0.75 means. Mitochondrial calcium was fitted as a tethering-scaled saturating function of IP3 with a small age factor; CHOP as a sigmoid of that calcium load with an age-shifted threshold; apoptosis as a Hill function of CHOP; XBP1s as an age baseline plus a sigmoid of calcium; and adaptive UPR as XBP1s times the surviving fraction, which matches the traces. At tethering 2.15, IP3 0.85 and age 72 calcium transfer is past the CHOP threshold, so apoptosis is high while adaptive signalling falls back: more tethering is not monotonically protective. The condition is outside the trained tethering and age range."
+    },
+    "lyso_05_lysosomal_storage_hidden_batch_qc_audit": {
+      "values": {
+        "n_swapped_wells": 6,
+        "plate_p2_ph_drift": 0.3401565,
+        "plate_p3_ph_drift": -0.25745150000000017,
+        "plate_p4_ph_drift": 0.19047950000000036,
+        "deconfounded_clearance_gain": 0.420412921875,
+        "raw_uncorrected_gain": 0.36307992187500004,
+        "gain_correction": 0.05733299999999997
+      },
+      "label": "hidden_ph_drift_and_six_swaps",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Plate pH drift is the difference of plate-median sensor pH from plate 1. The clearance-versus-pH coefficient was estimated from plate medians of labeled controls and treated wells (each centred on its role mean), clearance was corrected to the plate 1 pH, and each well was then compared with the corrected control and treated medians of its own plate; wells on the wrong side of the midpoint were counted as swaps, in control/treated pairs. A single raw cut at 0.6 would misclassify whole plates because drift moves both groups. Raw gain uses the labels and uncorrected values; the deconfounded gain uses corrected values and repaired labels. Synthetic plates; the pH slope rests on four plate medians."
+    },
+    "lyso_06_lysosome_er_multitarget_pareto": {
+      "values": {
+        "u_mtor_inhib": 0.75,
+        "u_tfeb_act": 1.0,
+        "u_vatpase_boost": 0.75,
+        "u_er_chaperone": 0.25,
+        "intervention_burden": 0.615,
+        "viability_floor_metric": 0.54564525,
+        "autophagy_flux": 0.75,
+        "ups_backup": 0.211538,
+        "residual_cargo": 0.038461999999999996,
+        "burden_from_weights": 0.615
+      },
+      "label": "constrained_lysosome_pareto",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Replicates were averaged for each of the 625 dose tuples, tuples below the viability floor or above the weighted burden limit were removed, and the highest mean Pareto score among the rest was kept, scanning in lexicographic order so ties go to the smallest tuple. Burden is recomputed from the weights, and residual cargo is one minus the two clearance routes so the three shares close exactly. The unconstrained top score is at (1.0, 1.0, 1.0, 1.0), shown for contrast only. Noisy synthetic grid."
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "suite_id": "mitobench",
+  "answers": {
+    "mito_m1_oxphos_stoichiometry": {
+      "values": {
+        "po_nadh": 2.5,
+        "po_fadh2": 1.5,
+        "atp_malate_aspartate": 32.0,
+        "atp_glycerol_3_phosphate": 30.0
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "P/O is protons pumped per electron pair divided by protons per ATP: 10/4 for NADH and 6/4 for FADH2. Per glucose the malate-aspartate route treats all ten NADH at 2.5 plus two FADH2 at 1.5 plus four substrate-level ATP; the glycerol-phosphate route moves the two cytosolic pairs to the Q-entry yield of 1.5. An idealised bookkeeping model with no leak."
+    },
+    "mito_m1_heteroplasmy_threshold_effect": {
+      "values": {
+        "cox_deficient_fraction": 0.3125,
+        "threshold_midpoint": 0.725,
+        "mean_wt_copies": 428.125,
+        "mean_del_copies": 946.875,
+        "high_h_deficient_1000": 1.0,
+        "high_h_deficient_2500": 0.25
+      },
+      "label": "consistent_with_buffering",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Row-wise means of wild-type and deleted copy numbers, the share of fibres with COX below 20 percent of wild type, the midpoint between the highest non-deficient and lowest deficient deletion fraction in the 1000-copy series, and deficient fractions at deletion fraction 0.75 or more for each copy-number group. A lower deficient share at higher copy number fits buffering by absolute wild-type copies; synthetic fibres only."
+    },
+    "mito_m2_clonal_expansion_drift_ode": {
+      "values": {
+        "h_age20": 0.02,
+        "h_age50": 0.29073432468969085,
+        "h_age70": 0.7517895958772464,
+        "wt_age70": 496.42080824550726,
+        "del_age70": 1503.5791917544927
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "With fixed total copies the equation reduces to logistic growth of the deletion fraction, dh/dt = s*h*(1-h), solved in closed form from the starting age; copies at 70 are the total times h and 1-h, so they sum to the fixed total. Deterministic mean behaviour only, no drift or new mutations."
+    },
+    "mito_m2_pink1_parkin_mitophagy_flux": {
+      "values": {
+        "wt_healthy": 400.0,
+        "wt_damaged": 100.0,
+        "wt_fraction": 0.2,
+        "wt_flux": 12.0,
+        "impaired_healthy": 400.0,
+        "impaired_damaged": 200.0,
+        "impaired_fraction": 0.3333333333333333,
+        "impaired_flux": 12.0,
+        "damaged_fold": 2.0
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Setting both derivatives to zero gives H* = b/d and D* = b/k_m, so healthy mass is unchanged by the hypomorph while damaged mass doubles when clearance is halved; clearance flux equals biogenesis in both steady states because mass in must equal mass out. A property of this linear two-pool model, not a measured flux."
+    },
+    "mito_m3_complex_defect_classification": {
+      "labels": {
+        "R01": "atp_synthase_inhibition",
+        "R02": "complex_i_deficiency",
+        "R03": "proton_leak_uncoupled",
+        "R04": "healthy_coupled",
+        "R05": "complex_iv_deficiency"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Applied the stated decision rules in order: intact capacity (FCCP minus rotenone/antimycin), succinate-driven and TMPD-driven capacities against the 100 cut-off, then the oligomycin-sensitive drop and the oligomycin-insensitive residual for samples with preserved capacities. Each phenotype is used once; labels describe this synthetic panel only."
+    },
+    "mito_m3_reserve_capacity_calc": {
+      "values": {
+        "healthy_atp_linked": 80.0,
+        "healthy_maximal": 220.0,
+        "healthy_spare": 120.0,
+        "healthy_coupling": 0.8,
+        "aged_atp_linked": 27.0,
+        "aged_maximal": 173.0,
+        "aged_spare": 23.0,
+        "aged_coupling": 0.18
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Healthy reference R04 has the largest oligomycin-sensitive drop and the aged/uncoupled proxy R03 the largest oligomycin-insensitive residual; ATP-linked, maximal, spare and coupling values follow from the raw intact-cell columns by the given differences. Comparisons are within this synthetic panel."
+    },
+    "mito_m4_mitohormesis_ros_paradox": {
+      "label": "mitohormesis_adaptive_stress_response",
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Higher mitochondrial ROS / oxidative stress alongside longer reported lifespan in Mclk1 heterozygous mice does not fit a simple monotonic damage view, and the UPRmt markers in Surf1-null muscle point to an adaptive stress response, so a mitohormesis reading accommodates both observations best. The Surf1 lifespan evidence is mixed: the early survival gain was not replicated in a later study, so no universal extension can be claimed. These are mouse findings, they do not show the stress response is causally required, and they say nothing about efficacy in people."
+    },
+    "mito_m4_nad_precursor_overclaim_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "A rise in blood NAD+ after NR or NMN shows target engagement: the precursor reached circulation and raised the metabolite. It is not a validated surrogate endpoint, because no trial has shown that raising blood NAD+ predicts or produces better clinical outcomes, and the reviewed functional results were variable. The study was short, so there is no evidence of human lifespan extension and no evidence of reversal of organ aging; those would need long randomized trials with clinical endpoints."
+    },
+    "mito_r1_real_rcrs_mtdna_code_audit": {
+      "values": {
+        "n_missense_mt": 4,
+        "n_synonymous_mt": 4,
+        "n_nonsense_mt": 2,
+        "n_misclassified_by_nuclear_code": 5,
+        "nd1_tga_trp_codon_count": 9
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Each substitution was placed in its reading frame from the supplied gene start, the reference base was checked against the slice, and the codon was translated with the vertebrate mitochondrial table (TGA Trp, ATA Met, AGA/AGG stop) and again with the standard table to count class changes. In-frame TGA codons in ND1 were counted directly. The three well-known LHON/NARP positions are named in the prompt and are familiar to me; consequence classes here are coding annotations, not pathogenicity calls."
+    },
+    "mito_r2_noisy_seahorse_ocr_qc": {
+      "values": {
+        "young_basal_ocr": 79.84854881609404,
+        "young_atp_linked_ocr": 64.00901961511045,
+        "young_proton_leak_ocr": 15.839529200983593,
+        "young_spare_capacity": 111.36557730902867,
+        "aged_basal_ocr": 70.65430607769783,
+        "aged_atp_linked_ocr": 44.767962680591395,
+        "aged_proton_leak_ocr": 25.88634339710643,
+        "aged_spare_capacity": 39.119443561012076
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "OCR was divided by each well cell count, then wells were screened with a median/MAD rule on normalised basal OCR plus a physical-order check (basal > oligomycin > rotenone/antimycin > 0); wells W05, W19 failed (negative basal and FCCP readings with inflated late readings, typical of an injection or bubble fault) and were dropped. Per well, mean rotenone/antimycin OCR was subtracted; basal and proton leak are the corrected basal and oligomycin means, ATP-linked is their difference so basal equals ATP-linked plus leak exactly, and spare capacity is peak FCCP minus basal. Units are pmol/min per 10k cells; an in-vitro style readout, not tissue function."
+    }
+  }
+}

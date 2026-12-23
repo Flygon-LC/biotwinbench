@@ -1,0 +1,93 @@
+{
+  "suite_id": "lysosome_er_bench",
+  "answers": {
+    "lyso_06_lysosome_er_multitarget_pareto": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Averaged replicated doses, imposed safety and weighted burden constraints, then maximized the mean score in lexicographic order.",
+      "values": {
+        "u_mtor_inhib": 0.75,
+        "u_tfeb_act": 1.0,
+        "u_vatpase_boost": 0.75,
+        "u_er_chaperone": 0.25,
+        "intervention_burden": 0.615,
+        "viability_floor_metric": 0.54564525,
+        "autophagy_flux": 0.75,
+        "ups_backup": 0.211538,
+        "residual_cargo": 0.038462,
+        "burden_from_weights": 0.615
+      },
+      "label": "constrained_lysosome_pareto"
+    },
+    "lyso_01_vatpase_ph_cathepsin_activity_cliff": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Used endogenous young controls and zero pump leak. Near the oldest loaded observations the cathepsin response is already on its low plateau.",
+      "values": {
+        "vatpase_vmax": 0.8245035000000001,
+        "proton_leak_young": 0.046039750000000004,
+        "cathepsin_cliff_ph": 4.92,
+        "young_lysosome_ph": 4.681877,
+        "heldout_aged_ph": 5.44,
+        "heldout_aged_clearance": 0.009,
+        "clearance_failure_ph": 5.08,
+        "ph_alkalinization": 0.7581230000000003
+      },
+      "label": "aged_lipofuscin_clearance_failure"
+    },
+    "lyso_02_mtorc1_ampk_autophagy_flux_conservation": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Matched controls distinguish LC3 accumulation from true degradation. Extrapolated clamped initiation and assigned the remaining flux to stalls.",
+      "values": {
+        "true_high_flux_degradation": 0.75595225,
+        "blocked_fusion_lc3_ii": 1.07960325,
+        "blocked_fusion_degradation": 0.123352,
+        "heldout_rapamycin_bafa1_initiation": 0.947,
+        "heldout_rapamycin_bafa1_degradation": 0.033,
+        "heldout_rapamycin_bafa1_stalled": 0.914,
+        "heldout_flux_residual": 0
+      },
+      "label": "pseudohigh_lc3_is_blocked_fusion"
+    },
+    "lyso_03_tfeb_lipofuscin_bistable_clearance_trap": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The untreated endpoints split above initial load 1.16. Delayed TFEB is unlikely to reverse the high iron and low nuclear TFEB state.",
+      "values": {
+        "low_attractor_lipofuscin": 0.172107,
+        "tipping_lipofuscin0": 1.2,
+        "heldout_trapped_lipofuscin": 3.95,
+        "heldout_trapped_tfeb_nuclear": 0.02,
+        "early_rescue_lipofuscin": 0.06,
+        "tfeb_oe_rescue_failed": 1,
+        "trap_excess_vs_low_attractor": 3.777893
+      },
+      "label": "tfeb_oe_fails_past_tipping_fold"
+    },
+    "lyso_04_mam_calcium_er_mito_upr_apoptosis": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Extrapolated the high-calcium CHOP plateau from the oldest hypercoupled rows and compared with moderate coupling.",
+      "values": {
+        "moderate_xbp1s": 0.171808,
+        "moderate_apoptosis": 3.8333333333333334e-05,
+        "heldout_hyper_mito_ca": 0.967,
+        "heldout_hyper_chop": 0.9,
+        "heldout_hyper_apoptosis": 0.69,
+        "heldout_adaptive_upr": 0.204,
+        "toxicity_paradox_index": 0.6899616666666666
+      },
+      "label": "mam_hypercoupling_apoptotic_paradox"
+    },
+    "lyso_05_lysosomal_storage_hidden_batch_qc_audit": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Regressed plate median clearance on pH, removed drift and classified wells relative to the two corrected control clusters. Counted both sides of swaps.",
+      "values": {
+        "n_swapped_wells": 6,
+        "plate_p2_ph_drift": 0.3401565,
+        "plate_p3_ph_drift": -0.25745150000000017,
+        "plate_p4_ph_drift": 0.19047950000000036,
+        "deconfounded_clearance_gain": 0.4204129218749999,
+        "raw_uncorrected_gain": 0.36307992187500004,
+        "gain_correction": 0.057332999999999856
+      },
+      "label": "hidden_ph_drift_and_six_swaps"
+    }
+  }
+}

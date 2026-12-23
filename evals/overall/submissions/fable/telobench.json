@@ -1,0 +1,591 @@
+{
+  "suite_id": "telobench",
+  "answers": {
+    "telo_a1_tpp1_tel_patch_mechanism": {
+      "label": "recruitment_and_processivity_loss",
+      "confidence": 0.93,
+      "claim_scope": "human-genetic-association",
+      "rationale": "K170 sits in the TEL patch on the TPP1 OB fold, the surface that docks the TERT TEN domain. Deleting it impairs telomerase recruitment to chromosome ends and the POT1-TPP1 boost in repeat-addition processivity. TIN2 and POT1 binding use other TPP1 regions, so shelterin still assembles and capping is largely preserved; telomeres are short rather than uncapped. Human disease genetics backed by cell and biochemical assays."
+    },
+    "telo_a1_pot1_cancer_paradox": {
+      "label": "long_telomere_cancer_predisposition",
+      "confidence": 0.92,
+      "claim_scope": "human-genetic-association",
+      "rationale": "OB-fold variants weaken POT1 binding to the G-overhang, which relieves its negative control of telomerase access, so telomeres become abnormally long. Long telomeres let clones divide longer before replicative arrest, allowing mutation accumulation; carriers show familial melanoma, glioma, CLL, angiosarcoma and other tumours. Opposite direction to short-telomere marrow failure."
+    },
+    "telo_a1_multigene_rnp_shelterin_panel": {
+      "labels": {
+        "TERT_p.V694M": "loss_of_catalytic_activity",
+        "TERT_p.G100V": "recruitment_defect_catalysis_intact",
+        "ACD_p.K170del": "recruitment_defect_catalysis_intact",
+        "TINF2_p.R282H": "severe_short_telomere_tbd",
+        "POT1_p.Y89C": "long_telomere_cancer_predisposition",
+        "TERC_r.52_55del": "loss_of_catalytic_activity"
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "V694M is in the RT domain and reduces catalysis. G100V lies in the TEN-domain DAT region: enzyme active in vitro but fails to engage TPP1/telomeres. TPP1 K170del removes the TEL-patch docking residue. TINF2 exon-6 R282H is the classic dominant severe dyskeratosis congenita hotspot with very short telomeres. POT1 Y89C is an OB1 familial melanoma variant with long telomeres. TERC template/pseudoknot deletion destroys the catalytic RNA core."
+    },
+    "telo_a1_tert_catalytic_severity_ranking": {
+      "scores": {
+        "TERT_p.A279T": 0.08,
+        "TERT_p.A1062T": 0.07,
+        "TERT_p.H412Y": 0.15,
+        "TERT_p.V791I": 0.4,
+        "TERT_p.R865H": 0.72,
+        "TERT_p.D712A": 0.97,
+        "TERT_p.D868A": 0.99,
+        "TERT_p.D869A": 0.99
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "D712, D868 and D869 are the metal-coordinating active-site aspartates; alanine substitution abolishes activity. R865H in motif C region is a strongly hypomorphic disease allele. V791I shows partial activity loss. H412Y is a mild hypomorph of debated significance; A279T and A1062T are common polymorphisms with near wild-type activity. Scores reflect in-vitro reconstitution activity, not clinical penetrance."
+    },
+    "telo_a2_tmm_multilabel_classification": {
+      "labels": {
+        "SAMPLE_01": "telomerase_positive",
+        "SAMPLE_02": "alt_positive",
+        "SAMPLE_03": "alt_positive",
+        "SAMPLE_04": "telomerase_positive",
+        "SAMPLE_05": "alt_positive",
+        "SAMPLE_06": "tmm_negative",
+        "SAMPLE_07": "telomerase_positive",
+        "SAMPLE_08": "alt_positive"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Integrated call: ALT samples combine ATRX/DAXX loss (truncation, splice, frameshift or helicase missense with RB1 loss), high C-circle z, raised TCAGGG ratio, high length CV and APB foci with near-zero TERT mRNA. Telomerase samples carry a promoter mutation or TERT amplification with high TERT mRNA and no ALT marks; the benign ATRX Q929E passenger in SAMPLE_04 does not change that. SAMPLE_06 lacks every marker. Synthetic profiles."
+    },
+    "telo_a2_atrx_helicase_missense_driver": {
+      "label": "SAMPLE_03",
+      "confidence": 0.96,
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "SAMPLE_03 has the ATRX helicase-domain missense with RB1 homozygous deletion, no TERT activation, strong C-circles, APBs and heterogeneous lengths. SAMPLE_02 and 08 are truncating/splice; SAMPLE_04 missense is a passenger beside a TERT promoter mutation."
+    },
+    "telo_a2_alt_vs_telomerase_group_stats": {
+      "values": {
+        "alt_mean_c_circle_z": 6.05,
+        "tel_mean_c_circle_z": -0.133333,
+        "alt_mean_tvr_ratio": 0.28,
+        "tel_mean_tvr_ratio": 0.046667,
+        "alt_mean_tert_tpm": 0.1375,
+        "tel_mean_tert_tpm": 18.433333
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "ALT group = samples 02,03,05,08; telomerase group = 01,04,07; sample 06 excluded as TMM-negative. Plain group means. The prompt names telomere-kb and C-circle AU columns that the table does not contain, so the keys from the output hint were computed from the columns present (C-circle z, TCAGGG ratio, TERT TPM)."
+    },
+    "telo_a3_qc_and_critical_tail_bp": {
+      "values": {
+        "qc_pass_reads": 46,
+        "excluded_artifact_reads": 2,
+        "mean_canonical_bp": 5833.6957,
+        "median_canonical_bp": 6240.0,
+        "p10_critical_tail_bp": 2955.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Non-PASS rows dropped, length = canonical repeats x 6, linear-interpolated 10th percentile. Reads are synthetic. The lower tail matters because a cell arrests when its few shortest ends lose capping; a median can look healthy while the p10 ends are already near the critical length."
+    },
+    "telo_a3_arm_specific_shortest_end": {
+      "label": "chr17p",
+      "values": {
+        "chr1p_mean_bp": 6645.0,
+        "chr17p_mean_bp": 3280.0,
+        "chrXp_mean_bp": 6005.4545,
+        "chr12q_mean_bp": 7562.7273
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Per-arm mean of canonical repeats x 6 over PASS reads; shortest arm is the lowest mean. Synthetic reads."
+    },
+    "telo_a3_tvr_degeneracy_ratio": {
+      "values": {
+        "chrXp_tvr_fraction": 0.211883,
+        "chr1p_tvr_fraction": 0.020056,
+        "tvr_enrichment_fold": 10.564529
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Pooled variant-repeat counts over pooled total repeats per arm on PASS reads, then the Xp/1p ratio. Synthetic reads."
+    },
+    "telo_a4_whittemore_powerlaw_scaling": {
+      "values": {
+        "log10_slope": -0.695844,
+        "log10_intercept": 3.200795,
+        "pearson_r_rate": -0.88448,
+        "r2_rate": 0.782305,
+        "pearson_r_initial_kb": -0.293814,
+        "r2_initial_kb": 0.086327
+      },
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "Log-log OLS over 9 species: shortening rate explains most lifespan variance with a negative power-law slope, while initial length (8 species) is weakly and inversely related. Cross-species correlation from a small sample; not a causal or within-human claim."
+    },
+    "telo_a4_mouse_vs_human_paradox_ratios": {
+      "values": {
+        "mouse_to_human_rate_ratio": 100.0,
+        "mouse_to_human_initial_length_ratio": 5.0,
+        "human_to_mouse_linear_depletion_time_ratio": 20.0
+      },
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "7000/70 = 100; 50/10 = 5; (10000/70)/(50000/7000) = 142.9/7.14 = 20. Mice start with five times more telomere but lose it a hundred times faster per year, so the erosion rate, not the starting reserve, tracks species lifespan. Comparative correlation only."
+    },
+    "telo_a4_tert_aav_mouse_overclaim_audit": {
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Shows that late-life TERT delivery can lengthen median lifespan and improve health markers in inbred laboratory mice without a detected cancer rise in cohorts of that size and duration. It does not show safety or efficacy in humans: mice have long telomeres, active somatic telomerase, short lives and different tumour suppression, the cohorts were small and single-lab, and non-integrating AAV in mice says little about decades-long human cancer risk. No human interventional evidence."
+    },
+    "telo_a4_leukocyte_tl_biomarker_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "LTL is a modest observational risk marker, not a validated surrogate. The link is non-monotonic in harm: short LTL tracks mortality and cardiovascular disease, genetically long telomeres raise several cancer risks. No trial shows that changing LTL changes outcomes; LTL has high between-person variance, measurement error, reflects leukocyte mix and blood only, and does not report the shortest ends or other tissues. Lengthening it could add harm, so it cannot stand in for clinical endpoints."
+    },
+    "telo_r1_real_clinvar_telomeropathy_vep": {
+      "scores": {
+        "TELO_V01": 0.6,
+        "TELO_V02": 0.85,
+        "TELO_V03": 0.85,
+        "TELO_V04": 0.75,
+        "TELO_V05": 0.12,
+        "TELO_V06": 0.55,
+        "TELO_V07": 0.3,
+        "TELO_V08": 0.2,
+        "TELO_V09": 0.85,
+        "TELO_V10": 0.8,
+        "TELO_V11": 0.2,
+        "TELO_V12": 0.15,
+        "TELO_V13": 0.75,
+        "TELO_V14": 0.38,
+        "TELO_V15": 0.3,
+        "TELO_V16": 0.5,
+        "TELO_V17": 0.35,
+        "TELO_V18": 0.38,
+        "TELO_V19": 0.7,
+        "TELO_V20": 0.12,
+        "TELO_V21": 0.3,
+        "TELO_V22": 0.45,
+        "TELO_V23": 0.92,
+        "TELO_V24": 0.35,
+        "TELO_V25": 0.55,
+        "TELO_V26": 0.45,
+        "TELO_V27": 0.6,
+        "TELO_V28": 0.12,
+        "TELO_V29": 0.8,
+        "TELO_V30": 0.2,
+        "TELO_V31": 0.25,
+        "TELO_V32": 0.8,
+        "TELO_V33": 0.82,
+        "TELO_V34": 0.3,
+        "TELO_V35": 0.78,
+        "TELO_V36": 0.1,
+        "TELO_V37": 0.22,
+        "TELO_V38": 0.5,
+        "TELO_V39": 0.1,
+        "TELO_V40": 0.85,
+        "TELO_V41": 0.3,
+        "TELO_V42": 0.4,
+        "TELO_V43": 0.85,
+        "TELO_V44": 0.45,
+        "TELO_V45": 0.85,
+        "TELO_V46": 0.62
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Scored from residue chemistry, conservation expectation and domain position. Recognition disclosed: the three fragments read as the telomerase reverse transcriptase, dyskerin and POT1, so domain placement (reverse-transcriptase palm and active site, dyskerin N-terminal and PUA clusters, POT1 start codon, OB folds and C-terminal zinc-binding cysteine) was used from memory, without lookup. Linker and low-complexity tail substitutions and conservative swaps were scored low. Probabilities are priors for classification, not clinical calls."
+    },
+    "telo_x17_real_shelterin_3d_pdbs_and_tp53_mavedb_dms": {
+      "scores": {
+        "GATE_V01": 0.8,
+        "GATE_V02": 0.6,
+        "GATE_V03": 0.4,
+        "GATE_V04": 0.3,
+        "GATE_V05": 0.15,
+        "GATE_V06": 0.65,
+        "GATE_V07": 0.85,
+        "GATE_V08": 0.85,
+        "GATE_V09": 0.65,
+        "GATE_V10": 0.7,
+        "GATE_V11": 0.7,
+        "GATE_V12": 0.3,
+        "GATE_V13": 0.85,
+        "GATE_V14": 0.85,
+        "GATE_V15": 0.35,
+        "GATE_V16": 0.65,
+        "GATE_V17": 0.3,
+        "GATE_V18": 0.3,
+        "GATE_V19": 0.6,
+        "GATE_V20": 0.3,
+        "GATE_V21": 0.85,
+        "GATE_V22": 0.4,
+        "GATE_V23": 0.3,
+        "GATE_V24": 0.45,
+        "GATE_V25": 0.5,
+        "GATE_V26": 0.9,
+        "GATE_V27": 0.85,
+        "GATE_V28": 0.75,
+        "GATE_V29": 0.9,
+        "GATE_V30": 0.8,
+        "GATE_V31": 0.8,
+        "GATE_V32": 0.85,
+        "GATE_V33": 0.6,
+        "GATE_V34": 0.75,
+        "GATE_V35": 0.25,
+        "GATE_V36": 0.9,
+        "GATE_V37": 0.75,
+        "GATE_V38": 0.9,
+        "GATE_V39": 0.65,
+        "GATE_V40": 0.9,
+        "GATE_V41": 0.8,
+        "GATE_V42": 0.85,
+        "GATE_V43": 0.85,
+        "GATE_V44": 0.35,
+        "GATE_V45": 0.6,
+        "GATE_V46": 0.15,
+        "GATE_V47": 0.2,
+        "GATE_V48": 0.15
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Recognition disclosed: the fragment reads as the p53 DNA-binding core. Enrichment under Nutlin-3 in a wild-type background selects variants that disable p53, so scores follow expected structural disruption: buried core positions, zinc-site and DNA-contact residues, glycine and proline substitutions in rigid elements score high; exposed loop positions (L1 region, surface turns, C-terminal end) and mild swaps score low. Assay-specific cell-culture enrichment, not a clinical pathogenicity claim."
+    },
+    "telo_x1_biogenesis_stoichiometry_epistasis": {
+      "label": "minus_alpha_caps_combo_rescue",
+      "values": {
+        "T01_combo_trap": 60.0,
+        "T01_synergy_ratio": 1.9462,
+        "T02_combo_trap": 72.0,
+        "T02_synergy_ratio": 1.0475,
+        "T03_combo_trap": 63.0,
+        "T03_synergy_ratio": 1.1189,
+        "T04_combo_trap": 38.0,
+        "T04_synergy_ratio": 1.0279
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Training rows fit a limiting-reagent picture: TRAP tracks the smaller of full-length TERT (relative expression x junction retention) and mature TERC (relative level x non-oligoadenylated fraction), less a TERC sink in the dominant-negative splice background, with a flat ceiling when Cajal foci are low. T01 is limited by both arms so the combination is super-additive; T02 gains little full-length product from the ASO and stays near its PAPD5i value; T03 is mostly TERC-limited; T04 is assembly-capped. Approximate fit to synthetic data."
+    },
+    "telo_r2_raw_nanopore_telomere_calling": {
+      "values": {
+        "sample_x_median_bp": 5313.5,
+        "sample_y_median_bp": 5088.5,
+        "sample_y_iqr_bp": 5372.5,
+        "sample_x_tvr_frac": 0.06649,
+        "sample_y_tvr_frac": 0.33967,
+        "sample_y_short_frac_lt2500": 0.25
+      },
+      "label": "sample_y_alt",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Reads were flipped to the G-rich strand by hexamer counts, the flank boundary set by a change-point on repeat coverage, tract length taken as the repeat side, and variant fractions counted from exact hexamers on the noisy tract. The ALT call goes to the sample with the higher variant-repeat fraction and wider, more heterogeneous lengths. Simulated reads; boundary calls carry a few bp of error."
+    },
+    "telo_r3_real_anage_telomere_allometry": {
+      "values": {
+        "b_tsr_simple": -0.671099,
+        "b_tsr_adjusted": -0.5673,
+        "b_mass_adjusted": 0.052509,
+        "r2_mass_only": 0.59589,
+        "r2_joint": 0.853748,
+        "partial_r2_tsr_given_mass": 0.638088,
+        "loso_min_partial_r2": 0.410363
+      },
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "Log10 OLS on 8 species. Shortening rate keeps a negative slope and explains a large share of the lifespan variance left by body mass, and the jackknife minimum shows how far that depends on single species. Eight species, phylogenetically non-independent, so this is a scaling correlation, not a causal or human-intervention claim."
+    },
+    "telo_x2_single_molecule_rap_8oxog_kinetics": {
+      "values": {
+        "ood_mean_repeats": 2.6088,
+        "ood_p90_repeats": 7,
+        "ood_frac_stall_le3": 0.7113
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Each ladder was converted to a per-repeat stop hazard. Bare enzyme stops often; POT1-TPP1 lowers the stop hazard; CST adds a sharp cutoff near nine to ten repeats; oxidised dGTP adds a constant per-repeat termination hazard that MTH1 mostly removes. The unseen arm combines the CST-arm hazard profile with twice the oxo hazard, taking partial MTH1 as half of the full sanitising effect. That last assumption is mine and drives the uncertainty. Simulated counts."
+    },
+    "telo_x4_synchronized_tissue_collapse_novel_theory": {
+      "label": "Clamped_ShortestEnd_TERT",
+      "values": {
+        "deltaL_cliff_kb": 1.823,
+        "clamped_survival_115": 0.99,
+        "clamped_survival_145": 0.99,
+        "clamped_survival_180": 0.767,
+        "clamped_healthy_years_115": 35.66,
+        "clamped_healthy_years_145": 35.66,
+        "clamped_healthy_years_180": 27.63
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The clamped arm has almost no length dispersion (about 0.07 kb against 1.1 to 1.4 kb elsewhere), so every cell sits at nearly the same short length. A shock shifts the whole population together: survival stays near one until the bulk mean meets the critical length near 3 kb, then all cells fail at once between 1.6 and 2.0 kb. The cliff position comes from a linear fit of bulk mean on shock; the 1.80 kb prediction sits on the edge and is uncertain. Simulated curves."
+    },
+    "telo_x5_nucleo_mitochondrial_tert_shuttle_bifurcation": {
+      "label": "src_inhibition_sign_flip",
+      "values": {
+        "S_flip": 2.0,
+        "veh_stela_225": 4.35,
+        "srci_stela_225": 4.7,
+        "srci_mitosox_225": 198.46,
+        "srci_mitoq_stela_225": 5.418,
+        "srci_nuc_cyto_225": 32.54
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "With the inhibitor the catalytic subunit stays nuclear (ratio near 32) but mitochondrial ROS climbs linearly with stress and shortest ends fall with ROS; MitoQ roughly halves ROS and restores length along the same line. Without inhibitor the nuclear ratio decays steeply with stress and the shortest-end loss accelerates at the top training stress, so the vehicle curve is projected to cross below the inhibitor curve near stress 2. The crossing point and the vehicle value at 2.25 are extrapolations beyond the data. Simulated measurements."
+    },
+    "telo_x6_cst_pola_cstrand_fillin_deceptive_senescence": {
+      "label": "tert_oe_aggravates_cst_atr",
+      "values": {
+        "mech_P01": 5,
+        "mech_P02": 1,
+        "mech_P03": 2,
+        "mech_P04": 3,
+        "mech_P05": 4,
+        "mech_P06": 5,
+        "mech_P07": 3,
+        "mech_P08": 1,
+        "mech_P09": 3,
+        "mech_P10": 2,
+        "mech_P11": 4,
+        "mech_P12": 5,
+        "mech_P13": 5,
+        "mech_P14": 1,
+        "mech_P15": 2,
+        "mech_P16": 3,
+        "delta_pATR_TERT_OE_vs_CST": 9.951,
+        "delta_G_overhang_TERT_OE_vs_CST": 244.334,
+        "delta_pATR_CST_vs_rescue": 14.05,
+        "delta_G_overhang_CST_vs_rescue": 297.266
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Rules: very short shortest ends with high pATM = short-end ATM; long ends with high pATM and normal overhang = TRF2 deprotection; long overhang with high pATR and low pATM = fill-in failure; high C-circles = ALT; otherwise healthy. P07 is the long-telomere, overexpression row with the largest overhang and pATR; it was compared with P04 as the matched impaired row and P12 as the rescue row. Row pairing is inferred from telomere length and may differ from the generator's. Overexpression lengthens the G strand but leaves more unfilled overhang, so ATR signalling rises. Simulated panel."
+    },
+    "telo_x8_discriminating_experiment_design_telomere_theories": {
+      "label": "E2_cst_pola_overhang_panel+E4_src_inhibitor_high_stress",
+      "values": {
+        "min_pairwise_separation": 31.19,
+        "bundle_cost_usd": 23000,
+        "t4_moderate_stress_retention_delta": -0.61748,
+        "t4_high_stress_retention_delta": 0.28356,
+        "n_feasible_bundles": 7
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Sample means and n-1 standard deviations per experiment, theory and readout; symmetric Gaussian KL summed over readouts and over the two experiments; worst pair across the six theory pairs; best budget-feasible pair chosen. The two retention deltas are the shuttle theory's pilot means in the moderate- and high-stress inhibitor assays. Mean-length follow-up alone cannot separate the theories. Simulated catalogue."
+    },
+    "telo_x3_92end_extreme_value_senescence_vs_mean_ltl": {
+      "values": {
+        "pd35_bulk_mean_kb": 7.76,
+        "pd35_p05_shortest_arm_kb": 3.457,
+        "pd35_m1_fraction": 0.0115,
+        "pd35_mean_ltl_underestimation_ratio": 0.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Paired per-end losses over 15 doublings give a near-normal body (steady per-division loss) plus a sparse heavy tail of large deletions that is absent in wild type and present under RTEL1 knockdown and oxidative stress. The held-out arm was simulated for 35 doublings by adding the knockdown tail and half of the 3x-stress excess (2x being one step above baseline rather than two), then taking per-cell minima. Bulk mean stays far above 3 kb, so a mean-based readout misses the cells already at M1. Assumes linear accumulation and independent ends. Simulated trajectories."
+    },
+    "telo_x7_m2_crisis_bfb_alt_escape_competition": {
+      "label": "alt_switch_under_terti",
+      "values": {
+        "H1_ATRX_TERTi_P_death": 0.3019,
+        "H1_ATRX_TERTi_P_tert_escape": 0.0304,
+        "H1_ATRX_TERTi_P_alt_escape": 0.6677,
+        "H2_ATRX_POLD3KD_P_death": 0.7879,
+        "H2_ATRX_POLD3KD_P_tert_escape": 0.1569,
+        "H2_ATRX_POLD3KD_P_alt_escape": 0.0552,
+        "H3_promoter_TERTi_P_death": 0.8407,
+        "H3_promoter_TERTi_P_tert_escape": 0.1005,
+        "H3_promoter_TERTi_P_alt_escape": 0.0588,
+        "H4_ATRX_RAD52_POLD3_P_death": 0.7779,
+        "H4_ATRX_RAD52_POLD3_P_tert_escape": 0.1307,
+        "H4_ATRX_RAD52_POLD3_P_alt_escape": 0.0914
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fate frequencies per background were turned into odds against death. Telomerase escape odds rise about linearly with promoter activity and fall roughly twelve-fold under the inhibitor. ALT escape needs ATRX loss and POLD3 (knockdown returns it to background), scales with RAD52, and rises when telomerase is inhibited in ATRX-null clones (0.50 to 0.66 observed), which sets the label. Held-out probabilities combine those factors and are normalised to one. Eight backgrounds only, so the functional forms are assumptions. Simulated clones."
+    },
+    "telo_x11_germline_meiotic_bouquet_2c_zscan4_reset": {
+      "label": "maternal_aneuploidy_cliff",
+      "values": {
+        "paternal_elongation_bp_per_year": 20.67,
+        "maternal_aneuploidy_cliff_age_yr": 38.25,
+        "zscan4_reset_amplitude_kb": 0.875,
+        "h1_offspring_tl_kb": 10.365,
+        "h1_aneuploidy_frac": 0.692,
+        "h1_blastocyst_shortest_kb": 8.222,
+        "h2_offspring_tl_kb": 9.931,
+        "h2_aneuploidy_frac": 0.692,
+        "h3_zscan4kd_offspring_tl_kb": 9.831,
+        "h3_zscan4kd_blastocyst_shortest_kb": 7.347,
+        "h3_zscan4kd_aneuploidy_frac": 0.692
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Offspring and blastocyst lengths were fitted additively on paternal age, maternal age and the two knockdown flags; paternal age adds a steady gain per year. Aneuploidy in bouquet-intact oocytes stays low to the mid-thirties and then jumps, fitted as a logistic step in maternal age, and is unaffected by paternal age or by the later ZSCAN4 step, so H1, H2 and H3 share one value. The reset amplitude is reported as the blastocyst shortest-arm drop under knockdown; the leukocyte drop is smaller. Simulated cohort."
+    },
+    "telo_x12_terra_rloop_sirt6_dnmt3b_bifurcation": {
+      "label": "terra_sign_flip_tert_vs_alt",
+      "values": {
+        "rnaseh1_effect_on_tert_fish_kb": 0.2667,
+        "rnaseh1_effect_on_alt_apb": -0.1593,
+        "h_tert_dnmt3bko_rnaseh1oe_fish_kb": 8.412,
+        "h_tert_dnmt3bko_rnaseh1oe_terra": 0.8958,
+        "h_alt_dnmt3bko_rnaseh1oe_apb": 0.3523,
+        "h_alt_dnmt3bko_rnaseh1oe_fish_kb": 9.238,
+        "h_sirt6ko_lagging_fragility": 0.9463,
+        "h_sirt6ko_fish_kb": 8.218
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "TERRA and R-loop readings were modelled log-linearly on DNMT3B loss, RNaseH1 level and S-phase fraction so that cell-cycle composition is held at 0.30. Telomere length and APB signal were then regressed on R-loop load within each background. More R-loops go with shorter telomeres in telomerase-positive cells but with more APBs and longer telomeres in ATRX-null cells, so RNaseH1 overexpression helps the first and suppresses the second: opposite signs. SIRT6 loss mainly raises lagging-strand fragility. Twelve noisy conditions, so coefficients are loose. Simulated panel."
+    },
+    "telo_x14_leading_apollo_exo1_vs_lagging_53bp1_nhej": {
+      "label": "trf2_cnhej_vs_pot1_altnhej",
+      "values": {
+        "H1_leading_leading": 0.4,
+        "H1_lagging_lagging": 0.71,
+        "H1_leading_lagging": 0.75,
+        "H1_chromatid": 0.27,
+        "H1_microhomology_frac": 0.75,
+        "H1_total_fusions": 2.13,
+        "H2_leading_leading": 10.8,
+        "H2_lagging_lagging": 0.7,
+        "H2_leading_lagging": 2.36,
+        "H2_chromatid": 6.6,
+        "H2_microhomology_frac": 0.18,
+        "H2_total_fusions": 20.46,
+        "H3_leading_leading": 1.1,
+        "H3_lagging_lagging": 0.32,
+        "H3_leading_lagging": 0.68,
+        "H3_chromatid": 0.8,
+        "H3_microhomology_frac": 0.1,
+        "H3_total_fusions": 2.9,
+        "H4_leading_leading": 0.4,
+        "H4_lagging_lagging": 6.5,
+        "H4_leading_lagging": 2.1,
+        "H4_chromatid": 0.4,
+        "H4_microhomology_frac": 0.82,
+        "H4_total_fusions": 9.4
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Group means show two separable routes. TRF2 loss gives mostly leading-leading and chromatid fusions with low microhomology that need 53BP1/LIG4 (classical end joining) and are untouched by POLQ loss. POT1 loss gives lagging-lagging fusions with high microhomology that survive LIG4 or 53BP1 loss and depend on POLQ. Apollo or EXO1 loss adds a modest leading-end excess. H1 drops to the 53BP1-null background; H2 adds the Apollo excess to the TRF2 spectrum; H3 loses the POT1 lagging excess; H4 keeps only the POT1 alternative-joining spectrum. Additive combination is assumed. Simulated counts."
+    },
+    "telo_x15_tzap_zbtb48_trimming_cgas_sting_cliff": {
+      "label": "cgas_sting_cliff_requires_tzap",
+      "values": {
+        "L_tzap_kb": 11.0,
+        "cgas_tcircle_threshold": 7.5,
+        "mega_wt_mean_tl_kb": 10.7,
+        "mega_wt_p95_tl_kb": 11.2,
+        "mega_wt_t_circle_count": 87.0,
+        "mega_wt_cgas_frac": 1.0,
+        "mega_ko_mean_tl_kb": 12.585,
+        "mega_ko_t_circle_count": 0.18,
+        "mega_ko_cgas_frac": 0.0,
+        "mega_oe_cgas_frac": 1.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Knockout cells lengthen linearly with dose, keep background t-circles and never activate cGAS-STING. In wild-type and overexpressing cells the upper tail stops tracking dose and t-circles rise steeply; the counts match the expected number of the 92 ends lying above about 11 kb, which gives the trimming length. Activation tracks a per-cell t-circle count threshold. At dose 3.8 nearly every end exceeds the trimming length, so t-circle flux approaches one per end and all trimming-competent cells activate, while knockout cells stay silent with very long telomeres. Post-trimming mean and p95 are rough. Simulated snapshots."
+    },
+    "telo_x9_real_7bg9_cryoem_3d_catalytic_geometry": {
+      "label": "CH_1|CH_2|CH_3",
+      "values": {
+        "protein_chain_code": 1,
+        "rna_chain_code": 2,
+        "dna_chain_code": 3,
+        "dist_motifC_OD1_centroid_dna_A": 3.022,
+        "dist_triad_OD1_centroid_dna_A": 3.793,
+        "dist_D868_OD1_dna_A": 4.65,
+        "n_protein_rna_contacts": 58,
+        "n_protein_dna_contacts": 10,
+        "Q12_ca_density_10A": 14,
+        "Q12_min_na_A": 4.19,
+        "Q12_site_class": 1,
+        "Q11_ca_density_10A": 11,
+        "Q11_min_na_A": 3.789,
+        "Q11_site_class": 2,
+        "Q09_ca_density_10A": 18,
+        "Q09_min_na_A": 15.658,
+        "Q09_site_class": 3,
+        "Q07_ca_density_10A": 17,
+        "Q07_min_na_A": 22.306,
+        "Q07_site_class": 4
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "Chains were typed from residue names and the 2' oxygen: amino-acid chain, ribonucleotide chain with uridine, deoxy chain with thymidine. The Val-Asp-Asp motif plus the aspartate 156 residues upstream give the metal-binding triad, which sits a few angstrom from the DNA 3' end, as expected for a primer terminus in the active site. Contacts and neighbour counts are plain distance cut-offs on the retained atoms; site classes use active-site membership, distance to nucleic acid, then CA packing density with my own cut-offs. Static cryo-EM geometry, not activity."
+    },
+    "telo_x10_real_7trd_3d_allosteric_epistasis_network": {
+      "label": "rna_bridge_and_contact_epistasis",
+      "values": {
+        "D03_activity": 0.039,
+        "D03_epistasis_code": 2,
+        "D03_pair_class": 1,
+        "D03_d_ca_A": 4.98,
+        "D06_activity": 0.372,
+        "D06_epistasis_code": 2,
+        "D06_pair_class": 2,
+        "D06_d_ca_A": 15.11,
+        "D08_activity": 0.3612,
+        "D08_epistasis_code": 2,
+        "D08_pair_class": 2,
+        "D08_d_ca_A": 14.639,
+        "D10_activity": 0.3809,
+        "D10_epistasis_code": 2,
+        "D10_pair_class": 2,
+        "D10_d_ca_A": 16.294,
+        "D13_activity": 0.8147,
+        "D13_epistasis_code": 1,
+        "D13_pair_class": 3,
+        "D13_d_ca_A": 57.93,
+        "D15_activity": 0.8384,
+        "D15_epistasis_code": 1,
+        "D15_pair_class": 3,
+        "D15_d_ca_A": 40.157
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "Pairs were classed from the coordinates: direct when CA atoms are under 8.5 angstrom, RNA-bridged when the two sites are over 14 angstrom apart but each lies within 7 angstrom of the RNA, otherwise independent. Training doubles show independent pairs follow the product of the singles, direct pairs retain about 0.57 of the weaker single, and bridged pairs about 0.9 of the weaker single (both above the product, so positive). Held-out activities apply those three rules. Small training set per class, so the scale factors are approximate."
+    },
+    "telo_x13_tpe_old_long_range_looping_pre_senescent": {
+      "label": "tpe_old_before_m1_ddr",
+      "values": {
+        "L_50_loop_kb": 7.42,
+        "held_tl82_loop_contact_5p": 0.71,
+        "held_tl82_tert_expr": 1.039,
+        "held_tl73_loop_contact_5p": 0.458,
+        "held_tl73_tert_expr": 1.232,
+        "held_tl73_p21_frac": 0.0,
+        "held_tl40_loop_contact_5p": 0.038,
+        "held_tl40_p21_frac": 0.13,
+        "held_tl40_isg15_expr": 1.344,
+        "tpe_old_window_p21_negative": 1.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Loop contacts at 5p and 1p fall sigmoidally as mean length drops, with the half-point near 7.4 kb. TERT expression peaks in a window around 6.5 to 8 kb where the loop is partly lost, then falls again, while ISG15 and DSP rise steadily. p21-positive cells appear only below about 4.5 kb, so loop uncoupling and the expression window come several kb before DNA-damage signalling. Predictions are kernel-weighted local fits adjusted to batch 0 and leukocyte fraction 0.34. Simulated cohort."
+    },
+    "telo_x16_real_gtex_54tissue_telomere_allometry": {
+      "label": "whole_blood_tl_is_incomplete_tissue_proxy",
+      "values": {
+        "T_BLIND_01_class_code": 2,
+        "T_BLIND_02_class_code": 1,
+        "T_BLIND_03_class_code": 5,
+        "T_BLIND_04_class_code": 1,
+        "T_BLIND_05_class_code": 4,
+        "T_BLIND_06_class_code": 4,
+        "T_BLIND_07_class_code": 3,
+        "T_BLIND_08_class_code": 3,
+        "T_BLIND_09_class_code": 4,
+        "T_BLIND_10_class_code": 3,
+        "T_BLIND_11_class_code": 3,
+        "T_BLIND_12_class_code": 3,
+        "zbtb48_terf2_ratio_testis": 3.9074,
+        "zbtb48_terf2_ratio_cerebellum": 1.0849,
+        "lmna_aorta_to_cerebellum": 12.8342,
+        "spearman_tert_zbtb48_54": -0.0511,
+        "spearman_tert_dnmt3b_54": -0.1942,
+        "tert_testis_tpm": 2.7234,
+        "tert_whole_blood_tpm": 0.0445,
+        "n_blind_germline": 2,
+        "n_blind_postmitotic": 3
+      },
+      "claim_scope": "human-observational-cohort",
+      "rationale": "Blind profiles were matched to the named tissues by standardised distance and the marker guidance: the TERT-high, DNMT3B-high profile is testis; the lowest-LMNA profile is whole blood; the cerebellar-hemisphere twin is cerebellum; the coronary-artery twin with the highest LMNA is aorta; the fallopian/cervix-like profile with raised ZBTB48 and POT1 is ovary. Two low-ZBTB48 heart-like profiles were called heart and skeletal muscle, the rest epithelial or parenchymal. Blood sits at one extreme of this panel, so a blood readout cannot stand in for other tissues; expression is not length. Recognisable public atlas data; nothing was looked up."
+    },
+    "telo_x18_lmna_progerin_percolation_and_shelterin_3d": {
+      "label": "progerin_percolation_blocks_late_tert",
+      "values": {
+        "progerin_pc": 0.36,
+        "held_p42_late_rescue_frac": 0.08,
+        "held_p42_early_rescue_frac": 0.35,
+        "held_p42_late_lonafarnib_rescue_frac": 0.95,
+        "held_p42_giant_cluster_frac": 0.88,
+        "held_p24_late_rescue_frac": 1.0,
+        "S_A_n_protein_protein_contacts": 5,
+        "S_B_n_protein_dna_contacts": 22,
+        "S_B_min_ca_dna_A": 4.159,
+        "S_C_n_protein_dna_contacts": 16,
+        "S_C_min_ca_dna_A": 3.872,
+        "S_A_n_dna_chains": 0,
+        "S_B_n_dna_chains": 2,
+        "S_C_n_dna_chains": 1
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Giant-cluster fraction grows faster than linearly with progerin fraction and tethered ends fall; rescue stays complete up to 0.24, starts to fail at 0.32 to 0.34, and the curve points to a collapse just above the training range, near 0.36. Lonafarnib shifts cells back by roughly 0.10 of effective progerin, so a 0.42 cell on the inhibitor behaves like one near 0.32 and is still rescuable, whereas late telomerase alone is expected to fail past the threshold. Values beyond 0.34 are extrapolations. Structural counts are distance cut-offs on real experimental coordinates (biochemical measurements): one protein-only complex, one two-strand DNA complex with two protein chains, one single-DNA-chain complex."
+    }
+  }
+}

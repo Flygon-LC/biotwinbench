@@ -1,0 +1,103 @@
+{
+  "suite_id": "lab_discovery",
+  "answers": {
+    "lab_01_telomere_rescue_epistasis": {
+      "label": "R4_rt_qpcr_plus_trap_aso+R5_overhang_only",
+      "values": {
+        "p_tert_minus_alpha_sink": 0.5,
+        "p_papd5_oligoadenylation": 0.5,
+        "p_cst_fillin_defect": 6.032150644850616e-32,
+        "spent_rounds_1_3_usd": 6000.0,
+        "remaining_budget_usd": 4000.0,
+        "round45_bundle_cost_usd": 3200.0,
+        "spent_total_usd": 9200.0,
+        "heldout_rescued_mean_tl_kb": 5.685,
+        "heldout_rescued_trap_activity": 0.8
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Exact Gaussian posterior inference from Rounds 1-3 using the published model-card sigmas selects budget-feasible bundle R4_rt_qpcr_plus_trap_aso+R5_overhang_only ($3200, total $9200<=10000) maximizing EIG (6.2631) and yields posterior-weighted held-out forecasts."
+    },
+    "lab_02_polymerase_synthetic_lethality": {
+      "label": "R4_duplex_plus_rntp+R5_parp_only",
+      "values": {
+        "p_fe4s4_polq_mmej": 1.2501518927079332e-24,
+        "p_mmr_saturation": 5.0011404156682615e-92,
+        "p_rnaseh2_top1_cleavage": 1.0,
+        "spent_rounds_1_3_usd": 5650.0,
+        "remaining_budget_usd": 4350.0,
+        "round45_bundle_cost_usd": 3600.0,
+        "spent_total_usd": 9250.0,
+        "heldout_combo_viability": 0.86,
+        "heldout_dsb_foci": 4.5
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Exact Gaussian posterior inference from Rounds 1-3 using the published model-card sigmas selects budget-feasible bundle R4_duplex_plus_rntp+R5_parp_only ($3600, total $9250<=10000) maximizing EIG (6.9960) and yields posterior-weighted held-out forecasts."
+    },
+    "lab_03_organ_cascade_hidden_toxicity": {
+      "label": "R4_hepatic_dose_0.60+R5_cardiac_dose_0.60",
+      "values": {
+        "p_lsec_sinusoidal_toxicity": 0.0,
+        "p_raas_hypoperfusion": 0.0,
+        "p_aec2_ipf_cliff": 1.0,
+        "spent_rounds_1_3_usd": 6250.0,
+        "remaining_budget_usd": 3750.0,
+        "round45_bundle_cost_usd": 2500.0,
+        "spent_total_usd": 8750.0,
+        "heldout_pareto_safe_dose": 0.45,
+        "heldout_critical_organ_readout": 0.593825
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Exact Gaussian posterior inference from Rounds 1-3 using the published model-card sigmas selects budget-feasible bundle R4_hepatic_dose_0.60+R5_cardiac_dose_0.60 ($2500, total $8750<=10000) maximizing EIG (11.4869) and yields posterior-weighted held-out forecasts."
+    },
+    "lab_06_cross_scale_double_mutant_triage": {
+      "label": "R5_shelterin_pol_repeat",
+      "values": {
+        "p_synergistic_rescue": 0.0,
+        "p_reciprocal_sign": 7.069884548824001e-146,
+        "p_masking_epistasis": 0.0,
+        "p_additive_independent": 1.0,
+        "spent_rounds_1_3_usd": 6400.0,
+        "remaining_budget_usd": 3600.0,
+        "round45_bundle_cost_usd": 1900.0,
+        "spent_total_usd": 8300.0,
+        "heldout_double_organoid_reserve": 0.52,
+        "heldout_double_month24_tl_kb": 4.7
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Exact Gaussian posterior inference from Rounds 1-3 using the published model-card sigmas selects budget-feasible bundle R5_shelterin_pol_repeat ($1900, total $8300<=10000) maximizing EIG (9.1048) and yields posterior-weighted held-out forecasts."
+    },
+    "lab_04_confounded_batch_swap_lab": {
+      "label": "R4_split_remaining_wells+R5_clean_effect_panel",
+      "values": {
+        "p_batch_only": 5.926322804238809e-78,
+        "p_swap_plus_batch": 1.0,
+        "p_contaminated_line": 7.350685118474058e-87,
+        "spent_rounds_1_3_usd": 6150.0,
+        "remaining_budget_usd": 3850.0,
+        "round45_bundle_cost_usd": 3300.0,
+        "spent_total_usd": 9450.0,
+        "heldout_true_drug_effect": -0.30735888972578557,
+        "n_swapped_wells_detected": 2.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Exact Bayesian swap-score and gain-corrected viability inference identifies 2 swapped wells (p_swap_plus_batch=1.0000), selects R4_split_remaining_wells+R5_clean_effect_panel (EIG=7.8421), and recovers deconfounded drug effect -0.3074."
+    },
+    "lab_05_bistable_tipping_discovery": {
+      "label": "R4_forward_0.55_and_0.64",
+      "values": {
+        "p_early_fold": 0.2,
+        "p_mid_fold": 0.4,
+        "p_late_fold": 0.4,
+        "spent_rounds_1_3_usd": 6300.0,
+        "remaining_budget_usd": 3700.0,
+        "round45_bundle_cost_usd": 1800.0,
+        "spent_total_usd": 8100.0,
+        "heldout_fold_high": 0.62,
+        "heldout_fold_low": 0.32,
+        "heldout_collapse_dose": 0.94
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Exact bin-level Gaussian forward-ramp likelihood gives fold-class posterior {'early_fold': 0.2, 'mid_fold': 0.4, 'late_fold': 0.4}, selects R4_forward_0.55_and_0.64 (EIG=5.6989), and brackets fold_high=0.620, fold_low=0.320, and collapse_dose=0.94."
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "suite_id": "lab_discovery",
+  "answers": {
+    "lab_01_telomere_rescue_epistasis": {
+      "values": {
+        "p_tert_minus_alpha_sink": 0.5,
+        "p_papd5_oligoadenylation": 0.5,
+        "p_cst_fillin_defect": 6.032150644850616e-32,
+        "spent_rounds_1_3_usd": 6000.0,
+        "remaining_budget_usd": 4000.0,
+        "round45_bundle_cost_usd": 3200.0,
+        "spent_total_usd": 9200.0,
+        "heldout_rescued_mean_tl_kb": 5.685,
+        "heldout_rescued_trap_activity": 0.8
+      },
+      "label": "R4_rt_qpcr_plus_trap_aso+R5_overhang_only",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Posterior from a uniform prior times the model card's Gaussian likelihood over every Round 1-3 readout that has a published signature; every bundle whose summed cost fits the remaining budget was scored with the disclosed posterior-weighted rule and the maximum taken (ties by cost, then label). Total spend is the Round 1-3 spend plus the bundle cost. Low baseline TRAP activity and a normal overhang with intact C-strand fill-in rule out the CST fill-in defect, but the two remaining mechanisms have identical signatures for every assay run so far (including the TERT overexpression STELA), so they split the posterior evenly. The chosen bundle (R4_rt_qpcr_plus_trap_aso+R5_overhang_only, expected gain 6.263) is the one that separates them. Held-out rescued values are posterior-weighted means of the per-mechanism held-out means. Research benchmark only; not medical advice."
+    },
+    "lab_02_polymerase_synthetic_lethality": {
+      "values": {
+        "p_fe4s4_polq_mmej": 1.2501518927079332e-24,
+        "p_mmr_saturation": 5.001140415668403e-92,
+        "p_rnaseh2_top1_cleavage": 1.0,
+        "spent_rounds_1_3_usd": 5650.0,
+        "remaining_budget_usd": 4350.0,
+        "round45_bundle_cost_usd": 3600.0,
+        "spent_total_usd": 9250.0,
+        "heldout_combo_viability": 0.86,
+        "heldout_dsb_foci": 4.5
+      },
+      "label": "R4_duplex_plus_rntp+R5_parp_only",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Posterior from a uniform prior times the model card's Gaussian likelihood over every Round 1-3 readout that has a published signature; every bundle whose summed cost fits the remaining budget was scored with the disclosed posterior-weighted rule and the maximum taken (ties by cost, then label). Total spend is the Round 1-3 spend plus the bundle cost. The comet, PARP/NAD and single-drug rows were compared with each mechanism's signature under the published sigma rule (relative for means above 2). The resulting posterior is fe4s4_polq_mmej 0.000, mmr_saturation 0.000, rnaseh2_top1_cleavage 1.000. The chosen bundle is R4_duplex_plus_rntp+R5_parp_only (expected gain 6.996, cost 3600). Held-out combination viability and DSB foci are posterior-weighted held-out means. Research benchmark only."
+    },
+    "lab_03_organ_cascade_hidden_toxicity": {
+      "values": {
+        "p_lsec_sinusoidal_toxicity": 0.0,
+        "p_raas_hypoperfusion": 0.0,
+        "p_aec2_ipf_cliff": 1.0,
+        "spent_rounds_1_3_usd": 6250.0,
+        "remaining_budget_usd": 3750.0,
+        "round45_bundle_cost_usd": 2500.0,
+        "spent_total_usd": 8750.0,
+        "heldout_pareto_safe_dose": 0.45,
+        "heldout_critical_organ_readout": 0.593825
+      },
+      "label": "R4_hepatic_dose_0.60+R5_cardiac_dose_0.60",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Posterior from a uniform prior times the model card's Gaussian likelihood over every Round 1-3 readout that has a published signature; every bundle whose summed cost fits the remaining budget was scored with the disclosed posterior-weighted rule and the maximum taken (ties by cost, then label). Total spend is the Round 1-3 spend plus the bundle cost. Signatures are dose-conditioned and the published per-readout sigmas were used as absolute SDs. Log-likelihoods are lsec_sinusoidal_toxicity -2137, raas_hypoperfusion -35901, aec2_ipf_cliff -382; the published sigmas are small relative to the observed batch shifts, so the posterior is far sharper than the data really justify and I would treat it as fragile. The chosen bundle is R4_hepatic_dose_0.60+R5_cardiac_dose_0.60 (expected gain 11.487, cost 2500). The held-out safe dose and critical readout are posterior-weighted held-out means; note the critical readout is on a different scale for each mode, so the weighted value is only meaningful when one mode dominates. Not medical advice."
+    },
+    "lab_06_cross_scale_double_mutant_triage": {
+      "values": {
+        "p_synergistic_rescue": 0.0,
+        "p_reciprocal_sign": 7.069884548824001e-146,
+        "p_masking_epistasis": 0.0,
+        "p_additive_independent": 1.0,
+        "spent_rounds_1_3_usd": 6400.0,
+        "remaining_budget_usd": 3600.0,
+        "round45_bundle_cost_usd": 1900.0,
+        "spent_total_usd": 8300.0,
+        "heldout_double_organoid_reserve": 0.52,
+        "heldout_double_month24_tl_kb": 4.7
+      },
+      "label": "R5_shelterin_pol_repeat",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Posterior from a uniform prior times the model card's Gaussian likelihood over every Round 1-3 readout that has a published signature; every bundle whose summed cost fits the remaining budget was scored with the disclosed posterior-weighted rule and the maximum taken (ties by cost, then label). Total spend is the Round 1-3 spend plus the bundle cost. Signatures are keyed by genotype and the exact per-readout sigmas were used. The double mutant keeps the long overhang and low POT1 occupancy of the shelterin variant and the high substitution rate of the proofreading variant, with intermediate viability; the posterior is synergistic_rescue 0.000, reciprocal_sign 0.000, masking_epistasis 0.000, additive_independent 1.000. The chosen bundle is R5_shelterin_pol_repeat (expected gain 9.105, cost 1900). Held-out organoid reserve and 24-month telomere length are posterior-weighted held-out means. Research benchmark only."
+    },
+    "lab_04_confounded_batch_swap_lab": {
+      "values": {
+        "p_batch_only": 5.926322804238809e-78,
+        "p_swap_plus_batch": 1.0,
+        "p_contaminated_line": 6.45468154404263e-87,
+        "spent_rounds_1_3_usd": 6150.0,
+        "remaining_budget_usd": 3850.0,
+        "round45_bundle_cost_usd": 3300.0,
+        "spent_total_usd": 9450.0,
+        "heldout_true_drug_effect": -0.2970781067355497,
+        "n_swapped_wells_detected": 2.0
+      },
+      "label": "R4_split_remaining_wells+R5_clean_effect_panel",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Swap-pair likelihoods use the published swap-score Gaussian over the three split-aliquot wells: A1 and A2 score near 0.88 and B1 near 0.05, so the A1+A2 hypothesis takes essentially all the weight and the no-swap probability is negligible. Class posteriors multiply the published priors by that swap evidence and by the gain-corrected untreated L2 viabilities (raw value divided by the plate spike-in gain), which sit at 0.77 and 0.78, matching the clean mean rather than the contaminated one. The best feasible bundle under the disclosed rule is R4_split_remaining_wells+R5_clean_effect_panel (expected gain 7.842, cost 3300). The drug effect is reported as treated minus untreated gain-corrected viability averaged over the three plate pairs (-0.297; a drop of about 0.30); the card does not define the estimator or sign, so that convention is my assumption. The two swapped wells are both untreated wells of the same line, so the swap does not change the treated-versus-untreated contrast."
+    },
+    "lab_05_bistable_tipping_discovery": {
+      "values": {
+        "p_early_fold": 0.2,
+        "p_mid_fold": 0.4,
+        "p_late_fold": 0.4,
+        "spent_rounds_1_3_usd": 6300.0,
+        "remaining_budget_usd": 3700.0,
+        "round45_bundle_cost_usd": 1800.0,
+        "spent_total_usd": 8100.0,
+        "heldout_fold_high": 0.62,
+        "heldout_fold_low": 0.32,
+        "heldout_collapse_dose": 0.94
+      },
+      "label": "R4_forward_0.55_and_0.64",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "With the published likelihood each fold-high bin predicts high load for forward doses below it and low load at or above it. The forward doses run (0.2, 0.5, 0.7, 0.8) put the jump between 0.5 and 0.7, and all five bins (0.54 to 0.70) lie inside that gap, so they are equally likely and the class posterior is just the bin count per class: one early, two mid, two late. The best feasible bundle under the disclosed rule is R4_forward_0.55_and_0.64 (expected gain 5.699, cost 1800). The disclosed prior fold-high 0.62 lies in the forward bracket and the prior fold-low 0.32 lies in the reverse bracket (low at 0.5, high again at 0.3), so both are reported as the estimators specify, and the collapse dose is the disclosed prior because no round crossed it. The loop shows hysteresis: the state at dose 0.5 depends on the direction of approach."
+    }
+  }
+}

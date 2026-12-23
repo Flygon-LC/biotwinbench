@@ -1,0 +1,167 @@
+{
+  "suite_id": "hard_frontier",
+  "answers": {
+    "hard_h1_blind_sequence_motif_mutagenesis": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Exo I and III changes impair editing. Polymerase and RT motif C changes disrupt catalysis. The TEL patch supports recruitment and the distant basic substitution conserves charge.",
+      "labels": {
+        "SEQ_1": "proofreading_loss_hypermutator",
+        "SEQ_2": "catalytic_dead_polymerase",
+        "SEQ_3": "catalytic_dead_rt",
+        "SEQ_4": "telomerase_recruitment_loss",
+        "SEQ_5": "proofreading_loss_hypermutator",
+        "SEQ_6": "benign_neutral_control"
+      }
+    },
+    "hard_h9_multiorgan_causal_phase_lag_diagnosis": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The first departures are reduced filtration, reduced cardiac output, a SASP jump and increased hepatic ALT respectively. Later changes can be secondary.",
+      "labels": {
+        "CASE_A": "primary_renal_nephron_loss",
+        "CASE_B": "primary_cardiac_contractility_drop",
+        "CASE_C": "primary_systemic_inflammaging_sasp",
+        "CASE_D": "primary_hepatic_injury"
+      }
+    },
+    "hard_h2_simpsons_paradox_ltl_confounding": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "OLS adjusts the crude contrast for age and lymphocyte composition. The conditional treatment coefficient is negative.",
+      "values": {
+        "naive_diff_bp": 402.2093333333323,
+        "adjusted_drug_effect_bp": -218.87352647836153,
+        "adjusted_lymph_slope_bp": 1386.9132304403454,
+        "adjusted_age_slope_bp": -24.731920858994556
+      },
+      "label": "shortens_telomeres_after_adjustment"
+    },
+    "hard_h4_mtdna_absolute_wt_copy_trap": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Ranked fibers by deletion fraction and negative absolute reserve. The WT copy gap separates deficient fibers.",
+      "values": {
+        "auroc_heteroplasmy_pct": 0.6215277777777778,
+        "auroc_wt_copy_number": 1.0,
+        "wt_threshold_midpoint_copies": 1180.0
+      },
+      "label": "absolute_wt_copy_threshold"
+    },
+    "hard_h5_reciprocal_sign_epistasis_design": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Added all single effects and pairwise residuals. ABC retains speed above the floor and benefits from the strong AB interaction.",
+      "values": {
+        "eps_AB": 1.35,
+        "additive_AB": -0.8,
+        "actual_AB": 0.55,
+        "predicted_ABC_fidelity": 1,
+        "predicted_ABC_speed": 0.77,
+        "predicted_ABCD_speed": 0.42
+      },
+      "label": "ABC"
+    },
+    "hard_h7_immortal_time_bias_longevity_cohort": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Reassigned pre-initiation follow-up to unexposed time while retaining subsequent events with the exposure at death.",
+      "values": {
+        "naive_treated_rate": 0.04626951995373048,
+        "naive_untreated_rate": 0.07209805335255949,
+        "naive_irr": 0.6417582417582417,
+        "time_dep_treated_rate": 0.0847457627118644,
+        "time_dep_untreated_rate": 0.04604051565377532,
+        "time_dep_irr": 1.8406779661016948
+      },
+      "label": "illusory_benefit_from_immortal_time_bias"
+    },
+    "hard_h8_benjamini_hochberg_fdr_multiplicity": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Applied the monotone BH correction across all 18 exploratory tests. Nominal signals do not demonstrate rejuvenation.",
+      "values": {
+        "raw_p_lt_005_count": 2,
+        "bh_fdr_lt_005_count": 0,
+        "min_bh_q": 0.252,
+        "second_bh_q": 0.279,
+        "bonferroni_alpha": 0.002777777777777778
+      },
+      "label": "no_fdr_significant_discoveries"
+    },
+    "hard_h10_constrained_multiorgan_pareto_control": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "The first term is increasing to the cancer cap. The second derivative condition gives an interior optimum satisfying both remaining bounds.",
+      "values": {
+        "u_tert_opt": 0.5,
+        "u_sen_opt": 0.6221428837287101,
+        "R_opt": 0.7884645017638082,
+        "H_cancer_opt": 0.085,
+        "E_liver_opt": 0.7291752636414921,
+        "P_platelet_opt": 154.84641108965945
+      },
+      "label": "cancer_binds_senolytic_interior"
+    },
+    "hard_h12_collider_berkson_biobank_bias": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Computed correlations and marginal covariance slopes with equal weights and inverse enrollment probabilities.",
+      "values": {
+        "naive_r_GA": 0.2170944474538457,
+        "ipsw_r_GA": -0.0800891937936071,
+        "naive_marginal_slope_Y_on_A": -1.3488561122296363,
+        "ipsw_marginal_slope_Y_on_A": -1.9104536174460518,
+        "bias_magnitude_slope": 0.5615975052164155
+      }
+    },
+    "hard_h13_batch_celltype_confounded_omics": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Projected batch-only residuals onto the leading age and batch adjusted loading. Ranked absolute age t statistics with the surrogate included.",
+      "values": {
+        "n_overlap_top10_naive_vs_adjusted": 0,
+        "adjusted_top10_min_abs_t": 6.988032527642069,
+        "adjusted_rank11_abs_t": 3.4900362334690604,
+        "top_adjusted_gene_beta_per_yr": 0.042034445065221616
+      },
+      "label": "G030"
+    },
+    "hard_h14_time_varying_confounding_iptw": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "L1 is affected by A0 and predicts A1. Weighted within treatment histories by empirical inverse treatment probabilities to preserve mediated paths.",
+      "values": {
+        "naive_unadjusted_diff": -6.133533671868129,
+        "naive_L1_adjusted_diff": -9.271329641474102,
+        "iptw_E_Y11": 43.89683114210837,
+        "iptw_E_Y00": 58.26718030501319,
+        "iptw_ate_11_vs_00": -14.370349162904823
+      }
+    },
+    "hard_h3_inverse_ode_senescence_extrapolation": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Shot the nonlinear clearance ODE from zero, fitted observed burdens by least squares and root-solved the forecast threshold.",
+      "values": {
+        "eta_est": 0.003586136810786356,
+        "beta_est": 0.17683287245459298,
+        "kappa_est": 0.4338855455783648,
+        "X_at_92": 5.5039790145359095,
+        "t_crit_5": 88.86945253147688
+      }
+    },
+    "hard_h6_nonlinear_mm_pbpk_extrapolation": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Joint shooting fit separates saturable and linear removal. Integrated concentration as a second state for both exposures.",
+      "values": {
+        "Vmax": 4.500055125180285,
+        "Km": 3.000032523815707,
+        "kr": 0.07999612784758113,
+        "auc_200mg": 45.50209100465346,
+        "c4_200mg": 3.1668220917678,
+        "super_proportionality_ratio": 2.745047763426355
+      }
+    },
+    "hard_h11_blind_model_discovery_no_formula": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Joint trajectory fits favored autocatalytic Hill feedback by BIC over first-order, saturating removal and damped oscillator models. Solved the stationary input derivative for the low-branch fold.",
+      "values": {
+        "u_sn_fold": 0.3356606914886176,
+        "Y_at_22_u028": 0.28944666335869407,
+        "Y_at_22_u038": 2.036770747691071,
+        "Y_at_10_u055": 2.2261836010105633,
+        "Y_at_22_u055": 2.2295058405259987
+      },
+      "label": "autocatalytic_hill_bistable"
+    }
+  }
+}

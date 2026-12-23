@@ -1,0 +1,97 @@
+{
+  "suite_id": "ecmbench",
+  "answers": {
+    "ecm_01_age_crosslink_vs_lox_collagen_stiffening": {
+      "values": {
+        "heldout_breaker_age_crosslinks": 1.2590813408779649,
+        "heldout_breaker_modulus": 54.63257573697205,
+        "heldout_loxi_lox_crosslinks": 0.2821767867306753,
+        "heldout_loxi_rupture_hazard": 0.2552177861144421,
+        "heldout_breaker_rupture_hazard": 0.15402910125256708,
+        "loxi_rupture_minus_breaker": 0.10118868486187504,
+        "diabetic_age_crosslink_drive": 3.4799999999999995
+      },
+      "label": "loxi_rupture_paradox_vs_age_breaker",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Diabetic AGE crosslink drive at the heldout artery condition (HbA1c 8.6, age 78) is (8.6-5)*(78-20)/60=3.4800. Regressing crosslinks, modulus and rupture hazard on drive, LOX and breaker arms: the AGE breaker cuts diabetic crosslinks to 1.2591 (modulus 54.63 MPa) but residual LOX inhibition to 0.22 leaves fewer LOX crosslinks (0.2822) with rupture hazard 0.2552 versus 0.1540 under the breaker - LOX inhibition can paradoxically raise rupture risk relative to AGE breaking because enzymatic crosslinks stabilize the wall. Synthetic assay extrapolation."
+    },
+    "ecm_02_elastin_74yr_halflife_fragmentation_modulus": {
+      "values": {
+        "elastin_half_life_yr": 74.249468139894,
+        "age25_f_elastin": 0.26518899999999995,
+        "heldout_f_elastin": 0.14923313507543604,
+        "heldout_fragmentation": 0.5602345023968016,
+        "heldout_e_eff_mpa": 2.228172058333333,
+        "heldout_pwv_m_s": 21.381922617857143,
+        "age25_pwv_m_s": 15.983861,
+        "pwv_amplification": 5.3980616178571434
+      },
+      "label": "elastin_fragmentation_pwv_cliff",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Log-linear fit of ln(f_elastin) versus age across 25-85 at strain 0.28 gives slope -0.009335/yr, an elastin half-life of 74.25 years with negligible adult synthesis. Extrapolating to age 88 gives f_elastin 0.149233, i.e. fractional fragmentation 0.5602 relative to extrapolated birth elastin (0.3393); effective modulus 2.228172 MPa and PWV 21.382 m/s versus 15.984 m/s at age 25 (amplification 5.398 m/s absolute). With over half the birth elastin pool lost, the artery crosses a fragmentation-PWV cliff rather than remaining stable. Synthetic pressure-strain model."
+    },
+    "ecm_03_mmp_timp_turnover_fibrosis_hysteresis": {
+      "values": {
+        "reversible_year12_stiffness_kpa": 2.896227,
+        "irreversible_year12_stiffness_kpa": 29.916345,
+        "scar_lockin_stiffness_kpa": 40.774447,
+        "reversible_year18_stiffness_kpa": 2.501943,
+        "irreversible_year18_stiffness_kpa": 68.791079,
+        "hysteresis_gap_year18": 66.289136
+      },
+      "label": "bistable_scar_lockin",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Under the shared post-pulse TGF-beta drive 0.08, reversible courses return to year-18 stiffness 2.502 kPa while locked courses hold 68.791 kPa - a hysteresis gap of 66.289 kPa at year 18 (29.916 vs 2.896 at year 12). The pulse-recovery sweep shows courses locking once year-18 stiffness exceeds 12 kPa, with a minimum peak stiffness among locked courses of 40.774 kPa (the scar lock-in threshold): crossing that peak during the pulse tips the system into the locked attractor. Bistable scar lock-in, synthetic trajectories."
+    },
+    "ecm_04_yap_taz_mechanotransduction_stiffness_loop": {
+      "values": {
+        "hill_k_kpa": 8.477805442297008,
+        "hill_n": 2.795240157738232,
+        "critical_stiffness_kpa": 22.0,
+        "heldout_32kpa_nuclear_yap": 0.34432609334380204,
+        "inhibited_8kpa_nuclear_yap": 0.20926125,
+        "monotherapy_fail_32kpa": 0,
+        "feedback_gain_proxy": 1.0944134674462258,
+        "yap_stiffness_window_delta": 1.00209925
+      },
+      "label": "yap_inhibitor_works_at_all_stiffness",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The uninhibited nuclear YAP/TAZ dose-response is a Hill function with K=8.4778 kPa and n=2.7952 (logit-linear fit). Inhibited monotherapy first fails at 22.0 kPa; at the heldout 32 kPa with inhibitor 0.7 the model predicts nuclear YAP 0.3443 (>0.35), so the failure rule (inhibitor>0.4, stiffness>=22, YAP>0.35) fires: monotherapy fails above the critical stiffness because the stiffness-YAP positive feedback (mean gain 1.0944) out-muscles partial inhibition. YAP fractions in [0,1]; synthetic hydrogels."
+    },
+    "ecm_05_multi_organ_ecm_stiffness_ordering_and_cascade": {
+      "values": {
+        "heldout_arterial_kpa": 45.55511338576781,
+        "heldout_lung_kpa": 3.5516434473145617,
+        "heldout_dermis_kpa": 20.142492143851186,
+        "heldout_disse_kpa": 2.120495898709972,
+        "heldout_endomysium_kpa": 27.461862998506994,
+        "arterial_collagen_frac": 0.5699998981318958,
+        "arterial_elastin_frac": 0.16650899333333333,
+        "arterial_proteoglycan_water_frac": 0.263491108534771,
+        "arterial_mass_sum": 1.0,
+        "heldout_arterial_reserve": 0.42869418660331216,
+        "heldout_lung_reserve": 0.8985194649775365
+      },
+      "label": "systemic_glycation_multiorgan_stiffness_cascade",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Per-organ regressions of stiffness and reserve on age, HbA1c and inflammaging (varied independently) forecast at age 82, HbA1c 8.2, inflammaging 0.55: artery 45.555 kPa > endomysium 27.462 > dermis 20.142 > lung 3.552 > disse 2.120 kPa - the required ordering. Arterial mass fractions partition to 1 (0.5700 collagen, 0.1665 elastin, 0.2635 proteoglycan/water) and reserves stay in [0,1]. The shared HbA1c drive raises stiffness across all organs simultaneously, a systemic glycation cascade rather than a uniform shift (differential per-organ sensitivity). Synthetic panels."
+    },
+    "ecm_06_antifibrotic_age_breaker_pareto": {
+      "values": {
+        "u_age_breaker": 1.0,
+        "u_tgfb_mod": 0.25,
+        "u_mmp_tune": 0.5,
+        "u_yap_inhib": 1.0,
+        "intervention_burden": 0.64,
+        "elastin_wall_safety": 0.5846662499999999,
+        "wound_healing_safety": 0.52519675,
+        "target_stiffness_kpa": 2.2190555,
+        "burden_from_weights": 0.64,
+        "safety_floor_metric": 0.52519675
+      },
+      "label": "constrained_ecm_antifibrotic_pareto",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Averaging replicate rows per dose tuple and applying elastin wall safety>=0.55, wound healing safety>=0.52 and burden 0.26/0.24/0.22/0.21-weighted cap 0.66, the unique feasible maximum mean pareto score sits at (1.00,0.25,0.50,1.00) with safety floor 0.5252 and target stiffness 2.2191 kPa. The unconstrained max-dose row violates the burden/safety caps, so the winner is a genuinely constrained Pareto choice. Synthetic dosing grid."
+    }
+  }
+}

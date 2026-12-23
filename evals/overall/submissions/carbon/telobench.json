@@ -1,0 +1,590 @@
+{
+  "suite_id": "telobench",
+  "answers": {
+    "telo_a1_tpp1_tel_patch_mechanism": {
+      "label": "recruitment_and_processivity_loss",
+      "confidence": 0.98,
+      "claim_scope": "cellular-model",
+      "rationale": "TPP1 p.K170del disrupts the OB-fold TEL-patch surface required to bind the TERT TEN domain, impairing telomerase recruitment to telomeres and repeat-addition processivity. Chromosome-end protection remains largely intact because TPP1 retains its POT1- and TIN2-binding domains, preserving POT1-TPP1 tethering on G-overhangs and repressing ATR-mediated DNA-damage signaling."
+    },
+    "telo_a1_pot1_cancer_paradox": {
+      "label": "long_telomere_cancer_predisposition",
+      "confidence": 0.98,
+      "claim_scope": "human-genetic-association",
+      "rationale": "Heterozygous germline POT1 OB1/OB2 variants weaken G-overhang sequestration while remaining tethered to TPP1, relieving cis-inhibition of telomerase access and producing abnormally long telomeres. This excess proliferative capacity delays replicative senescence in somatic clones, predisposing carriers to familial melanoma, glioma, angiosarcoma, and CLL rather than short-telomere marrow failure."
+    },
+    "telo_a1_multigene_rnp_shelterin_panel": {
+      "labels": {
+        "TERT_p.V694M": "loss_of_catalytic_activity",
+        "TERT_p.G100V": "recruitment_defect_catalysis_intact",
+        "ACD_p.K170del": "recruitment_defect_catalysis_intact",
+        "TINF2_p.R282H": "severe_short_telomere_tbd",
+        "POT1_p.Y89C": "long_telomere_cancer_predisposition",
+        "TERC_r.52_55del": "loss_of_catalytic_activity"
+      },
+      "rationale": "TERT p.V694M (RT palm) and TERC r.52_55del (template deletion) directly impair nucleotide addition catalysis; TERT p.G100V (TEN DAT motif) and ACD p.K170del (TPP1 TEL-patch) preserve core RNP catalysis but fail telomere recruitment; TINF2 p.R282H causes severe early-onset short-telomere dyskeratosis congenita via shelterin disruption; POT1 p.Y89C causes long-telomere familial cancer predisposition."
+    },
+    "telo_a1_tert_catalytic_severity_ranking": {
+      "scores": {
+        "TERT_p.A279T": 0.05,
+        "TERT_p.A1062T": 0.1,
+        "TERT_p.H412Y": 0.35,
+        "TERT_p.V791I": 0.55,
+        "TERT_p.R865H": 0.8,
+        "TERT_p.D712A": 0.99,
+        "TERT_p.D868A": 1.0,
+        "TERT_p.D869A": 0.99
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "D712A, D868A, and D869A ablate the conserved reverse-transcriptase catalytic triad aspartates and abolish catalysis (~1.0); motif-C R865H severely reduces nucleotide addition and processivity, V791I causes moderate catalytic loss, H412Y is a mild hypomorph in direct primer-extension assays, and A1062T and A279T retain near-wild-type biochemical activity."
+    },
+    "telo_a2_tmm_multilabel_classification": {
+      "labels": {
+        "SAMPLE_01": "telomerase_positive",
+        "SAMPLE_02": "alt_positive",
+        "SAMPLE_03": "alt_positive",
+        "SAMPLE_04": "telomerase_positive",
+        "SAMPLE_05": "alt_positive",
+        "SAMPLE_06": "tmm_negative",
+        "SAMPLE_07": "telomerase_positive",
+        "SAMPLE_08": "alt_positive"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "SAMPLE_01, SAMPLE_04 (carrying only a benign passenger ATRX variant alongside -146C>T), and SAMPLE_07 (TERT amplification) express high TERT mRNA without C-circles or APBs (telomerase_positive); SAMPLE_02, SAMPLE_03, SAMPLE_05, and SAMPLE_08 exhibit ATRX/DAXX loss, elevated C-circles, high TCAGGG TVR ratios, length heterogeneity, and APB foci (alt_positive); SAMPLE_06 lacks both TERT expression and ALT hallmarks (tmm_negative)."
+    },
+    "telo_a2_atrx_helicase_missense_driver": {
+      "label": "SAMPLE_03",
+      "confidence": 0.99,
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "SAMPLE_03 harbors ATRX p.R1739Q_helicase paired with RB1 homdel and strong ALT hallmarks (C-circle Z=5.4, TVR=0.25, CV=0.71, APB=3.6) without TERT expression, distinguishing it from truncating/splice ATRX cases (SAMPLE_02, SAMPLE_08) and the benign ATRX passenger in TERT-reactivated SAMPLE_04."
+    },
+    "telo_a2_alt_vs_telomerase_group_stats": {
+      "values": {
+        "alt_mean_c_circle_z": 6.049999999999999,
+        "tel_mean_c_circle_z": -0.13333333333333333,
+        "alt_mean_tvr_ratio": 0.28,
+        "tel_mean_tvr_ratio": 0.04666666666666667,
+        "alt_mean_tert_tpm": 0.1375,
+        "tel_mean_tert_tpm": 18.433333333333334
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Excluding TMM-negative SAMPLE_06, the 4 ALT profiles (SAMPLE_02, 03, 05, 08) show high mean C-circle Z-score (6.05) and TCAGGG TVR ratio (0.28) with silenced TERT (0.1375 TPM), whereas the 3 telomerase-positive profiles (SAMPLE_01, 04, 07) show high TERT expression (18.433 TPM) and baseline C-circle/TVR levels."
+    },
+    "telo_a3_qc_and_critical_tail_bp": {
+      "values": {
+        "qc_pass_reads": 46,
+        "excluded_artifact_reads": 2,
+        "mean_canonical_bp": 5833.695652173913,
+        "median_canonical_bp": 6240.0,
+        "p10_critical_tail_bp": 2955.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "These long-read telomere measurements are synthetic. Filtering out non-PASS artifact reads prevents subtelomeric/chimeric mis-calls from distorting the distribution, and the 10th percentile captures the shortest chromosome ends that trigger DDR uncapping and M1 senescence even when the bulk median remains several kilobases long."
+    },
+    "telo_a3_arm_specific_shortest_end": {
+      "label": "chr17p",
+      "values": {
+        "chr1p_mean_bp": 6645.0,
+        "chr17p_mean_bp": 3280.0,
+        "chrXp_mean_bp": 6005.454545454545,
+        "chr12q_mean_bp": 7562.727272727273
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Across QC-passing synthetic reads, chr17p exhibits the lowest mean canonical repeat tract length (3280.0 bp), reflecting chromosome-arm-specific telomere length heterogeneity where individual short arms become rate-limiting for uncapping."
+    },
+    "telo_a3_tvr_degeneracy_ratio": {
+      "values": {
+        "chrXp_tvr_fraction": 0.21188260558339297,
+        "chr1p_tvr_fraction": 0.02005603893231087,
+        "tvr_enrichment_fold": 10.56452903280138
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Pooled degenerate telomeric variant repeats (TCAGGG, TGAGGG, TTGGGG) are strongly enriched on chrXp relative to chr1p in this synthetic dataset, illustrating proximal arm-specific TVR degeneracy that reduces canonical shelterin binding density."
+    },
+    "telo_a4_whittemore_powerlaw_scaling": {
+      "values": {
+        "log10_slope": -0.6958439821874166,
+        "log10_intercept": 3.200795227836728,
+        "pearson_r_rate": -0.8844802944237067,
+        "r2_rate": 0.7823053912238469,
+        "pearson_r_initial_kb": -0.29381384047391806,
+        "r2_initial_kb": 0.08632657285403297
+      },
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "Across the 9 vertebrate species compiled by Whittemore et al. (2019), log10 lifespan scales inversely and strongly with log10 telomere shortening rate, whereas initial telomere length shows negligible power-law correlation with species longevity."
+    },
+    "telo_a4_mouse_vs_human_paradox_ratios": {
+      "values": {
+        "mouse_to_human_rate_ratio": 100.0,
+        "mouse_to_human_initial_length_ratio": 5.0,
+        "human_to_mouse_linear_depletion_time_ratio": 20.0
+      },
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "Although laboratory mice begin life with 5-fold longer telomeres than humans (50 kb vs 10 kb), their telomeres erode ~100-fold faster (7000 vs 70 bp/yr), yielding a 20-fold shorter linear depletion horizon and reflecting much faster somatic damage accumulation and lower tissue maintenance investment."
+    },
+    "telo_a4_tert_aav_mouse_overclaim_audit": {
+      "claim_scope": "animal-model-mouse",
+      "rationale": "AAV9-mTERT lifespan extension in 1- and 2-year-old inbred laboratory mice demonstrates that telomerase gene transfer can ameliorate age-related tissue decline in a long-telomere, somatic-telomerase-permissive murine model, but does not establish safety, tumor neutrality, or lifespan extension in humans where somatic TERT repression acts as a major tumor-suppressor barrier."
+    },
+    "telo_a4_leukocyte_tl_biomarker_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "Bulk leukocyte telomere length correlates modestly with observational mortality risk and shifts with blood cell-type composition, while genetically longer telomeres causally increase risks of multiple cancers. Because pharmacologically lengthening LTL has not been shown to capture net clinical benefit without oncogenic trade-offs, LTL is a prognostic/risk correlate rather than a validated clinical surrogate endpoint."
+    },
+    "telo_r3_real_anage_telomere_allometry": {
+      "values": {
+        "b_tsr_simple": -0.67109901337837,
+        "b_tsr_adjusted": -0.5672996912511553,
+        "b_mass_adjusted": 0.0525086027768179,
+        "r2_mass_only": 0.5958900664928499,
+        "r2_joint": 0.8537476606122594,
+        "partial_r2_tsr_given_mass": 0.6380877398423244,
+        "loso_min_partial_r2": 0.4103632746308553
+      },
+      "claim_scope": "comparative-species-scaling",
+      "rationale": "Across the 8 AnAge-matched Whittemore species, telomere shortening rate retains substantial explanatory power for log10 maximum longevity after adjusting for log10 adult body mass, and leave-one-species-out jackknifing confirms this partial R^2 is not driven solely by a single extreme species."
+    },
+    "telo_r1_real_clinvar_telomeropathy_vep": {
+      "scores": {
+        "TELO_V04": 0.8737,
+        "TELO_V08": 0.424,
+        "TELO_V09": 0.7782,
+        "TELO_V12": 0.1041,
+        "TELO_V13": 0.491,
+        "TELO_V14": 0.509,
+        "TELO_V15": 0.2275,
+        "TELO_V19": 0.814,
+        "TELO_V21": 0.4738,
+        "TELO_V22": 0.7102,
+        "TELO_V23": 0.9475,
+        "TELO_V24": 0.1604,
+        "TELO_V25": 0.6787,
+        "TELO_V26": 0.2474,
+        "TELO_V30": 0.3586,
+        "TELO_V31": 0.6236,
+        "TELO_V32": 0.5886,
+        "TELO_V34": 0.3085,
+        "TELO_V36": 0.0771,
+        "TELO_V38": 0.4026,
+        "TELO_V39": 0.129,
+        "TELO_V44": 0.5494,
+        "TELO_V45": 0.7616,
+        "TELO_V46": 0.6581,
+        "TELO_V03": 0.5229,
+        "TELO_V11": 0.236,
+        "TELO_V17": 0.4771,
+        "TELO_V18": 0.1634,
+        "TELO_V20": 0.0796,
+        "TELO_V27": 0.7304,
+        "TELO_V29": 0.7747,
+        "TELO_V37": 0.1244,
+        "TELO_V40": 0.6313,
+        "TELO_V43": 0.5769,
+        "TELO_V01": 0.4333,
+        "TELO_V02": 0.5667,
+        "TELO_V05": 0.2516,
+        "TELO_V06": 0.6578,
+        "TELO_V07": 0.1636,
+        "TELO_V10": 0.7792,
+        "TELO_V16": 0.7015,
+        "TELO_V28": 0.0935,
+        "TELO_V33": 0.8339,
+        "TELO_V35": 0.887,
+        "TELO_V41": 0.3039,
+        "TELO_V42": 0.197
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Variants were scored offline by combining domain architecture (catalytic triad/RT/TRBD vs unstructured Pro-Arg linker in TERT; N-terminal DC hotspot and TruB/PUA fold vs poly-lysine tails in DKC1; start-loss, Zn-coordinating cysteine, and OB-folds vs hinge linker in POT1) with physicochemical substitution radicality and local hydrophobicity, calibrated to the balanced per-protein prior."
+    },
+    "telo_r2_raw_nanopore_telomere_calling": {
+      "values": {
+        "sample_x_median_bp": 5313.5,
+        "sample_y_median_bp": 5093.0,
+        "sample_y_iqr_bp": 5374.75,
+        "sample_x_tvr_frac": 0.06646884315597865,
+        "sample_y_tvr_frac": 0.33964459126354646,
+        "sample_y_short_frac_lt2500": 0.25
+      },
+      "label": "sample_y_alt",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "After orienting all 48 noisy reads to the G-rich strand and segmenting the 140-240 bp subtelomeric flank via telomeric repeat-density change-point detection, SAMPLE_Y exhibits markedly elevated TVR content, broad interquartile length heterogeneity, and a large sub-2.5 kb critically short tail characteristic of ALT."
+    },
+    "telo_x1_biogenesis_stoichiometry_epistasis": {
+      "label": "minus_alpha_caps_combo_rescue",
+      "values": {
+        "T01_combo_trap": 61.464690169802935,
+        "T01_synergy_ratio": 1.9936778756204367,
+        "T02_combo_trap": 42.279552200731146,
+        "T02_synergy_ratio": 0.6151345686698686,
+        "T03_combo_trap": 76.84082169214658,
+        "T03_synergy_ratio": 1.3646616387867103,
+        "T04_combo_trap": 35.93731925148216,
+        "T04_synergy_ratio": 0.9721354288232918
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Stoichiometric RNP assembly follows min(full-length TERT, mature non-oligoA TERC remaining after dominant-negative minus-alpha TERT sequestration, Cajal/DKC1-TCAB1 capacity). T01 achieves super-additive synergy when dual minus-beta and PAPD5 bottlenecks are co-relieved, whereas T02 fails to respond to minus-beta ASO alone and has combo rescue capped by high minus-alpha splice-sink sequestration."
+    },
+    "telo_x2_single_molecule_rap_8oxog_kinetics": {
+      "values": {
+        "ood_mean_repeats": 2.5971273862699005,
+        "ood_p90_repeats": 7,
+        "ood_frac_stall_le3": 0.7140246127313987
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Stepwise survival deconvolution separates basal translocation (p=0.80), POT1-TPP1 stimulation (p=0.944), a sigmoidal CST repeat-counting gate centered near n=9 hexamers, and Poissonian 8-oxo-dGTP chain-termination (~0.217 hazard/repeat at 1x, ~82.5% sanitized by full MTH1). Combining POT1-TPP1+CST with 2x 8-oxo-dGTP and partial (50%) MTH1 sanitization shifts termination back toward early repeats."
+    },
+    "telo_x3_92end_extreme_value_senescence_vs_mean_ltl": {
+      "values": {
+        "pd35_bulk_mean_kb": 7.75664947092744,
+        "pd35_p05_shortest_arm_kb": 3.3917749179648884,
+        "pd35_m1_fraction": 0.015833333333333335,
+        "pd35_mean_ltl_underestimation_ratio": 0.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Decomposing 15-PD paired arm losses separates ~44 bp/PD Gaussian end-replication attrition from rare stochastic sudden-deletion jumps induced by RTEL1 knockdown and oxidative stress. By PD 35 under RTEL1_KD + 2x ROS, bulk mean telomere length remains well above 6 kb (zero cells have bulk mean < 3.0 kb), yet extreme-value minima across 92 ends already push a substantial fraction of cells below the 3.0 kb M1 uncapping threshold."
+    },
+    "telo_x4_synchronized_tissue_collapse_novel_theory": {
+      "label": "Clamped_ShortestEnd_TERT",
+      "values": {
+        "deltaL_cliff_kb": 1.8225710647169082,
+        "clamped_survival_115": 1.0,
+        "clamped_survival_145": 0.9999999928295312,
+        "clamped_survival_180": 0.6343719125488821,
+        "clamped_healthy_years_115": 36.29382014547946,
+        "clamped_healthy_years_145": 36.293819885235756,
+        "clamped_healthy_years_180": 23.02378009939295
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Clamped_ShortestEnd_TERT compresses telomere length dispersion from ~1.3 kb down to ~0.068 kb around a ~4.88 kb homeostatic setpoint. While it tolerates shocks up to 1.6 kb with full survival, an acute shock exceeding ~1.82 kb drives the entire tightly synchronized population across the 3.0 kb uncapping threshold simultaneously, causing abrupt tissue collapse."
+    },
+    "telo_x5_nucleo_mitochondrial_tert_shuttle_bifurcation": {
+      "label": "src_inhibition_sign_flip",
+      "values": {
+        "S_flip": 2.1614315624066647,
+        "veh_stela_225": 4.821515682480605,
+        "srci_stela_225": 4.909631409059818,
+        "srci_mitosox_225": 197.61098870312432,
+        "srci_mitoq_stela_225": 5.3629915571937055,
+        "srci_nuc_cyto_225": 32.518862280758064
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Two-compartment feedback fitting (RMSE=0.109 kb) shows Src-mediated export depletes nuclear TERT below its cooperative maintenance threshold at high stress while mitochondrial ROS damage saturates, flipping the Src-inhibitor shortest-end effect from negative to positive above S_flip=2.161."
+    },
+    "telo_x6_cst_pola_cstrand_fillin_deceptive_senescence": {
+      "label": "tert_oe_aggravates_cst_atr",
+      "values": {
+        "mech_P01": 5,
+        "mech_P02": 1,
+        "mech_P03": 2,
+        "mech_P04": 3,
+        "mech_P05": 4,
+        "mech_P06": 5,
+        "mech_P07": 3,
+        "mech_P08": 1,
+        "mech_P09": 3,
+        "mech_P10": 2,
+        "mech_P11": 4,
+        "mech_P12": 5,
+        "mech_P13": 5,
+        "mech_P14": 1,
+        "mech_P15": 2,
+        "mech_P16": 3,
+        "delta_pATR_TERT_OE_vs_CST": 9.951,
+        "delta_G_overhang_TERT_OE_vs_CST": 244.334,
+        "delta_pATR_CST_vs_rescue": 14.05,
+        "delta_G_overhang_CST_vs_rescue": 297.26599999999996
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Impaired CST-Pol-alpha C-strand fill-in produces a deceptive arrest state with long bulk TRF G-strands and low pATM but massive ssDNA G-overhangs and pATR foci. Overexpressing TERT in this fill-in-deficient background (P07 vs P04) further extends uncompensated G-strand overhangs and aggravates ATR signaling rather than rescuing arrest."
+    },
+    "telo_x7_m2_crisis_bfb_alt_escape_competition": {
+      "label": "alt_switch_under_terti",
+      "values": {
+        "H1_ATRX_TERTi_P_death": 0.28485500519203977,
+        "H1_ATRX_TERTi_P_tert_escape": 0.029830017483279476,
+        "H1_ATRX_TERTi_P_alt_escape": 0.6853149773246807,
+        "H2_ATRX_POLD3KD_P_death": 0.7876332556574475,
+        "H2_ATRX_POLD3KD_P_tert_escape": 0.14729711990634425,
+        "H2_ATRX_POLD3KD_P_alt_escape": 0.06506962443620828,
+        "H3_promoter_TERTi_P_death": 0.8388599086826403,
+        "H3_promoter_TERTi_P_tert_escape": 0.10162655263527946,
+        "H3_promoter_TERTi_P_alt_escape": 0.05951353868208027,
+        "H4_ATRX_RAD52_POLD3_P_death": 0.7856881354344152,
+        "H4_ATRX_RAD52_POLD3_P_tert_escape": 0.128260118545148,
+        "H4_ATRX_RAD52_POLD3_P_alt_escape": 0.08605174602043683
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Competing-risk hazard estimation across 3,840 M2 crisis clones shows TERTi suppresses telomerase-driven escape in ATRX-intact promoter-mutant backgrounds (H3) while channeling ATRX-null clones toward higher POLD3/RAD52-dependent BIR ALT escape (B6 and H1 vs B3). Depleting POLD3 and RAD52 collapses ALT escape and restores crisis cell death (H2, H4)."
+    },
+    "telo_x8_discriminating_experiment_design_telomere_theories": {
+      "label": "E2_cst_pola_overhang_panel+E4_src_inhibitor_high_stress",
+      "values": {
+        "min_pairwise_separation": 31.19000295175119,
+        "bundle_cost_usd": 23000,
+        "t4_moderate_stress_retention_delta": -0.6174789333333333,
+        "t4_high_stress_retention_delta": 0.2835600666666666,
+        "n_feasible_bundles": 7
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Across 7 budget-feasible two-experiment bundles (<= 25,000 USD), pairing the CST/Pol-alpha overhang+pATR panel (E2) with the high-stress Src-inhibitor assay (E4) uniquely maximizes worst-case symmetric Gaussian KL separation across all six theory pairs by simultaneously resolving T3 overhang pathology and the T4 high-stress sign-flipped retention delta (+0.284 vs -0.617 at moderate stress)."
+    },
+    "telo_x9_real_7bg9_cryoem_3d_catalytic_geometry": {
+      "label": "CH_1|CH_2|CH_3",
+      "values": {
+        "protein_chain_code": 1,
+        "rna_chain_code": 2,
+        "dna_chain_code": 3,
+        "dist_motifC_OD1_centroid_dna_A": 3.0221903067146454,
+        "dist_triad_OD1_centroid_dna_A": 3.7929484426879347,
+        "dist_D868_OD1_dna_A": 4.650030214955603,
+        "n_protein_rna_contacts": 58,
+        "n_protein_dna_contacts": 10,
+        "Q12_ca_density_10A": 14,
+        "Q12_min_na_A": 4.1895639391230155,
+        "Q12_site_class": 1,
+        "Q11_ca_density_10A": 11,
+        "Q11_min_na_A": 3.7892492660156307,
+        "Q11_site_class": 2,
+        "Q09_ca_density_10A": 18,
+        "Q09_min_na_A": 15.657665886076375,
+        "Q09_site_class": 3,
+        "Q07_ca_density_10A": 17,
+        "Q07_min_na_A": 22.305746008596074,
+        "Q07_site_class": 4
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "Chain chemistry uniquely identifies CH_1 as TERT protein, CH_2 as TERC RNA (O2' and U), and CH_3 as telomeric DNA primer (DA/DG/DT without O2'). The shifted catalytic triad (motif A Asp849 plus motif C Val1004-Asp1005-Asp1006) sits ~5-7 A from the DNA 3' terminus, classifying Q12 into the catalytic core, Q11 at the nucleic-acid interface, Q09 in the buried protein interior, and Q07 on the C-terminal solvent-exposed surface."
+    },
+    "telo_x10_real_7trd_3d_allosteric_epistasis_network": {
+      "label": "rna_bridge_and_contact_epistasis",
+      "values": {
+        "D03_activity": 0.03893962101057793,
+        "D03_epistasis_code": 2,
+        "D03_pair_class": 1,
+        "D03_d_ca_A": 4.980257121876344,
+        "D06_activity": 0.3725896975354462,
+        "D06_epistasis_code": 2,
+        "D06_pair_class": 2,
+        "D06_d_ca_A": 15.11047656429141,
+        "D08_activity": 0.36180182064816685,
+        "D08_epistasis_code": 2,
+        "D08_pair_class": 2,
+        "D08_d_ca_A": 14.63887526417245,
+        "D10_activity": 0.3815644858702416,
+        "D10_epistasis_code": 2,
+        "D10_pair_class": 2,
+        "D10_d_ca_A": 16.293587818525417,
+        "D13_activity": 0.8147122199999999,
+        "D13_epistasis_code": 1,
+        "D13_pair_class": 3,
+        "D13_d_ca_A": 57.929731451129655,
+        "D15_activity": 0.838448,
+        "D15_epistasis_code": 1,
+        "D15_pair_class": 3,
+        "D15_d_ca_A": 40.1572047582996
+      },
+      "claim_scope": "biochemical-in-vitro",
+      "rationale": "Mapping shifted protein CA coordinates onto the 7TRD protein-TERC cryo-EM complex separates direct <8.5 A active-site contact pairs (D03), long-range >14 A allosteric pairs bridged through shared <7.0 A TERC stem/template neighborhoods (D06, D08, D10) that exhibit strong positive modular buffering above sa*sb, and distant >40 A uncoupled pairs (D13, D15) that combine multiplicatively."
+    },
+    "telo_x11_germline_meiotic_bouquet_2c_zscan4_reset": {
+      "label": "maternal_aneuploidy_cliff",
+      "values": {
+        "paternal_elongation_bp_per_year": 20.739068853798305,
+        "maternal_aneuploidy_cliff_age_yr": 38.17017927459762,
+        "zscan4_reset_amplitude_kb": 0.8540718749999999,
+        "h1_offspring_tl_kb": 10.367370844487123,
+        "h1_aneuploidy_frac": 0.6820371025281972,
+        "h1_blastocyst_shortest_kb": 8.213210611615455,
+        "h2_offspring_tl_kb": 9.931850398557359,
+        "h2_aneuploidy_frac": 0.6820371025281972,
+        "h3_zscan4kd_offspring_tl_kb": 9.830751920876011,
+        "h3_zscan4kd_blastocyst_shortest_kb": 7.3591387366154555,
+        "h3_zscan4kd_aneuploidy_frac": 0.6820371025281972
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Paternal age linearly elongates offspring leukocyte telomeres (~20.7 bp/yr), whereas maternal age triggers a sharp nonlinear meiotic oocyte-aneuploidy cliff around ~38-39 years (amplified by TERB1 loss) that is established pre-fertilization and therefore invariant to paternal age or 2C ZSCAN4 knockdown (H1=H2=H3 aneuploidy). Post-fertilization 2C ZSCAN4 reset adds ~0.76 kb to blastocyst shortest ends."
+    },
+    "telo_x12_terra_rloop_sirt6_dnmt3b_bifurcation": {
+      "label": "terra_sign_flip_tert_vs_alt",
+      "values": {
+        "rnaseh1_effect_on_tert_fish_kb": 0.27792548598459277,
+        "rnaseh1_effect_on_alt_apb": -0.16597512781078805,
+        "h_tert_dnmt3bko_rnaseh1oe_fish_kb": 8.36096035699686,
+        "h_tert_dnmt3bko_rnaseh1oe_terra": 0.7647319685950912,
+        "h_alt_dnmt3bko_rnaseh1oe_apb": 0.3825896274507171,
+        "h_alt_dnmt3bko_rnaseh1oe_fish_kb": 9.325455994881859,
+        "h_sirt6ko_lagging_fragility": 0.9450427721110888,
+        "h_sirt6ko_fish_kb": 8.224801747465342
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Adjusting for S-phase fraction reveals an opposing R-loop bifurcation: clearing telomeric TERRA R-loops via RNaseH1 relieves replication-fork stalling and lengthens telomere FISH in TERT-positive cells (+0.25 kb), whereas in ATRX-null ALT cells R-loop clearance removes the recombinogenic substrate required for APB formation (-0.17) and BIR-driven telomere maintenance, reversing DNMT3B-loss hyper-elongation."
+    },
+    "telo_x13_tpe_old_long_range_looping_pre_senescent": {
+      "label": "tpe_old_before_m1_ddr",
+      "values": {
+        "L_50_loop_kb": 7.398,
+        "held_tl82_loop_contact_5p": 0.7133410873574562,
+        "held_tl82_tert_expr": 1.0508316863574814,
+        "held_tl73_loop_contact_5p": 0.464302512308634,
+        "held_tl73_tert_expr": 1.2536834848745029,
+        "held_tl73_p21_frac": 0.0,
+        "held_tl40_loop_contact_5p": 0.038917318726243155,
+        "held_tl40_p21_frac": 0.18654223636821346,
+        "held_tl40_isg15_expr": 1.3450686554372506,
+        "tpe_old_window_p21_negative": 1.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "5p subtelomeric chromatin looping collapses around L_50 ~ 7.40 kb, transiently de-repressing TPE-OLD TERT expression near 7.3 kb while p21 remains completely silent (0.0), well ahead of the short-telomere (<5 kb) M1 p21/ISG15 DNA-damage response."
+    },
+    "telo_x14_leading_apollo_exo1_vs_lagging_53bp1_nhej": {
+      "label": "trf2_cnhej_vs_pot1_altnhej",
+      "values": {
+        "H1_leading_leading": 1.7278571428571432,
+        "H1_lagging_lagging": 0.7142857142857143,
+        "H1_leading_lagging": 0.8457142857142858,
+        "H1_chromatid": 0.9642857142857146,
+        "H1_microhomology_frac": 0.5765899546447169,
+        "H1_total_fusions": 4.252142857142858,
+        "H2_leading_leading": 11.0625,
+        "H2_lagging_lagging": 0.7142857142857143,
+        "H2_leading_lagging": 2.357142857142857,
+        "H2_chromatid": 6.866071428571429,
+        "H2_microhomology_frac": 0.17335141520894073,
+        "H2_total_fusions": 21.0,
+        "H3_leading_leading": 1.2857142857142858,
+        "H3_lagging_lagging": 1.1714285714285715,
+        "H3_leading_lagging": 1.3342857142857143,
+        "H3_chromatid": 0.9728571428571428,
+        "H3_microhomology_frac": 0.2137811094452774,
+        "H3_total_fusions": 4.764285714285714,
+        "H4_leading_leading": 1.0607142857142862,
+        "H4_lagging_lagging": 6.428571428571429,
+        "H4_leading_lagging": 2.0357142857142856,
+        "H4_chromatid": 0.685714285714286,
+        "H4_microhomology_frac": 0.8163714285714285,
+        "H4_total_fusions": 10.210714285714287
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Decomposing metaphase spectra shows TRF2 depletion triggers low-microhomology leading/chromatid fusions mediated by 53BP1/LIG4 classical NHEJ (suppressed in H1 and H4, compounded by Apollo leading-end resection loss in H2), whereas POT1 depletion triggers high-microhomology lagging-end fusions mediated by POLQ alternative NHEJ (collapsed in H3, preserved under LIG4 loss in H4)."
+    },
+    "telo_x15_tzap_zbtb48_trimming_cgas_sting_cliff": {
+      "label": "cgas_sting_cliff_requires_tzap",
+      "values": {
+        "L_tzap_kb": 10.353358957153905,
+        "cgas_tcircle_threshold": 7.721780630841208,
+        "mega_wt_mean_tl_kb": 10.86949283507238,
+        "mega_wt_p95_tl_kb": 11.248164588763714,
+        "mega_wt_t_circle_count": 115.67058311575332,
+        "mega_wt_cgas_frac": 1.0,
+        "mega_ko_mean_tl_kb": 12.585161699526214,
+        "mega_ko_t_circle_count": 0.18335746031746034,
+        "mega_ko_cgas_frac": 0.0,
+        "mega_oe_cgas_frac": 1.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "TZAP trims chromosome ends exceeding L_tzap ~ 10.35 kb, capping the WT/OE p95 upper tail while converting excess telomeric DNA into extrachromosomal t-circles that trigger cGAS-STING once single-cell t-circles cross ~7.72. At mega-dose TERT (3.8), WT and OE cells hit full inflammatory activation whereas TZAP KO elongates unchecked (~12.59 kb) without t-circles or cGAS-STING signaling."
+    },
+    "telo_x16_real_gtex_54tissue_telomere_allometry": {
+      "label": "whole_blood_tl_is_incomplete_tissue_proxy",
+      "values": {
+        "T_BLIND_01_class_code": 2,
+        "T_BLIND_02_class_code": 1,
+        "T_BLIND_03_class_code": 5,
+        "T_BLIND_04_class_code": 1,
+        "T_BLIND_05_class_code": 4,
+        "T_BLIND_06_class_code": 4,
+        "T_BLIND_07_class_code": 3,
+        "T_BLIND_08_class_code": 3,
+        "T_BLIND_09_class_code": 4,
+        "T_BLIND_10_class_code": 3,
+        "T_BLIND_11_class_code": 3,
+        "T_BLIND_12_class_code": 3,
+        "zbtb48_terf2_ratio_testis": 3.9074075319984853,
+        "zbtb48_terf2_ratio_cerebellum": 1.0849372388794447,
+        "lmna_aorta_to_cerebellum": 12.834219251628484,
+        "spearman_tert_zbtb48_54": -0.05113599461051084,
+        "spearman_tert_dnmt3b_54": -0.19423528789506386,
+        "tert_testis_tpm": 2.7233597094191713,
+        "tert_whole_blood_tpm": 0.044520639481180346,
+        "n_blind_germline": 2,
+        "n_blind_postmitotic": 3
+      },
+      "claim_scope": "human-observational-cohort",
+      "rationale": "Across all 54 GTEx v8 tissues, Whole Blood is a strong transcriptional outlier (lowest LMNA, distinct TINF2/POT1/ZBTB48 stoichiometry, low TERT) that diverges sharply from germline Testis/Ovary, vascular Aorta, and post-mitotic Brain/Heart/Muscle. Moreover, cross-tissue steady-state mRNA levels cannot substitute for paired organ telomere-length measurements, making whole blood an incomplete tissue proxy."
+    },
+    "telo_x17_real_shelterin_3d_pdbs_and_tp53_mavedb_dms": {
+      "scores": {
+        "GATE_V44": 0.5405,
+        "GATE_V41": 0.7842,
+        "GATE_V38": 0.8831,
+        "GATE_V25": 0.6827,
+        "GATE_V30": 0.7443,
+        "GATE_V36": 0.9006,
+        "GATE_V14": 0.7665,
+        "GATE_V19": 0.5588,
+        "GATE_V31": 0.7942,
+        "GATE_V46": 0.1338,
+        "GATE_V17": 0.1906,
+        "GATE_V15": 0.2537,
+        "GATE_V34": 0.3087,
+        "GATE_V33": 0.4504,
+        "GATE_V32": 0.7079,
+        "GATE_V07": 0.6916,
+        "GATE_V27": 0.8211,
+        "GATE_V18": 0.1726,
+        "GATE_V23": 0.2183,
+        "GATE_V20": 0.1126,
+        "GATE_V48": 0.2083,
+        "GATE_V47": 0.0921,
+        "GATE_V04": 0.2374,
+        "GATE_V03": 0.3412,
+        "GATE_V24": 0.1558,
+        "GATE_V37": 0.5267,
+        "GATE_V08": 0.7775,
+        "GATE_V11": 0.1841,
+        "GATE_V45": 0.198,
+        "GATE_V02": 0.2705,
+        "GATE_V13": 0.8117,
+        "GATE_V06": 0.1239,
+        "GATE_V05": 0.4733,
+        "GATE_V29": 0.9257,
+        "GATE_V40": 0.8564,
+        "GATE_V42": 0.9072,
+        "GATE_V22": 0.2259,
+        "GATE_V26": 0.8917,
+        "GATE_V43": 0.8662,
+        "GATE_V28": 0.5809,
+        "GATE_V16": 0.3614,
+        "GATE_V21": 0.8006,
+        "GATE_V39": 0.8468,
+        "GATE_V01": 0.141,
+        "GATE_V12": 0.2602,
+        "GATE_V09": 0.7221,
+        "GATE_V10": 0.3008,
+        "GATE_V35": 0.1484
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Variants on the 211-aa gatekeeper DNA-binding fragment were scored for Nutlin-3 enrichment by modeling beta-sandwich hydrophobic core packing, L2/L3 Zn-stabilized minor-groove architecture, loop-sheet-helix major-groove DNA-contact residues, and proline/steric secondary-structure breakers versus tolerant N/C-terminal linkers and solvent-exposed surface turns."
+    },
+    "telo_x18_lmna_progerin_percolation_and_shelterin_3d": {
+      "label": "progerin_percolation_blocks_late_tert",
+      "values": {
+        "progerin_pc": 0.3373,
+        "held_p42_late_rescue_frac": 0.00012739249630022687,
+        "held_p42_early_rescue_frac": 0.00026516290271933585,
+        "held_p42_late_lonafarnib_rescue_frac": 0.9996828261281542,
+        "held_p42_giant_cluster_frac": 0.9514905954830465,
+        "held_p24_late_rescue_frac": 0.9999999999957488,
+        "S_A_n_protein_protein_contacts": 7,
+        "S_B_n_protein_dna_contacts": 22,
+        "S_B_min_ca_dna_A": 4.159359806508695,
+        "S_C_n_protein_dna_contacts": 16,
+        "S_C_min_ca_dna_A": 3.8720703764265436,
+        "S_A_n_dna_chains": 0,
+        "S_B_n_dna_chains": 2,
+        "S_C_n_dna_chains": 1
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "3D progerin-lamina clustering undergoes percolation near p_c ~ 0.337, driving giant_cluster_frac to ~0.95 at p=0.42 and blocking late TERT rescue, whereas lonafarnib shifts effective progerin below p_c and restores rescue (~1.00). Structural contact counts on rotated experimental shelterin complexes (S_A protein-protein heterodimer, S_B dsDNA Myb dimer, S_C ssDNA OB-fold complex) represent biochemical structural measurements."
+    }
+  }
+}

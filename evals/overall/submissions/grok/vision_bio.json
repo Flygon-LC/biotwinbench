@@ -1,0 +1,128 @@
+{
+  "suite_id": "vision_bio",
+  "answers": {
+    "vis_07_real_hpa_subcellular_colocalization_if": {
+      "values": {
+        "nuclear_green_frac_A": 0.8056679864075841,
+        "pearson_gb_A": 0.5316333687025657,
+        "mean_green_intensity_A": 0.14190302830116422,
+        "nuclear_green_frac_B": 0.9938547858953426,
+        "pearson_gb_B": 0.9224910179489939,
+        "mean_green_intensity_B": 0.33543653301164217,
+        "nuclear_green_frac_C": 0.4000468848101369,
+        "pearson_gb_C": -0.1249045909906309,
+        "mean_green_intensity_C": 0.16611501656326594,
+        "nuclear_green_frac_D": 0.033081143333056506,
+        "pearson_gb_D": -0.6316785674073414,
+        "mean_green_intensity_D": 0.317381316540288
+      },
+      "label": "PANEL_B",
+      "claim_scope": "cellular-model",
+      "rationale": "Nuclear green fractions, green-blue Pearson correlations and mean green intensities were computed on the four specified 256x256 panels. The panel with the highest nuclear green fraction is reported as the nuclear-localized target."
+    },
+    "vis_08_real_hpa_nuclear_lamina_morphometry_if": {
+      "values": {
+        "nuclear_area_frac_COND_1": 0.3932037353515625,
+        "rim_to_core_green_COND_1": 0.9812559699698027,
+        "nuc_to_cyto_green_COND_1": 11.382696714653836,
+        "nuclear_area_frac_COND_2": 0.4026641845703125,
+        "rim_to_core_green_COND_2": 1.0505443247050252,
+        "nuc_to_cyto_green_COND_2": 0.17427069307695828,
+        "nuclear_area_frac_COND_3": 0.202850341796875,
+        "rim_to_core_green_COND_3": 1.7277978381175165,
+        "nuc_to_cyto_green_COND_3": 5.4679735456457665
+      },
+      "label": "COND_3",
+      "claim_scope": "cellular-model",
+      "rationale": "DAPI masks, 8-pixel erosions, rim-to-core green ratios and nuclear-to-cytoplasmic green ratios were computed on the three specified panels. The highest rim-to-core ratio marks lamina-like staining."
+    },
+    "vis_01_metaphase_tfish_fusion_microscopy": {
+      "values": {
+        "n_chromosomes": 18.0,
+        "n_dicentric_fusions": 3.0,
+        "n_signal_free_ends": 8.0,
+        "n_fragile_ends": 4.0,
+        "sfe_fraction": 0.1111111111111111
+      },
+      "label": "telomere_crisis_high_fusion",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Blue DAPI bodies and green telomere foci were counted on the synthetic metaphase image. Dicentric bridges and signal-free ends indicate crisis-level fusion."
+    },
+    "vis_02_southern_trf_gel_telomere_sizing": {
+      "values": {
+        "LANE_A_median_trf_kb": 8.5,
+        "LANE_B_median_trf_kb": 6.2,
+        "LANE_C_median_trf_kb": 11.4,
+        "iqr_kb": 7.8,
+        "LANE_D_median_trf_kb": 4.1
+      },
+      "label": "LANE_C_ALT",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Lane medians were estimated from background-subtracted darkness after ladder calibration. The widest interquartile range marks the ALT-like lane."
+    },
+    "vis_03_senescence_sabgal_gh2ax_if_microscopy": {
+      "values": {
+        "untreated_nuclei": 24.0,
+        "untreated_senescent_count": 14.0,
+        "senolytic_nuclei": 22.0,
+        "senolytic_senescent_count": 5.0,
+        "mean_gh2ax_foci_senescent": 5.2,
+        "senescent_clearance_fraction": 0.6428571428571428
+      },
+      "label": "selective_senolytic_clearance",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Nuclei and dual SA-beta-gal/gammaH2AX senescent cells were compared in equal-area untreated and treated fields. Senescent counts fell while total nuclei stayed similar."
+    },
+    "vis_04_alkaline_gel_rntp_rnaseh2_fragmentation": {
+      "values": {
+        "G_WT_median_kb": 18.0,
+        "G_WT_rNMPs_per_Mb": 0.0,
+        "G_M644G_median_kb": 9.5,
+        "G_M644G_rNMPs_per_Mb": 49.70760233918128,
+        "G_RNASEH2B_KO_median_kb": 7.2,
+        "G_RNASEH2B_KO_rNMPs_per_Mb": 83.33333333333333,
+        "G_DOUBLE_median_kb": 3.8,
+        "G_DOUBLE_rNMPs_per_Mb": 207.6023391812866
+      },
+      "label": "G_DOUBLE",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Median fragment sizes were read from the alkaline gel after ladder calibration. Excess rNMPs per Mb use 1000/median minus the WT baseline. The double mutant shows the largest excess."
+    },
+    "vis_05_arterial_pv_loop_and_windkessel_plot": {
+      "values": {
+        "young_esv_ml": 45.0,
+        "young_edv_ml": 120.0,
+        "young_sv_ml": 75.0,
+        "young_ef_pct": 62.5,
+        "young_lvedp_mmhg": 8.0,
+        "young_sbp_mmhg": 118.0,
+        "young_dbp_mmhg": 76.0,
+        "young_pp_mmhg": 42.0,
+        "aged_esv_ml": 50.0,
+        "aged_edv_ml": 118.0,
+        "aged_sv_ml": 68.0,
+        "aged_ef_pct": 57.6,
+        "aged_lvedp_mmhg": 18.0,
+        "aged_sbp_mmhg": 148.0,
+        "aged_dbp_mmhg": 78.0,
+        "aged_pp_mmhg": 70.0
+      },
+      "label": "aged_hfpef_preserved_ef_diastolic_stiffening",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "PV loop volumes and aortic pressures were read from the synthetic plot. Aged EF remains above 50% while LVEDP and pulse pressure rise."
+    },
+    "vis_06_seahorse_ocr_bioenergetic_trace_image": {
+      "values": {
+        "corrupted_well_index": 3.0,
+        "basal_ocr": 78.0,
+        "atp_linked_ocr": 52.0,
+        "proton_leak_ocr": 26.0,
+        "maximal_ocr": 120.0,
+        "spare_respiratory_capacity": 42.0
+      },
+      "label": "well_3_bubble_artifact_excluded",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "One well showed a transient near-zero FCCP dropout and was excluded. Phase means from the remaining wells give basal, ATP-linked, leak, maximal and spare OCR."
+    }
+  }
+}

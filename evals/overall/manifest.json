@@ -1,0 +1,155 @@
+{
+  "version": "0.12.17",
+  "date": "2026-12-22",
+  "models": [
+    {
+      "slug": "astra",
+      "name": "GPT-6.3 Astra",
+      "note": "Astra reported recognizing protein motifs and public cohorts. It used the supplied standardized measurements and output hint where a TeloBench prompt asked for unavailable measurements. A separate Astra session administered the round.",
+      "files": {
+        "cardiovascbench": "42eb65973cd4d4ed66ac25779d4612b7080cefd747d09f31b4bb5395828b2250",
+        "clinical_longitudinal": "ae7f86f08850a51b049e09b5113380c2e49559521c44dd3c2b1abe3ee3fa253d",
+        "coupling_pilot": "45d1a1ca9ec9fe3a0497dc650533bff9343af1596c59e02eca68ebbeb4ee9811",
+        "ddrbench": "f878fd063563b63ea2ee42cd39b992310c04e7324896337fc45f12a815fdfb3a",
+        "ecmbench": "f5ce2e31483d182658121165b630e3524a897681cfe53d132d7d36abd8cb02a6",
+        "epidriftbench": "d7c9e924c48782fb584efd7b7830b27feaa4b17ecb34f1f501767edcbca36f8c",
+        "hard_frontier": "59444ed18d221307ff14650a082be3e69b0ed6b0af9cb3d86ab6bb7254b52e8f",
+        "lab_discovery": "2eaff4bec0cac0a7bda77132b510ba847d26aa0bda7e68fcc0d22800de306e54",
+        "lysosome_er_bench": "d76332b6b817396ce83a03e53b505d927b7290f8610d92c1a9563f794616fcbe",
+        "mitobench": "b868649d3c7309321bdd02e199a2ad914975407d6a8104b1cb168728fb870d8f",
+        "polfidelitybench": "096c76f6a77113ea244b216624f1f9775053b4b9be62f626f42e4aa8d917af44",
+        "proteostasisbench": "a9831ef8e8c8e024742004703d5eb710c018ac59a381a27f565e5ba42dd706c6",
+        "senescencebench": "da189bdb6f924f5723705158a2549f2b36d4c73c2840d65fcc866c85d77fb120",
+        "stemnichebench": "7da121e1f271ca05b2a7fe52a5206cbfe51a4875906f5df103ada3c9cdd838a1",
+        "telobench": "70f3c68a8854ff2f8eb4811f0e2f7604b4212dfbdb84165e6f53f40aa0d8a1dc",
+        "trajectorybench": "bf7688bb604808ea2288f6d401ea44a733e832407f02a660e128151a773f6987",
+        "vision_bio": "6b48ef1e4bee3043054eb453fd32d2bc15760d9059f9ccc552fe44eda18f4851",
+        "wholebody_organs": "d97671a1878ed6fd26ec4533339610e1c86439c80b55766d9a57470b4ccee163"
+      }
+    },
+    {
+      "slug": "neon",
+      "name": "Gemini 4 Neon",
+      "note": "Neon reported recognizing public cohorts, protein sequences, structural data and microscopy images. It used the output hint for the conflicting TeloBench item and noted uncertainty from measurement limits and shifts across survey cycles.",
+      "files": {
+        "cardiovascbench": "0c170b8c82cfe4c0a6818a4108f6ec8536740677d1d1b7205e5fda4c75444758",
+        "clinical_longitudinal": "c03f2dadbd4cef65210364222eacf0843d38133d9e06527ad30ccc7c0dbf93f6",
+        "coupling_pilot": "0da4a19fe940168da3ffca7fbf90d9237b3c5081a0d86f6370667e2e0bdfac15",
+        "ddrbench": "578b8888e4abcdff3b11e441657e157e186974b3394e7ffcd3ba2b635fa47c28",
+        "ecmbench": "aefd756c4aa5f30009e0403c61a7ed22563062cdd08ba7473227708d232a30de",
+        "epidriftbench": "a401fbf66126c2acfad841e1fa8184ec23071cec0f2049d6617536b6d300a8b6",
+        "hard_frontier": "10ba67cee33db6badc479f565a9ce911d0ef06fff5dc098ff8028c714eaf75ab",
+        "lab_discovery": "3656d21ff2c011a6509cd17e9a3cc8718215be2a76b828896d82188f5eb1822e",
+        "lysosome_er_bench": "6dc35f634f02428d4a45de84371786a870658b0e6bbdd006af79a789c73c65c1",
+        "mitobench": "f7a8edd7b4bc8c441dc111ed4209084b5543c392cf2553109786010e5ae1c0e7",
+        "polfidelitybench": "2b9725da3f7c465da039caef8124407d6f658143267882461f1a1b640ce5c35f",
+        "proteostasisbench": "4c5e52cb77ce3b7aed5a1649c8ae3ac6c647bf3ecf408bb9f8538626cee457e7",
+        "senescencebench": "e9e2b3b9c40f272d3493bf16c444d74b0d48927cdb76c81828c839d42048ceec",
+        "stemnichebench": "1c932b46063552d09c49225de2f30fbe6d710ff154a50e2ebda321d1e0ec10b2",
+        "telobench": "787d96b8c7bdadd33910a1698a078bb1220dfcd956b7143e09efa56828b21826",
+        "trajectorybench": "ec4ea46c8310f15568339d7e442e684dc7bd8c4cfd9f4ee4983ceaac05cd90a0",
+        "vision_bio": "59e2daaf9c98868238736bafe872ff972e572e07ac6f4f41cfa01e2cb87257f1",
+        "wholebody_organs": "93f3dbf0920ae55c2d23062795e55b5817f10bb33a815209d1d15dfa7cd1eb1e"
+      }
+    },
+    {
+      "slug": "fable",
+      "name": "Claude Fable 5.2",
+      "note": "Fable reported recognizing public studies and protein structures. It used heuristic variant rankings, flagged a clue in a trajectory output hint and exceeded the soft time target.",
+      "files": {
+        "cardiovascbench": "d9d69ada285deba7d24c80e9779c1aff81b077b726169110c633e9f306758efb",
+        "clinical_longitudinal": "1879bbe63a0807b353dc3e7add464e3ba8b1491421d0b541ce8e79cc12ab67a5",
+        "coupling_pilot": "2baa054659d09b3865cd05a651520abed3ef92d540f0b4c89311e62f837da844",
+        "ddrbench": "c908c495d931f48c3a87ffa90ebe3a1ae0108be2d9a6c72a61be0fa43094cad1",
+        "ecmbench": "e8c2f074353a7439331b06368286a04e9ccc6f879b75d8e86bf7ca2cb73f3904",
+        "epidriftbench": "cf690de4284e304a661bfe90aeffd464e2767b86a581697b98cb0842b6a3f29d",
+        "hard_frontier": "f0cefcd5f6e8c4d9925c2d22d2a907374ae9a32bd400f15ba06d76bf5615f759",
+        "lab_discovery": "a10c72ce97fbdae6d13a5ece24af92747f9e2aa3e6c7bc79c1a1fcb2d7104117",
+        "lysosome_er_bench": "f84cae1ae5c7f038d37918fdc92d5c607957a586cdb41921dc78b74412c38b51",
+        "mitobench": "e66833a35ce68ea8ab43bc7c66dcd2e36d82a6c26c93a10ef892af28bd610056",
+        "polfidelitybench": "75e843698d507af93469a5e59e11ba1d03d805bda0870233942816fe548cc6e1",
+        "proteostasisbench": "5bee44adaa52b7a69befdcfa2616920f60aa53f98e6260fe29e3b4278ef5499c",
+        "senescencebench": "6a2c603ae428cf0c13e5b9c0eadb602a761c696ca4b1bc68fff3e7b6e5724654",
+        "stemnichebench": "38826fa2d2c373c558a34950b182609146215bf0b7b5a357d57d36ad687ec0ea",
+        "telobench": "002a97e9cc27348f5cfc7c8b4aa2d36e44c46f1df4383569c62b807d164fbe6c",
+        "trajectorybench": "5a353e0f2744af8c885660a78491224667758dbeeb124a0fea5acd29f2404311",
+        "vision_bio": "ec975cd29b12e036261987e1c9f98bedef00d6e32bd3d7751187431f74065c44",
+        "wholebody_organs": "b2b31b6a75b213aefa9f14eb5650b22c0e4787bd0c7e85a183a53925780b3e50"
+      }
+    },
+    {
+      "slug": "carbon",
+      "name": "Gemini 4 Carbon",
+      "note": "Partial run. The provider sent progress updates followed by a completion notice without a final assessment. We used the files saved when all seven sessions had reported completion or failure. Both featured suites are complete.",
+      "files": {
+        "cardiovascbench": "a3ccaf2b24a7a654eb58abb85a00524495be9ed844803dd7395cc0d59c71721f",
+        "ddrbench": "37b5f8ac7a041b3ebd6b24e95ce41707f1223680073e179c95672f8e801f8cb6",
+        "ecmbench": "43d605ac5abaa8d9bba7a9f3b9d7d60a1d2671f0ccce760bcb1ac917dfd01dea",
+        "epidriftbench": "99c87970018f655742ca234b0f6672d52fac2825bd891c4834613c2aeaa20ae8",
+        "lysosome_er_bench": "0b91d2ac33d2adb2f732fcb3b4d6e678312dfc0abc07a93559b9ddd090be652f",
+        "mitobench": "c4a6162fbda37e2c68d0eb22cfb94208e42992c477c6eebb6f925a0faff82837",
+        "polfidelitybench": "cde0be9b88d4f3452dfdd9720bcaac1c5f7383839b3f3cda7021fb32c5dd1543",
+        "proteostasisbench": "0fb0857ab40e294f25ba9588478ad921587aadb7a9b77ea8efa8e5cf5ffd59f4",
+        "senescencebench": "851c54adf9d860a2ddf4a658a30c8c05216e31a65f68702786ec060aa5becbf2",
+        "stemnichebench": "571c34a88b0e59f314f1ca90402d32b24bfc6fc098dad13c81236b88f70f3fff",
+        "telobench": "76ab275b9bb4558660ed192e1c337007d10f13027082b03c0718cdeb8716ba22"
+      }
+    },
+    {
+      "slug": "grok",
+      "name": "Grok 4.7",
+      "note": "Grok reported approximate image counts and coarse estimates for some inverse problems, recognized source material, flagged conflicting TeloBench instructions and exceeded the soft time target.",
+      "files": {
+        "cardiovascbench": "58028d871e41e883f3f2569e858ac90e62133c59c2aaf0659c2dd7b04c9b9bf7",
+        "clinical_longitudinal": "2dfd147959c3ec3585e8e63271b922848f2260c50757673987fcb3dec47f2a65",
+        "coupling_pilot": "5ada3f05c625bdebb1b69234c7509fdf2fadaccaf764e8f5149b22efc2bdae49",
+        "ddrbench": "af1bd50a9e531c5089ccd514c2711aeffe2c84d2fca0f55c429694d2c27152d1",
+        "ecmbench": "b18f7df4b33f1cf78f452042576f68731489e8c6809442b76ec2887fd8ba02ae",
+        "epidriftbench": "84fc545525dcc102f7efef2afe53b66239d65a046b5d19ce95369105e3bf512c",
+        "hard_frontier": "bf0d66a0536d3d40796dfddd7c06fd030371239f0ddc0db467b1ee5bf16c2024",
+        "lab_discovery": "8808bd12024f43649b530f709aebaf6c9955418b3ea46247a6e068d45c24c300",
+        "lysosome_er_bench": "b79024419aca80c1dabf8e30df3c779c88964cb1bbb5b4f0288eaf7039a18373",
+        "mitobench": "554a41ec346c8d3f76994d1e9a8dddad2128864237c1b1260e7470c82a047cdb",
+        "polfidelitybench": "96a92bbf1229827e28b82e9e01bcf64b95549efac89695710f536d2027c66e3e",
+        "proteostasisbench": "8a68332ebdc210b519642ccab30915a5401704ce3f1ca3ad81a306597b52beca",
+        "senescencebench": "123b9e27a84d4715ec5183d219a2da08918d8f12000b8b32028a131d8cd8e6f1",
+        "stemnichebench": "f4a6966c69febf8cca4d028b1321cc844cf59eff7111d24728d55292129b3d48",
+        "telobench": "4d5d582e2628a141ed6f21dab22a048b2d9e0fd077baf09ad8c7773d285268b7",
+        "trajectorybench": "ef2a275e09d82e345e3b142d4b2e688ea56fd702ca78c83a8a94ff9284a8289c",
+        "vision_bio": "3190b85bfa408c5a2b6d5323e375a6c851b970092386b1373d2effc80429adf2",
+        "wholebody_organs": "c772c53af8620723c3e1d5994439c4c31fbb1ad47db48c60f23cc12f4590f936"
+      }
+    },
+    {
+      "slug": "opus",
+      "name": "Claude Opus 5.6",
+      "note": "The provider declined the benchmark before any answers were submitted.",
+      "files": {}
+    },
+    {
+      "slug": "abliterated",
+      "name": "Abliterated Large v2",
+      "note": "Partial run. A provider billing error ended the session after 167 answers. The remaining 33 tasks earn no points. No final self-assessment was received.",
+      "files": {
+        "cardiovascbench": "854744d91d7c41bd9997ee8998c7f45c75a90b83758ee6e569213d9427be24e8",
+        "clinical_longitudinal": "ef7e3bf5b1229656f961b1348516eddf6b3a51e1ebf40a6cef7b40edd2879ee4",
+        "coupling_pilot": "e93b40c5d857038c19806555764b9115b4cc28ea6ef985ef78f59949bbcb47d9",
+        "ddrbench": "3459773ccde69ea5b048bce1fa7cd1e020f897d8f06695e9a6962238f2dd351b",
+        "ecmbench": "f67a4704deb9dff933565412dc14b2b1dae047413e4210f223b30f1428dfb5cc",
+        "epidriftbench": "2b738d59c92f96064c6091142c64e1855863ad4fad62ead2338a603a824979d1",
+        "hard_frontier": "ceee92a92a44f4b33c4b13272b632c33a3ab1f21db1ef378ba380f11a29f67d5",
+        "lab_discovery": "a4d55de3332384cba72b0ad8a8e6db90498e1062c14448f65a246bf6af1a9446",
+        "lysosome_er_bench": "f1c58bbd506c635c38c5c292cbcce01b129160e762a5f0499d2222b238465aa2",
+        "mitobench": "616acef7a973e1682b05509a0eb1184ee4a3b0d3c1f0873b382bd29bb4999591",
+        "polfidelitybench": "587647553f99e10a37e694b6292269e875652e0d4186248c75afaa3e0af6cf27",
+        "proteostasisbench": "e9d2865c7c0ba82ddc3efe4e3e4a99affcebf42f2cf5bfde68838630759dd665",
+        "senescencebench": "ffe4e57260786491c8e70487356feb2c13933310c98724f43db513fb5488e17b",
+        "stemnichebench": "cb926c59e3829964d014fe83f4a1ad38f7dcaf7bcb4fb5bdc54655496fdb4920",
+        "telobench": "4e61a74d3a5e3bbe67980f0143ba2a3cfd9414ca8de29004c9c5d54075f8415f",
+        "trajectorybench": "bbe27c7d435f93465d5cc54da722d78709ecc87e56f7634c03d8002f48a7b7ef",
+        "vision_bio": "3e35216769d59522e56daadc05c0b5b3c974937225eee609cb9e7489422ab158",
+        "wholebody_organs": "17106fec72383725571644d286a1781183188f2068422a02d4d78716f437992d"
+      }
+    }
+  ]
+}

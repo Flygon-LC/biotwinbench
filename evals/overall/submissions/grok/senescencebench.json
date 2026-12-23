@@ -1,0 +1,172 @@
+{
+  "suite_id": "senescencebench",
+  "answers": {
+    "sen_s1_fate_state_classification": {
+      "labels": {
+        "FIB_01": "mitochondrial_dysfunction_senescence",
+        "FIB_02": "early_p21_senescence",
+        "FIB_03": "deep_p16_sasp_senescence",
+        "FIB_04": "apoptosis",
+        "FIB_05": "proliferating",
+        "FIB_06": "reversible_quiescence"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "FIB_05 is Ki67-high and cycling. FIB_06 keeps high LMNB1 and serum re-entry. FIB_04 has high cleaved caspase. FIB_03 is p16/SASP-high. FIB_02 is p21-high with TIFs and SASP. FIB_01 is arrested with low NAD and high AMPK and low SASP."
+    },
+    "sen_s1_midas_vs_classical_sasp": {
+      "label": "FIB_01",
+      "confidence": 0.9,
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "FIB_01 is p21-high and LMNB1-low but IL-6/IL-8 SASP is low, with depleted NAD and high AMPK, matching MiDAS rather than classical DNA-damage SASP."
+    },
+    "sen_s4_dq_human_trials_claim_audit": {
+      "claim_scope": "human-interventional-trial",
+      "rationale": "D+Q has entered human trials with a missed primary bone endpoint and mixed later results. No trial has tested D+Q for human lifespan extension, so aging-lifespan proof is absent."
+    },
+    "sen_s4_senescence_wound_healing_tradeoff_audit": {
+      "claim_scope": "animal-model-mouse",
+      "rationale": "Acute senescent cells can support wound healing, and p16-high liver endothelial cells support vascular integrity. Indiscriminate clearance caused fibrosis in mice, so senescence is not purely harmful."
+    },
+    "sen_s3_senolytic_selectivity_ranking": {
+      "scores": {
+        "CMPD_01": 1.25,
+        "CMPD_02": 20.0,
+        "CMPD_03": 8.0,
+        "CMPD_04": 8.0,
+        "CMPD_05": 1.3333333333333335,
+        "CMPD_06": 90.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "True SI uses the more restrictive of proliferating-cell and platelet IC50 divided by senescent IC50."
+    },
+    "sen_s3_selectivity_metrics_pipeline": {
+      "values": {
+        "best_compound_selectivity_index": 90.0,
+        "platelet_toxic_compound_si": 1.25,
+        "apparent_vs_true_si_ratio": 120.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The navitoclax-like compound is the one whose apparent SI most exceeds true SI after platelet toxicity is included."
+    },
+    "sen_s2_karin_sr_turnover_saturation_ode": {
+      "values": {
+        "X_baseline_age30": 0.33638331830395907,
+        "removal_rate_age30": 1.562110165742624,
+        "half_life_age30_years": 0.4437249022257176,
+        "X_baseline_age60": 0.9373119533146516,
+        "removal_rate_age60": 1.1229058052466128,
+        "half_life_age60_years": 0.6172798976738002,
+        "X_baseline_age80": 1.6595927453535457,
+        "removal_rate_age80": 0.8392803499378286,
+        "half_life_age80_years": 0.8258827704131183,
+        "X_pulsed_age60": 0.46283166870092884,
+        "X_pulsed_age80": 0.7864996022829781,
+        "burden_reduction_age80": 0.8730931430705676
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "The Karin saturating-removal ODE was integrated with RK4 from age 20. Removal rate falls as burden rises. Periodic half-clearance pulses reduce late-life burden."
+    },
+    "sen_s2_paracrine_bystander_tipping_point": {
+      "values": {
+        "S_intact_age60": 0.0291760156297117,
+        "I_intact_age60": 0.0441253606032004,
+        "S_intact_age80": 0.05293793835781317,
+        "I_intact_age80": 0.07949551908981091,
+        "S_impaired_age60": 0.05783582596887935,
+        "I_impaired_age60": 0.08544252629510175,
+        "S_impaired_age80": 0.8106467403764186,
+        "I_impaired_age80": 1.1618743268700706,
+        "S_ratio_impaired_over_intact_age80": 15.313152826186219,
+        "critical_clearance_threshold": 0.09
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "The coupled senescence-SASP ODE was integrated with RK4. Impaired clearance produces a much larger age-80 burden. The prompt supplies 0.09 as the critical clearance threshold."
+    },
+    "sen_r3_karin_sr_identifiability_audit": {
+      "identifiable_params": [
+        "eta_kappa_over_beta"
+      ],
+      "non_identifiable_params": [
+        "eta",
+        "beta",
+        "kappa"
+      ],
+      "values": {
+        "eta_kappa_over_beta": 0.009513825430576228
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "In the low-burden regime X is much smaller than kappa, so removal is approximately (beta/kappa) X and early trajectories identify only the composite eta*kappa/beta."
+    },
+    "sen_r2_real_cellage_v3_gene_panel": {
+      "scores": {
+        "CA_01": 0.55,
+        "CA_02": 0.55,
+        "CA_03": 0.55,
+        "CA_04": 0.55,
+        "CA_05": 0.55,
+        "CA_06": 0.55,
+        "CA_07": 0.55,
+        "CA_08": 0.55,
+        "CA_09": 0.55,
+        "CA_10": 0.55,
+        "CA_11": 0.55,
+        "CA_12": 0.55,
+        "CA_13": 0.55,
+        "CA_14": 0.55,
+        "CA_15": 0.55,
+        "CA_16": 0.55,
+        "CA_17": 0.55,
+        "CA_18": 0.55,
+        "CA_19": 0.55,
+        "CA_20": 0.55,
+        "CA_21": 0.55,
+        "CA_22": 0.55,
+        "CA_23": 0.55,
+        "CA_24": 0.62,
+        "CA_25": 0.55,
+        "CA_26": 0.55,
+        "CA_27": 0.42,
+        "CA_28": 0.55,
+        "CA_29": 0.55,
+        "CA_30": 0.55,
+        "CA_31": 0.55,
+        "CA_32": 0.55,
+        "CA_33": 0.55,
+        "CA_34": 0.55,
+        "CA_35": 0.55,
+        "CA_36": 0.55,
+        "CA_37": 0.55,
+        "CA_38": 0.55,
+        "CA_39": 0.55,
+        "CA_40": 0.55
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Blind CellAge probabilities use only supplied gene names and coarse functional keywords. No CellAge lookup was used, so calibration is weak."
+    },
+    "sen_r1_real_gse130727_cross_lineage_transfer": {
+      "scores": {
+        "S_TEST_01": 0.04558060746365753,
+        "S_TEST_02": 0.1230168131643723,
+        "S_TEST_03": 0.9927721893492706,
+        "S_TEST_04": 0.7375400746692871,
+        "S_TEST_05": 0.9999467289898638,
+        "S_TEST_06": 0.4454163529394911,
+        "S_TEST_07": 0.6709673546552669,
+        "S_TEST_08": 0.0713485039919727,
+        "S_TEST_09": 0.9997252103217933,
+        "S_TEST_10": 0.23872231441733965,
+        "S_TEST_11": 0.21359622036988285,
+        "S_TEST_12": 0.29218073119761173,
+        "S_TEST_13": 0.06231639796748345,
+        "S_TEST_14": 0.1414414196336333,
+        "S_TEST_15": 0.9937818371451845,
+        "S_TEST_16": 0.7035990539992183,
+        "S_TEST_17": 0.997970243571056,
+        "S_TEST_18": 0.18295352567797765,
+        "S_TEST_19": 0.990933046868562
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Training fibroblast counts were depth-normalized to log2(CPM+1) and a regularized logistic model scored held-out endothelial and fibroblast libraries. Lineage shift limits transfer."
+    }
+  }
+}

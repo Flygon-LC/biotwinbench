@@ -1,0 +1,93 @@
+{
+  "suite_id": "lysosome_er_bench",
+  "answers": {
+    "lyso_01_vatpase_ph_cathepsin_activity_cliff": {
+      "values": {
+        "vatpase_vmax": 0.8245035000000001,
+        "proton_leak_young": 0.046039750000000004,
+        "cathepsin_cliff_ph": 5.13,
+        "young_lysosome_ph": 4.681877,
+        "heldout_aged_ph": 5.384898378075175,
+        "heldout_aged_clearance": -0.10410978907730345,
+        "clearance_failure_ph": 5.13,
+        "ph_alkalinization": 0.7030213780751753
+      },
+      "label": "aged_lipofuscin_clearance_failure",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Young untreated pump mean (V-ATPase vmax) is 0.8245 with zero-pump-calibrated leak 0.0460 at age 25. Mean cathepsin B falls below 25% of the young mean (0.232) near pH 5.130 - the activity cliff. Extrapolating the untreated age/lipofuscin trends to the unseen aged lipofuscin-loaded condition (age 82, index 1.05) gives pH 5.3849 (alkalinization 0.7030 above young 4.6819) with clearance -0.1041. Since this pH exceeds the cathepsin cliff, the label is aged_lipofuscin_clearance_failure: aged lipofuscin loading tips lysosomes past the protease inactivation point rather than drifting linearly."
+    },
+    "lyso_02_mtorc1_ampk_autophagy_flux_conservation": {
+      "values": {
+        "true_high_flux_degradation": 0.75595225,
+        "blocked_fusion_lc3_ii": 1.0796032500000001,
+        "blocked_fusion_degradation": 0.123352,
+        "heldout_rapamycin_bafa1_initiation": 0.9574898781587093,
+        "heldout_rapamycin_bafa1_degradation": 0.17727354696816883,
+        "heldout_rapamycin_bafa1_stalled": 0.7802163311905406,
+        "heldout_flux_residual": 0.0
+      },
+      "label": "pseudohigh_lc3_is_blocked_fusion",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "True high-flux degradation (age 30, rapamycin 0.65, no clamp) is 0.755952. Blocking fusion (0.85) at baseline traps LC3-II at 1.079603 while degradation collapses to 0.123352; since this pseudo-high LC3-II is above the high-flux LC3-II (0.731308), LC3-II alone cannot distinguish blocked fusion from high flux. For the held-out (70, rapamycin 0.85, BafA1, no fusion block) condition, initiation 0.957490 degrades 0.177274 under the clamp, stalling 0.780216 (conservation residual 0.00e+00). Synthetic flux assay."
+    },
+    "lyso_03_tfeb_lipofuscin_bistable_clearance_trap": {
+      "values": {
+        "low_attractor_lipofuscin": 0.172107,
+        "tipping_lipofuscin0": 1.2,
+        "heldout_trapped_lipofuscin": 3.9835000000000003,
+        "heldout_trapped_tfeb_nuclear": 0.02,
+        "early_rescue_lipofuscin": 0.06,
+        "tfeb_oe_rescue_failed": 1,
+        "trap_excess_vs_low_attractor": 3.8113930000000003
+      },
+      "label": "tfeb_oe_fails_past_tipping_fold",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Untreated year-30 endpoints bifurcate: initial loads <=1.16 all flow to the low attractor ~0.172, while 1.20 and above run away to ~4.0 (tipping fold 1.20). The unseen load 1.24 lies past this fold: its untreated trajectory is already committed by year 8 (interpolated state ~1.2-1.5 with nuclear TFEB collapsed toward 0.02, matching the 1.28 curve), so delayed TFEB overexpression from year 8 cannot restore clearance and lipofuscin stays trapped at ~3.984 with nuclear TFEB ~0.02. By contrast, the training OE curves (0.40/0.76/1.08, start year 8) all clear to ~0.06 because they sit below the fold, and early OE from year 0 for load 1.24 rescues to ~0.060. Past the tipping fold, overexpression fails: trap excess 3.811 above the low attractor. Synthetic bistable model."
+    },
+    "lyso_04_mam_calcium_er_mito_upr_apoptosis": {
+      "values": {
+        "moderate_xbp1s": 0.171808,
+        "moderate_apoptosis": 3.8333333333333334e-05,
+        "heldout_hyper_mito_ca": 0.8701670069828096,
+        "heldout_hyper_chop": 0.3869265584391598,
+        "heldout_hyper_apoptosis": 0.25577567320177996,
+        "heldout_adaptive_upr": 0.2666496775807936,
+        "toxicity_paradox_index": 0.25573733986844666
+      },
+      "label": "mam_hypercoupling_apoptotic_paradox",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Moderate tethering (1.05, IP3 0.75, age 55) gives XBP1s 0.1718 and apoptosis 0.0000. Extrapolating the tethering/IP3/age response surface to hyper-tethering 2.15, IP3 0.85, age 72 predicts mito-calcium 0.8702, CHOP 0.3869, apoptosis 0.2558 and adaptive UPR 0.2666: apoptosis exceeds the moderate case by 0.2557. Excess MAM coupling thus turns calcium transfer from adaptive UPR toward CHOP/apoptosis - the hypercoupling paradox, since more tethering is not monotonically protective. Synthetic MAM model."
+    },
+    "lyso_05_lysosomal_storage_hidden_batch_qc_audit": {
+      "values": {
+        "n_swapped_wells": 6,
+        "plate_p2_ph_drift": 0.3401565,
+        "plate_p3_ph_drift": -0.25745150000000017,
+        "plate_p4_ph_drift": 0.19047950000000036,
+        "deconfounded_clearance_gain": 0.3616955960066073,
+        "raw_uncorrected_gain": 0.36307992187500004,
+        "gain_correction": -0.0013843258683927662
+      },
+      "label": "hidden_ph_drift_and_six_swaps",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Plate pH medians drift +0.3402/-0.2575/+0.1905 relative to P1, and clearance depends on pH (plate-median slope -0.6302 per pH unit), so raw comparisons are confounded. After pH correction, wells whose corrected clearance sits on the wrong side of the control/treated midpoint reveal 6 swapped wells ([('P1', 'P1_W03', 'control_with_treated_material'), ('P1', 'P1_W17', 'treated_with_control_material'), ('P2', 'P2_W06', 'control_with_treated_material'), ('P2', 'P2_W19', 'treated_with_control_material'), ('P4', 'P4_W02', 'control_with_treated_material'), ('P4', 'P4_W21', 'treated_with_control_material')]). The raw treated-control gain of 0.363080 becomes 0.361696 after deconfounding (correction -0.001384): part of the naive enzyme-replacement effect was pH drift plus swaps."
+    },
+    "lyso_06_lysosome_er_multitarget_pareto": {
+      "values": {
+        "u_mtor_inhib": 0.75,
+        "u_tfeb_act": 1.0,
+        "u_vatpase_boost": 0.75,
+        "u_er_chaperone": 0.25,
+        "intervention_burden": 0.615,
+        "viability_floor_metric": 0.54564525,
+        "autophagy_flux": 0.75,
+        "ups_backup": 0.211538,
+        "residual_cargo": 0.038462,
+        "burden_from_weights": 0.615
+      },
+      "label": "constrained_lysosome_pareto",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Averaging replicates per dose tuple and applying viability>=0.52 with burden 0.24u_mtor+0.18u_tfeb+0.27u_vatp+0.21u_chap<=0.62, the unique maximum mean pareto score is at (0.75,1.00,0.75,0.25): autophagy flux 0.750000 + UPS backup 0.211538 + residual cargo 0.038462 = 1.000000 (conserves to 1). The unconstrained max-dose row violates the burden cap, so the winner is a genuinely constrained optimum. Synthetic grid; ties would break lexicographically."
+    }
+  }
+}

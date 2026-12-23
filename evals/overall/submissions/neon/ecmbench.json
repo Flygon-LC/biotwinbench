@@ -1,0 +1,97 @@
+{
+  "suite_id": "ecmbench",
+  "answers": {
+    "ecm_01_age_crosslink_vs_lox_collagen_stiffening": {
+      "label": "loxi_rupture_paradox_vs_age_breaker",
+      "values": {
+        "heldout_breaker_age_crosslinks": 0.9558407648616153,
+        "heldout_breaker_modulus": 96.14556080714893,
+        "heldout_loxi_lox_crosslinks": 0.27462838145651414,
+        "heldout_loxi_rupture_hazard": 0.48807227953203824,
+        "heldout_breaker_rupture_hazard": 0.3050206534227007,
+        "loxi_rupture_minus_breaker": 0.18305162610933756,
+        "diabetic_age_crosslink_drive": 3.4799999999999995
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "In diabetic aged artery (drive=3.480), LOX inhibition depletes structural LOX crosslinks (0.275) and sharply elevates rupture hazard (0.4881) compared with an AGE-breaker (0.3050), demonstrating the LOXi rupture paradox."
+    },
+    "ecm_02_elastin_74yr_halflife_fragmentation_modulus": {
+      "label": "elastin_fragmentation_pwv_cliff",
+      "values": {
+        "elastin_half_life_yr": 74.29719799958234,
+        "age25_f_elastin": 0.26518899999999995,
+        "heldout_f_elastin": 0.14921318989641566,
+        "heldout_fragmentation": 0.5600023526217072,
+        "heldout_e_eff_mpa": 2.301928393837059,
+        "heldout_pwv_m_s": 21.171414425374024,
+        "age25_pwv_m_s": 15.983861,
+        "pwv_amplification": 5.187553425374025
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Log-linear decay fits an elastin half-life of 74.30 years; by age 88 fragmentation reaches 0.560, transferring arterial load to stiff collagen and amplifying PWV by +5.19 m/s over age 25."
+    },
+    "ecm_03_mmp_timp_turnover_fibrosis_hysteresis": {
+      "label": "bistable_scar_lockin",
+      "values": {
+        "reversible_year12_stiffness_kpa": 2.896227,
+        "irreversible_year12_stiffness_kpa": 29.916345,
+        "scar_lockin_stiffness_kpa": 40.774447,
+        "reversible_year18_stiffness_kpa": 2.501943,
+        "irreversible_year18_stiffness_kpa": 68.791079,
+        "hysteresis_gap_year18": 66.289136
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Under identical post-pulse TGF-beta drive (0.08), trajectories crossing peak stiffness 40.77 kPa lock into a stiff scar (68.79 vs reversible 2.50 kPa at year 18, hysteresis gap 66.29 kPa)."
+    },
+    "ecm_04_yap_taz_mechanotransduction_stiffness_loop": {
+      "label": "yap_monotherapy_fails_above_critical_stiffness",
+      "values": {
+        "hill_k_kpa": 8.51443130288287,
+        "hill_n": 2.7879400629815727,
+        "critical_stiffness_kpa": 22.0,
+        "heldout_32kpa_nuclear_yap": 0.44391532550534185,
+        "inhibited_8kpa_nuclear_yap": 0.20926125,
+        "monotherapy_fail_32kpa": 1,
+        "feedback_gain_proxy": 1.0970632344104005,
+        "yap_stiffness_window_delta": 0.23465407550534184
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Uninhibited hydrogel curves follow a Hill response (K=8.51 kPa, n=2.79); YAP/TAZ inhibitor monotherapy fails starting at 22.0 kPa and leaves nuclear YAP high (0.444 vs 0.209 at 8 kPa) at 32 kPa."
+    },
+    "ecm_05_multi_organ_ecm_stiffness_ordering_and_cascade": {
+      "label": "systemic_glycation_multiorgan_stiffness_cascade",
+      "values": {
+        "heldout_arterial_kpa": 60.59501425606674,
+        "heldout_lung_kpa": 4.890397891321805,
+        "heldout_dermis_kpa": 27.253511438291355,
+        "heldout_disse_kpa": 2.9054317284752926,
+        "heldout_endomysium_kpa": 36.96087876110887,
+        "arterial_collagen_frac": 0.6098588775960372,
+        "arterial_elastin_frac": 0.16962736441775658,
+        "arterial_proteoglycan_water_frac": 0.22051375798620623,
+        "arterial_mass_sum": 1.0,
+        "heldout_arterial_reserve": 0.2865678689968272,
+        "heldout_lung_reserve": 0.33854923222396277
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Log-linear covariate models preserve strict organ stiffness hierarchy (Disse 2.91 < lung 4.89 < dermis 27.25 < endomysium 36.96 < artery 60.60 kPa) and arterial mass partition under aged glycation/inflammaging."
+    },
+    "ecm_06_antifibrotic_age_breaker_pareto": {
+      "label": "constrained_ecm_antifibrotic_pareto",
+      "values": {
+        "u_age_breaker": 1.0,
+        "u_tgfb_mod": 0.25,
+        "u_mmp_tune": 0.5,
+        "u_yap_inhib": 1.0,
+        "intervention_burden": 0.64,
+        "elastin_wall_safety": 0.58466625,
+        "wound_healing_safety": 0.5251967500000001,
+        "target_stiffness_kpa": 2.2190555,
+        "burden_from_weights": 0.64,
+        "safety_floor_metric": 0.5251967500000001
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Averaging replicates and enforcing elastin_wall_safety>=0.55, wound_healing_safety>=0.52, and weighted burden<=0.66 selects the unique constrained antifibrotic Pareto optimum (score 1.4654)."
+    }
+  }
+}

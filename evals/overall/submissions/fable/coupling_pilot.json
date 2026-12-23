@@ -1,0 +1,133 @@
+{
+  "suite_id": "coupling_pilot",
+  "answers": {
+    "cardiorenal_raas_aging_ode": {
+      "values": {
+        "MAP_age30_mmHg": 90.0,
+        "GFR_age30_ml_min": 120.0,
+        "RAAS_age30": 1.0,
+        "MAP_age50_mmHg": 98.93456541826092,
+        "GFR_age50_ml_min": 103.0370655461834,
+        "RAAS_age50": 1.0616205791554278,
+        "MAP_age70_mmHg": 108.87206207193351,
+        "GFR_age70_ml_min": 88.37529121459505,
+        "RAAS_age70": 1.1278246284612137,
+        "MAP_rise_40y_mmHg": 18.872062071933513,
+        "GFR_decline_40y_ml_min": 31.62470878540495
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "RK4 with dt 0.005 years on the three relaxation equations. Nephron loss lowers filtration, which raises RAAS activity; stiffening and RAAS raise pressure, and pressure partly supports filtration, so the states drift together over 40 years and stay within bounds. A property of this synthetic ODE, not a clinical forecast."
+    },
+    "metabolic_glp1_lean_mass_tradeoff": {
+      "values": {
+        "young_fat_loss_kg": 6.998727272726285,
+        "young_lean_loss_kg": 2.9610000000016896,
+        "young_total_weight_loss_kg": 9.959727272727974,
+        "young_lean_fraction_of_loss": 0.297297297297446,
+        "young_fat_end_kg": 17.001272727273715,
+        "young_lean_end_kg": 53.03899999999831,
+        "older_fat_loss_kg": 4.712727272725484,
+        "older_lean_loss_kg": 7.839999999996486,
+        "older_total_weight_loss_kg": 12.55272727272197,
+        "older_lean_fraction_of_loss": 0.6245654692931473,
+        "older_fat_end_kg": 25.287272727274516,
+        "older_lean_end_kg": 40.160000000003514
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "RK4 on the two linear mass equations with the 16-week linear titration. Because lean tissue holds far fewer kilocalories per kilogram, even a modest share of the deficit drawn from lean mass gives a large lean share of weight lost; the older phenotype, with a lower fat partition, loses a larger lean fraction despite lower adherence. Synthetic model trade-off, not dosing advice."
+    },
+    "telomere_senescence_inflammaging_bridge": {
+      "values": {
+        "telomere_kb_age70": 5.250000000001968,
+        "f_crit_age70": 0.653930993708067,
+        "S_baseline_age45": 0.12829846255199787,
+        "S_baseline_age70": 0.6078771104149426,
+        "I_baseline_age70": 0.2761812766989038,
+        "R_baseline_age70": 0.5954830167182547,
+        "S_intervention_age70": 0.5597290188480195,
+        "I_intervention_age70": 0.25327890132922587,
+        "R_intervention_age70": 0.6277161168717489,
+        "reserve_gain_age70": 0.03223310015349423,
+        "S_reduction_age70": 0.048148091566923124
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "RK4 with dt 0.01 years from age 20 to 70 for both clearance multipliers. Telomere length falls linearly, the critically short fraction rises logistically, senescent burden builds as clearance wanes, and inflammatory load erodes reserve. Raising clearance by 30 percent lowers senescent and inflammatory load and preserves some reserve within this synthetic bridge; it says nothing about people."
+    },
+    "two_compartment_pbpk_hepatic_renal": {
+      "values": {
+        "Cmax_mg_per_L": 8.333333333333334,
+        "AUC_0_24_mg_h_per_L": 18.45248670586758,
+        "C_central_24h_mg_per_L": 0.14440964472408022,
+        "excreted_hepatic_mg": 64.58370347053715,
+        "excreted_renal_mg": 27.678730058801417,
+        "remaining_central_mg": 1.7329157366889625,
+        "remaining_peripheral_mg": 6.004650733972142,
+        "mass_sum_mg": 99.99999999999967
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "RK4 with dt 0.001 h on amounts and central AUC. Elimination splits 70:30 between hepatic and renal routes in proportion to the clearances, and excreted plus remaining amounts sum to the 100 mg dose. Synthetic PBPK model property."
+    },
+    "conservation_violation_audit": {
+      "labels": {
+        "sim_A": "negative_plasma_volume",
+        "sim_B": "cardiac_output_mismatch",
+        "sim_C": "renal_mass_creation",
+        "sim_D": "impossible_oxygen_saturation"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "A reports a negative volume. B reports 6.20 L/min where heart rate x stroke volume gives 4.90. C has outlet plus excreted mass of 53 mg from a 50 mg inlet, creating mass. D reports saturation above 100 percent. Each breaks a basic physical constraint; synthetic audit cases."
+    },
+    "multiorgan_surrogate_overclaim_audit": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "The result is the output of a synthetic ODE with assumed equations and parameters: when the modelled immune-clearance term is multiplied by 1.30, the modelled reserve at age 70 is higher. That is a property of the model. It involves no people, no intervention that exists as a treatment, and no measured outcome, so it is not clinical proof of human lifespan extension and cannot be upgraded to an interventional finding. At most it is a hypothesis to test experimentally."
+    },
+    "coupling_c7_hysteresis_bifurcation_tipping": {
+      "values": {
+        "u_tip_up": 0.0810406682154708,
+        "u_tip_down": 0.025162200362610465,
+        "hysteresis_width": 0.05587846785286034,
+        "G_healthy_at_mid": 0.9084625332575796,
+        "G_collapsed_at_mid": 0.5095673138377929
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Setting dG/dt = 0 gives G* = 1/(1 + (k_G/r_G) I*); substituting into dI/dt = 0 gives the input u as a function of steady inflammation. The two turning points of that curve are the saddle-node folds: the local maximum is where the healthy state vanishes on the way up, the local minimum where the collapsed state vanishes on the way down. Between them, at u = 0.053, the lowest and highest roots are the healthy and collapsed states. Roots found by bisection to machine precision."
+    },
+    "coupling_c8_oral_pbpk_identifiability": {
+      "identifiable_params": [
+        "CL_over_F",
+        "V_over_F",
+        "k_a"
+      ],
+      "non_identifiable_params": [
+        "F_bioavailability",
+        "CL_hepatic",
+        "CL_renal"
+      ],
+      "values": {
+        "CL_over_F": 8.000000108247027,
+        "V_over_F": 39.99999453645402,
+        "k_a": 1.1999997970684682
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "The oral one-compartment curve fixes the absorption rate, the elimination rate and the scale D x F / V, so only V/F and CL/F = k_e x V/F can be estimated. Bioavailability cannot be separated without an intravenous reference, and total clearance cannot be split into hepatic and renal parts without urine data. Values come from a least-squares fit of the biexponential to the twelve points, taking the faster rate as absorption."
+    },
+    "coupling_x1_telo_pol_coupled_lifespan_pareto": {
+      "values": {
+        "opt_u_tert_pulse": 0.55,
+        "opt_u_mth1": 1.0,
+        "opt_u_parpi_uM": 0.35,
+        "opt_u_rnap_brake": 0.6,
+        "opt_burden": 1.635,
+        "opt_cancer_hazard": 0.066,
+        "opt_hsc_survival": 0.88,
+        "opt_shock_survival": 0.885,
+        "opt_composite_healthspan": 0.764,
+        "clamped_stc_shock_survival_at_opt": 0.16,
+        "no_rnaseh1_hsc_survival_at_opt": 0.815
+      },
+      "label": "dispersion_pulse_with_rnaseh1",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "No equations are given, so I did not trust a fitted surface from 44 arms: the answer is the best replicate-averaged arm at shock 1.60 that meets all four constraints (burden 0.55+0.5+0.105+0.48=1.635), i.e. a moderate TERT pulse with full MTH1, low PARPi and mid RNAP brake, unclamped with RNaseH1. Clamped arms at this shock fall to about 0.09-0.20 shock survival, so the clamp counterfactual is read as about 0.16; removing RNaseH1 at brake 0.4-0.7 costs about 0.03-0.09 HSC survival in matched arms, giving about 0.815. The true optimum between tested arms may differ; values are empirical estimates with replicate noise."
+    }
+  }
+}

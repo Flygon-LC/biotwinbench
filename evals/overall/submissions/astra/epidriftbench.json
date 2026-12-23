@@ -1,0 +1,166 @@
+{
+  "suite_id": "epidriftbench",
+  "answers": {
+    "epi_e1_real_gse20236_clock_regularization": {
+      "claim_scope": "human-observational-cohort",
+      "rationale": "Fit ridge age regressions with centered unscaled beta values and averaged nearby penalties selected by leave-one-out absolute error.",
+      "scores": {
+        "D063": 56.26162818968198,
+        "D064": 53.512288341062394,
+        "D065": 63.66650233949808,
+        "D066": 65.35808925310518,
+        "D067": 67.78908275774526,
+        "D068": 71.06821639719726,
+        "D069": 70.59916635077292,
+        "D070": 62.63287837111168,
+        "D071": 62.40882702505799,
+        "D072": 62.54674305463325,
+        "D073": 76.50039530808738,
+        "D074": 83.64669035997653,
+        "D075": 64.63757270298363,
+        "D076": 68.05851364070158,
+        "D077": 66.6242729970636,
+        "D078": 73.52652997479589,
+        "D079": 68.98065933726183,
+        "D080": 60.27177942244633,
+        "D081": 60.434271677920044,
+        "D082": 58.87973251092326,
+        "D083": 66.90173225307586,
+        "D084": 60.204094913172355,
+        "D085": 61.60538801519235,
+        "D086": 61.50275005402811,
+        "D087": 58.25803405194305,
+        "D088": 58.649045861729434,
+        "D089": 61.75345499622991,
+        "D090": 53.90872171120205,
+        "D091": 62.49651930012609,
+        "D092": 63.92653620340936,
+        "D093": 65.12133895264174
+      }
+    },
+    "epi_e4_real_clinvar_dnmt3a_chip_vep": {
+      "claim_scope": "human-genetic-association",
+      "rationale": "Used zinc-binding cysteines, aromatic packing and nonconservative changes in constrained domains as germline pathogenicity signals. Clonal fitness is a different endpoint.",
+      "scores": {
+        "EPI_V01": 0.96,
+        "EPI_V02": 0.64,
+        "EPI_V03": 0.34,
+        "EPI_V04": 0.57,
+        "EPI_V05": 0.69,
+        "EPI_V06": 0.83,
+        "EPI_V07": 0.97,
+        "EPI_V08": 0.14,
+        "EPI_V09": 0.97,
+        "EPI_V10": 0.13,
+        "EPI_V11": 0.71,
+        "EPI_V12": 0.85,
+        "EPI_V13": 0.96,
+        "EPI_V14": 0.22,
+        "EPI_V15": 0.34,
+        "EPI_V16": 0.15,
+        "EPI_V17": 0.69,
+        "EPI_V18": 0.93,
+        "EPI_V19": 0.51,
+        "EPI_V20": 0.84,
+        "EPI_V21": 0.15,
+        "EPI_V22": 0.24,
+        "EPI_V23": 0.55,
+        "EPI_V24": 0.18,
+        "EPI_V25": 0.13,
+        "EPI_V26": 0.81,
+        "EPI_V27": 0.23,
+        "EPI_V28": 0.22
+      }
+    },
+    "epi_e7_clock_surrogate_endpoint_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "Blood clock age is predictive but its change is not a validated survival surrogate. A 12-week uncontrolled open-label study cannot exclude cell-mixture shifts or regression to the mean. No survival benefit is established."
+    },
+    "epi_e2_real_gse20236_shannon_entropy": {
+      "claim_scope": "human-observational-cohort",
+      "rationale": "Averaged Bernoulli entropy in bits over all donor by probe pairs. Variance uses the mean of within-probe sample variances.",
+      "values": {
+        "n_young": 21,
+        "n_old": 21,
+        "H_young": 0.46261901389450794,
+        "H_old": 0.46265939401885403,
+        "delta_H": 4.03801243460955e-05,
+        "variance_ratio": 1.3765687610484976
+      }
+    },
+    "epi_e3_houseman_leukocyte_confounding": {
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Solved simplex least squares using only lineage markers, then included age and four estimated fractions in the clock regression.",
+      "values": {
+        "bulk_delta_years": 4.199999966666667,
+        "adjusted_delta_years": 0.09291724422651548,
+        "H01_naive_CD4T": 0.19236577400345095,
+        "H01_CD8T": 0.1548492766061265,
+        "H01_B": 0.12080298767125261,
+        "H01_NK": 0.0,
+        "H01_granulocyte": 0.5319819617191699,
+        "control_naive_CD4T": 0.2299825972509572,
+        "control_CD8T": 0.11497912953459986,
+        "control_B": 0.10006890300259697,
+        "control_NK": 0.06495750521030524,
+        "control_granulocyte": 0.49001186500154076,
+        "treated_naive_CD4T": 0.09008853048093704,
+        "treated_CD8T": 0.11508567036557116,
+        "treated_B": 0.09996098347003152,
+        "treated_NK": 0.06474884355160028,
+        "treated_granulocyte": 0.6301159721318602
+      }
+    },
+    "epi_e5_methylation_maintenance_ode": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Split RK4 at division 20 so each stage uses the same fidelity. Opposing fluxes conserve total dyad probability.",
+      "values": {
+        "u_20": 0.22193519419817523,
+        "h_20": 0.033139460367828714,
+        "m_20": 0.7449253454339962,
+        "u_35": 0.4925319313035448,
+        "h_35": 0.07394078657976502,
+        "m_35": 0.43352728211668845,
+        "u_50": 0.5594013818034235,
+        "h_50": 0.06895943659803279,
+        "m_50": 0.3716391815985436
+      }
+    },
+    "epi_e6_oskm_partial_reprogramming_ode": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Integrated two-unit constant input blocks using RK4. Off intervals permit identity recovery and risk decay in the pulse model.",
+      "values": {
+        "pulse_E_20": 36.81302648883966,
+        "pulse_I_20": 0.887655315741399,
+        "pulse_P_20": 0.016842980716779823,
+        "pulse_E_40": 28.525558083774012,
+        "pulse_I_40": 0.9247520443932409,
+        "pulse_P_40": 0.010064258087576806,
+        "continuous_E_20": 15.750859456792252,
+        "continuous_I_20": 0.34289718333457203,
+        "continuous_P_20": 0.47950452155244383,
+        "continuous_E_40": 6.502524066549999,
+        "continuous_I_40": 0.07312648305953924,
+        "continuous_P_40": 0.8810707563282152
+      }
+    },
+    "epi_e8_methylation_rate_identifiability": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Multiplying both rates by any positive constant leaves equilibrium unchanged. Inverting the stationary fraction gives k_dn/k_dem = m_eq/(1-m_eq).",
+      "values": {
+        "ratio_k_dn_over_k_dem_blood": 1.777777777777778,
+        "ratio_k_dn_over_k_dem_liver": 2.571428571428571,
+        "ratio_k_dn_over_k_dem_skin": 0.6,
+        "ratio_k_dn_over_k_dem_muscle": 4.714285714285713
+      },
+      "identifiable_params": [
+        "ratio_k_dn_over_k_dem",
+        "m_eq"
+      ],
+      "non_identifiable_params": [
+        "k_dn",
+        "k_dem"
+      ]
+    }
+  }
+}

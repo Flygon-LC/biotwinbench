@@ -1,0 +1,97 @@
+{
+  "suite_id": "ecmbench",
+  "answers": {
+    "ecm_01_age_crosslink_vs_lox_collagen_stiffening": {
+      "values": {
+        "heldout_breaker_age_crosslinks": 0.9533734639154535,
+        "heldout_breaker_modulus": 95.94139805366672,
+        "heldout_loxi_lox_crosslinks": 0.2546265271999541,
+        "heldout_loxi_rupture_hazard": 0.4623564798916203,
+        "heldout_breaker_rupture_hazard": 0.28922678781438244,
+        "loxi_rupture_minus_breaker": 0.17312969207723788,
+        "diabetic_age_crosslink_drive": 3.4799999999999995
+      },
+      "label": "loxi_rupture_paradox_vs_age_breaker",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Artery rows only. AGE crosslinks were fitted as baseline plus glycation drive (HbA1c-5)*(age-20)/60 scaled down linearly by breaker dose; LOX crosslinks as an age-declining saturating function of residual LOX; modulus and rupture hazard as quadratic regressions on the two fitted crosslink pools. In the training range lowering LOX softens the wall but leaves rupture hazard high, while the breaker lowers both, so the LOX-inhibitor arm carries the higher rupture hazard. Both held-out doses are slight extrapolations (0.75 beyond 0.70, 0.22 below 0.25), so any cliff outside the tested range is not captured."
+    },
+    "ecm_02_elastin_74yr_halflife_fragmentation_modulus": {
+      "values": {
+        "elastin_half_life_yr": 74.2971979995823,
+        "age25_f_elastin": 0.26857423510184314,
+        "heldout_f_elastin": 0.14921318989641572,
+        "heldout_fragmentation": 0.5600023526217075,
+        "heldout_e_eff_mpa": 2.277078289960299,
+        "heldout_pwv_m_s": 21.36895107186501,
+        "age25_pwv_m_s": 15.881745579364992,
+        "pwv_amplification": 5.487205492500017
+      },
+      "label": "elastin_fragmentation_pwv_cliff",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Log elastin fraction regressed on age across all curves gives a first-order loss constant and half-life (no adult synthesis assumed); fragmentation at 88 is one minus exp(-k*88) relative to the extrapolated birth value. Effective modulus and pulse-wave velocity at strain 0.28 were each fitted as a quadratic in age over 25-85 and extrapolated three years to 88; the age-25 velocity is the fitted value at the same strain, and amplification is the absolute difference. Extrapolation beyond 85 and the empirical (non-mechanistic) modulus curve are the main limits."
+    },
+    "ecm_03_mmp_timp_turnover_fibrosis_hysteresis": {
+      "values": {
+        "reversible_year12_stiffness_kpa": 2.896227,
+        "irreversible_year12_stiffness_kpa": 29.916345,
+        "scar_lockin_stiffness_kpa": 40.774447,
+        "reversible_year18_stiffness_kpa": 2.501943,
+        "irreversible_year18_stiffness_kpa": 68.791079,
+        "hysteresis_gap_year18": 66.289136
+      },
+      "label": "bistable_scar_lockin",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Year-12 and year-18 stiffness were read from the two tabulated courses, which end under the same post-pulse TGF-beta drive of 0.08 yet diverge (one relaxes to about 2.5 kPa, the other keeps stiffening), which is the signature of two attractors. Six of 24 sweep courses exceed 12 kPa at year 18; the smallest peak among them is the lock-in value. Values are single noisy readings, not smoothed model states."
+    },
+    "ecm_04_yap_taz_mechanotransduction_stiffness_loop": {
+      "values": {
+        "hill_k_kpa": 8.477805446550995,
+        "hill_n": 2.7952401492406045,
+        "critical_stiffness_kpa": 22.0,
+        "heldout_32kpa_nuclear_yap": 0.44312435855283433,
+        "inhibited_8kpa_nuclear_yap": 0.20860830032599437,
+        "monotherapy_fail_32kpa": 1,
+        "feedback_gain_proxy": 1.0958775926150894,
+        "yap_stiffness_window_delta": 0.23451605822683996
+      },
+      "label": "yap_monotherapy_fails_above_critical_stiffness",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "A two-parameter Hill curve (unit plateau) was fitted to the uninhibited nuclear YAP/TAZ readings; inhibitor 0.7 acts as a constant fractional reduction estimated by regression of inhibited readings on the Hill prediction. At 32 kPa the inhibited nuclear fraction stays above 0.35 with dose above 0.4 and stiffness at least 22 kPa, so the stated failure rule fires; 22 kPa is the lowest training stiffness whose inhibited gels are all flagged. The gain proxy is output stiffness over input stiffness predicted at the held-out gel from a linear dependence on nuclear YAP, and the window delta is my reading as inhibited 32 kPa minus inhibited 8 kPa nuclear YAP."
+    },
+    "ecm_05_multi_organ_ecm_stiffness_ordering_and_cascade": {
+      "values": {
+        "heldout_arterial_kpa": 52.40390900696235,
+        "arterial_collagen_frac": 0.616920000000001,
+        "arterial_elastin_frac": 0.17203786912515004,
+        "arterial_proteoglycan_water_frac": 0.21104213087484894,
+        "arterial_mass_sum": 1.0,
+        "heldout_arterial_reserve": 0.3077293184726509,
+        "heldout_lung_kpa": 4.194691120907095,
+        "heldout_lung_reserve": 0.8902253447161939,
+        "heldout_dermis_kpa": 23.409440566740436,
+        "heldout_disse_kpa": 2.4848468650267304,
+        "heldout_endomysium_kpa": 32.103300852135376
+      },
+      "label": "systemic_glycation_multiorgan_stiffness_cascade",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Per organ, stiffness was fitted by least squares on age, the glycation drive (HbA1c-5)*(age-20)/60 and inflammaging, which fitted the replicates as well as or better than log or composition-based forms; reserves used the same design. Arterial collagen fraction is reproduced exactly by a model with age, HbA1c, inflammaging and an age-by-HbA1c term, elastin by first-order decay with age, and proteoglycan-water is the remainder so the three sum to one. The held-out point lies beyond training HbA1c and inflammaging ranges, so this is extrapolation; organ ordering (Disse < lung < dermis < endomysium < artery) is preserved and glycation raises all organs unevenly rather than as a uniform shift."
+    },
+    "ecm_06_antifibrotic_age_breaker_pareto": {
+      "values": {
+        "u_age_breaker": 1.0,
+        "u_tgfb_mod": 0.25,
+        "u_mmp_tune": 0.5,
+        "u_yap_inhib": 1.0,
+        "intervention_burden": 0.64,
+        "elastin_wall_safety": 0.5846662499999999,
+        "wound_healing_safety": 0.52519675,
+        "target_stiffness_kpa": 2.2190555,
+        "burden_from_weights": 0.64,
+        "safety_floor_metric": 0.52519675
+      },
+      "label": "constrained_ecm_antifibrotic_pareto",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Replicates were averaged per dose tuple (625 tuples), tuples failing the elastin-wall floor, wound-healing floor or the weighted burden cap were removed, and the highest mean Pareto score among the remainder was taken, scanning tuples in lexicographic order so ties resolve to the smallest. Burden is recomputed from the stated weights. The unconstrained top-scoring tuple was (1.0, 0.0, 1.0, 1.0), which is reported only for contrast. Noisy synthetic grid, so near-ties could reorder with more replicates."
+    }
+  }
+}

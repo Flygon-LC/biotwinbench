@@ -1,0 +1,128 @@
+{
+  "suite_id": "vision_bio",
+  "answers": {
+    "vis_07_real_hpa_subcellular_colocalization_if": {
+      "values": {
+        "nuclear_green_frac_A": 0.8056679864075841,
+        "pearson_gb_A": 0.5316333687025657,
+        "mean_green_intensity_A": 0.14190302830116422,
+        "nuclear_green_frac_B": 0.9938547858953426,
+        "pearson_gb_B": 0.9224910179489939,
+        "mean_green_intensity_B": 0.33543653301164217,
+        "nuclear_green_frac_C": 0.4000468848101369,
+        "pearson_gb_C": -0.1249045909906309,
+        "mean_green_intensity_C": 0.16611501656326594,
+        "nuclear_green_frac_D": 0.033081143333056506,
+        "pearson_gb_D": -0.6316785674073414,
+        "mean_green_intensity_D": 0.317381316540288
+      },
+      "label": "PANEL_B",
+      "claim_scope": "cellular-model",
+      "rationale": "Pixel-level analysis of the four 256x256 panels: the fraction of suprathreshold green antibody signal overlapping DAPI-positive nuclei is highest in PANEL_B (0.9939) with green-blue Pearson r=0.9225 and mean green intensity 0.3354, identifying the strongest nuclear localization; panels with lower nuclear_green_frac show cytoplasmic/microtubule-associated patterns. Quantitative immunofluorescence in cultured cells; no clinical or longevity inference."
+    },
+    "vis_08_real_hpa_nuclear_lamina_morphometry_if": {
+      "values": {
+        "nuclear_area_frac_COND_1": 0.3932037353515625,
+        "rim_to_core_green_COND_1": 0.9812559699698027,
+        "nuc_to_cyto_green_COND_1": 11.382696714653836,
+        "nuclear_area_frac_COND_2": 0.4026641845703125,
+        "rim_to_core_green_COND_2": 1.0505443247050252,
+        "nuc_to_cyto_green_COND_2": 0.17427069307695828,
+        "nuclear_area_frac_COND_3": 0.202850341796875,
+        "rim_to_core_green_COND_3": 1.7277978381175165,
+        "nuc_to_cyto_green_COND_3": 5.4679735456457665
+      },
+      "label": "COND_3",
+      "claim_scope": "cellular-model",
+      "rationale": "DAPI masks (B>90) eroded by an 8-pixel disk define the nuclear interior core and boundary ring: COND_3 shows the highest rim-to-interior green ratio (1.7278, nuclear/cytoplasmic ratio 5.4680), the nuclear-envelope lamina rim signature, while the other conditions show solid nucleoplasm (flat rim/core) or cytoplasmic organelle staining (nuc/cyto near or below 1.5). Morphometric IF analysis of cultured cells only."
+    },
+    "vis_01_metaphase_tfish_fusion_microscopy": {
+      "values": {
+        "n_chromosomes": 20,
+        "n_dicentric_fusions": 3,
+        "n_signal_free_ends": 7,
+        "n_fragile_ends": 5,
+        "sfe_fraction": 0.0875
+      },
+      "label": "telomere_crisis_high_fusion",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Connected-component analysis of DAPI pixels found 20 chromosome bodies. Three elongated bodies each carry an internal green PNA-FISH bridge crossing between chromatids (large perpendicular green components) and were each counted once as one body and one dicentric fusion: 3/20 = 15%, at or above the 10% crisis threshold. Of 4x20=80 external chromatid tips, 7 lack any green signal (5 bodies missing one sister, one body missing both sisters counted twice; sfe 0.0875) and 5 tips show close split doublets ~10 px apart (fragile ends). Synthetic metaphase spread evidence for telomere crisis-level fusion burden."
+    },
+    "vis_03_senescence_sabgal_gh2ax_if_microscopy": {
+      "values": {
+        "untreated_nuclei": 25,
+        "untreated_senescent_count": 14,
+        "senolytic_nuclei": 16,
+        "senolytic_senescent_count": 5,
+        "mean_gh2ax_foci_senescent": 4.315789473684211,
+        "senescent_clearance_fraction": 0.6428571428571428
+      },
+      "label": "nonspecific_cytotoxicity",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Equal-area fields: 25 DAPI nuclei untreated vs 16 after senolytic. Senescence scored only with a cyan-green perinuclear SA-beta-gal halo plus >=3 intranuclear red gammaH2AX foci: 14 senescent untreated, 5 after treatment - clearance 0.6429 with total nuclei retained (no gross cytotoxicity), i.e. selective senolytic clearance. Mean red foci per senescent nucleus 4.316. Synthetic dual-IF image pair."
+    },
+    "vis_02_southern_trf_gel_telomere_sizing": {
+      "values": {
+        "LANE_A_median_trf_kb": 10.805627527948147,
+        "LANE_B_median_trf_kb": 5.804412828749793,
+        "LANE_C_median_trf_kb": 13.268158292494732,
+        "LANE_D_median_trf_kb": 3.3326028486418995,
+        "iqr_kb": 13.705088698774771
+      },
+      "label": "LANE_C_ALT",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The seven ladder bands (20,15,10,7,5,3,2 kb) sit at rows [83, 135, 208, 272, 333, 425, 498]; a linear log10(kb)-vs-position fit (log10 kb = 1.50114 -0.002410 x row) calibrates the gel. Each lane's background-subtracted darkness was integrated over the full height to give signal-weighted medians: A 10.81 kb, B 5.80 kb, C 13.27 kb, D 3.33 kb. LANE_C shows the widest interquartile range (13.71 kb), the ALT-like very-long heterogeneous TRF pattern versus the tighter telomerase-like lanes."
+    },
+    "vis_04_alkaline_gel_rntp_rnaseh2_fragmentation": {
+      "values": {
+        "G_WT_median_kb": 41.421303151665846,
+        "G_WT_rNMPs_per_Mb": 0.0,
+        "G_M644G_median_kb": 33.64012615450528,
+        "G_M644G_rNMPs_per_Mb": 5.584238009969219,
+        "G_RNASEH2B_KO_median_kb": 6.892133396358214,
+        "G_RNASEH2B_KO_rNMPs_per_Mb": 120.95078832946992,
+        "G_DOUBLE_median_kb": 2.38735313335275,
+        "G_DOUBLE_rNMPs_per_Mb": 394.7317679321431
+      },
+      "label": "G_DOUBLE",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The alkaline ladder (50,20,10,5,2,1 kb) calibrates log10(kb) vs migration (bands at rows [83, 176, 245, 315, 408, 478]). Median fragment sizes from integrated background-subtracted darkness: WT 41.42 kb, M644G 33.64 kb, RNASEH2B KO 6.89 kb, double mutant 2.39 kb. Estimated embedded rNMPs per Mb (1000/median minus 1000/WT): M644G 5.58, KO 120.95, double 394.73 - the double-mutant excess exceeds the sum of single-mutant excesses (126.54), and the largest excess is G_DOUBLE. Synthetic alkaline gel."
+    },
+    "vis_05_arterial_pv_loop_and_windkessel_plot": {
+      "values": {
+        "young_esv_ml": 42.265060240963855,
+        "young_edv_ml": 101.30120481927712,
+        "young_sv_ml": 59.03614457831326,
+        "young_ef_pct": 58.27783063748811,
+        "young_lvedp_mmhg": 9.36241610738255,
+        "young_sbp_mmhg": 121.74496644295303,
+        "young_dbp_mmhg": 77.11409395973155,
+        "young_pp_mmhg": 44.63087248322148,
+        "aged_esv_ml": 49.01204819277109,
+        "aged_edv_ml": 112.77108433734941,
+        "aged_sv_ml": 63.75903614457832,
+        "aged_ef_pct": 56.53846153846153,
+        "aged_lvedp_mmhg": 22.046979865771814,
+        "aged_sbp_mmhg": 161.6778523489933,
+        "aged_dbp_mmhg": 71.47651006711409,
+        "aged_pp_mmhg": 90.2013422818792
+      },
+      "label": "aged_hfpef_preserved_ef_diastolic_stiffening",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Pixel-calibrated readout (volume axis 20-160 mL, pressure 0-180 mmHg; aortic panel 0-1 s, 40-180 mmHg): the young blue loop spans ESV 42.3 mL to EDV 101.3 mL (SV 59.0, EF 58.3%) with end-diastolic dot at LVEDP 9.4 mmHg and aortic 121.7/77.1 mmHg (PP 44.6). The aged red loop (ESV 49.0, EDV 112.8, SV 63.8, EF 56.5%) sits on a much higher end-diastolic filling pressure (22.0 mmHg) with aortic 161.7/71.5 mmHg (PP 90.2). EF stays >=50% while LVEDP rises sharply - the simulated HFpEF diastolic-stiffening pattern, driven by the widened pulse pressure. Identities SV=EDV-ESV, EF=100SV/EDV and PP=SBP-DBP hold within 1.5 units by construction."
+    },
+    "vis_06_seahorse_ocr_bioenergetic_trace_image": {
+      "values": {
+        "corrupted_well_index": 4,
+        "basal_ocr": 40.970266040688585,
+        "atp_linked_ocr": 31.22065727699531,
+        "proton_leak_ocr": 9.749608763693274,
+        "maximal_ocr": 58.804381846635366,
+        "spare_respiratory_capacity": 17.83411580594678
+      },
+      "label": "well_4_transient_fccp_dropout_recovered",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "The four colored traces (blue/green/orange/red wells) each carry 12 markers across basal, oligomycin, FCCP and rotenone/antimycin phases (phase separators at x=230/407/584 px; axes 0-90 min, 0-140 pmol/min). The red well (index 4) shows a single transient near-zero dropout during FCCP (marker at the axis floor) with full recovery at the next FCCP reading - a bubble/injection artifact - so the entire red well was excluded. Averaging the remaining three wells' markers equally per phase gives basal 40.97 = ATP-linked 31.22 + proton leak 9.75 and spare capacity 17.83 = maximal 58.80 - basal, both identities holding exactly in the submitted operands. Synthetic trace plot."
+    }
+  }
+}

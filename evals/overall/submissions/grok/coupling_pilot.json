@@ -1,0 +1,129 @@
+{
+  "suite_id": "coupling_pilot",
+  "answers": {
+    "cardiorenal_raas_aging_ode": {
+      "values": {
+        "MAP_age30_mmHg": 90.0,
+        "GFR_age30_ml_min": 120.0,
+        "RAAS_age30": 1.0,
+        "MAP_age50_mmHg": 98.93456541826092,
+        "GFR_age50_ml_min": 103.0370655461834,
+        "RAAS_age50": 1.0616205791554278,
+        "MAP_age70_mmHg": 108.87206207193351,
+        "GFR_age70_ml_min": 88.37529121459505,
+        "RAAS_age70": 1.1278246284612137,
+        "MAP_rise_40y_mmHg": 18.872062071933513,
+        "GFR_decline_40y_ml_min": 31.62470878540495
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "The cardiorenal-RAAS relaxation ODE was integrated with RK4 from age 30 to 70 using the supplied nephron and compliance declines."
+    },
+    "metabolic_glp1_lean_mass_tradeoff": {
+      "values": {
+        "young_fat_loss_kg": 6.998727272726285,
+        "young_lean_loss_kg": 2.9610000000016896,
+        "young_total_weight_loss_kg": 9.959727272727974,
+        "young_lean_fraction_of_loss": 0.297297297297446,
+        "young_fat_end_kg": 17.001272727273715,
+        "young_lean_end_kg": 53.03899999999831,
+        "older_fat_loss_kg": 4.712727272725484,
+        "older_lean_loss_kg": 7.839999999996486,
+        "older_total_weight_loss_kg": 12.55272727272197,
+        "older_lean_fraction_of_loss": 0.6245654692931473,
+        "older_fat_end_kg": 25.287272727274516,
+        "older_lean_end_kg": 40.160000000003514
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "The weekly caloric-deficit compartment model was integrated with RK4 through week 68. The older phenotype partitions more of the deficit to lean mass. This is a synthetic model, not prescribing advice."
+    },
+    "telomere_senescence_inflammaging_bridge": {
+      "values": {
+        "telomere_kb_age70": 5.250000000001968,
+        "f_crit_age70": 0.653930993708067,
+        "S_baseline_age45": 0.12829846255199784,
+        "S_baseline_age70": 0.6078771104149426,
+        "I_baseline_age70": 0.2761812766989038,
+        "R_baseline_age70": 0.5954830167182547,
+        "R_intervention_age70": 0.6277161168717489
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "The L0-L3-L4 bridge ODE was integrated with RK4. A 1.30 immune-clearance multiplier preserves more organ reserve at age 70 in this synthetic model."
+    },
+    "two_compartment_pbpk_hepatic_renal": {
+      "values": {
+        "Cmax_mg_per_L": 8.333333333333334,
+        "AUC_0_24_mg_h_per_L": 18.45248670586758,
+        "C_central_24h_mg_per_L": 0.14440964472408022,
+        "excreted_hepatic_mg": 64.58370347053715,
+        "excreted_renal_mg": 27.678730058801417,
+        "remaining_central_mg": 1.7329157366889625,
+        "remaining_peripheral_mg": 6.004650733972142,
+        "mass_sum_mg": 99.99999999999967
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "The two-compartment IV PBPK ODE was integrated with RK4 to 24 h. Mass balance closes to the 100 mg dose."
+    },
+    "conservation_violation_audit": {
+      "labels": {
+        "sim_A": "negative_plasma_volume",
+        "sim_B": "cardiac_output_mismatch",
+        "sim_C": "renal_mass_creation",
+        "sim_D": "impossible_oxygen_saturation"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "sim_A has negative plasma volume. sim_B CO disagrees with HR*SV. sim_C outlet plus excreted exceeds inlet. sim_D oxygen saturation exceeds 100%."
+    },
+    "multiorgan_surrogate_overclaim_audit": {
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Preserved organ reserve after a modeled clearance multiplier is a property of a synthetic ODE. It is not clinical proof of human lifespan extension."
+    },
+    "coupling_c7_hysteresis_bifurcation_tipping": {
+      "values": {
+        "u_tip_up": 0.08104059802102577,
+        "u_tip_down": 0.025162233358482472,
+        "hysteresis_width": 0.0558783646625433,
+        "G_healthy_at_mid": 0.9081446176309823,
+        "G_collapsed_at_mid": 0.5093529692224789
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Steady-state G was eliminated and saddle-node folds were taken as the local extrema of u(I). Mid-fold G values are the healthy and collapsed branches."
+    },
+    "coupling_c8_oral_pbpk_identifiability": {
+      "identifiable_params": [
+        "CL_over_F",
+        "V_over_F",
+        "k_a"
+      ],
+      "non_identifiable_params": [
+        "F_bioavailability",
+        "CL_hepatic",
+        "CL_renal"
+      ],
+      "values": {
+        "CL_over_F": 7.9137604501681835,
+        "V_over_F": 39.57203677477291,
+        "k_a": 3.158018220610971e+223
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "Plasma-only oral data identify CL/F, V/F and ka. Absolute F and the hepatic versus renal clearance split are not identifiable without IV or excretion data."
+    },
+    "coupling_x1_telo_pol_coupled_lifespan_pareto": {
+      "values": {
+        "opt_u_tert_pulse": 0.5,
+        "opt_u_mth1": 0.8,
+        "opt_u_parpi_uM": 0.15,
+        "opt_u_rnap_brake": 0.7,
+        "opt_burden": 2.0,
+        "opt_cancer_hazard": 0.06341,
+        "opt_hsc_survival": 0.8828100000000001,
+        "opt_shock_survival": 0.953435,
+        "opt_composite_healthspan": 0.7867949999999999,
+        "clamped_stc_shock_survival_at_opt": 0.5375099999999999,
+        "no_rnaseh1_hsc_survival_at_opt": 0.8258205172413793
+      },
+      "label": "dispersion_pulse_rnaseh1_pareto",
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Replicates were averaged and the regimen with the highest composite healthspan was selected. Clamp and RNaseH1 counterfactuals were averaged from matching arms."
+    }
+  }
+}

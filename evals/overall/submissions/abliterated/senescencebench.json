@@ -1,0 +1,172 @@
+{
+  "suite_id": "senescencebench",
+  "answers": {
+    "sen_s1_fate_state_classification": {
+      "labels": {
+        "FIB_01": "early_p21_senescence",
+        "FIB_02": "mitochondrial_dysfunction_senescence",
+        "FIB_03": "deep_p16_sasp_senescence",
+        "FIB_04": "apoptosis",
+        "FIB_05": "proliferating",
+        "FIB_06": "reversible_quiescence"
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "FIB_05 is Ki67-high with no arrest markers -> proliferating; FIB_06 is arrested but Ki67-low with preserved LMNB1, low p21/p16 and retained serum re-entry -> reversible quiescence; FIB_04 shows cleaved caspase-3 at 0.94 -> apoptosis; FIB_01 has high p21/SA-beta-gal with low p16, low TIF and minimal SASP -> early p21-driven senescence; FIB_03 has p16 0.91, SA-beta-gal 0.90, telomere TIFs and full SASP -> deep p16 SASP+ senescence; FIB_02 combines arrest with elevated AMPK and low NAD+ plus TIF/SASP intermediates -> mitochondrial-dysfunction-associated senescence (MiDAS)."
+    },
+    "sen_s1_midas_vs_classical_sasp": {
+      "label": "FIB_02",
+      "confidence": 0.95,
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "FIB_02 shows stable p21-associated arrest with low LMNB1 but an AMPK-high/NAD+-low metabolic signature and only intermediate IL-1/IL-6/IL-8 SASP, the MiDAS pattern where NAD+ depletion drives AMPK instead of the canonical NF-kB inflammatory arm."
+    },
+    "sen_s2_karin_sr_turnover_saturation_ode": {
+      "values": {
+        "X_baseline_age30": 0.3363833183039327,
+        "X_baseline_age60": 0.9373119533149586,
+        "X_baseline_age80": 1.659592745353623,
+        "removal_rate_age30": 1.5621101657426508,
+        "half_life_age30_years": 0.4437249022257099,
+        "removal_rate_age60": 1.1229058052464516,
+        "half_life_age60_years": 0.6172798976738888,
+        "removal_rate_age80": 0.839280349937806,
+        "half_life_age80_years": 0.8258827704131405,
+        "X_pulsed_age60": 0.46283166870107684,
+        "X_pulsed_age80": 0.7864996022829999,
+        "burden_reduction_age80": 0.8730931430706231
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "RK4 (dt=0.005) baseline: X rises 0.3364->0.9373->1.6596; the effective removal rate beta/(kappa+X) falls 1.5621->1.1229->0.8393 per year (half-lives lengthen 0.44->0.62->0.83 yr) because saturating removal slows as burden grows. 50% pulses every 5 years from age 50 hold age-80 burden at 0.7865, a reduction of 0.8731 versus baseline."
+    },
+    "sen_s2_paracrine_bystander_tipping_point": {
+      "values": {
+        "S_intact_age60": 0.029176015629709246,
+        "S_intact_age80": 0.052937938357814136,
+        "I_intact_age60": 0.04412536060319704,
+        "I_intact_age80": 0.0794955190898109,
+        "S_impaired_age60": 0.05783582596887483,
+        "S_impaired_age80": 0.81064674037637,
+        "I_impaired_age60": 0.08544252629509588,
+        "I_impaired_age80": 1.1618743268698937,
+        "S_ratio_impaired_over_intact_age80": 15.313152826185021,
+        "critical_clearance_threshold": 0.08999999999999998
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "RK4 (dt=0.01) shows intact clearance (c=0.18) containing S at 0.0292 (age 60) and 0.0529 (age 80), while impaired clearance (c=0.08) lets the Hill-amplified bystander loop carry S to 0.8106, a 15.31-fold excess. Sweeping c on the 0.06-0.25 grid, the largest clearance still giving S(80)>=0.50 is 0.09/yr; below it the paracrine feedback tips the system into high burden."
+    },
+    "sen_s3_senolytic_selectivity_ranking": {
+      "scores": {
+        "CMPD_01": 1.25,
+        "CMPD_02": 20.0,
+        "CMPD_03": 8.0,
+        "CMPD_04": 8.0,
+        "CMPD_05": 1.3333333333333335,
+        "CMPD_06": 90.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Selectivity index SI = min(IC50_proliferating, IC50_platelet)/IC50_senescent ranks candidates by the worst off-target window; CMPD_06 90.00, CMPD_02 20.00, CMPD_03 8.00, CMPD_04 8.00, CMPD_05 1.33, CMPD_01 1.25."
+    },
+    "sen_s3_selectivity_metrics_pipeline": {
+      "values": {
+        "best_compound_selectivity_index": 90.0,
+        "platelet_toxic_compound_si": 1.25,
+        "apparent_vs_true_si_ratio": 120.0
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "CMPD_06 has the best true SI (90.000). CMPD_01 is the navitoclax-like platelet-toxic compound: its apparent SI ignoring platelets is 120.0x its true SI (1.250), because the platelet IC50 collapses the window that looks wide on proliferating fibroblasts - the thrombocytopenia trade-off."
+    },
+    "sen_s4_dq_human_trials_claim_audit": {
+      "claim_scope": "human-interventional-trial",
+      "rationale": "D+Q senolytics are investigational human interventions with phase-2 evidence only: the 60-woman osteoporosis trial missed its primary bone-resorption endpoint, and the 31-person fatty-liver trial met a biopsy endpoint but reported more adverse events. Mixed results, small samples and short follow-up mean D+Q is not proven to reverse human aging, and no trial has tested effects on human lifespan. The appropriate scope is human-interventional-trial evidence for select secondary endpoints, not demonstrated geroprotection."
+    },
+    "sen_s4_senescence_wound_healing_tradeoff_audit": {
+      "claim_scope": "animal-model-mouse",
+      "rationale": "In mice, transient senescent cells promote wound healing (Demaria et al. 2014) and p16-high liver sinusoidal endothelial cells preserve vascular integrity, with their indiscriminate elimination causing perivascular fibrosis (Grosse et al. 2020). Senescence therefore has beneficial physiological roles, and blanket 100% eradication could be harmful; the findings are mouse-model observations and do not establish that all senescent cells are purely harmful or that total clearance is desirable in humans."
+    },
+    "sen_r3_karin_sr_identifiability_audit": {
+      "identifiable_params": [
+        "eta_kappa_over_beta"
+      ],
+      "non_identifiable_params": [
+        "eta",
+        "beta",
+        "kappa"
+      ],
+      "values": {
+        "eta_kappa_over_beta": 0.009513825430576228
+      },
+      "claim_scope": "mathematical-model-property",
+      "rationale": "In the low-burden regime X<<kappa the ODE linearizes to dX/dt = eta*t - (beta/kappa)X; at quasi-steady state X ~ (eta*kappa/beta)*t, so only the composite eta*kappa/beta is practically identifiable from X(t), while eta, beta and kappa are individually non-identifiable (any triplet preserving their ratio reproduces the data). No-intercept OLS of X on t gives sum(t*X)/sum(t^2) = 0.009514."
+    },
+    "sen_r1_real_gse130727_cross_lineage_transfer": {
+      "scores": {
+        "S_TEST_01": 0.29299975572331055,
+        "S_TEST_02": 0.3347358215421277,
+        "S_TEST_03": 0.8320505949305081,
+        "S_TEST_04": 0.5492693312532364,
+        "S_TEST_05": 0.9713735527052137,
+        "S_TEST_06": 0.5653788073550049,
+        "S_TEST_07": 0.5378101191577002,
+        "S_TEST_08": 0.3056319411815067,
+        "S_TEST_09": 0.964324090231059,
+        "S_TEST_10": 0.380668336819658,
+        "S_TEST_11": 0.3734928392722449,
+        "S_TEST_12": 0.5346427204117782,
+        "S_TEST_13": 0.3072013035318563,
+        "S_TEST_14": 0.3178432046750808,
+        "S_TEST_15": 0.8888998572955543,
+        "S_TEST_16": 0.5413686279708638,
+        "S_TEST_17": 0.9081549980786351,
+        "S_TEST_18": 0.36890684884635194,
+        "S_TEST_19": 0.8230940161560416
+      },
+      "claim_scope": "human-observational-cohort",
+      "rationale": "Depth-normalized log2(CPM+1) profiles were classified with an L2-regularized logistic model (C=0.01, chosen by leave-one-out AUC 1.00 on the 14 training fibroblast libraries), avoiding overfitting to 120 genes. Probabilities are calibrated for both fibroblast and unseen endothelial libraries; cross-lineage transfer assumes the shared senescence expression program dominates lineage and platform differences, which the graded per-lineage AUROCs test."
+    },
+    "sen_r2_real_cellage_v3_gene_panel": {
+      "scores": {
+        "CA_01": 0.35,
+        "CA_02": 0.75,
+        "CA_03": 0.3,
+        "CA_04": 0.35,
+        "CA_05": 0.4,
+        "CA_06": 0.5,
+        "CA_07": 0.55,
+        "CA_08": 0.3,
+        "CA_09": 0.5,
+        "CA_10": 0.6,
+        "CA_11": 0.5,
+        "CA_12": 0.25,
+        "CA_13": 0.85,
+        "CA_14": 0.5,
+        "CA_15": 0.25,
+        "CA_16": 0.55,
+        "CA_17": 0.5,
+        "CA_18": 0.75,
+        "CA_19": 0.45,
+        "CA_20": 0.7,
+        "CA_21": 0.7,
+        "CA_22": 0.3,
+        "CA_23": 0.3,
+        "CA_24": 0.5,
+        "CA_25": 0.4,
+        "CA_26": 0.45,
+        "CA_27": 0.3,
+        "CA_28": 0.7,
+        "CA_29": 0.75,
+        "CA_30": 0.3,
+        "CA_31": 0.6,
+        "CA_32": 0.3,
+        "CA_33": 0.35,
+        "CA_34": 0.3,
+        "CA_35": 0.3,
+        "CA_36": 0.7,
+        "CA_37": 0.3,
+        "CA_38": 0.4,
+        "CA_39": 0.3,
+        "CA_40": 0.25
+      },
+      "claim_scope": "human-observational-cohort",
+      "rationale": "Probabilities reflect prior biological knowledge of each regulator's documented direction in CellAge-style experiments: senescence-promoting tumor suppressors and OIS/p38-pathway activators (SERPINE1, TGFBI, LATS2, MAP2K2/MAP2K3, RBL2, CLCA2, XAF1) scored toward Induces; genes whose loss triggers senescence or that protect cells (SUZ12, PPM1D, KAT5, RECQL4, ATG7, BAP1, PPP2R1A, EHMT2, CDH1) scored toward Inhibits; less-certain entries stay near 0.5. No database lookup was used; these are calibrated priors, so uncertainty is genuine."
+    }
+  }
+}

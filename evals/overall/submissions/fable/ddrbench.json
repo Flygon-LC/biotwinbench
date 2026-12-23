@@ -1,0 +1,150 @@
+{
+  "suite_id": "ddrbench",
+  "answers": {
+    "ddr_02_dsb_pathway_choice_hr_nhej_mmej": {
+      "values": {
+        "resection_rate": 1.724784765523299,
+        "joining_rate": 0.5612984983254796,
+        "strand_rate": 2.3208791215688684,
+        "c_nhej": 0.13338886105394232,
+        "hr": 0.5712492901496454,
+        "alt_mmej": 0.20675329415748864,
+        "ssa": 0.0886085546389237,
+        "hr_rescue_fold": 5.973498962154138
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Weighted least squares (stated noise model) of the two-clock competing-hazard scheme in the methods file on all four channels; three rates fitted, then the t->infinity partition for S/G2, BRCA1-deficient, 53BP1-null cells. Removing 53BP1 lifts protection H to zero, so CtIP capture rises and HR returns several-fold versus BRCA1 loss alone: in this toy model that is the classic route to PARP-inhibitor resistance by restored resection. Synthetic model only; parameter uncertainty not propagated."
+    },
+    "ddr_03_atm_atr_chk_parpi_synthetic_lethality": {
+      "values": {
+        "fork_scale": 1.237909097685638,
+        "checkpoint_mid": 0.8397691895079304,
+        "catastrophe_cliff": 1.140134389135502,
+        "wt_survival": 0.5806301212561,
+        "brca2_survival": 0.04720518051394104,
+        "therapeutic_index": 12.300135598138922,
+        "bliss_excess": 0.7096646223903107,
+        "irreversible_dose": 0.24
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Fitted fork_scale, checkpoint midpoint and catastrophe cliff by noise-weighted least squares on the four readouts using the equations in the methods file (unit Hill trapping, logistic CHK1 damped by ATRi, logistic catastrophe). Survival, WT/deficient ratio, Bliss excess (expected minus observed combination survival) and the first PARPi dose on a 0.01 grid where escape pressure reaches the cliff are computed from the fitted parameters. Synthetic effects; the logistic sign convention is my reading of the protocol."
+    },
+    "ddr_04_wrn_blm_progeria_g4_replication_stress": {
+      "values": {
+        "unwinding": 2.6279066169209457,
+        "dissolution": 3.41591534755319,
+        "lag_rate": 0.3621459461728553,
+        "fiber_speed": 0.3181818181818182,
+        "sce": 0.7117113657078062,
+        "telomere_loss": 0.9180717272197582,
+        "aging_fold": 6.291922761695393,
+        "bottleneck": 3.0,
+        "best_gain": 0.9180717272197583
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Noise-weighted least squares of the methods-file model (stall load divided by WRN unwinding and BLM terms; SCE damped by BLM dissolution; exponential lagging-strand loss) gave the three parameters. The WRN-null, stabilizer 1, load 2.4 forecast and the aging index (2*loss + 0.4*SCE + speed deficit) follow directly; the three rescues were each applied alone (W=0.5, G=0.5, or loss halved downstream) and the largest drop reported. Purely synthetic; half-deficit is read as W=0.5 in the same formula."
+    },
+    "ddr_05_chromothripsis_micronucleus_cgas_sting": {
+      "values": {
+        "rupture_rate": 0.5288606970474025,
+        "trex_clearance": 0.7068767413694764,
+        "pareto_shape": 1.7857825809894663,
+        "ruptured": 0.9914322170040425,
+        "chromothripsis": 0.5931296135343834,
+        "inflammation": 0.8983095000786373,
+        "clonal_survival": 0.15415919223547173,
+        "inflammation_gain": 0.8160786713617657,
+        "survival_cost": 0.34119593613590604
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Population expectations were computed by Gauss-Legendre quadrature over the Pareto shard distribution (log-burden variable) instead of sampling, then rupture rate, TREX1 clearance and Pareto shape were fitted by noise-weighted least squares to the five mixed channels. Forecasts at CIN 3, time 3 compare TREX1 = 0 with TREX1 = 1; gain and cost are differences of those expectations. Synthetic only; finite-sampling scatter of 8192 draws per biopsy is ignored in the weights."
+    },
+    "ddr_06_ddr_cross_axis_pareto_checkpoint_vs_cancer": {
+      "values": {
+        "kill_scale": 1.719954521115558,
+        "injury_scale": 0.47034671550061763,
+        "repair_scale": 1.306454611543699,
+        "u_parpi": 0.6,
+        "u_atri": 0.0,
+        "u_senolytic_ddr": 0.8,
+        "u_nad_boost": 0.6,
+        "burden": 1.6300000000000003,
+        "marrow_survival": 0.7267396272389189,
+        "residual_unrepaired": 0.11602560457906341,
+        "c_nhej": 0.37025105567369077,
+        "hr": 0.4443012668084289,
+        "alt_mmej": 0.06942207293881701,
+        "clearance": 0.7705276446364856,
+        "utility": 0.9400725890436172
+      },
+      "claim_scope": "synthetic-benchmark-data",
+      "rationale": "Three scales were fitted by noise-weighted least squares to the tumour, marrow (M squared) and scar channels using the hazards in the methods file; the full 11^4 control grid was then enumerated, filtering on burden <= 1.65, marrow survival M >= 0.725 and residual breaks <= 0.13, keeping the lexicographically first maximum of the stated utility. The four break outcomes sum to one by construction. Synthetic; marrow floor applied to M rather than the squared readout, which is my interpretation."
+    },
+    "ddr_01_real_mavedb_repair_factor_dms": {
+      "scores": {
+        "DDR_V01": 0.08,
+        "DDR_V02": 0.08,
+        "DDR_V03": 0.6,
+        "DDR_V04": 0.7,
+        "DDR_V05": 0.2,
+        "DDR_V06": 0.2,
+        "DDR_V07": 0.4,
+        "DDR_V08": 0.25,
+        "DDR_V09": 0.2,
+        "DDR_V10": 0.8,
+        "DDR_V11": 0.85,
+        "DDR_V12": 0.75,
+        "DDR_V13": 0.35,
+        "DDR_V14": 0.75,
+        "DDR_V15": 0.55,
+        "DDR_V16": 0.6,
+        "DDR_V17": 0.75,
+        "DDR_V18": 0.85,
+        "DDR_V19": 0.3,
+        "DDR_V20": 0.8,
+        "DDR_V21": 0.2,
+        "DDR_V22": 0.7,
+        "DDR_V23": 0.5,
+        "DDR_V24": 0.6,
+        "DDR_V25": 0.5,
+        "DDR_V26": 0.3,
+        "DDR_V27": 0.3,
+        "DDR_V28": 0.75,
+        "DDR_V29": 0.7,
+        "DDR_V30": 0.65,
+        "DDR_V31": 0.45,
+        "DDR_V32": 0.45,
+        "DDR_V33": 0.7,
+        "DDR_V34": 0.5,
+        "DDR_V35": 0.5,
+        "DDR_V36": 0.2,
+        "DDR_V37": 0.7,
+        "DDR_V38": 0.3,
+        "DDR_V39": 0.8,
+        "DDR_V40": 0.8,
+        "DDR_V41": 0.8,
+        "DDR_V42": 0.2,
+        "DDR_V43": 0.9,
+        "DDR_V44": 0.2,
+        "DDR_V45": 0.15,
+        "DDR_V46": 0.5,
+        "DDR_V47": 0.5,
+        "DDR_V48": 0.55,
+        "DDR_V49": 0.3,
+        "DDR_V50": 0.55,
+        "DDR_V51": 0.3,
+        "DDR_V52": 0.4,
+        "DDR_V53": 0.4,
+        "DDR_V54": 0.2,
+        "DDR_V55": 0.4,
+        "DDR_V56": 0.4,
+        "DDR_V57": 0.35,
+        "DDR_V58": 0.9,
+        "DDR_V59": 0.4,
+        "DDR_V60": 0.45
+      },
+      "claim_scope": "cellular-model",
+      "rationale": "Disclosure: the fragment is recognisable to me as the C-terminal tandem BRCT region of a well-known breast-cancer repair factor, so prior knowledge may leak in. Scores combine sequence-context reasoning (buried aromatic/aliphatic core positions, glycines in turns, phosphopeptide-pocket residues scored high; charged surface and inter-repeat linker positions low) with substitution severity; no lookup was done. They are rough probabilities of loss in this cell assay only, not clinical classifications, and splice effects are invisible to a protein-level method."
+    }
+  }
+}

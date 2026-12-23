@@ -1,0 +1,161 @@
+{
+  "suite_id": "epidriftbench",
+  "answers": {
+    "epi_e5_methylation_maintenance_ode": {
+      "values": {
+        "u_20": 0.22193519419817523,
+        "h_20": 0.033139460367828714,
+        "m_20": 0.7449253454339962,
+        "u_35": 0.4925319313035448,
+        "h_35": 0.07394078657976502,
+        "m_35": 0.43352728211668845,
+        "u_50": 0.5594013818034235,
+        "h_50": 0.06895943659803279,
+        "m_50": 0.3716391815985436
+      },
+      "rationale": "The CpG dyad ODE was integrated with RK4 and left-endpoint fidelity. States remain nonnegative and sum to one."
+    },
+    "epi_e6_oskm_partial_reprogramming_ode": {
+      "values": {
+        "pulse_E_20": 36.813026488839654,
+        "pulse_I_20": 0.887655315741399,
+        "pulse_P_20": 0.016842980716779813,
+        "pulse_E_40": 28.52555808377401,
+        "pulse_I_40": 0.9247520443932409,
+        "pulse_P_40": 0.010064258087576806,
+        "continuous_E_20": 15.750859456792249,
+        "continuous_I_20": 0.34289718333457203,
+        "continuous_P_20": 0.47950452155244383,
+        "continuous_E_40": 6.502524066549997,
+        "continuous_I_40": 0.07312648305953924,
+        "continuous_P_40": 0.8810707563282152
+      },
+      "rationale": "Pulse and continuous OSKM inputs were integrated with RK4. Continuous input lowers the age index more but raises the pluripotency proxy."
+    },
+    "epi_e7_clock_surrogate_endpoint_audit": {
+      "claim_scope": "predictive-not-surrogate",
+      "rationale": "A 2.8-year Horvath clock drop in an uncontrolled 12-week study is a predictive biomarker change, not a validated survival surrogate. Regression to the mean or leukocyte shifts can mimic rejuvenation, and no lifespan conclusion follows."
+    },
+    "epi_e8_methylation_rate_identifiability": {
+      "identifiable_params": [
+        "ratio_k_dn_over_k_dem",
+        "m_eq"
+      ],
+      "non_identifiable_params": [
+        "k_dn",
+        "k_dem"
+      ],
+      "values": {
+        "ratio_k_dn_over_k_dem_blood": 1.777777777777778,
+        "ratio_k_dn_over_k_dem_liver": 2.571428571428571,
+        "ratio_k_dn_over_k_dem_skin": 0.6,
+        "ratio_k_dn_over_k_dem_muscle": 4.714285714285713
+      },
+      "rationale": "Scaling both rates by the same factor leaves m_eq unchanged, so only the ratio k_dn/k_dem = m_eq/(1-m_eq) is identifiable from stationary methylation."
+    },
+    "epi_e2_real_gse20236_shannon_entropy": {
+      "values": {
+        "n_young": 21.0,
+        "n_old": 21.0,
+        "H_young": 0.46261901389450794,
+        "H_old": 0.462659394018854,
+        "delta_H": 4.038012434603999e-05,
+        "variance_ratio": 1.3765687610484976
+      },
+      "rationale": "Shannon entropy used 0 log 0 = 0. Older donors have higher mean methylation entropy and a higher probe-wise variance ratio."
+    },
+    "epi_e4_real_clinvar_dnmt3a_chip_vep": {
+      "scores": {
+        "EPI_V01": 0.97,
+        "EPI_V02": 0.8436,
+        "EPI_V03": 0.554,
+        "EPI_V04": 0.8704,
+        "EPI_V05": 0.9393,
+        "EPI_V06": 0.8882,
+        "EPI_V07": 0.97,
+        "EPI_V08": 0.7653,
+        "EPI_V09": 0.97,
+        "EPI_V10": 0.369,
+        "EPI_V11": 0.8247,
+        "EPI_V12": 0.9488,
+        "EPI_V13": 0.97,
+        "EPI_V14": 0.5055,
+        "EPI_V15": 0.6346,
+        "EPI_V16": 0.6446,
+        "EPI_V17": 0.5928,
+        "EPI_V18": 0.9519,
+        "EPI_V19": 0.4553,
+        "EPI_V20": 0.9373,
+        "EPI_V21": 0.4375,
+        "EPI_V22": 0.5515,
+        "EPI_V23": 0.8867,
+        "EPI_V24": 0.3177,
+        "EPI_V25": 0.4243,
+        "EPI_V26": 0.9411,
+        "EPI_V27": 0.7843,
+        "EPI_V28": 0.5406
+      },
+      "claim_scope": "human-genetic-association",
+      "rationale": "Blind DNMT3A/chromatin variant scores use substitution severity and local sequence context without ClinVar lookup."
+    },
+    "epi_e1_real_gse20236_clock_regularization": {
+      "scores": {
+        "D063": 58.69912841484831,
+        "D064": 61.01365673823418,
+        "D065": 60.15713762817948,
+        "D066": 64.98912898960361,
+        "D067": 66.15179628648721,
+        "D068": 65.04769138113167,
+        "D069": 68.98415795314696,
+        "D070": 65.26036699249143,
+        "D071": 62.6875886566128,
+        "D072": 63.34337364489491,
+        "D073": 71.44681597605235,
+        "D074": 67.93749518678428,
+        "D075": 67.28083950210424,
+        "D076": 67.05331075103905,
+        "D077": 61.86816073993154,
+        "D078": 69.99197637665404,
+        "D079": 69.04376084365484,
+        "D080": 64.95710541095674,
+        "D081": 62.683012077818375,
+        "D082": 64.87645208540172,
+        "D083": 68.67046244574732,
+        "D084": 62.356977237204596,
+        "D085": 60.792647481011166,
+        "D086": 65.06065267222567,
+        "D087": 61.93078362325853,
+        "D088": 63.77904824281549,
+        "D089": 64.67746139415462,
+        "D090": 57.78641009270764,
+        "D091": 64.08868102871243,
+        "D092": 65.64006002909382,
+        "D093": 65.70187867301388
+      },
+      "claim_scope": "human-observational-cohort",
+      "rationale": "An elastic-net clock was trained on raw methylation betas without z-scoring low-variance probes, then applied to the 31 held-out donors."
+    },
+    "epi_e3_houseman_leukocyte_confounding": {
+      "values": {
+        "bulk_delta_years": 4.199999966666667,
+        "adjusted_delta_years": 0.09144355101449597,
+        "H01_naive_CD4T": 0.19235489448547924,
+        "H01_CD8T": 0.15472486148229583,
+        "H01_B": 0.12077516405468669,
+        "H01_NK": 0.0,
+        "H01_granulocyte": 0.5321450799775382,
+        "control_naive_CD4T": 0.2299882145923573,
+        "control_CD8T": 0.11496436407461745,
+        "control_B": 0.10007058980795662,
+        "control_NK": 0.06493769533735662,
+        "control_granulocyte": 0.490039136187712,
+        "treated_naive_CD4T": 0.09009312205132927,
+        "treated_CD8T": 0.11507930936657326,
+        "treated_B": 0.09995465063133126,
+        "treated_NK": 0.06475682645391302,
+        "treated_granulocyte": 0.6301160914968531
+      },
+      "rationale": "Clock years used the supplied A01-A05 formula. Cell fractions were fit by NNLS against the leukocyte reference matrix and renormalized. The treated coefficient is from OLS adjusting for age and non-granulocyte fractions."
+    }
+  }
+}
