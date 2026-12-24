@@ -1,0 +1,11 @@
+Predict adult exercise recovery in two later survey cycles. Return ONLY a JSON array with six rows of four nonnegative integer weights (0..100 each, positive row sum). Rows will be normalized. No code, notes or prose.
+Development: 972 adults aged 18-49 from one US survey. Predict heart rate HR and systolic SY and diastolic DI pressure at minutes 1 and 2 of recovery after treadmill stages. Each row mixes the same four trained forecasts at both horizons. Full uses warm-up and both exercise stages. Missing hides the target signal during BOTH exercise stages but keeps warm-up. All fits have age, sex, workload.
+Columns: A ridge with target history alone, B ridge with all three histories, C boosted trees with all histories, D shared linear three-signal change update run twice. All refit on development people only.
+5-fold development results by row: relative mean squared errors A B C D (lower better), then error correlations AB AC AD BC BD CD averaged over horizons.
+full_HR 1.0000 1.0159 1.0616 1.0899 0.9957 0.9241 0.9617 0.9232 0.9637 0.8963
+full_SY 1.0000 1.0053 1.0398 1.0266 0.9914 0.9496 0.9854 0.9508 0.9836 0.9398
+full_DI 1.0000 0.9932 1.0425 0.9863 0.9910 0.9616 0.9899 0.9632 0.9969 0.9605
+missing_HR 1.0000 0.9841 0.9735 1.0970 0.9845 0.9352 0.9331 0.9395 0.9466 0.9019
+missing_SY 1.0000 0.9778 0.9897 0.9878 0.9776 0.9376 0.9745 0.9550 0.9924 0.9493
+missing_DI 1.0000 0.9806 1.0149 0.9872 0.9835 0.9575 0.9804 0.9665 0.9925 0.9595
+Maximize mean 100/(1+blend MSE/A MSE) over six rows, two horizons and two later samples, equally weighted. Aim for robust transfer. Output six rows in the order shown, e.g. each row looks like [25,25,25,25].
