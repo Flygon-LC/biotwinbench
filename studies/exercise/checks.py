@@ -8,6 +8,22 @@ from round_rules import ROOT, parse, score
 
 
 class Offline(unittest.TestCase):
+    def test_exported_efforts(self):
+        from export_site import export
+
+        d = json.loads(export())
+        rows = d["ranked"] + d["incomplete"]
+        self.assertEqual(
+            {r["id"]: r["requested_effort"] for r in rows},
+            {m["id"]: m["reasoning_effort"] for m in read("roster.json")},
+        )
+        for r in rows:
+            del r["requested_effort"]
+            for key in ("tokens", "within", "weights"):
+                r.pop(key, None)
+        del d["moments"]
+        self.assertEqual(d, read("board.json"))
+
     def test_shape(self):
         a = [[10, 0, 1, 5]] * 6
         self.assertEqual(parse("```json\n" + json.dumps(a) + "\n```"), a)

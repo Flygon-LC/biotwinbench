@@ -11,6 +11,10 @@ def export():
     check()
     d = read("board.json")
     sealed = read("sealed.json")
+    # Preserve the difference between sending "none" and omitting the hint.
+    efforts = {m["id"]: m["reasoning_effort"] for m in read("roster.json")}
+    for r in d["ranked"] + d["incomplete"]:
+        r["requested_effort"] = efforts[r["id"]]
     for r in d["ranked"]:
         # Numeric options for the practice controls. No free text or account data.
         r["weights"] = [x["weights"] for x in sealed if x["model"] == r["id"]]
