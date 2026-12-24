@@ -9,6 +9,12 @@
 
 BioTwinBench is an open-source Python project for studying aging across scales, from molecular damage and cell turnover to organ function. It includes reproducible simulators, model evaluation suites and offline reports. The core package runs on Python 3.11 or later without third-party dependencies.
 
+## Exercise recovery · Five runs per model
+
+[Live comparison](https://labs.flygonlc.com/aging/bench#exercise) · [Reproduce the study](studies/exercise/README.md) · [Scoring plan](studies/exercise/PLAN.md)
+
+We locked 180 attempts from 36 models before retrieving exercise outcomes for 2,227 adults. Fifteen models returned five valid answers within the token limit. When one signal was missing during exercise, adding the other signals reduced mean squared error by 4.25% and 3.60% in two later US surveys. This separate short-term test leaves the ten-test Overall unchanged.
+
 ## BioTwinBench · Research preview
 
 [Live scores](https://labs.flygonlc.com/aging/bench) · [All ten tests](https://labs.flygonlc.com/aging/bench#btb-suites) · [Score archive](evals/visit/LEADERBOARD.md) · [Results and limitations](spec/visit_results.md) · [Locked protocol](spec/visit_plan.md)

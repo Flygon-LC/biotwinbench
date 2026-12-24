@@ -12,6 +12,8 @@ def export():
     d = read("board.json")
     sealed = read("sealed.json")
     for r in d["ranked"]:
+        # Numeric options for the practice controls. No free text or account data.
+        r["weights"] = [x["weights"] for x in sealed if x["model"] == r["id"]]
         r["tokens"] = [
             x["usage"]["completion_tokens"] for x in sealed if x["model"] == r["id"]
         ]
