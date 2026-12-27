@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeloBench · A family signal</title>
+<style>
+:root{--paper:#faf9f6;--ink:#132a32;--sub:#495e63;--line:#cbd4d1;--teal:#006e65;--wash:#e0eee9;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{max-width:790px;margin:auto;padding:36px 20px 52px}
+header{display:flex;justify-content:space-between;align-items:center;font:700 12px ui-monospace,monospace;letter-spacing:1px;color:var(--teal);border-top:3px solid;padding-top:13px}
+h1{font:500 clamp(34px,6vw,58px)/1.03 Georgia,serif;letter-spacing:-.035em;margin:38px 0 14px;max-width:660px}
+h2{font-size:19px;letter-spacing:-.025em;margin:0}p{margin:0;color:var(--sub);max-width:680px}
+nav{display:inline-flex;margin:27px 0 10px;padding:4px;background:var(--wash);border-radius:9px;position:relative}
+label{padding:7px 14px;border-radius:6px;font-weight:600;font-size:14px;cursor:pointer;position:relative}
+input{position:absolute;width:1px;height:1px;clip-path:inset(50%)}input:focus-visible+label{outline:2px solid var(--ink);outline-offset:3px}
+label:before{content:"";position:absolute;inset:0;background:var(--paper);border-radius:6px;opacity:0}label span{position:relative}input:checked+label:before{opacity:1}
+.views{display:grid}.view{grid-area:1/1}.second,main:has(#tissues:checked) .first{opacity:0;pointer-events:none;visibility:hidden}
+main:has(#tissues:checked) .second{opacity:1;pointer-events:auto;visibility:visible}
+section{border-top:1px solid var(--line);margin-top:24px;padding-top:18px}section p,small,.axis,.guide{color:var(--sub);font-size:13px}
+.row,.axis{display:grid;grid-template-columns:31% 1fr 12% 21%;align-items:center;gap:6px;font-size:14px;min-height:38px;font-variant-numeric:tabular-nums}
+.axis{display:flex;justify-content:space-between;margin:6px calc(33% + 12px) 0 calc(31% + 6px);font-size:11px;min-height:25px}
+.rail{height:38px;position:relative;background:linear-gradient(90deg,transparent calc(50% - .5px),var(--sub) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px))}
+.rail:before,.rail i,.rail b{content:"";position:absolute;top:50%;background:var(--teal)}
+.rail:before{left:0;right:0;height:1px;background:var(--line)}
+.rail i{height:3px;left:var(--lo);right:calc(100% - var(--hi));margin-top:-1px}
+.rail b{left:var(--x);width:10px;height:10px;border-radius:50%;margin:-4.5px 0 0 -5px;outline:1.5px solid var(--paper)}
+strong,small{text-align:right}
+footer{padding:20px;background:var(--wash);border-radius:10px;margin-top:20px}footer p{margin-top:10px;font-size:14px}
+@media(max-width:610px){main{padding:18px 15px 30px}.row{grid-template-columns:1fr auto;gap:0 4px;padding:6px 0}.rail{grid-row:2;grid-column:1/-1;height:18px}.axis{margin:8px 0 0}.row small{grid-row:3;grid-column:1/-1;font-size:11px}.row strong{grid-area:1/2}header{font-size:10px}h1{margin-top:25px}label{padding:6px 9px}footer{padding:15px}}
+@media(prefers-reduced-motion:no-preference){@keyframes enter{from{opacity:0;transform:translateY(3px)}}article{animation:enter .2s ease-out}label:before{transition:opacity .18s}.view{transition:opacity .2s,visibility .2s}}
+@supports not selector(:has(*)){nav{display:none}.views{display:block}.second{opacity:1;visibility:visible}}
+@media print{nav{display:none}.views{display:block}main .views .view{opacity:1!important;visibility:visible!important}section{break-inside:avoid}}
+
+h1{max-width:730px}a{color:var(--teal)}
+.ledger{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0 4px;gap:8px}
+.ledger div{border-left:2px solid var(--line);padding-left:12px}.ledger div:first-child{border-color:var(--teal);color:var(--teal)}
+.ledger span{display:block;font-size:13px}.ledger b{font:500 clamp(25px,5vw,39px) Georgia,serif;font-variant-numeric:lining-nums}
+.axis{margin:14px 0 0;position:relative;font-variant-numeric:tabular-nums}.axis span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+.metric{padding:10px 0 5px;border-bottom:1px solid var(--line)}
+.metric div{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:15px}
+.metric strong{font:600 14px ui-monospace,monospace;white-space:nowrap}
+.metric .track{height:32px;position:relative;background:linear-gradient(90deg,transparent calc(50% - .5px),var(--sub) calc(50% - .5px),var(--sub) calc(50% + .5px),transparent calc(50% + .5px))}
+.track i,.track b{position:absolute;background:currentColor;left:var(--x)}
+.track i{height:3px}.track b{width:10px;height:10px;outline:2px solid var(--paper);border-radius:50%;margin-left:-5px}
+.good{color:var(--teal)}.open{color:#985319}
+section>p{margin-top:7px}article>p:last-child{font-size:13px;margin-top:20px}
+@media(max-width:500px){.metric div{font-size:13px}.metric strong{font-size:12px}header{letter-spacing:.45px}.ledger div{padding-left:6px}.ledger span{font-size:11px}label{font-size:13px}}
+@view-transition{navigation:auto}header{view-transition-name:mast}
+@media(prefers-reduced-motion:no-preference){::view-transition-group(root){animation-duration:.2s}::view-transition-old(mast){animation:none;opacity:0}::view-transition-new(mast){animation:none}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+</style>
+<main><header><span>BIOTWINBENCH / TELOBENCH</span><span>INHERITANCE</span></header>
+<article>
+<h1>Does the chromosome end matter?</h1>
+<p>Each chromosome has two ends. We asked whether a parent’s telomere measurement at the matching end helps estimate the child’s. We learned one weight from 1,571 parent–child comparisons, then kept it fixed in two other studies.</p>
+<nav aria-label="External test"><input type="radio" name="view" id="controls" checked><label for="controls"><span>Traced inheritance</span></label><input type="radio" name="view" id="tissues"><label for="tissues"><span>Family averages</span></label></nav>
+<div class="views"><div class="view first"><section><h2>Mother to daughter</h2><p>42 chromosome ends · 22 chromosomes · One family</p><p>Study authors traced which copy the daughter inherited.</p></section>
+<section><h2>What if we swap the two ends?</h2>
+<p>Root mean squared error in base pairs for the difference between ends on 20 complete chromosomes. Smaller is better.</p>
+<div class="ledger"><div><span>Matched</span><b>1,678</b></div><div><span>No link</span><b>1,935</b></div><div><span>Swapped</span><b>2,243</b></div></div></section>
+<section><h2>Does the link improve predictions?</h2>
+<p>Reduction in squared error after adding the matched measurement. We hold out one whole chromosome at a time. Positive favors the link. Bars show 95% resampling ranges across chromosomes within this family.</p>
+<div class="axis"><span>−40%</span><span>0</span><span>+40%</span></div><div class="metric"><div>Arm + offset<strong>+21.4% [12.3, 30.2]</strong></div><div class="track good" aria-hidden="true"><i style="--x:65.363%;width:22.390%"></i><b style="--x:76.719%"></b></div></div><div class="metric"><div>Linear refit<strong>+18.6% [8.5, 32.9]</strong></div><div class="track good" aria-hidden="true"><i style="--x:60.611%;width:30.554%"></i><b style="--x:73.191%"></b></div></div><div class="metric"><div>Quadratic refit<strong>+15.5% [3.7, 27.5]</strong></div><div class="track good" aria-hidden="true"><i style="--x:54.673%;width:29.657%"></i><b style="--x:69.375%"></b></div></div>
+<p>The matched input passed the signal checks here. The fitted model did not show a clear edge over regressions given the same input.</p></section></div><div class="view second"><section><h2>Both parents to daughter</h2><p>43 chromosome ends · 22 chromosomes · One family</p><p>The study reports arm labels. We average parental measurements across copies.</p></section>
+<section><h2>What if we swap the two ends?</h2>
+<p>Root mean squared error in base pairs for the difference between ends on 21 complete chromosomes. Smaller is better.</p>
+<div class="ledger"><div><span>Matched</span><b>998</b></div><div><span>No link</span><b>1,133</b></div><div><span>Swapped</span><b>1,295</b></div></div></section>
+<section><h2>Does the link improve predictions?</h2>
+<p>Reduction in squared error after adding the matched measurement. We hold out one whole chromosome at a time. Positive favors the link. Bars show 95% resampling ranges across chromosomes within this family.</p>
+<div class="axis"><span>−40%</span><span>0</span><span>+40%</span></div><div class="metric"><div>Arm + offset<strong>+12.3% [2.2, 21.1]</strong></div><div class="track good" aria-hidden="true"><i style="--x:52.704%;width:23.681%"></i><b style="--x:65.365%"></b></div></div><div class="metric"><div>Linear refit<strong>+9.5% [−1.2, 18.9]</strong></div><div class="track open" aria-hidden="true"><i style="--x:48.472%;width:25.102%"></i><b style="--x:61.918%"></b></div></div><div class="metric"><div>Quadratic refit<strong>+13.5% [1.4, 24.3]</strong></div><div class="track good" aria-hidden="true"><i style="--x:51.759%;width:28.606%"></i><b style="--x:66.911%"></b></div></div>
+<p>The linear range includes zero. Adding read depth to the quadratic control reversed its result. This family missed the full evidence threshold.</p></section></div></div>
+<section><h2>A harder check</h2>
+<p>Compare the difference between the two daughters at the same end with the difference between their mothers. This cancels the typical length of that end and removes each person’s average. Adding the mothers’ difference reduced squared error by <strong>16.2%</strong> versus predicting no difference. Each family came from a different study, so lab effects could account for some of the pattern.</p></section>
+<footer><h2>What this tells us</h2>
+<p>A parent’s matching measurement carries information. A regression given that same measurement was competitive. Predicting two generations ahead from the grandparents alone lost much of the signal.</p>
+<p>These are measurements across chromosomes in two families. The test uses other telomere readings from each child for calibration. It cannot tell us how fast a person will age, whether a treatment works or how well a third family would do.</p></footer>
+<p><a href="README.md">Methods and sources</a> · <a href="../birth/demo.html">Birth to age four</a> · <a href="../longitudinal/demo.html">Growth and function</a></p>
+</article></main></html>

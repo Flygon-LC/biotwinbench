@@ -1,0 +1,639 @@
+{
+  "plan": "c6f46a6366c633a29520562af3be7ff67a3a610269c8b34e8e9238b337c3c151",
+  "n": 54,
+  "right_n": 24,
+  "right_source_check": {
+    "slope": -34.863334,
+    "intercept": 141.193634,
+    "r2": 0.182937
+  },
+  "simple": {
+    "rmse": {
+      "mean": 26.549674,
+      "side": 21.833019,
+      "fraction": 19.875181,
+      "common": 19.302009
+    },
+    "gain": {
+      "mean": {
+        "gain": 47.144931,
+        "interval": [
+          24.914937,
+          64.828803
+        ],
+        "worst_omit": 44.75867,
+        "wins": 36,
+        "left": 62.432252,
+        "right": 40.224781
+      },
+      "side": {
+        "gain": 21.841278,
+        "interval": [
+          6.837625,
+          31.77584
+        ],
+        "worst_omit": 19.875389,
+        "wins": 30,
+        "left": 26.687937,
+        "right": 20.343083
+      },
+      "fraction": {
+        "gain": 5.684548,
+        "interval": [
+          -7.722354,
+          12.286862
+        ],
+        "worst_omit": 1.238824,
+        "wins": 30,
+        "left": -6.210629,
+        "right": 8.596888
+      }
+    }
+  },
+  "simple_original": {
+    "rmse": {
+      "mean": 9.415303,
+      "side": 9.069189,
+      "fraction": 8.646411,
+      "common": 8.546749
+    },
+    "gain": {
+      "mean": {
+        "gain": 17.598863,
+        "interval": [
+          -7.575431,
+          37.242357
+        ],
+        "worst_omit": 12.918513,
+        "wins": 29,
+        "left": 22.761331,
+        "right": 13.340396
+      },
+      "side": {
+        "gain": 11.189363,
+        "interval": [
+          -0.183839,
+          20.698281
+        ],
+        "worst_omit": 8.696113,
+        "wins": 28,
+        "left": 16.129024,
+        "right": 7.169705
+      },
+      "fraction": {
+        "gain": 2.292002,
+        "interval": [
+          -3.140248,
+          7.440984
+        ],
+        "worst_omit": 0.258704,
+        "wins": 26,
+        "left": 2.53557,
+        "right": 2.112149
+      }
+    }
+  },
+  "primary": {
+    "linear": {
+      "errors": {
+        "base": {
+          "rmse": 20.164263,
+          "mae": 13.755969,
+          "bias": -0.164516
+        },
+        "geometric": {
+          "rmse": 19.478374,
+          "mae": 13.292502,
+          "bias": -0.227076
+        },
+        "blood": {
+          "rmse": 18.125108,
+          "mae": 12.48652,
+          "bias": 0.247205
+        },
+        "liver": {
+          "rmse": 19.912301,
+          "mae": 13.943495,
+          "bias": -0.002147
+        },
+        "no_length": {
+          "rmse": 18.146972,
+          "mae": 12.624506,
+          "bias": 0.277067
+        },
+        "linked": {
+          "rmse": 19.232192,
+          "mae": 13.355083,
+          "bias": 0.26904
+        }
+      },
+      "tests": {
+        "geometry": {
+          "gain": 6.687311,
+          "interval": [
+            -0.28237,
+            13.192901
+          ],
+          "worst_omit": 5.216191,
+          "wins": 30,
+          "left": 11.40554,
+          "right": 4.055577
+        },
+        "blood": {
+          "gain": 13.412381,
+          "interval": [
+            -10.511743,
+            29.684819
+          ],
+          "worst_omit": 8.093949,
+          "wins": 30,
+          "left": -15.321609,
+          "right": 28.211835
+        },
+        "tissue": {
+          "gain": -4.505106,
+          "interval": [
+            -15.981372,
+            8.356662
+          ],
+          "worst_omit": -6.334922,
+          "wins": 28,
+          "left": 5.463154,
+          "right": -9.639263
+        },
+        "liver_addition": {
+          "gain": -12.589106,
+          "interval": [
+            -36.374228,
+            2.254398
+          ],
+          "worst_omit": -17.773771,
+          "wins": 21,
+          "left": 6.210768,
+          "right": -28.143837
+        },
+        "only_length": {
+          "gain": -12.31797,
+          "interval": [
+            -36.645182,
+            -1.245601
+          ],
+          "worst_omit": -17.200681,
+          "wins": 27,
+          "left": -7.03333,
+          "right": -15.779687
+        },
+        "substitution": {
+          "gain": 0.797764,
+          "interval": [
+            -7.961524,
+            6.563532
+          ],
+          "worst_omit": -0.065559,
+          "wins": 32,
+          "left": 2.228756,
+          "right": -0.089344
+        }
+      }
+    },
+    "quadratic": {
+      "errors": {
+        "base": {
+          "rmse": 21.310555,
+          "mae": 15.903931,
+          "bias": -0.794399
+        },
+        "geometric": {
+          "rmse": 20.276985,
+          "mae": 15.474835,
+          "bias": -1.327917
+        },
+        "blood": {
+          "rmse": 18.93889,
+          "mae": 14.218723,
+          "bias": -1.035641
+        },
+        "liver": {
+          "rmse": 21.018265,
+          "mae": 16.102048,
+          "bias": -0.919588
+        },
+        "no_length": {
+          "rmse": 19.029101,
+          "mae": 14.542663,
+          "bias": -0.627701
+        },
+        "linked": {
+          "rmse": 18.805248,
+          "mae": 14.500247,
+          "bias": -0.072973
+        }
+      },
+      "tests": {
+        "geometry": {
+          "gain": 9.46485,
+          "interval": [
+            -2.196848,
+            19.673317
+          ],
+          "worst_omit": 5.725182,
+          "wins": 28,
+          "left": 4.782672,
+          "right": 11.838207
+        },
+        "blood": {
+          "gain": 12.762689,
+          "interval": [
+            -3.587201,
+            23.537557
+          ],
+          "worst_omit": 8.814334,
+          "wins": 30,
+          "left": 0.146067,
+          "right": 19.669757
+        },
+        "tissue": {
+          "gain": -7.445188,
+          "interval": [
+            -24.106083,
+            3.575253
+          ],
+          "worst_omit": -10.200695,
+          "wins": 24,
+          "left": -7.776133,
+          "right": -7.26401
+        },
+        "liver_addition": {
+          "gain": 1.406316,
+          "interval": [
+            -10.276646,
+            8.383219
+          ],
+          "worst_omit": -0.742791,
+          "wins": 25,
+          "left": 3.81006,
+          "right": -0.229464
+        },
+        "only_length": {
+          "gain": 2.338908,
+          "interval": [
+            -9.422896,
+            12.708601
+          ],
+          "worst_omit": -1.634214,
+          "wins": 31,
+          "left": 5.307942,
+          "right": 0.297266
+        },
+        "substitution": {
+          "gain": 2.524252,
+          "interval": [
+            -5.543981,
+            8.592333
+          ],
+          "worst_omit": 1.667217,
+          "wins": 34,
+          "left": 7.062612,
+          "right": -0.686836
+        }
+      }
+    }
+  },
+  "original": {
+    "linear": {
+      "errors": {
+        "base": {
+          "rmse": 9.140161,
+          "mae": 6.691883,
+          "bias": -0.109314
+        },
+        "geometric": {
+          "rmse": 9.092982,
+          "mae": 6.84931,
+          "bias": 0.263673
+        },
+        "blood": {
+          "rmse": 8.662767,
+          "mae": 6.155275,
+          "bias": 0.192882
+        },
+        "liver": {
+          "rmse": 8.780281,
+          "mae": 6.552788,
+          "bias": -0.083695
+        },
+        "no_length": {
+          "rmse": 8.865223,
+          "mae": 6.609869,
+          "bias": 0.408751
+        },
+        "linked": {
+          "rmse": 8.717608,
+          "mae": 6.458785,
+          "bias": 0.169508
+        }
+      },
+      "tests": {
+        "geometry": {
+          "gain": 1.029675,
+          "interval": [
+            -7.460651,
+            7.288571
+          ],
+          "worst_omit": -1.601682,
+          "wins": 24,
+          "left": 4.523937,
+          "right": -3.414661
+        },
+        "blood": {
+          "gain": 9.238734,
+          "interval": [
+            -0.211672,
+            18.778884
+          ],
+          "worst_omit": 7.484811,
+          "wins": 33,
+          "left": -3.772911,
+          "right": 24.51777
+        },
+        "tissue": {
+          "gain": 6.759602,
+          "interval": [
+            -1.356561,
+            16.736114
+          ],
+          "worst_omit": 5.101839,
+          "wins": 26,
+          "left": 10.552385,
+          "right": 2.305894
+        },
+        "liver_addition": {
+          "gain": -1.27015,
+          "interval": [
+            -12.543535,
+            7.479377
+          ],
+          "worst_omit": -3.442547,
+          "wins": 24,
+          "left": 9.465338,
+          "right": -18.601196
+        },
+        "only_length": {
+          "gain": 3.302472,
+          "interval": [
+            -2.082203,
+            10.004471
+          ],
+          "worst_omit": 1.353438,
+          "wins": 29,
+          "left": 6.266217,
+          "right": -0.618102
+        },
+        "substitution": {
+          "gain": 1.048043,
+          "interval": [
+            -4.413968,
+            4.206364
+          ],
+          "worst_omit": 0.417091,
+          "wins": 32,
+          "left": 1.200175,
+          "right": 0.859919
+        }
+      }
+    },
+    "quadratic": {
+      "errors": {
+        "base": {
+          "rmse": 8.924651,
+          "mae": 6.656679,
+          "bias": -0.089853
+        },
+        "geometric": {
+          "rmse": 8.816966,
+          "mae": 6.626131,
+          "bias": -0.093026
+        },
+        "blood": {
+          "rmse": 8.887293,
+          "mae": 6.463053,
+          "bias": 0.034527
+        },
+        "liver": {
+          "rmse": 8.864321,
+          "mae": 6.66309,
+          "bias": 0.052599
+        },
+        "no_length": {
+          "rmse": 9.260135,
+          "mae": 6.895963,
+          "bias": -0.095882
+        },
+        "linked": {
+          "rmse": 9.22543,
+          "mae": 6.911875,
+          "bias": 0.110076
+        }
+      },
+      "tests": {
+        "geometry": {
+          "gain": 2.398647,
+          "interval": [
+            -0.509992,
+            5.125428
+          ],
+          "worst_omit": 1.673475,
+          "wins": 27,
+          "left": -0.739802,
+          "right": 5.195831
+        },
+        "blood": {
+          "gain": -1.601627,
+          "interval": [
+            -15.138922,
+            6.736562
+          ],
+          "worst_omit": -4.16713,
+          "wins": 32,
+          "left": -11.077952,
+          "right": 7.373064
+        },
+        "tissue": {
+          "gain": -1.077058,
+          "interval": [
+            -4.476094,
+            1.216984
+          ],
+          "worst_omit": -1.786612,
+          "wins": 25,
+          "left": -0.31766,
+          "right": -1.796256
+        },
+        "liver_addition": {
+          "gain": -7.754205,
+          "interval": [
+            -18.602234,
+            -0.453695
+          ],
+          "worst_omit": -10.170937,
+          "wins": 23,
+          "left": -8.116605,
+          "right": -7.34262
+        },
+        "only_length": {
+          "gain": 0.748151,
+          "interval": [
+            -2.654702,
+            3.680472
+          ],
+          "worst_omit": -0.560657,
+          "wins": 31,
+          "left": -0.907134,
+          "right": 2.576276
+        },
+        "substitution": {
+          "gain": -0.263735,
+          "interval": [
+            -5.434965,
+            3.003505
+          ],
+          "worst_omit": -1.615434,
+          "wins": 29,
+          "left": 0.456987,
+          "right": -1.101079
+        }
+      }
+    }
+  },
+  "other_side": {
+    "linear": {
+      "errors": {
+        "blood": {
+          "rmse": 27.450089,
+          "mae": 22.639812,
+          "bias": -12.548911
+        },
+        "linked": {
+          "rmse": 29.638848,
+          "mae": 24.166726,
+          "bias": -21.761636
+        }
+      },
+      "tests": {
+        "liver_addition": {
+          "gain": -16.582971,
+          "interval": [
+            -45.426053,
+            10.799225
+          ],
+          "worst_omit": -20.992562,
+          "wins": 37,
+          "left": 11.975673,
+          "right": -68.602975
+        }
+      }
+    },
+    "quadratic": {
+      "errors": {
+        "blood": {
+          "rmse": 107.787238,
+          "mae": 76.171416,
+          "bias": 69.641621
+        },
+        "linked": {
+          "rmse": 115.235109,
+          "mae": 85.461508,
+          "bias": 79.323828
+        }
+      },
+      "tests": {
+        "liver_addition": {
+          "gain": -14.29703,
+          "interval": [
+            -54.512985,
+            6.874559
+          ],
+          "worst_omit": -25.823703,
+          "wins": 21,
+          "left": -14.943813,
+          "right": 5.367085
+        }
+      }
+    }
+  },
+  "right_only": {
+    "linear": {
+      "errors": {
+        "blood": {
+          "rmse": 21.049307,
+          "mae": 15.944203,
+          "bias": -0.174571
+        },
+        "linked": {
+          "rmse": 24.714063,
+          "mae": 18.877482,
+          "bias": 1.399892
+        }
+      },
+      "tests": {
+        "liver_addition": {
+          "gain": -37.851885,
+          "interval": [
+            -126.893533,
+            -9.09178
+          ],
+          "worst_omit": -61.389984,
+          "wins": 5,
+          "right": -37.851885
+        },
+        "substitution": {
+          "gain": -0.516919,
+          "interval": [
+            -24.867361,
+            8.363161
+          ],
+          "worst_omit": -6.28013,
+          "wins": 9,
+          "right": -0.516919
+        }
+      }
+    },
+    "quadratic": {
+      "errors": {
+        "blood": {
+          "rmse": 26.048728,
+          "mae": 19.055977,
+          "bias": -2.481741
+        },
+        "linked": {
+          "rmse": 25.777943,
+          "mae": 18.003047,
+          "bias": -2.126871
+        }
+      },
+      "tests": {
+        "liver_addition": {
+          "gain": 2.068262,
+          "interval": [
+            -20.115081,
+            23.816729
+          ],
+          "worst_omit": -0.539931,
+          "wins": 15,
+          "right": 2.068262
+        },
+        "substitution": {
+          "gain": -2.323911,
+          "interval": [
+            -27.80172,
+            15.961542
+          ],
+          "worst_omit": -9.934401,
+          "wins": 11,
+          "right": -2.323911
+        }
+      }
+    }
+  },
+  "passed": false
+}

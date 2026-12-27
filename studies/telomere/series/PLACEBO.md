@@ -1,0 +1,5 @@
+# An exact reference after seeing the shuffles
+
+A diagnostic derived after observing the shuffled gains. Assign a person's four values uniformly without replacement to their four original dates. Use a zero-change predictor and the same coefficient of −0.390 applied to the early change rate rescaled by the ratio of theoretical root mean squares. This analytical calculation uses all four values, including the outcome, to describe a scrambled benchmark. It is not a legitimate training procedure for a real forecast.
+
+For each marker, compute the exact expected squared error reduction under that null for the shared and separate version. Check an independent enumeration of all 24 orders for each participant. Use the ratio of expectations rather than averaging per-order ratios. Contrast this result with the earlier refitted simulations and explain why they differ. Supply a local, standard-library-only CSV script that reports aggregate timing controls without network or records in the output. No clinical claims.

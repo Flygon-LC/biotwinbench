@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TeloBench · What a one-year forecast misses</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}body{margin:0;background:#f4f2ea;color:#162c29;font:16px/1.45 system-ui,sans-serif;--green:#006955;--red:#ad421f;font-variant-numeric:tabular-nums}
+main{max-width:730px;padding:24px 20px;margin:auto}header,.line{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+header{view-transition-name:study-header;font:600 12px monospace;letter-spacing:.06em;padding-bottom:13px;border-bottom:1px solid #9cafaa;color:var(--green)}
+::view-transition-group(study-header){animation:none}::view-transition-group(root){animation-duration:.2s}
+article{animation:appear .2s ease-out}@keyframes appear{from{opacity:0;transform:translateY(3px)}}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.035em;line-height:1.02;font-weight:400;margin:22px 0 10px}h1{font-size:clamp(36px,6vw,52px);text-wrap:balance}h2{font-size:28px}
+p{margin:10px 0 18px}section{border:1px solid #cdd7d0;border-radius:14px;background:#fffef9;padding:18px}
+svg{display:block;width:100%;margin:5px 0}svg text{font:17px monospace;fill:#596963}
+path,polyline{fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round}circle{fill:currentColor}
+.real,a{color:var(--green)}.model,output{color:var(--red)}.model polyline{stroke-dasharray:8 5}
+small,footer{font-size:14px;color:#415953}table{border-collapse:collapse;width:100%;font-size:15px;text-align:right}th,td{padding:4px 0}th:first-child{text-align:left}thead{font-size:13px;color:#415953}
+form{border-top:1px solid #d9dfda;padding-top:12px;margin-top:10px}output{font-weight:650;min-width:7ch;text-align:right}.stats b,td,output{position:relative}
+input{width:100%;accent-color:var(--red);margin:4px 0;height:24px;cursor:pointer}
+button{border:1px solid #acbcb3;border-radius:16px;background:#fffef9;padding:6px 13px;font:inherit;color:inherit;cursor:pointer;position:relative;isolation:isolate}
+button:before{content:"";position:absolute;inset:0;border-radius:inherit;background:#d2eade;opacity:0;transition:opacity .18s;z-index:-1}
+button[aria-pressed=true]:before,button:hover:before{opacity:1}.buttons{display:flex;gap:6px;font-size:14px}
+.stats{display:flex;gap:20px;justify-content:space-between;background:#f4f2ea;border-radius:8px;margin-top:14px;padding:9px 13px;font-size:13px}
+.stats b{display:block;font-size:23px;font-weight:550}.stats div:last-child{text-align:right}.stats+small{display:block;margin-top:7px}
+footer{border-top:1px solid #adbeb6;padding-top:12px}
+@media(max-width:500px){main{padding:15px 13px}header{font-size:10px}section{padding:12px}body{font-size:15px}button{font-size:13px;padding:7px 10px}thead{font-size:12px}svg text{font-size:22px}.stats{gap:8px}.stats b{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){animation:none!important;transition:none!important}}
+</style>
+<main>
+<header><span>BIOTWINBENCH / TELOBENCH</span><span>EDINBURGH · 16 INFANTS</span></header>
+<article>
+<h1>What a one-year forecast misses</h1>
+<p>We used birth measurements to forecast telomere length in saliva. The group average at one year came within 1% of the observed value. By the due date, the model had predicted too much shortening.</p>
+<section aria-label="Forecast timing experiment">
+<div class="line"><strong>Telomere length</strong><small>Birth = 100</small></div>
+<svg viewBox="0 0 600 216" role="img" aria-label="Observed and predicted geometric means at three visits. Values appear below.">
+<path d="M65 25H575M65 75H575M65 125H575M65 175H575" style="stroke:#d9dfda;stroke-width:1"/>
+<text x="8" y="31">100</text><text x="20" y="81">90</text><text x="20" y="131">80</text><text x="20" y="181">70</text>
+<g class="real"><polyline points="65,25 310,70.105 565,164.481"/><circle cx="65" cy="25" r="6"/><circle cx="310" cy="70.105" r="6"/><circle cx="565" cy="164.481" r="6"/></g>
+<g class="model" id="trace"><polyline points="65,25 310,124.243 565,167.182"/><circle cx="310" cy="124.243" r="6"/></g>
+<circle cx="565" cy="167.182" r="10" style="stroke:var(--red);fill:none;stroke-width:2"/>
+</svg>
+<table><thead><tr><th>Group mean</th><th>Birth</th><th>Due date</th><th>1 year</th></tr></thead>
+<tbody><tr class="real"><th>● Observed</th><td>100</td><td>91.0</td><td>72.1</td></tr>
+<tr class="model"><th>– Forecast</th><td>100</td><td id="mid">80.2</td><td>71.6</td></tr></tbody></table>
+<small>Geometric means. Visits are spaced equally for display. The last two visits are at approximately 40 weeks postmenstrual age and one year corrected age.</small>
+<form id="timing" hidden>
+<div class="line"><label for="share">Drift before the due date</label><output for="share" id="pct">65.1%</output></div>
+<input type="range" min="0" max="100" step="any" id="share" value="65.091">
+<div class="buttons"><button type="button" aria-pressed="true">Original</button><button type="button" aria-pressed="false">Constant rate</button><button type="button" aria-pressed="false">Reversed</button></div>
+</form>
+<div class="stats" aria-live="polite"><div>Two-visit error<b class="model" id="error">0.0526</b></div><div>One-year forecast<b>71.6</b></div></div>
+<small>Mean squared error across children and both follow-ups on the log scale. Lower is better.</small>
+</section>
+<h2>Two mistakes canceled out</h2>
+<p>The original model put 65% of the modeled log decline before the due date. Spreading it evenly over time puts 17% there, predicts 93.6 at the due date and reduces two-visit error from 0.0526 to 0.0450. Every child’s one-year forecast stays identical.</p>
+<p>The sample is too small to resolve which curve predicts better. What it shows for certain is that checking only the last visit cannot distinguish these curves.</p>
+<footer>Exploratory analysis of 16 preterm children with all three visits. Infant development differs from adult aging. <a href="README.md">Methods and checks</a> · <a href="https://doi.org/10.34770/s1z7-fh55">Public data</a></footer>
+</article></main>
+<script>
+const data={"origin": 0.650907, "constant": 0.173291, "mse": 0.052605, "total": -0.324638, "bias": -0.126713, "mid": 80.151303},get=id=>document.getElementById(id),slider=get('share'),buttons=[...document.querySelectorAll('button')];
+const stops=[data.origin,data.constant,1-data.origin];
+function show(f){
+ const delta=(f-data.origin)*data.total,mid=data.mid*Math.exp(delta),y=(105-mid)*5;
+ const trace=get('trace'),line=trace.querySelector('polyline');
+ const motion=trace.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function write(id,value){
+    const node=get(id);
+    if(!motion){node.textContent=value;return}
+    const old=node.lastChild.textContent,ghost=document.createElement('span'),fresh=document.createElement('span');
+    ghost.textContent=old;ghost.setAttribute('aria-hidden','true');
+    ghost.style.cssText='position:absolute;right:0;pointer-events:none';
+    fresh.textContent=value;node.replaceChildren(ghost,fresh);
+    ghost.animate([{opacity:1},{opacity:0}],180).finished.finally(()=>ghost.remove());
+    fresh.animate([{opacity:0},{opacity:1}],180)
+ }
+ const change=()=>{line.points[1].y=y;trace.querySelector('circle').setAttribute('cy',y);
+ write('mid',mid.toFixed(1));write('pct',(100*f).toFixed(1)+'%');
+ write('error',(data.mse+delta*data.bias+delta*delta/2).toFixed(4))};
+ buttons.forEach((button,i)=>button.setAttribute('aria-pressed',Math.abs(stops[i]-f)<.00001));
+ if(!motion){change();return}
+ const outgoing=trace.cloneNode(true);outgoing.removeAttribute('id');outgoing.setAttribute('aria-hidden','true');
+ trace.before(outgoing);change();
+ outgoing.animate([{opacity:1},{opacity:0}],180).finished.finally(()=>outgoing.remove());
+ trace.animate([{opacity:.2},{opacity:1}],180)
+}
+slider.addEventListener('input',()=>show(slider.valueAsNumber/100));
+buttons.forEach((button,i)=>button.onclick=()=>{slider.value=stops[i]*100;show(stops[i])});
+get('timing').hidden=false;
+</script></html>

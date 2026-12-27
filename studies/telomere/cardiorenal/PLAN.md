@@ -1,0 +1,23 @@
+# Do measured heart and kidney signals improve a telomere-linked forecast?
+
+Local analysis plan, 27 December 2026. Written after reading prior studies, checking headers and weights and inspecting previous TeloBench analyses, before fitting any model with these new marker files. This is a retrospective extension. Earlier TeloBench tests used these survey outcomes, routine measurements and T/S. The marker associations are in the literature. This is neither prospectively registered nor a discovery sample. Use only for statistical benchmarking.
+
+## Transfer
+
+Use the 2019 NCHS public mortality linkage. Fit only on NHANES 1999–2000 participants. Lock coefficients, scales and penalty choices. Score 2001–02 and 2003–04 separately. Do not pool these tests or adapt to them. Use age 40–79 at examination, exam and all three new assay weights positive, linkage eligible, complete routine labs, BMI, age, sex, smoking as in the earlier survival study. Require positive SSCYST, SSBNP and SSTNT. Keep the CDC detection-limit substitutions. Also require positive TELOMEAN in the two cycles where it is available. One fixed row set per cycle for all principal comparisons. Follow-up starts at exam, count death by month 120 inclusive. Require known 15-year status for the trajectory check. Months may be perturbed. Repeat the scoring with SSBNP two-year assay weights as a sensitivity check. The primary target is prediction for observed participants with equal weight. No inference to the US population.
+
+## Models
+
+Score mean squared probability error (Brier loss), lower is better. Fit separate ridge logistic models with training-only scaling and five-fold penalty selection by survey sampling unit on training Brier loss. Use log laboratory values, age, sex, smoking, BMI, age and BMI curvature and age by sex. Include the same routine blood and chemistry panel used in survival. Use flexible alternatives adding squared log lab readings and their products with age. Compare against separately tuned boosted trees as an additional challenge. Model families see the same participants. No test calibration.
+
+First measure information from each source. Refit with the routine panel alone, plus cystatin C, plus both cardiac markers, and plus all three. Use both forward test cycles. Then isolate functional form. Include a product of standardized log cystatin C and the mean standardized log cardiac markers to test whether coincident elevations help over a flexible refitted additive fit. Use both forward cycles. Never credit a gain from more measurements to that product.
+
+In the first test cycle only, add log T/S to the complete flexible model, then allow shorter telomeres to modify the response to the three markers through products. Compare both to the corresponding full model without T/S, and test the products against the additive T/S fit. No substitute for missing T/S in 2003–04. As a diagnostic, forecast log cystatin C itself with and without T/S given routine data. That is a same-exam check. It cannot replicate a follow-up kidney study.
+
+## Decision and stress tests
+
+Use control minus candidate loss so positive values favor the candidate. For each claim require the lower end of the paired 95% interval above zero against each specified simpler alternative, in each applicable wave. A robust joint marker result must beat routine plus either single block in the flexible fits, with the direction retained using trees. A separate test for the cardiac block is its addition to routine plus cystatin C. The kidney block faces routine plus cardiac markers. A T/S or interaction claim must additionally beat its corresponding refitted additive comparison and would still need another study. Several comparisons, no multiplicity correction. No causal claim even on success.
+
+Use at least 500 paired draws with training and test units resampled independently within strata. For m units, draw m−1 with replacement and multiply counts by m/(m−1). Keep singletons unchanged. Refit training preprocessing and ridge coefficients, conditioning on the training-selected penalties. Trees use a separate fixed-prediction check. Report absolute scores, calibration in the large, and failures.
+
+As diagnostics check transfer of separately forecast 5-, 10- and 15-year survival probabilities constrained to be nonincreasing over time, change the cardiac assay from troponin T to Abbott troponin I on complete cases, split the cardiac pair, and shuffle cardiac readings jointly within five-year age and sex groups in each test cycle. Shuffling tests linkage to the same person, without identifying a mechanism. These analyses cannot rescue the main comparisons. Publish only aggregates, leave ranking archives untouched.

@@ -1,0 +1,3 @@
+# Does the ceiling depend on the extremes?
+
+After seeing the two ceilings just above 2%, repeat the exhaustive search with the first and last 5% of the ordered children each sharing a fitted value. Round the minimum size up. This is a relaxation of requiring every plateau to contain that many children. A bound for this larger class also applies to any decreasing rule in these families that cannot isolate smaller groups at either extreme. Repeat with 1% and 10%. Use an independent order sweep and a separate pooling algorithm. Hold the published nested forecasts fixed. Do not identify children or publish any actual score cutpoints.

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which signals travel? · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+body{background:#f8f7f0;color:#152f32;margin:0 auto;padding:0 20px 32px;max-width:916px;font:16px/1.45 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0 15px;view-transition-name:brand;border-bottom:1px solid #aab8b0}
+header b{font-size:20px;letter-spacing:-.04em}
+header span,small{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase}
+h1,h2,.number{font:400 clamp(38px,5.6vw,60px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:27px 0 14px}
+h2{font-size:32px;margin:0}
+p{margin:10px 0}.intro{font-size:18px;max-width:735px}
+input{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:22px 0 12px}
+label{cursor:pointer;font-size:14px;font-weight:600;text-align:center;padding:10px 4px;border-radius:8px;border:1px solid #b6c4ba;position:relative;isolation:isolate;touch-action:manipulation}
+label:before{content:"";position:absolute;inset:0;background:#bce7c5;z-index:-1;border-radius:inherit;opacity:0;transition:opacity .18s}
+.pages,.bars{display:grid}
+.pages{background:#17313b;color:#fffdf6;border-radius:17px;padding:19px 27px}
+.view,.barpage{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s}
+.view{display:grid;grid-template-columns:1fr 1.5fr;gap:30px;align-items:center;font-size:15px}
+%%css%%
+.number{font-size:64px;margin:10px 0;color:#a2e5cd}
+.ci,.call,.pair span{font:12px/1.5 ui-monospace,monospace}
+.ci{color:#b2ded4}svg{display:block;width:100%;font:14px system-ui,sans-serif;fill:#d2e1de}.view div{min-width:0}.legend{font-size:14px;text-align:center;display:flex;justify-content:space-around}.legend b{color:#a2e5cd}.legend span{color:#ffd28d}
+.caption,footer{font-size:14px;color:#42595a}.caption{max-width:795px}
+section{padding:26px 0 12px;margin-top:24px;border-top:1px solid #aab8b0}
+section .tabs{grid-template-columns:1fr 1fr}.bars{background:#e2ece4;border-radius:16px;padding:16px 23px}
+.pair{display:grid;grid-template-columns:1.25fr 1fr 1fr;border-bottom:1px solid #bccdc1;gap:7px;align-items:center;padding:9px 0;text-align:right}
+.pair>:first-child{text-align:left}
+.pair strong{font:400 30px Georgia,serif;color:#095748}
+.pair span{display:block;font-size:12px;color:#3d5c52}
+.barpage p{max-width:680px;margin:16px 0 2px}
+footer{border-top:1px solid #aab8b0;margin-top:18px;padding:15px 0}
+a{color:#105146;text-underline-offset:3px}a:hover{color:#0a685a}
+@media(max-width:770px){
+body{padding:0 12px 24px;max-width:510px}.intro{font-size:16px}header span,small{font-size:10px}
+.tabs{grid-template-columns:1fr 1fr}.pages,.bars{padding:15px}.view{grid-template-columns:1fr;gap:12px;grid-template-rows:auto 1fr;align-items:start}
+.number{font-size:47px}.legend{font-size:12px}
+.pair{font-size:13px;grid-template-columns:1fr 1fr 1fr}.pair span{font-size:10px}.pair strong{font-size:21px}.barpage p{font-size:14px}
+h2{font-size:28px}label{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){main{animation:enter .2s ease-out}@keyframes enter{from{opacity:0;transform:translateY(3px)}}::view-transition-group(*){animation-duration:.2s}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){transition:none!important;animation:none!important}}
+.plot{align-self:center}.number{font-variant-numeric:tabular-nums}.box{border-left:4px solid #bd7758;padding:1px 16px;margin:18px 0}.scale{font-size:13px}.pair{grid-template-columns:1.1fr 1fr 1fr}.pair small{letter-spacing:0}.pair strong{font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(121px,1fr));gap:6px;margin:18px 0}.tiles div{background:#d4ebdf;padding:12px;border-radius:7px}.tiles div.loss{background:#fae1c7}.tiles b{display:block;font:24px Georgia,serif}.tiles small{font-size:11px}.pair{grid-template-columns:1fr 1fr 1fr}.pair strong{font-size:clamp(20px,4vw,29px)}.extra{font-size:15px;line-height:1.5;max-width:800px}.view .extra{grid-column:1/-1;border-top:1px solid #608487;padding-top:13px}.view{row-gap:14px}.call{color:#9ce5c9}.pair strong:last-child{color:#834410}
+</style></head>
+<body><header><b>BioTwinBench</b><span>TeloBench · Research</span></header>
+<main>
+<h1>Which signals travel?</h1>
+<p class="intro">A model learns from one country, then forecasts five-year survival in another. Does a blood test tell us more than asking people about their health, walking and stairs?</p>
+<div class="box"><p><b>Three routine blood tests helped. Telomere length added little.</b> The gains changed with age and model choice. All comparisons below use the same people on both sides of each test.</p></div>
+<h2>Change the evidence</h2>
+%%inputs%%<div class="tabs">%%labels%%</div>
+<div class="pages">%%views%%</div>
+<p class="caption">Relative reduction in Brier error, the average squared error in predicted probabilities. The horizontal line spans a paired 95% resampling interval. A dot to the right of zero means lower error. These percentages measure forecast improvement, not a change in survival.</p>
+<section>
+<h2>Send the model the other way</h2>
+<p>Start with age, sex, smoking history and three health questions. Add CRP, creatinine and glucose. Then add the blood telomere measurement. Each step gets its own fit on the training country.</p>
+%%choices%%<div class="tabs">%%names%%</div>
+<div class="bars">%%bars%%</div>
+<p class="caption">Adults aged 61 to under 85. A prediction of 15% means that the model expects 15 deaths per 100 people over five years. The average can be wrong even when the model ranks people well.</p>
+</section>
+<section>
+<h2>Will the result hold up?</h2>
+<p>Keep the Costa Rican model fixed. Test the routine blood panel in four other US surveys, ages 61–79. These surveys do not test telomere length.</p>
+<div class="tiles">%%tiles%%</div>
+<p>All four gains were positive in the main regression. In 2009–10, the separate check chosen in advance, boosted trees did worse with blood tests. The stricter test failed.</p>
+<div class="box"><p><b>The calibration problem</b></p><p>%%drift%%</p></div>
+</section>
+<footer>Unranked retrospective research · No individual advice<br>
+<a href="https://doi.org/10.1371/journal.pone.0152486">Costa Rica study</a> · <a href="https://wwwn.cdc.gov/nchs/nhanes/Nhanes3/DataFiles.aspx">NHANES III</a> · <a href="https://www.cdc.gov/nchs/data-linkage/mortality-public.htm">Mortality linkage</a> · <a href="README.md">Methods and limitations</a>
+</footer></main></body></html>

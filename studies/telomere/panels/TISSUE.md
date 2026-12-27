@@ -1,0 +1,5 @@
+# One more study after the overlap check
+
+[Published work](https://pmc.ncbi.nlm.nih.gov/articles/PMC3198572/) explicitly reports overlapping samples between GSE14333 and GSE17536. The latter motivated the choice of colorectal tissue. Keep the earlier scores, flag the 290-sample set and exclude it entirely from independent follow-up claims. This does not imply leakage into neuroblastoma fitting.
+
+Before computing results on the next series, keep the exact same models, training panel, coverage check and decision rule from COLON. Evaluate the 104 microdissected colorectal tumors of GSE21510. We have only examined study design, source, tissue and sample counts here. This shifts the tissue preparation and reduces reliance on mixed bulk tissue. Show the 19 homogenized tumors and 25 normal homogenates separately with no extra requirement. Never pool the samples. A different preparation can alter the measurements themselves. Treat this as a further challenge motivated by the known overlap. A passing result in this series cannot extend the claim to a clinical outcome or healthy aging.

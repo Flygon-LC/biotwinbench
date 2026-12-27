@@ -1,0 +1,772 @@
+{
+  "tuning": {
+    "plain": 0.1,
+    "plainC": 0.1,
+    "plainK": 0.1,
+    "plainG": 0.1,
+    "plainCK": 0.1,
+    "plainCG": 0.1,
+    "plainKG": 0.1,
+    "plainCKG": 0.1,
+    "rich": 0.1,
+    "richCKG": 0.1,
+    "boost": 3,
+    "boostCKG": 2
+  },
+  "2003": {
+    "n": 1110,
+    "events": 146,
+    "metrics": {
+      "plain": {
+        "mean": 0.1511109,
+        "auc": 0.7378538,
+        "brier": 0.1058657
+      },
+      "plainC": {
+        "mean": 0.1503894,
+        "auc": 0.7482166,
+        "brier": 0.1048809
+      },
+      "plainK": {
+        "mean": 0.145333,
+        "auc": 0.7474883,
+        "brier": 0.1030256
+      },
+      "plainG": {
+        "mean": 0.1522744,
+        "auc": 0.7417865,
+        "brier": 0.10577
+      },
+      "plainCK": {
+        "mean": 0.1449099,
+        "auc": 0.7542346,
+        "brier": 0.1022396
+      },
+      "plainCG": {
+        "mean": 0.1514139,
+        "auc": 0.7507674,
+        "brier": 0.1048149
+      },
+      "plainKG": {
+        "mean": 0.1463856,
+        "auc": 0.7505222,
+        "brier": 0.1029382
+      },
+      "plainCKG": {
+        "mean": 0.1458527,
+        "auc": 0.7559754,
+        "brier": 0.1021776
+      },
+      "rich": {
+        "mean": 0.1511109,
+        "auc": 0.7378538,
+        "brier": 0.1058657
+      },
+      "richCKG": {
+        "mean": 0.1448696,
+        "auc": 0.7695888,
+        "brier": 0.0995767
+      },
+      "boost": {
+        "mean": 0.1373722,
+        "auc": 0.7003673,
+        "brier": 0.1080109
+      },
+      "boostCKG": {
+        "mean": 0.143747,
+        "auc": 0.7153946,
+        "brier": 0.104147
+      }
+    },
+    "comparisons": {
+      "plain": {
+        "control": "plain",
+        "gain": 3.4837884,
+        "interval": [
+          2.2587403,
+          4.7762404
+        ]
+      },
+      "rich": {
+        "control": "rich",
+        "gain": 5.9405841,
+        "interval": [
+          4.1468738,
+          7.7319307
+        ]
+      },
+      "boost": {
+        "control": "boost",
+        "gain": 3.5773378,
+        "interval": [
+          0.986082,
+          6.3213031
+        ]
+      },
+      "single": {
+        "control": "plainK",
+        "gain": 0.8231392,
+        "interval": [
+          0.5543462,
+          1.0796062
+        ]
+      },
+      "pair": {
+        "control": "plainCK",
+        "gain": 0.0606411,
+        "interval": [
+          -0.0646547,
+          0.1773532
+        ]
+      }
+    }
+  },
+  "2005": {
+    "n": 982,
+    "events": 107,
+    "metrics": {
+      "plain": {
+        "mean": 0.1427028,
+        "auc": 0.7505527,
+        "brier": 0.0903128
+      },
+      "plainC": {
+        "mean": 0.1421886,
+        "auc": 0.7498692,
+        "brier": 0.0901258
+      },
+      "plainK": {
+        "mean": 0.1398785,
+        "auc": 0.7503338,
+        "brier": 0.0888247
+      },
+      "plainG": {
+        "mean": 0.1444342,
+        "auc": 0.7495754,
+        "brier": 0.0904644
+      },
+      "plainCK": {
+        "mean": 0.1395908,
+        "auc": 0.7503765,
+        "brier": 0.0887165
+      },
+      "plainCG": {
+        "mean": 0.1437051,
+        "auc": 0.7489346,
+        "brier": 0.0902644
+      },
+      "plainKG": {
+        "mean": 0.1414503,
+        "auc": 0.7498531,
+        "brier": 0.0889883
+      },
+      "plainCKG": {
+        "mean": 0.1409955,
+        "auc": 0.7496182,
+        "brier": 0.0888654
+      },
+      "rich": {
+        "mean": 0.1427028,
+        "auc": 0.7505527,
+        "brier": 0.0903128
+      },
+      "richCKG": {
+        "mean": 0.1410049,
+        "auc": 0.7614526,
+        "brier": 0.0886761
+      },
+      "boost": {
+        "mean": 0.1305461,
+        "auc": 0.7128491,
+        "brier": 0.092811
+      },
+      "boostCKG": {
+        "mean": 0.1403368,
+        "auc": 0.7311509,
+        "brier": 0.0927331
+      }
+    },
+    "comparisons": {
+      "plain": {
+        "control": "plain",
+        "gain": 1.6025654,
+        "interval": [
+          -0.1942739,
+          3.7191196
+        ]
+      },
+      "rich": {
+        "control": "rich",
+        "gain": 1.8122179,
+        "interval": [
+          -1.0430076,
+          4.8784136
+        ]
+      },
+      "boost": {
+        "control": "boost",
+        "gain": 0.0839377,
+        "interval": [
+          -3.4162993,
+          4.1592316
+        ]
+      },
+      "single": {
+        "control": "plainK",
+        "gain": -0.0458295,
+        "interval": [
+          -0.4537378,
+          0.2505741
+        ]
+      },
+      "pair": {
+        "control": "plainCK",
+        "gain": -0.16782,
+        "interval": [
+          -0.3328424,
+          -0.0429574
+        ]
+      }
+    }
+  },
+  "2007": {
+    "n": 1397,
+    "events": 146,
+    "metrics": {
+      "plain": {
+        "mean": 0.1461004,
+        "auc": 0.711335,
+        "brier": 0.0898516
+      },
+      "plainC": {
+        "mean": 0.1444765,
+        "auc": 0.716175,
+        "brier": 0.0894176
+      },
+      "plainK": {
+        "mean": 0.1402971,
+        "auc": 0.7267966,
+        "brier": 0.087577
+      },
+      "plainG": {
+        "mean": 0.1477041,
+        "auc": 0.7133115,
+        "brier": 0.0898105
+      },
+      "plainCK": {
+        "mean": 0.1391608,
+        "auc": 0.7310207,
+        "brier": 0.0873327
+      },
+      "plainCG": {
+        "mean": 0.1458936,
+        "auc": 0.718146,
+        "brier": 0.0893856
+      },
+      "plainKG": {
+        "mean": 0.141738,
+        "auc": 0.7286116,
+        "brier": 0.0875115
+      },
+      "plainCKG": {
+        "mean": 0.1404598,
+        "auc": 0.7327125,
+        "brier": 0.0872762
+      },
+      "rich": {
+        "mean": 0.1461004,
+        "auc": 0.711335,
+        "brier": 0.0898516
+      },
+      "richCKG": {
+        "mean": 0.1409068,
+        "auc": 0.7364903,
+        "brier": 0.0875061
+      },
+      "boost": {
+        "mean": 0.1314895,
+        "auc": 0.7069413,
+        "brier": 0.0900143
+      },
+      "boostCKG": {
+        "mean": 0.1414823,
+        "auc": 0.7058271,
+        "brier": 0.0899761
+      }
+    },
+    "comparisons": {
+      "plain": {
+        "control": "plain",
+        "gain": 2.866298,
+        "interval": [
+          1.7159533,
+          3.9528438
+        ]
+      },
+      "rich": {
+        "control": "rich",
+        "gain": 2.610407,
+        "interval": [
+          -0.0966644,
+          4.9979457
+        ]
+      },
+      "boost": {
+        "control": "boost",
+        "gain": 0.0424942,
+        "interval": [
+          -3.0979847,
+          2.9638935
+        ]
+      },
+      "single": {
+        "control": "plainK",
+        "gain": 0.3435232,
+        "interval": [
+          0.0088218,
+          0.6429555
+        ]
+      },
+      "pair": {
+        "control": "plainCK",
+        "gain": 0.0646934,
+        "interval": [
+          -0.1069348,
+          0.1652918
+        ]
+      }
+    }
+  },
+  "2009": {
+    "n": 1362,
+    "events": 119,
+    "metrics": {
+      "plain": {
+        "mean": 0.1434806,
+        "auc": 0.7387724,
+        "brier": 0.0766555
+      },
+      "plainC": {
+        "mean": 0.1418937,
+        "auc": 0.7468344,
+        "brier": 0.0759223
+      },
+      "plainK": {
+        "mean": 0.1379708,
+        "auc": 0.7490248,
+        "brier": 0.0757629
+      },
+      "plainG": {
+        "mean": 0.1450309,
+        "auc": 0.7407533,
+        "brier": 0.0767311
+      },
+      "plainCK": {
+        "mean": 0.1368052,
+        "auc": 0.7561335,
+        "brier": 0.0751843
+      },
+      "plainCG": {
+        "mean": 0.1432562,
+        "auc": 0.7484265,
+        "brier": 0.0759888
+      },
+      "plainKG": {
+        "mean": 0.1393599,
+        "auc": 0.7502383,
+        "brier": 0.0758318
+      },
+      "plainCKG": {
+        "mean": 0.1380529,
+        "auc": 0.7571949,
+        "brier": 0.0752459
+      },
+      "rich": {
+        "mean": 0.1434806,
+        "auc": 0.7387724,
+        "brier": 0.0766555
+      },
+      "richCKG": {
+        "mean": 0.1384665,
+        "auc": 0.7435521,
+        "brier": 0.0761245
+      },
+      "boost": {
+        "mean": 0.1294287,
+        "auc": 0.7157866,
+        "brier": 0.0768443
+      },
+      "boostCKG": {
+        "mean": 0.1377621,
+        "auc": 0.6944435,
+        "brier": 0.0788242
+      }
+    },
+    "comparisons": {
+      "plain": {
+        "control": "plain",
+        "gain": 1.838784,
+        "interval": [
+          0.5581023,
+          3.0791297
+        ]
+      },
+      "rich": {
+        "control": "rich",
+        "gain": 0.6926404,
+        "interval": [
+          -2.6743331,
+          3.587978
+        ]
+      },
+      "boost": {
+        "control": "boost",
+        "gain": -2.5764754,
+        "interval": [
+          -6.7050887,
+          0.8556419
+        ]
+      },
+      "single": {
+        "control": "plainK",
+        "gain": 0.6823192,
+        "interval": [
+          -0.3437423,
+          0.8940305
+        ]
+      },
+      "pair": {
+        "control": "plainCK",
+        "gain": -0.0819945,
+        "interval": [
+          -0.2580119,
+          0.0563375
+        ]
+      }
+    }
+  },
+  "2009_all": {
+    "n": 1726,
+    "events": 252,
+    "metrics": {
+      "plain": {
+        "mean": 0.1629411,
+        "auc": 0.7951638,
+        "brier": 0.1082427
+      },
+      "plainC": {
+        "mean": 0.1603361,
+        "auc": 0.7973741,
+        "brier": 0.1080098
+      },
+      "plainK": {
+        "mean": 0.1611126,
+        "auc": 0.8006087,
+        "brier": 0.1051123
+      },
+      "plainG": {
+        "mean": 0.1646106,
+        "auc": 0.796592,
+        "brier": 0.1080347
+      },
+      "plainCK": {
+        "mean": 0.1590267,
+        "auc": 0.8032538,
+        "brier": 0.104976
+      },
+      "plainCG": {
+        "mean": 0.1618137,
+        "auc": 0.7988951,
+        "brier": 0.1078235
+      },
+      "plainKG": {
+        "mean": 0.1626285,
+        "auc": 0.8017946,
+        "brier": 0.1049294
+      },
+      "plainCKG": {
+        "mean": 0.1604002,
+        "auc": 0.8042606,
+        "brier": 0.104807
+      },
+      "rich": {
+        "mean": 0.1629411,
+        "auc": 0.7951638,
+        "brier": 0.1082427
+      },
+      "richCKG": {
+        "mean": 0.1657638,
+        "auc": 0.8016546,
+        "brier": 0.1043312
+      },
+      "boost": {
+        "mean": 0.156921,
+        "auc": 0.7633249,
+        "brier": 0.1110397
+      },
+      "boostCKG": {
+        "mean": 0.1612567,
+        "auc": 0.7652996,
+        "brier": 0.1093562
+      }
+    },
+    "comparisons": {
+      "plain": {
+        "control": "plain",
+        "gain": 3.1740723,
+        "interval": [
+          2.0749486,
+          4.235431
+        ]
+      },
+      "rich": {
+        "control": "rich",
+        "gain": 3.6136455,
+        "interval": [
+          1.1227147,
+          5.895948
+        ]
+      },
+      "boost": {
+        "control": "boost",
+        "gain": 1.5160933,
+        "interval": [
+          -1.3005285,
+          4.0266883
+        ]
+      },
+      "single": {
+        "control": "plainK",
+        "gain": 0.290412,
+        "interval": [
+          0.0759545,
+          0.5063472
+        ]
+      },
+      "pair": {
+        "control": "plainKG",
+        "gain": 0.1166243,
+        "interval": [
+          -0.068777,
+          0.2099706
+        ]
+      }
+    }
+  },
+  "pooled": {
+    "n": 4851,
+    "events": 518,
+    "metrics": {
+      "plain": {
+        "mean": 0.1458235,
+        "auc": 0.7347311,
+        "brier": 0.0899042
+      },
+      "plainC": {
+        "mean": 0.1446412,
+        "auc": 0.7406375,
+        "brier": 0.0893102
+      },
+      "plainK": {
+        "mean": 0.1407115,
+        "auc": 0.7436159,
+        "brier": 0.0880475
+      },
+      "plainG": {
+        "mean": 0.1473374,
+        "auc": 0.7364406,
+        "brier": 0.0899224
+      },
+      "plainCK": {
+        "mean": 0.139902,
+        "auc": 0.7482751,
+        "brier": 0.0876129
+      },
+      "plainCG": {
+        "mean": 0.1459732,
+        "auc": 0.7418692,
+        "brier": 0.0893326
+      },
+      "plainKG": {
+        "mean": 0.1420755,
+        "auc": 0.7449144,
+        "brier": 0.0880611
+      },
+      "plainCKG": {
+        "mean": 0.1411265,
+        "auc": 0.7493644,
+        "brier": 0.0876299
+      },
+      "rich": {
+        "mean": 0.1458235,
+        "auc": 0.7347311,
+        "brier": 0.0899042
+      },
+      "richCKG": {
+        "mean": 0.1411482,
+        "auc": 0.7531626,
+        "brier": 0.0873093
+      },
+      "boost": {
+        "mean": 0.132066,
+        "auc": 0.709451,
+        "brier": 0.0910007
+      },
+      "boostCKG": {
+        "mean": 0.1407241,
+        "auc": 0.712181,
+        "brier": 0.0906457
+      }
+    },
+    "comparisons": {
+      "plain": {
+        "control": "plain",
+        "gain": 2.5297153,
+        "interval": [
+          1.847116,
+          3.1971999
+        ]
+      },
+      "rich": {
+        "control": "rich",
+        "gain": 2.8862889,
+        "interval": [
+          1.6219546,
+          4.1097476
+        ]
+      },
+      "boost": {
+        "control": "boost",
+        "gain": 0.3901497,
+        "interval": [
+          -1.2791503,
+          1.9684512
+        ]
+      },
+      "single": {
+        "control": "plainK",
+        "gain": 0.4742751,
+        "interval": [
+          0.3399416,
+          0.6112012
+        ]
+      },
+      "pair": {
+        "control": "plainCK",
+        "gain": -0.0193925,
+        "interval": [
+          -0.0858492,
+          0.0466672
+        ]
+      }
+    }
+  },
+  "pooled_all": {
+    "n": 6252,
+    "events": 1054,
+    "metrics": {
+      "plain": {
+        "mean": 0.1708277,
+        "auc": 0.7829622,
+        "brier": 0.1216394
+      },
+      "plainC": {
+        "mean": 0.1688536,
+        "auc": 0.7852233,
+        "brier": 0.1212722
+      },
+      "plainK": {
+        "mean": 0.1686887,
+        "auc": 0.7852384,
+        "brier": 0.1188705
+      },
+      "plainG": {
+        "mean": 0.1723597,
+        "auc": 0.7840579,
+        "brier": 0.1214609
+      },
+      "plainCK": {
+        "mean": 0.1671485,
+        "auc": 0.7872664,
+        "brier": 0.1186179
+      },
+      "plainCG": {
+        "mean": 0.1702118,
+        "auc": 0.7861339,
+        "brier": 0.1211187
+      },
+      "plainKG": {
+        "mean": 0.1700809,
+        "auc": 0.7860414,
+        "brier": 0.1187189
+      },
+      "plainCKG": {
+        "mean": 0.1684103,
+        "auc": 0.787989,
+        "brier": 0.1184834
+      },
+      "rich": {
+        "mean": 0.1708277,
+        "auc": 0.7829622,
+        "brier": 0.1216394
+      },
+      "richCKG": {
+        "mean": 0.172948,
+        "auc": 0.7928334,
+        "brier": 0.1170011
+      },
+      "boost": {
+        "mean": 0.1615049,
+        "auc": 0.7342161,
+        "brier": 0.1256611
+      },
+      "boostCKG": {
+        "mean": 0.1678705,
+        "auc": 0.7617847,
+        "brier": 0.1222504
+      }
+    },
+    "comparisons": {
+      "plain": {
+        "control": "plain",
+        "gain": 2.5945557,
+        "interval": [
+          2.0847751,
+          3.0989793
+        ]
+      },
+      "rich": {
+        "control": "rich",
+        "gain": 3.8131511,
+        "interval": [
+          2.8505194,
+          4.7233225
+        ]
+      },
+      "boost": {
+        "control": "boost",
+        "gain": 2.7141965,
+        "interval": [
+          1.5856224,
+          3.8397191
+        ]
+      },
+      "single": {
+        "control": "plainK",
+        "gain": 0.3256782,
+        "interval": [
+          0.1978905,
+          0.4575162
+        ]
+      },
+      "pair": {
+        "control": "plainCK",
+        "gain": 0.1134162,
+        "interval": [
+          0.0605709,
+          0.1555871
+        ]
+      }
+    }
+  }
+}

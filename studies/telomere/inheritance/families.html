@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why three families matter · TeloBench</title>
+<style>
+@view-transition{navigation:auto}*{box-sizing:border-box}
+body{background:#f8f7f0;color:#152f32;margin:0 auto;padding:0 20px 32px;max-width:860px;font:16px/1.45 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;padding:20px 0 15px;view-transition-name:brand;border-bottom:1px solid #aab8b0}
+header,small{font:600 12px/1.4 ui-monospace,monospace}
+h1,h2,strong{font:400 clamp(38px,6.2vw,65px)/1.04 Georgia,serif;letter-spacing:-.04em;margin:25px 0 15px}
+h2{font-size:32px;margin:0}strong{font:600 16px/1.4 ui-monospace,monospace;margin:0;letter-spacing:0}
+p{margin:10px 0}.intro{font-size:18px;max-width:710px}
+input{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:22px 0 12px}
+label{cursor:pointer;font-size:14px;font-weight:600;text-align:center;padding:10px 4px;border-radius:8px;border:1px solid #b6c4ba;position:relative;isolation:isolate}
+label:before{content:"";position:absolute;inset:0;background:#c1e9b4;z-index:-1;border-radius:inherit;opacity:0;transition:opacity .18s}
+.pages{display:grid;background:#12333b;color:#fffdf6;border-radius:15px;padding:24px}
+.view{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s;display:flex;flex-direction:column}
+#primary:checked~.pages .primary{opacity:1;visibility:visible;transition-delay:0s}
+        #primary:checked~.tabs [for=primary]::before{opacity:1}
+        #primary:focus-visible~.tabs [for=primary]{outline:2px solid #093249;outline-offset:3px}#selected:checked~.pages .selected{opacity:1;visibility:visible;transition-delay:0s}
+        #selected:checked~.tabs [for=selected]::before{opacity:1}
+        #selected:focus-visible~.tabs [for=selected]{outline:2px solid #093249;outline-offset:3px}#excluded:checked~.pages .excluded{opacity:1;visibility:visible;transition-delay:0s}
+        #excluded:checked~.tabs [for=excluded]::before{opacity:1}
+        #excluded:focus-visible~.tabs [for=excluded]{outline:2px solid #093249;outline-offset:3px}#no_age:checked~.pages .no_age{opacity:1;visibility:visible;transition-delay:0s}
+        #no_age:checked~.tabs [for=no_age]::before{opacity:1}
+        #no_age:focus-visible~.tabs [for=no_age]{outline:2px solid #093249;outline-offset:3px}
+.row,.axis{display:grid;grid-template-columns:126px 1fr 64px;gap:14px;align-items:center}
+.row{min-height:40px;border-bottom:1px solid #345059}
+.row>div{height:10px;background:linear-gradient(90deg,#20434a 49.8%,#60858a 50%,#20434a 50.2%)}
+i{display:block;height:100%;background:#92cbdd;transform-origin:0 50%}
+.dutch i{background:#c1ed97}.dutch{color:#c1ed97;font-weight:700}.symmetric i{background:#ffbf96}
+.row b{text-align:right;font:600 16px ui-monospace,monospace}
+.axis{display:flex;justify-content:space-between;margin:8px 78px 0 140px;font:11px ui-monospace,monospace}
+small{color:#cde1db;margin:auto 0 6px;padding-top:14px}
+footer{font-size:14px;color:#3b595d;margin-top:20px}a{color:inherit;text-underline-offset:3px}
+@media(max-width:680px){body{padding:0 14px 22px;font-size:15px}.intro{font-size:16px}.tabs{grid-template-columns:1fr 1fr}.pages{padding:16px}.row{grid-template-columns:90px 1fr 44px;gap:7px;font-size:13px}.row b{font-size:13px}.axis{margin:8px 51px 0 97px;font-size:10px}header,small{font-size:11px}h2{font-size:27px}}
+@media(prefers-reduced-motion:no-preference){main{animation:enter .2s ease-out}@keyframes enter{from{opacity:0;transform:translateY(3px)}}::view-transition-group(*){animation-duration:.2s}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*){transition:none!important;animation:none!important}}
+</style></head><body>
+<header><b>BioTwinBench / TeloBench</b><span>Family transfer</span></header>
+<main><h1>Why three families matter</h1>
+<p class="intro">Can parents’ telomere lengths help estimate their child’s? We took a rule from a Dutch study and tested it on US families measured with a different technology.</p>
+<p>Shorter bars mean smaller errors. Switch between the full age sample, the published regression sample and the families left out. The scale stays fixed.</p>
+<input type="radio" id="primary" name="comparison" checked><input type="radio" id="selected" name="comparison"><input type="radio" id="excluded" name="comparison"><input type="radio" id="no_age" name="comparison"><div class="tabs"><label for="primary">71 families</label><label for="selected">68 families</label><label for="excluded">Three excluded</label><label for="no_age">All 75</label></div><div class="pages"><section class="view primary"><h2>Everyone with reported ages</h2><p>Three families account for 37% of the Dutch rule’s squared error. The age-only gap is clear. The two-parent methods are close.</p>
+    <small>Root mean squared error · Base pairs</small>
+    <div class="chart"><div class="row age"><span>Ages only</span><div><i style="transform:scaleX(0.38561)"></i></div><b>1,080</b></div><div class="row mother"><span>Mother</span><div><i style="transform:scaleX(0.33136)"></i></div><b>928</b></div><div class="row father"><span>Father</span><div><i style="transform:scaleX(0.33112)"></i></div><b>927</b></div><div class="row both"><span>Both, refitted</span><div><i style="transform:scaleX(0.30656)"></i></div><b>858</b></div><div class="row dutch"><span>Dutch rule</span><div><i style="transform:scaleX(0.29896)"></i></div><b>837</b></div><div class="row symmetric"><span>Equal weights</span><div><i style="transform:scaleX(0.29779)"></i></div><b>834</b></div></div><div class="axis"><span>0</span><span>1,400</span><span>2,800</span></div></section><section class="view selected"><h2>After the original exclusions</h2><p>The researchers left out three unusual parent–child differences when fitting their regression. All methods here use the selected 68 families.</p>
+    <small>Root mean squared error · Base pairs</small>
+    <div class="chart"><div class="row age"><span>Ages only</span><div><i style="transform:scaleX(0.34722)"></i></div><b>972</b></div><div class="row mother"><span>Mother</span><div><i style="transform:scaleX(0.28836)"></i></div><b>807</b></div><div class="row father"><span>Father</span><div><i style="transform:scaleX(0.28258)"></i></div><b>791</b></div><div class="row both"><span>Both, refitted</span><div><i style="transform:scaleX(0.25076)"></i></div><b>702</b></div><div class="row dutch"><span>Dutch rule</span><div><i style="transform:scaleX(0.24782)"></i></div><b>694</b></div><div class="row symmetric"><span>Equal weights</span><div><i style="transform:scaleX(0.24474)"></i></div><b>685</b></div></div><div class="axis"><span>0</span><span>1,400</span><span>2,800</span></div></section><section class="view excluded"><h2>The three unusual cases</h2><p>These three outcomes were used to define the group. The forecasts come from the full 71-family test. This is a check on failures, with no separate training on these three.</p>
+    <small>Root mean squared error · Base pairs</small>
+    <div class="chart"><div class="row age"><span>Ages only</span><div><i style="transform:scaleX(0.87588)"></i></div><b>2,452</b></div><div class="row mother"><span>Mother</span><div><i style="transform:scaleX(0.83973)"></i></div><b>2,351</b></div><div class="row father"><span>Father</span><div><i style="transform:scaleX(0.87170)"></i></div><b>2,441</b></div><div class="row both"><span>Both, refitted</span><div><i style="transform:scaleX(0.88144)"></i></div><b>2,468</b></div><div class="row dutch"><span>Dutch rule</span><div><i style="transform:scaleX(0.88454)"></i></div><b>2,477</b></div><div class="row symmetric"><span>Equal weights</span><div><i style="transform:scaleX(0.89336)"></i></div><b>2,501</b></div></div><div class="axis"><span>0</span><span>1,400</span><span>2,800</span></div></section><section class="view no_age"><h2>What if ages are missing?</h2><p>Four families lacked ages. Here every method uses lengths alone. We drop all three age terms from the Dutch rule.</p>
+    <small>Root mean squared error · Base pairs</small>
+    <div class="chart"><div class="row mean"><span>Mean only</span><div><i style="transform:scaleX(0.40368)"></i></div><b>1,130</b></div><div class="row mother"><span>Mother</span><div><i style="transform:scaleX(0.36651)"></i></div><b>1,026</b></div><div class="row father"><span>Father</span><div><i style="transform:scaleX(0.34037)"></i></div><b>953</b></div><div class="row both"><span>Both, refitted</span><div><i style="transform:scaleX(0.32861)"></i></div><b>920</b></div><div class="row dutch"><span>Dutch rule</span><div><i style="transform:scaleX(0.32729)"></i></div><b>916</b></div><div class="row symmetric"><span>Equal weights</span><div><i style="transform:scaleX(0.32086)"></i></div><b>898</b></div></div><div class="axis"><span>0</span><span>1,400</span><span>2,800</span></div></section></div>
+<footer><p>The Dutch rule gives more weight to the mother’s measurement. Equal weights treats the parents alike. The other methods fit fresh coefficients. Each test holds out a whole family. The first three views use ages as well as the listed measurements.</p>
+<p>We estimated average blood telomere length at one measurement. These scores cannot predict how quickly a child will age. Both studies were public before this comparison.</p>
+<a href="trio_results.md">Methods and uncertainty</a> · <a href="explorer.html">Individual chromosome ends</a> · <a href="https://doi.org/10.1038/s41467-026-78944-5">US study</a> · <a href="https://doi.org/10.1038/s41598-019-55109-7">Dutch study</a></footer>
+</main></body></html>

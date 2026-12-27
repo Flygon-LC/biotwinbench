@@ -1,0 +1,604 @@
+{
+  "bootstrap": 2000,
+  "function": {
+    "flag": {
+      "base": 0.110635,
+      "events": 20,
+      "folds": {
+        "median": 10.127788,
+        "span": [
+          4.047167,
+          13.137385
+        ],
+        "splits": 50,
+        "wins": 50
+      },
+      "gain": 10.475491,
+      "interval": [
+        -8.115558,
+        30.418588
+      ],
+      "linked": 0.099046,
+      "n": 124,
+      "penalties": {
+        "0.5": 10.831831,
+        "8.0": 7.651166
+      }
+    },
+    "landmark": {
+      "base": 0.084872,
+      "events": 13,
+      "folds": {
+        "median": 1.473487,
+        "span": [
+          -5.009672,
+          6.802794
+        ],
+        "splits": 50,
+        "wins": 34
+      },
+      "gain": 2.327153,
+      "interval": [
+        -13.321328,
+        22.1113
+      ],
+      "linked": 0.082897,
+      "n": 105,
+      "penalties": {
+        "0.5": -1.367353,
+        "8.0": 3.131019
+      }
+    },
+    "mean_difference_baseline_length": 0.078592,
+    "missing_flag_no": 6,
+    "motor": {
+      "base": 0.120445,
+      "events": 25,
+      "folds": {
+        "median": -2.311154,
+        "span": [
+          -9.961962,
+          -0.059163
+        ],
+        "splits": 50,
+        "wins": 0
+      },
+      "gain": -4.635987,
+      "interval": [
+        -17.558876,
+        2.452832
+      ],
+      "linked": 0.126029,
+      "n": 115,
+      "penalties": {
+        "0.5": -5.130919,
+        "8.0": -3.221737
+      }
+    },
+    "observed": {
+      "base": 0.118097,
+      "events": 20,
+      "folds": {
+        "median": 9.574253,
+        "span": [
+          3.414627,
+          13.379118
+        ],
+        "splits": 50,
+        "wins": 50
+      },
+      "gain": 13.379118,
+      "interval": [
+        -3.57365,
+        30.762752
+      ],
+      "linked": 0.102296,
+      "n": 118,
+      "penalties": {
+        "0.5": 14.461944,
+        "8.0": 8.638744
+      }
+    }
+  },
+  "maternal": {
+    "earlier_mean_missing": 1.099545,
+    "earlier_mean_returners": 1.133676,
+    "largest_share": 0.188478,
+    "mean_difference": 0.009081,
+    "missing": 11,
+    "n": 34,
+    "pairs": 45,
+    "rmse": {
+      "average": 0.214373,
+      "both": 0.208553,
+      "copy": 0.263958,
+      "first": 0.196672,
+      "latest": 0.220342,
+      "linear_trend": 0.43566,
+      "pooled": 0.198669,
+      "quadratic": 0.237966
+    },
+    "swap": {
+      "as_good": 60,
+      "draws": 1999,
+      "mismatched_median_rmse": 0.22258,
+      "paired_rmse": 0.198669
+    },
+    "vs": {
+      "average": {
+        "gain": 14.114431,
+        "interval": [
+          -45.743224,
+          46.634358
+        ]
+      },
+      "both": {
+        "gain": 9.254068,
+        "interval": [
+          -36.840477,
+          36.987153
+        ]
+      },
+      "copy": {
+        "gain": 43.350971,
+        "interval": [
+          -22.702039,
+          65.949017
+        ]
+      },
+      "first": {
+        "gain": -2.041434,
+        "interval": [
+          -54.500445,
+          34.841716
+        ]
+      },
+      "latest": {
+        "gain": 18.704687,
+        "interval": [
+          -10.792034,
+          43.797194
+        ]
+      },
+      "linear_trend": {
+        "gain": 79.204604,
+        "interval": [
+          44.002052,
+          89.02075
+        ]
+      },
+      "quadratic": {
+        "gain": 30.300241,
+        "interval": [
+          -20.438684,
+          62.435561
+        ]
+      },
+      "raw_average_vs_copy": {
+        "gain": 34.041272,
+        "interval": [
+          -4.823692,
+          53.35694
+        ]
+      }
+    },
+    "wins": 23
+  },
+  "plan": "72f5a9547042264ef798414d9e1560835b416899bff6e201702cce816bf6c62d",
+  "sensitivities": {
+    "age": {
+      "earlier_mean_missing": 0.775714,
+      "earlier_mean_returners": 0.731702,
+      "largest_share": 0.060686,
+      "mean_difference": 0.00127,
+      "missing": 21,
+      "n": 94,
+      "pairs": 115,
+      "rmse": {
+        "average": 0.085375,
+        "both": 0.078063,
+        "copy": 0.092512,
+        "first": 0.092365,
+        "latest": 0.085677,
+        "linear_trend": 0.171821,
+        "pooled": 0.077917,
+        "quadratic": 0.086424
+      },
+      "vs": {
+        "average": {
+          "gain": 16.707728,
+          "interval": [
+            -0.770532,
+            28.039851
+          ]
+        },
+        "both": {
+          "gain": 0.375277,
+          "interval": [
+            -6.537451,
+            5.680528
+          ]
+        },
+        "copy": {
+          "gain": 29.064387,
+          "interval": [
+            8.327188,
+            43.357617
+          ]
+        },
+        "first": {
+          "gain": 28.838497,
+          "interval": [
+            11.308154,
+            44.083664
+          ]
+        },
+        "latest": {
+          "gain": 17.294471,
+          "interval": [
+            -2.132064,
+            33.022767
+          ]
+        },
+        "linear_trend": {
+          "gain": 79.435804,
+          "interval": [
+            68.119535,
+            85.890874
+          ]
+        },
+        "quadratic": {
+          "gain": 18.718306,
+          "interval": [
+            0.594229,
+            36.739396
+          ]
+        },
+        "raw_average_vs_copy": {
+          "gain": 14.835301,
+          "interval": [
+            -7.510078,
+            33.835268
+          ]
+        }
+      },
+      "wins": 49
+    },
+    "no_gdm": {
+      "earlier_mean_missing": 1.078556,
+      "earlier_mean_returners": 1.133148,
+      "largest_share": 0.144744,
+      "mean_difference": 0.005668,
+      "missing": 9,
+      "n": 27,
+      "pairs": 36,
+      "rmse": {
+        "average": 0.237889,
+        "both": 0.21469,
+        "copy": 0.292465,
+        "first": 0.194576,
+        "latest": 0.214521,
+        "linear_trend": 0.480449,
+        "pooled": 0.200875,
+        "quadratic": 0.221381
+      },
+      "swap": {
+        "as_good": 73,
+        "draws": 1999,
+        "mismatched_median_rmse": 0.213489,
+        "paired_rmse": 0.200875
+      },
+      "vs": {
+        "average": {
+          "gain": 28.697647,
+          "interval": [
+            -31.618271,
+            62.055358
+          ]
+        },
+        "both": {
+          "gain": 12.455838,
+          "interval": [
+            -88.000369,
+            48.551215
+          ]
+        },
+        "copy": {
+          "gain": 52.825802,
+          "interval": [
+            -13.658331,
+            74.709872
+          ]
+        },
+        "first": {
+          "gain": -6.579882,
+          "interval": [
+            -67.254679,
+            27.766103
+          ]
+        },
+        "latest": {
+          "gain": 12.317396,
+          "interval": [
+            -15.911796,
+            39.738705
+          ]
+        },
+        "linear_trend": {
+          "gain": 82.519394,
+          "interval": [
+            48.343774,
+            90.904951
+          ]
+        },
+        "quadratic": {
+          "gain": 17.667525,
+          "interval": [
+            -31.16806,
+            67.8118
+          ]
+        },
+        "raw_average_vs_copy": {
+          "gain": 33.839212,
+          "interval": [
+            -6.814994,
+            52.617648
+          ]
+        }
+      },
+      "wins": 19
+    },
+    "year3": {
+      "earlier_mean_missing": 0.760682,
+      "earlier_mean_returners": 0.726761,
+      "largest_share": 0.100918,
+      "mean_difference": 0.001336,
+      "missing": 44,
+      "n": 71,
+      "pairs": 115,
+      "rmse": {
+        "average": 0.095737,
+        "both": 0.08982,
+        "copy": 0.099016,
+        "first": 0.10096,
+        "latest": 0.095504,
+        "linear_trend": 0.289451,
+        "pooled": 0.088235,
+        "quadratic": 0.096649
+      },
+      "swap": {
+        "as_good": 2,
+        "draws": 1999,
+        "mismatched_median_rmse": 0.104129,
+        "paired_rmse": 0.088235
+      },
+      "vs": {
+        "average": {
+          "gain": 15.057631,
+          "interval": [
+            -7.107559,
+            29.913014
+          ]
+        },
+        "both": {
+          "gain": 3.498873,
+          "interval": [
+            -9.829805,
+            14.465102
+          ]
+        },
+        "copy": {
+          "gain": 20.591515,
+          "interval": [
+            -15.600244,
+            41.865422
+          ]
+        },
+        "first": {
+          "gain": 23.619555,
+          "interval": [
+            1.904989,
+            40.157493
+          ]
+        },
+        "latest": {
+          "gain": 14.643346,
+          "interval": [
+            -18.169786,
+            40.324082
+          ]
+        },
+        "linear_trend": {
+          "gain": 90.707532,
+          "interval": [
+            83.550992,
+            94.298709
+          ]
+        },
+        "quadratic": {
+          "gain": 16.654258,
+          "interval": [
+            -13.155793,
+            43.586323
+          ]
+        },
+        "raw_average_vs_copy": {
+          "gain": 6.514869,
+          "interval": [
+            -26.077603,
+            32.795106
+          ]
+        }
+      },
+      "wins": 36
+    },
+    "year5": {
+      "earlier_mean_missing": 0.731299,
+      "earlier_mean_returners": 0.756842,
+      "largest_share": 0.127381,
+      "mean_difference": -0.000526,
+      "missing": 77,
+      "n": 38,
+      "pairs": 115,
+      "rmse": {
+        "average": 0.10763,
+        "both": 0.083015,
+        "copy": 0.107813,
+        "first": 0.10218,
+        "latest": 0.081953,
+        "linear_trend": 0.450266,
+        "pooled": 0.0851,
+        "quadratic": 0.080591
+      },
+      "swap": {
+        "as_good": 319,
+        "draws": 1999,
+        "mismatched_median_rmse": 0.090652,
+        "paired_rmse": 0.0851
+      },
+      "vs": {
+        "average": {
+          "gain": 37.48331,
+          "interval": [
+            4.619602,
+            56.301297
+          ]
+        },
+        "both": {
+          "gain": -5.086267,
+          "interval": [
+            -36.466814,
+            16.827053
+          ]
+        },
+        "copy": {
+          "gain": 37.695615,
+          "interval": [
+            -7.259207,
+            59.082469
+          ]
+        },
+        "first": {
+          "gain": 30.636296,
+          "interval": [
+            9.657653,
+            47.716201
+          ]
+        },
+        "latest": {
+          "gain": -7.828141,
+          "interval": [
+            -50.921737,
+            19.988354
+          ]
+        },
+        "linear_trend": {
+          "gain": 96.427896,
+          "interval": [
+            92.565404,
+            97.951312
+          ]
+        },
+        "quadratic": {
+          "gain": -11.504051,
+          "interval": [
+            -52.655101,
+            24.689556
+          ]
+        },
+        "raw_average_vs_copy": {
+          "gain": 0.339597,
+          "interval": [
+            -34.684485,
+            24.864544
+          ]
+        }
+      },
+      "wins": 18
+    }
+  },
+  "swedish": {
+    "earlier_mean_missing": 0.775714,
+    "earlier_mean_returners": 0.731702,
+    "largest_share": 0.069638,
+    "mean_difference": 0.001167,
+    "missing": 21,
+    "n": 94,
+    "pairs": 115,
+    "rmse": {
+      "average": 0.085375,
+      "both": 0.08042,
+      "copy": 0.092512,
+      "first": 0.096427,
+      "latest": 0.087331,
+      "linear_trend": 0.171821,
+      "pooled": 0.080374,
+      "quadratic": 0.088109
+    },
+    "swap": {
+      "as_good": 2,
+      "draws": 1999,
+      "mismatched_median_rmse": 0.09531,
+      "paired_rmse": 0.080374
+    },
+    "vs": {
+      "average": {
+        "gain": 11.370871,
+        "interval": [
+          -2.730488,
+          23.353437
+        ]
+      },
+      "both": {
+        "gain": 0.114231,
+        "interval": [
+          -8.655327,
+          6.213877
+        ]
+      },
+      "copy": {
+        "gain": 24.51927,
+        "interval": [
+          2.488886,
+          39.891954
+        ]
+      },
+      "first": {
+        "gain": 30.523478,
+        "interval": [
+          14.136452,
+          44.674397
+        ]
+      },
+      "latest": {
+        "gain": 15.296683,
+        "interval": [
+          -5.330065,
+          32.295448
+        ]
+      },
+      "linear_trend": {
+        "gain": 78.118177,
+        "interval": [
+          66.891248,
+          84.96643
+        ]
+      },
+      "quadratic": {
+        "gain": 16.785937,
+        "interval": [
+          -3.06318,
+          36.132443
+        ]
+      },
+      "raw_average_vs_copy": {
+        "gain": 14.835301,
+        "interval": [
+          -7.510078,
+          33.835268
+        ]
+      }
+    },
+    "wins": 51
+  }
+}

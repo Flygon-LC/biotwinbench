@@ -1,0 +1,15 @@
+# Can the two routine panels support the forecast in later cohorts?
+
+This secondary plan follows the failed telomere test. It was written before analyzing outcomes from 2003–04, 2005–06 and 2007–08. The 1999–2002 comparison suggested two complementary groups of measurements. We now have three further groups with different participants and the same survey design family. These do not have T/S measurements. Nothing in this extension can rescue the original telomere hypothesis.
+
+## Forecasts
+
+Use the original 1999–2000 training sample and keep the exact background, blood, chemistry, routine and flexible routine fits selected in PLAN.md. Project their first two horizons to each of the three later cycles. No fitting, calibration, normalization or model selection in those cycles. Include all otherwise eligible adults with the two panels regardless of T/S availability. Use only the first 120 months for inclusion. Apply the recommended CDC correction to 2005–06 creatinine.
+
+Add flexible blood-only and chemistry-only fits with the same squares, age terms and five-fold penalty selection as the flexible routine model. Test a richer control in each case by adding a separate piecewise linear curve for each log laboratory reading, with hinges at the 20th, 50th and 80th training percentiles, to these flexible designs. For an interaction check, add all 36 blood by chemistry products to the two-panel flexible model and tune again. Compare this fit with the two-panel flexible and hinge models. Keep the original 15-year training target for tuning, including for new models. For a training-sample sensitivity, run the same comparisons with the 2001–02 cohort as the sole source of fitted coefficients and tuning.
+
+## Decision
+
+Use equal weights for the three later cohorts and for five- and ten-year errors. For the primary test compare the flexible two-panel model with **every** single-panel control including flexible and hinge versions. Require lower mean loss in each cohort, a positive lower paired bound on each pooled gain, and positive weighted, pooled five-year, pooled ten-year and second-training-sample gains. Test support for interactions separately by applying the same criteria against both two-panel controls. Report all comparisons regardless of outcome. Show the mean error differences for each age band as in PLAN.md, removing each target stratum, and the calibration at both horizons. Use the earlier masked-unit bootstrap for each test sample independently with 2,000 paired draws. Add a 200-draw training and testing resampling comparison, holding the original penalties fixed. Conditional ranges with few masked units can understate uncertainty. No population or clinical claims.
+
+In each test cycle shuffle each of the two laboratory blocks separately 999 times within five-year age and sex bins. Keep measurements within a shuffled block together. Require the two-panel flexible fit to beat at least 95% of these shuffles in every cycle. This tests person matching. It cannot show a causal connection between organs.

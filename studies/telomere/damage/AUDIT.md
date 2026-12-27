@@ -1,0 +1,7 @@
+# Reading and interpretation checks after scoring
+
+After seeing the 14 of 17 BJ arm choices, check the entire set under simultaneous independent shifts of each Meier bar by up to two pixels either way. Allow any of the three Zou threshold readings per chromosome. If the observed p versus q order could flip or tie, include that possibility in worst and best scores. Keep half credit for ties, including predicted ties. Use the same observed order for both models within each pair. These are attainable bounds under an assumed error model, not probabilistic statements. Repeat with the automatically measured length bars.
+
+The previous comparison predicted the Zou signal-free readings. Also test the reverse comparison across all 34 arms, predicting Meier damage enrichment using the other paper's BJ signal-free rate, transformed as log(1 + rate), over the existing covariates plus mean length. Use the same held-chromosome ridge with fixed penalty as before. Compare with a refitted version excluding rates, report both strains to check specificity and drop chromosome 6. The measurement dates cannot be ordered between publications.
+
+In Zou Figure 2B the authors selected five telomeres for a different damage readout. We saw that plot before this calculation. Report all of them and compare direction within the one fully paired chromosome. This is a selected illustration only. The sixth probe lies inside a chromosome and is ineligible.

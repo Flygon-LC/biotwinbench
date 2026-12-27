@@ -1,0 +1,6 @@
+# After seeing the primary scores
+
+The positive persistence forecast lost to the training mean, while repeating the middle interval gained about 22% on squared error but lost on mean absolute error. Keep the primary results unchanged. Add two exploratory diagnostics to distinguish a poor slope estimate from a weak signal and to check the apparent adjacent win.
+
+1. Compute the exact leave-one-out squared-error quadratic relative to the training mean for each possible shared persistence slope. For each slope hold it fixed across lines and estimate the intercept on all other lines. Optimize over nonnegative slopes with all answers visible for an optimistic upper bound. This family excludes fold-varying slopes, clipping and fixed zero-intercept rules like repetition. Check the bound against direct calculations. This is a description of the observed sample and cannot guarantee future performance.
+2. For the unadjusted rule predicting T3 by T2 in the same 34 lines, compare against mean T3 on the other lines. Use the same 5,000 paired grouped draws and single and double omission refits as in the initial analysis. Compare the largest single contribution to the overall squared-error reduction with that net reduction. If it exceeds the net, the remaining observations would lose with fits kept fixed. Show refits separately. No new pass criterion.

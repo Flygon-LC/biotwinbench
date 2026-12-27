@@ -1,0 +1,103 @@
+{
+  "plan": "6d3510e43aca020706f83df2f526aa7e19a28167193cd8cda0ae29f5530a8d88",
+  "events": 45,
+  "plates": 10,
+  "main": {
+    "event": {
+      "clinical": -0.23731021,
+      "nearby": -0.25372333,
+      "tumor": -0.22786453,
+      "joint": -0.23935266,
+      "continuous": -0.22461432,
+      "linked": -0.17954608,
+      "telomere": -0.23986027,
+      "reference": -0.23010055
+    },
+    "plate": {
+      "clinical": -0.24724612,
+      "nearby": -0.25897872,
+      "tumor": -0.23801952,
+      "joint": -0.2454998,
+      "continuous": -0.23500094,
+      "linked": -0.19912828,
+      "telomere": -0.24505407,
+      "reference": -0.23939912
+    },
+    "slope_range": [
+      0.23606717,
+      0.46702467
+    ]
+  },
+  "tuned": {
+    "event": {
+      "clinical": -0.23731021,
+      "nearby": -0.23285662,
+      "tumor": -0.22786453,
+      "joint": -0.23935266,
+      "continuous": -0.22461432,
+      "linked": -0.17954608,
+      "telomere": -0.23986027,
+      "reference": -0.23010055
+    },
+    "plate": {
+      "clinical": -0.24724612,
+      "nearby": -0.23550368,
+      "tumor": -0.23801952,
+      "joint": -0.2454998,
+      "continuous": -0.23500094,
+      "linked": -0.19912828,
+      "telomere": -0.24505407,
+      "reference": -0.23939912
+    },
+    "slope_range": [
+      0.23606717,
+      1.21918558
+    ]
+  },
+  "gains": {
+    "nearby vs clinical": 0.01641312,
+    "nearby vs tumor": 0.0258588,
+    "nearby vs reference": 0.02362278,
+    "nearby vs telomere": 0.01386305,
+    "nearby vs joint": 0.01437066,
+    "linked vs clinical": -0.05776413,
+    "joint vs clinical": 0.00204245,
+    "continuous vs clinical": -0.01269589
+  },
+  "valid": 1000,
+  "bounds": {
+    "nearby vs clinical": [
+      -0.03958455,
+      0.08214956
+    ],
+    "nearby vs tumor": [
+      -0.06324212,
+      0.11480053
+    ],
+    "nearby vs reference": [
+      -0.02788441,
+      0.08360394
+    ],
+    "nearby vs telomere": [
+      -0.03190537,
+      0.09130759
+    ],
+    "nearby vs joint": [
+      -0.04052011,
+      0.07472275
+    ],
+    "linked vs clinical": [
+      -0.14140644,
+      0.01842254
+    ],
+    "joint vs clinical": [
+      -0.08627868,
+      0.06982951
+    ],
+    "continuous vs clinical": [
+      -0.06403852,
+      0.01830783
+    ]
+  },
+  "met": false
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which copy is longer? · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#f6f4ec;--ink:#112f38;--muted:#496269;--rule:#c8d1c8;--mint:#92ecc8;--orange:#ffb585;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+body{margin:auto;max-width:932px;padding:0 22px 45px}
+header,footer,.between{display:flex;justify-content:space-between;align-items:center;gap:8px}header{view-transition-name:brand;padding:18px 0;border-bottom:1px solid var(--rule)}
+header b{font-size:22px;letter-spacing:-.05em}small,.label{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+main{animation:enter .22s ease-out}@keyframes enter{from{opacity:.1;transform:translateY(2px)}}
+h1,h2,.big{font:normal clamp(40px,6vw,64px)/1.04 Georgia,serif;letter-spacing:-.045em;text-wrap:balance}
+h1{margin:32px 0 16px}h2{font-size:clamp(27px,4.1vw,38px);margin:0 0 12px}
+p{max-width:74ch;margin:10px 0}.intro{font-size:clamp(17px,2.1vw,20px);margin-bottom:22px}
+section,footer{padding-top:22px;border-top:1px solid var(--rule);margin-top:24px}
+.board{background:var(--ink);color:white;padding:24px 28px;border-radius:16px}
+.board small{color:#c4dadc}.big{display:block;font-size:clamp(30px,5vw,48px);margin-bottom:4px;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 18px}
+.orange{color:var(--orange)}.mint{color:var(--mint)}
+button{cursor:pointer;border:1px solid var(--mint);background:transparent;color:var(--mint);font:inherit;font-weight:600;border-radius:8px;padding:7px 13px;transition:transform .17s,opacity .17s}
+button:hover{transform:translateY(-1px);opacity:.85}button:active{transform:scale(.98)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+output{display:inline-block;font-variant-numeric:tabular-nums}
+#value{width:10ch;text-align:right}
+@media(scripting:enabled){#panel[hidden]{display:block;visibility:hidden}}
+.caption,footer{color:var(--muted);font-size:14px}a{color:#006655;text-underline-offset:3px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);text-align:right;padding:10px 0 10px 10px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td:last-child{font-weight:650}footer{flex-wrap:wrap}
+.board{display:grid;grid-template-columns:1fr 1.14fr;gap:28px;align-items:center}
+.board p{font-size:15px;color:#d9e8eb}.board h2{margin:6px 0 14px}
+.plot{position:relative;width:100%;aspect-ratio:1;isolation:isolate;margin:14px auto 9px}
+svg{display:block;width:100%;height:100%;overflow:visible}
+.dot{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;transition:transform .23s ease-out}
+.dot:after{content:"";display:block;width:9px;height:9px;margin:-5px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 1px #112f38aa;opacity:.85}
+.dot.out:after{background:var(--orange);box-shadow:0 0 0 3px #112f38,0 0 0 4px var(--orange)}
+.clip{overflow:clip;overflow-clip-margin:8px}
+.field{display:flex;justify-content:space-between;gap:4px;font:13px/1.4 ui-monospace,monospace;color:#dae7eb}
+.switch{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:20px}
+button{font-size:14px;padding:9px 2px;position:relative;isolation:isolate}
+button:before{content:"";position:absolute;inset:0;border-radius:6px;background:#2c635d;opacity:0;z-index:-1;transition:opacity .18s}
+button[aria-pressed=true]:before{opacity:1}
+.stats{margin-bottom:6px}
+.readout{display:grid;grid-template-areas:"one";font-variant-numeric:tabular-nums}
+.readout span{grid-area:one;transition:opacity .18s;opacity:0}.readout .shown{opacity:1}
+.js{visibility:hidden}.ready .js{visibility:visible}
+@media(scripting:none){.js{display:none}}
+@media(max-width:760px){
+body{padding:0 14px 32px}.board{grid-template-columns:1fr;gap:18px;padding:17px}.board p{font-size:14px}
+header b{font-size:18px}header small{font-size:11px}.field{font-size:11px}.stats{font-size:14px}
+table{font-size:13px}td,th{padding-left:5px}.plot{max-width:400px}.viz{max-width:400px;width:100%;justify-self:center}
+}
+@media(prefers-reduced-motion:reduce){*,:before,:after,::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){animation:none!important;transition:none!important}}
+</style></head>
+<body><header><b>BioTwinBench</b><small>TeloBench · Research</small></header>
+<main><h1>Which copy is longer?</h1>
+<p class="intro">At each chromosome end, one copy comes from each parent. Can two studies predict which copy has the longer telomere in a third? All three measured the same reference cell line, HG002.</p>
+<div class="board">
+<div>
+<small>28 ends · one cell line</small>
+<h2>Test the match</h2>
+<p>Keep the parental labels, erase the difference by averaging, or swap the labels. Each dot is one chromosome end. A perfect prediction lands on the diagonal.</p>
+<div class="stats" aria-hidden="true"><div><b class="big mint readout"><span class="shown">26/28</span><span>0/28</span><span>1/28</span></b>Right direction</div><div><b class="big readout"><span class="shown">0.119</span><span>0.316</span><span>0.650</span></b>Log ratio error</div></div>
+<div class="switch js" role="group" aria-label="Prediction method"><button aria-pressed="true">Keep</button><button aria-pressed="false">Average</button><button aria-pressed="false">Swap</button></div>
+</div>
+<div class="viz">
+<div class="field"><span>Observed ↑</span><span>Longer paternal copy</span></div>
+<div class="clip"><div class="plot" role="img" aria-label="Keep. 26 of 28 directions correct, log ratio error 0.119." id="plot">
+<svg viewBox="0 0 300 300" aria-hidden="true"><rect x=".5" y=".5" width="299" height="299" stroke="#53737b" fill="none"/>
+<path d="M150 0 V300 M0 150 H300" fill="none" stroke="#759099" stroke-dasharray="4 4"/>
+<path d="M0 300 L300 0" stroke="#adc7cc" stroke-width="1.2"/>
+</svg><i class="dot" style="transform:translate(95.54783%,7.74747%)"></i><i class="dot" style="transform:translate(40.05529%,59.23519%)"></i><i class="dot" style="transform:translate(52.99638%,50.00000%)"></i><i class="dot" style="transform:translate(49.74396%,49.24111%)"></i><i class="dot" style="transform:translate(31.22873%,68.81234%)"></i><i class="dot" style="transform:translate(42.37506%,58.25744%)"></i><i class="dot" style="transform:translate(74.67032%,25.88134%)"></i><i class="dot" style="transform:translate(39.21303%,60.39303%)"></i><i class="dot" style="transform:translate(54.05662%,46.30675%)"></i><i class="dot" style="transform:translate(59.05606%,45.25787%)"></i><i class="dot" style="transform:translate(51.58679%,48.46377%)"></i><i class="dot" style="transform:translate(29.60979%,65.34301%)"></i><i class="dot" style="transform:translate(39.34568%,59.47838%)"></i><i class="dot" style="transform:translate(36.03464%,64.84179%)"></i><i class="dot" style="transform:translate(39.75489%,60.04868%)"></i><i class="dot" style="transform:translate(67.63411%,30.81163%)"></i><i class="dot" style="transform:translate(48.84609%,54.56276%)"></i><i class="dot" style="transform:translate(59.46857%,40.37334%)"></i><i class="dot" style="transform:translate(47.97410%,51.77208%)"></i><i class="dot" style="transform:translate(74.32268%,21.48723%)"></i><i class="dot" style="transform:translate(44.75889%,57.11429%)"></i><i class="dot out" style="transform:translate(84.51776%,42.79853%)"></i><i class="dot" style="transform:translate(67.30173%,30.37361%)"></i><i class="dot" style="transform:translate(38.21317%,66.93827%)"></i><i class="dot" style="transform:translate(56.37003%,42.01160%)"></i><i class="dot" style="transform:translate(33.08106%,64.71926%)"></i><i class="dot" style="transform:translate(34.39555%,67.07780%)"></i><i class="dot" style="transform:translate(43.76730%,55.93359%)"></i></div></div>
+<div class="field"><span>Maternal longer</span><span>Predicted →</span></div>
+</div></div>
+<p class="caption">Both axes show the natural log of paternal length divided by maternal length, from −1.05 to +1.05. Dashed lines mark equal lengths. Error is root mean squared error. Averaging predicts a tie throughout. A tie earns no directional credit.</p>
+<section><h2>Right direction, wrong magnitude</h2>
+<p>The orange dot is chromosome 16q. The first two studies predicted a paternal copy about 2.06 times as long as the maternal one. The chart in the third study suggested about 1.16 times. We kept it in the score.</p>
+<p>We read the third study’s values from plotted points. In panel B, allowing two pixels of uncertainty per dot leaves at least 24 correct. One of the two misses was a tie.</p>
+<p>We checked the same measurements against panel A. We could read 27 pairs in both panels. The plotted directions differed at 3p and 19p. The prediction agreed with both panels on <strong>24 of 27</strong> ends, or at least 22 with two pixels of uncertainty per mark.</p>
+<table><thead><tr><th>Prediction for the third study</th><th>Right</th><th>Error</th></tr></thead><tbody><tr><td>Schmidt alone</td><td>24/28</td><td>0.133</td></tr><tr><td>Sanchez alone</td><td>26/28</td><td>0.117</td></tr><tr><td>Average of log ratios</td><td>26/28</td><td>0.119</td></tr><tr><td>Regression on both</td><td>26/28</td><td>0.131</td></tr></tbody></table>
+<p>A simple regression learned how to combine both studies using the other chromosomes. Its error was higher than the two-study average, but the uncertainty range includes a reversal. Sanchez alone had slightly lower error.</p></section>
+<section><h2>What happens in people?</h2>
+<p>In another test, we used benign tissue to help estimate the relative lengths of chromosome ends in a tumor from the same person. We held out one of 20 people at a time. Adding our fixed personal correction to a map learned from the other people <strong>increased squared error by 16.3%</strong>. A fitted regression with the matched measurement was close to the map alone.</p>
+<p>These comparisons show where a measurement repeats. They cannot tell us whether changing a telomere would prevent aging or cause cancer.</p>
+</section>
+<footer><span>Unranked · Retrospective</span><a href="README.md">Data, methods and replay</a><a href="../kinetics/demo.html">Can starting length explain later readings?</a></footer></main>
+<script>
+(()=>{
+ const data=[{"poses":["translate(95.54783%,7.74747%)","translate(40.05529%,59.23519%)","translate(52.99638%,50.00000%)","translate(49.74396%,49.24111%)","translate(31.22873%,68.81234%)","translate(42.37506%,58.25744%)","translate(74.67032%,25.88134%)","translate(39.21303%,60.39303%)","translate(54.05662%,46.30675%)","translate(59.05606%,45.25787%)","translate(51.58679%,48.46377%)","translate(29.60979%,65.34301%)","translate(39.34568%,59.47838%)","translate(36.03464%,64.84179%)","translate(39.75489%,60.04868%)","translate(67.63411%,30.81163%)","translate(48.84609%,54.56276%)","translate(59.46857%,40.37334%)","translate(47.97410%,51.77208%)","translate(74.32268%,21.48723%)","translate(44.75889%,57.11429%)","translate(84.51776%,42.79853%)","translate(67.30173%,30.37361%)","translate(38.21317%,66.93827%)","translate(56.37003%,42.01160%)","translate(33.08106%,64.71926%)","translate(34.39555%,67.07780%)","translate(43.76730%,55.93359%)"],"correct":"26/28","error":"0.119","alt":"Keep. 26 of 28 directions correct, log ratio error 0.119."},{"poses":["translate(50.00000%,7.74747%)","translate(50.00000%,59.23519%)","translate(50.00000%,50.00000%)","translate(50.00000%,49.24111%)","translate(50.00000%,68.81234%)","translate(50.00000%,58.25744%)","translate(50.00000%,25.88134%)","translate(50.00000%,60.39303%)","translate(50.00000%,46.30675%)","translate(50.00000%,45.25787%)","translate(50.00000%,48.46377%)","translate(50.00000%,65.34301%)","translate(50.00000%,59.47838%)","translate(50.00000%,64.84179%)","translate(50.00000%,60.04868%)","translate(50.00000%,30.81163%)","translate(50.00000%,54.56276%)","translate(50.00000%,40.37334%)","translate(50.00000%,51.77208%)","translate(50.00000%,21.48723%)","translate(50.00000%,57.11429%)","translate(50.00000%,42.79853%)","translate(50.00000%,30.37361%)","translate(50.00000%,66.93827%)","translate(50.00000%,42.01160%)","translate(50.00000%,64.71926%)","translate(50.00000%,67.07780%)","translate(50.00000%,55.93359%)"],"correct":"0/28","error":"0.316","alt":"Average. 0 of 28 directions correct, log ratio error 0.316."},{"poses":["translate(4.45217%,7.74747%)","translate(59.94471%,59.23519%)","translate(47.00362%,50.00000%)","translate(50.25604%,49.24111%)","translate(68.77127%,68.81234%)","translate(57.62494%,58.25744%)","translate(25.32968%,25.88134%)","translate(60.78697%,60.39303%)","translate(45.94338%,46.30675%)","translate(40.94394%,45.25787%)","translate(48.41321%,48.46377%)","translate(70.39021%,65.34301%)","translate(60.65432%,59.47838%)","translate(63.96536%,64.84179%)","translate(60.24511%,60.04868%)","translate(32.36589%,30.81163%)","translate(51.15391%,54.56276%)","translate(40.53143%,40.37334%)","translate(52.02590%,51.77208%)","translate(25.67732%,21.48723%)","translate(55.24111%,57.11429%)","translate(15.48224%,42.79853%)","translate(32.69827%,30.37361%)","translate(61.78683%,66.93827%)","translate(43.62997%,42.01160%)","translate(66.91894%,64.71926%)","translate(65.60445%,67.07780%)","translate(56.23270%,55.93359%)"],"correct":"1/28","error":"0.650","alt":"Swap. 1 of 28 directions correct, log ratio error 0.650."}],chart=document.querySelector('#plot'),dots=[...chart.querySelectorAll('.dot')], buttons=[...document.querySelectorAll('button')];
+ function show(i){
+  dots.forEach((node,j)=>node.style.transform=data[i].poses[j]);
+  document.querySelectorAll('.readout').forEach(el=>[...el.children].forEach((s,n)=>s.classList.toggle('shown',n===i)));
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  chart.setAttribute('aria-label',data[i].alt);
+ }
+ buttons.forEach((b,j)=>b.addEventListener('click',()=>show(j)));
+ document.body.classList.add('ready');
+})();
+</script></body></html>

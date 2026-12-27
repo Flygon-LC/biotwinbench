@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The next measurement · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.2s}
+*{box-sizing:border-box}
+:root{--fg:#143933;--muted:#486561;--line:#d4dfd8;--teal:#006c5c;--rust:#9b432c;--paper:#f7f7ef;--zero:50%}
+body{margin:0;background:var(--paper);color:var(--fg);font:16px/1.45 system-ui,sans-serif}
+main,header,footer{max-width:870px;margin:auto;padding:0 22px}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:20px}
+header{font-size:16px;font-weight:700;letter-spacing:-.6px}
+header em{font:11px ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+header strong:before{display:inline-block;content:"";width:5px;height:14px;transform:rotate(26deg);border-radius:2px;box-shadow:8px -2px 0 #81af91;margin-right:17px;background:var(--teal)}
+h1,h2,p{margin:0}h1,h2{font:normal clamp(37px,6.2vw,64px)/1.02 Georgia,serif;letter-spacing:-.046em;text-wrap:balance}
+h1{padding:24px 0 16px;border-top:1px solid var(--line)}h2{font-size:clamp(26px,4vw,36px);margin:27px 0 10px}
+p{max-width:72ch;color:var(--muted);text-wrap:pretty}
+.intro{max-width:66ch;font-size:clamp(16px,2.25vw,19px);margin-bottom:22px}
+.box{padding:22px 28px;border-radius:18px;border:1px solid var(--line);background:#fffefa;box-shadow:0 12px 38px -20px #173f3730}
+.label,.tabs{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.label{font-weight:650;font-size:18px;letter-spacing:-.4px}
+.tabs{display:none;gap:1px;border-radius:10px;padding:3px;background:#edf0e8;position:relative;isolation:isolate}
+.live .tabs{display:flex}
+button{background:transparent;position:relative;border:none;font:600 14px/1 system-ui;color:var(--fg);padding:12px 10px;cursor:pointer}
+button:before{content:"";position:absolute;inset:0;background:#16483f;border-radius:8px;opacity:0;z-index:-1;transition:opacity .18s}
+button[aria-pressed=true]{color:#fff}button[aria-pressed=true]:before{opacity:1}
+button:focus-visible{outline:3px solid #ce873e;border-radius:8px}
+.panels{display:grid}article{grid-area:1 / 1;transition:opacity .2s,transform .2s;align-self:stretch}
+article:not(:first-child){visibility:hidden}
+.live article{visibility:visible}
+article:not(.on):not(:first-child),.live article:not(.on){opacity:0;transform:translateY(4px);pointer-events:none}
+.desc{margin:9px 0 17px;min-height:3.25em;font-size:15px}
+.row,.head{display:grid;grid-template-columns:110px 1fr 143px;gap:14px;align-items:center}
+.head{font-size:14px;padding:7px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.row{--tone:var(--teal);font-weight:550;min-height:55px;border-bottom:1px solid #edf0e9}
+.row.neg{--tone:var(--rust)}
+.row small{color:var(--muted);font-weight:400}
+.rail,.axis{position:relative;font:12px ui-monospace,monospace}
+.rail{height:100%;display:flex;align-items:center;background:linear-gradient(to right,#f9efe838 var(--zero),#eff7f13b 0)}
+.rail:before{content:"";position:absolute;left:var(--zero);height:100%;border-left:1px dashed #819b92}
+.axis{height:1.2em}.axis span{position:absolute}.axis span:nth-child(2){transform:translateX(-50%)}.axis span:last-child{right:0}
+.rail i{position:absolute;height:2px;background:var(--tone);border-radius:3px}
+.rail b{position:absolute;transform:translateX(-50%);height:11px;width:11px;background:var(--tone);border-radius:50%;box-shadow:0 0 0 1.5px #fffefa}
+output,.head strong:last-child{text-align:right}
+output{font:600 18px/1.25 ui-monospace,monospace;color:var(--tone);letter-spacing:-.5px}
+output small{display:block;font-size:12px}
+.key{margin-top:16px;font-size:14px}
+footer{justify-content:flex-start;flex-wrap:wrap;gap:20px;font-size:14px;margin-top:18px;border-top:1px solid var(--line)}
+a{color:var(--teal);text-underline-offset:3px}
+@media(max-width:650px){header,main,footer{padding-inline:14px}header{padding-block:14px}.box{padding:15px 12px}.live .tabs{display:grid;width:100%;grid-template-columns:repeat(2,1fr)}button{padding:13px 0;font-size:13px}.desc{font-size:14px;min-height:5.95em;margin:6px 0}.row,.head{grid-template-columns:68px 1fr 93px;gap:5px;font-size:13px}.row{min-height:49px}.row span{font-size:11px}.row span small{font-size:11px;display:block}.axis{font-size:11px}output{font-size:15px}output small{font-size:11px}.rail b{height:9px;width:9px}.key{font-size:13px}h1{padding:18px 0 12px}}
+@media(prefers-reduced-motion:no-preference){main{animation:enter .2s ease-out}@keyframes enter{from{opacity:0;transform:translateY(4px)}}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}::view-transition-group(*){animation:none}}
+.follow{margin:22px 0;background:#153f38;color:#fbfbf2;padding:20px;border-radius:16px}
+.follow h2{margin-top:0}.follow p{color:#e0eee8;font-size:15px}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.cards div{border-top:1px solid #5a8279;padding-top:10px}.cards strong{display:block;color:#ffd6b0;font:normal 34px Georgia,serif}
+.cards small{display:block;font-size:13px}.cards a{color:#e0eee8}
+@media(max-width:600px){.cards{grid-template-columns:1fr}.cards div{display:grid;grid-template-columns:1fr 1fr;align-items:center}.cards strong{font-size:26px;text-align:right}.cards small{grid-column:1/-1}}
+
+.cards strong{font-size:29px}.cards div{font-variant-numeric:tabular-nums}.note{font-size:14px;margin-top:14px}.note b{color:var(--fg)}
+.row,.head{grid-template-columns:145px 1fr 157px}.row span small{display:block}.row{min-height:65px}
+@media(max-width:650px){.row,.head{grid-template-columns:78px 1fr 98px}.row{min-height:62px}.cards strong{font-size:21px}}
+@media(max-width:360px){.axis{font-size:10px}output small{font-size:10px}.row,.head{grid-template-columns:68px 1fr 86px}}
+@media(prefers-reduced-motion:reduce){article:not(.on){transform:none}}
+header{view-transition-name:masthead}
+</style>
+<noscript><style>.panels{display:block}article:not(:first-child){visibility:visible!important;opacity:1!important;transform:none!important;border-top:1px solid var(--line);padding-top:12px;margin-top:14px}</style></noscript>
+<header><strong>TeloBench</strong><em>Research / 48</em></header>
+<main>
+<h1>Does a second signal help?</h1>
+<p class="intro">In 24 people with leukemia, adding a reading of hTERT RNA raised mean squared error in predicting their next telomere measurement by 10.6%. A simple fit using only starting length did best.</p>
+<section class="box">
+<div class="label">Error reduction<div class="tabs" role="group" aria-label="Comparison"><button>Leukemia</button><button>Growth</button><button>Lymphoma</button><button>Ki-67</button></div></div>
+<div class="panels" aria-live="polite"><article><p class="desc">Add hTERT RNA to starting length and five other readings. Nine pairs have ambiguous timing. Removing them changes the direction of the result.</p><div class="head"><strong>Test</strong><div class="axis"><span>−45</span><span style="left:50%">0</span><span>+45</span></div><strong>Gain (%)</strong></div><div class="row neg"><span>Full group<small>24 people</small></span><div class="rail" aria-hidden="true"><i style="left:24.8901%;width:23.9529%"></i><b style="left:38.2681%"></b></div><output>−10.56%<small>−22.60 to −1.04</small></output></div><div class="row"><span>Clear order<small>15 people</small></span><div class="rail" aria-hidden="true"><i style="left:8.6812%;width:89.4291%"></i><b style="left:59.9817%"></b></div><output>+8.98%<small>−37.19 to +43.30</small></output></div><p class="note">Paired 95% ranges with predictions fixed. 188 of 199 shuffles did at least as well in the full group.</p></article><article><p class="desc">Does the combination of hTERT RNA and lymphocyte doubling time help beyond their separate contributions? The second comparison lets each signal follow a curve.</p><div class="head"><strong>Test</strong><div class="axis"><span>−15</span><span style="left:50%">0</span><span>+15</span></div><strong>Gain (%)</strong></div><div class="row"><span>Linear fit<small>19 people</small></span><div class="rail" aria-hidden="true"><i style="left:48.6704%;width:38.9738%"></i><b style="left:62.9324%"></b></div><output>+3.88%<small>−0.40 to +11.29</small></output></div><div class="row"><span>Curved fit<small>19 people</small></span><div class="rail" aria-hidden="true"><i style="left:45.4228%;width:35.7322%"></i><b style="left:59.7929%"></b></div><output>+2.94%<small>−1.37 to +9.35</small></output></div><p class="note">Paired 95% ranges with predictions fixed. Both linked models lost to a fit using only starting length.</p></article><article><p class="desc">Train on leukemia, then substitute the order of enzyme activity for RNA in lymphoma. The two activity measures put people in the same order.</p><div class="head"><strong>Test</strong><div class="axis"><span>−8</span><span style="left:50%">0</span><span>+8</span></div><strong>Gain (%)</strong></div><div class="row"><span>Adjusted<small>6 people</small></span><div class="rail" aria-hidden="true"><i style="left:41.2665%;width:49.1079%"></i><b style="left:50.5055%"></b></div><output>+0.08%<small>−1.40 to +6.46</small></output></div><div class="row"><span>Raw<small>6 people</small></span><div class="rail" aria-hidden="true"><i style="left:41.2665%;width:49.1079%"></i><b style="left:50.5055%"></b></div><output>+0.08%<small>−1.40 to +6.46</small></output></div><p class="note">Range after dropping each test person from scoring. The same fitted rule and starting scales are used throughout.</p></article><article><p class="desc">Add a whole RNA profile to the starting Ki-67 stain. This is a separate, locally calibrated test. A second fit lets the starting value follow a curve.</p><div class="head"><strong>Test</strong><div class="axis"><span>−20</span><span style="left:50%">0</span><span>+20</span></div><strong>Gain (%)</strong></div><div class="row"><span>Linear fit<small>84 people</small></span><div class="rail" aria-hidden="true"><i style="left:31.2618%;width:57.5609%"></i><b style="left:62.1449%"></b></div><output>+4.86%<small>−7.50 to +15.53</small></output></div><div class="row"><span>Curved fit<small>84 people</small></span><div class="rail" aria-hidden="true"><i style="left:28.9905%;width:59.4773%"></i><b style="left:61.1925%"></b></div><output>+4.48%<small>−8.40 to +15.39</small></output></div><p class="note">Paired 95% ranges after resampling both studies and refitting. The RNA score uses 10,572 genes. A gain here would not isolate telomere biology.</p></article></div>
+<p class="key">Right of zero means lower mean squared error. Each tab has its own scale. Lines show uncertainty or sensitivity to dropping one person, as labeled.</p>
+</section>
+<section class="follow">
+<h2>Force the connection</h2>
+<p>When forecasting a marker of cell proliferation, the model chose zero extra weight for a link between telomere and DNA copying genes. We then forced the smallest positive weight and tested it in two other studies.</p>
+<div class="cards"><div>Later Ki-67 stain<strong>−0.40%</strong><small>Rank error reduction · 84 people</small></div><div>Later MKI67 RNA<strong>−0.54%</strong><small>Rank error reduction · 81 people</small></div></div>
+<p class="note">Error rose in both tests. The larger group of 98 stain pairs, including people with missing starting RNA, gave a small improvement. None of these tests measured DNA copying mistakes.</p>
+</section>
+<h2>Why the comparison matters</h2>
+<p>The starting hTERT measurement tracked RNA. The lymphoma study measured enzyme activity directly. Only six people had the required measurements, and 313 of 720 ways of reassigning activity did at least as well as the real match.</p>
+<p class="note"><b>Research only.</b> These public studies cannot tell us whether changing telomerase would be safe. The Ki-67 comparison uses different people and cannot connect an individual’s telomere change to cancer risk.</p>
+</main>
+<footer><a href="README.md">Methods and replay</a><a href="https://doi.org/10.1186/s12885-022-09221-z">Leukemia</a><a href="https://doi.org/10.1054/bjoc.1999.0970">Lymphoma</a><a href="https://pubmed.ncbi.nlm.nih.gov/28045625/">Z1031B</a></footer>
+<script>
+const tabs=[...document.querySelectorAll('button')],frames=[...document.querySelectorAll('article')];
+function choose(i){
+ tabs.forEach((tab,j)=>{
+ tab.setAttribute('aria-pressed',String(i===j));
+ frames[j].classList.toggle('on',i===j);
+ frames[j].setAttribute('aria-hidden',String(i!==j));
+ });
+}
+tabs.forEach((b,j)=>b.addEventListener('click',()=>choose(j)));
+choose(0);
+document.documentElement.classList.add('live');
+</script>
+</html>

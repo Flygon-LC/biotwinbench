@@ -1,0 +1,223 @@
+{
+  "plan": "05420d405423780fbd247a4bc5662ea04719844311b4a2cf57b1013df9e38576",
+  "counts": {
+    "atlas": 11160,
+    "unique_primary_score": 8358,
+    "matched": 7529,
+    "clinical": 5407,
+    "measured": 5231,
+    "dated": 3300,
+    "timely": 1573,
+    "observed_at_entry": 1324
+  },
+  "main": {
+    "n": 1129,
+    "sites": 161,
+    "events": 180,
+    "scored": 179,
+    "pairs": 3533,
+    "loss": {
+      "clinical": -0.05288418,
+      "control": -0.07562114,
+      "activity": -0.07460794,
+      "activity_damage": -0.06473063,
+      "rna_damage": -0.0727011,
+      "score_damage": -0.06238266,
+      "panel": -0.11163112,
+      "panel_activity": -0.09697699,
+      "clinical_activity": -0.06988834
+    },
+    "gain": {
+      "clinical": 0.01184644,
+      "control": -0.01089051,
+      "activity": -0.00987731,
+      "rna_damage": -0.00797047,
+      "score_damage": 0.00234797,
+      "clinical_activity": -0.00515771
+    },
+    "concordance": {
+      "clinical": 0.62284178,
+      "control": 0.61335975,
+      "activity": 0.60656666,
+      "activity_damage": 0.60458534,
+      "rna_damage": 0.60288706,
+      "score_damage": 0.60571752,
+      "panel": 0.60911407,
+      "panel_activity": 0.59949052,
+      "clinical_activity": 0.61760543
+    },
+    "panel_gain": -0.01465412,
+    "shuffle": 0.34,
+    "diseases": {
+      "BLCA": 160,
+      "BRCA": 386,
+      "HNSC": 72,
+      "KIRP": 56,
+      "LIHC": 95,
+      "LUAD": 52,
+      "STAD": 58,
+      "THCA": 250
+    },
+    "omit": {
+      "BLCA": {
+        "clinical": 0.02069975,
+        "control": -0.00511802
+      },
+      "BRCA": {
+        "clinical": 0.01768567,
+        "control": -0.01055688
+      },
+      "HNSC": {
+        "clinical": 0.00866838,
+        "control": -0.01231605
+      },
+      "KIRP": {
+        "clinical": 0.00217363,
+        "control": -0.01221871
+      },
+      "LIHC": {
+        "clinical": 0.00230283,
+        "control": -0.01181138
+      },
+      "LUAD": {
+        "clinical": 0.00489403,
+        "control": -0.01223296
+      },
+      "STAD": {
+        "clinical": 0.02948064,
+        "control": -0.00986121
+      },
+      "THCA": {
+        "clinical": 0.0101022,
+        "control": -0.01166828
+      }
+    },
+    "uncertainty": {
+      "attempts": 501,
+      "ranges": {
+        "clinical": [
+          -0.13164015,
+          0.06025218
+        ],
+        "control": [
+          -0.05886213,
+          0.01649787
+        ],
+        "activity": [
+          -0.05305597,
+          0.01128491
+        ]
+      }
+    },
+    "penalties": {
+      "0.003": {
+        "clinical": 0.01000191,
+        "control": -0.01253475,
+        "activity": -0.01101921
+      },
+      "0.3": {
+        "clinical": 0.02400457,
+        "control": -0.0035132,
+        "activity": -0.00512036
+      }
+    }
+  },
+  "one": {
+    "n": 1129,
+    "sites": 161,
+    "events": 114,
+    "scored": 114,
+    "pairs": 2238,
+    "loss": {
+      "clinical": -0.04957425,
+      "control": -0.03744314,
+      "activity": -0.0067049,
+      "activity_damage": 0.00162655
+    },
+    "gain": {
+      "clinical": -0.0512008,
+      "control": -0.03906969,
+      "activity": -0.00833145
+    },
+    "concordance": {
+      "clinical": 0.59182306,
+      "control": 0.58176944,
+      "activity": 0.57596068,
+      "activity_damage": 0.56076854
+    }
+  },
+  "two": {
+    "n": 1129,
+    "sites": 161,
+    "events": 174,
+    "scored": 173,
+    "pairs": 3431,
+    "loss": {
+      "clinical": -0.03739951,
+      "control": -0.06367347,
+      "activity": -0.05796098,
+      "activity_damage": -0.04881951
+    },
+    "gain": {
+      "clinical": 0.01142,
+      "control": -0.01485396,
+      "activity": -0.00914148
+    },
+    "concordance": {
+      "clinical": 0.6113378,
+      "control": 0.5919557,
+      "activity": 0.58583503,
+      "activity_damage": 0.58525211
+    }
+  },
+  "death": {
+    "n": 1128,
+    "sites": 161,
+    "events": 124,
+    "scored": 122,
+    "pairs": 2167,
+    "loss": {
+      "clinical": -0.07290934,
+      "control": -0.01813267,
+      "activity": -0.03960614,
+      "activity_damage": -0.03124494
+    },
+    "gain": {
+      "clinical": -0.0416644,
+      "control": 0.01311227,
+      "activity": -0.0083612
+    },
+    "concordance": {
+      "clinical": 0.68297185,
+      "control": 0.6511306,
+      "activity": 0.66543609,
+      "activity_damage": 0.65805261
+    }
+  },
+  "early": {
+    "n": 774,
+    "sites": 141,
+    "events": 131,
+    "scored": 130,
+    "pairs": 1832,
+    "loss": {
+      "clinical": -0.0601157,
+      "control": 0.01014747,
+      "activity": -0.00241793,
+      "activity_damage": 0.00291332
+    },
+    "gain": {
+      "clinical": -0.06302901,
+      "control": 0.00723415,
+      "activity": -0.00533124
+    },
+    "concordance": {
+      "clinical": 0.60016376,
+      "control": 0.60371179,
+      "activity": 0.6080786,
+      "activity_damage": 0.6069869
+    }
+  },
+  "met": false,
+  "interaction": false
+}

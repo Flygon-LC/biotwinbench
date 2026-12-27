@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which end loses its signal? · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.2s}
+*{box-sizing:border-box}
+:root{--fg:#143933;--muted:#486561;--line:#d4dfd8;--teal:#006c5c;--rust:#9b432c;--paper:#f7f7ef;--zero:50%}
+body{margin:0;background:var(--paper);color:var(--fg);font:16px/1.45 system-ui,sans-serif}
+main,header,footer{max-width:870px;margin:auto;padding:0 22px}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:20px}
+header{font-size:16px;font-weight:700;letter-spacing:-.6px}
+header em{font:11px ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+header strong:before{display:inline-block;content:"";width:5px;height:14px;transform:rotate(26deg);border-radius:2px;box-shadow:8px -2px 0 #81af91;margin-right:17px;background:var(--teal)}
+h1,h2,p{margin:0}h1,h2{font:normal clamp(37px,6.2vw,64px)/1.02 Georgia,serif;letter-spacing:-.046em;text-wrap:balance}
+h1{padding:24px 0 16px;border-top:1px solid var(--line)}h2{font-size:clamp(26px,4vw,36px);margin:27px 0 10px}
+p{max-width:72ch;color:var(--muted);text-wrap:pretty}
+.intro{max-width:66ch;font-size:clamp(16px,2.25vw,19px);margin-bottom:22px}
+.box{padding:22px 28px;border-radius:18px;border:1px solid var(--line);background:#fffefa;box-shadow:0 12px 38px -20px #173f3730}
+.label,.tabs{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.label{font-weight:650;font-size:18px;letter-spacing:-.4px}
+.tabs{display:none;gap:1px;border-radius:10px;padding:3px;background:#edf0e8;position:relative;isolation:isolate}
+.live .tabs{display:flex}
+button{background:transparent;position:relative;border:none;font:600 14px/1 system-ui;color:var(--fg);padding:12px 10px;cursor:pointer}
+button:before{content:"";position:absolute;inset:0;background:#16483f;border-radius:8px;opacity:0;z-index:-1;transition:opacity .18s}
+button[aria-pressed=true]{color:#fff}button[aria-pressed=true]:before{opacity:1}
+button:focus-visible{outline:3px solid #ce873e;border-radius:8px}
+.panels{display:grid}article{grid-area:1 / 1;transition:opacity .2s,transform .2s;align-self:stretch}
+article:not(:first-child){visibility:hidden}
+.live article{visibility:visible}
+article:not(.on):not(:first-child),.live article:not(.on){opacity:0;transform:translateY(4px);pointer-events:none}
+
+header{view-transition-name:masthead}
+article{background:#fffefa}.on{z-index:1}
+.score{display:flex;align-items:center;gap:16px;margin:20px 0 15px}
+.score strong{font:normal clamp(42px,7vw,60px)/1 Georgia,serif;color:var(--teal);letter-spacing:-2px;white-space:nowrap}
+.score small{font:normal 24px/1 Georgia,serif;color:var(--muted)}
+.score p{font-size:15px;max-width:53ch}
+.matrix{display:grid;gap:5px;grid-template-columns:repeat(17,1fr)}
+.tile{display:grid;place-items:center;padding:7px 0;gap:6px;border-radius:6px;font-size:13px;color:#195649;background:#ddefdf;font-variant-numeric:tabular-nums}
+.tile b{font:600 17px/1 ui-monospace,monospace}
+.tile i{font:700 14px/1 system-ui}
+.miss{color:#8b3725;background:#fae6d9}
+.draw{color:#635d48;background:#edeada}
+.key{font-size:14px;margin-top:16px}
+.dark{background:#173b35;color:white;padding:22px 26px;margin:26px 0;border-radius:17px}
+.dark h2{margin-top:0}
+.dark p{color:#e3ebe2;font-size:15px}
+.tests{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:16px 0}
+.tests div{border-top:1px solid #60887c;padding-block:9px;font-size:14px}
+.tests b{display:block;font:36px/1.2 Georgia,serif;color:#b7f0c9}
+.tests div+div b{color:#ffd8b9}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+td,th{border-bottom:1px solid var(--line);text-align:right;padding:8px}
+tr>*:first-child{text-align:left}
+.caption{margin:15px 0;font-size:14px}
+footer{justify-content:flex-start;flex-wrap:wrap;margin-top:25px;border-top:1px solid var(--line);font-size:14px;gap:18px}
+a{color:var(--teal);text-underline-offset:3px}
+@media(max-width:750px){
+  header,main,footer{padding-inline:14px}header{padding-block:14px}.box,.dark{padding:16px 13px}
+  .matrix{grid-template-columns:repeat(9,1fr);gap:4px}
+  .live .tabs{display:grid;width:100%;grid-template-columns:repeat(2,1fr)}
+  button{font-size:14px;padding:13px 0}.key,.caption{font-size:13px}
+  .score{display:block;margin:12px 0}.score p{font-size:14px;margin-top:6px}.tile{font-size:12px}
+  h1{padding:18px 0 12px}.intro{margin-bottom:16px}td,th{padding:7px 2px;font-size:12px}.tests b{font-size:clamp(18px,5.8vw,28px)}.tests div{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){main{animation:enter .2s ease-out}@keyframes enter{from{opacity:0;transform:translateY(4px)}}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}::view-transition-group(*){animation:none}}
+</style>
+<noscript><style>.panels{display:block}article:not(:first-child){visibility:visible!important;opacity:1!important;transform:none!important;border-top:1px solid var(--line);padding-top:12px;margin-top:14px}</style></noscript>
+<header><strong>TeloBench</strong><em>Cell studies / 49</em></header>
+<main>
+<h1>Which end loses its signal?</h1>
+<p class="intro">Each chromosome has two ends. In human BJ cells, the end with the shorter telomere had more missing fluorescence readings on <strong>14 of 17 chromosomes</strong> in a separate study. Try swapping in another cell strain.</p>
+<section class="box">
+<div class="label">Predict the end<div class="tabs" role="group" aria-label="Prediction rule"><button>BJ length</button><button>MRC5 length</button><button>Regression</button><button>Copy timing</button></div></div>
+<div class="panels" aria-live="polite"><article><div class="score"><strong>14<small> / 17</small></strong><p>Choose the shorter BJ telomere. The two studies measured the same cell strain in different laboratories.</p></div><div class="matrix"><span class="tile miss" role="img" aria-label="Chromosome 1, p, wrong">1<b>p</b><i>×</i></span><span class="tile " role="img" aria-label="Chromosome 2, q, right">2<b>q</b><i>✓</i></span><span class="tile " role="img" aria-label="Chromosome 3, q, right">3<b>q</b><i>✓</i></span><span class="tile miss" role="img" aria-label="Chromosome 4, p, wrong">4<b>p</b><i>×</i></span><span class="tile " role="img" aria-label="Chromosome 5, p, right">5<b>p</b><i>✓</i></span><span class="tile " role="img" aria-label="Chromosome 6, p, right">6<b>p</b><i>✓</i></span><span class="tile " role="img" aria-label="Chromosome 7, p, right">7<b>p</b><i>✓</i></span><span class="tile " role="img" aria-label="Chromosome 8, q, right">8<b>q</b><i>✓</i></span><span class="tile " role="img" aria-label="Chromosome 9, q, right">9<b>q</b><i>✓</i></span><span class="tile " role="img" aria-label="Chromosome 10, q, right">10<b>q</b><i>✓</i></span><span class="tile miss" role="img" aria-label="Chromosome 11, p, wrong">11<b>p</b><i>×</i></span><span class="tile " role="img" aria-label="Chromosome 12, p, right">12<b>p</b><i>✓</i></span><span class="tile " role="img" aria-label="Chromosome 16, q, right">16<b>q</b><i>✓</i></span><span class="tile " role="img" aria-label="Chromosome 17, q, right">17<b>q</b><i>✓</i></span><span class="tile " role="img" aria-label="Chromosome 18, q, right">18<b>q</b><i>✓</i></span><span class="tile " role="img" aria-label="Chromosome 19, q, right">19<b>q</b><i>✓</i></span><span class="tile " role="img" aria-label="Chromosome 20, p, right">20<b>p</b><i>✓</i></span></div></article><article><div class="score"><strong>7<small> / 17</small></strong><p>Keep the BJ outcome and choose the shorter telomere from MRC5 cells. Two pairs have equal plotted heights.</p></div><div class="matrix"><span class="tile draw" role="img" aria-label="Chromosome 1, –, tied">1<b>–</b><i>–</i></span><span class="tile " role="img" aria-label="Chromosome 2, q, right">2<b>q</b><i>✓</i></span><span class="tile " role="img" aria-label="Chromosome 3, q, right">3<b>q</b><i>✓</i></span><span class="tile miss" role="img" aria-label="Chromosome 4, p, wrong">4<b>p</b><i>×</i></span><span class="tile miss" role="img" aria-label="Chromosome 5, q, wrong">5<b>q</b><i>×</i></span><span class="tile draw" role="img" aria-label="Chromosome 6, –, tied">6<b>–</b><i>–</i></span><span class="tile miss" role="img" aria-label="Chromosome 7, q, wrong">7<b>q</b><i>×</i></span><span class="tile miss" role="img" aria-label="Chromosome 8, p, wrong">8<b>p</b><i>×</i></span><span class="tile miss" role="img" aria-label="Chromosome 9, p, wrong">9<b>p</b><i>×</i></span><span class="tile " role="img" aria-label="Chromosome 10, q, right">10<b>q</b><i>✓</i></span><span class="tile miss" role="img" aria-label="Chromosome 11, p, wrong">11<b>p</b><i>×</i></span><span class="tile " role="img" aria-label="Chromosome 12, p, right">12<b>p</b><i>✓</i></span><span class="tile miss" role="img" aria-label="Chromosome 16, p, wrong">16<b>p</b><i>×</i></span><span class="tile " role="img" aria-label="Chromosome 17, q, right">17<b>q</b><i>✓</i></span><span class="tile " role="img" aria-label="Chromosome 18, q, right">18<b>q</b><i>✓</i></span><span class="tile miss" role="img" aria-label="Chromosome 19, p, wrong">19<b>p</b><i>×</i></span><span class="tile miss" role="img" aria-label="Chromosome 20, q, wrong">20<b>q</b><i>×</i></span></div></article><article><div class="score"><strong>10<small> / 17</small></strong><p>Fit a regression on the other 16 chromosomes using arm side, size, pooled telomere length and copying time.</p></div><div class="matrix"><span class="tile " role="img" aria-label="Chromosome 1, q, right">1<b>q</b><i>✓</i></span><span class="tile " role="img" aria-label="Chromosome 2, q, right">2<b>q</b><i>✓</i></span><span class="tile " role="img" aria-label="Chromosome 3, q, right">3<b>q</b><i>✓</i></span><span class="tile " role="img" aria-label="Chromosome 4, q, right">4<b>q</b><i>✓</i></span><span class="tile miss" role="img" aria-label="Chromosome 5, q, wrong">5<b>q</b><i>×</i></span><span class="tile miss" role="img" aria-label="Chromosome 6, q, wrong">6<b>q</b><i>×</i></span><span class="tile miss" role="img" aria-label="Chromosome 7, q, wrong">7<b>q</b><i>×</i></span><span class="tile " role="img" aria-label="Chromosome 8, q, right">8<b>q</b><i>✓</i></span><span class="tile " role="img" aria-label="Chromosome 9, q, right">9<b>q</b><i>✓</i></span><span class="tile miss" role="img" aria-label="Chromosome 10, p, wrong">10<b>p</b><i>×</i></span><span class="tile miss" role="img" aria-label="Chromosome 11, p, wrong">11<b>p</b><i>×</i></span><span class="tile miss" role="img" aria-label="Chromosome 12, q, wrong">12<b>q</b><i>×</i></span><span class="tile " role="img" aria-label="Chromosome 16, q, right">16<b>q</b><i>✓</i></span><span class="tile " role="img" aria-label="Chromosome 17, q, right">17<b>q</b><i>✓</i></span><span class="tile " role="img" aria-label="Chromosome 18, q, right">18<b>q</b><i>✓</i></span><span class="tile " role="img" aria-label="Chromosome 19, q, right">19<b>q</b><i>✓</i></span><span class="tile miss" role="img" aria-label="Chromosome 20, q, wrong">20<b>q</b><i>×</i></span></div></article><article><div class="score"><strong>7<small> / 17</small></strong><p>Choose the end that tends to copy later, using two published timing maps. Timing says little about copying errors.</p></div><div class="matrix"><span class="tile " role="img" aria-label="Chromosome 1, q, right">1<b>q</b><i>✓</i></span><span class="tile miss" role="img" aria-label="Chromosome 2, p, wrong">2<b>p</b><i>×</i></span><span class="tile miss" role="img" aria-label="Chromosome 3, p, wrong">3<b>p</b><i>×</i></span><span class="tile " role="img" aria-label="Chromosome 4, q, right">4<b>q</b><i>✓</i></span><span class="tile miss" role="img" aria-label="Chromosome 5, q, wrong">5<b>q</b><i>×</i></span><span class="tile miss" role="img" aria-label="Chromosome 6, q, wrong">6<b>q</b><i>×</i></span><span class="tile miss" role="img" aria-label="Chromosome 7, q, wrong">7<b>q</b><i>×</i></span><span class="tile miss" role="img" aria-label="Chromosome 8, p, wrong">8<b>p</b><i>×</i></span><span class="tile " role="img" aria-label="Chromosome 9, q, right">9<b>q</b><i>✓</i></span><span class="tile " role="img" aria-label="Chromosome 10, q, right">10<b>q</b><i>✓</i></span><span class="tile " role="img" aria-label="Chromosome 11, q, right">11<b>q</b><i>✓</i></span><span class="tile miss" role="img" aria-label="Chromosome 12, q, wrong">12<b>q</b><i>×</i></span><span class="tile " role="img" aria-label="Chromosome 16, q, right">16<b>q</b><i>✓</i></span><span class="tile miss" role="img" aria-label="Chromosome 17, p, wrong">17<b>p</b><i>×</i></span><span class="tile miss" role="img" aria-label="Chromosome 18, p, wrong">18<b>p</b><i>×</i></span><span class="tile miss" role="img" aria-label="Chromosome 19, p, wrong">19<b>p</b><i>×</i></span><span class="tile " role="img" aria-label="Chromosome 20, p, right">20<b>p</b><i>✓</i></span></div></article></div>
+<p class="key">Each tile shows a chromosome number and a prediction for the short arm (p) or long arm (q). A check means a match, a cross means a miss and a dash means a tie worth half a point.</p>
+</section>
+<section class="dark">
+<h2>Did length predict damage?</h2>
+<p>The main test asked a harder question. Could a model trained in one cell strain predict the strength of a later DNA damage signal in another? Adding the strain’s telomere lengths changed mean squared error in opposite directions.</p>
+<div class="tests"><div>BJ from MRC5<b>4.1% lower</b>95% range for gain<br>+1.2% to +7.6%</div><div>MRC5 from BJ<b>15.5% higher</b>95% range for gain<br>−59.5% to +7.7%</div></div>
+<p>Neither direction passed all checks. The ranges resample chromosomes with predictions fixed. The simpler length-only model beat the combined model in both strains.</p>
+</section>
+<h2>What changes the result?</h2>
+<p>The first chart uses values read from published figures. If every length bar is off by up to two pixels, BJ still leads MRC5 by at least three points. The lead over regression is less certain.</p>
+<p class="caption">The two assays measured different things. In chromosome 8, for example, the shorter BJ telomere was on q. That end lost the fluorescence signal more often, while the DNA damage signal was stronger on p.</p>
+<table>
+<thead><tr><th>Chr.</th><th>BJ length<br>p / q</th><th>Signal-free<br>p / q</th><th>Damage<br>p / q</th></tr></thead>
+<tbody><tr><th scope="row">1</th><td>2.1 / 2.6</td><td>1.1 / 1.5</td><td>2.6 / 0.5</td></tr><tr><th scope="row">2</th><td>3.8 / 2.4</td><td>0.8 / 1.5</td><td>0.9 / 2.0</td></tr><tr><th scope="row">3</th><td>1.6 / 1.6</td><td>0.5 / 3.3</td><td>1.1 / 2.3</td></tr><tr><th scope="row">4</th><td>2.6 / 2.8</td><td>1.5 / 2.7</td><td>0.4 / 0.2</td></tr><tr><th scope="row">5</th><td>2.1 / 4.1</td><td>1.1 / 0.0</td><td>1.9 / 1.4</td></tr><tr><th scope="row">6</th><td>1.6 / 2.4</td><td>41.1 / 0.5</td><td>3.6 / 1.5</td></tr><tr><th scope="row">7</th><td>2.5 / 2.9</td><td>1.1 / 0.3</td><td>1.6 / 0.7</td></tr><tr><th scope="row">8</th><td>3.5 / 3.0</td><td>0.0 / 9.5</td><td>2.0 / 1.1</td></tr><tr><th scope="row">9</th><td>1.2 / 0.9</td><td>2.6 / 7.7</td><td>2.4 / 2.7</td></tr><tr><th scope="row">10</th><td>2.3 / 1.8</td><td>0.5 / 3.0</td><td>1.2 / 1.6</td></tr><tr><th scope="row">11</th><td>2.2 / 2.3</td><td>0.5 / 0.8</td><td>2.0 / 2.3</td></tr><tr><th scope="row">12</th><td>1.1 / 2.5</td><td>3.9 / 1.2</td><td>3.7 / 0.8</td></tr><tr><th scope="row">16</th><td>3.8 / 1.8</td><td>0.3 / 14.7</td><td>2.0 / 2.0</td></tr><tr><th scope="row">17</th><td>2.1 / 1.1</td><td>0.0 / 11.7</td><td>0.5 / 2.3</td></tr><tr><th scope="row">18</th><td>4.4 / 2.0</td><td>0.0 / 0.3</td><td>0.2 / 0.9</td></tr><tr><th scope="row">19</th><td>2.9 / 1.9</td><td>2.6 / 4.1</td><td>2.0 / 1.1</td></tr><tr><th scope="row">20</th><td>2.0 / 2.3</td><td>6.2 / 2.3</td><td>3.0 / 3.4</td></tr></tbody>
+</table>
+<p class="caption">Approximate readings in kilobases, missing signals per 100 metaphases and peak log₂ enrichment. Values near zero may be hard to read. A missing signal does not establish that all telomeric DNA is gone.</p>
+<p class="caption">This exploratory comparison uses the same BJ cell background across two papers. No individual aging or cancer risk was predicted.</p>
+</main>
+<footer><a href="README.md">Reproduce the study</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1888678/">Length and damage</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC491830/">Missing signals</a></footer>
+<script>
+const tabs=[...document.querySelectorAll('button')],frames=[...document.querySelectorAll('article')];
+function choose(i){
+ tabs.forEach((tab,j)=>{
+ tab.setAttribute('aria-pressed',String(i===j));
+ frames[j].classList.toggle('on',i===j);
+ frames[j].setAttribute('aria-hidden',String(i!==j));
+ });
+}
+tabs.forEach((b,j)=>b.addEventListener('click',()=>choose(j)));
+choose(0);
+document.documentElement.classList.add('live');
+</script>
+</html>

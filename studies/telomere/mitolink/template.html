@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Growth and telomere loss · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}html{background:#f7f6ee;color:#152e2b}
+body{max-width:808px;margin:auto;padding:20px clamp(12px,4vw,30px) 36px;font:17px/1.45 system-ui,sans-serif}
+header,.cap,small{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+header{display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #adbbb4;view-transition-name:mast}
+h1,h2{font:normal clamp(34px,6vw,50px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:21px 0 12px;text-wrap:balance}
+h2{font-size:31px}
+p{margin:10px 0 16px}section{background:#112f2b;color:#fcf9ec;border-radius:20px;padding:clamp(14px,4vw,25px)}
+.cap{color:#a7d7c9}small{color:#add0c7;letter-spacing:.02em}
+.controls{display:none}.ready .controls{display:grid;gap:4px;padding:4px;border-radius:11px;background:#08211e;margin:8px 0 14px;grid-template-columns:1fr 1fr}
+button{position:relative;isolation:isolate;background:none;border:none;color:inherit;font:600 15px/1.2 system-ui,sans-serif;border-radius:8px;cursor:pointer;min-height:44px}
+button:before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:#38685c;opacity:0;transition:opacity .18s}
+button:hover:before{opacity:.45}button[aria-pressed=true]:before{opacity:1}button:focus-visible{outline:2px solid #e0f592}
+.legend,.summary{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.legend{color:#c4dbd4;font:13px/1.3 system-ui,sans-serif;margin:6px 0 16px}
+.stack{display:grid;align-items:center}.stack>*{grid-area:1/1;opacity:0;transition:opacity .15s ease-out;pointer-events:none}
+.stack>[aria-hidden=false]{opacity:1;transition:opacity .22s cubic-bezier(.67,.05,.68,.82);pointer-events:auto}
+.read{font:normal clamp(24px,4vw,35px)/1 Georgia,serif;letter-spacing:-.03em;text-align:right}
+.pos{color:#e1f79b}.neg{color:#ffaf89}.summary b{font-size:17px}.plot{overflow:clip;position:relative;height:22px;margin:6px 0;background:#21463e;border-radius:4px}
+.plot:before{content:"";position:absolute;top:-4px;height:30px;left:66.6667%;border-left:1px solid #b7cfc4}
+.track,.point{position:absolute;inset:0;transform-origin:0 50%;transition:transform .23s ease-in-out}
+.track{height:3px;top:9.5px;background:#abe2d0}
+.point:after{content:"";position:absolute;width:12px;height:12px;left:-6px;top:5px;border-radius:50%;background:#f9f8ec;box-shadow:0 0 0 2px #112f2b}
+.interval{font:13px/1.35 system-ui;color:#bcdbd2;margin-bottom:14px}
+.desc{border-top:1px solid #54726a;padding-top:13px;color:#d1e6dd;font-size:15px}
+#study{margin:0 0 14px;font-size:15px}.status{margin:18px 0 0;font-size:15px;color:#455f57}
+a{color:#185c54}noscript{display:block;margin:9px 0}
+@media(max-width:520px){body{font-size:15px;padding-top:14px}.summary b{font-size:13px}button{font-size:13px;padding:3px}.interval,.legend{font-size:12px}#study,.desc,.status{font-size:14px}header,small,.cap{font-size:11px}h2{font-size:28px}}
+@media(prefers-reduced-motion:no-preference){main{animation:fade .2s ease}@keyframes fade{from{opacity:0}}::view-transition-group(*){animation-duration:.2s}}
+@media(prefers-reduced-motion:reduce){*,*:before{transition:none!important}::view-transition-group(*){animation:none!important}}
+
+.ready .controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.legend{position:relative}.legend i{position:absolute;left:66.6667%;transform:translateX(-50%);font-style:normal}
+#range{display:none;accent-color:#176252;width:100%;height:34px;margin:0;cursor:ew-resize}.ready #range{display:block}
+.result{font-size:21px;color:#964121;font-weight:600;font-variant-numeric:tabular-nums}
+label{font-weight:600}figure{margin:20px 0 10px;padding:16px 4px 0;border-block:1px solid #a3bbb0}
+svg{width:100%;height:119px;display:block;overflow:visible}.curve-label{font:14px system-ui,sans-serif;color:#3f6257}
+#dot{overflow:clip;overflow-clip-margin:12px;height:119px;margin-top:-119px;pointer-events:none;position:relative}
+#dot i{display:block;width:12px;height:12px;border-radius:50%;background:#a64218;position:absolute;left:-6px;top:-6px;box-shadow:0 0 0 3px #f7f6ee}
+#pin{position:relative;will-change:transform}
+#pin,#pin i{transition:transform .15s ease-out}
+@media(prefers-reduced-motion:reduce){#pin,#pin i{transition:none}}
+@media(max-width:438px){.legend i{display:none}.result{font-size:clamp(13px,4.2vw,17px)}button{font-size:12px}}
+</style>
+<header>TeloBench<span>Research · unranked</span></header>
+<main>
+<h1>When a useful signal stops travelling</h1>
+<p>Can two early measurements predict how much telomere length will change? We gave a model one more clue, <strong>how fast each cell culture grew</strong> compared with its lab’s typical pace.</p>
+<section aria-label="Effect of adding early growth on telomere forecasts">
+<div class="cap">Change in mean squared error</div>
+<div role="group" class="controls" aria-label="Training and comparison">
+<button aria-pressed="true">New lab</button><button aria-pressed="false">Same lab</button><button aria-pressed="false">Tougher test</button>
+</div>
+<noscript>Showing predictions transferred between labs.</noscript>
+<div aria-live="polite" aria-atomic="true">
+<div id="study" class="stack">%%source%%</div>
+<div class="legend"><span>← Worse</span><i>0</i><span>Better →</span></div>
+%%charts%%
+<div class="stack desc">%%notes%%</div>
+</div>
+</section>
+<p class="status">Each dot shows the percentage reduction in squared error for changes in log telomere signal. Lines span 95% of paired donor resamples with predictions held fixed. With so few donors, these ranges can shift substantially.</p>
+<h2>Can a different blend fix it?</h2>
+<p>Both source studies used fibroblasts. The Oja study measured a different cell type and used a different assay. We tested eight later readings from four bone-marrow cell lines.</p>
+<figure>
+<figcaption>
+<label for="range">Weight on the Sturm forecast</label>
+<div class="curve-label">The remaining weight goes to Salpea. Above zero, adding growth makes the error larger.</div>
+</figcaption>
+<svg aria-label="Extra mean squared error on Oja, positive at every blend" role="img" viewBox="0 0 600 119" preserveAspectRatio="none">
+<path d="%%curve%% L600,116 L0,116Z" fill="#e9c5aa" opacity=".55"/>
+<path d="%%curve%%" fill="none" stroke="#ae521f" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+<path d="M0 116 H600" stroke="#456c5d" vector-effect="non-scaling-stroke"/>
+</svg>
+<div id="dot" aria-hidden="true"><div id="pin" style="transform:translateX(50%)"><i style="transform:translateY(%%top%%px)"></i></div></div>
+<input id="range" type="range" min="0" max="100" value="50" step="1" aria-describedby="difference">
+<div class="summary curve-label"><span>All Salpea</span><span>All Sturm</span></div>
+<p id="difference" class="result"><output for="range">50% Sturm · +%%gap%% excess MSE</output></p>
+</figure>
+<p><strong>Every blend lost.</strong> Changing the weights also failed when we removed one cell line at a time. This result applies to these two frozen forecasts on this small sample.</p>
+<h2>Five more fibroblast lines</h2>
+<p>We kept the coefficients fixed and tested another published figure. Adding growth <strong>raised average squared error by %%later%%</strong> against the history model. Only one of five lines improved. Timing and growth come from chart estimates, and the small sample leaves substantial uncertainty. <a href="EXTERNAL.md">How we read the chart</a></p>
+<h2>What the model can tell us</h2>
+<p>We can test whether early growth helps predict a later lab reading. The result depends on the cell type, assay and model. These experiments cannot show that maintaining telomeres prevents aging or is safe.</p>
+<p class="status"><a href="README.md">Read the study</a> · <a href="batch.json">Check the scores</a> · <a href="mixture.json">Inspect the curve</a></p>
+</main>
+<script>
+const vals=%%plot%%, buttons=[...document.querySelectorAll('button')]
+buttons.forEach((b,i)=>b.onclick=()=>{
+ buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j))
+ document.querySelectorAll('[data-n]').forEach(n=>n.setAttribute('aria-hidden',Number(n.dataset.n)!==i))
+ document.querySelectorAll('.plot').forEach((el,h)=>{
+ const [mid,left,len]=vals[i][h]
+ el.children[0].style.transform='translateX('+left+'%) scaleX('+len+')'
+ el.children[1].style.transform='translateX('+mid+'%)'
+ })
+})
+const [q,d,c]=%%coeff%%,control=document.querySelector('#range'),pin=document.querySelector('#pin'),out=document.querySelector('output')
+control.oninput=()=>{
+ const t=control.value/100,err=(q*t+d)*t+c
+ pin.style.transform='translateX('+control.value+'%)'
+ pin.firstElementChild.style.transform='translateY('+(116-6200*err)+'px)'
+ out.textContent=control.value+'% Sturm · +'+err.toFixed(5)+' excess MSE'
+ if(out.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)out.animate([{opacity:.75},{opacity:1}],{duration:160})
+}
+document.documentElement.classList.add('ready')
+</script></html>

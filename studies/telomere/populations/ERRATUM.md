@@ -1,0 +1,3 @@
+# Handling the printed interval
+
+First parse stopped before scoring. In Lee et al. Table 1, KoGES colorectal cancer, the upper bound is printed as 0.1.26, which cannot be parsed as a number. Preserve the reported odds ratio and lower limit. Use (log OR − log lower) / 1.96 for this row only in uncertainty, shrinkage and precision pooling. This assumes log symmetry and gives an implied upper limit near 1.25. It is an analysis assumption. Also exclude colorectal from the UK to KoGES and pooled Korea to Japan checks entirely. Any other malformed interval aborts. Never use uncertainty estimates to calculate the primary rank statistics or the fitted regression slopes.

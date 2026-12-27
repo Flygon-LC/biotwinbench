@@ -1,0 +1,23 @@
+# Can a 1992 prediction travel between tissues?
+
+[Plan](PORTABILITY.md) · [Code](portability.py) · [Results](portability.json) · [Run everything](../clocklink/README.md)
+
+[Allsopp et al., 1992](https://doi.org/10.1073/pnas.89.21.10114) reported about 10 additional population doublings per extra kilobase of initial terminal restriction fragment length in 31 skin fibroblast strains. Their age-only estimate was −0.2 per year. The clock started after 19 doublings. The reported correlations imply a partial correlation near 0.71 after controlling linearly for age. These are observational associations.
+
+We tested the rounded slopes without tuning them to the two later studies. Subtracting the remaining counts of two populations cancels any shared intercept, so differences in average growth across tissues cannot alone explain a failure. Assays, starting points, culture types and definitions of final growth differed. These tests do not challenge the original fit to the skin observations.
+
+* In [Lee et al.](https://doi.org/10.1371/journal.pone.0144177), the age rule had mean squared error 33.77 for the difference in remaining doublings after passage 1. The historical length rule gave 3,228.47 versus 57.48 for predicting no difference. Its average absolute miss was 47.17 doublings versus 4.81 for age. We used all 91 pairs from 14 donors. The large percentage loss reflects a mismatch of scale.
+* In [Alraies et al., Fig. 1](https://doi.org/10.1186/s12860-017-0128-x), we read the six initial lengths and doubling counts from the labels in panel B. We recovered endpoint heights from the grid and point centers in panel C. The resulting total-growth correlation squared was 0.70324 versus 0.70276 printed. The six dental pulp populations came from three donors. Two donors supply four within-donor comparisons. The historical rule ranked two correctly for remaining doublings and three for total growth. It increased squared error by 26.8% over predicting no remaining difference. For the four pairs the difference in squared loss is affine in the six endpoint heights. Allowing all six to move independently by up to one doubling still leaves the rule worse by at least 282.08 squared doublings over zero and 343.58 over assuming the same final count. Removing one donor can reverse the result.
+* The skin age-group means reported by [Cui et al.](https://doi.org/10.1002/ccs3.70117) differ by about 10 doublings. An approximately one-kilobase gap and a 56-year age difference would both be compatible with that aggregate. There is no individual holdout comparison here and timing differs.
+
+## An optimistic limit on one common slope
+
+For a slope b fitted by least squares to paired differences, another slope w retains the fraction 1 − (1 − w/b)² of that line's squared-error gain over a zero gap. For two positive slopes the common value that maximizes the smaller retained fraction is their harmonic mean. Treating the original published slope of 10 as exact and the disc sample slope of 0.407 as fixed, the best compromise is 0.782 and preserves only **15.0%** of each fitted gain. This is an algebraic property of these estimated lines, not a confidence limit. The disc slope's donor resampling interval spans −0.675 to 0.993.
+
+The best possible linear function of both activity and length reaches 35.74 in the disc sample, slightly worse than age. Allowing any nondecreasing function of the two inputs reaches 15.97. The latter fit sees every answer. For scalar per-donor predictions on all pairs, pair MSE equals twice the sample variance of the residuals. The [solver](bound.py) enumerates lower sets in the partial ordering of at most 16 observations. It checks order, residual sums over every lower set, centering and orthogonality. The calculation is independent of the unknown intercept.
+
+After excluding both donors of each pair and extending the fitted function using the bounds imposed by neighboring observations, the two-input model scored 48.67. Length alone went from 30.59 in hindsight to 70.19. Activity alone went from 20.47 to 32.59. Early activity added to age looked promising at +27.1% [−11.5, 53.5] but activity measured at passage 3 gave −21.4% [−131.5, 10.5] for growth after that reading. The [same-outcome comparison](CLONE_RESULTS.md) accounts for both assay timing and growth history.
+
+[Hindsight choices](BOUND.md) · [Optimal fits](bound.json) · [Held-pair choices](PAIR.md) · [Held-pair results](pair.json)
+
+The simple law is a deliberately demanding transfer test. Neither this failure nor the success of a nonlinear fit in hindsight tells us whether a biological process can be modified safely.

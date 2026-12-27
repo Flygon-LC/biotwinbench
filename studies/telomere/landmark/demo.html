@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happened in year two? · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+:root{--ink:#172e34;--rust:#a13b22;--teal:#006759;--paper:#f9f8f2;color-scheme:light}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.55 system-ui,sans-serif}
+main{max-width:770px;width:91%;margin:auto}
+header,footer,.legend,.row,.tabs{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,.tag,button{font:600 12px/1.4 ui-monospace,monospace}
+header,.tag{text-transform:uppercase;letter-spacing:.04em;color:var(--teal)}
+header{border-bottom:1px solid #c8ccc4;padding:24px 0}
+h1,h2{font:normal clamp(38px,7vw,61px)/1.06 Georgia,serif;letter-spacing:-.04em;text-wrap:balance;margin:26px 0 15px}
+h2{font-size:clamp(29px,4.2vw,38px);margin:10px 0 15px}
+p{max-width:68ch;margin:12px 0}
+.lead{font-size:clamp(17px,2.5vw,21px)}
+section{margin:32px 0}
+.legend,small,footer{font-size:14px;color:#425a59;line-height:1.45}
+.slab{padding:clamp(16px,4vw,32px);background:var(--ink);color:var(--paper);border-radius:18px}
+.slab .tag{color:#8ae3c7}
+.slab small,.slab p{color:#d0dfda}
+.tabs{margin:22px 0;justify-content:flex-start;gap:8px;display:none}
+.live .tabs{display:flex}
+button{font-size:13px;cursor:pointer;position:relative;isolation:isolate;background:transparent;color:inherit;border:1px solid #bfd0ce;padding:10px 15px;border-radius:36px}
+button::before{content:"";position:absolute;inset:0;z-index:-1;background:#365b60;border-radius:inherit;opacity:0;transition:opacity .2s}
+button[aria-pressed=true]::before{opacity:1}
+button:hover,button:focus-visible{outline:2px solid #a2ebd5;outline-offset:2px}
+.row{font-size:15px;flex-wrap:nowrap}
+.row strong,output{font:600 23px ui-monospace,monospace;color:#9bebc9}
+output{display:grid;color:#9bebc9}
+output b{grid-area:1/1;opacity:0;transition:opacity .24s ease-in-out}
+output b.on{opacity:1;transition-timing-function:ease-in-out}
+footer{border-top:1px solid #c8ccc4;padding:22px 0 42px}
+a{color:var(--teal);text-underline-offset:3px}
+@media(max-width:450px){body{font-size:15px}header{font-size:11px;padding:17px 0}.legend{column-gap:12px;font-size:13px}button{padding:10px}.row{font-size:14px}.row strong,output{font-size:20px}.cohort{gap:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important}::view-transition-old(*),::view-transition-new(*),::view-transition-group(*){animation:none!important}}
+
+.big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big output{font:normal clamp(42px,10vw,82px) Georgia,serif;letter-spacing:-.05em}
+.big b{font-weight:400}
+.rail{height:14px;background:#38585b;border-radius:3px;margin:7px 0 18px;overflow:hidden}
+.rail i{height:100%;display:block;transform-origin:left;background:#9bebc9;transition:transform .24s ease}
+.rail.base i{background:#cadbd9}
+.rail.orange i{background:#ffbd85}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.duo div{border-top:2px solid;padding:10px 0;color:var(--teal);font-size:14px}
+.duo div+div{color:var(--rust)}
+.duo div{display:grid;grid-template-rows:2.8em auto 1fr}.duo b{display:block;font:normal clamp(28px,6vw,46px) Georgia,serif}
+.duo span{display:block;color:var(--ink);margin-top:6px}
+.mini{display:block;margin:9px 0}
+.lead{font-family:system-ui,sans-serif}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+
+
+.dots{display:flex;gap:6px;margin:14px 0;align-items:center}
+.dots i{display:block;position:relative;background:#446063;border-radius:100%;width:clamp(13px,4vw,23px);aspect-ratio:1}
+.dots i::after{content:"";position:absolute;inset:0;background:#89e8c5;border-radius:100%;transition:opacity .22s,transform .22s}
+.dots i.lost::after{background:#ffbd85}
+.dots i.off::after{opacity:0;transform:scale(.65)}
+.big{flex-wrap:nowrap;font-size:clamp(17px,3.2vw,22px);line-height:1.2}
+.big output{font-size:76px}
+output b{white-space:nowrap}
+@media(max-width:540px){.tabs{gap:6px}button{font-size:12px;padding:10px 8px}}
+@media(prefers-reduced-motion:reduce){.dots i.off::after{transform:none}}
+</style>
+<main>
+<header><span>BioTwinBench / TeloBench</span><span>Follow-up</span></header>
+<h1>What happened in year two?</h1>
+<p class="lead">In a small Brazilian trial, researchers reported that all ten people measured at two years had longer blood telomere readings than at enrollment. Could some readings have fallen since year one?</p>
+<p>The paper shows the dots, with no lines connecting each person’s visits. We can still count the minimum number of falls. Here’s how.</p>
+<section class="slab">
+<div class="tag">01 / Match the visits</div>
+<h2>How many people came to both?</h2>
+<p>We see 13 readings at year one and 10 at year two. The study history suggests nine or ten in common. Seven is the smallest overlap the counts alone allow.</p>
+<div class="tabs"><button aria-pressed="true">9 shared</button><button aria-pressed="false">10 shared</button><button aria-pressed="false">7 shared</button></div>
+<div class="big"><output aria-live="polite"><b class="on">3</b><b aria-hidden="true">4</b><b aria-hidden="true">1</b></output>minimum number of readings that fell</div>
+<p>At year one, only five readings were below 5.95 kb. Even if all five came back, the rest of the returning group started above that line.</p>
+<div class="row">At least this many above at year one<output><b class="on">4</b><b aria-hidden="true">5</b><b aria-hidden="true">2</b></output></div>
+<div class="dots" aria-hidden="true"><i></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost off"></i></div>
+<div class="row">Above at year two, at most<strong>1</strong></div>
+<div class="dots" aria-hidden="true"><i></i></div>
+<small>The orange dots count unavoidable falls. They do not identify anyone. The calculation allows two pixels of reading error per dot. The count holds for any cutoff inside a small gap around 5.95 kilobases.</small>
+</section>
+<section>
+<div class="tag">02 / Size of the change</div>
+<h2>What can we really tell?</h2>
+<div class="duo"><div>Largest fall, at least<b>0.44 kb</b><span>Assuming nine shared visits</span></div><div>Typical repeat difference<b>0.76 kb</b><span>Median in 23 pairs from a separate study</span></div></div>
+<p>We can bound changes in the plotted readings. Lab variation could also move a reading. The repeat study used different conditions, so we can’t subtract its number from the trial result.</p>
+<p>Averaging the first two measurements and allowing slow shortening beat extending the first year’s trend under the trial’s reported response counts. Repeating the latest reading could still win.</p>
+</section>
+<section>
+<div class="tag">03 / An actual forecast in Sweden</div>
+<h2>When the visits are linked</h2>
+<p>For 303 adults, we could check exactly who had a lower third blood reading. The separate charts would allow 20 to 286 decreases. The actual number was 149.</p>
+<p>We forecast each person’s third log telomere ratio from their first two visits. Shorter bars show lower mean squared error.</p>
+<div class="row">Latest reading<strong>0.0290</strong></div>
+<div class="rail"><i style="transform:scaleX(.3222)"></i></div>
+<div class="row">Average of two<strong>0.0379</strong></div>
+<div class="rail base"><i style="transform:scaleX(.4208)"></i></div>
+<div class="row">Extend trend<strong>0.0853</strong></div>
+<div class="rail orange"><i style="transform:scaleX(.9481)"></i></div>
+<p>In 193 people with additional measurements, adding physiology, cognition, function and frailty increased error in nine of ten splits. Letting the model ignore these inputs narrowed the gap.</p>
+<small>The Swedish observations cover older adults over different intervals and use a different assay. Neither study tells us whether changing telomerase would be safe or slow aging.</small>
+</section>
+<footer><a href="README.md">Methods and limits</a><a href="https://haematologica.org/article/view/10925">Trial</a><a href="https://elifesciences.org/articles/51507">Swedish data</a><a href="order.py">Offline checker</a></footer>
+</main>
+<script>
+const buttons=document.querySelectorAll("button")
+buttons.forEach((b,i)=>b.onclick=()=>{
+ buttons.forEach((el,k)=>el.setAttribute("aria-pressed",k===i))
+ document.querySelectorAll("output").forEach(o=>Array.from(o.children).forEach((el,k)=>{
+  el.classList.toggle("on",k===i)
+  el.setAttribute("aria-hidden",k!==i)
+ }))
+ document.querySelectorAll(".dots i.lost").forEach((el,k)=>el.classList.toggle("off",k>=[3,4,1][i]))
+})
+document.documentElement.classList.add("live")
+</script>
+</html>

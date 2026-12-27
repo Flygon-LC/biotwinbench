@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeloBench · Does the signal follow the sample?</title>
+<style>@style@
+@view-transition{navigation:auto}
+header{view-transition-name:study-header}
+::view-transition-group(study-header){animation:none}
+::view-transition-group(root){animation-duration:.2s}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){animation:none}}
+.row.loss{--teal:#984328}
+.row strong{color:var(--teal)}
+section p{margin-top:6px}
+.guide{margin-top:12px}
+h1{text-wrap:balance}a{color:var(--teal)}
+.axis{margin-top:10px}aside{font-size:14px;margin-top:15px}
+@media(max-width:610px){label{font-size:13px}}
+</style>
+<main><header><span>BIOTWINBENCH / TELOBENCH</span><span>485 UK CASES</span></header>
+<article>
+<h1>Does the signal follow the sample?</h1>
+<p>In a study of 149 people with chronic lymphocytic leukemia, two disease subtypes had different median telomere lengths. We took that difference to a UK study. Switch samples to see where it helped.</p>
+<nav aria-label="Choose the target sample"><input type="radio" name="view" id="controls" checked><label for="controls"><span>Leukemia samples</span></label><input type="radio" name="view" id="tissues"><label for="tissues"><span>Saliva control</span></label></nav>
+<p class="guide">Change in mean squared error on a log scale. Right of zero means lower error. Lines show 95% bootstrap intervals by person.</p>
+<div class="views">@panels@</div>
+<footer><h2>How much did the simulator add?</h2>
+<p>The subtype carries useful information. A simple regression learning the difference directly in the UK data did better on both leukemia measurements. The two estimates use the same sequencing data.</p>
+<p>This retrospective test says nothing about slowing aging or treating cancer. <a href="README.md">Read the study</a> · <a href="../colonylink/demo.html">See a failed test</a></p></footer>
+</article></main></html>

@@ -1,0 +1,17 @@
+# Does one more assay improve a prediction across cancer categories?
+
+Local design note written before computing predictive scores on this panel. This is a retrospective check of published associations. We know the paper, the label counts and the assay definitions. The earlier primary tumor experiments suggested that higher telomeric DNA content ranks C-circle positives higher. Transport that direction only. Cell lines lack a matched normal reference.
+
+## Test population and outcome
+
+Use Tables S1 and S2 of [the 976 cell line study](https://doi.org/10.1038/s41467-025-67190-w), joined by unique RRID. Exclude the six noncancer lines, all entries marked for contamination in S1 column V and all twelve threshold references listed in Figure 1B–C from both fitting and evaluation. Keep the remaining cancer categories intact. Repeat including all 976 lines, and repeat on the primary subset excluding every Low Positive line. Predict the directly reported C-circle category in K (Positive or Low Positive vs Negative). Never predict the composite TMM classification, which uses the inputs. Features are log2(1 + content) in W and log2(1 + telomerase activity) in L, transformed from original values. Do not use the C-circle measurement or any category label as input.
+
+## Models and measurements
+
+Predict each category from all others. Fit logistic models for each assay alone and both together, independently standardized on training rows. Minimize summed binary log loss with a ridge penalty of half the sum of squared slopes, intercept free. Include training prevalence. Primary test is the percentage reduction in pooled Brier error for both versus **each** single assay. Report log loss, predicted prevalence, discrimination, results by held category, and an equal-category sensitivity. Separately check the fixed content direction using within-category concordance and shuffles within categories. Pool pairs within categories, awarding half for ties.
+
+Refit a second family allowing curved relationships. For every outer split and feature set choose linear or quadratic terms (including interaction for two inputs) and ridge strength in 0.1, 1, 10 or 100 using pooled Brier error across inner held-out training categories. Redo scaling, fitting and model selection separately for each input set. No adjustment on the destination. Check whether any single category drives the fixed-model conclusion by dropping each in turn and rerunning the entire outer comparison.
+
+Use 4000 paired resamples of lines within category for fixed predictions. These ranges omit refitting, related lines and between-study uncertainty. Also report a category resampling sensitivity. For each added signal rerun the fixed joint model on 999 shuffles, permuting it within category and approximate fifths of the retained assay. These checks leave residual confounding inside bins. Use independent fixed seeds.
+
+Call the two inputs complementary on this panel only if both fixed gains are at least 5%, the two paired line 95% lower bounds exceed zero, both log losses improve, both conditional shuffle tails are at most 0.025, both tuned gains remain positive and each deletion retains both signs. Show failed conditions. This cannot prove causal effects, future shortening, cancer risk, polymerase fidelity, interventions or whole-body aging. A positive panel result still needs independent replication with both inputs.

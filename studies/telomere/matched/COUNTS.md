@@ -1,0 +1,3 @@
+# Coverage check before scoring
+
+The new workbook has a shared panel of 12 eligible reference ends at depth five across 20 pairs. Some chromosome labels begin with alt and encode the end directly. The main analysis uses only primary autosomal labels. Repeat pooling alt labels by the encoded end, as a sensitivity to mapping. For shuffles, move each donor's correction, with its own depth and leave-one-out reference subtracted, as a unit against destination residuals. Recompute the profiles and maps on the common panel. Use zero for an unseen centered end. Coefficients for transfer are trained only on the opposite study. Refit omissions apply to the local study. Report gains over same-input control models separately.

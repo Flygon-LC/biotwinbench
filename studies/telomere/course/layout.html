@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeloBench · Same blood test, different forecasts</title>
+<style>@style@
+@view-transition{navigation:auto}
+header{view-transition-name:study-header}
+::view-transition-group(study-header){animation:none}
+::view-transition-group(root){animation-duration:.2s}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){animation:none}}
+h1{text-wrap:balance}a{color:var(--teal)}nav{margin:9px 0 14px}h2{margin-bottom:6px}
+.legend,.bars{display:grid;grid-template-columns:45px 1fr 1fr;align-items:center;column-gap:14px}
+.legend{font-weight:650;font-size:15px}
+.bars{font:14px ui-monospace,monospace;row-gap:3px;background:var(--paper)}
+.bars>span{color:var(--sub)}
+.track{position:relative;display:grid;grid-template-columns:1fr 68px;align-items:center;gap:5px;height:33px}
+.track i{height:100%;background:linear-gradient(90deg,transparent calc(50% - .5px),var(--sub) 50%,transparent calc(50% + .5px));position:relative}
+.track i:before{content:"";position:absolute;top:27%;height:46%;background:currentColor;left:var(--start);width:var(--len);border-radius:2px}
+.gain{color:var(--teal)}.loss{color:#9e431c}
+.guide{font-size:14px;margin:8px 0}
+.compare{margin-top:21px;font-weight:650;font-size:14px;color:var(--ink)}
+section{margin-top:16px;padding-top:14px}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:15px;margin:10px 0}
+th,td{text-align:right;padding:6px 2px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+tbody th{font-weight:500}
+.current{background:var(--wash)}
+footer{margin-top:18px}
+@media(max-width:600px){
+header{font-size:10px;letter-spacing:.02em}
+.legend,.bars{grid-template-columns:30px 1fr 1fr;column-gap:7px;font-size:12px}
+.track{grid-template-columns:1fr 50px;gap:2px;height:29px}
+h1{font-size:35px;margin-top:22px}
+table{font-size:13px}
+label{font-size:13px;padding:8px}
+section p{font-size:14px}}
+</style>
+<main><header><span>BIOTWINBENCH / TELOBENCH</span><span>ROSTOCK · 40 PEOPLE</span></header>
+<article>
+<h1>Same blood test, different forecasts</h1>
+<p>Can blood telomere length help predict how multiple sclerosis develops? We took a rule from a US study and tested it in Germany. Adding the rule helped predict a shift to secondary progressive disease. It hurt prediction of a first relapse after enrollment.</p>
+<p class="compare">Compare the US rule against</p>
+<nav aria-label="Choose a baseline"><input type="radio" name="view" id="controls" checked><label for="controls"><span>Clinical history</span></label><input type="radio" name="view" id="tissues"><label for="tissues"><span>History + cutoff</span></label></nav>
+<h2>Change in forecast error</h2>
+<p class="guide"><b class="gain">Right of zero</b> means the US rule helped. <b class="loss">Left</b> means it hurt. Each row measures the drop in mean squared probability error by that year.</p>
+<div class="views">@panels@</div>
+<p class="guide">Each forecast uses only baseline predictors. The year-by-year samples overlap. As follow-up ends, fewer outcomes are known. At ten years we could score 27 people for progression and 31 for relapse.</p>
+<section><h2>Who progressed first?</h2>
+<p>We also compared pairs when we knew who had the first event. Each fit excluded both people. All 40 contributed follow-up. The rates below give the share of pairs ordered correctly.</p>
+@table@
+<p>The cutoff separates measurements below the German study’s reference value from those at or above it. That simple rule led on progression. The 316 progression pairs and 519 relapse pairs share many of the same people.</p></section>
+<footer><h2>What held up?</h2><p>Among the same 26 people with both ten-year outcomes, the difference between the two gains was @delta@. The 95% range after refitting was @interval@. The contrast was less clear at five years.</p>
+<p>The main progression result remained uncertain. A separate test between Mexico and Germany found no reliable gain for current disability. Mexico had no later visits. This retrospective comparison followed published findings. It cannot validate a cause or guide care.</p>
+<p><a href="README.md">Methods and limitations</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7135931/">US estimate</a> · <a href="https://doi.org/10.1007/s12035-021-02315-y">German study</a></p>
+</footer>
+</article></main></html>

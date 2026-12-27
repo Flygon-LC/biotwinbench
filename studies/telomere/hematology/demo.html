@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The missing blood reading · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#f6f4ec;--ink:#112f38;--muted:#496269;--rule:#c8d1c8;--teal:#00715b;--red:#a13c1c;--mint:#92ecc8;--coral:#ffa882;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+body{max-width:962px;margin:0 auto;padding:0 24px 44px}
+header,footer,.between,.line,.key{display:flex;justify-content:space-between;align-items:center;gap:8px}
+header{view-transition-name:brand;border-bottom:1px solid var(--rule);padding:17px 0}
+header b{font-size:22px;letter-spacing:-.05em}
+main{animation:show .2s ease-out}
+@keyframes show{from{opacity:.3;transform:translateY(2px)}}
+h1,h2,.value{font:normal  clamp(41px,6vw,67px)/1.04 Georgia,serif;letter-spacing:-.046em;margin:30px 0 14px;text-wrap:balance}
+h2{font-size:clamp(29px,4vw,39px);margin:0 0 15px}
+p{max-width:75ch;margin:10px 0}
+.intro{font-size:clamp(17px,2.2vw,20px);max-width:760px;margin-bottom:28px}
+label{position:relative;text-align:center;cursor:pointer;padding:10px;border-radius:7px;isolation:isolate;align-content:center;font-weight:630;line-height:1.32}
+label:before{position:absolute;content:"";inset:0;border-radius:inherit;background:#c0e8d8;opacity:0;transition:opacity .19s;z-index:-1}
+label:hover:before{opacity:.35}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:11px;border:1px solid #a7b9b1;margin:10px 0}
+input{clip-path:inset(50%);position:absolute;width:1px;height:1px}
+#fresh:checked~.controls [for=fresh]:before,#frozen:checked~.controls [for=frozen]:before{opacity:1}
+#fresh:focus-visible~.controls [for=fresh],#frozen:focus-visible~.controls [for=frozen]{outline:3px solid var(--teal)}
+.stack{display:grid}
+.card{grid-area:1/1;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .2s, visibility 0s .2s}
+#fresh:checked~.stack .fresh,#frozen:checked~.stack .frozen{opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s}
+.board{background:var(--ink);padding:24px 28px;color:#fff;border-radius:14px}
+.tag,small,.number,.legend{font:600 12px/1.45 ui-monospace,monospace;letter-spacing:.045em;text-transform:uppercase}
+.tag,small,.caption,footer{color:var(--muted)}
+.caption,footer{font-size:14px}
+.board .tag{color:#d0e1db;letter-spacing:.02em}
+.rows{display:grid;gap:14px;margin:20px 0 23px}
+.track{background:#294650;border-radius:3px;height:9px;overflow:hidden;display:block}
+.track i{display:block;background:var(--mint);height:100%;border-radius:3px}
+.row:first-child i{background:var(--coral)}
+.row:last-child i{background:#c7d6f4}
+.line{margin-bottom:5px}
+.number{font-size:16px;letter-spacing:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #486068;gap:15px;padding-top:16px}
+.value{display:block;margin:0 0 4px;font-size:clamp(34px,4vw,45px);color:var(--mint);font-variant-numeric:tabular-nums}
+.stats div:last-child .value{color:#fff}
+.stats p{font-size:14px;margin:3px 0;line-height:1.34}
+.legend{color:#bbd1d2;letter-spacing:0;text-transform:none;font-size:11px}
+section,footer{border-top:1px solid var(--rule);margin-top:26px;padding-top:23px}
+.key{justify-content:flex-start;gap:20px;margin:18px 0 8px}
+.key span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--red)}
+.key span+span:before{background:var(--teal)}
+.breakdown{display:grid;grid-template-columns:1fr 1fr;gap:15px 30px;margin:18px 0}
+.before,.after{background:var(--red);height:6px;border-radius:2px;margin-top:6px}
+.after{background:var(--teal)}
+.pair strong{white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+.links{color:var(--teal)}
+a{color:var(--teal);text-underline-offset:3px}
+footer{flex-wrap:wrap}
+@media(max-width:670px){
+ body{padding:0 15px 35px}header b{font-size:19px}label{font-size:14px;padding:9px 4px}
+ .board{padding:17px 14px}.stats{grid-template-columns:1fr;gap:12px}
+ .stats div{display:grid;grid-template-columns: minmax(112px,37%) 1fr;align-items:center;gap:0 8px}
+ .value{grid-row:1/3;font-size:27px}.stats p{margin:0;font-size:13px}.legend{font-size:10px;letter-spacing:-.025em}
+ .breakdown{grid-template-columns:1fr}.line{font-size:14px}.number{font-size:14px}.board .tag{font-size:11px}
+ .key{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*,:before,:after,::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){animation:none!important;transition:none!important}}
+</style></head>
+<body><header><b>TeloBench</b><span class="tag">BioTwinBench · Research</span></header>
+<main><h1>The missing blood reading</h1>
+<p class="intro">Hide one of four telomere measurements. Can the other three help recover it? They can, but switching between fresh and frozen samples changes how much to trust the model.</p>
+<div role="group" aria-label="Test preparation"><small>Choose the samples to predict</small>
+<input type="radio" name="test" id="frozen" checked><input type="radio" name="test" id="fresh">
+<div class="controls"><label for="frozen">Frozen samples</label><label for="fresh">Fresh samples</label></div>
+<div class="stack"><article class="card frozen" aria-label="Frozen samples">
+    <p class="caption">Trained on 314 fresh samples. Calibrated on 24 frozen samples. Tested on 382 others.</p>
+    <div class="board"><div class="tag">RMSE · kilobases · lower is better</div>
+    <div class="rows"><div class="row"><div class="line"><span>Before calibration</span><span class="number">0.773</span></div><span class="track"><i style="width:77.344%"></i></span></div><div class="row"><div class="line"><span>Calibrated without the paired reading</span><span class="number">0.659</span></div><span class="track"><i style="width:65.879%"></i></span></div><div class="row"><div class="line"><span>Calibrated with all three inputs</span><span class="number">0.563</span></div><span class="track"><i style="width:56.313%"></i></span></div><div class="row"><div class="line"><span>Regression with all three inputs</span><span class="number">0.560</span></div><span class="track"><i style="width:56.024%"></i></span></div></div>
+    <div class="stats"><div><span class="value">+47.0%</span><p>from calibration</p><span class="legend">+37.7% to +52.3%</span></div><div><span class="value">+26.9%</span><p>from the paired reading</p><span class="legend">+17.9% to +34.5%</span></div><div><span class="value">−1.0%</span><p>versus regression</p><span class="legend">−7.7% to +6.7%</span></div></div></div>
+    <section><h2>Where did the error fall?</h2>
+    <p>Granulocytes accounted for <strong>71%</strong> of the drop in squared error. We adjusted the average for all four measurements and the spread for granulocytes.</p>
+    <div class="key"><span>Before</span><span>After calibration</span></div>
+    <div class="breakdown"><div class="pair"><div class="between"><span>Naïve-enriched T</span><strong>0.695 → 0.661</strong></div><div class="before" style="width:57.956%"></div><div class="after" style="width:55.094%"></div></div><div class="pair"><div class="between"><span>Memory-enriched T</span><strong>0.548 → 0.543</strong></div><div class="before" style="width:45.694%"></div><div class="after" style="width:45.258%"></div></div><div class="pair"><div class="between"><span>Granulocytes</span><strong>1.040 → 0.533</strong></div><div class="before" style="width:86.634%"></div><div class="after" style="width:44.395%"></div></div><div class="pair"><div class="between"><span>B cells</span><strong>0.726 → 0.503</strong></div><div class="before" style="width:60.536%"></div><div class="after" style="width:41.881%"></div></div></div><small>RMSE by cell group · kilobases</small>
+    </section></article><article class="card fresh" aria-label="Fresh samples">
+    <p class="caption">Trained on 406 frozen samples. Calibrated on 24 fresh samples. Tested on 290 others.</p>
+    <div class="board"><div class="tag">RMSE · kilobases · lower is better</div>
+    <div class="rows"><div class="row"><div class="line"><span>Before calibration</span><span class="number">0.809</span></div><span class="track"><i style="width:80.897%"></i></span></div><div class="row"><div class="line"><span>Calibrated without the paired reading</span><span class="number">0.633</span></div><span class="track"><i style="width:63.304%"></i></span></div><div class="row"><div class="line"><span>Calibrated with all three inputs</span><span class="number">0.569</span></div><span class="track"><i style="width:56.931%"></i></span></div><div class="row"><div class="line"><span>Regression with all three inputs</span><span class="number">0.568</span></div><span class="track"><i style="width:56.760%"></i></span></div></div>
+    <div class="stats"><div><span class="value">+50.5%</span><p>from calibration</p><span class="legend">+39.2% to +56.3%</span></div><div><span class="value">+19.1%</span><p>from the paired reading</p><span class="legend">+7.5% to +30.2%</span></div><div><span class="value">−0.6%</span><p>versus regression</p><span class="legend">−12.4% to +11.6%</span></div></div></div>
+    <section><h2>Where did the error fall?</h2>
+    <p>Granulocytes accounted for <strong>62%</strong> of the drop in squared error. We adjusted the average for all four measurements and the spread for granulocytes.</p>
+    <div class="key"><span>Before</span><span>After calibration</span></div>
+    <div class="breakdown"><div class="pair"><div class="between"><span>Naïve-enriched T</span><strong>0.679 → 0.626</strong></div><div class="before" style="width:56.579%"></div><div class="after" style="width:52.166%"></div></div><div class="pair"><div class="between"><span>Memory-enriched T</span><strong>0.514 → 0.500</strong></div><div class="before" style="width:42.825%"></div><div class="after" style="width:41.657%"></div></div><div class="pair"><div class="between"><span>Granulocytes</span><strong>1.070 → 0.566</strong></div><div class="before" style="width:89.190%"></div><div class="after" style="width:47.195%"></div></div><div class="pair"><div class="between"><span>B cells</span><strong>0.864 → 0.578</strong></div><div class="before" style="width:72.035%"></div><div class="after" style="width:48.158%"></div></div></div><small>RMSE by cell group · kilobases</small>
+    </section></article></div></div>
+<p class="caption">Each person contributed four predictions, one hidden reading at a time. All bars start at zero. The percentages compare mean squared error. Positive values favor the calibrated model. The ranges are paired 95% bootstrap intervals with refitting.</p>
+<section><h2>What did the model learn?</h2>
+<p>We estimated a typical telomere length for each cell group at each age. If one reading was longer than expected, the model used the links between cells to adjust its estimate of the missing one.</p>
+<p>The two T-cell groups were paired with each other. B cells were paired with granulocytes. The second bar removes just the paired reading and refits, keeping age, sex and the other two readings. The last bar gives an ordinary regression all the same measurements and calibration samples.</p>
+<p><strong>The measurements helped. A simpler model used them just as well.</strong> We selected the pairs after studying the same data. The two groups come from one Canadian study. The samples need not be from people of the same age or health, and the test does not isolate a freezing effect.</p></section>
+<section><h2>Does this predict aging?</h2>
+<p>These are readings from the same blood sample. We also tried reconstructing chronological age from a separate set of cell measurements. The predicted ages missed by roughly 15 years in root mean squared error. The advantage over one bulk reading was inconsistent.</p>
+<p>In a separate sequencing study, only six donors had both T-cell groups in the same tissue. The result depended on which samples we included. We have no evidence here of a reliable forecast of future decline, cancer risk or treatment effects.</p></section>
+<footer><span>Retrospective study · Unranked</span><a href="README.md">Methods and replay</a><a href="https://doi.org/10.1371/journal.pgen.1002696">Original data</a></footer></main></body></html>

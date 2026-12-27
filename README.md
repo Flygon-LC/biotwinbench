@@ -9,6 +9,13 @@
 
 BioTwinBench is an open-source Python project for studying aging across scales, from molecular damage and cell turnover to organ function. It includes reproducible simulators, model evaluation suites and offline reports. The core package runs on Python 3.11 or later without third-party dependencies.
 
+## TeloBench · What can a telomere measurement predict?
+
+- **[Does a twin’s blood test help?](studies/telomere/readout/README.md)** In 100 Swedish families, the original twin model usually beat one using a stranger’s readings. A model that learned how much weight to give each of the person’s own two visits did better still.
+- **[Which blood tests improve a ten-year forecast?](studies/telomere/cardiorenal/README.md)** Three heart and kidney markers improved forecasts in two later U.S. surveys. Adding telomere length gave no clear further gain.
+
+[Browse the studies and replay instructions](studies/telomere/README.md) or download the [twin demo](studies/telomere/readout/demo.html) or [blood test demo](studies/telomere/cardiorenal/demo.html) and open it in a browser. Both work offline. These exploratory studies leave the [benchmark scores](evals/visit/LEADERBOARD.md) unchanged.
+
 ## Exercise recovery · Five runs per model
 
 [Live comparison](https://labs.flygonlc.com/aging/bench#exercise) · [Reproduce the study](studies/exercise/README.md) · [Scoring plan](studies/exercise/PLAN.md)

@@ -1,0 +1,5 @@
+# Recheck the sample origin
+
+Post hoc, after finding the first overlap example. Spot checks and full joins to public GEO metadata and ENA experiment-to-run accessions already showed a different biological interpretation of Table 7. Check each link in the replay. Match the sample, experiment, run, age, category and series, never names. Count distinct coded participants only where an explicit participant field exists.
+
+Use two broad blood-panel assay sources for the main sensitivity analysis. Merge the reprogrammed samples regardless of the cells of origin. Keep the original three Table 7 categories for comparison. Repeat the age contrast and witness including both broad sources. Use the first witness found under the original procedure, stopping after 100,000 if necessary. Also test whether the fibroblast contrast survives allowing arbitrary same-age assignment to the two measurement platforms in GEO. Keep missing marks and thresholds as before. No formal participant-level tests or estimates of individual aging. The identifiers are consulted only in memory, with no attempt to associate a mark with a specific sample.

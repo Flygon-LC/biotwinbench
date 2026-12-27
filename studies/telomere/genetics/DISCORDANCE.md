@@ -1,0 +1,13 @@
+# Can a disagreement warning transfer?
+
+Second local plan, 26 December 2026. The EUR scores and all UK discovery results were visible, including near-null EUR sequencing associations at HBB and DOC2B. We chose the threshold, examples and controls after that result. No US AFR or AMR target coefficients have been read for this comparison. Two more groups from the same All of Us study use the same sequencing pipeline. They are separate from the US EUR group and do not constitute independent labs.
+
+## Predict the exception and positive controls
+
+For rs112312375 predict that the US association will be closer to the small UK PCR estimate than to the large UK sequencing estimate in BOTH groups. For rs1609812 (HBB, a known UK PCR caveat) prefer zero over UK PCR in both. For TERC, TERT and STN1 predict the sign of UK sequencing in both groups. Use the exact UK ST5 variants, no substitutes. Show signed effects per UK A1, normal 95% ranges, allele frequencies and a group-pooled inverse variance interval as a descriptive check. A replication for DOC2B requires both point comparisons, pooled interval excluding the UK sequencing estimate, and the three positive controls each matching sign in both groups. This would replicate a discrepancy, not establish why.
+
+## Stress the observation model
+
+Keep the entire PC1 list with exact UK qPCR matches and aligned UK frequency within 0.1. One autosomal variant per UK locus as before. Use the same UK-only sequencing approximation as the primary stress test. Use exact matches to the two US releases without filtering out frequency shifts. Flag if the absolute difference of the two UK assay estimates exceeds eight times the root sum of squares of their reported UK PC1 and qPCR SEs. This is a heuristic scale, not a calibrated test. For flagged variants forecast zero. For all others use PC1. Fit a zero-intercept slope on other chromosomes in that US group. Also report uncalibrated scores.
+
+Compare to the same full set of refitted models and PC1 alone, plus a robust Huber fit to both UK estimates (cutoff 1.345 in reported SE units). Keep the earlier 5% and paired uncertainty and chromosome deletion requirements in each group. The flag rule must also beat all refits on deleting both named loci together to support a broader claim. Give each comparison versus the two-input regression and against PC1 after deleting the pair. Report total composition, effect of dropping each flagged region, and check random flags matched on the discovery PC1 absolute-z quartile (4,999). Report any group differences. No pooling to rescue a failed group. The EUR run for this second design is exploratory only.

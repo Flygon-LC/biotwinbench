@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeloBench · The donor test</title>
+<style>
+:root{--paper:#faf9f6;--ink:#132a32;--sub:#495e63;--line:#cbd4d1;--teal:#006e65;--wash:#e0eee9;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{max-width:790px;margin:auto;padding:36px 20px 52px}
+header{display:flex;justify-content:space-between;align-items:center;font:700 12px ui-monospace,monospace;letter-spacing:1px;color:var(--teal);border-top:3px solid;padding-top:13px}
+h1{font:500 clamp(34px,6vw,58px)/1.03 Georgia,serif;letter-spacing:-.035em;margin:38px 0 14px;max-width:660px}
+h2{font-size:19px;letter-spacing:-.025em;margin:0}p{margin:0;color:var(--sub);max-width:680px}
+nav{display:inline-flex;margin:27px 0 10px;padding:4px;background:var(--wash);border-radius:9px;position:relative}
+label{padding:7px 14px;border-radius:6px;font-weight:600;font-size:14px;cursor:pointer;position:relative}
+input{position:absolute;width:1px;height:1px;clip-path:inset(50%)}input:focus-visible+label{outline:2px solid var(--ink);outline-offset:3px}
+label:before{content:"";position:absolute;inset:0;background:var(--paper);border-radius:6px;opacity:0}label span{position:relative}input:checked+label:before{opacity:1}
+.views{display:grid}.view{grid-area:1/1}.second,main:has(#tissues:checked) .first{opacity:0;pointer-events:none;visibility:hidden}
+main:has(#tissues:checked) .second{opacity:1;pointer-events:auto;visibility:visible}
+section{border-top:1px solid var(--line);margin-top:24px;padding-top:18px}section p,small,.axis,.guide{color:var(--sub);font-size:13px}
+.row,.axis{display:grid;grid-template-columns:31% 1fr 12% 21%;align-items:center;gap:6px;font-size:14px;min-height:38px;font-variant-numeric:tabular-nums}
+.axis{display:flex;justify-content:space-between;margin:6px calc(33% + 12px) 0 calc(31% + 6px);font-size:11px;min-height:25px}
+.rail{height:38px;position:relative;background:linear-gradient(90deg,transparent calc(50% - .5px),var(--sub) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px))}
+.rail:before,.rail i,.rail b{content:"";position:absolute;top:50%;background:var(--teal)}
+.rail:before{left:0;right:0;height:1px;background:var(--line)}
+.rail i{height:3px;left:var(--lo);right:calc(100% - var(--hi));margin-top:-1px}
+.rail b{left:var(--x);width:10px;height:10px;border-radius:50%;margin:-4.5px 0 0 -5px;outline:1.5px solid var(--paper)}
+strong,small{text-align:right}
+footer{padding:20px;background:var(--wash);border-radius:10px;margin-top:20px}footer p{margin-top:10px;font-size:14px}
+@media(max-width:610px){main{padding:18px 15px 30px}.row{grid-template-columns:1fr auto;gap:0 4px;padding:6px 0}.rail{grid-row:2;grid-column:1/-1;height:18px}.axis{margin:8px 0 0}.row small{grid-row:3;grid-column:1/-1;font-size:11px}.row strong{grid-area:1/2}header{font-size:10px}h1{margin-top:25px}label{padding:6px 9px}footer{padding:15px}}
+@media(prefers-reduced-motion:no-preference){@keyframes enter{from{opacity:0;transform:translateY(3px)}}article{animation:enter .2s ease-out}label:before{transition:opacity .18s}.view{transition:opacity .2s,visibility .2s}}
+@supports not selector(:has(*)){nav{display:none}.views{display:block}.second{opacity:1;visibility:visible}}
+@media print{nav{display:none}.views{display:block}main .views .view{opacity:1!important;visibility:visible!important}section{break-inside:avoid}}
+
+a{color:var(--teal)}section p{margin-top:7px;font-size:14px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:7px;margin-top:16px;font-size:14px}
+.line b{font:600 14px ui-monospace,monospace}
+.line i{grid-column:1/-1;display:block;background:var(--wash);height:7px;position:relative}
+.line i:before{content:"";display:block;background:#71868d;width:var(--n);height:7px}
+.line.link{font-weight:600;color:var(--teal)}.line.link i:before{background:var(--teal)}
+.line.bound i:before{background:repeating-linear-gradient(115deg,#975615 0 4px,#fff5e7 4px 6px)}
+.line.bound b{color:#915011}
+aside{font-size:13px;color:var(--sub);padding-top:18px}
+aside small{display:block;text-align:left;margin-top:6px}
+h1{max-width:730px} .views{margin-bottom:8px}
+@media(max-width:470px){header{letter-spacing:.3px}label{font-size:13px}.line{font-size:13px}.line b{font-size:13px}section p{font-size:13px}}
+@view-transition{navigation:auto}header{view-transition-name:mast}
+@media(prefers-reduced-motion:no-preference){::view-transition-group(root){animation-duration:.2s}::view-transition-old(mast){animation:none;opacity:0}::view-transition-new(mast){animation:none}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+</style>
+<main><header><span>BIOTWINBENCH / TELOBENCH</span><span>DONOR TEST</span></header>
+<article>
+<h1>Whose age does the blood reflect?</h1>
+<p>After a stem-cell transplant, can the donor’s blood tell us more than either person’s age? We took a rule from a 2000 study and tested it on other studies. Subtract 0.60 kilobases from the donor’s telomere length.</p>
+<nav aria-label="Study"><input type="radio" name="view" id="controls" checked><label for="controls"><span>3 months</span></label><input type="radio" name="view" id="tissues"><label for="tissues"><span>7 to 46 years</span></label></nav>
+<div class="views"><div class="view first">
+<section><h2>A donor reading before transplant</h2>
+<p>75 pairs · Southern blot assay · We compared the prediction with the recipient’s blood three months later. Lower root mean squared error in kilobases is better.</p>
+<div class="line "><span>Donor regression</span><b>0.303</b><i style="--n:30.308%" aria-hidden="true"></i></div><div class="line link"><span>Fixed subtraction</span><b>0.347</b><i style="--n:34.707%" aria-hidden="true"></i></div><div class="line bound"><span>Nonincreasing donor age curve</span><b>≥ 0.359</b><i style="--n:35.900%" aria-hidden="true"></i></div><div class="line bound"><span>Both ages, linear</span><b>≥ 0.461</b><i style="--n:46.100%" aria-hidden="true"></i></div><div class="line "><span>Donor age, linear</span><b>0.602</b><i style="--n:60.216%" aria-hidden="true"></i></div><div class="line "><span>Copy donor reading</span><b>0.620</b><i style="--n:62.005%" aria-hidden="true"></i></div>
+<aside>Striped bars are lower bounds. Under the plot assumptions, even an age model fitted directly to the answers cannot score below its bar. The donor regression was fitted on these outcomes. <a href="BOUNDS.md">See the calculations</a>.</aside></section>
+<section><h2>Does it depend on the assay?</h2>
+<p>Yes. With TeSLA in the same study, the fixed rule and the donor-age line were almost tied at 0.362 and 0.361 kb. The two assays measure length differently.</p>
+</section>
+<section><h2>What if the gap varies?</h2>
+<p>370 pairs · Same trial, possible overlap. We used the first report to adjust the subtraction for the starting measurement. These are estimated errors in kilobases from published summaries.</p>
+<div class="line "><span>Line fitted to 370 pairs</span><b>0.319</b><i style="--n:31.874%" aria-hidden="true"></i></div><div class="line link"><span>Adjustment from 75 pairs</span><b>0.327</b><i style="--n:32.726%" aria-hidden="true"></i></div><div class="line "><span>Best constant correction</span><b>0.358</b><i style="--n:35.752%" aria-hidden="true"></i></div><div class="line "><span>Fixed subtraction</span><b>0.390</b><i style="--n:39.007%" aria-hidden="true"></i></div>
+<aside>Exploratory. The adjustment beat a constant correction. Fitting a line directly to the outcomes did better. The <a href="CONTRACTION.md">overlap check</a> requires identical readings for shared pairs.</aside></section></div>
+<div class="view second">
+<section><h2>Both people measured at follow-up</h2>
+<p>30 related pairs · Flow-FISH · Both samples came from the long-term visit. This tests a simultaneous estimate. We hid one recipient at a time and refitted each control. Lower error in kilobases is better.</p>
+<div class="line "><span>All donor readings</span><b>0.558</b><i style="--n:55.848%" aria-hidden="true"></i></div><div class="line "><span>Donor regression</span><b>0.563</b><i style="--n:56.271%" aria-hidden="true"></i></div><div class="line "><span>Age controls, linear</span><b>0.596</b><i style="--n:59.594%" aria-hidden="true"></i></div><div class="line link"><span>Fixed subtraction</span><b>0.634</b><i style="--n:63.430%" aria-hidden="true"></i></div><div class="line "><span>Copy donor reading</span><b>0.814</b><i style="--n:81.384%" aria-hidden="true"></i></div><div class="line "><span>Similar-aged donor</span><b>0.918</b><i style="--n:91.764%" aria-hidden="true"></i></div>
+<aside>The fixed rule beat swapping in a similar-aged donor. A regression on the matched donor’s reading did better. The age control also includes sex, elapsed time and expected lengths for age.</aside></section>
+<section><h2>One table needs clarification</h2>
+<p>The supplement implies a 0.517 kb gap in total lymphocytes. The text reports 0.64 kb. We kept the printed rows. Removing four pairs with conflicting entries left the fixed rule behind the linear age control.</p>
+<p>The adjustment from the early study scored 0.623 kb here. Both people gave blood at follow-up, so this comparison cannot tell us how well we could have predicted decades ahead.</p>
+<p>The four cell subtypes also failed to show a reliable advantage for matching cell type over using total lymphocyte length.</p></section></div>
+</div>
+<footer><h2>What survived the comparison?</h2>
+<p>The early Southern blot data favor using the donor’s actual measurement over age. They leave room for a simple statistical explanation. We cannot conclude that a fixed biological cost applies to every recipient.</p>
+<p>Published observations · Research only · No official scores</p></footer>
+<aside><a href="README.md">Methods and studies</a> · <a href="../recovery/demo.html">Liver recovery</a> · <a href="../inheritance/demo.html">Inheritance</a></aside>
+</article></main></html>

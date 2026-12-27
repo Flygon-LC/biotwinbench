@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>What can the first blood draw tell us? · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+:root{--ink:#152e34;--muted:#485e60;--rule:#d4dcd7;--paper:#f8f8f3;--accent:#006e60;--risk:#ab441e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(840px,91%);margin:auto}
+header,footer,.spread,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding:22px 0 16px;border-bottom:1px solid var(--rule)}
+.brand{letter-spacing:-.6px;font-weight:800;font-size:18px}.brand b{color:var(--accent)}
+.eyebrow,header small{font:600 11px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.3px;color:var(--muted)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font:500 clamp(34px,5.3vw,56px)/1.06 Georgia,serif;letter-spacing:-1.6px;text-wrap:balance}
+h1{margin:27px 0 12px}h2{font-size:clamp(29px,4.5vw,39px);letter-spacing:-1px;margin:8px 0 12px}
+h3{font-size:17px;letter-spacing:-.3px}.lede{max-width:72ch;font-size:17px}
+small,.note,footer,.ref{color:var(--muted);font-size:14px}
+section{margin:24px 0 32px}
+.box{border:1px solid var(--rule);border-radius:14px;padding:20px;background:white}
+nav{display:none;justify-content:flex-start;flex-wrap:wrap;margin:10px 0 16px;gap:6px}
+.ready nav{display:flex}
+button{min-height:40px;font:600 14px/1.15 system-ui;color:var(--ink);background:#eef3ef;border:0;border-radius:7px;padding:9px 15px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff}button:focus-visible,a:focus-visible{outline:3px solid #c76f20;outline-offset:3px}
+button:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+.stack{display:grid;isolation:isolate}.layer{margin:14px 0}.ready .layer{grid-area:1/1;transition:opacity .2s,transform .2s;margin:0}
+.ready .layer[aria-hidden=true]{opacity:0;pointer-events:none;transform:translateY(4px)}
+.ready .layer[aria-hidden=false]{z-index:1}
+body{background:#f7f7f0}
+main{padding:1px 0}
+h1{font-size:clamp(40px,6.3vw,66px)}
+nav{margin:16px 0}
+button{cursor:pointer;position:relative;isolation:isolate}
+button[aria-pressed=true]{background:#e8eeea}
+button:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);border-radius:inherit;opacity:0;transition:opacity .19s}
+button[aria-pressed=true]:before{opacity:1}
+.ready .layer{transition:opacity .2s,transform .2s}
+a{color:#076557;text-underline-offset:.18em}
+.hero{background:#0d3335;color:#fff;border-radius:17px;overflow:hidden;margin:22px 0;padding:24px}
+.hero .eyebrow,.hero .note{color:#c4ddd2}
+.hero button{background:#204548;color:white}
+.hero button:before{background:#a6ebca}
+.hero button[aria-pressed=true]{color:#173a38}
+.hero .layer{display:grid;grid-template-columns:.78fr 1fr;gap:20px;align-content:center;align-items:center}
+.hero h3{margin-bottom:9px}.hero .layer{align-content:start}.ready .layer[aria-hidden=true]{transition-timing-function:cubic-bezier(.1,.9,.2,1)}.ready .layer[aria-hidden=false]{transition-timing-function:cubic-bezier(.55,0,.3,1)}
+.num{font:normal clamp(38px,6vw,56px)/1.02 Georgia,serif;color:#a5edc7;margin:5px 0 9px;white-space:nowrap;letter-spacing:-.035em}
+.note,.cap{font-size:14px;line-height:1.48;margin-top:9px}
+.cap{color:var(--muted);border-top:1px solid var(--rule);margin-top:14px;padding-top:14px}
+section{border-top:1px solid var(--rule);padding-top:26px;margin:26px 0}
+.box{margin-top:16px;box-shadow:0 3px 6px #142f3210}
+.row{display:grid;grid-template-columns:148px 1fr 58px;gap:12px;align-items:center;font-size:14px;margin:10px 0}
+.row b{text-align:right}
+.rail{height:18px;background:#efefea;border-radius:4px}
+.fill{height:100%;background:#658788;border-radius:4px;width:var(--width)}
+.good .fill{background:#087565}.bad .fill{background:#bf623d}
+.kpi{font:normal 34px/1.2 Georgia,serif;letter-spacing:-.7px;color:#006557}
+.test{margin-top:15px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.test p{margin-top:6px;font-size:14px}
+footer{display:block;border-top:1px solid var(--rule);padding:20px 0 32px}
+footer p{margin-top:8px}
+.layer>h3{font-size:15px;margin-top:4px}
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:no-preference){
+@keyframes enter{from{opacity:0;transform:translateY(4px)}}
+main{animation:enter .21s ease-out}header{view-transition-name:mast}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,::view-transition-new(root),::view-transition-old(root){animation:none!important;transition:none!important;transform:none!important}}
+@media(max-width:610px){
+ .hero,.box{padding:15px}.hero .layer{grid-template-columns:1fr;gap:14px}
+ .test{grid-template-columns:1fr}
+ .row{grid-template-columns:108px 1fr 44px;gap:7px;font-size:12px}
+ .note,.cap{font-size:13px}body{font-size:15px}.lede{font-size:16px}
+ button{font-size:12px;padding:8px 10px}header small{text-align:right;font-size:10px}.brand{font-size:17px}
+ .kpi{font-size:30px}h1{letter-spacing:-1px}
+}
+.rail{height:12px;border-radius:8px}.fill{border-radius:8px}
+.row{grid-template-columns:154px 1fr 48px;margin:13px 0}
+.hero .row{grid-template-columns:122px 1fr 45px;gap:9px;margin:11px 0;font-size:13px}
+.hero .rail{background:#37585a}.hero .fill{background:#97b8b6}
+.hero .good .fill{background:#a5edc7}.hero .bad .fill{background:#ffd5ab}
+.hero .num{font-size:clamp(38px,6vw,48px)}.hero .bad.num{color:#ffcc9a}
+.hero .note{font-size:13px}.hero h3{font-size:16px}.hero .layer{grid-template-columns:.8fr 1.1fr}
+.hero p.summary{margin:8px 0 0;line-height:1.38}
+.foot{margin-top:19px;padding-top:14px;border-top:1px solid #476567;color:#ccdfdb;font-size:14px}
+.kpi{margin:3px 0 12px}.bad{color:var(--risk)}
+.hero .bad{color:inherit}
+.band{position:relative;height:23px;background:linear-gradient(90deg,#f8e9e1 50%,#dbefe6 50%);border-radius:5px;margin-top:16px}
+.band:after{content:"";position:absolute;left:calc(50% - 1px);height:116%;background:#526260;top:-8%;width:2px}
+.band i{position:absolute;top:5px;bottom:5px;border-radius:5px;left:var(--left);width:var(--width);background:var(--accent)}
+.band .neg{background:var(--risk)}
+.legend{display:grid;grid-template-columns:1fr auto 1fr;color:var(--muted);font-size:12px;line-height:1.22;margin-top:8px}
+.legend span:last-child{text-align:right}
+.switcher:not(.ready) .layer+.layer{border-top:1px solid #bed3cc;padding-top:16px}
+.stack,.layer,.layer>*,.row>*{min-width:0}
+.switcher nav button{background:transparent;box-shadow:inset 0 0 0 1px #91aba4;border-radius:24px}
+.switcher nav button:hover{box-shadow:inset 0 0 0 2px #91aba4}
+.stamp{white-space:nowrap;display:inline-block}
+@media(max-width:670px){
+ .hero .layer{grid-template-columns:1fr;gap:12px}
+ .hero .row,.row{grid-template-columns:108px 1fr 40px;font-size:12px;gap:7px}
+ .hero nav button{flex:1 1 auto}
+ .box .kpi{font-size:clamp(24px,7vw,30px)}
+ .legend{font-size:11px}
+ .hero .layer,.layer{align-content:start}
+}
+.meter{position:relative;height:16px;margin:28px 0 6px;border-radius:5px;background:#efefea}
+.meter i{display:block;height:100%;border-radius:5px;background:var(--accent);width:var(--width)}
+.meter:after{content:"";position:absolute;left:calc(50% - 1px);top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.meter:before{content:"5% target";position:absolute;left:50%;top:-25px;transform:translateX(-50%);font-size:12px}
+
+.calculator{margin:20px 0 0;border-top:1px solid var(--rule);padding-top:16px}
+.calculator label{display:block;margin-top:12px;font-weight:650;font-size:14px}
+.calcrow{display:grid;grid-template-columns:108px 1fr;align-items:center;gap:14px;margin:9px 0}
+.calcrow input{min-width:0;width:100%;font:600 16px system-ui;color:var(--ink);accent-color:var(--accent)}
+.calcrow input[type=text]{border-radius:7px;padding:8px 9px;border:1px solid #809395}
+.calcrow input:focus-visible{outline:2px solid #be530c;outline-offset:3px}
+.calcrow input[aria-invalid=true]{border-color:var(--risk)}
+#readout{display:block;position:relative;min-height:3.2em;font-size:15px;color:var(--accent);font-weight:650}
+#readout .prev{position:absolute;inset:0;pointer-events:none}
+#readout span{display:block}
+@media(max-width:390px){#readout{min-height:4.6em}}
+</style></head>
+<body>
+<header><span class="brand">BioTwin<b>Bench</b></span><small>TeloBench · Research</small></header>
+<main>
+<h1>What can the first blood draw tell us?</h1>
+<p class="lede">A blood test gives us telomere lengths in two kinds of white blood cells, lymphocytes and granulocytes. Do we need both readings to predict lymphocyte telomere length five years later?</p>
+<div class="hero">
+<div class="eyebrow">01 &nbsp; Nine people · Five families · About five years</div>
+@@FAMILY@@
+<p class="foot">The range includes both gains and losses. Removing one family can put a simpler rule ahead, one that assumes everyone experiences the same average change.</p>
+</div>
+<p class="note">Researchers followed nine people with dyskeratosis congenita, a rare disorder. We estimated lengths from the published lines and held out one entire family at a time. Lower root mean squared error is better. One kilobase (kb) is 1,000 DNA base pairs.</p>
+<section>
+<div class="eyebrow">02 &nbsp; Surgery study · 32 pairs per comparison</div>
+<h2>What if the labels are missing?</h2>
+<p>The authors plotted 35 lymphocyte changes and 32 granulocyte changes separately. We assumed all 32 also appear among the 35. Both charts use the same starting body mass index (BMI) on the horizontal axis. Allow a little more space between dots and many more pairings become possible.</p>
+<div class="box">
+<h3>How far apart can two BMI readings be?</h3>
+@@PAIR@@
+<p class="cap">The bar spans all allowed pairings. We copied the granulocyte change to estimate the lymphocyte change, then compared the error with predicting no change. This needs a second blood draw. The range reflects ambiguity in the charts, separate from statistical uncertainty.</p>
+</div>
+<div class="test">
+<div><h3>The matches mattered</h3><p>At the narrowest setting, none of 4,999 random shuffles matched the error of the one-for-one rule with BMI adjustment. The link persisted after accounting for the plotted weight-loss group in an extra check.</p></div>
+<div><h3>Learning the slope helped</h3><p>With the same starting BMI information, a regression that learned how strongly to link the cells beat the simulator’s one-for-one rule in all eight pairings. Some uncertainty intervals include a loss against BMI alone.</p></div>
+</div>
+</section>
+<section>
+<div class="eyebrow">03 &nbsp; A possible source of error</div>
+<h2>Could the instrument explain it?</h2>
+<p>Imagine a reading error that varies by sample and shifts both measurements together. Under a simple model, two independent visits contribute twice the error variance. Try a hypothetical error size.</p>
+<div class="box">
+@@NOISE@@
+<p class="cap">These are scenarios for the 12 ways to combine the closest matches with the weight-loss groups. No measurement of shared error was available in this study. A constant error across all samples would disappear when fitting the average.</p>
+</div>
+</section>
+<section>
+<div class="eyebrow">04 &nbsp; A different signal · 22 people · Four months</div>
+<h2>When does the second reading help?</h2>
+<p>Another study recorded a fluorescence signal for telomeres in two cell groups. We tested how well we could predict the change in the CD14− group using starting readings from both groups. We compared against using the CD14− starting reading alone.</p>
+<div class="box">
+@@STRESS@@
+<p class="cap">These are possible ways to line up the plots, including repeated paths to the same result. The mean changes in the text and the charts have opposite signs. We used the plotted values throughout. The extra charts were checked after the first scores.</p>
+</div>
+</section>
+<section>
+<div class="eyebrow">05 &nbsp; Baltimore · About five years</div>
+<h2>Could a better fit clear 5%?</h2>
+<p>We can sometimes rule out a gain before fitting a model. Choose a pair from a study that compared yearly changes in telomere length. The ceiling is the biggest error reduction a simple line could possibly deliver under the assumptions below.</p>
+<div class="box">
+@@CAP@@
+<div class="calculator">
+<h3>Try your own study</h3>
+<p class="note">For 5% less error the R² must reach at least 0.0975. To check another value, the upper limit is 100 × (1 − √(1 − R²)) percent.</p>
+<div id="inputs" hidden>
+<label for="r2">Published R²</label>
+<div class="calcrow"><input id="r2" type="text" inputmode="decimal" value="0.0975" maxlength="12" autocomplete="off" aria-describedby="readout"><input type="range" id="scale" aria-label="Choose an R squared value" min="0" max="1" step="0.0001" value="0.0975"></div>
+<output id="readout" for="r2 scale" aria-live="polite"></output>
+</div></div>
+<p class="cap">The ceiling uses the published R², assuming an ordinary straight-line fit on the same people. We compare with the average of everyone else, holding out one person at a time. The result covers a fixed slope, a newly fitted line or a fixed blend. It does not cover richer models.</p>
+</div>
+<p class="note">A reality check from a different study of 20 men gives a ceiling of 12.19% for changes measured with two assays. The fitted line achieved only 2.71% in one direction and 7.64% in the other.</p>
+</section>
+</main>
+<footer><b>Exploratory research · Official scores unchanged</b>
+<p>These studies cannot establish how fast a person is aging, the effect of a treatment or a link to cancer. We used public figures and a published assay table. No patient records are included.</p>
+<p>Read the studies &nbsp; <a href="https://haematologica.org/article/view/6236">Alter</a> · <a href="https://doi.org/10.1038/s41598-022-27196-6">Rolles</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4479406/">Biegler</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5421624/">Lin</a> · <a href="https://zenodo.org/records/3929510">Nettle</a></p></footer>
+<script>
+for(const el of document.querySelectorAll('.switcher')){
+ const controls=Array.from(el.querySelectorAll('button')),layers=Array.from(el.querySelectorAll('.layer'));
+ function select(i){
+  controls.forEach((c,k)=>c.setAttribute('aria-pressed',String(k===i)));
+  layers.forEach((l,k)=>l.setAttribute('aria-hidden',String(k!==i)));
+ }
+ controls.forEach((c,i)=>c.addEventListener('click',()=>select(i)));
+ select(0);el.classList.add('ready');
+}
+const input=document.getElementById('r2'),scale=document.getElementById('scale'),output=document.getElementById('readout');
+function preview(){
+ const raw=input.value.trim().replace(',','.'), r=Number(raw);
+ const valid=/^(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)$/.test(raw)&&Number.isFinite(r)&&r>=0&&r<=1;
+ input.setAttribute('aria-invalid',String(!valid));
+ if(valid)scale.value=String(r);
+ const next=document.createElement('span');
+ next.textContent=valid?((100*r/(1+Math.sqrt(1-r))).toFixed(3)+'% maximum. '+(r>=0.0975?'A 5% gain is possible.':'Below the 5% target.')):'Enter a number from 0 to 1.';
+ if(!valid)next.className='bad';
+ const old=output.lastElementChild;
+ output.replaceChildren(next);
+ if(!old||!next.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ old.classList.add('prev');
+ old.setAttribute('aria-hidden','true');
+ output.prepend(old);
+ const fade=old.animate([{opacity:.72},{opacity:0}],{duration:150,easing:'ease-out',fill:'forwards'});
+ fade.onfinish=()=>old.remove();
+ next.animate([{opacity:.24},{opacity:1}],{duration:170,easing:'ease-in'});
+}
+scale.addEventListener('input',()=>{input.value=(+scale.value).toFixed(4);preview()});
+input.addEventListener('input',preview);
+preview();
+document.getElementById('inputs').hidden=false;
+</script>
+</body></html>

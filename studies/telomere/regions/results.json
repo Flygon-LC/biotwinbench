@@ -1,0 +1,1331 @@
+{
+  "plan": "af216c517396b8ca23357bd8a76a0d4f441c3c48fa05c3651bbe0157f2dc86bc",
+  "train": 484,
+  "test": 465,
+  "adjusted": {
+    "model": {
+      "common": 0.1471559,
+      "related": 0.2315897
+    },
+    "contrast_slope": 0.0990026,
+    "primary": {
+      "people": 72,
+      "masks": 125,
+      "mse": {
+        "zero": 2.7736756,
+        "regional": 2.7320816,
+        "fitted": 2.736805,
+        "reverse": 2.8696421
+      },
+      "gains": {
+        "regional_vs_zero": {
+          "gain": 1.4995998,
+          "interval": [
+            -2.5579974,
+            5.2563587
+          ],
+          "worst": 0.9738183,
+          "wins": 39
+        },
+        "regional_vs_fitted": {
+          "gain": 0.1725885,
+          "interval": [
+            -2.9118511,
+            3.0712639
+          ],
+          "worst": -0.863347,
+          "wins": 36
+        },
+        "regional_vs_reverse": {
+          "gain": 4.7936463,
+          "interval": [
+            -3.1746677,
+            11.6334713
+          ],
+          "worst": 3.7965436,
+          "wins": 40
+        }
+      },
+      "tail": 0.11035,
+      "positive": 40,
+      "slope": 0.1741363,
+      "product": 0.3473659
+    },
+    "omit": {
+      "skin": {
+        "people": 50,
+        "masks": 64,
+        "mse": {
+          "zero": 2.3649264,
+          "regional": 2.3400069,
+          "fitted": 2.3539445,
+          "reverse": 2.4362056
+        },
+        "gains": {
+          "regional_vs_zero": {
+            "gain": 1.053712,
+            "interval": [
+              -5.0148537,
+              6.4053801
+            ],
+            "worst": 0.0058938,
+            "wins": 28
+          },
+          "regional_vs_fitted": {
+            "gain": 0.592096,
+            "interval": [
+              -4.1925916,
+              5.0010211
+            ],
+            "worst": -1.3287697,
+            "wins": 24
+          },
+          "regional_vs_reverse": {
+            "gain": 3.9487113,
+            "interval": [
+              -8.3236556,
+              13.6307565
+            ],
+            "worst": 1.9340622,
+            "wins": 28
+          }
+        },
+        "tail": 0.26645,
+        "positive": 28,
+        "slope": 0.1795764,
+        "product": 0.2429198
+      },
+      "colon": {
+        "people": 43,
+        "masks": 53,
+        "mse": {
+          "zero": 3.2032726,
+          "regional": 3.2042268,
+          "fitted": 3.3023479,
+          "reverse": 3.2651122
+        },
+        "gains": {
+          "regional_vs_zero": {
+            "gain": -0.0297878,
+            "interval": [
+              -5.6166632,
+              4.7821149
+            ],
+            "worst": -1.5325459,
+            "wins": 20
+          },
+          "regional_vs_fitted": {
+            "gain": 2.9712546,
+            "interval": [
+              -3.6107072,
+              9.0209087
+            ],
+            "worst": 0.6482438,
+            "wins": 25
+          },
+          "regional_vs_reverse": {
+            "gain": 1.8647276,
+            "interval": [
+              -9.6249472,
+              10.7965814
+            ],
+            "worst": -1.1000842,
+            "wins": 21
+          }
+        },
+        "tail": 0.3621,
+        "positive": 21,
+        "slope": 0.2302964,
+        "product": 0.1537471
+      },
+      "esophagus": {
+        "people": 41,
+        "masks": 53,
+        "mse": {
+          "zero": 2.101893,
+          "regional": 2.0662094,
+          "fitted": 2.0674656,
+          "reverse": 2.1787801
+        },
+        "gains": {
+          "regional_vs_zero": {
+            "gain": 1.6976891,
+            "interval": [
+              -4.6229181,
+              7.9287626
+            ],
+            "worst": 0.5315093,
+            "wins": 23
+          },
+          "regional_vs_fitted": {
+            "gain": 0.0607577,
+            "interval": [
+              -0.4006054,
+              0.5725805
+            ],
+            "worst": -0.028445,
+            "wins": 22
+          },
+          "regional_vs_reverse": {
+            "gain": 5.1666835,
+            "interval": [
+              -7.4848264,
+              16.214377
+            ],
+            "worst": 2.9498168,
+            "wins": 23
+          }
+        },
+        "tail": 0.2144,
+        "positive": 23,
+        "slope": 0.0915277,
+        "product": 0.284262
+      },
+      "brain": {
+        "people": 51,
+        "masks": 80,
+        "mse": {
+          "zero": 2.7942833,
+          "regional": 2.6752517,
+          "fitted": 2.7891999,
+          "reverse": 2.9680914
+        },
+        "gains": {
+          "regional_vs_zero": {
+            "gain": 4.2598275,
+            "interval": [
+              1.2842991,
+              7.1826183
+            ],
+            "worst": 3.667589,
+            "wins": 27
+          },
+          "regional_vs_fitted": {
+            "gain": 4.0853367,
+            "interval": [
+              1.2073021,
+              6.9182057
+            ],
+            "worst": 3.5120251,
+            "wins": 27
+          },
+          "regional_vs_reverse": {
+            "gain": 9.8662627,
+            "interval": [
+              4.3865735,
+              14.9579457
+            ],
+            "worst": 8.8002136,
+            "wins": 28
+          }
+        },
+        "tail": 0.00195,
+        "positive": 28,
+        "slope": 0.0034598,
+        "product": 0.7394749
+      }
+    },
+    "levels": {
+      "all": {
+        "people": 190,
+        "masks": 594,
+        "mse": {
+          "base": 1.3300123,
+          "absent": 1.2500065,
+          "common": 1.2299874,
+          "regional": 1.2275498,
+          "pooled": 1.2453534,
+          "two": 1.2411437,
+          "joint": 1.3349884,
+          "local": 1.3421416,
+          "joint2": 1.3556391,
+          "local2": 1.3575124
+        },
+        "gains": {
+          "regional_vs_base": {
+            "gain": 7.7038742,
+            "interval": [
+              -0.3511294,
+              16.032363
+            ],
+            "worst": 5.4066048,
+            "wins": 103
+          },
+          "regional_vs_absent": {
+            "gain": 1.7965282,
+            "interval": [
+              -2.5243276,
+              6.3507929
+            ],
+            "worst": 0.70451,
+            "wins": 110
+          },
+          "regional_vs_common": {
+            "gain": 0.198177,
+            "interval": [
+              -2.0543062,
+              2.6936894
+            ],
+            "worst": -0.4266608,
+            "wins": 106
+          },
+          "regional_vs_pooled": {
+            "gain": 1.4295996,
+            "interval": [
+              -0.5682341,
+              3.6137234
+            ],
+            "worst": 1.1599101,
+            "wins": 99
+          },
+          "regional_vs_two": {
+            "gain": 1.0952684,
+            "interval": [
+              -0.2412287,
+              2.62517
+            ],
+            "worst": 0.822091,
+            "wins": 96
+          },
+          "regional_vs_joint": {
+            "gain": 8.0479081,
+            "interval": [
+              1.441214,
+              15.0448991
+            ],
+            "worst": 6.645444,
+            "wins": 109
+          },
+          "regional_vs_joint2": {
+            "gain": 9.4486258,
+            "interval": [
+              2.3093244,
+              16.9556723
+            ],
+            "worst": 7.4388596,
+            "wins": 104
+          },
+          "joint_vs_local": {
+            "gain": 0.5329678,
+            "interval": [
+              -0.3852702,
+              1.515027
+            ],
+            "worst": 0.2438508,
+            "wins": 106
+          },
+          "joint2_vs_local2": {
+            "gain": 0.1379944,
+            "interval": [
+              -0.0915806,
+              0.3873748
+            ],
+            "worst": 0.0459567,
+            "wins": 100
+          }
+        }
+      },
+      "swap": {
+        "people": 188,
+        "masks": 508,
+        "mse": {
+          "regional": 1.3266062,
+          "wrong": 1.3874811,
+          "absent": 1.348861
+        },
+        "gains": {
+          "regional_vs_wrong": {
+            "gain": 4.387438,
+            "interval": [
+              -0.316003,
+              9.605481
+            ],
+            "worst": 3.3451794,
+            "wins": 114
+          },
+          "wrong_vs_absent": {
+            "gain": -2.8631586,
+            "interval": [
+              -5.1819379,
+              -0.8001017
+            ],
+            "worst": -3.2391893,
+            "wins": 80
+          },
+          "regional_vs_absent": {
+            "gain": 1.6498987,
+            "interval": [
+              -2.6736041,
+              6.2430761
+            ],
+            "worst": 0.6238265,
+            "wins": 109
+          }
+        }
+      },
+      "site": {
+        "cerebellum": {
+          "people": 64,
+          "masks": 64,
+          "mse": {
+            "base": 1.0950932,
+            "absent": 0.9068824,
+            "common": 0.8895155,
+            "regional": 0.8840502,
+            "pooled": 0.9018151,
+            "two": 0.89646,
+            "joint": 1.1231295,
+            "local": 1.124348,
+            "joint2": 1.1261556,
+            "local2": 1.1285446
+          },
+          "gains": {
+            "regional_vs_common": {
+              "gain": 0.6144111,
+              "interval": [
+                -5.2644348,
+                5.6598444
+              ],
+              "worst": -0.5058679,
+              "wins": 31
+            },
+            "regional_vs_absent": {
+              "gain": 2.5176543,
+              "interval": [
+                -8.5632743,
+                11.6407693
+              ],
+              "worst": 0.5249989,
+              "wins": 32
+            }
+          }
+        },
+        "hippocampus": {
+          "people": 64,
+          "masks": 64,
+          "mse": {
+            "base": 1.1963742,
+            "absent": 1.0370605,
+            "common": 1.0186476,
+            "regional": 1.0100343,
+            "pooled": 1.0075045,
+            "two": 0.9962748,
+            "joint": 1.4390301,
+            "local": 1.4531146,
+            "joint2": 1.1911257,
+            "local2": 1.1959138
+          },
+          "gains": {
+            "regional_vs_common": {
+              "gain": 0.8455676,
+              "interval": [
+                -3.6924971,
+                5.2185432
+              ],
+              "worst": -0.0329714,
+              "wins": 30
+            },
+            "regional_vs_absent": {
+              "gain": 2.6060404,
+              "interval": [
+                -6.1169631,
+                10.4571175
+              ],
+              "worst": 0.951099,
+              "wins": 31
+            }
+          }
+        },
+        "esophagus": {
+          "people": 105,
+          "masks": 105,
+          "mse": {
+            "base": 1.8750356,
+            "absent": 1.8199069,
+            "common": 1.7834493,
+            "regional": 1.7564921,
+            "pooled": 1.8027618,
+            "two": 1.784941,
+            "joint": 1.851581,
+            "local": 1.8657842,
+            "joint2": 1.9335079,
+            "local2": 1.9363494
+          },
+          "gains": {
+            "regional_vs_common": {
+              "gain": 1.5115185,
+              "interval": [
+                -1.0188471,
+                4.609454
+              ],
+              "worst": 0.7487692,
+              "wins": 58
+            },
+            "regional_vs_absent": {
+              "gain": 3.4845103,
+              "interval": [
+                -1.2134009,
+                9.2544281
+              ],
+              "worst": 2.1945426,
+              "wins": 59
+            }
+          }
+        },
+        "junction": {
+          "people": 105,
+          "masks": 105,
+          "mse": {
+            "base": 1.0014226,
+            "absent": 0.9097614,
+            "common": 0.8787457,
+            "regional": 0.8722087,
+            "pooled": 0.8967191,
+            "two": 0.8940802,
+            "joint": 0.89033,
+            "local": 0.9118331,
+            "joint2": 1.0052515,
+            "local2": 1.0069106
+          },
+          "gains": {
+            "regional_vs_common": {
+              "gain": 0.7439048,
+              "interval": [
+                -5.1799059,
+                6.0977781
+              ],
+              "worst": -0.7003071,
+              "wins": 56
+            },
+            "regional_vs_absent": {
+              "gain": 4.127759,
+              "interval": [
+                -6.1380624,
+                13.0343753
+              ],
+              "worst": 1.570197,
+              "wins": 58
+            }
+          }
+        },
+        "colon": {
+          "people": 74,
+          "masks": 74,
+          "mse": {
+            "base": 1.2716252,
+            "absent": 1.1172509,
+            "common": 1.067989,
+            "regional": 1.0352299,
+            "pooled": 1.0360749,
+            "two": 1.0348301,
+            "joint": 1.2864088,
+            "local": 1.3055538,
+            "joint2": 1.3445773,
+            "local2": 1.3416612
+          },
+          "gains": {
+            "regional_vs_common": {
+              "gain": 3.067363,
+              "interval": [
+                -1.7417725,
+                6.8387393
+              ],
+              "worst": 2.4967391,
+              "wins": 46
+            },
+            "regional_vs_absent": {
+              "gain": 7.3413229,
+              "interval": [
+                -0.9598771,
+                13.691073
+              ],
+              "worst": 6.2461312,
+              "wins": 47
+            }
+          }
+        },
+        "sigmoid": {
+          "people": 74,
+          "masks": 74,
+          "mse": {
+            "base": 1.0408802,
+            "absent": 1.0862816,
+            "common": 1.0378732,
+            "regional": 1.0064139,
+            "pooled": 1.0609469,
+            "two": 1.0397661,
+            "joint": 1.0314908,
+            "local": 1.0333194,
+            "joint2": 1.0409641,
+            "local2": 1.0391778
+          },
+          "gains": {
+            "regional_vs_common": {
+              "gain": 3.0311376,
+              "interval": [
+                -0.9633684,
+                7.9729884
+              ],
+              "worst": 2.4334287,
+              "wins": 44
+            },
+            "regional_vs_absent": {
+              "gain": 7.3523979,
+              "interval": [
+                -0.2077034,
+                16.3957592
+              ],
+              "worst": 6.1101135,
+              "wins": 47
+            }
+          }
+        },
+        "leg": {
+          "people": 54,
+          "masks": 54,
+          "mse": {
+            "base": 2.699607,
+            "absent": 2.6672051,
+            "common": 2.6935186,
+            "regional": 2.7364554,
+            "pooled": 2.7471026,
+            "two": 2.7633454,
+            "joint": 2.6696477,
+            "local": 2.6694155,
+            "joint2": 2.6312115,
+            "local2": 2.6309187
+          },
+          "gains": {
+            "regional_vs_common": {
+              "gain": -1.5940807,
+              "interval": [
+                -4.7320685,
+                1.4021447
+              ],
+              "worst": -2.2603585,
+              "wins": 29
+            },
+            "regional_vs_absent": {
+              "gain": -2.5963625,
+              "interval": [
+                -8.4747761,
+                3.2825069
+              ],
+              "worst": -3.7910525,
+              "wins": 29
+            }
+          }
+        },
+        "suprapubic": {
+          "people": 54,
+          "masks": 54,
+          "mse": {
+            "base": 0.8641115,
+            "absent": 0.7752346,
+            "common": 0.8165146,
+            "regional": 0.9050952,
+            "pooled": 0.8378049,
+            "two": 0.8681671,
+            "joint": 0.9387534,
+            "local": 0.9021607,
+            "joint2": 0.8965648,
+            "local2": 0.8987457
+          },
+          "gains": {
+            "regional_vs_common": {
+              "gain": -10.8486268,
+              "interval": [
+                -22.7609052,
+                -0.213598
+              ],
+              "worst": -12.2605871,
+              "wins": 26
+            },
+            "regional_vs_absent": {
+              "gain": -16.7511324,
+              "interval": [
+                -41.4198755,
+                3.560201
+              ],
+              "worst": -20.1010781,
+              "wins": 27
+            }
+          }
+        }
+      },
+      "pooled_slope": 0.6746767,
+      "pair_slopes": [
+        0.1494193,
+        0.5045557
+      ]
+    },
+    "criteria": {
+      "anatomy": false,
+      "better": false,
+      "additional": false
+    }
+  },
+  "unadjusted": {
+    "model": {
+      "common": 0.1488438,
+      "related": 0.2471654
+    },
+    "contrast_slope": 0.1155153,
+    "primary": {
+      "people": 72,
+      "masks": 125,
+      "mse": {
+        "zero": 2.5157565,
+        "regional": 2.5158758,
+        "fitted": 2.5781703,
+        "reverse": 2.5827767
+      },
+      "gains": {
+        "regional_vs_zero": {
+          "gain": -0.0047413,
+          "interval": [
+            -4.8447053,
+            4.7271623
+          ],
+          "worst": -0.8946501,
+          "wins": 34
+        },
+        "regional_vs_fitted": {
+          "gain": 2.4162295,
+          "interval": [
+            -2.1648465,
+            6.3204957
+          ],
+          "worst": 0.8651102,
+          "wins": 39
+        },
+        "regional_vs_reverse": {
+          "gain": 2.5902713,
+          "interval": [
+            -7.176815,
+            11.2882161
+          ],
+          "worst": 0.8641283,
+          "wins": 34
+        }
+      },
+      "tail": 0.3089,
+      "positive": 34,
+      "slope": 0.2252469,
+      "product": 0.144788
+    },
+    "omit": {
+      "skin": {
+        "people": 50,
+        "masks": 64,
+        "mse": {
+          "zero": 2.1209326,
+          "regional": 2.1095091,
+          "fitted": 2.1403912,
+          "reverse": 2.1889588
+        },
+        "gains": {
+          "regional_vs_zero": {
+            "gain": 0.5386104,
+            "interval": [
+              -6.8655642,
+              7.2362093
+            ],
+            "worst": -0.9967758,
+            "wins": 26
+          },
+          "regional_vs_fitted": {
+            "gain": 1.4428274,
+            "interval": [
+              -4.2979217,
+              6.3873642
+            ],
+            "worst": -1.087014,
+            "wins": 25
+          },
+          "regional_vs_reverse": {
+            "gain": 3.6295665,
+            "interval": [
+              -11.5469733,
+              15.5963628
+            ],
+            "worst": 0.664104,
+            "wins": 26
+          }
+        },
+        "tail": 0.3299,
+        "positive": 26,
+        "slope": 0.2065583,
+        "product": 0.1719462
+      },
+      "colon": {
+        "people": 43,
+        "masks": 53,
+        "mse": {
+          "zero": 2.8322,
+          "regional": 2.9216185,
+          "fitted": 3.1132886,
+          "reverse": 2.818366
+        },
+        "gains": {
+          "regional_vs_zero": {
+            "gain": -3.157212,
+            "interval": [
+              -9.1786693,
+              2.6172104
+            ],
+            "worst": -4.7209588,
+            "wins": 18
+          },
+          "regional_vs_fitted": {
+            "gain": 6.1565144,
+            "interval": [
+              0.257636,
+              11.0495182
+            ],
+            "worst": 4.0234029,
+            "wins": 26
+          },
+          "regional_vs_reverse": {
+            "gain": -3.6635596,
+            "interval": [
+              -16.781008,
+              7.5063944
+            ],
+            "worst": -6.9150694,
+            "wins": 18
+          }
+        },
+        "tail": 0.7001,
+        "positive": 18,
+        "slope": 0.2458655,
+        "product": -0.2234606
+      },
+      "esophagus": {
+        "people": 41,
+        "masks": 53,
+        "mse": {
+          "zero": 1.9722854,
+          "regional": 1.9379804,
+          "fitted": 1.9566198,
+          "reverse": 2.0592259
+        },
+        "gains": {
+          "regional_vs_zero": {
+            "gain": 1.7393528,
+            "interval": [
+              -5.2405513,
+              8.2330481
+            ],
+            "worst": 0.3490707,
+            "wins": 22
+          },
+          "regional_vs_fitted": {
+            "gain": 0.9526312,
+            "interval": [
+              -6.490811,
+              7.0424857
+            ],
+            "worst": -0.9549275,
+            "wins": 20
+          },
+          "regional_vs_reverse": {
+            "gain": 5.8879187,
+            "interval": [
+              -8.0185641,
+              17.2538716
+            ],
+            "worst": 3.2682698,
+            "wins": 22
+          }
+        },
+        "tail": 0.19585,
+        "positive": 22,
+        "slope": 0.2318265,
+        "product": 0.2624014
+      },
+      "brain": {
+        "people": 51,
+        "masks": 80,
+        "mse": {
+          "zero": 2.4759523,
+          "regional": 2.3970139,
+          "fitted": 2.4365515,
+          "reverse": 2.620968
+        },
+        "gains": {
+          "regional_vs_zero": {
+            "gain": 3.1882055,
+            "interval": [
+              -1.1893894,
+              7.4065934
+            ],
+            "worst": 2.3175227,
+            "wins": 23
+          },
+          "regional_vs_fitted": {
+            "gain": 1.6226884,
+            "interval": [
+              -1.0334065,
+              4.2728929
+            ],
+            "worst": 1.0869226,
+            "wins": 23
+          },
+          "regional_vs_reverse": {
+            "gain": 8.5447096,
+            "interval": [
+              0.285753,
+              15.8817987
+            ],
+            "worst": 6.9569133,
+            "wins": 24
+          }
+        },
+        "tail": 0.02925,
+        "positive": 24,
+        "slope": 0.046066,
+        "product": 0.4846847
+      }
+    },
+    "levels": {
+      "all": {
+        "people": 190,
+        "masks": 594,
+        "mse": {
+          "base": 1.2420287,
+          "absent": 1.1432301,
+          "common": 1.1283911,
+          "regional": 1.1321945,
+          "pooled": 1.1402571,
+          "two": 1.1398245,
+          "joint": 1.2168067,
+          "local": 1.2309833,
+          "joint2": 1.3089246,
+          "local2": 1.3090638
+        },
+        "gains": {
+          "regional_vs_base": {
+            "gain": 8.8431307,
+            "interval": [
+              -0.4978175,
+              18.3009042
+            ],
+            "worst": 6.2597546,
+            "wins": 106
+          },
+          "regional_vs_absent": {
+            "gain": 0.965306,
+            "interval": [
+              -4.4652829,
+              6.5478469
+            ],
+            "worst": -0.3064626,
+            "wins": 103
+          },
+          "regional_vs_common": {
+            "gain": -0.337059,
+            "interval": [
+              -3.326132,
+              2.9531185
+            ],
+            "worst": -1.1034818,
+            "wins": 100
+          },
+          "regional_vs_pooled": {
+            "gain": 0.7070929,
+            "interval": [
+              -1.5719861,
+              3.1452479
+            ],
+            "worst": 0.3818056,
+            "wins": 93
+          },
+          "regional_vs_two": {
+            "gain": 0.6694081,
+            "interval": [
+              -1.3206935,
+              2.8275716
+            ],
+            "worst": 0.3015928,
+            "wins": 92
+          },
+          "regional_vs_joint": {
+            "gain": 6.9536285,
+            "interval": [
+              -0.5445174,
+              14.6281075
+            ],
+            "worst": 5.3557906,
+            "wins": 103
+          },
+          "regional_vs_joint2": {
+            "gain": 13.5019326,
+            "interval": [
+              3.9153802,
+              23.0601682
+            ],
+            "worst": 11.071687,
+            "wins": 114
+          },
+          "joint_vs_local": {
+            "gain": 1.1516495,
+            "interval": [
+              -0.4496956,
+              2.7964682
+            ],
+            "worst": 0.8804186,
+            "wins": 113
+          },
+          "joint2_vs_local2": {
+            "gain": 0.0106326,
+            "interval": [
+              -0.9718534,
+              1.0514656
+            ],
+            "worst": -0.3196778,
+            "wins": 93
+          }
+        }
+      },
+      "swap": {
+        "people": 188,
+        "masks": 508,
+        "mse": {
+          "regional": 1.2150156,
+          "wrong": 1.2685578,
+          "absent": 1.2229921
+        },
+        "gains": {
+          "regional_vs_wrong": {
+            "gain": 4.2207215,
+            "interval": [
+              -1.2015826,
+              10.1456673
+            ],
+            "worst": 3.1324828,
+            "wins": 116
+          },
+          "wrong_vs_absent": {
+            "gain": -3.7257629,
+            "interval": [
+              -6.3187102,
+              -1.4070677
+            ],
+            "worst": -4.1652806,
+            "wins": 77
+          },
+          "regional_vs_absent": {
+            "gain": 0.6522126,
+            "interval": [
+              -4.7913444,
+              6.3510959
+            ],
+            "worst": -0.5590158,
+            "wins": 101
+          }
+        }
+      },
+      "site": {
+        "cerebellum": {
+          "people": 64,
+          "masks": 64,
+          "mse": {
+            "base": 1.0735475,
+            "absent": 0.8902222,
+            "common": 0.8609187,
+            "regional": 0.84217,
+            "pooled": 0.8678529,
+            "two": 0.8556439,
+            "joint": 1.0538227,
+            "local": 1.0748242,
+            "joint2": 1.5490979,
+            "local2": 1.5588185
+          },
+          "gains": {
+            "regional_vs_common": {
+              "gain": 2.1777523,
+              "interval": [
+                -5.6934424,
+                8.2277398
+              ],
+              "worst": 0.197532,
+              "wins": 29
+            },
+            "regional_vs_absent": {
+              "gain": 5.3977797,
+              "interval": [
+                -8.2152303,
+                15.2292993
+              ],
+              "worst": 2.4582764,
+              "wins": 30
+            }
+          }
+        },
+        "hippocampus": {
+          "people": 64,
+          "masks": 64,
+          "mse": {
+            "base": 1.3174374,
+            "absent": 1.155215,
+            "common": 1.1239531,
+            "regional": 1.0974741,
+            "pooled": 1.1038047,
+            "two": 1.0858474,
+            "joint": 1.4910805,
+            "local": 1.5220773,
+            "joint2": 1.3438906,
+            "local2": 1.3512978
+          },
+          "gains": {
+            "regional_vs_common": {
+              "gain": 2.3558817,
+              "interval": [
+                -3.0252934,
+                7.263775
+              ],
+              "worst": 1.2113084,
+              "wins": 31
+            },
+            "regional_vs_absent": {
+              "gain": 4.9982793,
+              "interval": [
+                -4.3953152,
+                13.223877
+              ],
+              "worst": 2.8725569,
+              "wins": 31
+            }
+          }
+        },
+        "esophagus": {
+          "people": 105,
+          "masks": 105,
+          "mse": {
+            "base": 1.4632251,
+            "absent": 1.4310734,
+            "common": 1.4158265,
+            "regional": 1.4119674,
+            "pooled": 1.4588282,
+            "two": 1.4527898,
+            "joint": 1.4504535,
+            "local": 1.4577394,
+            "joint2": 1.521332,
+            "local2": 1.524379
+          },
+          "gains": {
+            "regional_vs_common": {
+              "gain": 0.27257,
+              "interval": [
+                -3.4075471,
+                4.7056517
+              ],
+              "worst": -0.8916937,
+              "wins": 50
+            },
+            "regional_vs_absent": {
+              "gain": 1.3350798,
+              "interval": [
+                -5.1545442,
+                9.0528194
+              ],
+              "worst": -0.5941199,
+              "wins": 52
+            }
+          }
+        },
+        "junction": {
+          "people": 105,
+          "masks": 105,
+          "mse": {
+            "base": 1.0071225,
+            "absent": 0.867145,
+            "common": 0.8554184,
+            "regional": 0.8674075,
+            "pooled": 0.8620259,
+            "two": 0.8667278,
+            "joint": 0.862975,
+            "local": 0.8728522,
+            "joint2": 0.9966482,
+            "local2": 0.9783338
+          },
+          "gains": {
+            "regional_vs_common": {
+              "gain": -1.4015474,
+              "interval": [
+                -8.4033173,
+                5.3547244
+              ],
+              "worst": -3.2223326,
+              "wins": 51
+            },
+            "regional_vs_absent": {
+              "gain": -0.0302685,
+              "interval": [
+                -11.9343461,
+                10.8884284
+              ],
+              "worst": -3.1379045,
+              "wins": 53
+            }
+          }
+        },
+        "colon": {
+          "people": 74,
+          "masks": 74,
+          "mse": {
+            "base": 1.1383803,
+            "absent": 1.0025475,
+            "common": 0.9667604,
+            "regional": 0.9473668,
+            "pooled": 0.9313548,
+            "two": 0.936518,
+            "joint": 1.1990184,
+            "local": 1.2165129,
+            "joint2": 1.2356198,
+            "local2": 1.2365014
+          },
+          "gains": {
+            "regional_vs_common": {
+              "gain": 2.006038,
+              "interval": [
+                -4.1564223,
+                6.5163727
+              ],
+              "worst": 1.1233893,
+              "wins": 41
+            },
+            "regional_vs_absent": {
+              "gain": 5.5040491,
+              "interval": [
+                -4.5280667,
+                12.7175725
+              ],
+              "worst": 3.9567955,
+              "wins": 41
+            }
+          }
+        },
+        "sigmoid": {
+          "people": 74,
+          "masks": 74,
+          "mse": {
+            "base": 1.006384,
+            "absent": 1.0304341,
+            "common": 0.9949078,
+            "regional": 0.9752229,
+            "pooled": 1.0213741,
+            "two": 1.0164664,
+            "joint": 0.9936023,
+            "local": 1.0035496,
+            "joint2": 1.0661347,
+            "local2": 1.0672391
+          },
+          "gains": {
+            "regional_vs_common": {
+              "gain": 1.9785663,
+              "interval": [
+                -2.396721,
+                7.2409657
+              ],
+              "worst": 1.2910163,
+              "wins": 42
+            },
+            "regional_vs_absent": {
+              "gain": 5.3580511,
+              "interval": [
+                -2.4817426,
+                14.5519663
+              ],
+              "worst": 3.8745809,
+              "wins": 42
+            }
+          }
+        },
+        "leg": {
+          "people": 54,
+          "masks": 54,
+          "mse": {
+            "base": 2.4401759,
+            "absent": 2.3590924,
+            "common": 2.3863254,
+            "regional": 2.4380533,
+            "pooled": 2.4288519,
+            "two": 2.4446034,
+            "joint": 2.3287489,
+            "local": 2.3840939,
+            "joint2": 2.3546649,
+            "local2": 2.3515151
+          },
+          "gains": {
+            "regional_vs_common": {
+              "gain": -2.1676821,
+              "interval": [
+                -5.9996353,
+                2.1660716
+              ],
+              "worst": -2.9629538,
+              "wins": 32
+            },
+            "regional_vs_absent": {
+              "gain": -3.3470869,
+              "interval": [
+                -10.2701057,
+                4.5194168
+              ],
+              "worst": -4.8636135,
+              "wins": 32
+            }
+          }
+        },
+        "suprapubic": {
+          "people": 54,
+          "masks": 54,
+          "mse": {
+            "base": 0.8923089,
+            "absent": 0.7752712,
+            "common": 0.8152165,
+            "regional": 0.9141973,
+            "pooled": 0.8350291,
+            "two": 0.8532846,
+            "joint": 0.9147722,
+            "local": 0.8797964,
+            "joint2": 0.902047,
+            "local2": 0.9031266
+          },
+          "gains": {
+            "regional_vs_common": {
+              "gain": -12.1416527,
+              "interval": [
+                -24.6214018,
+                0.7514111
+              ],
+              "worst": -13.5446717,
+              "wins": 31
+            },
+            "regional_vs_absent": {
+              "gain": -17.9196799,
+              "interval": [
+                -44.019152,
+                5.9795705
+              ],
+              "worst": -21.3753607,
+              "wins": 31
+            }
+          }
+        }
+      },
+      "pooled_slope": 0.7210628,
+      "pair_slopes": [
+        0.142085,
+        0.5652462
+      ]
+    },
+    "criteria": {
+      "anatomy": false,
+      "better": false,
+      "additional": false
+    }
+  }
+}

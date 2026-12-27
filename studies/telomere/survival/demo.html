@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What did the blood tests add? · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+body{font:16px/1.48 system-ui,sans-serif;background:#f6f5ef;color:#152f35;margin:0 auto;padding:0 22px 40px;max-width:900px}
+header{border-bottom:1px solid #afbdb8;padding:22px 0 15px;display:flex;align-items:center;justify-content:space-between;view-transition-name:brand}
+header,.tiny,.top,.axis,.row span{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.02em}
+.tiny,.top,.axis,.row span{color:#415f63}
+h1,h2{font:400 clamp(40px,6.5vw,66px)/1.01 Georgia,serif;letter-spacing:-.048em;margin:26px 0 12px}
+h2{font-size:29px;letter-spacing:-.025em;margin:0 0 12px}
+p{margin:10px 0}a{color:inherit;text-underline-offset:3px}
+.lede{max-width:720px;font-size:18px}
+.box{background:white;border:1px solid #d7ddd8;padding:24px 30px;border-radius:16px;margin:26px 0 16px}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#eef1ec;border-radius:12px;padding:4px}
+input{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+label{text-align:center;font-size:14px;position:relative;cursor:pointer;font-weight:600;padding:9px 0;isolation:isolate}
+label:before{content:'';position:absolute;inset:0;background:#183c41;opacity:0;z-index:-1;transform:scale(.94);transition:opacity .18s,transform .18s;border-radius:9px}
+#a:checked~.nav [for=a],#b:checked~.nav [for=b],#c:checked~.nav [for=c],#d:checked~.nav [for=d]{color:white}
+#a:checked~.nav [for=a]:before,#b:checked~.nav [for=b]:before,#c:checked~.nav [for=c]:before,#d:checked~.nav [for=d]:before{opacity:1;transform:none}
+#a:focus-visible~.nav [for=a],#b:focus-visible~.nav [for=b],#c:focus-visible~.nav [for=c],#d:focus-visible~.nav [for=d]{outline:2px solid #458d9d}
+.pages{display:grid}
+.view{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(3px);transition:opacity .18s,transform .18s,visibility 0s .18s}
+#a:checked~.pages .view:first-child,#b:checked~.pages .view:nth-child(2),#c:checked~.pages .view:nth-child(3),#d:checked~.pages .view:nth-child(4){opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.top{margin:16px 0 22px}
+.row{display:grid;grid-template-columns:1fr 6em;gap:4px 10px;margin:14px 0;font-variant-numeric:tabular-nums;align-items:center}
+.row strong,.row span{text-align:right}
+.row strong{font-size:19px}
+.track{height:13px;background:linear-gradient(to right,transparent 49.9%,#becbc9 50%,transparent 50.1%),#edf1ee;border-radius:3px}
+i{display:block;height:100%;border-radius:3px;background:#78949f}
+.flex i{background:#007867}.flex b,.flex strong{color:#007867}
+.interaction i{background:#344f61}
+.axis{display:flex;justify-content:space-between;margin-right:106px}
+.warning{background:#fbf1dc;color:#703917;border-radius:9px;padding:12px 16px;margin-top:18px;font-size:15px}
+.warning b{display:block}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:30px 0}
+article{border-top:1px solid #afbdb8;padding-top:20px}
+footer{border-top:1px solid #afbdb8;padding-top:18px;color:#405c60;font-size:14px}
+@media(max-width:650px){body{padding:0 15px 28px;font-size:15px}.lede{font-size:16px}.box{padding:14px;margin:18px 0 12px}.bottom{grid-template-columns:1fr;gap:16px;margin-top:20px}.nav{gap:1px}label{font-size:12px}.row{grid-template-columns:1fr 4.6em}.axis{margin-right:79px}.top{font-size:11px;margin:14px 0}.warning{font-size:14px;padding:10px}header{font-size:11px}h1{margin-top:22px}}
+@media(prefers-reduced-motion:no-preference){main{animation:enter .2s ease-out}@keyframes enter{from{opacity:0;transform:translateY(3px)}}::view-transition-group(*){animation-duration:.2s}}
+@media(prefers-reduced-motion:reduce){*,*::before,::view-transition-group(*){transition:none!important;animation:none!important}}
+</style></head>
+<body>
+<header><b>BioTwinBench / TeloBench</b><span>US · 1999–2008</span></header>
+<main><h1>What did the blood tests add?</h1>
+<p class="lede">A forecast trained on 2,014 adults did better with blood counts and chemistry together in three later survey waves. Giving the model more ways to connect those measurements didn't improve the average.</p>
+<div class="box">
+<h2>Reduction in prediction error</h2>
+<p>Longer bars mean a larger improvement over age, sex, smoking and body mass index. The smaller number below each percentage is the remaining Brier error.</p>
+<div role="group" aria-label="Choose a test survey wave">
+<input type="radio" id="a" name="cycle" checked><input type="radio" id="b" name="cycle"><input type="radio" id="c" name="cycle"><input type="radio" id="d" name="cycle">
+<div class="nav"><label for="a">All three</label><label for="b">2003–04</label><label for="c">2005–06</label><label for="d">2007–08</label></div>
+<div class="pages"><section class="view"><div class="top">8,002 people · Background error 0.08182</div>
+    <div class="row blood_flex"><b>Blood counts</b><strong>5.32%</strong><div class="track"><i style="width:44.357%"></i></div><span>0.07746</span></div><div class="row chemistry_flex"><b>Chemistry</b><strong>5.28%</strong><div class="track"><i style="width:44.018%"></i></div><span>0.07750</span></div><div class="row flex"><b>Both panels</b><strong>7.64%</strong><div class="track"><i style="width:63.700%"></i></div><span>0.07557</span></div><div class="row interaction"><b>Both + interactions</b><strong>6.93%</strong><div class="track"><i style="width:57.766%"></i></div><span>0.07615</span></div>
+    <div class="axis"><span>0%</span><span>6%</span><span>12%</span></div>
+    <div class="warning"><b>Ten-year mortality</b><span>Both panels predicted <strong>18.9%</strong>. The observed rate was <strong>15.1%</strong>.</span></div></section><section class="view"><div class="top">2,428 people · Background error 0.08898</div>
+    <div class="row blood_flex"><b>Blood counts</b><strong>6.49%</strong><div class="track"><i style="width:54.082%"></i></div><span>0.08320</span></div><div class="row chemistry_flex"><b>Chemistry</b><strong>6.70%</strong><div class="track"><i style="width:55.834%"></i></div><span>0.08302</span></div><div class="row flex"><b>Both panels</b><strong>9.77%</strong><div class="track"><i style="width:81.426%"></i></div><span>0.08028</span></div><div class="row interaction"><b>Both + interactions</b><strong>7.80%</strong><div class="track"><i style="width:65.036%"></i></div><span>0.08203</span></div>
+    <div class="axis"><span>0%</span><span>6%</span><span>12%</span></div>
+    <div class="warning"><b>Ten-year mortality</b><span>Both panels predicted <strong>19.3%</strong>. The observed rate was <strong>16.1%</strong>.</span></div></section><section class="view"><div class="top">2,394 people · Background error 0.07573</div>
+    <div class="row blood_flex"><b>Blood counts</b><strong>5.28%</strong><div class="track"><i style="width:44.019%"></i></div><span>0.07173</span></div><div class="row chemistry_flex"><b>Chemistry</b><strong>4.17%</strong><div class="track"><i style="width:34.733%"></i></div><span>0.07258</span></div><div class="row flex"><b>Both panels</b><strong>6.24%</strong><div class="track"><i style="width:51.959%"></i></div><span>0.07101</span></div><div class="row interaction"><b>Both + interactions</b><strong>6.97%</strong><div class="track"><i style="width:58.120%"></i></div><span>0.07045</span></div>
+    <div class="axis"><span>0%</span><span>6%</span><span>12%</span></div>
+    <div class="warning"><b>Ten-year mortality</b><span>Both panels predicted <strong>18.6%</strong>. The observed rate was <strong>13.9%</strong>.</span></div></section><section class="view"><div class="top">3,180 people · Background error 0.08075</div>
+    <div class="row blood_flex"><b>Blood counts</b><strong>4.07%</strong><div class="track"><i style="width:33.958%"></i></div><span>0.07746</span></div><div class="row chemistry_flex"><b>Chemistry</b><strong>4.76%</strong><div class="track"><i style="width:39.706%"></i></div><span>0.07690</span></div><div class="row flex"><b>Both panels</b><strong>6.62%</strong><div class="track"><i style="width:55.181%"></i></div><span>0.07540</span></div><div class="row interaction"><b>Both + interactions</b><strong>5.93%</strong><div class="track"><i style="width:49.422%"></i></div><span>0.07596</span></div>
+    <div class="axis"><span>0%</span><span>6%</span><span>12%</span></div>
+    <div class="warning"><b>Ten-year mortality</b><span>Both panels predicted <strong>18.9%</strong>. The observed rate was <strong>15.2%</strong>.</span></div></section></div></div></div>
+<p class="tiny">All-cause mortality · Equal weight for 5 and 10 years and for each survey wave. The combined percentage uses mean errors. This is a research comparison.</p>
+<div class="bottom"><article><h2>Does the pairing matter?</h2>
+<p>Yes. In every wave, matching each person’s two panels beat all 999 swaps of either panel between people of similar age and the same sex. That shows complementary information. It cannot establish how organs affect one another.</p>
+<p>The advantage over blood counts alone was uncertain when we also varied who trained the model.</p></article>
+<article><h2>And telomeres?</h2>
+<p>A separate test on 2,263 people included a blood telomere measurement. Adding its adjusted rank and interactions raised average error from <b>0.09093</b> to <b>0.09174</b>. Correct pairing beat only 169 of 999 swaps.</p>
+<p>This test included a 15-year forecast. The three later waves above had no telomere input.</p></article></div>
+<footer>Retrospective analysis of CDC NHANES and public mortality linkage. Some follow-up times are synthetic. The combined model overestimated ten-year mortality in all three waves. <a href="README.md">Methods, uncertainty and sources</a></footer>
+</main></body></html>

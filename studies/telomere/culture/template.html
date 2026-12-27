@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A B-cell signal across studies · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}html{background:#f7f6ee;color:#152e2b}
+body{max-width:808px;margin:auto;padding:20px clamp(12px,4vw,30px) 36px;font:17px/1.45 system-ui,sans-serif}
+header,.cap,small{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+header{display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #adbbb4;view-transition-name:mast}
+h1,h2{font:normal clamp(36px,6.2vw,53px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:21px 0 12px;text-wrap:balance}
+h2{font-size:31px}
+p{margin:10px 0 16px}section{background:#112f2b;color:#fcf9ec;border-radius:20px;padding:clamp(14px,4vw,25px)}
+.cap{color:#a7d7c9}small{color:#add0c7;letter-spacing:.02em}
+.controls{display:none}.ready .controls{display:grid;gap:4px;padding:4px;border-radius:11px;background:#08211e;margin:8px 0 14px;grid-template-columns:1fr 1fr}
+.ready .mode{grid-template-columns:repeat(3,1fr)}
+button{position:relative;isolation:isolate;background:none;border:none;color:inherit;font:600 15px/1.2 system-ui,sans-serif;border-radius:8px;cursor:pointer;min-height:44px}
+button:before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:#38685c;opacity:0;transition:opacity .18s}
+button:hover:before{opacity:.45}button[aria-pressed=true]:before{opacity:1}button:focus-visible{outline:2px solid #e0f592}
+.legend,.summary{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.legend{color:#c4dbd4;font:13px/1.3 system-ui,sans-serif;margin:6px 0 16px}
+.stack{display:grid;align-items:center}.stack>*{grid-area:1/1;opacity:0;transition:opacity .15s ease-out;pointer-events:none}
+.stack>[aria-hidden=false]{opacity:1;transition:opacity .22s cubic-bezier(.67,.05,.68,.82);pointer-events:auto}
+.read{font:normal clamp(25px,4vw,36px)/1 Georgia,serif;letter-spacing:-.03em;text-align:right}
+.pos{color:#e1f79b}.neg{color:#ffaf89}.summary b{font-size:17px}.plot{overflow:clip;position:relative;height:22px;margin:6px 0;background:#21463e;border-radius:4px}
+.plot:before{content:"";position:absolute;top:-4px;height:30px;left:55.55556%;border-left:1px solid #b7cfc4}
+.track,.point{position:absolute;inset:0;transform-origin:0 50%;transition:transform .23s ease-in-out}
+.track{height:3px;top:9.5px;background:#abe2d0}
+.point:after{content:"";position:absolute;width:12px;height:12px;left:-6px;top:5px;border-radius:50%;background:#f9f8ec;box-shadow:0 0 0 2px #112f2b}
+.interval{font:13px/1.35 system-ui;color:#bcdbd2;margin-bottom:14px}
+.desc{border-top:1px solid #54726a;padding-top:13px;color:#d1e6dd;font-size:15px}
+#study{margin:0 0 14px;font-size:15px}.status{margin:18px 0 0;font-size:15px;color:#455f57}
+a{color:#185c54}noscript{display:block;margin:9px 0}
+@media(max-width:520px){body{font-size:15px;padding-top:14px}.summary b{font-size:13px}button{font-size:13px;padding:3px}.interval,.legend{font-size:12px}#study,.desc,.status{font-size:14px}header,small,.cap{font-size:11px}h2{font-size:28px}}
+@media(prefers-reduced-motion:no-preference){main{animation:fade .2s ease}@keyframes fade{from{opacity:0}}::view-transition-group(*){animation-duration:.2s}}
+@media(prefers-reduced-motion:reduce){*,*:before{transition:none!important}::view-transition-group(*){animation:none!important}}
+</style>
+<header>TeloBench <span>4 sample groups</span></header>
+<main>
+<h1>Does the signal travel?</h1>
+<p>A mutation pattern called SBS9 helped predict telomeric DNA in two groups with chronic lymphocytic leukemia (CLL). What happens when we take the same relationship to other B cells?</p>
+<section aria-label="Change in prediction error across studies">
+<div class="cap">Learn the relationship in</div>
+<div role="group" class="controls" aria-label="Source cohort"><button aria-pressed="true">UK · 460</button><button aria-pressed="false">Spain · 90</button></div>
+<div id="study" class="stack">%%source%%</div>
+<div role="group" class="controls mode" aria-label="Test"><button aria-pressed="true">Main</button><button aria-pressed="false">Ranks</button><button aria-pressed="false">Control</button></div>
+<noscript>Showing the main comparison with the UK as the source.</noscript>
+<div aria-live="polite" aria-atomic="true">
+<div class="legend"><span>← Higher error</span><span>Lower error →</span></div>
+%%charts%%
+<div class="stack desc">%%notes%%</div>
+</div></section>
+<p class="status">Dots show the percent reduction in mean squared error. Lines show paired 95% bootstrap intervals. The vertical tick marks zero. All three comparisons reuse the source estimate.</p>
+<h2>How much did importing help?</h2>
+<p>Each destination used four fifths of its samples to calibrate the relationship and fit the other predictors. We scored the remaining fifth and rotated through all five groups.</p>
+<p>Fitting the SBS9 effect locally reduced error by 34.0% in Spain and 23.9% in the UK. Importing the relationship gave similar results. The German comparison was inconclusive. Neither imported relationship showed a reliable gain in cultured cells.</p>
+<h2>What this can tell us</h2>
+<p>The test compares DNA measurements from the same samples. The cultured-cell readout measures how much telomeric DNA the sequencer captured. The cancer studies estimated DNA content. The experiments also differ in how they estimate SBS9.</p>
+<p>This exploratory analysis cannot separate disease, cell handling and measurement effects. It provides no estimate of future aging, enzyme activity or cancer risk.</p>
+<p><a href="README.md">Study and replay</a> · <a href="gap.json">Paired comparisons</a> · <a href="results.json">Original cell-line test</a></p>
+</main>
+<script>
+const vals=%%plot%%, buttons=[...document.querySelectorAll('.controls')], choices=[0,0]
+function pick(k,j){
+ choices[k]=j
+ const i=choices[0]*3+choices[1]
+ buttons[k].querySelectorAll('button').forEach((b,t)=>b.setAttribute('aria-pressed',j===t))
+ document.querySelectorAll('[data-n]').forEach(n=>n.setAttribute('aria-hidden',Number(n.dataset.n)!==i))
+ document.querySelectorAll('.plot').forEach((el,h)=>{
+ const [mid,left,len]=vals[i][h]
+ el.children[0].style.transform='translateX('+left+'%) scaleX('+len+')'
+ el.children[1].style.transform='translateX('+mid+'%)'
+ })
+}
+buttons.forEach((g,k)=>g.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>pick(k,j)))
+document.documentElement.classList.add('ready')
+</script></html>

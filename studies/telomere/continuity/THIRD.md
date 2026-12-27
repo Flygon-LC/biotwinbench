@@ -1,0 +1,3 @@
+# Additional blood study
+
+The Prague study was found after the four existing assay comparisons. The paper reports average decline, timing and complete-case counts. Before scoring its supplement, keep the same full analysis of diagnosis, six-month and twelve-month leukocyte results as the first two blood cohorts. Check the 49 complete rows against the publication. Also test chronology and use the 6, 12 and 18 month windows separately as a sensitivity with possible participant overlap. Use only the seven columns of telomere results. Do not include later measured outcomes or care records as predictors. No clinical or treatment claim.

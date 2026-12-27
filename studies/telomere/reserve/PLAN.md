@@ -1,0 +1,21 @@
+# Can an early telomere measurement forecast later population growth?
+
+Local decision record written before fitting this comparison. We know earlier results on the same public studies from Hayflick, Mitotic and MitoLink. Prior work included growth forecasts and, on other small series, the reverse of a telomere forecast. We checked field availability, counts and early visit coverage. There is no outside timestamp, registration, blind test or leaderboard credit.
+
+## Two independent tests of the same question
+
+In the Sturm public lifespan table, select non-HEK293 Control_21 and Control_3 series by cell line, study part, condition and replicate. Hold out the entire cell line. In Lee, hold out the entire donor. Start each series at its second dated visit with both cumulative population doublings and a positive measured telomere signal. The Lee prefix is P1 and P3. Use every later dated growth observation, including those without a telomere measurement. Predict the additional cumulative doublings by the specified date from this one frozen prefix. Do not input the later passage, ordinal visit, last assay date, total duration or number of visits. Sampling dates can carry information about growth. This is conditional prediction among returning series.
+
+## Candidate and controls
+
+Set x to early growth per day times the requested gap in days. Let z be the mean of the first two log telomere readings, centered and scaled by the weighted training mean and SD. Predict R times (1 − exp(−g x/R)), where R = C exp(b z). This tests whether a larger early reading predicts more remaining growth. Fit by least squares over C in 5, 10, 15, 20, 30, 40, 50, 60, 80, 120, 200 doublings, g in 0.25 increments from 0.25 to 2, and b in 0, 0.1, 0.2, 0.4, 0.8. Break ties by smaller b, then C, then g. Refit with b fixed at zero. Include zero, continuing initial speed and through-origin refits on days and on x.
+
+Fit separate ridge models using gap, initial speed, x, initial interval duration, day, cumulative doublings and passage at cutoff, donor age and sex. Fit linear and full quadratic versions, each with and without the same early log signal. Standardize main effects before forming products and standardize again thereafter using only training rows. Use an unpenalized intercept and choose a mean-loss penalty in 0.01, 0.1, 1, 10, 100 by inner whole-donor holdouts. Do not select the better of the two model families after scoring.
+
+Fit locally by whole-donor holdout and transfer all models between studies in both directions. In transfer only, express the telomere readings relative to the destination batch's early mean and SD, since the assays have different units. This requires access to other baseline samples before prediction. All growth parameters and other transformations stay frozen. Treat the two directions as dependent.
+
+## Decision and checks
+
+Give equal weight to donors, series within donors and later dates within series, in that order. Report squared and absolute errors. For the capacity model compare against the capacity refit without the assay, rescaled initial speed, linear and quadratic controls without the assay. Require lower errors on both metrics and strictly positive lower 95% limits for relative MSE improvement in each local study and transfer, plus improvement over the matched no-assay refit after every single donor deletion and refitting. Check the linear and quadratic additions separately against their own refits. Also report first and last date performance, individual donor win counts and how often a nonzero b is chosen. Do not combine the two tissues in one score.
+
+Draw 10,000 paired bootstrap samples of test donors at fixed predictions with seed 8531. These intervals omit training uncertainty. For specificity replace a held-out series' z with each other test donor's early signal, averaging errors over substitute series and then donors. For local prediction use the fold's own scaling and all other donors as substitutes. This deliberate mismatch is a diagnostic only. Require the correct assignment to beat substitution in both local studies and both transfers. Do not infer causation, a division count per cell, human lifespan or medical consequences. Report failures.

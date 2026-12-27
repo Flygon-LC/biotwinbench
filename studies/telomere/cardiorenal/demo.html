@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Which blood tests help forecast survival? · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+:root{--ink:#152e34;--muted:#485e60;--rule:#d4dcd7;--paper:#f8f8f3;--accent:#006e60;--risk:#ab441e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(840px,91%);margin:auto}
+header,footer,.spread,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding:22px 0 16px;border-bottom:1px solid var(--rule)}
+.brand{letter-spacing:-.6px;font-weight:800;font-size:18px}.brand b{color:var(--accent)}
+.eyebrow,header small{font:600 11px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.3px;color:var(--muted)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font:500 clamp(34px,5.3vw,56px)/1.06 Georgia,serif;letter-spacing:-1.6px;text-wrap:balance}
+h1{margin:27px 0 12px}h2{font-size:clamp(29px,4.5vw,39px);letter-spacing:-1px;margin:8px 0 12px}
+h3{font-size:17px;letter-spacing:-.3px}.lede{max-width:72ch;font-size:17px}
+small,.note,footer,.ref{color:var(--muted);font-size:14px}
+section{margin:24px 0 32px}
+.box{border:1px solid var(--rule);border-radius:14px;padding:20px;background:white}
+nav{display:none;justify-content:flex-start;flex-wrap:wrap;margin:10px 0 16px;gap:6px}
+.ready nav{display:flex}
+button{min-height:40px;font:600 14px/1.15 system-ui;color:var(--ink);background:#eef3ef;border:0;border-radius:7px;padding:9px 15px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff}button:focus-visible,a:focus-visible{outline:3px solid #c76f20;outline-offset:3px}
+button:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+.stack{display:grid;isolation:isolate}.layer{margin:14px 0}.ready .layer{grid-area:1/1;transition:opacity .2s,transform .2s;margin:0}
+.ready .layer[aria-hidden=true]{opacity:0;pointer-events:none;transform:translateY(4px)}
+.ready .layer[aria-hidden=false]{z-index:1}
+header{view-transition-name:brand}main{padding:1px 0}
+header .brand{letter-spacing:-.8px}header small{text-align:right}
+h1{max-width:720px}
+h3{font-size:19px;margin-bottom:6px}nav{margin:12px 0 22px}
+.box+.note{margin-top:14px}.box{margin-top:18px;box-shadow:0 4px 10px #16292505}
+.box .eyebrow{font-size:11px;color:var(--accent)}
+section+section,footer{border-top:1px solid var(--rule);padding-top:27px}
+footer{display:grid;margin-bottom:30px;padding-bottom:20px}
+a{color:var(--accent);text-underline-offset:3px}
+.layer{min-width:0}.layer .note{margin-top:7px}.figure{margin:19px 0 5px}
+.plot{padding:10px 0 12px}.spread{line-height:1.25}.desc{font-weight:600;font-size:15px}
+.kpi{font:500 30px/1 Georgia,serif;color:var(--accent);letter-spacing:-.9px;white-space:nowrap}
+.cross .kpi{color:var(--risk)}
+.track{margin:10px 2px 8px;height:22px;position:relative;background:linear-gradient(90deg,#f6eae2 20%,#edf4f1 20%);border-radius:5px}
+.track:before{position:absolute;content:"";left:20%;top:-4px;bottom:-4px;width:1px;background:#20373790}
+.line,.dot,.fill{position:absolute;top:50%;transform:translateY(-50%);border-radius:4px;background:var(--accent);height:4px}
+.dot{height:14px;width:14px;border:2px solid white;transform:translate(-50%,-50%);border-radius:100%}
+.cross .line,.cross .dot{background:var(--risk)}
+.axis{display:flex;color:var(--muted);font:12px/1.35 ui-monospace,monospace;justify-content:space-between;margin:0 2px 15px}
+.meta{font-size:13px;color:var(--muted)}.cap{padding-top:14px;margin-top:14px;border-top:1px solid var(--rule);color:var(--muted);font-size:14px}
+.skip{padding:16px;background:#f5f6f3;border-radius:10px;margin:8px 0 22px}
+.rate{margin:12px 0;display:grid;grid-template-columns:140px 1fr 50px;gap:10px;font-size:14px;align-items:center}
+.rate b{text-align:right}.bar{position:relative;height:14px;background:#eef2ef;border-radius:4px}
+.fill{left:0;background:#567176;height:100%}.rate:last-child .fill{background:var(--accent)}
+.cardpair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cardpair h3{margin:10px 0}
+.buttonset button{transition:transform .18s;position:relative;isolation:isolate;background:#eef3ef}
+.buttonset button:before{content:"";inset:0;position:absolute;border-radius:inherit;background:#193638;opacity:0;z-index:-1;transition:opacity .19s}
+.buttonset button[aria-pressed=true]:before{opacity:1}
+@media(max-width:610px){.box{padding:15px}.cardpair{grid-template-columns:1fr;gap:0}.kpi{font-size:25px}.rate{grid-template-columns:106px 1fr 44px;font-size:13px;gap:6px}.eyebrow,header small{font-size:10px;letter-spacing:1px}.desc{font-size:14px}button{font-size:13px;padding:8px}header{padding:14px 0}.meta{font-size:12px}.lede{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){main,footer{animation:enter .2s ease-out}@keyframes enter{from{opacity:0;transform:translateY(4px)}}}
+@media(prefers-reduced-motion:reduce){*,:before,:after{transition:none!important;animation:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+@supports(grid-template-rows:subgrid){
+ .ready .stack{grid-template-rows:auto auto auto}
+ .ready .layer{display:grid;grid-template-rows:subgrid;grid-row:1/4}
+ .ready .layer h3{align-self:end}
+}
+.axis{position:relative;display:block;height:17px}
+.axis span{position:absolute;transform:translateX(-50%)}
+.axis span:first-child{left:0;transform:none}
+.axis span:nth-child(2){left:20%}.axis span:nth-child(3){left:40%}
+.axis span:nth-child(4){left:60%}.axis span:nth-child(5){left:80%}
+.axis span:last-child{right:0;transform:none}
+@media(prefers-reduced-motion:reduce){.ready .layer[aria-hidden=true]{transform:none}}
+</style></head><body>
+<header><div class="brand">BioTwin<b>Bench</b></div><small>TeloBench / Field notes</small></header>
+<main>
+<h1>Which blood tests help forecast survival?</h1>
+<p class="lede">Adding two heart markers and one kidney marker cut ten-year prediction error by about <strong>4.6%</strong> in two later U.S. surveys. Adding a telomere reading gave no clear further gain.</p>
+<section>
+<div class="box switcher">
+<div class="eyebrow">U.S. NHANES &nbsp; / &nbsp; 10-year mortality</div>
+<nav class="buttonset" aria-label="Ten-year comparisons"><button type="button">All three</button><button type="button">25 inputs</button><button type="button">Trees</button><button type="button">Heart</button><button type="button">Kidney</button><button type="button">Interaction</button><button type="button">Telomeres</button></nav><div class="stack" aria-live="polite"><article class="layer"><h3>Heart and kidney markers together</h3><p class="note">Add NT-proBNP, troponin T and cystatin C to 17 routine inputs, including age, smoking and blood chemistry.</p><div class="figure"><div class="plot positive"><div class="spread"><span class="desc">2001–02 · 2,200 people</span><strong class="kpi">4.64%</strong></div>
+    <div class="track" aria-hidden="true"><span class="line" style="left:25.4191%;width:31.2122%"></span><span class="dot" style="left:43.1813%"></span></div>
+    <div class="meta">95% interval from 1.08% to 7.33%</div></div><div class="plot positive"><div class="spread"><span class="desc">2003–04 · 2,292 people</span><strong class="kpi">4.65%</strong></div>
+    <div class="track" aria-hidden="true"><span class="line" style="left:23.2425%;width:31.8066%"></span><span class="dot" style="left:43.2391%"></span></div>
+    <div class="meta">95% interval from 0.65% to 7.01%</div></div><div class="axis"><span>−4%</span><span>0%</span><span>4%</span><span>8%</span><span>12%</span><span>16%</span></div></div></article><article class="layer"><h3>Start with a stronger comparison</h3><p class="note">Add the same three tests after including eight more inputs, such as blood pressure and prior heart disease. This check came after the first scores.</p><div class="figure"><div class="plot positive"><div class="spread"><span class="desc">2001–02 · 2,098 people</span><strong class="kpi">3.40%</strong></div>
+    <div class="track" aria-hidden="true"><span class="line" style="left:30.8352%;width:41.6591%"></span><span class="dot" style="left:37.0144%"></span></div>
+    <div class="meta">95% interval from 2.17% to 10.50%</div></div><div class="plot positive"><div class="spread"><span class="desc">2003–04 · 2,114 people</span><strong class="kpi">5.04%</strong></div>
+    <div class="track" aria-hidden="true"><span class="line" style="left:31.8005%;width:53.2072%"></span><span class="dot" style="left:45.2049%"></span></div>
+    <div class="meta">95% interval from 2.36% to 13.00%</div></div><div class="axis"><span>−4%</span><span>0%</span><span>4%</span><span>8%</span><span>12%</span><span>16%</span></div></div></article><article class="layer"><h3>Change the forecasting method</h3><p class="note">Use boosted trees in place of regression. These intervals hold the trained models fixed. The other views refit on each draw.</p><div class="figure"><div class="plot positive"><div class="spread"><span class="desc">2001–02 · 2,200 people</span><strong class="kpi">3.27%</strong></div>
+    <div class="track" aria-hidden="true"><span class="line" style="left:20.7771%;width:31.3064%"></span><span class="dot" style="left:36.3442%"></span></div>
+    <div class="meta">95% interval from 0.16% to 6.42%</div></div><div class="plot positive"><div class="spread"><span class="desc">2003–04 · 2,292 people</span><strong class="kpi">4.61%</strong></div>
+    <div class="track" aria-hidden="true"><span class="line" style="left:26.2488%;width:33.2169%"></span><span class="dot" style="left:43.0496%"></span></div>
+    <div class="meta">95% interval from 1.25% to 7.89%</div></div><div class="axis"><span>−4%</span><span>0%</span><span>4%</span><span>8%</span><span>12%</span><span>16%</span></div></div></article><article class="layer"><h3>Add the two heart markers last</h3><p class="note">Start with routine inputs and cystatin C. The gain from adding the heart markers is uncertain in the second survey.</p><div class="figure"><div class="plot positive"><div class="spread"><span class="desc">2001–02 · 2,200 people</span><strong class="kpi">3.48%</strong></div>
+    <div class="track" aria-hidden="true"><span class="line" style="left:23.0304%;width:24.9794%"></span><span class="dot" style="left:37.4125%"></span></div>
+    <div class="meta">95% interval from 0.61% to 5.60%</div></div><div class="plot cross"><div class="spread"><span class="desc">2003–04 · 2,292 people</span><strong class="kpi">1.54%</strong></div>
+    <div class="track" aria-hidden="true"><span class="line" style="left:11.9733%;width:27.6158%"></span><span class="dot" style="left:27.6844%"></span></div>
+    <div class="meta">95% interval from −1.61% to 3.92%</div></div><div class="axis"><span>−4%</span><span>0%</span><span>4%</span><span>8%</span><span>12%</span><span>16%</span></div></div></article><article class="layer"><h3>Add the kidney marker last</h3><p class="note">Start with routine inputs and both heart markers. The gain from adding cystatin C is uncertain in the first survey.</p><div class="figure"><div class="plot cross"><div class="spread"><span class="desc">2001–02 · 2,200 people</span><strong class="kpi">0.35%</strong></div>
+    <div class="track" aria-hidden="true"><span class="line" style="left:15.1157%;width:12.4535%"></span><span class="dot" style="left:21.7401%"></span></div>
+    <div class="meta">95% interval from −0.98% to 1.51%</div></div><div class="plot positive"><div class="spread"><span class="desc">2003–04 · 2,292 people</span><strong class="kpi">2.06%</strong></div>
+    <div class="track" aria-hidden="true"><span class="line" style="left:21.2470%;width:15.2999%"></span><span class="dot" style="left:30.2981%"></span></div>
+    <div class="meta">95% interval from 0.25% to 3.31%</div></div><div class="axis"><span>−4%</span><span>0%</span><span>4%</span><span>8%</span><span>12%</span><span>16%</span></div></div></article><article class="layer"><h3>Do the markers work differently together?</h3><p class="note">Let the effect of the heart readings change with cystatin C. This extra term did not improve either forecast.</p><div class="figure"><div class="plot cross"><div class="spread"><span class="desc">2001–02 · 2,200 people</span><strong class="kpi">−0.02%</strong></div>
+    <div class="track" aria-hidden="true"><span class="line" style="left:16.9473%;width:4.0087%"></span><span class="dot" style="left:19.8789%"></span></div>
+    <div class="meta">95% interval from −0.61% to 0.19%</div></div><div class="plot cross"><div class="spread"><span class="desc">2003–04 · 2,292 people</span><strong class="kpi">−0.18%</strong></div>
+    <div class="track" aria-hidden="true"><span class="line" style="left:14.6752%;width:6.0361%"></span><span class="dot" style="left:19.0840%"></span></div>
+    <div class="meta">95% interval from −1.06% to 0.14%</div></div><div class="axis"><span>−4%</span><span>0%</span><span>4%</span><span>8%</span><span>12%</span><span>16%</span></div></div></article><article class="layer"><h3>Add blood telomere length last</h3><p class="note">Both models already use all three markers. The small difference leaves open whether telomere length improves prediction.</p><div class="figure"><div class="plot cross"><div class="spread"><span class="desc">2001–02 · 2,200 people</span><strong class="kpi">0.37%</strong></div>
+    <div class="track" aria-hidden="true"><span class="line" style="left:12.7974%;width:16.6892%"></span><span class="dot" style="left:21.8592%"></span></div>
+    <div class="meta">95% interval from −1.44% to 1.90%</div></div><div class="skip"><b>2003–04</b><br>No telomere readings available.</div><div class="axis"><span>−4%</span><span>0%</span><span>4%</span><span>8%</span><span>12%</span><span>16%</span></div></div></article></div>
+<p class="cap">Each dot shows the relative reduction in Brier error for death within ten years. Each line spans a paired 95% interval. Values to the right of zero favor the added inputs. A line crossing zero leaves the direction uncertain.</p>
+</div>
+<p class="note">We trained the models on 1,955 adults aged 40–79 in 1999–2000. The 25-input comparison had complete data for 1,838. Both later surveys sampled different people. The outcome comes from linked records through 2019.</p>
+</section>
+<section>
+<div class="eyebrow">External check &nbsp; / &nbsp; Austria</div>
+<h2>Does the ranking travel?</h2>
+<p>We trained smaller models using variables available in both countries. The basic model uses age, sex, smoking and diabetes. Each bar shows how often a person with a recorded death ranked above one without one. Ties get half credit.</p>
+<div class="box switcher">
+<nav class="buttonset" aria-label="Select a cohort"><button type="button">Graz</button><button type="button">U.S. 2001–02</button><button type="button">U.S. 2003–04</button></nav><div class="stack" aria-live="polite"><article class="layer"><h3>Graz · 367 people</h3><div class="rates"><div class="rate"><span>Basic model</span><div class="bar"><span class="fill" style="width:51.2859%"></span></div><b>51.3%</b></div><div class="rate"><span>+ NT-proBNP</span><div class="bar"><span class="fill" style="width:57.5051%"></span></div><b>57.5%</b></div><div class="rate"><span>+ Troponin T</span><div class="bar"><span class="fill" style="width:63.4960%"></span></div><b>63.5%</b></div><div class="rate"><span>+ Both</span><div class="bar"><span class="fill" style="width:63.6402%"></span></div><b>63.6%</b></div></div><p class="note">The pair gained just 0.14 percentage points over the model with troponin as its only heart marker. Its 95% interval ran from −3.33 to +3.57 points.</p></article><article class="layer"><h3>U.S. 2001–02 · 2,098 people</h3><div class="rates"><div class="rate"><span>Basic model</span><div class="bar"><span class="fill" style="width:77.1846%"></span></div><b>77.2%</b></div><div class="rate"><span>+ NT-proBNP</span><div class="bar"><span class="fill" style="width:79.7612%"></span></div><b>79.8%</b></div><div class="rate"><span>+ Troponin T</span><div class="bar"><span class="fill" style="width:79.1252%"></span></div><b>79.1%</b></div><div class="rate"><span>+ Both</span><div class="bar"><span class="fill" style="width:80.2215%"></span></div><b>80.2%</b></div></div><p class="note">These smaller models use the same coefficients as in Graz. They were trained once in the U.S. survey of 1999–2000.</p></article><article class="layer"><h3>U.S. 2003–04 · 2,114 people</h3><div class="rates"><div class="rate"><span>Basic model</span><div class="bar"><span class="fill" style="width:79.0842%"></span></div><b>79.1%</b></div><div class="rate"><span>+ NT-proBNP</span><div class="bar"><span class="fill" style="width:80.8954%"></span></div><b>80.9%</b></div><div class="rate"><span>+ Troponin T</span><div class="bar"><span class="fill" style="width:81.9201%"></span></div><b>81.9%</b></div><div class="rate"><span>+ Both</span><div class="bar"><span class="fill" style="width:82.1666%"></span></div><b>82.2%</b></div></div><p class="note">These smaller models use the same coefficients as in Graz. They were trained once in the U.S. survey of 1999–2000.</p></article></div>
+<p class="cap">The Austrian study includes vascular patients selected for a procedure. Their records lack follow-up times. Only the U.S. results use the ten-year endpoint. A longer bar means a better ranking within that group. The models share the same four starting variables.</p>
+</div>
+</section>
+<section>
+<div class="eyebrow">Telomeres &nbsp; / &nbsp; Two further checks</div>
+<h2>When an association falls short</h2>
+<div class="cardpair">
+<div class="box"><div class="eyebrow">Beijing · 80 people</div><h3>Age could explain the signal</h3><p>Adding telomere length to the first kidney reading lowered the fitted error for the next reading by about 9%. The published figures also allow a scenario where knowing age first leaves <strong>zero</strong> gain. There was no holdout test here.</p></div>
+<div class="box"><div class="eyebrow">Japan → U.S. · 183 tested</div><h3>A simpler forecast won</h3><p>In a U.S. study of aplastic anemia, using one Japanese response rate gave less error than using four rates by telomere length. Brier error rose from <strong>0.248 to 0.313</strong>. The age groups, assays and response definitions differed.</p></div>
+</div>
+</section>
+</main>
+<footer><b>Research preview · Official rankings unchanged</b>
+<p>These retrospective comparisons cannot show a causal link between organs, a personal rate of aging or a treatment effect. The three-marker forecast overestimated average ten-year mortality by about three percentage points in both U.S. groups. It has no clinical use.</p>
+<p>Sources &nbsp; <a href="https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/SSCARD_A.htm">NHANES</a> · <a href="https://www.cdc.gov/nchs/linked-data/mortality-files/">NCHS</a> · <a href="https://doi.org/10.1371/journal.pone.0321491">Graz</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12876334/">Beijing</a> · <a href="https://haematologica.org/article/view/7110">Japan</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3721502/">NIH</a></p>
+</footer>
+<script>
+for(const el of document.querySelectorAll('.switcher')){
+ const controls=Array.from(el.querySelectorAll('button')),layers=Array.from(el.querySelectorAll('.layer'));
+ function select(i){
+  controls.forEach((c,k)=>c.setAttribute('aria-pressed',String(k===i)));
+  layers.forEach((l,k)=>l.setAttribute('aria-hidden',String(k!==i)));
+ }
+ controls.forEach((c,i)=>c.addEventListener('click',()=>select(i)));
+ select(0);el.classList.add('ready');
+}
+</script></body></html>

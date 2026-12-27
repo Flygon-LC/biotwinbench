@@ -1,0 +1,3 @@
+# How much worse would the matches have to get?
+
+Follow-up after learning the worst-case counts. Keep all original eligible edges, count and cost. For each primary presence comparison, minimize total matching cost subject to at most k correct choices, for every integer k from the worst possible score to the originally chosen score. Use binary edge indicators. Verify a second time via independent linear relaxation lower bounds and check each chosen integer solution. If the rule cannot drop to half mark that unreachable. Report the full curve. Relative cost increases are relative to the minimum matching cost within a study. These are retrospective sensitivity calculations with all outcomes visible.

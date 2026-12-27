@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeloBench · Recovery after donation</title>
+<style>@style@
+h1{max-width:730px}a{color:var(--teal)}
+.ledger{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0 4px;gap:8px}
+.ledger div{border-left:2px solid var(--line);padding-left:12px}.ledger div:first-child{border-color:var(--teal);color:var(--teal)}
+.ledger span{display:block;font-size:13px}.ledger b{font:500 clamp(25px,5vw,39px) Georgia,serif;font-variant-numeric:lining-nums}
+.axis{margin:14px 0 0;position:relative;font-variant-numeric:tabular-nums}.axis span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+.metric{padding:10px 0 5px;border-bottom:1px solid var(--line)}
+.metric div{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:15px}
+.metric strong{font:600 14px ui-monospace,monospace;white-space:nowrap}
+.metric .track{height:32px;position:relative;background:linear-gradient(90deg,transparent calc(50% - .5px),var(--sub) calc(50% - .5px),var(--sub) calc(50% + .5px),transparent calc(50% + .5px))}
+.track i,.track b{position:absolute;background:currentColor;left:var(--x)}
+.track i{height:3px}.track b{width:10px;height:10px;outline:2px solid var(--paper);border-radius:50%;margin-left:-5px}
+.axis span:nth-child(2){left:42.857%}.metric .track{background:linear-gradient(90deg,transparent calc(42.857% - .5px),var(--sub) calc(42.857% - .5px),var(--sub) calc(42.857% + .5px),transparent calc(42.857% + .5px))}.good{color:var(--teal)}.open{color:#985319}
+section>p{margin-top:7px}article>p:last-child{font-size:13px;margin-top:20px}
+@media(max-width:500px){.metric div{font-size:13px}.metric strong{font-size:12px}header{letter-spacing:.45px}.ledger div{padding-left:6px}.ledger span{font-size:11px}label{font-size:13px}}
+@view-transition{navigation:auto}header{view-transition-name:mast}
+@media(prefers-reduced-motion:no-preference){::view-transition-group(root){animation-duration:.2s}::view-transition-old(mast){animation:none;opacity:0}::view-transition-new(mast){animation:none}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+</style>
+<main><header><span>BIOTWINBENCH / TELOBENCH</span><span>RECOVERY</span></header>
+<article>
+<h1>One reading helps predict another. What about recovery?</h1>
+<p>Researchers measured telomeres in blood and liver when 54 people donated part of their liver. We hid each donor’s result and asked two different questions.</p>
+<nav aria-label="Prediction target"><input type="radio" name="view" id="controls" checked><label for="controls"><span>Telomere readings</span></label><input type="radio" name="view" id="tissues"><label for="tissues"><span>Day 7 recovery</span></label></nav>
+<div class="views"><div class="view first">
+<section><h2>Can we estimate the exposed tip?</h2>
+<p>The G-tail is a single strand at the end of a telomere. We used the total length from the same sample to estimate the G-tail reading. The weight came from a separate study of 1,064 people. We calibrated the measurement scales on the other donors.</p></section>
+<section><h2>What did the total length add?</h2>
+<p>Both models already knew the donor’s age, lab results, procedure, starting volumes and total length in the other tissue. Only blood passed both sets of checks.</p>
+@assay@</section>
+<section><h2>A simple regression did better in blood</h2>
+<p>Prediction error for blood G-tail in the study’s scaled units. Lower is better. The regression used just age and total length in blood.</p>
+@errors@
+<p>The two readings share a sample and a measurement method. Total length includes the tip itself. This overlap may explain some of the gain.</p></section>
+</div><div class="view second">
+<section><h2>Can we predict liver growth?</h2>
+<p>We predicted the percentage increase from the remaining liver volume to the CT scan seven days later. Both models knew the donor’s baseline measurements, procedure, projected volume deficit and blood telomere readings.</p></section>
+<section><h2>What did the liver readings add?</h2>
+<p>We added total telomere length and G-tail readings from liver tissue. The estimates disagree in sign and both ranges include zero.</p>
+@recovery@</section>
+<section><h2>Would one recovery rate fit other sites?</h2>
+<p>Share of missing volume restored by day seven. We fitted one rate in the donor study, then checked two other groups using published averages.</p>
+@sites@
+<p>Any single rate misses at least one of those two group means by @floor@ mL or more. Scan methods, case mix and study design may explain the gap.</p></section>
+</div></div>
+<footer><h2>How to read the chart</h2>
+<p>Points show the percentage reduction in mean squared error. Right of zero means the added measurement helped. Lines show 95% ranges from resampling the same 54 donors with predictions fixed. Each comparison used a fresh fit without the held-out donor.</p>
+<p>Retrospective research. This study measures short-term volume change. It cannot establish how to modify aging or cancer risk.</p></footer>
+<p><a href="README.md">Methods and sources</a> · <a href="../inheritance/demo.html">Telomere inheritance</a> · <a href="../tissues/demo.html">Hidden tissues</a></p>
+</article></main></html>

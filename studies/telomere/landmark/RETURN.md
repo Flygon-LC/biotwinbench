@@ -1,0 +1,11 @@
+# Third-visit follow-up with observed links
+
+Planned after seeing the Brazilian sensitivity study and checking coverage in the public SATSA workbook. Its first-to-later relationships appeared in our earlier studies. This is a related stress test with a different assay and population. There is no transfer of a numerical kb drift into ratios.
+
+Use the first three valid blood T/S visits for each returning person. Use actual visit spacing. Score log T/S with a per-person squared error, one target each. On all 303, test repeating the latest, extending the slope by elapsed time, and a two-visit log mean. Compare the order bounds from unlinked visits 2 and 3 with actual counts. For the link experiment, include the 193 with four complete functional measurements at both inputs. Forecast the third log ratio with grouped outer five-fold ridge and separate inner four-fold penalty selection, refitting all transforms and staying within families. Compare
+1. Demographics and time (sex, age, age squared, both gaps and all three wave numbers) plus last log reading.
+2. The same plus the first log reading.
+3. The same two-visit model plus both earlier measurements of physiological age, cognition, functional aging index and frailty index.
+Check if nonlinear own-history control removing the need for extra inputs matters by adding quadratic terms in prior log ratios and age interactions to model 2. Use ridge penalties of .001 through 100 in factors of ten in mean-square units. Compare a control with the second visit's function alone added to model 2. Score 10,000 paired family bootstraps conditional on the predictions and repeat grouped splits at 10 seeds. As a specificity diagnostic, shuffle entire functional histories among test people within sex and age decade of the second visit, holding the fit fixed. Repeat 500 times for the main split, reporting how often shuffled does as well or better. Keep singletons unchanged.
+
+Call the physiological link useful in this test only with at least 5% improvement, positive lower 95% limits versus both two-visit controls without function, improvement on all splits over model 2, and fewer than 5% of shuffles at least as good. One cohort and repeated previous analyses preclude claiming independent replication. Timing is supplied for the forecast, no third-visit biomarkers as features. No treatment inference.

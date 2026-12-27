@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eight weeks after a blood donation · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+body{background:#f8f7f0;color:#152f32;margin:0 auto;padding:0 20px 32px;max-width:916px;font:16px/1.45 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0 15px;view-transition-name:brand;border-bottom:1px solid #aab8b0}
+header b{font-size:20px;letter-spacing:-.04em}
+header span,small{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase}
+h1,h2,.number{font:400 clamp(38px,5.6vw,60px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:27px 0 14px}
+h2{font-size:32px;margin:0}
+p{margin:10px 0}.intro{font-size:18px;max-width:735px}
+input{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:22px 0 12px}
+label{cursor:pointer;font-size:14px;font-weight:600;text-align:center;padding:10px 4px;border-radius:8px;border:1px solid #b6c4ba;position:relative;isolation:isolate;touch-action:manipulation}
+label:before{content:"";position:absolute;inset:0;background:#bce7c5;z-index:-1;border-radius:inherit;opacity:0;transition:opacity .18s}
+.pages,.bars{display:grid}
+.pages{background:#12333b;color:#fffdf6;border-radius:17px;padding:19px 27px}
+.view,.barpage{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s}
+.view{display:grid;grid-template-columns:1fr 1.7fr;gap:30px;align-items:center;font-size:15px}
+%%css%%
+.number{font-size:64px;margin:10px 0;color:#94e5c7}
+.ci,.call,.pair span{font:12px/1.5 ui-monospace,monospace}
+.ci{color:#b2ded4}svg{display:block;width:100%;font:14px ui-monospace,monospace;fill:#d2e1de}.view div{min-width:0}.legend{font-size:14px;text-align:center;display:flex;justify-content:space-around}.legend b{color:#94e5c7}.legend span{color:#ffd28d}
+.caption,footer{font-size:14px;color:#42595a}.caption{max-width:795px}
+section{padding:26px 0 12px;margin-top:24px;border-top:1px solid #aab8b0}
+section .tabs{grid-template-columns:1fr 1fr}.bars{background:#e2ece4;border-radius:16px;padding:16px 23px}
+.pair{display:grid;grid-template-columns:1.25fr 1fr 1fr;border-bottom:1px solid #bccdc1;gap:7px;align-items:center;padding:9px 0;text-align:right}
+.pair>:first-child{text-align:left}
+.pair strong{font:400 30px Georgia,serif;color:#095748}
+.pair span{display:block;font-size:12px;color:#3d5c52}
+.barpage p{max-width:680px;margin:16px 0 2px}
+footer{border-top:1px solid #aab8b0;margin-top:18px;padding:15px 0}
+a{color:#105146;text-underline-offset:3px}a:hover{color:#0a685a}
+@media(max-width:770px){
+body{padding:0 12px 24px;max-width:510px}.intro{font-size:16px}header span,small{font-size:10px}
+.tabs{grid-template-columns:1fr 1fr}.pages,.bars{padding:15px}.view{grid-template-columns:1fr;gap:12px;grid-template-rows:1fr auto;align-items:start}
+.number{font-size:47px}.legend{font-size:12px}
+.pair{font-size:13px;grid-template-columns:1fr 1fr 1fr}.pair span{font-size:10px}.pair strong{font-size:21px}.barpage p{font-size:14px}
+h2{font-size:28px}label{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){main{animation:enter .2s ease-out}@keyframes enter{from{opacity:0;transform:translateY(3px)}}::view-transition-group(*){animation-duration:.2s}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){transition:none!important;animation:none!important}}
+</style></head>
+<body><header><b>BioTwinBench</b><span>TeloBench · Research</span></header>
+<main>
+<h1>Eight weeks after a blood donation</h1>
+<p class="intro">HbA1c records how much sugar has attached to hemoglobin. New red blood cells have had less time to collect it. Can we predict the dip in HbA1c from how fast blood cells return?</p>
+<p>We used recovery times from a US study to forecast weekly readings in 44 Dutch donors. A blood test for ferritin, a marker of stored iron, assigned each donor a faster or slower recovery.</p>
+%%inputs%%<div class="tabs">%%labels%%</div>
+<div class="pages">%%views%%</div>
+<p class="caption">The lines show group averages on a log scale converted to relative changes in HbA1c (IFCC) or hemoglobin. The scores use each donor’s own errors. Positive values mean lower mean squared error. Ranges show paired 95% bootstrap intervals.</p>
+<p><b>A simple prediction scored better.</b> Among donors without diabetes, averaging other donors’ readings by week and ferritin group beat the simulator on average. The difference was uncertain. The simulator also missed the mark in donors with type 2 diabetes.</p>
+<section><small>01 &nbsp; / &nbsp; Hide the remaining visits</small>
+<h2>Does ferritin still help after recovery begins?</h2>
+<p>Give a regression the starting and early readings. Add the ferritin group, refit on the other donors, then predict the rest of each person’s eight weeks. How much does that reduce error?</p>
+%%other%%<div class="tabs">%%radio%%</div>
+<div class="bars">%%bars%%</div>
+<p class="caption">Each row identifies the data already available to the regression. Intervals resample whole donors with predictions fixed. These are exploratory comparisons on the same volunteers.</p></section>
+<section><small>02 &nbsp; / &nbsp; Test the prediction elsewhere</small>
+<h2>What held up in the US?</h2>
+<p>The model predicted 2.6% lower HbA1c at four weeks. Among recent donors in two US survey periods, readings were 2.1% and 2.2% lower than expected from glucose, age, sex, body mass index and survey cycle. These comparisons used different people at different times since donation.</p>
+<p><b>Individual errors fell by less than 3% in both periods.</b> Neither improvement was clear. There was no convincing telomere signal in the US survey or in separate follow-up tests in Costa Rica and Ukraine.</p></section>
+</main><footer>Retrospective research · A change in this marker alone cannot establish a change in blood sugar or aging. <a href="README.md">Methods, limits and data credits</a></footer>
+</body></html>

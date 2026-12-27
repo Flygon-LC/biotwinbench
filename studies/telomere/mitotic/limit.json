@@ -1,0 +1,624 @@
+{
+  "plan": "2b47ff7ce44dfbad7f92b0ac122b3ec8373a068fef6fe0a57617246c3ede38e0",
+  "forward": {
+    "lines": 7,
+    "controls": {
+      "direct_linear": 0.0018854137867708321,
+      "five_linear": 0.0015147162002166568,
+      "matched": 0.0012134218236967088,
+      "days": 0.001548289971555083,
+      "speed_time": 0.0023755735908261295,
+      "zero": 0.011203199327024857
+    },
+    "models": {
+      "growth": {
+        "floor": 0.0013669642008480327,
+        "above": [
+          "matched"
+        ],
+        "above_on_omission": {
+          "direct_linear": 0,
+          "five_linear": 3,
+          "matched": 4,
+          "days": 3,
+          "speed_time": 0,
+          "zero": 0
+        }
+      },
+      "growth_affine": {
+        "floor": 0.0012834349337205483,
+        "above": [
+          "matched"
+        ],
+        "above_on_omission": {
+          "direct_linear": 0,
+          "five_linear": 1,
+          "matched": 2,
+          "days": 2,
+          "speed_time": 0,
+          "zero": 0
+        }
+      },
+      "curve": {
+        "floor": 0.0016714912433921296,
+        "above": [
+          "five_linear",
+          "matched",
+          "days"
+        ],
+        "above_on_omission": {
+          "direct_linear": 0,
+          "five_linear": 4,
+          "matched": 6,
+          "days": 5,
+          "speed_time": 0,
+          "zero": 0
+        }
+      },
+      "curve_affine": {
+        "floor": 0.0016638280492178423,
+        "above": [
+          "five_linear",
+          "matched",
+          "days"
+        ],
+        "above_on_omission": {
+          "direct_linear": 0,
+          "five_linear": 3,
+          "matched": 5,
+          "days": 5,
+          "speed_time": 0,
+          "zero": 0
+        }
+      },
+      "observed": {
+        "floor": 0.0011805287234401241,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 0,
+          "five_linear": 2,
+          "matched": 2,
+          "days": 0,
+          "speed_time": 0,
+          "zero": 0
+        }
+      },
+      "observed_affine": {
+        "floor": 0.0010523411065513691,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 0,
+          "five_linear": 0,
+          "matched": 0,
+          "days": 0,
+          "speed_time": 0,
+          "zero": 0
+        }
+      },
+      "both_affine": {
+        "floor": 0.0012658341681993353,
+        "above": [
+          "matched"
+        ],
+        "above_on_omission": {
+          "direct_linear": 0,
+          "five_linear": 1,
+          "matched": 2,
+          "days": 2,
+          "speed_time": 0,
+          "zero": 0
+        }
+      }
+    }
+  },
+  "reverse": {
+    "lines": 6,
+    "controls": {
+      "direct_linear": 0.017675486053067402,
+      "five_linear": 0.005179622510721374,
+      "matched": 0.007273723624908898,
+      "days": 0.011275979107101175,
+      "speed_time": 0.014353561203539035,
+      "zero": 0.016345179397868143
+    },
+    "models": {
+      "growth": {
+        "floor": 0.006234015299272912,
+        "above": [
+          "five_linear"
+        ],
+        "above_on_omission": {
+          "direct_linear": 2,
+          "five_linear": 3,
+          "matched": 2,
+          "days": 0,
+          "speed_time": 0,
+          "zero": 0
+        }
+      },
+      "growth_affine": {
+        "floor": 0.004417722640312865,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 0,
+          "five_linear": 0,
+          "matched": 0,
+          "days": 0,
+          "speed_time": 0,
+          "zero": 0
+        }
+      },
+      "curve": {
+        "floor": 0.003910087612405951,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 0,
+          "five_linear": 0,
+          "matched": 0,
+          "days": 0,
+          "speed_time": 0,
+          "zero": 0
+        }
+      },
+      "curve_affine": {
+        "floor": 0.0033447176313741735,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 0,
+          "five_linear": 0,
+          "matched": 0,
+          "days": 0,
+          "speed_time": 0,
+          "zero": 0
+        }
+      },
+      "observed": {
+        "floor": 0.002984767457808313,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 0,
+          "five_linear": 0,
+          "matched": 0,
+          "days": 0,
+          "speed_time": 0,
+          "zero": 0
+        }
+      },
+      "observed_affine": {
+        "floor": 0.0025305071688631526,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 0,
+          "five_linear": 0,
+          "matched": 0,
+          "days": 0,
+          "speed_time": 0,
+          "zero": 0
+        }
+      },
+      "both_affine": {
+        "floor": 0.003089451734747083,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 0,
+          "five_linear": 0,
+          "matched": 0,
+          "days": 0,
+          "speed_time": 0,
+          "zero": 0
+        }
+      }
+    }
+  },
+  "reverse_original": {
+    "lines": 6,
+    "controls": {
+      "direct_linear": 0.016939399202936113,
+      "five_linear": 0.00519062034749871,
+      "matched": 0.005966451137039079,
+      "days": 0.011276546870449995,
+      "speed_time": 0.01440954008878225,
+      "zero": 0.016345179397868143
+    },
+    "models": {
+      "growth": {
+        "floor": 0.006046491176885894,
+        "above": [
+          "five_linear",
+          "matched"
+        ],
+        "above_on_omission": {
+          "direct_linear": 2,
+          "five_linear": 4,
+          "matched": 2,
+          "days": 0,
+          "speed_time": 0,
+          "zero": 0
+        }
+      },
+      "growth_affine": {
+        "floor": 0.0043918338965272564,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 0,
+          "five_linear": 0,
+          "matched": 0,
+          "days": 0,
+          "speed_time": 0,
+          "zero": 0
+        }
+      },
+      "curve": {
+        "floor": 0.004022544870378415,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 0,
+          "five_linear": 0,
+          "matched": 0,
+          "days": 0,
+          "speed_time": 0,
+          "zero": 0
+        }
+      },
+      "curve_affine": {
+        "floor": 0.003401033842792173,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 0,
+          "five_linear": 0,
+          "matched": 0,
+          "days": 0,
+          "speed_time": 0,
+          "zero": 0
+        }
+      },
+      "observed": {
+        "floor": 0.0029850912717009847,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 0,
+          "five_linear": 0,
+          "matched": 0,
+          "days": 0,
+          "speed_time": 0,
+          "zero": 0
+        }
+      },
+      "observed_affine": {
+        "floor": 0.0025305740092111105,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 0,
+          "five_linear": 0,
+          "matched": 0,
+          "days": 0,
+          "speed_time": 0,
+          "zero": 0
+        }
+      },
+      "both_affine": {
+        "floor": 0.003205798448057467,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 0,
+          "five_linear": 0,
+          "matched": 0,
+          "days": 0,
+          "speed_time": 0,
+          "zero": 0
+        }
+      }
+    }
+  },
+  "sturm_ts": {
+    "lines": 6,
+    "controls": {
+      "direct_linear": 0.07989252001719052,
+      "five_linear": 0.07520055745722255,
+      "matched": 0.10202812812416147,
+      "days": 0.07910238745809269,
+      "speed_time": 0.08693344452305624,
+      "zero": 0.28262005141518615
+    },
+    "models": {
+      "growth": {
+        "floor": 0.08033348369834861,
+        "above": [
+          "direct_linear",
+          "five_linear",
+          "days"
+        ],
+        "above_on_omission": {
+          "direct_linear": 1,
+          "five_linear": 1,
+          "matched": 1,
+          "days": 1,
+          "speed_time": 1,
+          "zero": 0
+        }
+      },
+      "growth_affine": {
+        "floor": 0.07482128074293698,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 1,
+          "five_linear": 1,
+          "matched": 0,
+          "days": 1,
+          "speed_time": 1,
+          "zero": 0
+        }
+      },
+      "curve": {
+        "floor": 0.05727237750205262,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 0,
+          "five_linear": 0,
+          "matched": 0,
+          "days": 0,
+          "speed_time": 0,
+          "zero": 0
+        }
+      },
+      "curve_affine": {
+        "floor": 0.056184057318607775,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 0,
+          "five_linear": 0,
+          "matched": 0,
+          "days": 0,
+          "speed_time": 0,
+          "zero": 0
+        }
+      },
+      "observed": {
+        "floor": 0.0816210938245201,
+        "above": [
+          "direct_linear",
+          "five_linear",
+          "days"
+        ],
+        "above_on_omission": {
+          "direct_linear": 2,
+          "five_linear": 3,
+          "matched": 2,
+          "days": 4,
+          "speed_time": 1,
+          "zero": 0
+        }
+      },
+      "observed_affine": {
+        "floor": 0.07251932639472776,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 1,
+          "five_linear": 2,
+          "matched": 1,
+          "days": 1,
+          "speed_time": 1,
+          "zero": 0
+        }
+      },
+      "both_affine": {
+        "floor": 0.055816337414543116,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 0,
+          "five_linear": 0,
+          "matched": 0,
+          "days": 0,
+          "speed_time": 0,
+          "zero": 0
+        }
+      }
+    }
+  },
+  "sturm_ts_original": {
+    "lines": 6,
+    "controls": {
+      "direct_linear": 0.07832914253129289,
+      "five_linear": 0.07378348511034337,
+      "matched": 0.09333222279166395,
+      "days": 0.07909975189114002,
+      "speed_time": 0.08727724137103263,
+      "zero": 0.28262005141518615
+    },
+    "models": {
+      "growth": {
+        "floor": 0.07062653907392923,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 2,
+          "five_linear": 1,
+          "matched": 1,
+          "days": 1,
+          "speed_time": 1,
+          "zero": 0
+        }
+      },
+      "growth_affine": {
+        "floor": 0.06796668173587334,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 2,
+          "five_linear": 1,
+          "matched": 1,
+          "days": 1,
+          "speed_time": 1,
+          "zero": 0
+        }
+      },
+      "curve": {
+        "floor": 0.05628910467562684,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 0,
+          "five_linear": 0,
+          "matched": 0,
+          "days": 0,
+          "speed_time": 0,
+          "zero": 0
+        }
+      },
+      "curve_affine": {
+        "floor": 0.055206834374786705,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 0,
+          "five_linear": 0,
+          "matched": 0,
+          "days": 0,
+          "speed_time": 0,
+          "zero": 0
+        }
+      },
+      "observed": {
+        "floor": 0.08163602792079933,
+        "above": [
+          "direct_linear",
+          "five_linear",
+          "days"
+        ],
+        "above_on_omission": {
+          "direct_linear": 2,
+          "five_linear": 2,
+          "matched": 2,
+          "days": 4,
+          "speed_time": 1,
+          "zero": 0
+        }
+      },
+      "observed_affine": {
+        "floor": 0.07252668621521066,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 2,
+          "five_linear": 2,
+          "matched": 1,
+          "days": 1,
+          "speed_time": 1,
+          "zero": 0
+        }
+      },
+      "both_affine": {
+        "floor": 0.05321017374564495,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 0,
+          "five_linear": 0,
+          "matched": 0,
+          "days": 0,
+          "speed_time": 0,
+          "zero": 0
+        }
+      }
+    }
+  },
+  "korea_ts": {
+    "lines": 14,
+    "controls": {
+      "direct_linear": 0.027801823634723583,
+      "five_linear": 0.0282949687441999,
+      "matched": 0.024781753761533902,
+      "days": 0.018164507643267692,
+      "speed_time": 0.016719570893581174,
+      "zero": 0.07981291566737933
+    },
+    "models": {
+      "growth": {
+        "floor": 0.017378562181889445,
+        "above": [
+          "speed_time"
+        ],
+        "above_on_omission": {
+          "direct_linear": 1,
+          "five_linear": 1,
+          "matched": 1,
+          "days": 3,
+          "speed_time": 12,
+          "zero": 0
+        }
+      },
+      "growth_affine": {
+        "floor": 0.016168042293390326,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 1,
+          "five_linear": 1,
+          "matched": 0,
+          "days": 2,
+          "speed_time": 3,
+          "zero": 0
+        }
+      },
+      "curve": {
+        "floor": 0.01596292992825003,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 1,
+          "five_linear": 1,
+          "matched": 0,
+          "days": 2,
+          "speed_time": 2,
+          "zero": 0
+        }
+      },
+      "curve_affine": {
+        "floor": 0.015954528654011837,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 1,
+          "five_linear": 1,
+          "matched": 0,
+          "days": 2,
+          "speed_time": 1,
+          "zero": 0
+        }
+      },
+      "observed": {
+        "floor": 0.01853973536900201,
+        "above": [
+          "days",
+          "speed_time"
+        ],
+        "above_on_omission": {
+          "direct_linear": 1,
+          "five_linear": 1,
+          "matched": 1,
+          "days": 8,
+          "speed_time": 13,
+          "zero": 0
+        }
+      },
+      "observed_affine": {
+        "floor": 0.018517593960542,
+        "above": [
+          "days",
+          "speed_time"
+        ],
+        "above_on_omission": {
+          "direct_linear": 1,
+          "five_linear": 1,
+          "matched": 1,
+          "days": 8,
+          "speed_time": 13,
+          "zero": 0
+        }
+      },
+      "both_affine": {
+        "floor": 0.015825905838744155,
+        "above": [],
+        "above_on_omission": {
+          "direct_linear": 1,
+          "five_linear": 1,
+          "matched": 0,
+          "days": 2,
+          "speed_time": 1,
+          "zero": 0
+        }
+      }
+    }
+  }
+}

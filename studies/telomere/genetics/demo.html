@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One mismatch, half the error · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+:root{--ink:#112e38;--line:#ced6cb;--gold:#ffb780;--mint:#86f2c2;--muted:#506266;background:#f6f5ed;color:var(--ink);font:16px/1.52 system-ui,sans-serif}
+body{margin:auto;max-width:912px;padding:0 22px 42px}
+header,footer,.spread{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding:19px 0;border-bottom:1px solid var(--line);view-transition-name:brand}
+header b{font-size:23px;letter-spacing:-.055em}
+small,.num,.axis,.id{font:600 13px/1.45 ui-monospace,monospace}
+small{letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+@keyframes in{from{opacity:0;transform:translateY(3px)}}
+main{animation:in .2s ease-out}
+h1,h2{font-weight:640;line-height:1.04;letter-spacing:-.045em}
+h1{font-size:clamp(31px,5.3vw,49px);text-wrap:balance;margin:34px 0 14px}h2{font-size:30px;margin:0 0 16px}
+p{margin:10px 0;max-width:72ch}.lead{font-size:clamp(17px,2.2vw,20px);margin-bottom:24px}
+.board{background:var(--ink);color:white;border-radius:17px;padding:24px 28px;font-variant-numeric:tabular-nums}
+.board small,.axis,.id,.note{color:#bed6d7}
+button{position:relative;isolation:isolate;padding:9px 4px;border-radius:8px;border:1px solid #6e999a;background:transparent;color:white;cursor:pointer;font:inherit;font-weight:600;transition:transform .18s,opacity .18s}
+button:before{content:"";position:absolute;inset:0;background:#31616a;border-radius:7px;opacity:0;transition:opacity .2s;z-index:-1}
+button[aria-pressed=true]:before{opacity:1}button:hover{opacity:.83;transform:translateY(-1px)}
+button:active{transform:scale(.98)}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.choices{display:none;grid-template-columns:repeat(5,1fr);gap:7px;margin:13px 0 18px}.ready .choices{display:grid}
+.line{display:grid;grid-template-columns:112px 1fr 76px;align-items:center;height:46px;gap:12px}
+.track{overflow:clip;position:relative;height:100%;background:linear-gradient(90deg,transparent calc(50% - .5px),#afcfca calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px));display:grid;align-items:center}
+.line:not(.scale) .track:before{content:"";position:absolute;width:100%;height:1px;background:#37535b}
+.line.uk{color:var(--gold)}.line.us{color:var(--mint)}
+.mark{width:100%;height:0;position:relative;transition:opacity .2s,transform .22s ease}
+.mark:after{content:"";position:absolute;top:-6px;left:calc(50% - 6px);width:12px;height:12px;background:currentColor;border-radius:50%}
+.range{width:100%;height:3px;background:currentColor;position:absolute;top:-1.5px;transition:transform .22s ease;opacity:.83}
+.scale{height:28px}.axis{display:flex;justify-content:space-between}
+.swap{display:grid}.swap span{grid-area:1/1;opacity:0;transform:translateY(2px);transition:transform .2s,opacity .2s;visibility:hidden}
+.ready .swap span{visibility:visible}.swap .shown{visibility:visible;opacity:1;transform:none}
+.num{text-align:right;font-size:16px}.id{margin:7px 0 0}.note{font-size:14px;margin:12px 0 2px}
+section,footer{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;margin:18px 0;font-variant-numeric:tabular-nums}
+th,td{padding:9px 0;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+a{color:#175c55;text-underline-offset:3px}
+@media(max-width:600px){body{padding:0 13px 28px}header b{font-size:20px}small{font-size:11px}.board{padding:17px 12px}.choices{gap:4px}button{font-size:12px;padding:12px 0}.line{grid-template-columns:75px 1fr 49px;gap:6px;font-size:12px}.axis{font-size:10px}.num{font-size:13px}.note{font-size:13px}.id{font-size:12px}footer{flex-wrap:wrap}td,th{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important;transform:none}button:hover,button:active{transform:none}}
+</style>
+</head><body>
+<header><b>TeloBench</b><small>BioTwinBench / Research</small></header>
+<main>
+<h1>One mismatch, half the error.</h1>
+<p class="lead">UK and US sequencing studies agreed on the direction of <b>116 of 117</b> genetic associations with telomere length. The exception near DOC2B accounted for <b>55%</b> of our model’s weighted error.</p>
+<div class="board">
+<small>Blood telomere length</small>
+<div class="choices" role="group" aria-label="Region near the variant"><button aria-pressed="true">DOC2B</button><button aria-pressed="false">HBB</button><button aria-pressed="false">TERC</button><button aria-pressed="false">TERT</button><button aria-pressed="false">STN1</button></div>
+<div aria-live="polite" class="id swap"><span class="shown" aria-hidden="false">DOC2B · rs112312375 · A allele</span><span class="" aria-hidden="true">HBB · rs1609812 · G allele</span><span class="" aria-hidden="true">TERC · rs2293607 · T allele</span><span class="" aria-hidden="true">TERT · rs7705526 · C allele</span><span class="" aria-hidden="true">STN1 · rs1265164 · A allele</span></div>
+<div id="plot">
+<div class="line scale"><span></span><div class="axis"><span>−0.20</span><span>0</span><span>+0.20</span></div></div>
+<div class="line uk"><span>UK sequence</span><div class="track" aria-hidden="true"><div class="mark" style="transform:translateX(-23.05128%);opacity:1"><div class="range" style="transform:scaleX(0.038645)"></div></div></div><div class="num swap"><span class="shown" aria-hidden="false">−0.092</span><span class="" aria-hidden="true">—</span><span class="" aria-hidden="true">+0.114</span><span class="" aria-hidden="true">−0.104</span><span class="" aria-hidden="true">+0.098</span></div></div><div class="line uk"><span>UK qPCR</span><div class="track" aria-hidden="true"><div class="mark" style="transform:translateX(-2.18054%);opacity:1"><div class="range" style="transform:scaleX(0.040357)"></div></div></div><div class="num swap"><span class="shown" aria-hidden="false">−0.009</span><span class="" aria-hidden="true">−0.046</span><span class="" aria-hidden="true">+0.097</span><span class="" aria-hidden="true">−0.080</span><span class="" aria-hidden="true">+0.082</span></div></div><div class="line us"><span>US · EUR</span><div class="track" aria-hidden="true"><div class="mark" style="transform:translateX(0.80367%);opacity:1"><div class="range" style="transform:scaleX(0.076423)"></div></div></div><div class="num swap"><span class="shown" aria-hidden="false">+0.003</span><span class="" aria-hidden="true">+0.001</span><span class="" aria-hidden="true">+0.141</span><span class="" aria-hidden="true">−0.133</span><span class="" aria-hidden="true">+0.117</span></div></div><div class="line us"><span>US · AFR</span><div class="track" aria-hidden="true"><div class="mark" style="transform:translateX(6.30765%);opacity:1"><div class="range" style="transform:scaleX(0.114133)"></div></div></div><div class="num swap"><span class="shown" aria-hidden="false">+0.025</span><span class="" aria-hidden="true">0.000</span><span class="" aria-hidden="true">+0.138</span><span class="" aria-hidden="true">−0.090</span><span class="" aria-hidden="true">+0.112</span></div></div><div class="line us"><span>US · AMR</span><div class="track" aria-hidden="true"><div class="mark" style="transform:translateX(-11.19427%);opacity:1"><div class="range" style="transform:scaleX(0.170038)"></div></div></div><div class="num swap"><span class="shown" aria-hidden="false">−0.045</span><span class="" aria-hidden="true">−0.004</span><span class="" aria-hidden="true">—</span><span class="" aria-hidden="true">−0.146</span><span class="" aria-hidden="true">—</span></div></div>
+</div>
+<p class="note">Each dot shows the association per copy of the indicated allele in the study’s transformed units. Lines show approximate 95% intervals. A dash means no direct estimate here.</p>
+</div>
+<p>EUR, AFR and AMR are the US study’s genetic ancestry group labels. Both countries used sequencing. The UK also measured the same trait with a different assay, qPCR.</p>
+<section><h2>Would the mismatch repeat?</h2>
+<p>We spotted the discrepancy in the European ancestry comparison. Before reading the other two US estimates, we predicted that each would fall closer to UK qPCR than to UK sequencing. Both did, though only narrowly in AMR.</p>
+<p>The two estimates had opposite signs. TERT kept its direction in both groups. The US AMR file lacked exact matches for TERC and STN1, so the full replication check is incomplete. The gene names locate variants. They do not establish a cause.</p>
+<p>How unusual was this? After scoring, we compared the 98 sites present in every group. The site near DOC2B had the largest UK–US sequencing discrepancy in EUR and AFR and the fourth largest in AMR, after accounting for the precision of each estimate.</p></section>
+<section><h2>Can location improve a forecast?</h2>
+<p>Our rule trusted sequencing near a chromosome end and averaged the two UK assays elsewhere. We refitted the models without the chromosome under test. Lower error is better.</p>
+<table><thead><tr><th>UK inputs</th><th>Error</th></tr></thead><tbody><tr><td>Our distance rule</td><td>3.42</td></tr><tr><td>Sequencing</td><td>3.44</td></tr><tr><td>qPCR</td><td>1.85</td></tr><tr><td>Assay average</td><td>2.20</td></tr><tr><td>Both assays, fitted weights</td><td>2.42</td></tr><tr><td>Separate weights by distance</td><td>6.50</td></tr><tr><td>Flexible ridge regression</td><td>8.50</td></tr></tbody></table>
+<p>Location failed to beat the simpler alternatives. A second rule flagged extreme disagreements between assays. It cut error against a simpler combined measure by 6.1% in AFR and 2.6% in AMR. Both uncertainty ranges include zero. Removing the two flagged regions erased the gains.</p>
+<p>These are population associations. The data cannot say how a person will age, or what would happen if we changed telomerase activity.</p></section>
+<footer><small>Retrospective · Unranked</small><a href="README.md">See the methods and replay</a></footer>
+</main>
+<script>
+(()=>{
+const states=[[["translateX(-23.05128%)", "scaleX(0.038645)", 1], ["translateX(-2.18054%)", "scaleX(0.040357)", 1], ["translateX(0.80367%)", "scaleX(0.076423)", 1], ["translateX(6.30765%)", "scaleX(0.114133)", 1], ["translateX(-11.19427%)", "scaleX(0.170038)", 1]], [["translateX(0%)", "scaleX(0)", 0], ["translateX(-11.55355%)", "scaleX(0.027846)", 1], ["translateX(0.31690%)", "scaleX(0.053792)", 1], ["translateX(-0.06634%)", "scaleX(0.087620)", 1], ["translateX(-0.99933%)", "scaleX(0.077860)", 1]], [["translateX(28.55975%)", "scaleX(0.022805)", 1], ["translateX(24.25795%)", "scaleX(0.023476)", 1], ["translateX(35.36775%)", "scaleX(0.045932)", 1], ["translateX(34.38050%)", "scaleX(0.123538)", 1], ["translateX(0%)", "scaleX(0)", 0]], [["translateX(-25.96650%)", "scaleX(0.021179)", 1], ["translateX(-19.94670%)", "scaleX(0.021795)", 1], ["translateX(-33.27875%)", "scaleX(0.041827)", 1], ["translateX(-22.60670%)", "scaleX(0.076650)", 1], ["translateX(-36.60400%)", "scaleX(0.078107)", 1]], [["translateX(24.38443%)", "scaleX(0.028963)", 1], ["translateX(20.47712%)", "scaleX(0.029818)", 1], ["translateX(29.20850%)", "scaleX(0.056418)", 1], ["translateX(27.93175%)", "scaleX(0.059662)", 1], ["translateX(0%)", "scaleX(0)", 0]]],buttons=[...document.querySelectorAll("button")],marks=[...document.querySelectorAll(".mark")];
+function show(i){
+ buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+ document.querySelectorAll(".swap").forEach(el=>[...el.children].forEach((s,j)=>{s.classList.toggle("shown",j===i);s.setAttribute("aria-hidden",String(j!==i))}));
+ marks.forEach((m,j)=>{let [x,w,v]=states[i][j];m.style.transform=x;m.style.opacity=v;m.querySelector(".range").style.transform=w});
+}
+buttons.forEach((b,j)=>b.addEventListener("click",()=>show(j)));
+document.body.classList.add("ready");
+})();
+</script></body></html>

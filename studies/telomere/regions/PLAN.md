@@ -1,0 +1,24 @@
+# Does the organ matter once we know the donor?
+
+Local exploratory record. GTEx is independent of the previous paired blood and cheek study. Most of these measurements have been used in prior GTEx work including ours. We checked label, pairing and container coverage, read published associations and saw the previous analyses before writing this record. No public preregistration, no clinical or mechanism claims and no changes to competition scores.
+
+## Regional contrast
+
+Keep the deterministic donor split used throughout the GTEx work. Use the 15 previously analyzed tissue labels. Define four regional pairs by anatomy in advance, in this order.
+
+* Skin, sun-exposed lower leg and unexposed suprapubic.
+* Colon, transverse and sigmoid.
+* Esophagus, mucosa and gastroesophageal junction.
+* Brain, cerebellum and hippocampus.
+
+Primary specificity test. Require two complete regional pairs with all four samples on different containers. Within donor take the difference between the first sites in each pair, and the difference between the second sites. Use log relative measurements after removing tissue-specific age band, sex, death circumstances, and shared container offsets, scaled by training residual SD. Average both prediction directions equally. Compare predicting the second difference given the first to zero (every exchangeable model predicts zero), and to reversing the match. A correct match has positive mean product. In training fit one nonnegative gain using the model below. For an unconstrained comparator fit one pooled difference slope by least squares in both directions. Test random orientation of the assignments with 19,999 whole-donor sign flips. No tuning to these results. Also report omitting each anatomical pair and a container-free calibration. Report any insufficient coverage. Calibration for all scores uses only the training people, including tuning splits.
+
+## One hidden reading at a time
+
+For each hidden site require its partner on a separate container. From the other organs pick one site per organ (first listed if both qualify), avoiding repeated containers, then include the seven unpaired tissues when possible. Keep masks with at least two nonpartner sources. Partner selection has priority in all variants. Score both directions and weight masks equally within each donor, then people equally. The other target of a paired mask can be an input in the reverse direction only. Never include one person's data in both fitting and testing.
+
+Estimate the common and within-organ correlations as donor-balanced standardized training cross products divided by the average second moment of the two sites. Clip the common one to [0,0.95] and the same-organ one to [common,0.95]. With only one input per organ all off-diagonal input correlations are common. The target shares the larger correlation with the partner only. Use the exact linear conditional expectation under that covariance. For the primary difference test the slope is the excess correlation divided by (1 − common).
+
+Compare the regional estimate against the fixed nuisance model, the common model without a partner input, the same common model with all inputs, a training-fitted pooled slope on the mean of all sources, and a two-slope pooled model on partner residual and mean of other sources. Also compare with separately tuned per-target ridge on source residuals and presence flags, with and without partner and with a quadratic alternative in each case. Use the existing training folds with new calibration and standardization for each inner fit. Report raw squared error in standardized units and paired percentage gains. For the regional model replace just the partner with another donor's same-site residual on its exact container, keeping all other predictors. Average losses across all eligible test substitutes per mask, then masks within donor. Exclude masks lacking a substitute for this comparison only. Compare to the intact model on the same people. Also omit container effects throughout as a sensitivity check.
+
+Use 10,000 paired bootstrap draws of test donors, predictions fixed, seed 24701. Report the worst single donor omission. The anatomical signal requires at least 5% improvement over zero on the primary difference, positive lower bound, positive point gain in every single-pair exclusion, sign-flip fraction below 0.05, and a positive lower bound versus both the all-input common model and wrong matches on levels. A predictive model advantage additionally needs positive lower bounds versus pooled two-slope and both full joint regressions. The useful signal from including a partner is assessed separately by comparing both refitted ridges with and without partner and the regional model against no partner, requiring at least 5% in each with positive lower bounds. Do not pool a secondary success into a primary pass.

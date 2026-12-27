@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeloBench · Predict the next visit</title>
+<style>@style@
+h1{max-width:720px}footer{margin-top:30px}a{color:var(--teal)}.rail i,.rail b{background:var(--teal)}
+</style>
+<main><header><span>BIOTWINBENCH / TELOBENCH</span><span>FOLLOW-UP</span></header>
+<article>
+<h1>Can a blood telomere test help predict the next visit?</h1>
+<p>Earlier telomere readings added little to predictions of growth in children or function in older adults. In each row, we add the measurement on the left to a model that already knows the starting value of the outcome on the right.</p>
+<nav aria-label="Regression family"><input type="radio" name="view" id="controls" checked><label for="controls"><span>Linear ridge</span></label><input type="radio" name="view" id="tissues"><label for="tissues"><span>Quadratic ridge</span></label></nav>
+<p class="guide">Positive values mean lower mean squared error after adding the input. Each comparison refits both models. Lines show paired 95% bootstrap intervals. All charts use the same scale from −50% to +50%.</p>
+<div class="views"><div class="view first">@linear@</div><div class="view second">@quadratic@</div></div>
+<footer><h2>Reading the results</h2>
+<p>Growth includes length, weight and head circumference. Function averages errors relative to separate controls for disability and cognitive impairment. Blood tests include six markers of metabolism, inflammation and other processes. The telomere signal is a blood T/S ratio.</p>
+<p>Nicoya was set aside for transfer within Costa Rica. The physical measurements helped predict function there in the linear model. Switching to the quadratic model reversed the result. Neither direction of the telomere link passed the study checks.</p>
+<p>In a third study of 20 men, adding a second way of measuring telomeres at baseline failed to improve either next-visit estimate. This small sample leaves large uncertainty.</p>
+<p>These retrospective forecasts depend on returning for follow-up. They do not measure a person’s aging rate or establish what caused a change.</p>
+</footer></article></main></html>

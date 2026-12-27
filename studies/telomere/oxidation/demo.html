@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Did stress markers help predict telomere change? · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.2s}
+*{box-sizing:border-box}
+:root{--fg:#143933;--muted:#486561;--line:#d4dfd8;--teal:#006c5c;--rust:#9b432c;--paper:#f7f7ef;--zero:50%}
+body{margin:0;background:var(--paper);color:var(--fg);font:16px/1.45 system-ui,sans-serif}
+main,header,footer{max-width:870px;margin:auto;padding:0 22px}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:20px}
+header{font-size:16px;font-weight:700;letter-spacing:-.6px}
+header em{font:11px ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+header strong:before{display:inline-block;content:"";width:5px;height:14px;transform:rotate(26deg);border-radius:2px;box-shadow:8px -2px 0 #81af91;margin-right:17px;background:var(--teal)}
+h1,h2,p{margin:0}h1,h2{font:normal clamp(37px,6.2vw,64px)/1.02 Georgia,serif;letter-spacing:-.046em;text-wrap:balance}
+h1{padding:24px 0 16px;border-top:1px solid var(--line)}h2{font-size:clamp(26px,4vw,36px);margin:27px 0 10px}
+p{max-width:72ch;color:var(--muted);text-wrap:pretty}
+.intro{max-width:66ch;font-size:clamp(16px,2.25vw,19px);margin-bottom:22px}
+.box{padding:22px 28px;border-radius:18px;border:1px solid var(--line);background:#fffefa;box-shadow:0 12px 38px -20px #173f3730}
+.label,.tabs{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.label{font-weight:650;font-size:18px;letter-spacing:-.4px}
+.tabs{display:none;gap:1px;border-radius:10px;padding:3px;background:#edf0e8;position:relative;isolation:isolate}
+.live .tabs{display:flex}
+button{background:transparent;position:relative;border:none;font:600 14px/1 system-ui;color:var(--fg);padding:12px 10px;cursor:pointer}
+button:before{content:"";position:absolute;inset:0;background:#16483f;border-radius:8px;opacity:0;z-index:-1;transition:opacity .18s}
+button[aria-pressed=true]{color:#fff}button[aria-pressed=true]:before{opacity:1}
+button:focus-visible{outline:3px solid #ce873e;border-radius:8px}
+.panels{display:grid}article{grid-area:1 / 1;transition:opacity .2s,transform .2s;align-self:stretch}
+article:not(:first-child){visibility:hidden}
+.live article{visibility:visible}
+article:not(.on):not(:first-child),.live article:not(.on){opacity:0;transform:translateY(4px);pointer-events:none}
+
+header{view-transition-name:masthead}
+article{background:#fffefa}.on{z-index:1}
+.score{display:flex;align-items:center;gap:16px;margin:20px 0 15px}
+.score strong{font:normal clamp(42px,7vw,60px)/1 Georgia,serif;color:var(--teal);letter-spacing:-2px;white-space:nowrap}
+.score small{font:normal 24px/1 Georgia,serif;color:var(--muted)}
+.score p{font-size:15px;max-width:53ch}
+.key{font-size:14px;margin-top:16px}
+.dark{background:#173b35;color:white;padding:22px 26px;margin:26px 0;border-radius:17px}
+.dark h2{margin-top:0}
+.dark p{color:#e3ebe2;font-size:15px}
+.tests{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:16px 0}
+.tests div{display:grid;grid-template-rows:subgrid;grid-row:span 3;gap:6px;border-top:1px solid #60887c;padding-block:9px;font-size:14px}
+.tests b{display:block;font:32px/1.2 Georgia,serif;color:#b7f0c9}
+.tests div+div b{color:#ffd8b9}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+td,th{border-bottom:1px solid var(--line);text-align:right;padding:8px}
+tr>*:first-child{text-align:left}
+.caption{margin:15px 0;font-size:14px}
+footer{justify-content:flex-start;flex-wrap:wrap;margin-top:25px;border-top:1px solid var(--line);font-size:14px;gap:18px}
+a{color:var(--teal);text-underline-offset:3px}
+@media(max-width:750px){
+  header,main,footer{padding-inline:14px}header{padding-block:14px}.box,.dark{padding:16px 13px}
+
+  .live .tabs{display:grid;width:100%;grid-template-columns:repeat(2,1fr)}
+  button{font-size:14px;padding:13px 0}.key,.caption{font-size:13px}
+  .score{display:block;margin:12px 0}.score p{font-size:14px;margin-top:6px}
+  h1{padding:18px 0 12px}.intro{margin-bottom:16px}td,th{padding:7px 2px;font-size:12px}.tests b{font-size:clamp(18px,5.8vw,28px)}.tests div{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){main{animation:enter .2s ease-out}@keyframes enter{from{opacity:0;transform:translateY(4px)}}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}::view-transition-group(*){animation:none}}
+
+.plot{display:grid;gap:13px}
+.metric{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;font-variant-numeric:tabular-nums}
+.rail{position:relative;background:#ecf0e9;height:10px;border-radius:3px;margin-top:5px}
+.rail i{display:block;height:100%;background:#16715f;border-radius:3px}
+.rail i{position:absolute;top:0}.rail i.bad{background:#ac5636}.bad strong{color:#9b432c}
+.chance .rail:after{content:"";position:absolute;left:50%;top:-3px;height:16px;border-left:2px solid #262c25}
+.output{margin-top:15px;font-size:15px}
+.demo{display:none}.live .demo{display:block}
+.sandbox{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;margin:18px 0 12px}
+.sandbox span{font-variant-numeric:tabular-nums}
+.sandbox input{width:100%;min-width:40px;accent-color:#17614e;margin:0}
+.split{height:19px;background:#4c6662;border-radius:4px;overflow:hidden}
+.split i{display:block;height:100%;background:#c1e4bf;transition:transform .18s;transform:scaleX(.5);transform-origin:left}
+.share{display:flex;justify-content:space-between;margin:10px 0 6px;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.share{color:#fff}.demo input{accent-color:#b7f0c9}.demo label{color:white}.demo .metric{margin:15px 0 5px;display:grid;grid-template-columns:1fr auto}.demo .share>span .readout{font-size:19px;min-width:3em}.demo .readout{font-size:26px;color:#b7f0c9}.dark .caption{font-size:14px}
+.readout{display:inline-grid;min-width:3.9em;text-align:right}
+.readout b{grid-area:1 / 1;transition:opacity .16s ease-out}
+.readout b+ b{opacity:0}
+@media(max-width:550px){.metric,.output,.share,.sandbox{font-size:14px}.score strong{font-size:40px}header em{font-size:10px}}
+</style>
+<noscript><style>.panels{display:block}article:not(:first-child){visibility:visible!important;opacity:1!important;transform:none!important;border-top:1px solid var(--line);padding-top:12px;margin-top:14px}</style></noscript>
+<header><strong>TeloBench</strong><em>Longitudinal study / 51</em></header>
+<main>
+<h1>Did stress markers help predict telomere change?</h1>
+<p class="intro">We tested whether seven urine and stool markers could improve the next blood test forecast for 464 children in Bangladesh.</p>
+<section class="box">
+<div class="label">How much did error fall?<div class="tabs" role="group" aria-label="Choose a comparison">
+<button>Forecast</button><button>Hindsight</button><button>Extremes</button><button>Transfers</button>
+</div></div>
+<div class="panels" aria-live="polite"><article class="bad"><div class="score"><strong>−0.04%</strong><p>The combined stress model increased squared error slightly. The 95% range for the gain was −0.09% to 0.01%.</p></div><div class="plot chance"><div><div class="metric"><span>Combined stress</span><b>−0.04%</b></div><div class="rail"><i class="bad" style="width:0.777%;left:49.223%"></i></div></div><div><div class="metric"><span>Urine index</span><b>−0.14%</b></div><div class="rail"><i class="bad" style="width:2.816%;left:47.184%"></i></div></div><div><div class="metric"><span>Stool index</span><b>−0.67%</b></div><div class="rail"><i class="bad" style="width:13.451%;left:36.549%"></i></div></div><div><div class="metric"><span>Seven separate markers</span><b>−1.84%</b></div><div class="rail"><i class="bad" style="width:36.828%;left:13.172%"></i></div></div></div><p class="output">The center mark is zero. Bars to the left mean worse predictions. The model gave stress zero weight in four of five fits.</p></article><article class=""><div class="score"><strong>2.11%</strong><p>With the answers visible, even the best curve in this search removed only a small part of the baseline error.</p></div><div class="plot chance"><div><div class="metric"><span>Equal weights, held out</span><b>−0.93%</b></div><div class="rail"><i class="bad" style="width:18.530%;left:31.470%"></i></div></div><div><div class="metric"><span>Equal weights, answers visible</span><b>1.41%</b></div><div class="rail"><i class="" style="width:28.152%;left:50.000%"></i></div></div><div><div class="metric"><span>Best blend, answers visible</span><b>2.11%</b></div><div class="rail"><i class="" style="width:42.165%;left:50.000%"></i></div></div></div><p class="output">The same baseline predictions appear in every comparison. Only the first bar forecasts children whose answers were hidden from the curve.</p></article><article class=""><div class="score"><strong>0.86%</strong><p>What if the curve had to give the same correction to the top 5% and another common correction to the bottom 5%?</p></div><div class="plot chance"><div><div class="metric"><span>No grouping</span><b>2.11%</b></div><div class="rail"><i class="" style="width:42.165%;left:50.000%"></i></div></div><div><div class="metric"><span>Group outer 1%</span><b>2.10%</b></div><div class="rail"><i class="" style="width:42.015%;left:50.000%"></i></div></div><div><div class="metric"><span>Group outer 5%</span><b>0.86%</b></div><div class="rail"><i class="" style="width:17.232%;left:50.000%"></i></div></div><div><div class="metric"><span>Group outer 10%</span><b>0.43%</b></div><div class="rail"><i class="" style="width:8.637%;left:50.000%"></i></div></div></div><p class="output">These are upper limits with the answers visible. Only the groups at the two extremes change. The middle can still have any decreasing shape.</p></article><article class=""><div class="score"><strong>0.18%</strong><p>Train in the control arm. Predict the combined intervention arm in other trial blocks. Reverse the direction as a second test.</p></div><div class="plot chance"><div><div class="metric"><span>Control to combined</span><b>0.18%</b></div><div class="rail"><i class="" style="width:3.508%;left:50.000%"></i></div></div><div><div class="metric"><span>Combined to control</span><b>1.18%</b></div><div class="rail"><i class="" style="width:23.560%;left:50.000%"></i></div></div><div><div class="metric"><span>Second block split</span><b>0.00%</b></div><div class="rail"><i class="" style="width:0.000%;left:50.000%"></i></div></div><div><div class="metric"><span>Extra urine controls</span><b>−0.13%</b></div><div class="rail"><i class="bad" style="width:2.606%;left:47.394%"></i></div></div></div><p class="output">Both transfer ranges include zero. The arms belong to the same trial, and the children also appear in the first test.</p></article></div>
+</section>
+<section class="dark">
+<h2>Let the model peek at the answer</h2>
+<p>We let the model see the follow-up measurements and fit any curve where more stress can only lower the prediction or leave it unchanged. We tried every blend of two marker groups, with and without an extra term for elevations in both.</p>
+<div class="demo">
+<div class="sandbox"><label for="weight">Oxidative weight</label><input id="weight" type="range" min="0" max="20" value="10"></div>
+<div class="share"><span>Urine <span class="readout"><b>50%</b><b></b></span></span><span>Stool <span class="readout"><b>50%</b><b></b></span></span></div>
+<div class="split"><i></i></div>
+<div class="metric">Best fit at this weight<span class="readout"><b>1.41%</b><b></b></span></div>
+<p class="caption">Move in 5% steps. This example includes the extra term for two elevated signals. Each percentage shows the largest reduction in squared error with the answers visible.</p>
+</div>
+<div class="tests"><div><span>Best across both families</span><b>2.11%</b><span>With all answers visible</span></div>
+<div><span>Best with grouped extremes</span><b>0.86%</b><span>At least 24 children at each end</span></div></div>
+<p>The largest gains relied on fitting small groups at the extremes. A curve trained on other children with equal weights increased error on held-out children.</p>
+</section>
+<h2>What did we actually measure?</h2>
+<p>We predicted change in a blood telomere ratio. The baseline already knew the first reading, growth, age, sex, season, trial assignment and maternal age and height. The additional readings reflect oxidative stress and gut health. They do not measure damage to the telomeres themselves.</p>
+<p class="caption">This analysis uses one childhood study. It cannot establish an adult aging mechanism, a treatment effect or cancer risk. The official leaderboard is unchanged.</p>
+</main>
+<footer><a href="README.md">Methods and replay</a><a href="https://doi.org/10.7554/eLife.60389">Telomeres</a><a href="https://doi.org/10.1038/s41467-024-47896-z">Stress</a><a href="https://doi.org/10.1371/journal.pntd.0012881">Gut markers</a></footer>
+<script>
+const tabs=[...document.querySelectorAll('button')],frames=[...document.querySelectorAll('article')];
+function choose(i){
+ tabs.forEach((tab,j)=>{
+ tab.setAttribute('aria-pressed',String(i===j));
+ frames[j].classList.toggle('on',i===j);
+ frames[j].setAttribute('aria-hidden',String(i!==j));
+ });
+}
+tabs.forEach((b,j)=>b.addEventListener('click',()=>choose(j)));
+choose(0);
+const input=document.querySelector('#weight'),values=[...document.querySelectorAll('.readout')],grid=[1.9271799829, 1.9148686243, 1.8121418889, 1.8005604048, 1.7792068828, 1.8357784125, 1.6557695041, 1.6245585854, 1.7871011721, 1.4271711103, 1.4076018811, 1.2674583147, 1.1737680939, 0.9228216192, 0.9323501248, 0.9056722264, 0.9723116757, 1.0777641474, 1.3317086327, 1.419942787, 1.7426424272];
+let layer=0;
+function adjust(){
+ const j=Number(input.value);
+ const labels=[5*j+'%',100-5*j+'%',grid[j].toFixed(2)+'%'];
+ layer=1-layer;
+ values.forEach((v,i)=>{
+  v.children[layer].textContent=labels[i];
+  v.children[layer].style.opacity=1;
+  v.children[1-layer].style.opacity=0;
+  v.children[layer].setAttribute('aria-hidden','false');
+  v.children[1-layer].setAttribute('aria-hidden','true');
+ });
+ document.querySelector('.split i').style.transform='scaleX('+j/20+')';
+ input.setAttribute('aria-valuetext',labels[0]+' urine weight, maximum gain '+labels[2]);
+}
+input.setAttribute('aria-valuetext','50% urine weight, maximum gain '+grid[10].toFixed(2)+'%');
+input.addEventListener('input',adjust);
+document.documentElement.classList.add('live');
+</script>
+</html>

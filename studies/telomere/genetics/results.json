@@ -1,0 +1,1429 @@
+{
+  "orientation": {
+    "us_checks": 80,
+    "us_pass": 76,
+    "uk_checks": 109,
+    "uk_pass": 109
+  },
+  "selection": {
+    "source": 177,
+    "autosomal": 169,
+    "unique": 167,
+    "no_pair": 49,
+    "ambiguous": 1,
+    "paired": 117
+  },
+  "pc_selection": {
+    "source": 192,
+    "autosomal": 183,
+    "unique": 183,
+    "no_pair": 43,
+    "paired": 140
+  },
+  "primary": {
+    "n": 117,
+    "chromosomes": 22,
+    "ends": 10,
+    "scores": {
+      "sequence": {
+        "loss": 3.4442882,
+        "rmse": 0.0128436,
+        "agree": 116
+      },
+      "pcr": {
+        "loss": 1.8459419,
+        "rmse": 0.0084858,
+        "agree": 116
+      },
+      "average": {
+        "loss": 2.2008241,
+        "rmse": 0.0098314,
+        "agree": 116
+      },
+      "joint": {
+        "loss": 2.4154383,
+        "rmse": 0.0103817,
+        "agree": 116
+      },
+      "interaction": {
+        "loss": 6.504868,
+        "rmse": 0.0187499,
+        "agree": 116
+      },
+      "ridge": {
+        "loss": 8.5029531,
+        "rmse": 0.0245066,
+        "agree": 116
+      },
+      "position": {
+        "loss": 3.4184301,
+        "rmse": 0.0133288,
+        "agree": 116
+      }
+    },
+    "comparisons": {
+      "sequence": {
+        "gain": 0.7507524,
+        "interval": [
+          -8.6072124,
+          24.0487197
+        ],
+        "worst_omission": -3.0511953
+      },
+      "pcr": {
+        "gain": -85.1862259,
+        "interval": [
+          -362.1131462,
+          34.6513762
+        ],
+        "worst_omission": -120.6517945
+      },
+      "average": {
+        "gain": -55.3249991,
+        "interval": [
+          -120.7781708,
+          18.3196331
+        ],
+        "worst_omission": -70.0459615
+      },
+      "joint": {
+        "gain": -41.5242131,
+        "interval": [
+          -109.9649019,
+          31.9853841
+        ],
+        "worst_omission": -58.9504742
+      },
+      "interaction": {
+        "gain": 47.448125,
+        "interval": [
+          0.2833871,
+          54.806941
+        ],
+        "worst_omission": 26.8307205
+      },
+      "ridge": {
+        "gain": 59.7971428,
+        "interval": [
+          7.5215997,
+          68.062025
+        ],
+        "worst_omission": 45.0081275
+      }
+    },
+    "uncalibrated": {
+      "sequence": {
+        "loss": 3.772675,
+        "rmse": 0.0130212,
+        "agree": 116
+      },
+      "pcr": {
+        "loss": 5.9167874,
+        "rmse": 0.0156144,
+        "agree": 116
+      },
+      "average": {
+        "loss": 4.1567231,
+        "rmse": 0.0130565,
+        "agree": 116
+      },
+      "position": {
+        "loss": 4.4956701,
+        "rmse": 0.014183,
+        "agree": 116
+      }
+    },
+    "strata": {
+      "near": {
+        "sequence": 23.7804505,
+        "pcr": 8.035786,
+        "average": 12.6530527,
+        "joint": 14.8871512,
+        "interaction": 63.2709645,
+        "ridge": 84.5788173,
+        "position": 25.7022773
+      },
+      "far": {
+        "sequence": 1.5437122,
+        "pcr": 1.2674518,
+        "average": 1.2239804,
+        "joint": 1.2498577,
+        "interaction": 1.1996253,
+        "ridge": 1.3930592,
+        "position": 1.3358275
+      }
+    },
+    "shuffle": {
+      "observed": 3.4184301,
+      "p": 0.8458,
+      "null_median": 2.2641966,
+      "draws": 4999
+    },
+    "cutoffs": {
+      "1": {
+        "loss": 3.3947449,
+        "rmse": 0.0131316,
+        "agree": 116
+      },
+      "5": {
+        "loss": 3.4379981,
+        "rmse": 0.0133418,
+        "agree": 116
+      }
+    },
+    "refit_omit": {
+      "1": {
+        "sequence": -0.1878974,
+        "pcr": -87.53997,
+        "average": -57.2218171,
+        "joint": -35.2739725,
+        "interaction": 48.2162131,
+        "ridge": 69.5855406
+      },
+      "2": {
+        "sequence": -0.8201034,
+        "pcr": -87.6910769,
+        "average": -58.1028793,
+        "joint": -35.9831254,
+        "interaction": 47.828399,
+        "ridge": 57.8835932
+      },
+      "3": {
+        "sequence": 1.694917,
+        "pcr": -85.9454846,
+        "average": -54.9911114,
+        "joint": -40.239059,
+        "interaction": 49.0358059,
+        "ridge": 70.7741286
+      },
+      "4": {
+        "sequence": 0.2156664,
+        "pcr": -90.0782084,
+        "average": -56.0746468,
+        "joint": -43.1230508,
+        "interaction": 45.9789695,
+        "ridge": 60.0941119
+      },
+      "5": {
+        "sequence": -3.6491962,
+        "pcr": -126.6900007,
+        "average": -72.6286837,
+        "joint": -78.8424209,
+        "interaction": 19.5611373,
+        "ridge": -12.4830449
+      },
+      "6": {
+        "sequence": -0.1615759,
+        "pcr": -87.1579266,
+        "average": -57.1628757,
+        "joint": -38.2517096,
+        "interaction": 47.7937746,
+        "ridge": 59.5300794
+      },
+      "7": {
+        "sequence": 0.3951153,
+        "pcr": -87.0722012,
+        "average": -56.8633967,
+        "joint": -40.2798145,
+        "interaction": 49.7852413,
+        "ridge": 58.2452581
+      },
+      "8": {
+        "sequence": 0.061688,
+        "pcr": -85.5301365,
+        "average": -56.6037643,
+        "joint": -38.2344583,
+        "interaction": 47.8636495,
+        "ridge": 57.6290897
+      },
+      "9": {
+        "sequence": 0.8606955,
+        "pcr": -87.9982106,
+        "average": -55.8407195,
+        "joint": -43.92003,
+        "interaction": 48.737284,
+        "ridge": 65.4332488
+      },
+      "10": {
+        "sequence": 0.5285857,
+        "pcr": -87.2333165,
+        "average": -57.1200336,
+        "joint": -40.0564208,
+        "interaction": 47.9184289,
+        "ridge": 60.8557423
+      },
+      "11": {
+        "sequence": 1.2606212,
+        "pcr": -103.518409,
+        "average": -61.5742792,
+        "joint": -55.9888305,
+        "interaction": 35.7723936,
+        "ridge": 56.1371631
+      },
+      "12": {
+        "sequence": 0.2272637,
+        "pcr": -99.822297,
+        "average": -60.4258897,
+        "joint": -48.9613942,
+        "interaction": 47.9674698,
+        "ridge": 64.7401151
+      },
+      "13": {
+        "sequence": 0.8598158,
+        "pcr": -86.3864757,
+        "average": -55.3252407,
+        "joint": -41.8548989,
+        "interaction": 47.5819742,
+        "ridge": 58.4519748
+      },
+      "14": {
+        "sequence": 1.1681431,
+        "pcr": -86.7176037,
+        "average": -55.7344239,
+        "joint": -42.1248948,
+        "interaction": 47.9382088,
+        "ridge": 60.3424354
+      },
+      "15": {
+        "sequence": 0.9980416,
+        "pcr": -88.9388568,
+        "average": -56.4490699,
+        "joint": -43.8763391,
+        "interaction": 47.9765153,
+        "ridge": 63.8854025
+      },
+      "16": {
+        "sequence": 0.3735702,
+        "pcr": -85.897197,
+        "average": -56.4942977,
+        "joint": -38.0247842,
+        "interaction": 48.0301818,
+        "ridge": 60.3146065
+      },
+      "17": {
+        "sequence": 14.1224142,
+        "pcr": 20.7148071,
+        "average": 6.9315005,
+        "joint": 9.9963227,
+        "interaction": 7.2808245,
+        "ridge": 33.8983031
+      },
+      "18": {
+        "sequence": 1.8586034,
+        "pcr": -85.3013283,
+        "average": -55.3115116,
+        "joint": -36.8871918,
+        "interaction": 65.0109286,
+        "ridge": 65.6138487
+      },
+      "19": {
+        "sequence": 0.7561368,
+        "pcr": -86.4661434,
+        "average": -55.1982942,
+        "joint": -41.4110564,
+        "interaction": 47.5472928,
+        "ridge": 57.7527369
+      },
+      "20": {
+        "sequence": 1.6024489,
+        "pcr": -84.5674073,
+        "average": -54.7043571,
+        "joint": -40.6528639,
+        "interaction": 46.4168318,
+        "ridge": -8.9224974
+      },
+      "21": {
+        "sequence": 0.7660257,
+        "pcr": -85.1991977,
+        "average": -55.3730591,
+        "joint": -41.3502612,
+        "interaction": 47.535184,
+        "ridge": 59.8925874
+      },
+      "22": {
+        "sequence": 0.1725572,
+        "pcr": -98.5595973,
+        "average": -59.7904459,
+        "joint": -54.487153,
+        "interaction": 45.5432402,
+        "ridge": 54.8980186
+      }
+    },
+    "pass": false
+  },
+  "without_tert_rtel1": {
+    "n": 115,
+    "chromosomes": 22,
+    "ends": 8,
+    "scores": {
+      "sequence": {
+        "loss": 3.3115998,
+        "rmse": 0.0127246,
+        "agree": 114
+      },
+      "pcr": {
+        "loss": 1.5285015,
+        "rmse": 0.0080937,
+        "agree": 114
+      },
+      "average": {
+        "loss": 1.9942697,
+        "rmse": 0.0095755,
+        "agree": 114
+      },
+      "joint": {
+        "loss": 1.9375221,
+        "rmse": 0.0095107,
+        "agree": 114
+      },
+      "interaction": {
+        "loss": 4.2224504,
+        "rmse": 0.0148979,
+        "agree": 114
+      },
+      "ridge": {
+        "loss": 2.2587538,
+        "rmse": 0.010681,
+        "agree": 114
+      },
+      "position": {
+        "loss": 3.4176351,
+        "rmse": 0.0131851,
+        "agree": 114
+      }
+    },
+    "comparisons": {
+      "sequence": {
+        "gain": -3.2019364,
+        "interval": [
+          -11.0676521,
+          17.6516399
+        ],
+        "worst_omission": -4.8672023
+      },
+      "pcr": {
+        "gain": -123.5938333,
+        "interval": [
+          -430.5853618,
+          18.0246461
+        ],
+        "worst_omission": -148.6560679
+      },
+      "average": {
+        "gain": -71.3727606,
+        "interval": [
+          -133.1552047,
+          2.4484071
+        ],
+        "worst_omission": -78.2039733
+      },
+      "joint": {
+        "gain": -76.392054,
+        "interval": [
+          -172.9419889,
+          16.8301776
+        ],
+        "worst_omission": -89.6681796
+      },
+      "interaction": {
+        "gain": 19.0603853,
+        "interval": [
+          -27.0244524,
+          31.6632229
+        ],
+        "worst_omission": 4.1823767
+      },
+      "ridge": {
+        "gain": -51.3062209,
+        "interval": [
+          -84.5800568,
+          10.6879694
+        ],
+        "worst_omission": -62.400766
+      }
+    },
+    "uncalibrated": {
+      "sequence": {
+        "loss": 3.4107057,
+        "rmse": 0.012679,
+        "agree": 114
+      },
+      "pcr": {
+        "loss": 4.4750709,
+        "rmse": 0.0134684,
+        "agree": 114
+      },
+      "average": {
+        "loss": 3.3337078,
+        "rmse": 0.0118466,
+        "agree": 114
+      },
+      "position": {
+        "loss": 4.1462747,
+        "rmse": 0.0138893,
+        "agree": 114
+      }
+    },
+    "strata": {
+      "near": {
+        "sequence": 26.0101174,
+        "pcr": 5.1509009,
+        "average": 12.0115983,
+        "joint": 11.1110952,
+        "interaction": 44.6527361,
+        "ridge": 17.2402315,
+        "position": 30.6836666
+      },
+      "far": {
+        "sequence": 1.6145143,
+        "pcr": 1.2576679,
+        "average": 1.2453106,
+        "joint": 1.2516475,
+        "interaction": 1.1996253,
+        "ridge": 1.1386434,
+        "position": 1.3790533
+      }
+    }
+  },
+  "pc1": {
+    "n": 140,
+    "chromosomes": 22,
+    "ends": 11,
+    "scores": {
+      "sequence": {
+        "loss": 3.6003406,
+        "rmse": 0.0166075,
+        "agree": 136
+      },
+      "pcr": {
+        "loss": 3.4501662,
+        "rmse": 0.0144868,
+        "agree": 136
+      },
+      "average": {
+        "loss": 2.8220173,
+        "rmse": 0.0146381,
+        "agree": 136
+      },
+      "joint": {
+        "loss": 3.9487214,
+        "rmse": 0.0166595,
+        "agree": 136
+      },
+      "interaction": {
+        "loss": 5.8535576,
+        "rmse": 0.0201465,
+        "agree": 136
+      },
+      "ridge": {
+        "loss": 7.4807221,
+        "rmse": 0.0223493,
+        "agree": 136
+      },
+      "position": {
+        "loss": 3.7636941,
+        "rmse": 0.0165699,
+        "agree": 136
+      }
+    },
+    "comparisons": {
+      "sequence": {
+        "gain": -4.5371675,
+        "interval": [
+          -23.3373789,
+          12.2634091
+        ],
+        "worst_omission": -7.9482577
+      },
+      "pcr": {
+        "gain": -9.0873264,
+        "interval": [
+          -149.2142795,
+          52.3756994
+        ],
+        "worst_omission": -49.3519987
+      },
+      "average": {
+        "gain": -33.3689207,
+        "interval": [
+          -80.5357819,
+          13.6883989
+        ],
+        "worst_omission": -42.6210519
+      },
+      "joint": {
+        "gain": 4.6857521,
+        "interval": [
+          -22.7118566,
+          38.9783468
+        ],
+        "worst_omission": -11.3010952
+      },
+      "interaction": {
+        "gain": 35.7024512,
+        "interval": [
+          5.5944731,
+          43.2212073
+        ],
+        "worst_omission": 22.9874466
+      },
+      "ridge": {
+        "gain": 49.6880912,
+        "interval": [
+          21.1532539,
+          57.401273
+        ],
+        "worst_omission": 44.4386864
+      }
+    },
+    "uncalibrated": {
+      "sequence": {
+        "loss": 3.8777131,
+        "rmse": 0.0161243,
+        "agree": 136
+      },
+      "pcr": {
+        "loss": 5.9644723,
+        "rmse": 0.0173487,
+        "agree": 136
+      },
+      "average": {
+        "loss": 4.25663,
+        "rmse": 0.0156244,
+        "agree": 136
+      },
+      "position": {
+        "loss": 4.5290938,
+        "rmse": 0.0164943,
+        "agree": 136
+      }
+    },
+    "strata": {
+      "near": {
+        "sequence": 21.3388868,
+        "pcr": 8.4171269,
+        "average": 11.4237242,
+        "joint": 19.4333554,
+        "interaction": 47.8307803,
+        "ridge": 57.5763675,
+        "position": 22.5589965
+      },
+      "far": {
+        "sequence": 2.0877514,
+        "pcr": 3.0266269,
+        "average": 2.0885385,
+        "joint": 2.6283262,
+        "interaction": 2.2741045,
+        "ridge": 3.2090004,
+        "position": 2.1609939
+      }
+    }
+  },
+  "pc1_distinct": {
+    "n": 35,
+    "chromosomes": 20,
+    "ends": 1,
+    "scores": {
+      "sequence": {
+        "loss": 2.0806917,
+        "rmse": 0.0153842,
+        "agree": 35
+      },
+      "pcr": {
+        "loss": 2.1084499,
+        "rmse": 0.0155554,
+        "agree": 35
+      },
+      "average": {
+        "loss": 1.966683,
+        "rmse": 0.0153632,
+        "agree": 35
+      },
+      "joint": {
+        "loss": 2.2362008,
+        "rmse": 0.0156021,
+        "agree": 35
+      },
+      "interaction": {
+        "loss": 2.2599293,
+        "rmse": 0.0156133,
+        "agree": 35
+      },
+      "ridge": {
+        "loss": 2.8246942,
+        "rmse": 0.0180943,
+        "agree": 35
+      },
+      "position": {
+        "loss": 1.9599632,
+        "rmse": 0.0153313,
+        "agree": 35
+      }
+    },
+    "comparisons": {
+      "sequence": {
+        "gain": 5.8023257,
+        "interval": [
+          -14.9882685,
+          22.5467042
+        ],
+        "worst_omission": 0.7329468
+      },
+      "pcr": {
+        "gain": 7.0424586,
+        "interval": [
+          -18.6852743,
+          23.76438
+        ],
+        "worst_omission": -3.53948
+      },
+      "average": {
+        "gain": 0.3416813,
+        "interval": [
+          -0.3026232,
+          1.5259822
+        ],
+        "worst_omission": 0.0046546
+      },
+      "joint": {
+        "gain": 12.3529888,
+        "interval": [
+          2.7660386,
+          22.4232158
+        ],
+        "worst_omission": 5.7886918
+      },
+      "interaction": {
+        "gain": 13.2732531,
+        "interval": [
+          2.2235153,
+          24.8734155
+        ],
+        "worst_omission": 5.4138662
+      },
+      "ridge": {
+        "gain": 30.6132623,
+        "interval": [
+          6.2236261,
+          49.6973666
+        ],
+        "worst_omission": 23.6971817
+      }
+    },
+    "uncalibrated": {
+      "sequence": {
+        "loss": 1.9900086,
+        "rmse": 0.0152274,
+        "agree": 35
+      },
+      "pcr": {
+        "loss": 2.1768634,
+        "rmse": 0.0155632,
+        "agree": 35
+      },
+      "average": {
+        "loss": 1.9682591,
+        "rmse": 0.0152831,
+        "agree": 35
+      },
+      "position": {
+        "loss": 1.9566386,
+        "rmse": 0.0152366,
+        "agree": 35
+      }
+    },
+    "strata": {
+      "near": {
+        "sequence": 0.1405622,
+        "pcr": 0.5665984,
+        "average": 0.2757595,
+        "joint": 0.28333,
+        "interaction": 0.28333,
+        "ridge": 1.7918176,
+        "position": 0.0437581
+      },
+      "far": {
+        "sequence": 2.1377543,
+        "pcr": 2.1537985,
+        "average": 2.016416,
+        "joint": 2.2936382,
+        "interaction": 2.3180646,
+        "ridge": 2.855073,
+        "position": 2.0163222
+      }
+    }
+  },
+  "shared_loci": 105,
+  "uk_checks": {
+    "AFR": {
+      "n": 114,
+      "chromosomes": 22,
+      "ends": 10,
+      "scores": {
+        "sequence": {
+          "loss": 1.0444381,
+          "rmse": 0.0446485,
+          "agree": 85
+        },
+        "pcr": {
+          "loss": 1.0800505,
+          "rmse": 0.0448414,
+          "agree": 85
+        },
+        "average": {
+          "loss": 1.0492801,
+          "rmse": 0.0446435,
+          "agree": 85
+        },
+        "joint": {
+          "loss": 1.0580366,
+          "rmse": 0.0447122,
+          "agree": 85
+        },
+        "interaction": {
+          "loss": 1.0923851,
+          "rmse": 0.0445883,
+          "agree": 84
+        },
+        "ridge": {
+          "loss": 0.9759598,
+          "rmse": 0.0505886,
+          "agree": 83
+        },
+        "position": {
+          "loss": 1.0767739,
+          "rmse": 0.044923,
+          "agree": 85
+        }
+      },
+      "comparisons": {
+        "sequence": {
+          "gain": -3.0959943,
+          "interval": [
+            -5.9739474,
+            -0.095473
+          ],
+          "worst_omission": -4.1092886
+        },
+        "pcr": {
+          "gain": 0.3033758,
+          "interval": [
+            -5.8943633,
+            7.1490061
+          ],
+          "worst_omission": -1.7692989
+        },
+        "average": {
+          "gain": -2.6202523,
+          "interval": [
+            -5.6056999,
+            0.3487741
+          ],
+          "worst_omission": -3.0651533
+        },
+        "joint": {
+          "gain": -1.7709501,
+          "interval": [
+            -3.7471611,
+            0.6451129
+          ],
+          "worst_omission": -2.6412134
+        },
+        "interaction": {
+          "gain": 1.429097,
+          "interval": [
+            -16.201018,
+            16.9052599
+          ],
+          "worst_omission": -3.78891
+        },
+        "ridge": {
+          "gain": -10.3297321,
+          "interval": [
+            -33.7628952,
+            6.9051241
+          ],
+          "worst_omission": -15.8172762
+        }
+      },
+      "uncalibrated": {
+        "sequence": {
+          "loss": 1.1204732,
+          "rmse": 0.0466287,
+          "agree": 85
+        },
+        "pcr": {
+          "loss": 1.0425691,
+          "rmse": 0.0449094,
+          "agree": 85
+        },
+        "average": {
+          "loss": 1.0482674,
+          "rmse": 0.0454009,
+          "agree": 85
+        },
+        "position": {
+          "loss": 1.0987903,
+          "rmse": 0.0462816,
+          "agree": 85
+        }
+      },
+      "strata": {
+        "near": {
+          "sequence": 1.7792653,
+          "pcr": 1.9315165,
+          "average": 1.7919178,
+          "joint": 1.8197175,
+          "interaction": 2.2448388,
+          "ridge": 1.5494711,
+          "position": 1.9646077
+        },
+        "far": {
+          "sequence": 0.9737816,
+          "pcr": 0.9981787,
+          "average": 0.9778726,
+          "joint": 0.984798,
+          "interaction": 0.9815722,
+          "ridge": 0.9208145,
+          "position": 0.9914052
+        }
+      }
+    },
+    "AMR": {
+      "n": 109,
+      "chromosomes": 22,
+      "ends": 9,
+      "scores": {
+        "sequence": {
+          "loss": 0.9060689,
+          "rmse": 0.0698889,
+          "agree": 66
+        },
+        "pcr": {
+          "loss": 0.9090616,
+          "rmse": 0.0703255,
+          "agree": 66
+        },
+        "average": {
+          "loss": 0.9064536,
+          "rmse": 0.0700282,
+          "agree": 66
+        },
+        "joint": {
+          "loss": 0.9496043,
+          "rmse": 0.0731488,
+          "agree": 65
+        },
+        "interaction": {
+          "loss": 0.9379924,
+          "rmse": 0.0725992,
+          "agree": 62
+        },
+        "ridge": {
+          "loss": 0.8977435,
+          "rmse": 0.0698022,
+          "agree": 66
+        },
+        "position": {
+          "loss": 0.9027171,
+          "rmse": 0.0697082,
+          "agree": 66
+        }
+      },
+      "comparisons": {
+        "sequence": {
+          "gain": 0.3699333,
+          "interval": [
+            -0.4473822,
+            1.2003757
+          ],
+          "worst_omission": 0.1969219
+        },
+        "pcr": {
+          "gain": 0.6979169,
+          "interval": [
+            -1.0764672,
+            3.345929
+          ],
+          "worst_omission": -0.3039179
+        },
+        "average": {
+          "gain": 0.4122176,
+          "interval": [
+            -0.2789953,
+            1.5474406
+          ],
+          "worst_omission": -0.0151247
+        },
+        "joint": {
+          "gain": 4.9375492,
+          "interval": [
+            0.5782882,
+            13.4495969
+          ],
+          "worst_omission": 1.1391759
+        },
+        "interaction": {
+          "gain": 3.7607302,
+          "interval": [
+            -4.9408893,
+            13.7242137
+          ],
+          "worst_omission": -0.1536222
+        },
+        "ridge": {
+          "gain": -0.5540077,
+          "interval": [
+            -4.4029123,
+            2.7564601
+          ],
+          "worst_omission": -1.3699212
+        }
+      },
+      "uncalibrated": {
+        "sequence": {
+          "loss": 0.919342,
+          "rmse": 0.0704769,
+          "agree": 66
+        },
+        "pcr": {
+          "loss": 0.8966035,
+          "rmse": 0.0700692,
+          "agree": 66
+        },
+        "average": {
+          "loss": 0.9038707,
+          "rmse": 0.0700696,
+          "agree": 66
+        },
+        "position": {
+          "loss": 0.9031995,
+          "rmse": 0.0698081,
+          "agree": 66
+        }
+      },
+      "strata": {
+        "near": {
+          "sequence": 0.4854956,
+          "pcr": 0.6215705,
+          "average": 0.5403105,
+          "joint": 0.9532642,
+          "interaction": 0.9305849,
+          "ridge": 0.4288614,
+          "position": 0.5020041
+        },
+        "far": {
+          "sequence": 0.9439205,
+          "pcr": 0.9349358,
+          "average": 0.9394065,
+          "joint": 0.9492749,
+          "interaction": 0.9386591,
+          "ridge": 0.9399429,
+          "position": 0.9387812
+        }
+      }
+    },
+    "ASJ": {
+      "n": 116,
+      "chromosomes": 22,
+      "ends": 10,
+      "scores": {
+        "sequence": {
+          "loss": 1.1028715,
+          "rmse": 0.0589141,
+          "agree": 82
+        },
+        "pcr": {
+          "loss": 1.1429825,
+          "rmse": 0.0614281,
+          "agree": 82
+        },
+        "average": {
+          "loss": 1.1147172,
+          "rmse": 0.0599011,
+          "agree": 82
+        },
+        "joint": {
+          "loss": 1.2584818,
+          "rmse": 0.0622298,
+          "agree": 81
+        },
+        "interaction": {
+          "loss": 1.9046097,
+          "rmse": 0.0791536,
+          "agree": 81
+        },
+        "ridge": {
+          "loss": 1.1842886,
+          "rmse": 0.0630257,
+          "agree": 83
+        },
+        "position": {
+          "loss": 1.1044504,
+          "rmse": 0.0589255,
+          "agree": 82
+        }
+      },
+      "comparisons": {
+        "sequence": {
+          "gain": -0.143162,
+          "interval": [
+            -2.5029148,
+            1.8022018
+          ],
+          "worst_omission": -0.5993098
+        },
+        "pcr": {
+          "gain": 3.3711851,
+          "interval": [
+            -7.5617658,
+            15.5713687
+          ],
+          "worst_omission": -3.7178295
+        },
+        "average": {
+          "gain": 0.9210261,
+          "interval": [
+            -4.3340252,
+            7.0586274
+          ],
+          "worst_omission": -2.2009751
+        },
+        "joint": {
+          "gain": 12.2394592,
+          "interval": [
+            -0.3802983,
+            28.5348816
+          ],
+          "worst_omission": 1.552718
+        },
+        "interaction": {
+          "gain": 42.0117212,
+          "interval": [
+            -1.862832,
+            68.7400864
+          ],
+          "worst_omission": 2.2240117
+        },
+        "ridge": {
+          "gain": 6.7414458,
+          "interval": [
+            -7.639687,
+            17.8091827
+          ],
+          "worst_omission": 1.8246077
+        }
+      },
+      "uncalibrated": {
+        "sequence": {
+          "loss": 1.0759411,
+          "rmse": 0.0580067,
+          "agree": 82
+        },
+        "pcr": {
+          "loss": 1.1289275,
+          "rmse": 0.0616792,
+          "agree": 82
+        },
+        "average": {
+          "loss": 1.0880505,
+          "rmse": 0.0595838,
+          "agree": 82
+        },
+        "position": {
+          "loss": 1.0713506,
+          "rmse": 0.0583667,
+          "agree": 82
+        }
+      },
+      "strata": {
+        "near": {
+          "sequence": 1.8311121,
+          "pcr": 2.4039457,
+          "average": 2.0455287,
+          "joint": 3.5262526,
+          "interaction": 11.0542106,
+          "ridge": 1.9093887,
+          "position": 1.9130066
+        },
+        "far": {
+          "sequence": 1.0341696,
+          "pcr": 1.0240237,
+          "average": 1.0269048,
+          "joint": 1.0445411,
+          "interaction": 1.0414398,
+          "ridge": 1.1158829,
+          "position": 1.0281715
+        }
+      }
+    },
+    "EAS": {
+      "n": 96,
+      "chromosomes": 21,
+      "ends": 8,
+      "scores": {
+        "sequence": {
+          "loss": 1.071378,
+          "rmse": 0.0371044,
+          "agree": 66
+        },
+        "pcr": {
+          "loss": 1.0736837,
+          "rmse": 0.0369539,
+          "agree": 66
+        },
+        "average": {
+          "loss": 1.0694698,
+          "rmse": 0.0370006,
+          "agree": 66
+        },
+        "joint": {
+          "loss": 1.0888503,
+          "rmse": 0.0372264,
+          "agree": 66
+        },
+        "interaction": {
+          "loss": 1.0260087,
+          "rmse": 0.0362768,
+          "agree": 65
+        },
+        "ridge": {
+          "loss": 1.037757,
+          "rmse": 0.0363452,
+          "agree": 66
+        },
+        "position": {
+          "loss": 1.0445189,
+          "rmse": 0.0366953,
+          "agree": 66
+        }
+      },
+      "comparisons": {
+        "sequence": {
+          "gain": 2.5069673,
+          "interval": [
+            0.3681856,
+            5.1871303
+          ],
+          "worst_omission": 1.4991082
+        },
+        "pcr": {
+          "gain": 2.7163261,
+          "interval": [
+            -0.8789727,
+            7.7843601
+          ],
+          "worst_omission": 0.7570144
+        },
+        "average": {
+          "gain": 2.3330172,
+          "interval": [
+            0.1192279,
+            5.7959155
+          ],
+          "worst_omission": 0.9277452
+        },
+        "joint": {
+          "gain": 4.071396,
+          "interval": [
+            1.1716543,
+            8.4761872
+          ],
+          "worst_omission": 2.2946808
+        },
+        "interaction": {
+          "gain": -1.8041003,
+          "interval": [
+            -12.1175729,
+            7.7884648
+          ],
+          "worst_omission": -4.850111
+        },
+        "ridge": {
+          "gain": -0.6515858,
+          "interval": [
+            -14.5003116,
+            12.0431132
+          ],
+          "worst_omission": -4.5365704
+        }
+      },
+      "uncalibrated": {
+        "sequence": {
+          "loss": 1.0406673,
+          "rmse": 0.0369992,
+          "agree": 66
+        },
+        "pcr": {
+          "loss": 1.0391496,
+          "rmse": 0.0363736,
+          "agree": 66
+        },
+        "average": {
+          "loss": 1.029393,
+          "rmse": 0.0365317,
+          "agree": 66
+        },
+        "position": {
+          "loss": 1.0077178,
+          "rmse": 0.0362817,
+          "agree": 66
+        }
+      },
+      "strata": {
+        "near": {
+          "sequence": 1.3840364,
+          "pcr": 1.5659684,
+          "average": 1.4525873,
+          "joint": 1.5427114,
+          "interaction": 0.7811093,
+          "ridge": 0.8996456,
+          "position": 1.1890517
+        },
+        "far": {
+          "sequence": 1.0429545,
+          "pcr": 1.0289305,
+          "average": 1.034641,
+          "joint": 1.0475902,
+          "interaction": 1.0482723,
+          "ridge": 1.0503126,
+          "position": 1.0313796
+        }
+      }
+    },
+    "SAS": {
+      "n": 115,
+      "chromosomes": 22,
+      "ends": 10,
+      "scores": {
+        "sequence": {
+          "loss": 0.8222261,
+          "rmse": 0.0286414,
+          "agree": 95
+        },
+        "pcr": {
+          "loss": 0.8644585,
+          "rmse": 0.0283738,
+          "agree": 95
+        },
+        "average": {
+          "loss": 0.824584,
+          "rmse": 0.0282669,
+          "agree": 95
+        },
+        "joint": {
+          "loss": 0.8303627,
+          "rmse": 0.0284903,
+          "agree": 95
+        },
+        "interaction": {
+          "loss": 0.8767148,
+          "rmse": 0.0306525,
+          "agree": 94
+        },
+        "ridge": {
+          "loss": 0.9363033,
+          "rmse": 0.0326733,
+          "agree": 95
+        },
+        "position": {
+          "loss": 0.8082615,
+          "rmse": 0.0284543,
+          "agree": 95
+        }
+      },
+      "comparisons": {
+        "sequence": {
+          "gain": 1.6983906,
+          "interval": [
+            -3.2356294,
+            6.5505475
+          ],
+          "worst_omission": -0.1967715
+        },
+        "pcr": {
+          "gain": 6.5008395,
+          "interval": [
+            -1.6392871,
+            15.0377984
+          ],
+          "worst_omission": 2.6597262
+        },
+        "average": {
+          "gain": 1.9794852,
+          "interval": [
+            -2.6655197,
+            7.7788606
+          ],
+          "worst_omission": -0.7772907
+        },
+        "joint": {
+          "gain": 2.6616389,
+          "interval": [
+            -1.7383931,
+            7.8554879
+          ],
+          "worst_omission": 0.354563
+        },
+        "interaction": {
+          "gain": 7.8079356,
+          "interval": [
+            0.9322113,
+            15.8344421
+          ],
+          "worst_omission": 5.2690649
+        },
+        "ridge": {
+          "gain": 13.6752559,
+          "interval": [
+            -0.8381695,
+            29.5527297
+          ],
+          "worst_omission": 6.2285003
+        }
+      },
+      "uncalibrated": {
+        "sequence": {
+          "loss": 0.8844045,
+          "rmse": 0.0297183,
+          "agree": 95
+        },
+        "pcr": {
+          "loss": 0.83555,
+          "rmse": 0.028184,
+          "agree": 95
+        },
+        "average": {
+          "loss": 0.8139826,
+          "rmse": 0.0283713,
+          "agree": 95
+        },
+        "position": {
+          "loss": 0.8181394,
+          "rmse": 0.0289196,
+          "agree": 95
+        }
+      },
+      "strata": {
+        "near": {
+          "sequence": 1.0808507,
+          "pcr": 1.3197409,
+          "average": 1.064387,
+          "joint": 1.0923378,
+          "interaction": 1.5546317,
+          "ridge": 2.275622,
+          "position": 0.943737
+        },
+        "far": {
+          "sequence": 0.7975952,
+          "pcr": 0.8210983,
+          "average": 0.8017456,
+          "joint": 0.8054127,
+          "interaction": 0.8121513,
+          "ridge": 0.8087492,
+          "position": 0.795359
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,446 @@
+{
+  "tuning": {
+    "plain": 0.1,
+    "plainC": 0.1,
+    "plainK": 0.1,
+    "plainCK": 0.1,
+    "rich": 0.1,
+    "richC": 0.1,
+    "richK": 0.01,
+    "richCK": 0.1,
+    "boost": 3,
+    "boostC": 2,
+    "boostK": 1,
+    "boostCK": 2,
+    "productCK": 0.1
+  },
+  "main": {
+    "n": 3418,
+    "events": 465,
+    "strata": 49,
+    "floor": 0.5845524,
+    "metrics": {
+      "plain": {
+        "mean": 0.1398135,
+        "auc": 0.7104854,
+        "brier": 0.1097576
+      },
+      "plainC": {
+        "mean": 0.141379,
+        "auc": 0.716227,
+        "brier": 0.1094483
+      },
+      "plainK": {
+        "mean": 0.1294,
+        "auc": 0.7247676,
+        "brier": 0.1078662
+      },
+      "plainCK": {
+        "mean": 0.130825,
+        "auc": 0.7285829,
+        "brier": 0.1076158
+      },
+      "rich": {
+        "mean": 0.1398135,
+        "auc": 0.7104854,
+        "brier": 0.1097576
+      },
+      "richC": {
+        "mean": 0.1346186,
+        "auc": 0.7174363,
+        "brier": 0.109291
+      },
+      "richK": {
+        "mean": 0.1253285,
+        "auc": 0.7315185,
+        "brier": 0.1072634
+      },
+      "richCK": {
+        "mean": 0.1324663,
+        "auc": 0.7287359,
+        "brier": 0.1075052
+      },
+      "boost": {
+        "mean": 0.1269854,
+        "auc": 0.689744,
+        "brier": 0.111492
+      },
+      "boostC": {
+        "mean": 0.1268595,
+        "auc": 0.7148641,
+        "brier": 0.1107553
+      },
+      "boostK": {
+        "mean": 0.1442774,
+        "auc": 0.6845737,
+        "brier": 0.1109763
+      },
+      "boostCK": {
+        "mean": 0.1254667,
+        "auc": 0.7151859,
+        "brier": 0.1087536
+      },
+      "productCK": {
+        "mean": 0.1312512,
+        "auc": 0.728127,
+        "brier": 0.1073584
+      }
+    },
+    "comparisons": {
+      "plain": {
+        "control": "plainK",
+        "gain": 0.232161,
+        "interval": [
+          0.1289802,
+          0.3282617
+        ]
+      },
+      "plainBase": {
+        "control": "plain",
+        "gain": 1.9513969,
+        "interval": [
+          1.3387389,
+          2.5860405
+        ]
+      },
+      "rich": {
+        "control": "richK",
+        "gain": -0.2253858,
+        "interval": [
+          -0.8062992,
+          0.3704291
+        ]
+      },
+      "richBase": {
+        "control": "rich",
+        "gain": 2.0521426,
+        "interval": [
+          1.1971476,
+          2.9222908
+        ]
+      },
+      "boost": {
+        "control": "boostC",
+        "gain": 1.8072656,
+        "interval": [
+          0.9444431,
+          2.4020148
+        ]
+      },
+      "boostBase": {
+        "control": "boost",
+        "gain": 2.4560839,
+        "interval": [
+          1.4572284,
+          3.505668
+        ]
+      },
+      "product-rich": {
+        "control": "richCK",
+        "gain": 0.1365758,
+        "interval": [
+          -0.0639197,
+          0.3423595
+        ]
+      },
+      "product-boost": {
+        "control": "boostCK",
+        "gain": 1.2829624,
+        "interval": [
+          0.5042598,
+          2.0266256
+        ]
+      }
+    },
+    "beaten": {
+      "C": 999,
+      "K": 999
+    }
+  },
+  "all": {
+    "n": 4458,
+    "events": 857,
+    "strata": 49,
+    "floor": 0.585913,
+    "metrics": {
+      "plain": {
+        "mean": 0.1680503,
+        "auc": 0.7418899,
+        "brier": 0.1397154
+      },
+      "plainC": {
+        "mean": 0.1693368,
+        "auc": 0.744675,
+        "brier": 0.1392974
+      },
+      "plainK": {
+        "mean": 0.1584775,
+        "auc": 0.7539206,
+        "brier": 0.1374655
+      },
+      "plainCK": {
+        "mean": 0.1596663,
+        "auc": 0.7556195,
+        "brier": 0.1371364
+      },
+      "rich": {
+        "mean": 0.1680503,
+        "auc": 0.7418899,
+        "brier": 0.1397154
+      },
+      "richC": {
+        "mean": 0.1645457,
+        "auc": 0.7462284,
+        "brier": 0.1389511
+      },
+      "richK": {
+        "mean": 0.1575782,
+        "auc": 0.7463229,
+        "brier": 0.1378994
+      },
+      "richCK": {
+        "mean": 0.1626675,
+        "auc": 0.7546406,
+        "brier": 0.1366498
+      },
+      "boost": {
+        "mean": 0.1538507,
+        "auc": 0.6808598,
+        "brier": 0.1465294
+      },
+      "boostC": {
+        "mean": 0.1523803,
+        "auc": 0.7327436,
+        "brier": 0.1429288
+      },
+      "boostK": {
+        "mean": 0.1666638,
+        "auc": 0.7274137,
+        "brier": 0.1423959
+      },
+      "boostCK": {
+        "mean": 0.152286,
+        "auc": 0.7364639,
+        "brier": 0.1402819
+      },
+      "productCK": {
+        "mean": 0.1615656,
+        "auc": 0.7554404,
+        "brier": 0.1364571
+      }
+    },
+    "comparisons": {
+      "plain": {
+        "control": "plainK",
+        "gain": 0.2394577,
+        "interval": [
+          0.1474428,
+          0.3284983
+        ]
+      },
+      "plainBase": {
+        "control": "plain",
+        "gain": 1.8459151,
+        "interval": [
+          1.2461357,
+          2.3641321
+        ]
+      },
+      "rich": {
+        "control": "richK",
+        "gain": 0.9061655,
+        "interval": [
+          0.4612114,
+          1.2955857
+        ]
+      },
+      "richBase": {
+        "control": "rich",
+        "gain": 2.1941763,
+        "interval": [
+          1.3613543,
+          2.947499
+        ]
+      },
+      "boost": {
+        "control": "boostK",
+        "gain": 1.4845782,
+        "interval": [
+          0.9097303,
+          1.9755186
+        ]
+      },
+      "boostBase": {
+        "control": "boost",
+        "gain": 4.2636471,
+        "interval": [
+          3.314153,
+          5.1510362
+        ]
+      },
+      "product-rich": {
+        "control": "richCK",
+        "gain": 0.1410288,
+        "interval": [
+          0.0087246,
+          0.2682091
+        ]
+      },
+      "product-boost": {
+        "control": "boostCK",
+        "gain": 2.7265468,
+        "interval": [
+          2.0214845,
+          3.3437411
+        ]
+      }
+    },
+    "beaten": {
+      "C": 999,
+      "K": 999
+    }
+  },
+  "raw": {
+    "n": 3418,
+    "events": 465,
+    "strata": 49,
+    "floor": 0.5845524,
+    "metrics": {
+      "plain": {
+        "mean": 0.1398135,
+        "auc": 0.7104854,
+        "brier": 0.1097576
+      },
+      "plainC": {
+        "mean": 0.141379,
+        "auc": 0.716227,
+        "brier": 0.1094483
+      },
+      "plainK": {
+        "mean": 0.1536134,
+        "auc": 0.7246161,
+        "brier": 0.1078634
+      },
+      "plainCK": {
+        "mean": 0.1548364,
+        "auc": 0.7286022,
+        "brier": 0.1076638
+      },
+      "rich": {
+        "mean": 0.1398135,
+        "auc": 0.7104854,
+        "brier": 0.1097576
+      },
+      "richC": {
+        "mean": 0.1346186,
+        "auc": 0.7174363,
+        "brier": 0.109291
+      },
+      "richK": {
+        "mean": 0.1383041,
+        "auc": 0.7373548,
+        "brier": 0.1069725
+      },
+      "richCK": {
+        "mean": 0.1461611,
+        "auc": 0.7318648,
+        "brier": 0.1067087
+      },
+      "boost": {
+        "mean": 0.1269854,
+        "auc": 0.689744,
+        "brier": 0.111492
+      },
+      "boostC": {
+        "mean": 0.1268595,
+        "auc": 0.7148641,
+        "brier": 0.1107553
+      },
+      "boostK": {
+        "mean": 0.1584764,
+        "auc": 0.689677,
+        "brier": 0.1112303
+      },
+      "boostCK": {
+        "mean": 0.1465563,
+        "auc": 0.721134,
+        "brier": 0.1094525
+      },
+      "productCK": {
+        "mean": 0.1481946,
+        "auc": 0.7313696,
+        "brier": 0.1066453
+      }
+    },
+    "comparisons": {
+      "plain": {
+        "control": "plainK",
+        "gain": 0.1850436,
+        "interval": [
+          0.0766981,
+          0.2896726
+        ]
+      },
+      "plainBase": {
+        "control": "plain",
+        "gain": 1.9076487,
+        "interval": [
+          1.2387963,
+          2.5687216
+        ]
+      },
+      "rich": {
+        "control": "richK",
+        "gain": 0.246538,
+        "interval": [
+          -0.4964664,
+          0.96199
+        ]
+      },
+      "richBase": {
+        "control": "rich",
+        "gain": 2.777775,
+        "interval": [
+          1.6988213,
+          3.8339598
+        ]
+      },
+      "boost": {
+        "control": "boostC",
+        "gain": 1.1762262,
+        "interval": [
+          -0.2574668,
+          2.1706185
+        ]
+      },
+      "boostBase": {
+        "control": "boost",
+        "gain": 1.8292141,
+        "interval": [
+          0.2227978,
+          3.4431472
+        ]
+      },
+      "product-rich": {
+        "control": "richCK",
+        "gain": 0.0594898,
+        "interval": [
+          -0.1385397,
+          0.250687
+        ]
+      },
+      "product-boost": {
+        "control": "boostCK",
+        "gain": 2.5648276,
+        "interval": [
+          1.5874999,
+          3.5679856
+        ]
+      }
+    },
+    "beaten": {
+      "C": 999,
+      "K": 999
+    }
+  }
+}

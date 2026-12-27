@@ -1,0 +1,7 @@
+# Follow-up after viewing the first three cohorts
+
+The German leukocyte result for the Chinese slope improved from +0.85% to +4.90% when both ratios used B2M. Using 36B4 twice instead gave −0.13%. Picking B2M on these data could be misleading. Test a balanced crossover that counts each reference equally for each marker and changes only whether the references coincide.
+
+Average the two squared losses per participant under matched references and compare with the average under opposite references. Compute errors separately before averaging. Include both a fixed imported slope and local refits for each assignment. Use the same rank transform and age adjustment as before. Bootstrap participants with both assignments kept together. Check fixed-slope paired loss differences by expanding the square. Check a raw log scale version and the exact algebra it implies. Repeat on the German cell-free measurements with four observed cycle values. Those are a different material in overlapping people from the same laboratory, with substantial missingness and poor assay reliability. Their results have not yet been calculated. Report both and a robust subset within three scaled median absolute deviations for each material.
+
+The calculated marker under a swapped reference is a counterfactual data transformation. There is no reason to use it in practice. This exercise cannot identify the amount of actual measurement error or prove any particular biological mechanism.

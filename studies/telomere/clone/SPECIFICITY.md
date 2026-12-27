@@ -1,0 +1,5 @@
+# Does any signature work?
+
+Additional exploratory test after the UK, Spanish and German results. The UK tables used here give only one signature in this format. Use all 48 PCAWG fractions in Spain and Germany. Do not choose a replacement by test score. For each fraction, add it alone to the three shared controls in the fully frozen Spain–Germany comparison, and fit locally with nested tuning. Use error variance and raw MSE. Report how many give a larger point gain. Include constant columns as ties with baseline. Fractions are compositional and dependent. A rank is descriptive.
+
+Also include all other 47 fractions together with the same three covariates and add SBS9 last. Those 47 sum to one minus SBS9. This is a diagnostic for regularization and representation. Any gain here cannot be new information. For a less redundant comparison, include only SBS1 and SBS5 with the shared predictors, then add SBS9, using the nested analysis within each study. Check whether adding SBS9 helps after adjusting for those clock-like patterns. Report both studies even if inconsistent.

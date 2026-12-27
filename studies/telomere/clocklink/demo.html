@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six perfect predictions · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+:root{--ink:#152c2c;--quiet:#48615e;--mint:#006f60;--bg:#f6f6ef;--faint:#dce4de;--orange:#ae482a;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);margin:0;font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main,header{max-width:860px;margin:auto;padding-inline:clamp(14px,4vw,38px)}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:20px;border-bottom:1px solid #ccd6cc;view-transition-name:brand}
+header strong{font-size:18px;letter-spacing:-.045em}
+.mono,header span,h3,.header,.count{font:600 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.065em}
+header span{color:var(--mint)}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.044em;font-weight:500;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,63px);margin:32px 0 14px} h2{font-size:clamp(26px,4vw,38px);margin:8px 0 12px}
+p{max-width:69ch;margin:10px 0 16px;color:var(--quiet);text-wrap:pretty}b{color:var(--ink)}
+a{color:var(--mint);text-underline-offset:3px}
+h3{color:var(--mint);margin:0}
+section.study{border-top:1px solid #c6d1c7;padding-block:26px 12px;margin-top:26px}
+.lab{background:#fff;padding:clamp(14px,3.5vw,26px);border-radius:18px;border:1px solid var(--faint);margin:20px 0 12px}
+.controls{display:none;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.ready .controls{display:flex}
+button{font:600 14px/1.2 var(--mono);border:0;padding:10px 14px;color:var(--ink);background:transparent;position:relative;isolation:isolate;cursor:pointer}
+button:before{content:"";position:absolute;inset:0;background:var(--ink);border-radius:20px;z-index:-1;opacity:0;transform:scale(.94)}
+button[aria-pressed=true]{color:white}
+button[aria-pressed=true]:before{opacity:1;transform:scale(1)}
+button:focus-visible{outline:3px solid #f59960;outline-offset:1px;border-radius:15px}
+.choices{background:#edf1eb;border-radius:28px;display:flex;padding:3px}
+.layer{display:none;opacity:0}
+.layer[aria-hidden=false]{display:block;opacity:1;transform:none}
+.ready .layers{display:grid}
+.ready .layer{display:block;grid-area:1/1}
+.row{display:grid;grid-template-columns:155px 1fr 60px 58px;gap:12px;min-height:47px;align-items:center;border-bottom:1px solid #e6ece7;font-size:14px}
+.row strong,.row small,.row span:nth-last-child(-n+2){font:600 15px/1 var(--mono);text-align:right}
+.row small{font-size:13px;color:var(--quiet)}
+.row.header span{font:inherit}
+.row.header{font-size:10px;color:var(--quiet);min-height:28px}
+.track{height:12px;background:#edf1ec;border-radius:3px}
+.track i{display:block;width:var(--w);height:100%;background:#889c99;border-radius:3px}
+.activity b,.activity strong{color:var(--mint)}
+.activity .track i{background:var(--mint)}
+.count{font-weight:500;color:var(--quiet);font-size:11px;text-transform:none;letter-spacing:0;margin-top:13px}
+.note{font-size:14px}
+.grids{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.grids>div{display:flex;gap:14px;align-items:center;background:#e7ece4;border-radius:15px;padding:17px}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;width:85px;flex:none}
+.grid i{aspect-ratio:1;background:#c9d2c8;border-radius:2px}
+.grid i:nth-child(-n+2){background:var(--mint)}
+.many i:nth-child(-n+30){background:var(--orange)}
+.grids strong{font:500 28px Georgia,serif;display:block;letter-spacing:-.035em}
+.grids small{font-size:13px;color:var(--quiet);line-height:1.32;display:block;margin-top:5px}
+aside{background:var(--ink);color:#fff;border-radius:16px;padding:23px;margin-top:12px}
+aside p,aside b{color:#ecf2ec}aside p{margin-bottom:0}aside h3{color:#9bdccd}
+footer{padding-block:22px 38px;font-size:13px;color:var(--quiet)}
+@media(max-width:640px){.grids>div{display:block;padding:15px}.grid{margin-bottom:11px}.row{grid-template-columns:120px 1fr 45px 41px;gap:7px}.row b,.row small,.row strong{font-size:12px}.hint{visibility:hidden;white-space:nowrap;width:0}.count{font-size:10.5px}.controls{font-size:14px}body{font-size:15px}.grids strong{font-size:24px}}
+@media(max-width:395px){.row{grid-template-columns:84px 1fr 42px 39px;gap:5px}.header{letter-spacing:0}header span{font-size:9px}button{padding-inline:13px}}
+@media(prefers-reduced-motion:no-preference){
+@keyframes appear{from{opacity:0;transform:translateY(4px)}}
+main{animation:appear .22s ease-out}
+.layer,button:before{transition:opacity .19s,transform .19s}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.layer{transform:none}}
+</style>
+<header><strong>BioTwinBench</strong><span>TeloBench / Research</span></header>
+<main>
+<h1>Three tied at 6/6.<br>Which holds up?</h1>
+<p>Six donors each supplied two cell populations. The one with detectable telomerase activity grew more in <b>all six pairs</b>. Two other markers we found afterward tied that result. Try giving each model fewer examples to learn from.</p>
+<div class="lab">
+<div class="controls"><b>Donors held out</b><div class="choices" role="group" aria-label="Number of donors held out"><button aria-pressed="true">1</button><button aria-pressed="false">2</button><button aria-pressed="false">3</button><button aria-pressed="false">4</button></div></div>
+<div class="layers" aria-live="polite"><section class="layer" aria-hidden="false" aria-label="Hold out 1"><div class="row header"><span>Predictor</span><span class="hint">Shorter is better</span><span>Error</span><span>Right</span></div><div class="row activity"><b>Telomerase activity</b><span class="track"><i style="--w:13.900%"></i></span><strong>2.78</strong><small>6/6</small></div><div class="row CD73"><b>CD73</b><span class="track"><i style="--w:13.900%"></i></span><strong>2.78</strong><small>6/6</small></div><div class="row CD105"><b>CD105</b><span class="track"><i style="--w:13.900%"></i></span><strong>2.78</strong><small>6/6</small></div><div class="count">6 splits × 1 held out = 6 predictions from the same six donors</div></section><section class="layer" aria-hidden="true" aria-label="Hold out 2"><div class="row header"><span>Predictor</span><span class="hint">Shorter is better</span><span>Error</span><span>Right</span></div><div class="row activity"><b>Telomerase activity</b><span class="track"><i style="--w:13.900%"></i></span><strong>2.78</strong><small>30/30</small></div><div class="row CD73"><b>CD73</b><span class="track"><i style="--w:27.650%"></i></span><strong>5.53</strong><small>28/30</small></div><div class="row CD105"><b>CD105</b><span class="track"><i style="--w:27.667%"></i></span><strong>5.53</strong><small>28/30</small></div><div class="count">15 splits × 2 held out = 30 predictions from the same six donors</div></section><section class="layer" aria-hidden="true" aria-label="Hold out 3"><div class="row header"><span>Predictor</span><span class="hint">Shorter is better</span><span>Error</span><span>Right</span></div><div class="row activity"><b>Telomerase activity</b><span class="track"><i style="--w:14.000%"></i></span><strong>2.80</strong><small>60/60</small></div><div class="row CD73"><b>CD73</b><span class="track"><i style="--w:54.522%"></i></span><strong>10.90</strong><small>48/60</small></div><div class="row CD105"><b>CD105</b><span class="track"><i style="--w:41.511%"></i></span><strong>8.30</strong><small>52/60</small></div><div class="count">20 splits × 3 held out = 60 predictions from the same six donors</div></section><section class="layer" aria-hidden="true" aria-label="Hold out 4"><div class="row header"><span>Predictor</span><span class="hint">Shorter is better</span><span>Error</span><span>Right</span></div><div class="row activity"><b>Telomerase activity</b><span class="track"><i style="--w:14.667%"></i></span><strong>2.93</strong><small>60/60</small></div><div class="row CD73"><b>CD73</b><span class="track"><i style="--w:94.933%"></i></span><strong>18.99</strong><small>36/60</small></div><div class="row CD105"><b>CD105</b><span class="track"><i style="--w:68.667%"></i></span><strong>13.73</strong><small>44/60</small></div><div class="count">15 splits × 4 held out = 60 predictions from the same six donors</div></section></div>
+</div>
+<p class="note"><b>Error</b> is the average miss in the growth gap, measured in population doublings. Lower is better. <b>Right</b> counts correct calls about which population grew more. Every split reuses the same six donors. Holding out four leaves two for training.</p>
+<p class="note">Activity uses the average gap in training. CD73 and CD105 use the distance from a fitted marker value. We picked those markers after seeing all the outcomes. Choosing the marker inside each training set got only <b>3 of 6</b> right when we held out one donor.</p>
+<section class="study"><h3>01 / Selection</h3><h2>How easy is a perfect score?</h2>
+<p>Keep each gap the same size, but swap which population grew more. Six independent choices give 64 possible orderings. Each colored square counts one ordering that a rule can fit perfectly when we hold out one donor at a time.</p>
+<div class="grids"><div><div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><strong>2 / 64</strong><small>Test the one activity rule</small></div></div><div><div class="grid many" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><strong>30 / 64</strong><small>Search 12 markers and report any perfect result</small></div></div></div>
+<p class="note">This counts the room for cherry-picking. The activity rule can learn either sign. The study did not randomly assign activity, and the selection of the six pairs from 117 screened clones is unclear.</p>
+</section>
+<aside><h3>02 / Timing</h3><h2>Growth had already begun.</h2>
+<p>The published total includes growth before the assay. In a different test of <b>future growth</b> in disc cells from 14 people, early activity reduced squared error by 20.3% against age alone. With prior growth in the baseline, the gain fell to <b>1.5%</b>. The 95% interval ran from a 40.4% loss to a 30.6% gain.</p></aside>
+<section class="study"><h3>03 / From cells to people</h3><h2>Does the relationship travel?</h2><p>We also tested a different link in 74 mothers and 275 Swedish adults. Adding early telomere length to the two starting methylation clocks failed to improve later clock forecasts on average in either cohort. These clocks estimate aspects of aging from DNA methylation.</p>
+<p class="note">Telomerase activity and telomere length are distinct measurements. None of these tests establish a treatment effect, a role for polymerase errors, or a way to change cancer risk.</p></section>
+<footer>Retrospective study · Excluded from rankings<br>Sources &nbsp; <a href="https://doi.org/10.3389/fcell.2022.890574">Shi</a> · <a href="https://doi.org/10.1371/journal.pone.0144177">Lee</a> · <a href="https://doi.org/10.1016/j.isci.2026.116546">Etzel</a> · <a href="https://doi.org/10.7554/eLife.51507">Li</a></footer>
+</main>
+<script>
+const buttons=[...document.querySelectorAll('button')], screens=[...document.querySelectorAll('.layer')];
+buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ screens.forEach((s,j)=>s.setAttribute('aria-hidden',j!==i));
+}));
+document.documentElement.classList.add('ready')
+</script></html>

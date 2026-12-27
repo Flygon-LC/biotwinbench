@@ -1,0 +1,19 @@
+# Does a link between two blood measurements survive a change of assay?
+
+Local analysis plan. This is retrospective and unranked. I searched open supplements for paired markers and follow-up. Before fixing this plan I had seen paper conclusions (including a positive German vascular association, mixed maternal findings and an Italian signal for methylation age), assay methods, headers, marginal ranges and counts. I have not computed cross-marker or outcome fits. This is a local analysis boundary, without an external timestamp. No earlier negative results will be replaced.
+
+## Cross-study test
+
+Use the maternal blood measurements in PMC9195426 (China) to learn a fixed standardized slope from mitochondrial DNA abundance to relative telomere length. Test that slope separately in older German cardiovascular patients (PMC10277745, separate nuclear references) and Italian women before IVF (PMC8786209, shared reference). Rank-normalize marker distributions separately per study. Predict relative position within a measured batch. This requires its two marginal distributions. It does not predict an absolute lab value for one new patient.
+
+For each cohort with both finite measurements and age, use five folds repeated ten times. Estimate separate age and age-squared trends for the two markers on training people. Use the adjusted source slope unchanged on the test cohort residuals. Compare against age alone and refitting the link locally. Record all six directions. Primary success requires lower squared error than age alone with positive lower paired 95% bound in BOTH China-out transfers. Require a comparable or better result than local refitting to claim an advantage for the simulator. Shuffle the mitochondrial residual within age bands as a pairing check.
+
+## Specificity
+
+In the German leukocyte rows with all four cycle readings, compute both log ratios with the published references, both with references swapped, and both ways of sharing one reference. Match people throughout. Check whether the gain persists after adjusting both markers for both references, and after excluding cycles outside three median absolute deviations scaled to SD. To measure induced dependence directly, independently shuffle the two target cycles keeping both nuclear reference readings paired. Compare induced rank correlations with and without a shared reference. This is a sensitivity experiment. No synthetic manipulation estimates the actual fraction of assay error.
+
+## Does the link help with an outcome?
+
+Test later live birth (Italian LBR, squared probability error) and, separately, concurrent German flow-mediated dilation (FMD, squared error in percentage points). Use only age and sex in Germany. In Italy use both ages, BMI, smoking, previous births and cycles, FSH with a missingness flag, and AFC. Include a sensitivity with DNAm age as an extra comparator. No treatment or post-baseline features. Cross-fit all preprocessing, repeated five-fold CV with four-fold inner regularization selection. Use regularized logistic or linear regression. Compare baseline, each marker separately, both markers, the shared axis and a link model adding the product and absolute deviation from the Chinese prediction to both markers. Compare with a flexible quadratic refit using the same information. The Chinese link uses no Italian or German outcomes. Endpoints have no common units or shared outcome training.
+
+Record paired intervals by resampling people 4,000 times after averaging losses from repeated held-out predictions within person. These condition on the fits and source slope. Report absolute performance and failures. Require improved held-out error against baseline, both-marker refit and flexible refit with lower 95% bounds above zero on both outcomes to claim a consistent downstream gain. No individual probabilities or advice. No clinical, interventional, mechanistic or telomerase safety claims.

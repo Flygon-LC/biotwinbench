@@ -1,0 +1,1734 @@
+{
+  "destinations": {
+    "US": {
+      "endpoints": 24,
+      "families": 11,
+      "scores": {
+        "control": {
+          "deviance": 45.740747,
+          "mae": 1.214854
+        },
+        "direct": {
+          "deviance": 53.943691,
+          "mae": 1.797409
+        },
+        "constant": {
+          "deviance": 49.419066,
+          "mae": 1.400212
+        },
+        "mix": {
+          "deviance": 67.036264,
+          "mae": 1.945564
+        },
+        "source": {
+          "deviance": 68.426299,
+          "mae": 1.974256
+        },
+        "population": {
+          "deviance": 62.483801,
+          "mae": 1.855023
+        },
+        "full": {
+          "deviance": 63.862118,
+          "mae": 1.888325
+        },
+        "pgs": {
+          "deviance": 64.792141,
+          "mae": 1.901492
+        },
+        "residual": {
+          "deviance": 67.052419,
+          "mae": 1.949793
+        },
+        "flex_source": {
+          "deviance": 89.98146,
+          "mae": 2.337518
+        },
+        "flex_full": {
+          "deviance": 63.566212,
+          "mae": 1.882343
+        }
+      },
+      "comparisons": {
+        "source_vs_mix": {
+          "gain": -2.073557,
+          "interval": [
+            -6.534784,
+            1.748846
+          ],
+          "worst_drop": -3.336791,
+          "best_drop": 1.041522,
+          "families_better": 9,
+          "shuffle_p": 0.893,
+          "pass": false
+        },
+        "source_vs_control": {
+          "gain": -49.595937,
+          "interval": [
+            -237.266232,
+            -2.948394
+          ],
+          "worst_drop": -84.949404,
+          "best_drop": -6.773712,
+          "families_better": 0,
+          "pass": false
+        },
+        "source_vs_direct": {
+          "gain": -26.847641,
+          "interval": [
+            -117.691375,
+            29.526007
+          ],
+          "worst_drop": -37.920748,
+          "best_drop": 4.159884,
+          "families_better": 5,
+          "pass": false
+        },
+        "full_vs_source": {
+          "gain": 6.670215,
+          "interval": [
+            2.663038,
+            11.207912
+          ],
+          "worst_drop": 3.519122,
+          "best_drop": 8.332018,
+          "families_better": 10,
+          "shuffle_p": 0.165,
+          "pass": false
+        },
+        "flex_full_vs_flex_source": {
+          "gain": 29.356323,
+          "interval": [
+            2.628956,
+            50.145472
+          ],
+          "worst_drop": 3.477353,
+          "best_drop": 36.768905,
+          "families_better": 10,
+          "pass": true
+        },
+        "full_vs_mix": {
+          "gain": 4.734968,
+          "interval": [
+            3.552677,
+            6.464375
+          ],
+          "worst_drop": 4.523992,
+          "best_drop": 5.273249,
+          "families_better": 11,
+          "pass": false
+        },
+        "full_vs_population": {
+          "gain": -2.205879,
+          "interval": [
+            -7.163249,
+            1.625849
+          ],
+          "worst_drop": -3.582616,
+          "best_drop": 0.948426,
+          "families_better": 7,
+          "pass": false
+        },
+        "full_vs_direct": {
+          "gain": -18.386631,
+          "interval": [
+            -108.153916,
+            32.843546
+          ],
+          "worst_drop": -28.548399,
+          "best_drop": 12.145299,
+          "families_better": 5,
+          "pass": false
+        },
+        "full_vs_control": {
+          "gain": -39.617567,
+          "interval": [
+            -199.68019,
+            0.565476
+          ],
+          "worst_drop": -69.539386,
+          "best_drop": -3.016215,
+          "families_better": 4,
+          "pass": false
+        },
+        "full_vs_constant": {
+          "gain": -29.225666,
+          "interval": [
+            -159.920934,
+            8.250534
+          ],
+          "worst_drop": -49.761534,
+          "best_drop": 4.338815,
+          "families_better": 9,
+          "pass": false
+        },
+        "full_vs_pgs": {
+          "gain": 1.435395,
+          "interval": [
+            0.157041,
+            2.572581
+          ],
+          "worst_drop": 0.76769,
+          "best_drop": 1.75824,
+          "families_better": 9,
+          "pass": false
+        },
+        "full_vs_residual": {
+          "gain": 4.757921,
+          "interval": [
+            1.93636,
+            7.902895
+          ],
+          "worst_drop": 2.648813,
+          "best_drop": 6.043916,
+          "families_better": 10,
+          "pass": false
+        }
+      },
+      "penalties": {
+        "constant": {
+          "blood": 0.1,
+          "bone": 0.1,
+          "digestive": 0.1,
+          "endocrine": 0.1,
+          "female": 0.1,
+          "head": 0.1,
+          "liver": 0.1,
+          "lung": 0.1,
+          "male": 0.1,
+          "skin": 0.1,
+          "urinary": 0.1
+        },
+        "mix": {
+          "blood": 1000.0,
+          "bone": 1000.0,
+          "digestive": 1000.0,
+          "endocrine": 1000.0,
+          "female": 1000.0,
+          "head": 1000.0,
+          "liver": 100.0,
+          "lung": 1000.0,
+          "male": 1000.0,
+          "skin": 1000.0,
+          "urinary": 1000.0
+        },
+        "source": {
+          "blood": 1000.0,
+          "bone": 1000.0,
+          "digestive": 1000.0,
+          "endocrine": 1000.0,
+          "female": 1000.0,
+          "head": 1000.0,
+          "liver": 100.0,
+          "lung": 1000.0,
+          "male": 1000.0,
+          "skin": 1000.0,
+          "urinary": 1000.0
+        },
+        "population": {
+          "blood": 1000.0,
+          "bone": 1000.0,
+          "digestive": 1000.0,
+          "endocrine": 1000.0,
+          "female": 1000.0,
+          "head": 1000.0,
+          "liver": 100.0,
+          "lung": 1000.0,
+          "male": 1000.0,
+          "skin": 1000.0,
+          "urinary": 1000.0
+        },
+        "full": {
+          "blood": 1000.0,
+          "bone": 1000.0,
+          "digestive": 1000.0,
+          "endocrine": 1000.0,
+          "female": 1000.0,
+          "head": 1000.0,
+          "liver": 100.0,
+          "lung": 1000.0,
+          "male": 1000.0,
+          "skin": 1000.0,
+          "urinary": 1000.0
+        },
+        "pgs": {
+          "blood": 1000.0,
+          "bone": 1000.0,
+          "digestive": 1000.0,
+          "endocrine": 1000.0,
+          "female": 1000.0,
+          "head": 1000.0,
+          "liver": 100.0,
+          "lung": 1000.0,
+          "male": 1000.0,
+          "skin": 1000.0,
+          "urinary": 1000.0
+        },
+        "residual": {
+          "blood": 1000.0,
+          "bone": 1000.0,
+          "digestive": 1000.0,
+          "endocrine": 1000.0,
+          "female": 1000.0,
+          "head": 1000.0,
+          "liver": 100.0,
+          "lung": 1000.0,
+          "male": 1000.0,
+          "skin": 1000.0,
+          "urinary": 1000.0
+        },
+        "flex_source": {
+          "blood": 1000.0,
+          "bone": 1000.0,
+          "digestive": 1000.0,
+          "endocrine": 1000.0,
+          "female": 1000.0,
+          "head": 1000.0,
+          "liver": 10.0,
+          "lung": 1000.0,
+          "male": 1000.0,
+          "skin": 1000.0,
+          "urinary": 1000.0
+        },
+        "flex_full": {
+          "blood": 1000.0,
+          "bone": 1000.0,
+          "digestive": 1000.0,
+          "endocrine": 1000.0,
+          "female": 1000.0,
+          "head": 1000.0,
+          "liver": 100.0,
+          "lung": 1000.0,
+          "male": 1000.0,
+          "skin": 1000.0,
+          "urinary": 1000.0
+        }
+      },
+      "contributions": {
+        "blood": {
+          "control": 5.538799,
+          "direct": 6.920778,
+          "constant": 5.819129,
+          "mix": 5.827794,
+          "source": 5.808546,
+          "population": 5.450752,
+          "full": 5.436025,
+          "pgs": 5.47631,
+          "residual": 5.753772,
+          "flex_source": 5.819314,
+          "flex_full": 5.445315
+        },
+        "bone": {
+          "control": 4.439849,
+          "direct": 6.312296,
+          "constant": 4.967984,
+          "mix": 5.713556,
+          "source": 5.748401,
+          "population": 5.608929,
+          "full": 5.646754,
+          "pgs": 5.534892,
+          "residual": 5.857113,
+          "flex_source": 6.191823,
+          "flex_full": 6.083013
+        },
+        "digestive": {
+          "control": 1.858084,
+          "direct": 1.698653,
+          "constant": 1.989723,
+          "mix": 1.930134,
+          "source": 1.892556,
+          "population": 1.947703,
+          "full": 1.909835,
+          "pgs": 1.894,
+          "residual": 1.909242,
+          "flex_source": 1.903513,
+          "flex_full": 1.92217
+        },
+        "endocrine": {
+          "control": 3.60047,
+          "direct": 3.390268,
+          "constant": 4.000368,
+          "mix": 3.878585,
+          "source": 3.877021,
+          "population": 3.575899,
+          "full": 3.579514,
+          "pgs": 3.702409,
+          "residual": 3.739656,
+          "flex_source": 3.87422,
+          "flex_full": 3.577349
+        },
+        "female": {
+          "control": 0.205889,
+          "direct": 2.920497,
+          "constant": 0.531388,
+          "mix": 0.401323,
+          "source": 0.378356,
+          "population": 0.393106,
+          "full": 0.368982,
+          "pgs": 0.376659,
+          "residual": 0.370355,
+          "flex_source": 0.378877,
+          "flex_full": 0.370675
+        },
+        "head": {
+          "control": 3.74246,
+          "direct": 7.103154,
+          "constant": 3.791089,
+          "mix": 3.909322,
+          "source": 3.823481,
+          "population": 3.726811,
+          "full": 3.649358,
+          "pgs": 3.69423,
+          "residual": 3.772981,
+          "flex_source": 3.707821,
+          "flex_full": 3.539687
+        },
+        "liver": {
+          "control": 0.422495,
+          "direct": 14.493854,
+          "constant": 0.616465,
+          "mix": 18.139009,
+          "source": 20.03832,
+          "population": 15.35164,
+          "full": 17.176971,
+          "pgs": 17.745824,
+          "residual": 19.097023,
+          "flex_source": 40.84468,
+          "flex_full": 16.138091
+        },
+        "lung": {
+          "control": 19.040713,
+          "direct": 2.41876,
+          "constant": 19.192965,
+          "mix": 19.249263,
+          "source": 19.044746,
+          "population": 18.782381,
+          "full": 18.595044,
+          "pgs": 18.75127,
+          "residual": 18.873449,
+          "flex_source": 19.381833,
+          "flex_full": 18.925295
+        },
+        "male": {
+          "control": 1.551714,
+          "direct": 1.193393,
+          "constant": 2.126567,
+          "mix": 1.947354,
+          "source": 1.805635,
+          "population": 1.85516,
+          "full": 1.723596,
+          "pgs": 1.786824,
+          "residual": 1.73904,
+          "flex_source": 1.906535,
+          "flex_full": 1.823358
+        },
+        "skin": {
+          "control": 0.130618,
+          "direct": 3.452542,
+          "constant": 0.544724,
+          "mix": 0.385,
+          "source": 0.375,
+          "population": 0.286418,
+          "full": 0.288785,
+          "pgs": 0.314096,
+          "residual": 0.337749,
+          "flex_source": 0.362988,
+          "flex_full": 0.276403
+        },
+        "urinary": {
+          "control": 5.209657,
+          "direct": 4.039495,
+          "constant": 5.838665,
+          "mix": 5.654925,
+          "source": 5.634239,
+          "population": 5.505001,
+          "full": 5.487255,
+          "pgs": 5.515628,
+          "residual": 5.602038,
+          "flex_source": 5.609856,
+          "flex_full": 5.464856
+        }
+      },
+      "predictions": {
+        "fibrosis": {
+          "control": 1.419241,
+          "direct": 12.5768,
+          "constant": 1.40723,
+          "mix": 1.412427,
+          "source": 1.431639,
+          "population": 1.463118,
+          "full": 1.481441,
+          "pgs": 1.466053,
+          "residual": 1.4481,
+          "flex_source": 1.401312,
+          "flex_full": 1.450482
+        },
+        "liver": {
+          "control": 17.776794,
+          "direct": 34.986188,
+          "constant": 19.461714,
+          "mix": 37.19217,
+          "source": 38.557471,
+          "population": 35.378228,
+          "full": 36.744053,
+          "pgs": 37.11647,
+          "residual": 37.973572,
+          "flex_source": 49.978702,
+          "flex_full": 36.019009
+        },
+        "aplastic": {
+          "control": 2.05908,
+          "direct": 1.737756,
+          "constant": 2.283042,
+          "mix": 2.416755,
+          "source": 2.402163,
+          "population": 2.626574,
+          "full": 2.60685,
+          "pgs": 2.491314,
+          "residual": 2.520812,
+          "flex_source": 2.385828,
+          "flex_full": 2.588762
+        },
+        "mouth": {
+          "control": 0.859274,
+          "direct": 5.145526,
+          "constant": 0.939338,
+          "mix": 0.848853,
+          "source": 0.884234,
+          "population": 0.877386,
+          "full": 0.911989,
+          "pgs": 0.910834,
+          "residual": 0.886051,
+          "flex_source": 0.939226,
+          "flex_full": 0.967679
+        },
+        "upperGI": {
+          "control": 0.723577,
+          "direct": 0.248714,
+          "constant": 0.795067,
+          "mix": 0.765722,
+          "source": 0.751582,
+          "population": 0.781683,
+          "full": 0.76749,
+          "pgs": 0.768204,
+          "residual": 0.751309,
+          "flex_source": 0.751942,
+          "flex_full": 0.768371
+        },
+        "colon": {
+          "control": 1.923382,
+          "direct": 2.046156,
+          "constant": 2.111592,
+          "mix": 2.036999,
+          "source": 2.039894,
+          "population": 2.023218,
+          "full": 2.02596,
+          "pgs": 2.039999,
+          "residual": 2.025538,
+          "flex_source": 2.03532,
+          "flex_full": 2.021737
+        },
+        "rectum": {
+          "control": 0.87731,
+          "direct": 0.206421,
+          "constant": 0.963882,
+          "mix": 0.928726,
+          "source": 0.905514,
+          "population": 0.942321,
+          "full": 0.919355,
+          "pgs": 0.911476,
+          "residual": 0.913944,
+          "flex_source": 0.91116,
+          "flex_full": 0.925797
+        },
+        "hepatobiliary": {
+          "control": 1.250907,
+          "direct": 2.446886,
+          "constant": 1.387549,
+          "mix": 1.114277,
+          "source": 1.237737,
+          "population": 1.235085,
+          "full": 1.352078,
+          "pgs": 1.331872,
+          "residual": 1.273947,
+          "flex_source": 1.161092,
+          "flex_full": 1.341681
+        },
+        "respiratory": {
+          "control": 2.732414,
+          "direct": 2.211626,
+          "constant": 2.709511,
+          "mix": 2.600344,
+          "source": 2.598177,
+          "population": 2.536918,
+          "full": 2.535175,
+          "pgs": 2.537418,
+          "residual": 2.595099,
+          "flex_source": 2.59005,
+          "flex_full": 2.52789
+        },
+        "connective": {
+          "control": 0.433287,
+          "direct": 0.589396,
+          "constant": 0.422145,
+          "mix": 0.425088,
+          "source": 0.427715,
+          "population": 0.404865,
+          "full": 0.407498,
+          "pgs": 0.414633,
+          "residual": 0.419871,
+          "flex_source": 0.437608,
+          "flex_full": 0.416899
+        },
+        "bone": {
+          "control": 0.263236,
+          "direct": 1.0016,
+          "constant": 0.256459,
+          "mix": 0.261229,
+          "source": 0.267496,
+          "population": 0.253931,
+          "full": 0.259878,
+          "pgs": 0.263444,
+          "residual": 0.263712,
+          "flex_source": 0.28376,
+          "flex_full": 0.275423
+        },
+        "melanoma": {
+          "control": 2.004114,
+          "direct": 0.383267,
+          "constant": 2.2378,
+          "mix": 2.14948,
+          "source": 2.084252,
+          "population": 1.96035,
+          "full": 1.90443,
+          "pgs": 1.961864,
+          "residual": 2.019196,
+          "flex_source": 2.097583,
+          "flex_full": 1.91773
+        },
+        "breast": {
+          "control": 4.797076,
+          "direct": 5.346588,
+          "constant": 5.31044,
+          "mix": 5.131899,
+          "source": 5.142715,
+          "population": 5.085993,
+          "full": 5.096409,
+          "pgs": 5.120816,
+          "residual": 5.117302,
+          "flex_source": 5.131426,
+          "flex_full": 5.085184
+        },
+        "gynecologic": {
+          "control": 2.365687,
+          "direct": 0.504442,
+          "constant": 2.62398,
+          "mix": 2.529012,
+          "source": 2.459782,
+          "population": 2.557677,
+          "full": 2.489627,
+          "pgs": 2.481272,
+          "residual": 2.469231,
+          "flex_source": 2.474594,
+          "flex_full": 2.506101
+        },
+        "male": {
+          "control": 4.276616,
+          "direct": 0.828072,
+          "constant": 4.775124,
+          "mix": 4.62444,
+          "source": 4.502462,
+          "population": 4.545393,
+          "full": 4.430585,
+          "pgs": 4.486067,
+          "residual": 4.444191,
+          "flex_source": 4.589578,
+          "flex_full": 4.517864
+        },
+        "urinary": {
+          "control": 2.580398,
+          "direct": 2.005039,
+          "constant": 2.888671,
+          "mix": 2.798694,
+          "source": 2.78856,
+          "population": 2.725232,
+          "full": 2.716534,
+          "pgs": 2.73044,
+          "residual": 2.772784,
+          "flex_source": 2.776614,
+          "flex_full": 2.705554
+        },
+        "eye": {
+          "control": 0.117232,
+          "direct": 1.247398,
+          "constant": 0.12822,
+          "mix": 0.122937,
+          "source": 0.129473,
+          "population": 0.119881,
+          "full": 0.126068,
+          "pgs": 0.128166,
+          "residual": 0.127255,
+          "flex_source": 0.143255,
+          "flex_full": 0.139383
+        },
+        "nervous": {
+          "control": 1.195082,
+          "direct": 1.002337,
+          "constant": 1.306138,
+          "mix": 1.258168,
+          "source": 1.255315,
+          "population": 1.208247,
+          "full": 1.206383,
+          "pgs": 1.225162,
+          "residual": 1.234775,
+          "flex_source": 1.249852,
+          "flex_full": 1.201548
+        },
+        "endocrine": {
+          "control": 1.788544,
+          "direct": 1.684765,
+          "constant": 1.985758,
+          "mix": 1.92573,
+          "source": 1.924959,
+          "population": 1.776417,
+          "full": 1.778201,
+          "pgs": 1.838843,
+          "residual": 1.857218,
+          "flex_source": 1.923578,
+          "flex_full": 1.777133
+        },
+        "skin": {
+          "control": 11.137925,
+          "direct": 10.751716,
+          "constant": 12.340008,
+          "mix": 11.969792,
+          "source": 11.962299,
+          "population": 11.709128,
+          "full": 11.704075,
+          "pgs": 11.794252,
+          "residual": 11.86581,
+          "flex_source": 11.925288,
+          "flex_full": 11.668786
+        },
+        "hematologic": {
+          "control": 4.743828,
+          "direct": 2.672121,
+          "constant": 5.24853,
+          "mix": 5.46231,
+          "source": 5.406521,
+          "population": 5.458898,
+          "full": 5.404019,
+          "pgs": 5.290267,
+          "residual": 5.52373,
+          "flex_source": 5.397368,
+          "flex_full": 5.395026
+        },
+        "osteonecrosis": {
+          "control": 1.128092,
+          "direct": 1.713063,
+          "constant": 1.099227,
+          "mix": 1.130156,
+          "source": 1.137756,
+          "population": 1.160883,
+          "full": 1.167795,
+          "pgs": 1.143675,
+          "residual": 1.162971,
+          "flex_source": 1.153807,
+          "flex_full": 1.183594
+        },
+        "fractures": {
+          "control": 34.429789,
+          "direct": 33.963848,
+          "constant": 33.758978,
+          "mix": 32.886043,
+          "source": 32.855033,
+          "population": 33.062535,
+          "full": 33.026218,
+          "pgs": 33.132092,
+          "residual": 32.756459,
+          "flex_source": 32.381538,
+          "flex_full": 32.549958
+        },
+        "immune": {
+          "control": 3.014974,
+          "direct": 5.164718,
+          "constant": 3.340352,
+          "mix": 3.384837,
+          "source": 3.411179,
+          "population": 3.441427,
+          "full": 3.465553,
+          "pgs": 3.42136,
+          "residual": 3.457562,
+          "flex_source": 3.395298,
+          "flex_full": 3.450505
+        }
+      },
+      "without_lung": {
+        "endpoints": 22,
+        "families": 10,
+        "scores": {
+          "control": {
+            "deviance": 26.700034,
+            "mae": 1.033848
+          },
+          "direct": {
+            "deviance": 51.52493,
+            "mae": 1.784092
+          },
+          "constant": {
+            "deviance": 31.677935,
+            "mae": 1.19176
+          },
+          "mix": {
+            "deviance": 48.854651,
+            "mae": 1.546645
+          },
+          "source": {
+            "deviance": 51.421301,
+            "mae": 1.792581
+          },
+          "population": {
+            "deviance": 49.029014,
+            "mae": 1.755964
+          },
+          "full": {
+            "deviance": 47.935012,
+            "mae": 1.705768
+          },
+          "pgs": {
+            "deviance": 47.34788,
+            "mae": 1.709769
+          },
+          "residual": {
+            "deviance": 34.572089,
+            "mae": 1.298465
+          },
+          "flex_source": {
+            "deviance": 42.086694,
+            "mae": 1.415962
+          },
+          "flex_full": {
+            "deviance": 45.244079,
+            "mae": 1.647852
+          }
+        }
+      },
+      "without_core": {
+        "endpoints": 21,
+        "families": 11,
+        "scores": {
+          "control": {
+            "deviance": 24.132157,
+            "mae": 0.998533
+          },
+          "direct": {
+            "deviance": 34.184408,
+            "mae": 1.197549
+          },
+          "constant": {
+            "deviance": 32.500097,
+            "mae": 1.253818
+          },
+          "mix": {
+            "deviance": 52.026035,
+            "mae": 1.569429
+          },
+          "source": {
+            "deviance": 45.006653,
+            "mae": 1.471959
+          },
+          "population": {
+            "deviance": 45.61185,
+            "mae": 1.537702
+          },
+          "full": {
+            "deviance": 44.493249,
+            "mae": 1.495395
+          },
+          "pgs": {
+            "deviance": 43.28151,
+            "mae": 1.463539
+          },
+          "residual": {
+            "deviance": 44.514559,
+            "mae": 1.520255
+          },
+          "flex_source": {
+            "deviance": 36.081439,
+            "mae": 1.321269
+          },
+          "flex_full": {
+            "deviance": 43.113754,
+            "mae": 1.476849
+          }
+        }
+      }
+    },
+    "UK": {
+      "endpoints": 24,
+      "families": 11,
+      "scores": {
+        "control": {
+          "deviance": 85.769863,
+          "mae": 0.98989
+        },
+        "direct": {
+          "deviance": 47.824484,
+          "mae": 0.900669
+        },
+        "constant": {
+          "deviance": 93.14117,
+          "mae": 1.032974
+        },
+        "mix": {
+          "deviance": 105.185945,
+          "mae": 1.155978
+        },
+        "source": {
+          "deviance": 94.919373,
+          "mae": 1.062134
+        },
+        "population": {
+          "deviance": 100.180063,
+          "mae": 1.185788
+        },
+        "full": {
+          "deviance": 99.146822,
+          "mae": 1.159894
+        },
+        "pgs": {
+          "deviance": 91.369668,
+          "mae": 1.143542
+        },
+        "residual": {
+          "deviance": 106.090735,
+          "mae": 1.174339
+        },
+        "flex_source": {
+          "deviance": 122.566667,
+          "mae": 1.174059
+        },
+        "flex_full": {
+          "deviance": 127.288438,
+          "mae": 1.315418
+        }
+      },
+      "comparisons": {
+        "source_vs_mix": {
+          "gain": 9.760403,
+          "interval": [
+            -12.114885,
+            30.081964
+          ],
+          "worst_drop": 4.158496,
+          "best_drop": 15.689819,
+          "families_better": 10,
+          "shuffle_p": 0.001,
+          "pass": false
+        },
+        "source_vs_control": {
+          "gain": -10.667511,
+          "interval": [
+            -58.314088,
+            17.934779
+          ],
+          "worst_drop": -19.505621,
+          "best_drop": -2.09795,
+          "families_better": 7,
+          "pass": false
+        },
+        "source_vs_direct": {
+          "gain": -98.474431,
+          "interval": [
+            -308.371242,
+            17.642361
+          ],
+          "worst_drop": -129.525081,
+          "best_drop": -32.673116,
+          "families_better": 6,
+          "pass": false
+        },
+        "full_vs_source": {
+          "gain": -4.453726,
+          "interval": [
+            -18.667888,
+            8.039841
+          ],
+          "worst_drop": -8.776944,
+          "best_drop": -1.624044,
+          "families_better": 4,
+          "shuffle_p": 0.842,
+          "pass": false
+        },
+        "flex_full_vs_flex_source": {
+          "gain": -3.85241,
+          "interval": [
+            -21.822209,
+            3.129348
+          ],
+          "worst_drop": -9.072533,
+          "best_drop": -1.592023,
+          "families_better": 5,
+          "pass": false
+        },
+        "full_vs_mix": {
+          "gain": 5.741379,
+          "interval": [
+            -9.318356,
+            21.181886
+          ],
+          "worst_drop": 0.804705,
+          "best_drop": 10.130978,
+          "families_better": 7,
+          "pass": false
+        },
+        "full_vs_population": {
+          "gain": 1.031384,
+          "interval": [
+            -18.48078,
+            16.077105
+          ],
+          "worst_drop": -2.900747,
+          "best_drop": 6.745729,
+          "families_better": 7,
+          "pass": false
+        },
+        "full_vs_direct": {
+          "gain": -107.313939,
+          "interval": [
+            -317.470535,
+            12.596882
+          ],
+          "worst_drop": -136.263617,
+          "best_drop": -43.999156,
+          "families_better": 6,
+          "pass": false
+        },
+        "full_vs_control": {
+          "gain": -15.596339,
+          "interval": [
+            -64.847775,
+            11.306603
+          ],
+          "worst_drop": -25.210355,
+          "best_drop": -5.555352,
+          "families_better": 5,
+          "pass": false
+        },
+        "full_vs_constant": {
+          "gain": -6.447902,
+          "interval": [
+            -54.367094,
+            18.751549
+          ],
+          "worst_drop": -16.376397,
+          "best_drop": 2.920896,
+          "families_better": 7,
+          "pass": false
+        },
+        "full_vs_pgs": {
+          "gain": -8.511745,
+          "interval": [
+            -20.374499,
+            -0.296598
+          ],
+          "worst_drop": -14.376613,
+          "best_drop": -5.076126,
+          "families_better": 3,
+          "pass": false
+        },
+        "full_vs_residual": {
+          "gain": 6.545259,
+          "interval": [
+            -10.623958,
+            25.607064
+          ],
+          "worst_drop": -0.937722,
+          "best_drop": 11.781394,
+          "families_better": 6,
+          "pass": false
+        }
+      },
+      "penalties": {
+        "constant": {
+          "blood": 0.1,
+          "bone": 0.1,
+          "digestive": 0.1,
+          "endocrine": 0.1,
+          "female": 0.1,
+          "head": 0.1,
+          "liver": 0.1,
+          "lung": 0.1,
+          "male": 0.1,
+          "skin": 0.1,
+          "urinary": 0.1
+        },
+        "mix": {
+          "blood": 100.0,
+          "bone": 1000.0,
+          "digestive": 1000.0,
+          "endocrine": 1000.0,
+          "female": 1000.0,
+          "head": 100.0,
+          "liver": 1000.0,
+          "lung": 1000.0,
+          "male": 1000.0,
+          "skin": 1000.0,
+          "urinary": 1000.0
+        },
+        "source": {
+          "blood": 100.0,
+          "bone": 10.0,
+          "digestive": 10.0,
+          "endocrine": 10.0,
+          "female": 1.0,
+          "head": 0.1,
+          "liver": 1000.0,
+          "lung": 1000.0,
+          "male": 10.0,
+          "skin": 1.0,
+          "urinary": 1.0
+        },
+        "population": {
+          "blood": 100.0,
+          "bone": 1000.0,
+          "digestive": 100.0,
+          "endocrine": 100.0,
+          "female": 100.0,
+          "head": 100.0,
+          "liver": 1000.0,
+          "lung": 1000.0,
+          "male": 100.0,
+          "skin": 100.0,
+          "urinary": 100.0
+        },
+        "full": {
+          "blood": 100.0,
+          "bone": 100.0,
+          "digestive": 10.0,
+          "endocrine": 10.0,
+          "female": 10.0,
+          "head": 1.0,
+          "liver": 1000.0,
+          "lung": 1000.0,
+          "male": 10.0,
+          "skin": 10.0,
+          "urinary": 10.0
+        },
+        "pgs": {
+          "blood": 100.0,
+          "bone": 10.0,
+          "digestive": 10.0,
+          "endocrine": 1.0,
+          "female": 1.0,
+          "head": 0.1,
+          "liver": 1000.0,
+          "lung": 1000.0,
+          "male": 10.0,
+          "skin": 10.0,
+          "urinary": 10.0
+        },
+        "residual": {
+          "blood": 10.0,
+          "bone": 100.0,
+          "digestive": 10.0,
+          "endocrine": 10.0,
+          "female": 10.0,
+          "head": 1.0,
+          "liver": 1000.0,
+          "lung": 1000.0,
+          "male": 10.0,
+          "skin": 1.0,
+          "urinary": 1.0
+        },
+        "flex_source": {
+          "blood": 10.0,
+          "bone": 10.0,
+          "digestive": 10.0,
+          "endocrine": 10.0,
+          "female": 10.0,
+          "head": 1.0,
+          "liver": 1.0,
+          "lung": 1000.0,
+          "male": 10.0,
+          "skin": 10.0,
+          "urinary": 10.0
+        },
+        "flex_full": {
+          "blood": 10.0,
+          "bone": 10.0,
+          "digestive": 10.0,
+          "endocrine": 10.0,
+          "female": 10.0,
+          "head": 1.0,
+          "liver": 1.0,
+          "lung": 1000.0,
+          "male": 10.0,
+          "skin": 10.0,
+          "urinary": 10.0
+        }
+      },
+      "contributions": {
+        "blood": {
+          "control": 3.477196,
+          "direct": 3.723417,
+          "constant": 3.6633,
+          "mix": 15.179072,
+          "source": 10.900247,
+          "population": 15.764433,
+          "full": 12.282507,
+          "pgs": 9.386396,
+          "residual": 20.0334,
+          "flex_source": 11.58406,
+          "flex_full": 12.269179
+        },
+        "bone": {
+          "control": 1.676516,
+          "direct": 6.679921,
+          "constant": 1.693782,
+          "mix": 1.785743,
+          "source": 1.588689,
+          "population": 1.819144,
+          "full": 2.613141,
+          "pgs": 2.999953,
+          "residual": 2.382079,
+          "flex_source": 2.224163,
+          "flex_full": 4.623736
+        },
+        "digestive": {
+          "control": 7.164008,
+          "direct": 8.781455,
+          "constant": 7.437008,
+          "mix": 7.41484,
+          "source": 5.305829,
+          "population": 8.702857,
+          "full": 6.902349,
+          "pgs": 6.891056,
+          "residual": 5.529924,
+          "flex_source": 4.657344,
+          "flex_full": 6.085531
+        },
+        "endocrine": {
+          "control": 1.058416,
+          "direct": 0.291274,
+          "constant": 1.049861,
+          "mix": 1.042166,
+          "source": 0.192547,
+          "population": 0.580093,
+          "full": 0.151988,
+          "pgs": 0.063084,
+          "residual": 0.169058,
+          "flex_source": 0.243107,
+          "flex_full": 0.194206
+        },
+        "female": {
+          "control": 4.746419,
+          "direct": 5.099435,
+          "constant": 4.780238,
+          "mix": 4.722913,
+          "source": 4.186423,
+          "population": 5.249279,
+          "full": 4.755476,
+          "pgs": 4.150945,
+          "residual": 4.587962,
+          "flex_source": 4.603462,
+          "flex_full": 4.704806
+        },
+        "head": {
+          "control": 12.382563,
+          "direct": 2.444379,
+          "constant": 13.012995,
+          "mix": 17.235066,
+          "source": 17.141918,
+          "population": 15.421912,
+          "full": 20.106226,
+          "pgs": 16.147448,
+          "residual": 16.494448,
+          "flex_source": 14.921073,
+          "flex_full": 17.9291
+        },
+        "liver": {
+          "control": 5.377072,
+          "direct": 5.04608,
+          "constant": 6.848675,
+          "mix": 5.202315,
+          "source": 5.161686,
+          "population": 4.799597,
+          "full": 4.773533,
+          "pgs": 4.941118,
+          "residual": 4.983404,
+          "flex_source": 38.510209,
+          "flex_full": 35.605929
+        },
+        "lung": {
+          "control": 34.56476,
+          "direct": 3.300549,
+          "constant": 38.049165,
+          "mix": 36.712927,
+          "source": 35.848081,
+          "population": 35.868843,
+          "full": 35.032731,
+          "pgs": 35.314424,
+          "residual": 35.553054,
+          "flex_source": 35.923662,
+          "flex_full": 35.102516
+        },
+        "male": {
+          "control": 9.48228,
+          "direct": 3.99258,
+          "constant": 10.469268,
+          "mix": 10.062281,
+          "source": 3.751422,
+          "population": 7.859742,
+          "full": 4.788623,
+          "pgs": 4.412596,
+          "residual": 3.690573,
+          "flex_source": 3.782351,
+          "flex_full": 5.028712
+        },
+        "skin": {
+          "control": 5.310601,
+          "direct": 6.508063,
+          "constant": 5.606346,
+          "mix": 5.352071,
+          "source": 4.20384,
+          "population": 4.037724,
+          "full": 4.622452,
+          "pgs": 3.945975,
+          "residual": 6.018998,
+          "flex_source": 3.754408,
+          "flex_full": 3.471658
+        },
+        "urinary": {
+          "control": 0.530033,
+          "direct": 1.957332,
+          "constant": 0.530533,
+          "mix": 0.47655,
+          "source": 6.638692,
+          "population": 0.076438,
+          "full": 3.117795,
+          "pgs": 3.116675,
+          "residual": 6.647835,
+          "flex_source": 2.362829,
+          "flex_full": 2.273066
+        }
+      },
+      "predictions": {
+        "fibrosis": {
+          "control": 1.479897,
+          "direct": 10.005642,
+          "constant": 1.260584,
+          "mix": 1.332652,
+          "source": 1.383473,
+          "population": 1.380438,
+          "full": 1.431473,
+          "pgs": 1.414262,
+          "residual": 1.401062,
+          "flex_source": 1.379664,
+          "flex_full": 1.427826
+        },
+        "liver": {
+          "control": 4.685193,
+          "direct": 4.566505,
+          "constant": 4.21879,
+          "mix": 4.895524,
+          "source": 4.875932,
+          "population": 5.056174,
+          "full": 5.031028,
+          "pgs": 4.961077,
+          "residual": 4.947802,
+          "flex_source": 0.620118,
+          "flex_full": 0.704415
+        },
+        "aplastic": {
+          "control": 0.590671,
+          "direct": 1.598587,
+          "constant": 0.607057,
+          "mix": 1.80151,
+          "source": 1.963764,
+          "population": 2.935975,
+          "full": 2.920764,
+          "pgs": 2.342254,
+          "residual": 3.387644,
+          "flex_source": 1.389212,
+          "flex_full": 2.168882
+        },
+        "mouth": {
+          "control": 0.905873,
+          "direct": 2.625419,
+          "constant": 0.843742,
+          "mix": 0.524919,
+          "source": 0.616558,
+          "population": 0.651297,
+          "full": 0.456747,
+          "pgs": 0.692761,
+          "residual": 0.679259,
+          "flex_source": 0.753801,
+          "flex_full": 0.615707
+        },
+        "upperGI": {
+          "control": 1.445713,
+          "direct": 2.96952,
+          "constant": 1.496222,
+          "mix": 1.497747,
+          "source": 1.664298,
+          "population": 1.841443,
+          "full": 2.159863,
+          "pgs": 2.170093,
+          "residual": 1.67545,
+          "flex_source": 1.537084,
+          "flex_full": 2.039525
+        },
+        "colon": {
+          "control": 3.27433,
+          "direct": 4.222608,
+          "constant": 3.387651,
+          "mix": 3.344477,
+          "source": 2.90556,
+          "population": 3.178454,
+          "full": 3.075685,
+          "pgs": 3.092865,
+          "residual": 2.854657,
+          "flex_source": 2.486482,
+          "flex_full": 2.681558
+        },
+        "rectum": {
+          "control": 2.108081,
+          "direct": 1.194906,
+          "constant": 2.181481,
+          "mix": 2.173719,
+          "source": 0.977853,
+          "population": 2.48111,
+          "full": 1.274767,
+          "pgs": 1.258406,
+          "residual": 1.076006,
+          "flex_source": 0.734039,
+          "flex_full": 0.972136
+        },
+        "hepatobiliary": {
+          "control": 1.780005,
+          "direct": 3.532874,
+          "constant": 1.600474,
+          "mix": 1.593275,
+          "source": 1.64122,
+          "population": 1.63373,
+          "full": 1.680694,
+          "pgs": 1.665735,
+          "residual": 1.656769,
+          "flex_source": 1.475744,
+          "flex_full": 1.776822
+        },
+        "respiratory": {
+          "control": 3.076329,
+          "direct": 5.045129,
+          "constant": 2.623515,
+          "mix": 2.566399,
+          "source": 2.593766,
+          "population": 2.524557,
+          "full": 2.5515,
+          "pgs": 2.550675,
+          "residual": 2.59436,
+          "flex_source": 2.617293,
+          "flex_full": 2.57473
+        },
+        "connective": {
+          "control": 0.36559,
+          "direct": 1.26066,
+          "constant": 0.367582,
+          "mix": 0.372558,
+          "source": 0.482437,
+          "population": 0.351875,
+          "full": 0.369115,
+          "pgs": 0.299589,
+          "residual": 0.461226,
+          "flex_source": 0.660577,
+          "flex_full": 0.416439
+        },
+        "bone": {
+          "control": 0.130298,
+          "direct": 0.245989,
+          "constant": 0.131009,
+          "mix": 0.134582,
+          "source": 0.094065,
+          "population": 0.130591,
+          "full": 0.130048,
+          "pgs": 0.06958,
+          "residual": 0.147568,
+          "flex_source": 0.067877,
+          "flex_full": 0.050602
+        },
+        "melanoma": {
+          "control": 2.605302,
+          "direct": 3.227881,
+          "constant": 2.703227,
+          "mix": 2.637016,
+          "source": 1.758263,
+          "population": 1.402109,
+          "full": 1.688912,
+          "pgs": 1.466898,
+          "residual": 2.933047,
+          "flex_source": 1.755328,
+          "flex_full": 1.441858
+        },
+        "breast": {
+          "control": 8.488929,
+          "direct": 7.909903,
+          "constant": 8.562395,
+          "mix": 8.281718,
+          "source": 5.600187,
+          "population": 6.994026,
+          "full": 6.12882,
+          "pgs": 5.886387,
+          "residual": 5.986981,
+          "flex_source": 5.368131,
+          "flex_full": 5.5897
+        },
+        "gynecologic": {
+          "control": 2.343817,
+          "direct": 2.459758,
+          "constant": 2.364748,
+          "mix": 2.316526,
+          "source": 1.190253,
+          "population": 2.337241,
+          "full": 1.762184,
+          "pgs": 1.338691,
+          "residual": 1.608698,
+          "flex_source": 1.245483,
+          "flex_full": 1.441244
+        },
+        "male": {
+          "control": 7.665407,
+          "direct": 4.461845,
+          "constant": 8.207997,
+          "mix": 7.985087,
+          "source": 4.309019,
+          "population": 6.756796,
+          "full": 4.955584,
+          "pgs": 4.724246,
+          "residual": 4.270183,
+          "flex_source": 4.328714,
+          "flex_full": 5.101717
+        },
+        "urinary": {
+          "control": 3.203742,
+          "direct": 0.614842,
+          "constant": 3.204397,
+          "mix": 3.132339,
+          "source": 0.151601,
+          "population": 2.414392,
+          "full": 0.416983,
+          "pgs": 0.41713,
+          "residual": 0.151227,
+          "flex_source": 0.533607,
+          "flex_full": 0.550242
+        },
+        "eye": {
+          "control": 0.140065,
+          "direct": 0.593392,
+          "constant": 0.130425,
+          "mix": 0.111259,
+          "source": 0.034542,
+          "population": 0.095256,
+          "full": 0.030054,
+          "pgs": 0.034133,
+          "residual": 0.031268,
+          "flex_source": 0.044205,
+          "flex_full": 0.022822
+        },
+        "nervous": {
+          "control": 0.593779,
+          "direct": 0.245807,
+          "constant": 0.552994,
+          "mix": 0.463417,
+          "source": 0.038953,
+          "population": 0.372649,
+          "full": 0.042566,
+          "pgs": 0.038302,
+          "residual": 0.0418,
+          "flex_source": 0.036143,
+          "flex_full": 0.023707
+        },
+        "endocrine": {
+          "control": 0.528519,
+          "direct": 0.145585,
+          "constant": 0.524252,
+          "mix": 0.520415,
+          "source": 0.09625,
+          "population": 0.289839,
+          "full": 0.07598,
+          "pgs": 0.031539,
+          "residual": 0.084512,
+          "flex_source": 0.121517,
+          "flex_full": 0.09708
+        },
+        "skin": {
+          "control": 17.006936,
+          "direct": 15.920922,
+          "constant": 17.598638,
+          "mix": 16.81279,
+          "source": 19.3358,
+          "population": 12.095207,
+          "full": 12.085432,
+          "pgs": 12.438179,
+          "residual": 17.30487,
+          "flex_source": 14.228971,
+          "flex_full": 13.243959
+        },
+        "hematologic": {
+          "control": 4.441466,
+          "direct": 2.309565,
+          "constant": 4.562272,
+          "mix": 10.526741,
+          "source": 7.778957,
+          "population": 9.480873,
+          "full": 7.385094,
+          "pgs": 6.238628,
+          "residual": 11.740098,
+          "flex_source": 9.226063,
+          "flex_full": 8.65869
+        },
+        "osteonecrosis": {
+          "control": 0.326523,
+          "direct": 0.431962,
+          "constant": 0.328302,
+          "mix": 0.353688,
+          "source": 0.177277,
+          "population": 0.369537,
+          "full": 0.458888,
+          "pgs": 0.183944,
+          "residual": 0.469879,
+          "flex_source": 0.104875,
+          "flex_full": 0.107475
+        },
+        "fractures": {
+          "control": 18.714799,
+          "direct": 25.529874,
+          "constant": 18.807495,
+          "mix": 19.031327,
+          "source": 19.165888,
+          "population": 19.397293,
+          "full": 21.567286,
+          "pgs": 24.08897,
+          "residual": 19.971363,
+          "flex_source": 21.170021,
+          "flex_full": 26.492782
+        },
+        "immune": {
+          "control": 0.286124,
+          "direct": 0.234679,
+          "constant": 0.294074,
+          "mix": 0.388273,
+          "source": 0.329422,
+          "population": 0.413001,
+          "full": 0.353054,
+          "pgs": 0.328329,
+          "residual": 0.156133,
+          "flex_source": 0.096637,
+          "flex_full": 0.113356
+        }
+      },
+      "without_lung": {
+        "endpoints": 22,
+        "families": 10,
+        "scores": {
+          "control": {
+            "deviance": 51.205103,
+            "mae": 0.797829
+          },
+          "direct": {
+            "deviance": 44.523935,
+            "mae": 0.847316
+          },
+          "constant": {
+            "deviance": 53.696625,
+            "mae": 0.829825
+          },
+          "mix": {
+            "deviance": 59.271001,
+            "mae": 0.83998
+          },
+          "source": {
+            "deviance": 58.127698,
+            "mae": 0.831115
+          },
+          "population": {
+            "deviance": 58.335249,
+            "mae": 0.836364
+          },
+          "full": {
+            "deviance": 57.366032,
+            "mae": 0.827853
+          },
+          "pgs": {
+            "deviance": 57.212286,
+            "mae": 0.825414
+          },
+          "residual": {
+            "deviance": 64.496222,
+            "mae": 0.92874
+          },
+          "flex_source": {
+            "deviance": 59.137794,
+            "mae": 0.826603
+          },
+          "flex_full": {
+            "deviance": 58.452011,
+            "mae": 0.823649
+          }
+        }
+      },
+      "without_core": {
+        "endpoints": 21,
+        "families": 11,
+        "scores": {
+          "control": {
+            "deviance": 45.780449,
+            "mae": 0.72254
+          },
+          "direct": {
+            "deviance": 38.789959,
+            "mae": 0.794139
+          },
+          "constant": {
+            "deviance": 43.974163,
+            "mae": 0.770167
+          },
+          "mix": {
+            "deviance": 53.745713,
+            "mae": 0.790021
+          },
+          "source": {
+            "deviance": 55.574239,
+            "mae": 0.81554
+          },
+          "population": {
+            "deviance": 52.692796,
+            "mae": 0.783951
+          },
+          "full": {
+            "deviance": 49.4113,
+            "mae": 0.802541
+          },
+          "pgs": {
+            "deviance": 50.807694,
+            "mae": 0.818878
+          },
+          "residual": {
+            "deviance": 57.24045,
+            "mae": 0.814598
+          },
+          "flex_source": {
+            "deviance": 54.06644,
+            "mae": 0.849368
+          },
+          "flex_full": {
+            "deviance": 56.04279,
+            "mae": 1.001233
+          }
+        }
+      }
+    }
+  },
+  "population_pass": false,
+  "rare_pass": false
+}

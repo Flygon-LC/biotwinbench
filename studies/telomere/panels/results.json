@@ -1,0 +1,2320 @@
+{
+  "plans": {
+    "PLAN.md": "e2f2908a16f394a75a1df00ee6771d8882702e7bb968f915cd5cd820e6e7e7d8",
+    "MAPPING.md": "a229fe283af2527b155031400d25d0afa4454f7b183ec676200bfc6c5f9abcd6"
+  },
+  "refits": 2000,
+  "shared_genes": 6682,
+  "same": {
+    "TERT": {
+      "rho": 0.39220339,
+      "p": 0.001,
+      "shuffled": [
+        0.019478427,
+        0.16412006
+      ]
+    },
+    "POLD1": {
+      "rho": 0.81683187,
+      "p": 0.001,
+      "shuffled": [
+        0.21553262,
+        0.33918087
+      ]
+    },
+    "POLE": {
+      "rho": 0.21389423,
+      "p": 0.001,
+      "shuffled": [
+        -0.095515319,
+        0.068032275
+      ]
+    },
+    "DKC1": {
+      "rho": 0.64181211,
+      "p": 0.001,
+      "shuffled": [
+        0.31889122,
+        0.41941648
+      ]
+    },
+    "ACD": {
+      "rho": 0.39024006,
+      "p": 0.001,
+      "shuffled": [
+        -0.07444411,
+        0.086960014
+      ]
+    },
+    "ATRX": {
+      "rho": 0.41079788,
+      "p": 0.001,
+      "shuffled": [
+        -0.10050322,
+        0.063766459
+      ]
+    },
+    "DAXX": {
+      "rho": 0.56613749,
+      "p": 0.001,
+      "shuffled": [
+        -0.02545015,
+        0.13261802
+      ]
+    },
+    "BLM": {
+      "rho": 0.90833786,
+      "p": 0.001,
+      "shuffled": [
+        0.28111205,
+        0.40075905
+      ]
+    },
+    "FANCM": {
+      "rho": 0.56930351,
+      "p": 0.001,
+      "shuffled": [
+        0.06431449,
+        0.20500095
+      ]
+    },
+    "BRCA1": {
+      "rho": 0.64080007,
+      "p": 0.001,
+      "shuffled": [
+        0.045647007,
+        0.19473595
+      ]
+    },
+    "rna": {
+      "training_n": 221,
+      "scores": {
+        "growth": {
+          "n": 224,
+          "events": 39,
+          "brier": 0.09342398,
+          "log_loss": 0.29238877,
+          "auc": 0.8990991,
+          "predicted": 0.19723466,
+          "observed": 0.17410714
+        },
+        "three": {
+          "n": 224,
+          "events": 39,
+          "brier": 0.092058488,
+          "log_loss": 0.2886928,
+          "auc": 0.90810811,
+          "predicted": 0.19391652,
+          "observed": 0.17410714
+        },
+        "product": {
+          "n": 224,
+          "events": 39,
+          "brier": 0.091774273,
+          "log_loss": 0.29042283,
+          "auc": 0.9003465,
+          "predicted": 0.19703767,
+          "observed": 0.17410714
+        }
+      },
+      "gain_pct": {
+        "three_vs_growth": 1.4616071,
+        "product_vs_growth": 1.7658279,
+        "product_vs_three": 0.30873327
+      },
+      "bootstrap": {
+        "three_vs_growth": [
+          -6.7042484,
+          7.5816729
+        ],
+        "product_vs_growth": [
+          -7.8476158,
+          8.8607521
+        ],
+        "product_vs_three": [
+          -7.3201984,
+          6.2889216
+        ]
+      }
+    },
+    "array": {
+      "training_n": 221,
+      "scores": {
+        "growth": {
+          "n": 224,
+          "events": 39,
+          "brier": 0.097716457,
+          "log_loss": 0.2963988,
+          "auc": 0.8985447,
+          "predicted": 0.19155372,
+          "observed": 0.17410714
+        },
+        "three": {
+          "n": 224,
+          "events": 39,
+          "brier": 0.098202693,
+          "log_loss": 0.29919304,
+          "auc": 0.8981289,
+          "predicted": 0.19303216,
+          "observed": 0.17410714
+        },
+        "product": {
+          "n": 224,
+          "events": 39,
+          "brier": 0.098090112,
+          "log_loss": 0.29810496,
+          "auc": 0.9003465,
+          "predicted": 0.19275503,
+          "observed": 0.17410714
+        }
+      },
+      "gain_pct": {
+        "three_vs_growth": -0.49759904,
+        "product_vs_growth": -0.3823869,
+        "product_vs_three": 0.11464168
+      },
+      "bootstrap": {
+        "three_vs_growth": [
+          -10.227513,
+          8.8657715
+        ],
+        "product_vs_growth": [
+          -11.364434,
+          9.7850232
+        ],
+        "product_vs_three": [
+          -3.752301,
+          3.0895042
+        ]
+      }
+    },
+    "swap": {
+      "training_n": 221,
+      "scores": {
+        "growth": {
+          "n": 224,
+          "events": 39,
+          "brier": 0.097069442,
+          "log_loss": 0.30188639,
+          "auc": 0.89161469,
+          "predicted": 0.19053874,
+          "observed": 0.17410714
+        },
+        "three": {
+          "n": 224,
+          "events": 39,
+          "brier": 0.095310414,
+          "log_loss": 0.29963047,
+          "auc": 0.89383229,
+          "predicted": 0.18898903,
+          "observed": 0.17410714
+        },
+        "product": {
+          "n": 224,
+          "events": 39,
+          "brier": 0.098494452,
+          "log_loss": 0.31200012,
+          "auc": 0.87678448,
+          "predicted": 0.19414258,
+          "observed": 0.17410714
+        }
+      },
+      "gain_pct": {
+        "three_vs_growth": 1.8121336,
+        "product_vs_growth": -1.4680308,
+        "product_vs_three": -3.3407023
+      },
+      "bootstrap": {
+        "three_vs_growth": [
+          -8.431727,
+          7.5557879
+        ],
+        "product_vs_growth": [
+          -17.295839,
+          5.8345358
+        ],
+        "product_vs_three": [
+          -16.138705,
+          2.1914284
+        ]
+      }
+    }
+  },
+  "rna_to_nrc": {
+    "scores": {
+      "clinical": {
+        "n": 215,
+        "events": 59,
+        "brier": 0.15009838,
+        "log_loss": 0.44051481,
+        "auc": 0.84593655,
+        "predicted": 0.20826259,
+        "observed": 0.2744186
+      },
+      "growth": {
+        "n": 215,
+        "events": 59,
+        "brier": 0.1471183,
+        "log_loss": 0.44525267,
+        "auc": 0.85506302,
+        "predicted": 0.18626231,
+        "observed": 0.2744186
+      },
+      "ends": {
+        "n": 215,
+        "events": 59,
+        "brier": 0.15266525,
+        "log_loss": 0.4665775,
+        "auc": 0.84408953,
+        "predicted": 0.18649128,
+        "observed": 0.2744186
+      },
+      "stress": {
+        "n": 215,
+        "events": 59,
+        "brier": 0.14693832,
+        "log_loss": 0.44427486,
+        "auc": 0.85691004,
+        "predicted": 0.18573297,
+        "observed": 0.2744186
+      },
+      "add": {
+        "n": 215,
+        "events": 59,
+        "brier": 0.15205849,
+        "log_loss": 0.46485175,
+        "auc": 0.8456106,
+        "predicted": 0.18618315,
+        "observed": 0.2744186
+      },
+      "linked": {
+        "n": 215,
+        "events": 59,
+        "brier": 0.15442864,
+        "log_loss": 0.46921258,
+        "auc": 0.84506736,
+        "predicted": 0.18577431,
+        "observed": 0.2744186
+      },
+      "expanded": {
+        "n": 215,
+        "events": 59,
+        "brier": 0.1488443,
+        "log_loss": 0.45195843,
+        "auc": 0.85202086,
+        "predicted": 0.18244399,
+        "observed": 0.2744186
+      },
+      "expanded_link": {
+        "n": 215,
+        "events": 59,
+        "brier": 0.1550246,
+        "log_loss": 0.47374728,
+        "auc": 0.84256845,
+        "predicted": 0.18238244,
+        "observed": 0.2744186
+      }
+    },
+    "gain_pct": {
+      "linked_vs_clinical": -2.8849479,
+      "linked_vs_growth": -4.9690245,
+      "linked_vs_ends": -1.1550724,
+      "linked_vs_stress": -5.0975961,
+      "linked_vs_add": -1.5587119,
+      "expanded_link_vs_expanded": -4.1521931,
+      "growth_vs_clinical": 1.9854206,
+      "add_vs_growth": -3.3579715
+    },
+    "unknown": {
+      "missing_clinical": 9,
+      "unresolved": 59,
+      "growth": [
+        -0.012620117,
+        -0.00064317901
+      ],
+      "add": [
+        -0.0037889362,
+        0.00027121541
+      ]
+    },
+    "sensitivity": {
+      "0.003": {
+        "clinical": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15030877,
+          "log_loss": 0.44304366,
+          "auc": 0.84984789,
+          "predicted": 0.21313752,
+          "observed": 0.2744186
+        },
+        "growth": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15257709,
+          "log_loss": 0.47642679,
+          "auc": 0.84626249,
+          "predicted": 0.18695972,
+          "observed": 0.2744186
+        },
+        "ends": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15624472,
+          "log_loss": 0.49425993,
+          "auc": 0.83843981,
+          "predicted": 0.18761543,
+          "observed": 0.2744186
+        },
+        "stress": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15059909,
+          "log_loss": 0.47067326,
+          "auc": 0.84876141,
+          "predicted": 0.1884342,
+          "observed": 0.2744186
+        },
+        "add": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15480442,
+          "log_loss": 0.49131341,
+          "auc": 0.83854846,
+          "predicted": 0.18853987,
+          "observed": 0.2744186
+        },
+        "linked": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15719044,
+          "log_loss": 0.49728687,
+          "auc": 0.83670143,
+          "predicted": 0.18899494,
+          "observed": 0.2744186
+        },
+        "expanded": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15560732,
+          "log_loss": 0.48937791,
+          "auc": 0.83974359,
+          "predicted": 0.18384355,
+          "observed": 0.2744186
+        },
+        "expanded_link": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15978933,
+          "log_loss": 0.51171962,
+          "auc": 0.83083442,
+          "predicted": 0.18722681,
+          "observed": 0.2744186
+        }
+      },
+      "0.3": {
+        "clinical": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15988224,
+          "log_loss": 0.46894258,
+          "auc": 0.84702303,
+          "predicted": 0.19179451,
+          "observed": 0.2744186
+        },
+        "growth": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15313086,
+          "log_loss": 0.46147992,
+          "auc": 0.84528466,
+          "predicted": 0.17983496,
+          "observed": 0.2744186
+        },
+        "ends": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15591858,
+          "log_loss": 0.4696291,
+          "auc": 0.83691873,
+          "predicted": 0.18004907,
+          "observed": 0.2744186
+        },
+        "stress": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15423906,
+          "log_loss": 0.46488527,
+          "auc": 0.84256845,
+          "predicted": 0.17883285,
+          "observed": 0.2744186
+        },
+        "add": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15676295,
+          "log_loss": 0.47239784,
+          "auc": 0.8355063,
+          "predicted": 0.17943222,
+          "observed": 0.2744186
+        },
+        "linked": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15927872,
+          "log_loss": 0.47828167,
+          "auc": 0.83148631,
+          "predicted": 0.17932293,
+          "observed": 0.2744186
+        },
+        "expanded": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15428628,
+          "log_loss": 0.46287068,
+          "auc": 0.84430682,
+          "predicted": 0.17701662,
+          "observed": 0.2744186
+        },
+        "expanded_link": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15953547,
+          "log_loss": 0.47733092,
+          "auc": 0.83409387,
+          "predicted": 0.17646805,
+          "observed": 0.2744186
+        }
+      },
+      "five_year": {
+        "clinical": {
+          "n": 177,
+          "events": 73,
+          "brier": 0.12476263,
+          "log_loss": 0.38502535,
+          "auc": 0.92083772,
+          "predicted": 0.32089028,
+          "observed": 0.41242938
+        },
+        "growth": {
+          "n": 177,
+          "events": 73,
+          "brier": 0.12894774,
+          "log_loss": 0.41564556,
+          "auc": 0.90990516,
+          "predicted": 0.30718524,
+          "observed": 0.41242938
+        },
+        "ends": {
+          "n": 177,
+          "events": 73,
+          "brier": 0.13042802,
+          "log_loss": 0.42331081,
+          "auc": 0.90437302,
+          "predicted": 0.30749546,
+          "observed": 0.41242938
+        },
+        "stress": {
+          "n": 177,
+          "events": 73,
+          "brier": 0.13022274,
+          "log_loss": 0.41731944,
+          "auc": 0.90951001,
+          "predicted": 0.30444708,
+          "observed": 0.41242938
+        },
+        "add": {
+          "n": 177,
+          "events": 73,
+          "brier": 0.13128791,
+          "log_loss": 0.4241379,
+          "auc": 0.90542677,
+          "predicted": 0.30558519,
+          "observed": 0.41242938
+        },
+        "linked": {
+          "n": 177,
+          "events": 73,
+          "brier": 0.13138706,
+          "log_loss": 0.42326779,
+          "auc": 0.90503161,
+          "predicted": 0.30694096,
+          "observed": 0.41242938
+        },
+        "expanded": {
+          "n": 177,
+          "events": 73,
+          "brier": 0.12939067,
+          "log_loss": 0.4145363,
+          "auc": 0.91227608,
+          "predicted": 0.30732584,
+          "observed": 0.41242938
+        },
+        "expanded_link": {
+          "n": 177,
+          "events": 73,
+          "brier": 0.13437905,
+          "log_loss": 0.42832878,
+          "auc": 0.90463646,
+          "predicted": 0.30870829,
+          "observed": 0.41242938
+        }
+      },
+      "stage4": {
+        "clinical": {
+          "n": 96,
+          "events": 50,
+          "brier": 0.26252313,
+          "log_loss": 0.7204766,
+          "auc": 0.65130435,
+          "predicted": 0.37823357,
+          "observed": 0.52083333
+        },
+        "growth": {
+          "n": 96,
+          "events": 50,
+          "brier": 0.25512563,
+          "log_loss": 0.72079629,
+          "auc": 0.71217391,
+          "predicted": 0.33358984,
+          "observed": 0.52083333
+        },
+        "ends": {
+          "n": 96,
+          "events": 50,
+          "brier": 0.26553063,
+          "log_loss": 0.75561427,
+          "auc": 0.69391304,
+          "predicted": 0.32963124,
+          "observed": 0.52083333
+        },
+        "stress": {
+          "n": 96,
+          "events": 50,
+          "brier": 0.25456381,
+          "log_loss": 0.72054351,
+          "auc": 0.71782609,
+          "predicted": 0.33217483,
+          "observed": 0.52083333
+        },
+        "add": {
+          "n": 96,
+          "events": 50,
+          "brier": 0.26417123,
+          "log_loss": 0.75306877,
+          "auc": 0.69695652,
+          "predicted": 0.32893475,
+          "observed": 0.52083333
+        },
+        "linked": {
+          "n": 96,
+          "events": 50,
+          "brier": 0.26863556,
+          "log_loss": 0.76213415,
+          "auc": 0.69565217,
+          "predicted": 0.32630474,
+          "observed": 0.52083333
+        },
+        "expanded": {
+          "n": 96,
+          "events": 50,
+          "brier": 0.2555864,
+          "log_loss": 0.72788435,
+          "auc": 0.72043478,
+          "predicted": 0.32944811,
+          "observed": 0.52083333
+        },
+        "expanded_link": {
+          "n": 96,
+          "events": 50,
+          "brier": 0.26874458,
+          "log_loss": 0.76712105,
+          "auc": 0.69782609,
+          "predicted": 0.32532593,
+          "observed": 0.52083333
+        }
+      },
+      "no_amp": {
+        "clinical": {
+          "n": 166,
+          "events": 29,
+          "brier": 0.11912936,
+          "log_loss": 0.36192789,
+          "auc": 0.85527309,
+          "predicted": 0.10097527,
+          "observed": 0.1746988
+        },
+        "growth": {
+          "n": 166,
+          "events": 29,
+          "brier": 0.11352905,
+          "log_loss": 0.35824189,
+          "auc": 0.86634785,
+          "predicted": 0.094668672,
+          "observed": 0.1746988
+        },
+        "ends": {
+          "n": 166,
+          "events": 29,
+          "brier": 0.11615727,
+          "log_loss": 0.37425655,
+          "auc": 0.84998742,
+          "predicted": 0.096535964,
+          "observed": 0.1746988
+        },
+        "stress": {
+          "n": 166,
+          "events": 29,
+          "brier": 0.11305392,
+          "log_loss": 0.35652257,
+          "auc": 0.86861314,
+          "predicted": 0.093589455,
+          "observed": 0.1746988
+        },
+        "add": {
+          "n": 166,
+          "events": 29,
+          "brier": 0.11539456,
+          "log_loss": 0.37214635,
+          "auc": 0.85099421,
+          "predicted": 0.095754623,
+          "observed": 0.1746988
+        },
+        "linked": {
+          "n": 166,
+          "events": 29,
+          "brier": 0.11665135,
+          "log_loss": 0.37474665,
+          "auc": 0.85149761,
+          "predicted": 0.095821638,
+          "observed": 0.1746988
+        },
+        "expanded": {
+          "n": 166,
+          "events": 29,
+          "brier": 0.11365377,
+          "log_loss": 0.36312469,
+          "auc": 0.85527309,
+          "predicted": 0.091368579,
+          "observed": 0.1746988
+        },
+        "expanded_link": {
+          "n": 166,
+          "events": 29,
+          "brier": 0.11562572,
+          "log_loss": 0.37742361,
+          "auc": 0.84193305,
+          "predicted": 0.092946857,
+          "observed": 0.1746988
+        }
+      }
+    },
+    "shuffle": {
+      "overall_p": 0.602,
+      "increment_p": 0.175,
+      "shuffled_error": [
+        0.14694271,
+        0.16017553
+      ]
+    },
+    "random": {
+      "observed": -4.9690245,
+      "median": -4.4210329,
+      "p95": 0.62447732,
+      "at_least_as_good": 288,
+      "available": 6661
+    },
+    "bootstrap": {
+      "linked_vs_clinical": [
+        -20.35998,
+        9.6257723
+      ],
+      "linked_vs_growth": [
+        -15.493714,
+        1.5456514
+      ],
+      "linked_vs_ends": [
+        -5.661693,
+        1.779655
+      ],
+      "linked_vs_stress": [
+        -14.395844,
+        1.026016
+      ],
+      "linked_vs_add": [
+        -5.5255992,
+        0.9676679
+      ],
+      "expanded_link_vs_expanded": [
+        -13.653945,
+        1.9122109
+      ],
+      "growth_vs_clinical": [
+        -10.719305,
+        11.965822
+      ],
+      "add_vs_growth": [
+        -12.182796,
+        2.5225967
+      ]
+    }
+  },
+  "nrc_to_rna": {
+    "scores": {
+      "clinical": {
+        "n": 445,
+        "events": 75,
+        "brier": 0.099371545,
+        "log_loss": 0.31967499,
+        "auc": 0.8798018,
+        "predicted": 0.2277988,
+        "observed": 0.16853933
+      },
+      "growth": {
+        "n": 445,
+        "events": 75,
+        "brier": 0.097979607,
+        "log_loss": 0.30822916,
+        "auc": 0.89812613,
+        "predicted": 0.23855095,
+        "observed": 0.16853933
+      },
+      "ends": {
+        "n": 445,
+        "events": 75,
+        "brier": 0.10286061,
+        "log_loss": 0.32080229,
+        "auc": 0.89192793,
+        "predicted": 0.24179163,
+        "observed": 0.16853933
+      },
+      "stress": {
+        "n": 445,
+        "events": 75,
+        "brier": 0.09691211,
+        "log_loss": 0.30603466,
+        "auc": 0.90144144,
+        "predicted": 0.23772475,
+        "observed": 0.16853933
+      },
+      "add": {
+        "n": 445,
+        "events": 75,
+        "brier": 0.10226114,
+        "log_loss": 0.32000127,
+        "auc": 0.89376577,
+        "predicted": 0.24205008,
+        "observed": 0.16853933
+      },
+      "linked": {
+        "n": 445,
+        "events": 75,
+        "brier": 0.1028138,
+        "log_loss": 0.32129226,
+        "auc": 0.89232432,
+        "predicted": 0.2418149,
+        "observed": 0.16853933
+      },
+      "expanded": {
+        "n": 445,
+        "events": 75,
+        "brier": 0.10213666,
+        "log_loss": 0.31809558,
+        "auc": 0.89632432,
+        "predicted": 0.24183802,
+        "observed": 0.16853933
+      },
+      "expanded_link": {
+        "n": 445,
+        "events": 75,
+        "brier": 0.10981969,
+        "log_loss": 0.3420775,
+        "auc": 0.88230631,
+        "predicted": 0.24911003,
+        "observed": 0.16853933
+      }
+    },
+    "gain_pct": {
+      "linked_vs_clinical": -3.4640256,
+      "linked_vs_growth": -4.9338778,
+      "linked_vs_ends": 0.045502693,
+      "linked_vs_stress": -6.0897355,
+      "linked_vs_add": -0.54044473,
+      "expanded_link_vs_expanded": -7.5222996,
+      "growth_vs_clinical": 1.4007414,
+      "add_vs_growth": -4.3698166
+    },
+    "unknown": {
+      "missing_clinical": 5,
+      "unresolved": 48,
+      "growth": [
+        -0.007963658,
+        -0.00027918741
+      ],
+      "add": [
+        -0.0012716304,
+        0.00042712802
+      ]
+    },
+    "sensitivity": {
+      "0.003": {
+        "clinical": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.099495798,
+          "log_loss": 0.31069733,
+          "auc": 0.88322523,
+          "predicted": 0.22028966,
+          "observed": 0.16853933
+        },
+        "growth": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.10288226,
+          "log_loss": 0.31390065,
+          "auc": 0.89340541,
+          "predicted": 0.23124019,
+          "observed": 0.16853933
+        },
+        "ends": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.11294779,
+          "log_loss": 0.34834469,
+          "auc": 0.87902703,
+          "predicted": 0.23635264,
+          "observed": 0.16853933
+        },
+        "stress": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.10180115,
+          "log_loss": 0.31248365,
+          "auc": 0.89412613,
+          "predicted": 0.22777904,
+          "observed": 0.16853933
+        },
+        "add": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.11342975,
+          "log_loss": 0.35303339,
+          "auc": 0.87682883,
+          "predicted": 0.23453624,
+          "observed": 0.16853933
+        },
+        "linked": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.11240086,
+          "log_loss": 0.34907805,
+          "auc": 0.87636036,
+          "predicted": 0.23222727,
+          "observed": 0.16853933
+        },
+        "expanded": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.10809385,
+          "log_loss": 0.33281728,
+          "auc": 0.88652252,
+          "predicted": 0.23564413,
+          "observed": 0.16853933
+        },
+        "expanded_link": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.12232614,
+          "log_loss": 0.39307813,
+          "auc": 0.86126126,
+          "predicted": 0.24225569,
+          "observed": 0.16853933
+        }
+      },
+      "0.3": {
+        "clinical": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.10747778,
+          "log_loss": 0.36006932,
+          "auc": 0.86567568,
+          "predicted": 0.2452359,
+          "observed": 0.16853933
+        },
+        "growth": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.098976004,
+          "log_loss": 0.33049003,
+          "auc": 0.89801802,
+          "predicted": 0.25196373,
+          "observed": 0.16853933
+        },
+        "ends": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.099474636,
+          "log_loss": 0.33025459,
+          "auc": 0.90028829,
+          "predicted": 0.25294937,
+          "observed": 0.16853933
+        },
+        "stress": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.099056037,
+          "log_loss": 0.33006133,
+          "auc": 0.8987027,
+          "predicted": 0.25240289,
+          "observed": 0.16853933
+        },
+        "add": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.09951704,
+          "log_loss": 0.32994672,
+          "auc": 0.90032432,
+          "predicted": 0.25321018,
+          "observed": 0.16853933
+        },
+        "linked": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.10003284,
+          "log_loss": 0.33115827,
+          "auc": 0.89927928,
+          "predicted": 0.25258326,
+          "observed": 0.16853933
+        },
+        "expanded": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.098624267,
+          "log_loss": 0.32695517,
+          "auc": 0.90461261,
+          "predicted": 0.25320981,
+          "observed": 0.16853933
+        },
+        "expanded_link": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.10027829,
+          "log_loss": 0.32963059,
+          "auc": 0.90097297,
+          "predicted": 0.25437946,
+          "observed": 0.16853933
+        }
+      },
+      "five_year": {
+        "clinical": {
+          "n": 364,
+          "events": 97,
+          "brier": 0.1164709,
+          "log_loss": 0.37711913,
+          "auc": 0.89043979,
+          "predicted": 0.34795888,
+          "observed": 0.26648352
+        },
+        "growth": {
+          "n": 364,
+          "events": 97,
+          "brier": 0.10700603,
+          "log_loss": 0.34835386,
+          "auc": 0.91567242,
+          "predicted": 0.34450887,
+          "observed": 0.26648352
+        },
+        "ends": {
+          "n": 364,
+          "events": 97,
+          "brier": 0.10637742,
+          "log_loss": 0.34677081,
+          "auc": 0.91737133,
+          "predicted": 0.3439232,
+          "observed": 0.26648352
+        },
+        "stress": {
+          "n": 364,
+          "events": 97,
+          "brier": 0.10697254,
+          "log_loss": 0.3488095,
+          "auc": 0.9169466,
+          "predicted": 0.34591244,
+          "observed": 0.26648352
+        },
+        "add": {
+          "n": 364,
+          "events": 97,
+          "brier": 0.10620837,
+          "log_loss": 0.34712157,
+          "auc": 0.91833662,
+          "predicted": 0.34523623,
+          "observed": 0.26648352
+        },
+        "linked": {
+          "n": 364,
+          "events": 97,
+          "brier": 0.1086713,
+          "log_loss": 0.35185467,
+          "auc": 0.91478435,
+          "predicted": 0.34658801,
+          "observed": 0.26648352
+        },
+        "expanded": {
+          "n": 364,
+          "events": 97,
+          "brier": 0.10607329,
+          "log_loss": 0.34804926,
+          "auc": 0.91644465,
+          "predicted": 0.34844239,
+          "observed": 0.26648352
+        },
+        "expanded_link": {
+          "n": 364,
+          "events": 97,
+          "brier": 0.11163518,
+          "log_loss": 0.36451588,
+          "auc": 0.91316267,
+          "predicted": 0.35398156,
+          "observed": 0.26648352
+        }
+      },
+      "stage4": {
+        "clinical": {
+          "n": 157,
+          "events": 60,
+          "brier": 0.21027909,
+          "log_loss": 0.60776678,
+          "auc": 0.73883162,
+          "predicted": 0.48415054,
+          "observed": 0.38216561
+        },
+        "growth": {
+          "n": 157,
+          "events": 60,
+          "brier": 0.21620751,
+          "log_loss": 0.61901502,
+          "auc": 0.74467354,
+          "predicted": 0.52499711,
+          "observed": 0.38216561
+        },
+        "ends": {
+          "n": 157,
+          "events": 60,
+          "brier": 0.22994648,
+          "log_loss": 0.65430965,
+          "auc": 0.70756014,
+          "predicted": 0.52384641,
+          "observed": 0.38216561
+        },
+        "stress": {
+          "n": 157,
+          "events": 60,
+          "brier": 0.2125776,
+          "log_loss": 0.61211659,
+          "auc": 0.75360825,
+          "predicted": 0.523973,
+          "observed": 0.38216561
+        },
+        "add": {
+          "n": 157,
+          "events": 60,
+          "brier": 0.22722812,
+          "log_loss": 0.64993488,
+          "auc": 0.71443299,
+          "predicted": 0.52531624,
+          "observed": 0.38216561
+        },
+        "linked": {
+          "n": 157,
+          "events": 60,
+          "brier": 0.22879008,
+          "log_loss": 0.65351632,
+          "auc": 0.71151203,
+          "predicted": 0.52392382,
+          "observed": 0.38216561
+        },
+        "expanded": {
+          "n": 157,
+          "events": 60,
+          "brier": 0.22627665,
+          "log_loss": 0.65098686,
+          "auc": 0.72319588,
+          "predicted": 0.53352751,
+          "observed": 0.38216561
+        },
+        "expanded_link": {
+          "n": 157,
+          "events": 60,
+          "brier": 0.24318015,
+          "log_loss": 0.70272936,
+          "auc": 0.68780069,
+          "predicted": 0.53772838,
+          "observed": 0.38216561
+        }
+      },
+      "no_amp": {
+        "clinical": {
+          "n": 366,
+          "events": 28,
+          "brier": 0.066366061,
+          "log_loss": 0.23749414,
+          "auc": 0.84050085,
+          "predicted": 0.15816185,
+          "observed": 0.076502732
+        },
+        "growth": {
+          "n": 366,
+          "events": 28,
+          "brier": 0.067635093,
+          "log_loss": 0.22871717,
+          "auc": 0.89063821,
+          "predicted": 0.16155628,
+          "observed": 0.076502732
+        },
+        "ends": {
+          "n": 366,
+          "events": 28,
+          "brier": 0.072819568,
+          "log_loss": 0.24066702,
+          "auc": 0.88683432,
+          "predicted": 0.163516,
+          "observed": 0.076502732
+        },
+        "stress": {
+          "n": 366,
+          "events": 28,
+          "brier": 0.065817414,
+          "log_loss": 0.22459091,
+          "auc": 0.89898563,
+          "predicted": 0.16113415,
+          "observed": 0.076502732
+        },
+        "add": {
+          "n": 366,
+          "events": 28,
+          "brier": 0.071469826,
+          "log_loss": 0.23785549,
+          "auc": 0.89296281,
+          "predicted": 0.16421484,
+          "observed": 0.076502732
+        },
+        "linked": {
+          "n": 366,
+          "events": 28,
+          "brier": 0.071999752,
+          "log_loss": 0.23905022,
+          "auc": 0.8897929,
+          "predicted": 0.16431806,
+          "observed": 0.076502732
+        },
+        "expanded": {
+          "n": 366,
+          "events": 28,
+          "brier": 0.07102396,
+          "log_loss": 0.2340956,
+          "auc": 0.89930262,
+          "predicted": 0.16377102,
+          "observed": 0.076502732
+        },
+        "expanded_link": {
+          "n": 366,
+          "events": 28,
+          "brier": 0.078405851,
+          "log_loss": 0.25614355,
+          "auc": 0.87806424,
+          "predicted": 0.1713725,
+          "observed": 0.076502732
+        }
+      }
+    },
+    "shuffle": {
+      "overall_p": 0.899,
+      "increment_p": 0.625,
+      "shuffled_error": [
+        0.096253937,
+        0.10445011
+      ]
+    },
+    "random": {
+      "observed": -4.9338778,
+      "median": -2.2817796,
+      "p95": 3.233061,
+      "at_least_as_good": 363,
+      "available": 6661
+    },
+    "bootstrap": {
+      "linked_vs_clinical": [
+        -27.451574,
+        7.6655948
+      ],
+      "linked_vs_growth": [
+        -20.656323,
+        2.8482694
+      ],
+      "linked_vs_ends": [
+        -9.0618021,
+        5.0929337
+      ],
+      "linked_vs_stress": [
+        -21.434455,
+        1.6557706
+      ],
+      "linked_vs_add": [
+        -8.4934299,
+        4.2710815
+      ],
+      "expanded_link_vs_expanded": [
+        -23.300197,
+        2.1440998
+      ],
+      "growth_vs_clinical": [
+        -13.900735,
+        10.36143
+      ],
+      "add_vs_growth": [
+        -18.38748,
+        3.3619843
+      ]
+    }
+  },
+  "array_to_nrc": {
+    "scores": {
+      "clinical": {
+        "n": 215,
+        "events": 59,
+        "brier": 0.15009838,
+        "log_loss": 0.44051481,
+        "auc": 0.84593655,
+        "predicted": 0.20826259,
+        "observed": 0.2744186
+      },
+      "growth": {
+        "n": 215,
+        "events": 59,
+        "brier": 0.14492847,
+        "log_loss": 0.4350478,
+        "auc": 0.86016949,
+        "predicted": 0.19075411,
+        "observed": 0.2744186
+      },
+      "ends": {
+        "n": 215,
+        "events": 59,
+        "brier": 0.14620287,
+        "log_loss": 0.44061954,
+        "auc": 0.85745328,
+        "predicted": 0.19038755,
+        "observed": 0.2744186
+      },
+      "stress": {
+        "n": 215,
+        "events": 59,
+        "brier": 0.14716179,
+        "log_loss": 0.43872741,
+        "auc": 0.86190787,
+        "predicted": 0.1853698,
+        "observed": 0.2744186
+      },
+      "add": {
+        "n": 215,
+        "events": 59,
+        "brier": 0.1487062,
+        "log_loss": 0.44435644,
+        "auc": 0.85745328,
+        "predicted": 0.18671024,
+        "observed": 0.2744186
+      },
+      "linked": {
+        "n": 215,
+        "events": 59,
+        "brier": 0.14696964,
+        "log_loss": 0.44019183,
+        "auc": 0.85962625,
+        "predicted": 0.18841483,
+        "observed": 0.2744186
+      },
+      "expanded": {
+        "n": 215,
+        "events": 59,
+        "brier": 0.14802709,
+        "log_loss": 0.44766694,
+        "auc": 0.85332464,
+        "predicted": 0.1880329,
+        "observed": 0.2744186
+      },
+      "expanded_link": {
+        "n": 215,
+        "events": 59,
+        "brier": 0.15070468,
+        "log_loss": 0.45606236,
+        "auc": 0.85234681,
+        "predicted": 0.18616975,
+        "observed": 0.2744186
+      }
+    },
+    "gain_pct": {
+      "linked_vs_clinical": 2.0844578,
+      "linked_vs_growth": -1.4084027,
+      "linked_vs_ends": -0.52445444,
+      "linked_vs_stress": 0.13056656,
+      "linked_vs_add": 1.1677781,
+      "expanded_link_vs_expanded": -1.8088523,
+      "growth_vs_clinical": 3.4443502,
+      "add_vs_growth": -2.6066204
+    },
+    "unknown": {
+      "missing_clinical": 9,
+      "unresolved": 59,
+      "growth": [
+        -0.0074121855,
+        0.0023705719
+      ],
+      "add": [
+        -0.00053293555,
+        0.0037037498
+      ]
+    },
+    "sensitivity": {
+      "0.003": {
+        "clinical": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15030877,
+          "log_loss": 0.44304366,
+          "auc": 0.84984789,
+          "predicted": 0.21313752,
+          "observed": 0.2744186
+        },
+        "growth": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.14994772,
+          "log_loss": 0.45655643,
+          "auc": 0.85375924,
+          "predicted": 0.18032822,
+          "observed": 0.2744186
+        },
+        "ends": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15505674,
+          "log_loss": 0.476383,
+          "auc": 0.8458279,
+          "predicted": 0.18230111,
+          "observed": 0.2744186
+        },
+        "stress": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15390075,
+          "log_loss": 0.46784034,
+          "auc": 0.85462842,
+          "predicted": 0.17389155,
+          "observed": 0.2744186
+        },
+        "add": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15876391,
+          "log_loss": 0.48451239,
+          "auc": 0.84278575,
+          "predicted": 0.17862199,
+          "observed": 0.2744186
+        },
+        "linked": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15583324,
+          "log_loss": 0.47415098,
+          "auc": 0.84637114,
+          "predicted": 0.18121486,
+          "observed": 0.2744186
+        },
+        "expanded": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15542116,
+          "log_loss": 0.47914704,
+          "auc": 0.84593655,
+          "predicted": 0.18234259,
+          "observed": 0.2744186
+        },
+        "expanded_link": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.16389773,
+          "log_loss": 0.51448672,
+          "auc": 0.82920469,
+          "predicted": 0.18283151,
+          "observed": 0.2744186
+        }
+      },
+      "0.3": {
+        "clinical": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15988224,
+          "log_loss": 0.46894258,
+          "auc": 0.84702303,
+          "predicted": 0.19179451,
+          "observed": 0.2744186
+        },
+        "growth": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15027245,
+          "log_loss": 0.45065613,
+          "auc": 0.84908735,
+          "predicted": 0.18766391,
+          "observed": 0.2744186
+        },
+        "ends": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.14959022,
+          "log_loss": 0.44873592,
+          "auc": 0.85343329,
+          "predicted": 0.18718561,
+          "observed": 0.2744186
+        },
+        "stress": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.150955,
+          "log_loss": 0.45174089,
+          "auc": 0.85039113,
+          "predicted": 0.18684287,
+          "observed": 0.2744186
+        },
+        "add": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15029294,
+          "log_loss": 0.44991436,
+          "auc": 0.85495437,
+          "predicted": 0.18641604,
+          "observed": 0.2744186
+        },
+        "linked": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.14991518,
+          "log_loss": 0.4491256,
+          "auc": 0.85484572,
+          "predicted": 0.1866895,
+          "observed": 0.2744186
+        },
+        "expanded": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15288468,
+          "log_loss": 0.45720169,
+          "auc": 0.84485007,
+          "predicted": 0.18432413,
+          "observed": 0.2744186
+        },
+        "expanded_link": {
+          "n": 215,
+          "events": 59,
+          "brier": 0.15245791,
+          "log_loss": 0.45549793,
+          "auc": 0.84854411,
+          "predicted": 0.18333677,
+          "observed": 0.2744186
+        }
+      },
+      "five_year": {
+        "clinical": {
+          "n": 177,
+          "events": 73,
+          "brier": 0.12476263,
+          "log_loss": 0.38502535,
+          "auc": 0.92083772,
+          "predicted": 0.32089028,
+          "observed": 0.41242938
+        },
+        "growth": {
+          "n": 177,
+          "events": 73,
+          "brier": 0.12262666,
+          "log_loss": 0.39930932,
+          "auc": 0.9124078,
+          "predicted": 0.30959249,
+          "observed": 0.41242938
+        },
+        "ends": {
+          "n": 177,
+          "events": 73,
+          "brier": 0.12451766,
+          "log_loss": 0.4037389,
+          "auc": 0.9124078,
+          "predicted": 0.30789507,
+          "observed": 0.41242938
+        },
+        "stress": {
+          "n": 177,
+          "events": 73,
+          "brier": 0.12815546,
+          "log_loss": 0.4074976,
+          "auc": 0.91425184,
+          "predicted": 0.30450131,
+          "observed": 0.41242938
+        },
+        "add": {
+          "n": 177,
+          "events": 73,
+          "brier": 0.12831741,
+          "log_loss": 0.4092054,
+          "auc": 0.91517387,
+          "predicted": 0.30402036,
+          "observed": 0.41242938
+        },
+        "linked": {
+          "n": 177,
+          "events": 73,
+          "brier": 0.12637672,
+          "log_loss": 0.40384232,
+          "auc": 0.91517387,
+          "predicted": 0.30643011,
+          "observed": 0.41242938
+        },
+        "expanded": {
+          "n": 177,
+          "events": 73,
+          "brier": 0.12333419,
+          "log_loss": 0.39615258,
+          "auc": 0.91332982,
+          "predicted": 0.30948646,
+          "observed": 0.41242938
+        },
+        "expanded_link": {
+          "n": 177,
+          "events": 73,
+          "brier": 0.12716013,
+          "log_loss": 0.40502374,
+          "auc": 0.914647,
+          "predicted": 0.30669649,
+          "observed": 0.41242938
+        }
+      },
+      "stage4": {
+        "clinical": {
+          "n": 96,
+          "events": 50,
+          "brier": 0.26252313,
+          "log_loss": 0.7204766,
+          "auc": 0.65130435,
+          "predicted": 0.37823357,
+          "observed": 0.52083333
+        },
+        "growth": {
+          "n": 96,
+          "events": 50,
+          "brier": 0.24871658,
+          "log_loss": 0.6947269,
+          "auc": 0.72217391,
+          "predicted": 0.34567387,
+          "observed": 0.52083333
+        },
+        "ends": {
+          "n": 96,
+          "events": 50,
+          "brier": 0.25309462,
+          "log_loss": 0.70995469,
+          "auc": 0.70521739,
+          "predicted": 0.34369986,
+          "observed": 0.52083333
+        },
+        "stress": {
+          "n": 96,
+          "events": 50,
+          "brier": 0.25391798,
+          "log_loss": 0.70769388,
+          "auc": 0.71956522,
+          "predicted": 0.33320215,
+          "observed": 0.52083333
+        },
+        "add": {
+          "n": 96,
+          "events": 50,
+          "brier": 0.25863155,
+          "log_loss": 0.72225546,
+          "auc": 0.69913043,
+          "predicted": 0.33499787,
+          "observed": 0.52083333
+        },
+        "linked": {
+          "n": 96,
+          "events": 50,
+          "brier": 0.25503622,
+          "log_loss": 0.71102662,
+          "auc": 0.70782609,
+          "predicted": 0.33906536,
+          "observed": 0.52083333
+        },
+        "expanded": {
+          "n": 96,
+          "events": 50,
+          "brier": 0.25413479,
+          "log_loss": 0.71780915,
+          "auc": 0.71347826,
+          "predicted": 0.34445402,
+          "observed": 0.52083333
+        },
+        "expanded_link": {
+          "n": 96,
+          "events": 50,
+          "brier": 0.2644087,
+          "log_loss": 0.74377381,
+          "auc": 0.69782609,
+          "predicted": 0.33883069,
+          "observed": 0.52083333
+        }
+      },
+      "no_amp": {
+        "clinical": {
+          "n": 166,
+          "events": 29,
+          "brier": 0.11912936,
+          "log_loss": 0.36192789,
+          "auc": 0.85527309,
+          "predicted": 0.10097527,
+          "observed": 0.1746988
+        },
+        "growth": {
+          "n": 166,
+          "events": 29,
+          "brier": 0.11197853,
+          "log_loss": 0.34787106,
+          "auc": 0.877926,
+          "predicted": 0.095961197,
+          "observed": 0.1746988
+        },
+        "ends": {
+          "n": 166,
+          "events": 29,
+          "brier": 0.11376697,
+          "log_loss": 0.35768529,
+          "auc": 0.86710294,
+          "predicted": 0.096593445,
+          "observed": 0.1746988
+        },
+        "stress": {
+          "n": 166,
+          "events": 29,
+          "brier": 0.11245159,
+          "log_loss": 0.3479163,
+          "auc": 0.88119809,
+          "predicted": 0.094667889,
+          "observed": 0.1746988
+        },
+        "add": {
+          "n": 166,
+          "events": 29,
+          "brier": 0.1142869,
+          "log_loss": 0.35680739,
+          "auc": 0.87188523,
+          "predicted": 0.094931239,
+          "observed": 0.1746988
+        },
+        "linked": {
+          "n": 166,
+          "events": 29,
+          "brier": 0.11336596,
+          "log_loss": 0.3538678,
+          "auc": 0.87515731,
+          "predicted": 0.096650151,
+          "observed": 0.1746988
+        },
+        "expanded": {
+          "n": 166,
+          "events": 29,
+          "brier": 0.11445104,
+          "log_loss": 0.3611965,
+          "auc": 0.85804178,
+          "predicted": 0.09514562,
+          "observed": 0.1746988
+        },
+        "expanded_link": {
+          "n": 166,
+          "events": 29,
+          "brier": 0.11656993,
+          "log_loss": 0.37152655,
+          "auc": 0.8547697,
+          "predicted": 0.096122333,
+          "observed": 0.1746988
+        }
+      }
+    },
+    "shuffle": {
+      "overall_p": 0.597,
+      "increment_p": 0.573,
+      "shuffled_error": [
+        0.14209531,
+        0.15040801
+      ]
+    },
+    "random": {
+      "observed": -1.4084027,
+      "median": -1.125323,
+      "p95": 3.357672,
+      "at_least_as_good": 285,
+      "available": 6661
+    },
+    "bootstrap": {
+      "linked_vs_clinical": [
+        -10.703088,
+        11.474374
+      ],
+      "linked_vs_growth": [
+        -8.9524243,
+        4.4019022
+      ],
+      "linked_vs_ends": [
+        -4.8185071,
+        3.4876415
+      ],
+      "linked_vs_stress": [
+        -6.2029143,
+        4.8937616
+      ],
+      "linked_vs_add": [
+        -1.9140171,
+        4.3348511
+      ],
+      "expanded_link_vs_expanded": [
+        -8.9650952,
+        4.6070513
+      ],
+      "growth_vs_clinical": [
+        -6.544637,
+        11.977717
+      ],
+      "add_vs_growth": [
+        -9.2514925,
+        2.5148724
+      ]
+    }
+  },
+  "nrc_to_array": {
+    "scores": {
+      "clinical": {
+        "n": 445,
+        "events": 75,
+        "brier": 0.099371545,
+        "log_loss": 0.31967499,
+        "auc": 0.8798018,
+        "predicted": 0.2277988,
+        "observed": 0.16853933
+      },
+      "growth": {
+        "n": 445,
+        "events": 75,
+        "brier": 0.098450549,
+        "log_loss": 0.31071896,
+        "auc": 0.89574775,
+        "predicted": 0.23908831,
+        "observed": 0.16853933
+      },
+      "ends": {
+        "n": 445,
+        "events": 75,
+        "brier": 0.10252471,
+        "log_loss": 0.31990578,
+        "auc": 0.89218018,
+        "predicted": 0.24620816,
+        "observed": 0.16853933
+      },
+      "stress": {
+        "n": 445,
+        "events": 75,
+        "brier": 0.097202164,
+        "log_loss": 0.30744205,
+        "auc": 0.90079279,
+        "predicted": 0.24190663,
+        "observed": 0.16853933
+      },
+      "add": {
+        "n": 445,
+        "events": 75,
+        "brier": 0.10208471,
+        "log_loss": 0.31969854,
+        "auc": 0.89654054,
+        "predicted": 0.25030458,
+        "observed": 0.16853933
+      },
+      "linked": {
+        "n": 445,
+        "events": 75,
+        "brier": 0.10062766,
+        "log_loss": 0.31532666,
+        "auc": 0.89754955,
+        "predicted": 0.24704026,
+        "observed": 0.16853933
+      },
+      "expanded": {
+        "n": 445,
+        "events": 75,
+        "brier": 0.103968,
+        "log_loss": 0.32314721,
+        "auc": 0.89286486,
+        "predicted": 0.24359863,
+        "observed": 0.16853933
+      },
+      "expanded_link": {
+        "n": 445,
+        "events": 75,
+        "brier": 0.10583668,
+        "log_loss": 0.33111681,
+        "auc": 0.89246847,
+        "predicted": 0.25205704,
+        "observed": 0.16853933
+      }
+    },
+    "gain_pct": {
+      "linked_vs_clinical": -1.2640576,
+      "linked_vs_growth": -2.2113733,
+      "linked_vs_ends": 1.8503396,
+      "linked_vs_stress": -3.5240933,
+      "linked_vs_add": 1.4272974,
+      "expanded_link_vs_expanded": -1.7973616,
+      "growth_vs_clinical": 0.92682027,
+      "add_vs_growth": -3.6913574
+    },
+    "unknown": {
+      "missing_clinical": 5,
+      "unresolved": 48,
+      "growth": [
+        -0.0073404019,
+        0.0029094759
+      ],
+      "add": [
+        -0.00024881588,
+        0.0024374787
+      ]
+    },
+    "sensitivity": {
+      "0.003": {
+        "clinical": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.099495798,
+          "log_loss": 0.31069733,
+          "auc": 0.88322523,
+          "predicted": 0.22028966,
+          "observed": 0.16853933
+        },
+        "growth": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.10361485,
+          "log_loss": 0.31532729,
+          "auc": 0.89347748,
+          "predicted": 0.23868987,
+          "observed": 0.16853933
+        },
+        "ends": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.11545097,
+          "log_loss": 0.35583305,
+          "auc": 0.88342342,
+          "predicted": 0.25163053,
+          "observed": 0.16853933
+        },
+        "stress": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.10485114,
+          "log_loss": 0.31928861,
+          "auc": 0.89927928,
+          "predicted": 0.24625188,
+          "observed": 0.16853933
+        },
+        "add": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.11927256,
+          "log_loss": 0.37255261,
+          "auc": 0.88504505,
+          "predicted": 0.26106435,
+          "observed": 0.16853933
+        },
+        "linked": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.12113952,
+          "log_loss": 0.37751035,
+          "auc": 0.88288288,
+          "predicted": 0.26261079,
+          "observed": 0.16853933
+        },
+        "expanded": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.11182673,
+          "log_loss": 0.33893304,
+          "auc": 0.88454054,
+          "predicted": 0.24424193,
+          "observed": 0.16853933
+        },
+        "expanded_link": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.12435965,
+          "log_loss": 0.40219781,
+          "auc": 0.87787387,
+          "predicted": 0.26321677,
+          "observed": 0.16853933
+        }
+      },
+      "0.3": {
+        "clinical": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.10747778,
+          "log_loss": 0.36006932,
+          "auc": 0.86567568,
+          "predicted": 0.2452359,
+          "observed": 0.16853933
+        },
+        "growth": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.10234553,
+          "log_loss": 0.34021411,
+          "auc": 0.88789189,
+          "predicted": 0.24982408,
+          "observed": 0.16853933
+        },
+        "ends": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.10167395,
+          "log_loss": 0.33718263,
+          "auc": 0.89286486,
+          "predicted": 0.25057087,
+          "observed": 0.16853933
+        },
+        "stress": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.10255913,
+          "log_loss": 0.34034263,
+          "auc": 0.88933333,
+          "predicted": 0.2499349,
+          "observed": 0.16853933
+        },
+        "add": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.1016963,
+          "log_loss": 0.33695975,
+          "auc": 0.89275676,
+          "predicted": 0.25067039,
+          "observed": 0.16853933
+        },
+        "linked": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.101213,
+          "log_loss": 0.33570168,
+          "auc": 0.89304505,
+          "predicted": 0.24932461,
+          "observed": 0.16853933
+        },
+        "expanded": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.10267025,
+          "log_loss": 0.33820659,
+          "auc": 0.89445045,
+          "predicted": 0.25166643,
+          "observed": 0.16853933
+        },
+        "expanded_link": {
+          "n": 445,
+          "events": 75,
+          "brier": 0.10163602,
+          "log_loss": 0.3344723,
+          "auc": 0.89628829,
+          "predicted": 0.25146743,
+          "observed": 0.16853933
+        }
+      },
+      "five_year": {
+        "clinical": {
+          "n": 364,
+          "events": 97,
+          "brier": 0.1164709,
+          "log_loss": 0.37711913,
+          "auc": 0.89043979,
+          "predicted": 0.34795888,
+          "observed": 0.26648352
+        },
+        "growth": {
+          "n": 364,
+          "events": 97,
+          "brier": 0.10805379,
+          "log_loss": 0.35492325,
+          "auc": 0.91462991,
+          "predicted": 0.35177292,
+          "observed": 0.26648352
+        },
+        "ends": {
+          "n": 364,
+          "events": 97,
+          "brier": 0.10702968,
+          "log_loss": 0.35293805,
+          "auc": 0.91605854,
+          "predicted": 0.35069757,
+          "observed": 0.26648352
+        },
+        "stress": {
+          "n": 364,
+          "events": 97,
+          "brier": 0.10782856,
+          "log_loss": 0.35358488,
+          "auc": 0.9172941,
+          "predicted": 0.35370002,
+          "observed": 0.26648352
+        },
+        "add": {
+          "n": 364,
+          "events": 97,
+          "brier": 0.10679217,
+          "log_loss": 0.3514805,
+          "auc": 0.91903162,
+          "predicted": 0.35241268,
+          "observed": 0.26648352
+        },
+        "linked": {
+          "n": 364,
+          "events": 97,
+          "brier": 0.10609161,
+          "log_loss": 0.34729161,
+          "auc": 0.91964941,
+          "predicted": 0.34910636,
+          "observed": 0.26648352
+        },
+        "expanded": {
+          "n": 364,
+          "events": 97,
+          "brier": 0.10759673,
+          "log_loss": 0.35477034,
+          "auc": 0.9165991,
+          "predicted": 0.35740565,
+          "observed": 0.26648352
+        },
+        "expanded_link": {
+          "n": 364,
+          "events": 97,
+          "brier": 0.10839503,
+          "log_loss": 0.35468715,
+          "auc": 0.91953357,
+          "predicted": 0.35583617,
+          "observed": 0.26648352
+        }
+      },
+      "stage4": {
+        "clinical": {
+          "n": 157,
+          "events": 60,
+          "brier": 0.21027909,
+          "log_loss": 0.60776678,
+          "auc": 0.73883162,
+          "predicted": 0.48415054,
+          "observed": 0.38216561
+        },
+        "growth": {
+          "n": 157,
+          "events": 60,
+          "brier": 0.2169934,
+          "log_loss": 0.62047432,
+          "auc": 0.73178694,
+          "predicted": 0.51514535,
+          "observed": 0.38216561
+        },
+        "ends": {
+          "n": 157,
+          "events": 60,
+          "brier": 0.2309517,
+          "log_loss": 0.65483715,
+          "auc": 0.71168385,
+          "predicted": 0.53415956,
+          "observed": 0.38216561
+        },
+        "stress": {
+          "n": 157,
+          "events": 60,
+          "brier": 0.21436683,
+          "log_loss": 0.61542778,
+          "auc": 0.74536082,
+          "predicted": 0.52447137,
+          "observed": 0.38216561
+        },
+        "add": {
+          "n": 157,
+          "events": 60,
+          "brier": 0.2296448,
+          "log_loss": 0.65561649,
+          "auc": 0.72646048,
+          "predicted": 0.54500162,
+          "observed": 0.38216561
+        },
+        "linked": {
+          "n": 157,
+          "events": 60,
+          "brier": 0.22596206,
+          "log_loss": 0.6449248,
+          "auc": 0.73092784,
+          "predicted": 0.53799288,
+          "observed": 0.38216561
+        },
+        "expanded": {
+          "n": 157,
+          "events": 60,
+          "brier": 0.22850726,
+          "log_loss": 0.65431707,
+          "auc": 0.70670103,
+          "predicted": 0.52267937,
+          "observed": 0.38216561
+        },
+        "expanded_link": {
+          "n": 157,
+          "events": 60,
+          "brier": 0.23580811,
+          "log_loss": 0.68267658,
+          "auc": 0.71168385,
+          "predicted": 0.5442549,
+          "observed": 0.38216561
+        }
+      },
+      "no_amp": {
+        "clinical": {
+          "n": 366,
+          "events": 28,
+          "brier": 0.066366061,
+          "log_loss": 0.23749414,
+          "auc": 0.84050085,
+          "predicted": 0.15816185,
+          "observed": 0.076502732
+        },
+        "growth": {
+          "n": 366,
+          "events": 28,
+          "brier": 0.069193182,
+          "log_loss": 0.2339667,
+          "auc": 0.8897929,
+          "predicted": 0.16424168,
+          "observed": 0.076502732
+        },
+        "ends": {
+          "n": 366,
+          "events": 28,
+          "brier": 0.071593648,
+          "log_loss": 0.23653739,
+          "auc": 0.89010989,
+          "predicted": 0.1640762,
+          "observed": 0.076502732
+        },
+        "stress": {
+          "n": 366,
+          "events": 28,
+          "brier": 0.068191687,
+          "log_loss": 0.23085267,
+          "auc": 0.89507608,
+          "predicted": 0.16414401,
+          "observed": 0.076502732
+        },
+        "add": {
+          "n": 366,
+          "events": 28,
+          "brier": 0.071276698,
+          "log_loss": 0.23584553,
+          "auc": 0.89338546,
+          "predicted": 0.16553196,
+          "observed": 0.076502732
+        },
+        "linked": {
+          "n": 366,
+          "events": 28,
+          "brier": 0.069978172,
+          "log_loss": 0.23269901,
+          "auc": 0.8932798,
+          "predicted": 0.16249985,
+          "observed": 0.076502732
+        },
+        "expanded": {
+          "n": 366,
+          "events": 28,
+          "brier": 0.073332605,
+          "log_loss": 0.24135238,
+          "auc": 0.89613271,
+          "predicted": 0.16826891,
+          "observed": 0.076502732
+        },
+        "expanded_link": {
+          "n": 366,
+          "events": 28,
+          "brier": 0.074523123,
+          "log_loss": 0.24448239,
+          "auc": 0.89349112,
+          "predicted": 0.16858685,
+          "observed": 0.076502732
+        }
+      }
+    },
+    "shuffle": {
+      "overall_p": 0.113,
+      "increment_p": 0.001,
+      "shuffled_error": [
+        0.098802373,
+        0.10774571
+      ]
+    },
+    "random": {
+      "observed": -2.2113733,
+      "median": -3.3778679,
+      "p95": 2.1945807,
+      "at_least_as_good": 180,
+      "available": 6661
+    },
+    "bootstrap": {
+      "linked_vs_clinical": [
+        -23.18438,
+        9.5630893
+      ],
+      "linked_vs_growth": [
+        -15.993228,
+        5.9910138
+      ],
+      "linked_vs_ends": [
+        -6.2233542,
+        7.1321185
+      ],
+      "linked_vs_stress": [
+        -15.124451,
+        3.644741
+      ],
+      "linked_vs_add": [
+        -5.2055177,
+        6.0318986
+      ],
+      "expanded_link_vs_expanded": [
+        -13.778868,
+        6.3306554
+      ],
+      "growth_vs_clinical": [
+        -15.467872,
+        9.6021999
+      ],
+      "add_vs_growth": [
+        -15.766367,
+        4.4227364
+      ]
+    }
+  },
+  "pass": false
+}

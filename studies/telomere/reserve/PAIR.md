@@ -1,0 +1,5 @@
+# Does the hindsight gain persist on new pairs?
+
+Chosen after seeing the in-sample monotone fits in BOUND.md. Both assays together attained pair MSE 15.97 at passage one, versus 33.77 from the old age rule. We also know the linear models failed. These are follow-up diagnostics, without confirmatory status.
+
+Hold out both donors in each of the 91 pairs. Estimate each increasing function on the remaining 12 donors. Extend the fitted steps at new points by averaging the highest fitted value among lower neighbors and the lowest among higher neighbors, with the minimum and maximum fitted values as default bounds. Respect ties. Compare with the fixed age rule. Report a second version fitting only residuals from the fixed age rule. Check both visits. For the joint version calculate the entire quadratic path from the age rule to the age-plus-assay residual correction. Do the same for the individually fitted functions. Use paired donor resampling and every single-donor omission, with forecasts fixed. Never treat pairs as independent.

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeloBench · Recovery after donation</title>
+<style>
+:root{--paper:#faf9f6;--ink:#132a32;--sub:#495e63;--line:#cbd4d1;--teal:#006e65;--wash:#e0eee9;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{max-width:790px;margin:auto;padding:36px 20px 52px}
+header{display:flex;justify-content:space-between;align-items:center;font:700 12px ui-monospace,monospace;letter-spacing:1px;color:var(--teal);border-top:3px solid;padding-top:13px}
+h1{font:500 clamp(34px,6vw,58px)/1.03 Georgia,serif;letter-spacing:-.035em;margin:38px 0 14px;max-width:660px}
+h2{font-size:19px;letter-spacing:-.025em;margin:0}p{margin:0;color:var(--sub);max-width:680px}
+nav{display:inline-flex;margin:27px 0 10px;padding:4px;background:var(--wash);border-radius:9px;position:relative}
+label{padding:7px 14px;border-radius:6px;font-weight:600;font-size:14px;cursor:pointer;position:relative}
+input{position:absolute;width:1px;height:1px;clip-path:inset(50%)}input:focus-visible+label{outline:2px solid var(--ink);outline-offset:3px}
+label:before{content:"";position:absolute;inset:0;background:var(--paper);border-radius:6px;opacity:0}label span{position:relative}input:checked+label:before{opacity:1}
+.views{display:grid}.view{grid-area:1/1}.second,main:has(#tissues:checked) .first{opacity:0;pointer-events:none;visibility:hidden}
+main:has(#tissues:checked) .second{opacity:1;pointer-events:auto;visibility:visible}
+section{border-top:1px solid var(--line);margin-top:24px;padding-top:18px}section p,small,.axis,.guide{color:var(--sub);font-size:13px}
+.row,.axis{display:grid;grid-template-columns:31% 1fr 12% 21%;align-items:center;gap:6px;font-size:14px;min-height:38px;font-variant-numeric:tabular-nums}
+.axis{display:flex;justify-content:space-between;margin:6px calc(33% + 12px) 0 calc(31% + 6px);font-size:11px;min-height:25px}
+.rail{height:38px;position:relative;background:linear-gradient(90deg,transparent calc(50% - .5px),var(--sub) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px))}
+.rail:before,.rail i,.rail b{content:"";position:absolute;top:50%;background:var(--teal)}
+.rail:before{left:0;right:0;height:1px;background:var(--line)}
+.rail i{height:3px;left:var(--lo);right:calc(100% - var(--hi));margin-top:-1px}
+.rail b{left:var(--x);width:10px;height:10px;border-radius:50%;margin:-4.5px 0 0 -5px;outline:1.5px solid var(--paper)}
+strong,small{text-align:right}
+footer{padding:20px;background:var(--wash);border-radius:10px;margin-top:20px}footer p{margin-top:10px;font-size:14px}
+@media(max-width:610px){main{padding:18px 15px 30px}.row{grid-template-columns:1fr auto;gap:0 4px;padding:6px 0}.rail{grid-row:2;grid-column:1/-1;height:18px}.axis{margin:8px 0 0}.row small{grid-row:3;grid-column:1/-1;font-size:11px}.row strong{grid-area:1/2}header{font-size:10px}h1{margin-top:25px}label{padding:6px 9px}footer{padding:15px}}
+@media(prefers-reduced-motion:no-preference){@keyframes enter{from{opacity:0;transform:translateY(3px)}}article{animation:enter .2s ease-out}label:before{transition:opacity .18s}.view{transition:opacity .2s,visibility .2s}}
+@supports not selector(:has(*)){nav{display:none}.views{display:block}.second{opacity:1;visibility:visible}}
+@media print{nav{display:none}.views{display:block}main .views .view{opacity:1!important;visibility:visible!important}section{break-inside:avoid}}
+
+h1{max-width:730px}a{color:var(--teal)}
+.ledger{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0 4px;gap:8px}
+.ledger div{border-left:2px solid var(--line);padding-left:12px}.ledger div:first-child{border-color:var(--teal);color:var(--teal)}
+.ledger span{display:block;font-size:13px}.ledger b{font:500 clamp(25px,5vw,39px) Georgia,serif;font-variant-numeric:lining-nums}
+.axis{margin:14px 0 0;position:relative;font-variant-numeric:tabular-nums}.axis span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+.metric{padding:10px 0 5px;border-bottom:1px solid var(--line)}
+.metric div{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:15px}
+.metric strong{font:600 14px ui-monospace,monospace;white-space:nowrap}
+.metric .track{height:32px;position:relative;background:linear-gradient(90deg,transparent calc(50% - .5px),var(--sub) calc(50% - .5px),var(--sub) calc(50% + .5px),transparent calc(50% + .5px))}
+.track i,.track b{position:absolute;background:currentColor;left:var(--x)}
+.track i{height:3px}.track b{width:10px;height:10px;outline:2px solid var(--paper);border-radius:50%;margin-left:-5px}
+.axis span:nth-child(2){left:42.857%}.metric .track{background:linear-gradient(90deg,transparent calc(42.857% - .5px),var(--sub) calc(42.857% - .5px),var(--sub) calc(42.857% + .5px),transparent calc(42.857% + .5px))}.good{color:var(--teal)}.open{color:#985319}
+section>p{margin-top:7px}article>p:last-child{font-size:13px;margin-top:20px}
+@media(max-width:500px){.metric div{font-size:13px}.metric strong{font-size:12px}header{letter-spacing:.45px}.ledger div{padding-left:6px}.ledger span{font-size:11px}label{font-size:13px}}
+@view-transition{navigation:auto}header{view-transition-name:mast}
+@media(prefers-reduced-motion:no-preference){::view-transition-group(root){animation-duration:.2s}::view-transition-old(mast){animation:none;opacity:0}::view-transition-new(mast){animation:none}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+</style>
+<main><header><span>BIOTWINBENCH / TELOBENCH</span><span>RECOVERY</span></header>
+<article>
+<h1>One reading helps predict another. What about recovery?</h1>
+<p>Researchers measured telomeres in blood and liver when 54 people donated part of their liver. We hid each donor’s result and asked two different questions.</p>
+<nav aria-label="Prediction target"><input type="radio" name="view" id="controls" checked><label for="controls"><span>Telomere readings</span></label><input type="radio" name="view" id="tissues"><label for="tissues"><span>Day 7 recovery</span></label></nav>
+<div class="views"><div class="view first">
+<section><h2>Can we estimate the exposed tip?</h2>
+<p>The G-tail is a single strand at the end of a telomere. We used the total length from the same sample to estimate the G-tail reading. The weight came from a separate study of 1,064 people. We calibrated the measurement scales on the other donors.</p></section>
+<section><h2>What did the total length add?</h2>
+<p>Both models already knew the donor’s age, lab results, procedure, starting volumes and total length in the other tissue. Only blood passed both sets of checks.</p>
+<div class="axis"><span>−60%</span><span>0</span><span>+80%</span></div><div class="metric"><div>Blood · linear<strong>+43.2% [35.6, 51.3]</strong></div><div class="track good" aria-hidden="true"><i style="--x:68.318%;width:11.198%"></i><b style="--x:73.705%"></b></div></div><div class="metric"><div>Blood · quadratic<strong>+36.6% [29.4, 43.8]</strong></div><div class="track good" aria-hidden="true"><i style="--x:63.835%;width:10.297%"></i><b style="--x:69.033%"></b></div></div><div class="metric"><div>Liver · linear<strong>+16.8% [−0.9, 43.0]</strong></div><div class="track open" aria-hidden="true"><i style="--x:42.230%;width:31.346%"></i><b style="--x:54.892%"></b></div></div><div class="metric"><div>Liver · quadratic<strong>+17.2% [−0.8, 43.3]</strong></div><div class="track open" aria-hidden="true"><i style="--x:42.283%;width:31.489%"></i><b style="--x:55.167%"></b></div></div></section>
+<section><h2>A simple regression did better in blood</h2>
+<p>Prediction error for blood G-tail in the study’s scaled units. Lower is better. The regression used just age and total length in blood.</p>
+<div class="ledger"><div><span>Regression</span><b>0.742</b></div><div><span>Fixed link</span><b>0.894</b></div><div><span>No link</span><b>1.186</b></div></div>
+<p>The two readings share a sample and a measurement method. Total length includes the tip itself. This overlap may explain some of the gain.</p></section>
+</div><div class="view second">
+<section><h2>Can we predict liver growth?</h2>
+<p>We predicted the percentage increase from the remaining liver volume to the CT scan seven days later. Both models knew the donor’s baseline measurements, procedure, projected volume deficit and blood telomere readings.</p></section>
+<section><h2>What did the liver readings add?</h2>
+<p>We added total telomere length and G-tail readings from liver tissue. The estimates disagree in sign and both ranges include zero.</p>
+<div class="axis"><span>−60%</span><span>0</span><span>+80%</span></div><div class="metric"><div>Linear<strong>−12.6% [−36.4, 2.3]</strong></div><div class="track open" aria-hidden="true"><i style="--x:16.876%;width:27.592%"></i><b style="--x:33.865%"></b></div></div><div class="metric"><div>Quadratic<strong>+1.4% [−10.3, 8.4]</strong></div><div class="track open" aria-hidden="true"><i style="--x:35.517%;width:13.328%"></i><b style="--x:43.862%"></b></div></div></section>
+<section><h2>Would one recovery rate fit other sites?</h2>
+<p>Share of missing volume restored by day seven. We fitted one rate in the donor study, then checked two other groups using published averages.</p>
+<div class="ledger"><div><span>Donor fit</span><b>37.4%</b></div><div><span>Kim · 50</span><b>23.8%</b></div><div><span>Lee · 525</span><b>49.7%</b></div></div>
+<p>Any single rate misses at least one of those two group means by 101.5 mL or more. Scan methods, case mix and study design may explain the gap.</p></section>
+</div></div>
+<footer><h2>How to read the chart</h2>
+<p>Points show the percentage reduction in mean squared error. Right of zero means the added measurement helped. Lines show 95% ranges from resampling the same 54 donors with predictions fixed. Each comparison used a fresh fit without the held-out donor.</p>
+<p>Retrospective research. This study measures short-term volume change. It cannot establish how to modify aging or cancer risk.</p></footer>
+<p><a href="README.md">Methods and sources</a> · <a href="../inheritance/demo.html">Telomere inheritance</a> · <a href="../tissues/demo.html">Hidden tissues</a></p>
+</article></main></html>

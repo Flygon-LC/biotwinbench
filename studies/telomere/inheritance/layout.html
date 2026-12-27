@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeloBench · A family signal</title>
+<style>@style@
+h1{max-width:730px}a{color:var(--teal)}
+.ledger{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0 4px;gap:8px}
+.ledger div{border-left:2px solid var(--line);padding-left:12px}.ledger div:first-child{border-color:var(--teal);color:var(--teal)}
+.ledger span{display:block;font-size:13px}.ledger b{font:500 clamp(25px,5vw,39px) Georgia,serif;font-variant-numeric:lining-nums}
+.axis{margin:14px 0 0;position:relative;font-variant-numeric:tabular-nums}.axis span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+.metric{padding:10px 0 5px;border-bottom:1px solid var(--line)}
+.metric div{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:15px}
+.metric strong{font:600 14px ui-monospace,monospace;white-space:nowrap}
+.metric .track{height:32px;position:relative;background:linear-gradient(90deg,transparent calc(50% - .5px),var(--sub) calc(50% - .5px),var(--sub) calc(50% + .5px),transparent calc(50% + .5px))}
+.track i,.track b{position:absolute;background:currentColor;left:var(--x)}
+.track i{height:3px}.track b{width:10px;height:10px;outline:2px solid var(--paper);border-radius:50%;margin-left:-5px}
+.good{color:var(--teal)}.open{color:#985319}
+section>p{margin-top:7px}article>p:last-child{font-size:13px;margin-top:20px}
+@media(max-width:500px){.metric div{font-size:13px}.metric strong{font-size:12px}header{letter-spacing:.45px}.ledger div{padding-left:6px}.ledger span{font-size:11px}label{font-size:13px}}
+@view-transition{navigation:auto}header{view-transition-name:mast}
+@media(prefers-reduced-motion:no-preference){::view-transition-group(root){animation-duration:.2s}::view-transition-old(mast){animation:none;opacity:0}::view-transition-new(mast){animation:none}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+</style>
+<main><header><span>BIOTWINBENCH / TELOBENCH</span><span>INHERITANCE</span></header>
+<article>
+<h1>Does the chromosome end matter?</h1>
+<p>Each chromosome has two ends. We asked whether a parent’s telomere measurement at the matching end helps estimate the child’s. We learned one weight from 1,571 parent–child comparisons, then kept it fixed in two other studies.</p>
+<nav aria-label="External test"><input type="radio" name="view" id="controls" checked><label for="controls"><span>Traced inheritance</span></label><input type="radio" name="view" id="tissues"><label for="tissues"><span>Family averages</span></label></nav>
+<div class="views"><div class="view first">@traced@</div><div class="view second">@family@</div></div>
+<section><h2>A harder check</h2>
+<p>Compare the difference between the two daughters at the same end with the difference between their mothers. This cancels the typical length of that end and removes each person’s average. Adding the mothers’ difference reduced squared error by <strong>@contrast@%</strong> versus predicting no difference. Each family came from a different study, so lab effects could account for some of the pattern.</p></section>
+<footer><h2>What this tells us</h2>
+<p>A parent’s matching measurement carries information. A regression given that same measurement was competitive. Predicting two generations ahead from the grandparents alone lost much of the signal.</p>
+<p>These are measurements across chromosomes in two families. The test uses other telomere readings from each child for calibration. It cannot tell us how fast a person will age, whether a treatment works or how well a third family would do.</p></footer>
+<p><a href="README.md">Methods and sources</a> · <a href="../birth/demo.html">Birth to age four</a> · <a href="../longitudinal/demo.html">Growth and function</a></p>
+</article></main></html>

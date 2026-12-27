@@ -1,0 +1,602 @@
+{
+  "forward": {
+    "bounds": {
+      "expanded_vs_age_pair": [
+        -8.6757699,
+        9.8289095
+      ],
+      "expanded_vs_context": [
+        -2.2769583,
+        14.5641313
+      ],
+      "expanded_vs_matched": [
+        -7.39847,
+        3.4487103
+      ],
+      "expanded_vs_mixture": [
+        -0.1993241,
+        3.0106589
+      ],
+      "expanded_vs_tree_pair": [
+        -9.4056206,
+        10.0375472
+      ],
+      "mixture_vs_age_pair": [
+        -11.3321532,
+        9.3004185
+      ],
+      "mixture_vs_context": [
+        -3.5297418,
+        12.9591922
+      ],
+      "mixture_vs_matched": [
+        -9.7660626,
+        2.6319394
+      ],
+      "mixture_vs_tree_pair": [
+        -11.5899658,
+        8.7795882
+      ],
+      "tree_pair_vs_age_pair": [
+        -6.2115065,
+        6.5480733
+      ],
+      "tree_pair_vs_tree": [
+        5.139764,
+        12.6377161
+      ]
+    },
+    "gain": {
+      "expanded_vs_age_pair": -0.074814,
+      "expanded_vs_context": 5.5596802,
+      "expanded_vs_matched": -2.1402236,
+      "expanded_vs_mixture": 1.499222,
+      "expanded_vs_tree_pair": -0.5355128,
+      "mixture_vs_age_pair": -1.5979935,
+      "mixture_vs_context": 4.12226,
+      "mixture_vs_matched": -3.6948394,
+      "mixture_vs_tree_pair": -2.0657042,
+      "tree_pair_vs_age_pair": 0.4582448,
+      "tree_pair_vs_tree": 8.515659
+    },
+    "mse": {
+      "age_pair": 0.3712867,
+      "basic": 0.3950105,
+      "basic_host": 0.3631473,
+      "context": 0.3934383,
+      "expanded": 0.3715644,
+      "matched": 0.3637787,
+      "mixture": 0.3772198,
+      "tree": 0.4039874,
+      "tree_pair": 0.3695853
+    },
+    "omit": {
+      "BRCA-EU": {
+        "expanded_vs_age_pair": 0.496328,
+        "expanded_vs_context": 5.7448636,
+        "expanded_vs_matched": -1.8319216,
+        "expanded_vs_mixture": 1.4965288,
+        "expanded_vs_tree_pair": 0.3736208,
+        "mixture_vs_age_pair": -1.0153965,
+        "mixture_vs_context": 4.3128783,
+        "mixture_vs_matched": -3.3790183,
+        "mixture_vs_tree_pair": -1.1399679,
+        "tree_pair_vs_age_pair": 0.1231674,
+        "tree_pair_vs_tree": 8.8371171
+      },
+      "BRCA-UK": {
+        "expanded_vs_age_pair": -0.9905463,
+        "expanded_vs_context": 4.1004923,
+        "expanded_vs_matched": -2.8401423,
+        "expanded_vs_mixture": 1.6581842,
+        "expanded_vs_tree_pair": -0.8914883,
+        "mixture_vs_age_pair": -2.6933919,
+        "mixture_vs_context": 2.4834889,
+        "mixture_vs_matched": -4.5741748,
+        "mixture_vs_tree_pair": -2.5926637,
+        "tree_pair_vs_age_pair": -0.0981827,
+        "tree_pair_vs_tree": 8.9861148
+      },
+      "EOPC-DE": {
+        "expanded_vs_age_pair": 0.3008733,
+        "expanded_vs_context": 6.6313642,
+        "expanded_vs_matched": -1.5684095,
+        "expanded_vs_mixture": 1.8321472,
+        "expanded_vs_tree_pair": 0.1864047,
+        "mixture_vs_age_pair": -1.5598527,
+        "mixture_vs_context": 4.8887867,
+        "mixture_vs_matched": -3.4640228,
+        "mixture_vs_tree_pair": -1.6764577,
+        "tree_pair_vs_age_pair": 0.1146824,
+        "tree_pair_vs_tree": 8.7151311
+      },
+      "GACA-CN": {
+        "expanded_vs_age_pair": 3.3028798,
+        "expanded_vs_context": 5.2344803,
+        "expanded_vs_matched": -1.0065058,
+        "expanded_vs_mixture": 1.0143959,
+        "expanded_vs_tree_pair": 1.3659069,
+        "mixture_vs_age_pair": 2.3119361,
+        "mixture_vs_context": 4.2633314,
+        "mixture_vs_matched": -2.0416117,
+        "mixture_vs_tree_pair": 0.3551133,
+        "tree_pair_vs_age_pair": 1.9637966,
+        "tree_pair_vs_tree": 7.8085956
+      },
+      "KIRC-US": {
+        "expanded_vs_age_pair": -0.5130624,
+        "expanded_vs_context": 5.9595656,
+        "expanded_vs_matched": -2.0657645,
+        "expanded_vs_mixture": 1.6893475,
+        "expanded_vs_tree_pair": -0.8990509,
+        "mixture_vs_age_pair": -2.2402555,
+        "mixture_vs_context": 4.3435965,
+        "mixture_vs_matched": -3.819639,
+        "mixture_vs_tree_pair": -2.6328768,
+        "tree_pair_vs_age_pair": 0.3825492,
+        "tree_pair_vs_tree": 9.0777114
+      },
+      "KIRP-US": {
+        "expanded_vs_age_pair": 0.2187163,
+        "expanded_vs_context": 4.359209,
+        "expanded_vs_matched": -2.1919786,
+        "expanded_vs_mixture": 1.3308159,
+        "expanded_vs_tree_pair": -0.3005282,
+        "mixture_vs_age_pair": -1.1270992,
+        "mixture_vs_context": 3.069239,
+        "mixture_vs_matched": -3.5703087,
+        "mixture_vs_tree_pair": -1.6533471,
+        "tree_pair_vs_age_pair": 0.5176887,
+        "tree_pair_vs_tree": 6.8050399
+      },
+      "LIHC-US": {
+        "expanded_vs_age_pair": 2.7778197,
+        "expanded_vs_context": 6.4466926,
+        "expanded_vs_matched": -2.0518003,
+        "expanded_vs_mixture": 0.9799426,
+        "expanded_vs_tree_pair": 1.837765,
+        "mixture_vs_age_pair": 1.8156696,
+        "mixture_vs_context": 5.5208512,
+        "mixture_vs_matched": -3.0617463,
+        "mixture_vs_tree_pair": 0.8663118,
+        "tree_pair_vs_age_pair": 0.9576541,
+        "tree_pair_vs_tree": 8.3218271
+      },
+      "OV-US": {
+        "expanded_vs_age_pair": -1.6754142,
+        "expanded_vs_context": 5.4000379,
+        "expanded_vs_matched": -2.9822552,
+        "expanded_vs_mixture": 1.5274018,
+        "expanded_vs_tree_pair": -4.5765439,
+        "mixture_vs_age_pair": -3.2524946,
+        "mixture_vs_context": 3.9327043,
+        "mixture_vs_matched": -4.5796059,
+        "mixture_vs_tree_pair": -6.1986235,
+        "tree_pair_vs_age_pair": 2.7741687,
+        "tree_pair_vs_tree": 9.637191
+      },
+      "PACA-AU": {
+        "expanded_vs_age_pair": 0.6329193,
+        "expanded_vs_context": 6.2291594,
+        "expanded_vs_matched": -1.2798761,
+        "expanded_vs_mixture": 1.5111733,
+        "expanded_vs_tree_pair": 0.084535,
+        "mixture_vs_age_pair": -0.8917296,
+        "mixture_vs_context": 4.790377,
+        "mixture_vs_matched": -2.8338741,
+        "mixture_vs_tree_pair": -1.448528,
+        "tree_pair_vs_age_pair": 0.5488482,
+        "tree_pair_vs_tree": 8.3030681
+      },
+      "PAEN-IT": {
+        "expanded_vs_age_pair": -5.9013585,
+        "expanded_vs_context": 5.5316487,
+        "expanded_vs_matched": -3.8702564,
+        "expanded_vs_mixture": 1.8932968,
+        "expanded_vs_tree_pair": -2.9319871,
+        "mixture_vs_age_pair": -7.9450792,
+        "mixture_vs_context": 3.7085661,
+        "mixture_vs_matched": -5.8747802,
+        "mixture_vs_tree_pair": -4.9184038,
+        "tree_pair_vs_age_pair": -2.8847897,
+        "tree_pair_vs_tree": 8.8083796
+      }
+    }
+  },
+  "new": {
+    "bounds": {
+      "expanded_vs_age_pair": [
+        -6.3791545,
+        5.9685105
+      ],
+      "expanded_vs_context": [
+        -0.9896517,
+        9.6437893
+      ],
+      "expanded_vs_matched": [
+        -1.5675135,
+        3.2961559
+      ],
+      "expanded_vs_mixture": [
+        -3.2740483,
+        0.636271
+      ],
+      "expanded_vs_tree_pair": [
+        -2.357382,
+        7.4980215
+      ],
+      "mixture_vs_age_pair": [
+        -5.423785,
+        7.5319903
+      ],
+      "mixture_vs_context": [
+        1.6100265,
+        9.8624
+      ],
+      "mixture_vs_matched": [
+        -1.2338628,
+        5.2660323
+      ],
+      "mixture_vs_tree_pair": [
+        -1.6311224,
+        9.1598996
+      ],
+      "tree_pair_vs_age_pair": [
+        -7.2832794,
+        1.8188384
+      ],
+      "tree_pair_vs_tree": [
+        -4.5739879,
+        7.7536786
+      ]
+    },
+    "gain": {
+      "expanded_vs_age_pair": -0.2619876,
+      "expanded_vs_context": 4.439689,
+      "expanded_vs_matched": 0.808364,
+      "expanded_vs_mixture": -1.3515865,
+      "expanded_vs_tree_pair": 2.4240578,
+      "mixture_vs_age_pair": 1.0750684,
+      "mixture_vs_context": 5.7140452,
+      "mixture_vs_matched": 2.1311462,
+      "mixture_vs_tree_pair": 3.7252937,
+      "tree_pair_vs_age_pair": -2.7527743,
+      "tree_pair_vs_tree": 2.0461778
+    },
+    "mse": {
+      "age_pair": 0.4026618,
+      "basic": 0.4103622,
+      "basic_host": 0.3994168,
+      "context": 0.4224733,
+      "expanded": 0.4037168,
+      "matched": 0.4070069,
+      "mixture": 0.398333,
+      "tree": 0.422389,
+      "tree_pair": 0.4137462
+    },
+    "omit": {
+      "BOCA-UK": {
+        "expanded_vs_age_pair": 1.3087871,
+        "expanded_vs_context": 5.2073618,
+        "expanded_vs_matched": 0.9409063,
+        "expanded_vs_mixture": -1.8411907,
+        "expanded_vs_tree_pair": 3.1783153,
+        "mixture_vs_age_pair": 3.0930292,
+        "mixture_vs_context": 6.9211215,
+        "mixture_vs_matched": 2.7317994,
+        "mixture_vs_tree_pair": 4.9287582,
+        "tree_pair_vs_age_pair": -1.9308983,
+        "tree_pair_vs_tree": 3.0614218
+      },
+      "COAD-US": {
+        "expanded_vs_age_pair": -1.5533354,
+        "expanded_vs_context": 4.3992791,
+        "expanded_vs_matched": 0.3926833,
+        "expanded_vs_mixture": -0.9612714,
+        "expanded_vs_tree_pair": 1.7263487,
+        "mixture_vs_age_pair": -0.5864268,
+        "mixture_vs_context": 5.3095117,
+        "mixture_vs_matched": 1.3410635,
+        "mixture_vs_tree_pair": 2.6620308,
+        "tree_pair_vs_age_pair": -3.3372975,
+        "tree_pair_vs_tree": 2.6239948
+      },
+      "ESAD-UK": {
+        "expanded_vs_age_pair": -0.3006048,
+        "expanded_vs_context": 4.09459,
+        "expanded_vs_matched": 0.7366522,
+        "expanded_vs_mixture": -1.3138219,
+        "expanded_vs_tree_pair": 2.3114238,
+        "mixture_vs_age_pair": 1.0000778,
+        "mixture_vs_context": 5.3382764,
+        "mixture_vs_matched": 2.0238839,
+        "mixture_vs_tree_pair": 3.578234,
+        "tree_pair_vs_age_pair": -2.6738322,
+        "tree_pair_vs_tree": 2.1770897
+      },
+      "GBM-US": {
+        "expanded_vs_age_pair": -0.833942,
+        "expanded_vs_context": 5.5585114,
+        "expanded_vs_matched": 1.0493921,
+        "expanded_vs_mixture": -0.9714354,
+        "expanded_vs_tree_pair": 2.1292063,
+        "mixture_vs_age_pair": 0.1361706,
+        "mixture_vs_context": 6.4671228,
+        "mixture_vs_matched": 2.0013853,
+        "mixture_vs_tree_pair": 3.0708107,
+        "tree_pair_vs_age_pair": -3.0276124,
+        "tree_pair_vs_tree": 3.1266699
+      },
+      "HNSC-US": {
+        "expanded_vs_age_pair": 0.1562002,
+        "expanded_vs_context": 4.9955669,
+        "expanded_vs_matched": 1.0162962,
+        "expanded_vs_mixture": -1.1986532,
+        "expanded_vs_tree_pair": 2.2274179,
+        "mixture_vs_age_pair": 1.3388058,
+        "mixture_vs_context": 6.1208524,
+        "mixture_vs_matched": 2.1887143,
+        "mixture_vs_tree_pair": 3.3854908,
+        "tree_pair_vs_age_pair": -2.1184034,
+        "tree_pair_vs_tree": 2.4416425
+      },
+      "KICH-US": {
+        "expanded_vs_age_pair": 0.1584944,
+        "expanded_vs_context": 4.2272931,
+        "expanded_vs_matched": 0.8386035,
+        "expanded_vs_mixture": -1.5966045,
+        "expanded_vs_tree_pair": 2.3413165,
+        "mixture_vs_age_pair": 1.7275173,
+        "mixture_vs_context": 5.7323742,
+        "mixture_vs_matched": 2.3969384,
+        "mixture_vs_tree_pair": 3.8760359,
+        "tree_pair_vs_age_pair": -2.2351541,
+        "tree_pair_vs_tree": 1.523689
+      },
+      "LUAD-US": {
+        "expanded_vs_age_pair": -1.5356817,
+        "expanded_vs_context": 3.7346742,
+        "expanded_vs_matched": 0.6446955,
+        "expanded_vs_mixture": -1.3359126,
+        "expanded_vs_tree_pair": 2.1599423,
+        "mixture_vs_age_pair": -0.1971355,
+        "mixture_vs_context": 5.0037412,
+        "mixture_vs_matched": 1.9544977,
+        "mixture_vs_tree_pair": 3.449769,
+        "tree_pair_vs_age_pair": -3.7772095,
+        "tree_pair_vs_tree": 1.8165732
+      },
+      "LUSC-US": {
+        "expanded_vs_age_pair": -0.2076089,
+        "expanded_vs_context": 3.9940092,
+        "expanded_vs_matched": 0.5750711,
+        "expanded_vs_mixture": -1.3097451,
+        "expanded_vs_tree_pair": 3.0754285,
+        "mixture_vs_age_pair": 1.0878877,
+        "mixture_vs_context": 5.2351867,
+        "mixture_vs_matched": 1.8604491,
+        "mixture_vs_tree_pair": 4.3284815,
+        "tree_pair_vs_age_pair": -3.3872086,
+        "tree_pair_vs_tree": 1.3718876
+      },
+      "PBCA-DE": {
+        "expanded_vs_age_pair": 1.7407261,
+        "expanded_vs_context": 4.5204674,
+        "expanded_vs_matched": 2.3312031,
+        "expanded_vs_mixture": -2.29252,
+        "expanded_vs_tree_pair": 3.3676275,
+        "mixture_vs_age_pair": 3.9428553,
+        "mixture_vs_context": 6.6602987,
+        "mixture_vs_matched": 4.5200989,
+        "mixture_vs_tree_pair": 5.5332955,
+        "tree_pair_vs_age_pair": -1.6835988,
+        "tree_pair_vs_tree": 0.2072011
+      },
+      "THCA-US": {
+        "expanded_vs_age_pair": -0.5022749,
+        "expanded_vs_context": 4.690653,
+        "expanded_vs_matched": 0.9348886,
+        "expanded_vs_mixture": -1.1949677,
+        "expanded_vs_tree_pair": 1.9382782,
+        "mixture_vs_age_pair": 0.6845131,
+        "mixture_vs_context": 5.8161199,
+        "mixture_vs_matched": 2.1047057,
+        "mixture_vs_tree_pair": 3.0962467,
+        "tree_pair_vs_age_pair": -2.4887928,
+        "tree_pair_vs_tree": 2.1293277
+      },
+      "UCEC-US": {
+        "expanded_vs_age_pair": -0.8245074,
+        "expanded_vs_context": 3.5867858,
+        "expanded_vs_matched": -0.3990873,
+        "expanded_vs_mixture": -1.0612114,
+        "expanded_vs_tree_pair": 2.5049837,
+        "mixture_vs_age_pair": 0.2342184,
+        "mixture_vs_context": 4.59919,
+        "mixture_vs_matched": 0.6551713,
+        "mixture_vs_tree_pair": 3.5287476,
+        "tree_pair_vs_age_pair": -3.4150373,
+        "tree_pair_vs_tree": 1.9869963
+      }
+    }
+  },
+  "plan": "5fba912ba8e97496fbbd63e6fc6bf93e6d99d7a2ee2578b49ed7e1d9ec4a81d0",
+  "reverse": {
+    "bounds": {
+      "expanded_vs_age_pair": [
+        -13.2588685,
+        -1.77168
+      ],
+      "expanded_vs_context": [
+        1.1050738,
+        13.2293835
+      ],
+      "expanded_vs_matched": [
+        -11.253467,
+        0.7531221
+      ],
+      "expanded_vs_mixture": [
+        0.6866741,
+        3.5361629
+      ],
+      "expanded_vs_tree_pair": [
+        -15.049717,
+        -0.8080298
+      ],
+      "mixture_vs_age_pair": [
+        -16.4483214,
+        -3.1802523
+      ],
+      "mixture_vs_context": [
+        -0.8507174,
+        11.2851016
+      ],
+      "mixture_vs_matched": [
+        -14.5720432,
+        -0.5301075
+      ],
+      "mixture_vs_tree_pair": [
+        -17.3630703,
+        -3.1276026
+      ],
+      "tree_pair_vs_age_pair": [
+        -5.8799287,
+        5.6915668
+      ],
+      "tree_pair_vs_tree": [
+        7.5662165,
+        13.3118646
+      ]
+    },
+    "gain": {
+      "expanded_vs_age_pair": -7.5515029,
+      "expanded_vs_context": 7.2121939,
+      "expanded_vs_matched": -5.3902677,
+      "expanded_vs_mixture": 2.1231558,
+      "expanded_vs_tree_pair": -7.4867001,
+      "mixture_vs_age_pair": -9.8845226,
+      "mixture_vs_context": 5.1994301,
+      "mixture_vs_matched": -7.6764056,
+      "mixture_vs_tree_pair": -9.818314,
+      "tree_pair_vs_age_pair": -0.0602892,
+      "tree_pair_vs_tree": 10.1931511
+    },
+    "mse": {
+      "age_pair": 0.428652,
+      "basic": 0.4723064,
+      "basic_host": 0.4137357,
+      "context": 0.4968559,
+      "expanded": 0.4610216,
+      "matched": 0.4374423,
+      "mixture": 0.4710222,
+      "tree": 0.4775921,
+      "tree_pair": 0.4289104
+    },
+    "omit": {
+      "BRCA-US": {
+        "expanded_vs_age_pair": -6.5513042,
+        "expanded_vs_context": 9.333255,
+        "expanded_vs_matched": -4.9639338,
+        "expanded_vs_mixture": 2.3710149,
+        "expanded_vs_tree_pair": -5.3815681,
+        "mixture_vs_age_pair": -9.1390062,
+        "mixture_vs_context": 7.131325,
+        "mixture_vs_matched": -7.513085,
+        "mixture_vs_tree_pair": -7.940862,
+        "tree_pair_vs_age_pair": -1.1100006,
+        "tree_pair_vs_tree": 11.0370964
+      },
+      "LIRI-JP": {
+        "expanded_vs_age_pair": -6.9297495,
+        "expanded_vs_context": 6.2464475,
+        "expanded_vs_matched": -5.6254429,
+        "expanded_vs_mixture": 1.7998517,
+        "expanded_vs_tree_pair": -8.882639,
+        "mixture_vs_age_pair": -8.8896009,
+        "mixture_vs_context": 4.5280948,
+        "mixture_vs_matched": -7.5613883,
+        "mixture_vs_tree_pair": -10.8782837,
+        "tree_pair_vs_age_pair": 1.7935729,
+        "tree_pair_vs_tree": 9.5062225
+      },
+      "OV-AU": {
+        "expanded_vs_age_pair": -6.8489334,
+        "expanded_vs_context": 8.9877064,
+        "expanded_vs_matched": -5.2035497,
+        "expanded_vs_mixture": 2.4704224,
+        "expanded_vs_tree_pair": -6.56239,
+        "mixture_vs_age_pair": -9.5554148,
+        "mixture_vs_context": 6.6823667,
+        "mixture_vs_matched": -7.8683536,
+        "mixture_vs_tree_pair": -9.2616133,
+        "tree_pair_vs_age_pair": -0.2688973,
+        "tree_pair_vs_tree": 11.012862
+      },
+      "PACA-CA": {
+        "expanded_vs_age_pair": -11.2772235,
+        "expanded_vs_context": 3.1168911,
+        "expanded_vs_matched": -6.6805605,
+        "expanded_vs_mixture": 1.3580821,
+        "expanded_vs_tree_pair": -14.0567105,
+        "mixture_vs_age_pair": -12.809266,
+        "mixture_vs_context": 1.7830239,
+        "mixture_vs_matched": -8.1493171,
+        "mixture_vs_tree_pair": -15.6270204,
+        "tree_pair_vs_age_pair": 2.4369342,
+        "tree_pair_vs_tree": 10.3237104
+      },
+      "PAEN-AU": {
+        "expanded_vs_age_pair": -15.4841294,
+        "expanded_vs_context": 7.8270285,
+        "expanded_vs_matched": -7.4363312,
+        "expanded_vs_mixture": 2.4049897,
+        "expanded_vs_tree_pair": -10.5804817,
+        "mixture_vs_age_pair": -18.3299526,
+        "mixture_vs_context": 5.5556516,
+        "mixture_vs_matched": -10.0838361,
+        "mixture_vs_tree_pair": -13.3054665,
+        "tree_pair_vs_age_pair": -4.4344605,
+        "tree_pair_vs_tree": 12.5907083
+      },
+      "PRAD-CA": {
+        "expanded_vs_age_pair": -5.1261239,
+        "expanded_vs_context": 6.3046054,
+        "expanded_vs_matched": -6.1098983,
+        "expanded_vs_mixture": 2.3596203,
+        "expanded_vs_tree_pair": -5.2157351,
+        "mixture_vs_age_pair": -7.666648,
+        "mixture_vs_context": 4.0403213,
+        "mixture_vs_matched": -8.6741967,
+        "mixture_vs_tree_pair": -7.7584248,
+        "tree_pair_vs_age_pair": 0.0851691,
+        "tree_pair_vs_tree": 8.8171838
+      },
+      "RECA-EU": {
+        "expanded_vs_age_pair": -8.2059334,
+        "expanded_vs_context": 4.7678948,
+        "expanded_vs_matched": -6.4507993,
+        "expanded_vs_mixture": 2.2299343,
+        "expanded_vs_tree_pair": -7.9534375,
+        "mixture_vs_age_pair": -10.6738883,
+        "mixture_vs_context": 2.5958462,
+        "mixture_vs_matched": -8.8787232,
+        "mixture_vs_tree_pair": -10.4156336,
+        "tree_pair_vs_age_pair": -0.2338933,
+        "tree_pair_vs_tree": 8.8881678
+      },
+      "STAD-US": {
+        "expanded_vs_age_pair": -1.90917,
+        "expanded_vs_context": 10.9548132,
+        "expanded_vs_matched": -0.999349,
+        "expanded_vs_mixture": 1.9728777,
+        "expanded_vs_tree_pair": -2.5839934,
+        "mixture_vs_age_pair": -3.9601771,
+        "mixture_vs_context": 9.1627044,
+        "mixture_vs_matched": -3.0320453,
+        "mixture_vs_tree_pair": -4.648582,
+        "tree_pair_vs_age_pair": 0.6578253,
+        "tree_pair_vs_tree": 9.7827693
+      }
+    }
+  }
+}

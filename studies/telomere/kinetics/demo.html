@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What starting length misses · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#f6f4ec;--ink:#112f38;--muted:#496269;--rule:#c8d1c8;--mint:#92ecc8;--orange:#ffb585;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+body{margin:auto;max-width:932px;padding:0 22px 45px}
+header,footer,.between{display:flex;justify-content:space-between;align-items:center;gap:8px}header{view-transition-name:brand;padding:18px 0;border-bottom:1px solid var(--rule)}
+header b{font-size:22px;letter-spacing:-.05em}small,.label{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+main{animation:enter .22s ease-out}@keyframes enter{from{opacity:.1;transform:translateY(2px)}}
+h1,h2,.big{font:normal clamp(40px,6vw,64px)/1.04 Georgia,serif;letter-spacing:-.045em;text-wrap:balance}
+h1{margin:32px 0 16px}h2{font-size:clamp(27px,4.1vw,38px);margin:0 0 12px}
+p{max-width:74ch;margin:10px 0}.intro{font-size:clamp(17px,2.1vw,20px);margin-bottom:22px}
+section,footer{padding-top:22px;border-top:1px solid var(--rule);margin-top:24px}
+.board{background:var(--ink);color:white;padding:24px 28px;border-radius:16px}
+.board small{color:#c4dadc}.big{display:block;font-size:clamp(30px,5vw,48px);margin-bottom:4px;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 18px}
+.orange{color:var(--orange)}.mint{color:var(--mint)}
+.chart{overflow:clip;overflow-clip-margin:8px;position:relative;height:190px;border-left:1px solid #63828a;border-bottom:1px solid #63828a;margin:16px 0 0}
+.chart svg{width:100%;height:100%;display:block}.chart path{fill:none;stroke:var(--mint);stroke-width:2;vector-effect:non-scaling-stroke}
+.rule{position:absolute;left:0;right:0;border-top:1px dashed currentColor}.rule span{position:absolute;right:0;bottom:2px;font-size:13px}
+.axis{font:12px/1.4 ui-monospace,monospace;color:#cae0e2;margin-top:6px}
+.mover{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;transition:transform .18s ease-out}
+.mover:after{content:"";position:absolute;height:12px;width:12px;left:-6px;top:-6px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px #092d37}
+.controls{margin-top:16px;padding-top:14px;border-top:1px solid #42616b}.controls label{font-weight:650}
+input{width:100%;margin:12px 0;accent-color:var(--mint);cursor:pointer}
+button{cursor:pointer;border:1px solid var(--mint);background:transparent;color:var(--mint);font:inherit;font-weight:600;border-radius:8px;padding:7px 13px;transition:transform .17s,opacity .17s}
+button:hover{transform:translateY(-1px);opacity:.85}button:active{transform:scale(.98)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+output{display:inline-block;font-variant-numeric:tabular-nums}
+#value{width:10ch;text-align:right}
+@media(scripting:enabled){#panel[hidden]{display:block;visibility:hidden}}
+.caption,footer{color:var(--muted);font-size:14px}a{color:#006655;text-underline-offset:3px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);text-align:right;padding:10px 0 10px 10px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td:last-child{font-weight:650}footer{flex-wrap:wrap}
+@media(max-width:610px){
+body{padding:0 14px 28px}header b{font-size:19px}header small{font-size:11px}
+.board{padding:16px}.board .label,.board small{font-size:11px}.board{font-size:14px}
+.chart{height:174px}.rule span{font-size:12px}.axis{font-size:11px}
+table{font-size:13px}td,th{padding-left:5px}
+button{padding:8px}.stats{gap:7px;font-size:13px}.controls label{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*,:before,:after,::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){animation:none!important;transition:none!important}}
+</style></head>
+<body><header><b>BioTwinBench</b><small>TeloBench · Research</small></header>
+<main><h1>What starting length misses</h1>
+<p class="intro">Two groups of chromosome ends started with overlapping telomere lengths. Later, one group had many more readings below 1,000 base pairs. Can starting length alone explain that gap?</p>
+<div class="board">
+<small>Human cell culture · difference in percentage points</small>
+<div class="stats"><div><b class="big orange">32.93</b>Observed later gap</div><div><b class="big mint">5.07</b>Largest earlier gap</div></div>
+<div class="chart" role="img" aria-label="The earlier gap peaks at 5.07 points. The later gap reaches 32.93 points.">
+<div class="rule orange" style="top:15.38004%"><span>Later · below 1,000 bp</span></div>
+<div class="rule mint" style="top:75.93543%"><span>Earlier · best possible cutoff</span></div>
+<div class="rule" style="top:86.95652%;color:#6a8c90"></div><svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0.000,173.9130 L5.000,173.4889 L10.000,172.1143 L15.000,172.5310 L20.000,172.6393 L25.000,174.0326 L30.000,170.7643 L35.000,170.3385 L40.000,161.4067 L45.000,157.6702 L50.000,156.4292 L55.000,156.6778 L60.000,154.0133 L65.000,152.6681 L65.100,151.8709 L70.000,156.0942 L75.000,154.7853 L80.000,154.1357 L85.000,160.0173 L90.000,162.2585 L95.000,164.2131 L100.000,171.1546 L105.000,171.8123 L110.000,175.4263 L115.000,181.3678 L120.000,180.3171 L125.000,184.3615 L130.000,183.2031 L135.000,185.4447 L140.000,181.4246 L145.000,179.4801 L150.000,184.7073 L155.000,180.9026 L160.000,181.0320 L165.000,182.8302 L170.000,183.5279 L175.000,181.1795 L180.000,178.9218 L185.000,175.9792 L190.000,177.7553 L195.000,177.6873 L200.000,174.5111 L205.000,173.1999 L210.000,170.7914 L215.000,170.8860 L220.000,169.2310 L225.000,168.0871 L230.000,164.5332 L235.000,159.9295 L240.000,157.6422 L245.000,157.1839 L250.000,153.4630 L255.000,154.3172 L260.000,154.7799 L265.000,155.8133 L270.000,154.1213 L275.000,153.6239 L280.000,154.1209 L285.000,153.2509 L290.000,154.3199 L295.000,156.1417 L300.000,158.3710 L305.000,157.0296 L310.000,155.9107 L315.000,158.7901 L320.000,159.4308 L325.000,160.8131 L330.000,160.6123 L335.000,160.8113 L340.000,160.6051 L345.000,159.1102 L350.000,159.0923 L355.000,161.1434 L360.000,161.1651 L365.000,161.1473 L370.000,161.5536 L375.000,161.9600 L380.000,161.4848 L385.000,161.0606 L390.000,161.0606 L395.000,161.9129 L400.000,162.7652 L405.000,162.3994 L410.000,163.8986 L415.000,164.3050 L420.000,163.7094 L425.000,164.1157 L430.000,164.1157 L435.000,164.3858 L440.000,164.3858 L445.000,164.7540 L450.000,164.7540 L455.000,165.2941 L460.000,165.2941 L465.000,164.8700 L470.000,164.8700 L475.000,164.8700 L480.000,164.5479 L485.000,164.8180 L490.000,165.2243 L495.000,165.6306 L500.000,166.0370 L505.000,166.0370 L510.000,166.3070 L515.000,166.3070 L520.000,167.1593 L525.000,167.1593 L530.000,167.1593 L535.000,167.1593 L540.000,167.1593 L545.000,167.1593 L550.000,167.9720 L555.000,167.9720 L560.000,167.9720 L565.000,167.9720 L570.000,167.9720 L575.000,168.3783 L580.000,168.3783 L585.000,168.3783 L590.000,168.7847 L595.000,168.7847 L600.000,168.7847 L605.000,169.1910 L610.000,169.1910 L615.000,169.1910 L620.000,169.1910 L625.000,170.0037 L630.000,170.4100 L635.000,170.4100 L640.000,170.4100 L645.000,170.4100 L650.000,170.4100 L655.000,170.4100 L660.000,170.4100 L665.000,170.4100 L670.000,170.4100 L675.000,170.4100 L680.000,170.4100 L685.000,170.8164 L690.000,171.2227 L695.000,171.2227 L700.000,171.2227 L705.000,171.6290 L710.000,172.0354 L715.000,172.0354 L720.000,172.0354 L725.000,172.0354 L730.000,172.4417 L735.000,172.4417 L740.000,172.4417 L745.000,172.4417 L750.000,172.4417 L755.000,172.4417 L760.000,172.4417 L765.000,172.4417 L770.000,173.1004 L775.000,173.1004 L780.000,173.1004 L785.000,173.1004 L790.000,173.1004 L795.000,173.1004 L800.000,173.1004 L805.000,173.1004 L810.000,173.1004 L815.000,173.1004 L820.000,173.5067 L825.000,173.5067 L830.000,173.5067 L835.000,173.5067 L840.000,173.5067 L845.000,173.5067 L850.000,173.5067 L855.000,173.5067 L860.000,173.5067 L865.000,173.5067 L870.000,173.5067 L875.000,173.5067 L880.000,173.9130 L885.000,173.9130 L890.000,173.9130 L895.000,173.9130 L900.000,173.9130 L905.000,173.9130 L910.000,173.9130 L915.000,173.9130 L920.000,173.9130 L925.000,173.9130 L930.000,173.9130 L935.000,173.9130 L940.000,173.9130 L945.000,173.9130 L950.000,173.9130 L955.000,173.9130 L960.000,173.9130 L965.000,173.9130 L970.000,173.9130 L975.000,173.9130 L980.000,173.9130 L985.000,173.9130 L990.000,173.9130 L995.000,173.9130 L1000.000,173.9130"/></svg>
+<div class="mover" style="transform:translate(5%,78.21462%)" id="mark"></div>
+</div>
+<div class="between axis"><span>0</span><span>10,000 bp</span><span>20,000 bp</span></div>
+<div class="controls" id="panel" hidden>
+<div class="between"><label for="cut">Earlier cutoff</label><output id="value" for="cut">1,000 bp</output></div>
+<input type="range" aria-label="Earlier cutoff in base pairs" id="cut" min="0" max="200" value="10">
+<div class="between"><span>Gap <output class="mint" id="gap" for="cut">4.02 points</output></span><button type="button" id="best">Find peak</button></div>
+</div>
+</div>
+<p class="caption">The green line compares the shares at or below each earlier cutoff. The peak uses every measured length, including those outside the displayed range. The lower gray line marks zero. The plot samples every 100 base pairs and includes the exact peak.</p>
+<section><h2>Why the ceiling matters</h2>
+<p>Imagine a rule that gives every short telomere a higher chance of ending up short than a long one. It can be a hard cutoff, a smooth curve or a series of steps. The only restrictions are that the chance never rises with starting length and the same rule applies across ends.</p>
+<p>Every such rule is a weighted average of cutoffs. Even the best cutoff, 1,302 base pairs, leaves a gap of <strong>27.86 points</strong>. Averaging cannot close it.</p>
+<p>We used half the readings to select two weighted groups of ends showing a large discrepancy. The chart uses the other half. The samples came from one laboratory cell line at 85 and 106.1 cumulative population doublings. The experiment did not track individual DNA molecules.</p></section>
+<section><h2>Does the pattern repeat?</h2>
+<table><thead><tr><th>Comparison</th><th>Observed</th><th>Ceiling</th><th>Gap left</th></tr></thead><tbody><tr><td>Earlier stage</td><td>14.13</td><td>3.99</td><td>+10.15</td></tr><tr><td>Final stage</td><td>32.93</td><td>5.07</td><td>+27.86</td></tr><tr><td>Six donor pairs</td><td>28.83</td><td>3.35</td><td>+25.48</td></tr><tr><td>Repeat sample</td><td>3.02</td><td>3.11</td><td>-0.09</td></tr></tbody></table>
+<p class="caption">Percentage points. We set a separate cutoff for each donor pair and the repeat sample using their first halves. The donor row averages six pairs. A negative value means this comparison found no violation.</p>
+<p>In the repeat measurement, the apparent discrepancy vanished. In six donors, we found large discrepancies between skin cells and matched stem cells. Sample handling, which cells contributed, and measurement differences could also account for them.</p></section>
+<section><h2>What if we let the model see the answer?</h2><p>We tried every mixture of earlier cutoffs, even allowing the model to use later results to find the best fit. At the final stage it still missed at least one end by <strong>18.18 percentage points</strong>. The same calculation missed by 8.31 points on repeat measurements of one reference sample. Finite sampling alone can leave a mismatch. These numbers describe this dataset.</p></section>
+<section><h2>Could we predict it in advance?</h2>
+<p><strong>The forecasts fell short.</strong> A model that moved the cutoff forward as the cells divided reduced squared error by 24.7% relative to repeating the last reading. Using the earlier change in average length did better. When we chose the groups using only earlier stages, none of three tests exceeded the ceiling. Groups learned from other donors exceeded it in three of six people.</p>
+<p>These results concern laboratory measurements. They do not demonstrate an aging treatment, a cancer mechanism or a forecast of a person’s health.</p></section>
+<footer><span>Unranked · Retrospective</span><a href="README.md">Methods and replay</a><a href="https://doi.org/10.1038/s41467-024-48917-7">Source study</a></footer>
+</main>
+<script>
+(()=>{
+const {ticks,gap,best}={"ticks":[0,100,200,300,400,500,600,700,800,900,1000,1100,1200,1300,1302,1400,1500,1600,1700,1800,1900,2000,2100,2200,2300,2400,2500,2600,2700,2800,2900,3000,3100,3200,3300,3400,3500,3600,3700,3800,3900,4000,4100,4200,4300,4400,4500,4600,4700,4800,4900,5000,5100,5200,5300,5400,5500,5600,5700,5800,5900,6000,6100,6200,6300,6400,6500,6600,6700,6800,6900,7000,7100,7200,7300,7400,7500,7600,7700,7800,7900,8000,8100,8200,8300,8400,8500,8600,8700,8800,8900,9000,9100,9200,9300,9400,9500,9600,9700,9800,9900,10000,10100,10200,10300,10400,10500,10600,10700,10800,10900,11000,11100,11200,11300,11400,11500,11600,11700,11800,11900,12000,12100,12200,12300,12400,12500,12600,12700,12800,12900,13000,13100,13200,13300,13400,13500,13600,13700,13800,13900,14000,14100,14200,14300,14400,14500,14600,14700,14800,14900,15000,15100,15200,15300,15400,15500,15600,15700,15800,15900,16000,16100,16200,16300,16400,16500,16600,16700,16800,16900,17000,17100,17200,17300,17400,17500,17600,17700,17800,17900,18000,18100,18200,18300,18400,18500,18600,18700,18800,18900,19000,19100,19200,19300,19400,19500,19600,19700,19800,19900,20000],"gap":[0.0,0.097561,0.413701,0.317859,0.292968,-0.027491,0.724217,0.822148,2.876456,3.735843,4.021273,3.964107,4.576937,4.886336,5.0697,4.098323,4.399384,4.548792,3.196014,2.680536,2.230988,0.634443,0.483177,-0.348045,-1.714597,-1.47293,-2.403146,-2.136714,-2.652292,-1.727659,-1.280414,-2.482678,-1.607589,-1.637349,-2.050944,-2.211416,-1.671278,-1.152018,-0.475213,-0.88371,-0.868079,-0.137552,0.164032,0.717983,0.69623,1.076866,1.339973,2.157375,3.216221,3.742299,3.847705,4.703499,4.507049,4.400622,4.162939,4.552108,4.666507,4.552184,4.752283,4.506433,4.087411,3.574677,3.883192,4.140528,3.478276,3.330913,3.012998,3.059163,3.01341,3.060822,3.404659,3.408762,2.937024,2.932019,2.936122,2.842664,2.749206,2.858496,2.956057,2.956057,2.760033,2.564009,2.648145,2.303317,2.209859,2.346845,2.253388,2.253388,2.191276,2.191276,2.106569,2.106569,1.982346,1.982346,2.079907,2.079907,2.079907,2.153981,2.091869,1.998411,1.904953,1.811495,1.811495,1.749383,1.749383,1.553359,1.553359,1.553359,1.553359,1.553359,1.553359,1.366444,1.366444,1.366444,1.366444,1.366444,1.272986,1.272986,1.272986,1.179528,1.179528,1.179528,1.08607,1.08607,1.08607,1.08607,0.899154,0.805696,0.805696,0.805696,0.805696,0.805696,0.805696,0.805696,0.805696,0.805696,0.805696,0.805696,0.712238,0.61878,0.61878,0.61878,0.525322,0.431864,0.431864,0.431864,0.431864,0.338406,0.338406,0.338406,0.338406,0.338406,0.338406,0.338406,0.338406,0.186916,0.186916,0.186916,0.186916,0.186916,0.186916,0.186916,0.186916,0.186916,0.186916,0.093458,0.093458,0.093458,0.093458,0.093458,0.093458,0.093458,0.093458,0.093458,0.093458,0.093458,0.093458,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0],"best":1302};
+const el=id=>document.getElementById(id),cut=el('cut'),mark=el('mark');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function show(node,text){
+ if(node.textContent===text)return;
+ node.textContent=text;
+ if(!reduced.matches&&node.animate){node.getAnimations().forEach(a=>a.cancel());node.animate([{opacity:.58,transform:'translateY(1px)'},{opacity:1,transform:'translateY(0)'}],{duration:160});}
+}
+function redraw(){
+ const i=+cut.value,v=ticks[i],p=gap[i];
+ mark.style.transform='translate('+(v/200)+'%,'+((40-p)*100/46)+'%)';
+ show(el('value'),v.toLocaleString('en-US')+' bp');
+ show(el('gap'),p.toFixed(2)+' points');
+ cut.setAttribute('aria-valuetext',v+' base pairs');
+}
+cut.max=ticks.length-1;
+cut.addEventListener('input',redraw);
+el('best').addEventListener('click',()=>{cut.value=ticks.indexOf(best);redraw()});
+redraw();el('panel').hidden=false;
+})();
+</script></body></html>

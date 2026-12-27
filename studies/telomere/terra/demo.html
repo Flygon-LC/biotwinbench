@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where do the repeats turn up? · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+body{background:#f8f7f0;color:#152f32;margin:0 auto;padding:0 20px 32px;max-width:916px;font:16px/1.45 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0 15px;view-transition-name:brand;border-bottom:1px solid #aab8b0}
+header b{font-size:20px;letter-spacing:-.04em}
+header span,small{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase}
+h1,h2,.number{font:400 clamp(38px,5.6vw,60px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:27px 0 14px}
+h2{font-size:32px;margin:0}
+p{margin:10px 0}.intro{font-size:18px;max-width:735px}
+input{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:22px 0 12px}
+label{cursor:pointer;font-size:14px;font-weight:600;text-align:center;padding:10px 4px;border-radius:8px;border:1px solid #b6c4ba;position:relative;isolation:isolate;touch-action:manipulation}
+label:before{content:"";position:absolute;inset:0;background:#bce7c5;z-index:-1;border-radius:inherit;opacity:0;transition:opacity .18s}
+.pages,.bars{display:grid}
+.pages{background:#17313b;color:#fffdf6;border-radius:17px;padding:19px 27px}
+.view,.barpage{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s}
+.view{display:grid;grid-template-columns:1fr 1.5fr;gap:30px;align-items:center;font-size:15px}
+#raw:checked~.tabs label[for="raw"]:before{opacity:1}
+#raw:focus-visible~.tabs label[for="raw"]{outline:3px solid #bb5024}
+#raw:checked~.pages .raw{opacity:1;visibility:visible;transition-delay:0s}
+#scaled:checked~.tabs label[for="scaled"]:before{opacity:1}
+#scaled:focus-visible~.tabs label[for="scaled"]{outline:3px solid #bb5024}
+#scaled:checked~.pages .scaled{opacity:1;visibility:visible;transition-delay:0s}
+#refit:checked~.tabs label[for="refit"]:before{opacity:1}
+#refit:focus-visible~.tabs label[for="refit"]{outline:3px solid #bb5024}
+#refit:checked~.pages .refit{opacity:1;visibility:visible;transition-delay:0s}
+#cap:checked~.tabs label[for="cap"]:before{opacity:1}
+#cap:focus-visible~.tabs label[for="cap"]{outline:3px solid #bb5024}
+#cap:checked~.pages .cap{opacity:1;visibility:visible;transition-delay:0s}
+#repeat:checked~.tabs label[for="repeat"]:before{opacity:1}
+#repeat:focus-visible~.tabs label[for="repeat"]{outline:3px solid #bb5024}
+#repeat:checked~.bars .repeat{opacity:1;visibility:visible;transition-delay:0s}
+#regression:checked~.tabs label[for="regression"]:before{opacity:1}
+#regression:focus-visible~.tabs label[for="regression"]{outline:3px solid #bb5024}
+#regression:checked~.bars .regression{opacity:1;visibility:visible;transition-delay:0s}
+
+.number{font-size:64px;margin:10px 0;color:#a2e5cd}
+.ci,.call,.pair span{font:12px/1.5 ui-monospace,monospace}
+.ci{color:#b2ded4}svg{display:block;width:100%;font:14px system-ui,sans-serif;fill:#d2e1de}.view div{min-width:0}.legend{font-size:14px;text-align:center;display:flex;justify-content:space-around}.legend b{color:#a2e5cd}.legend span{color:#ffd28d}
+.caption,footer{font-size:14px;color:#42595a}.caption{max-width:795px}
+section{padding:26px 0 12px;margin-top:24px;border-top:1px solid #aab8b0}
+section .tabs{grid-template-columns:1fr 1fr}.bars{background:#e2ece4;border-radius:16px;padding:16px 23px}
+.pair{display:grid;grid-template-columns:1.25fr 1fr 1fr;border-bottom:1px solid #bccdc1;gap:7px;align-items:center;padding:9px 0;text-align:right}
+.pair>:first-child{text-align:left}
+.pair strong{font:400 30px Georgia,serif;color:#095748}
+.pair span{display:block;font-size:12px;color:#3d5c52}
+.barpage p{max-width:680px;margin:16px 0 2px}
+footer{border-top:1px solid #aab8b0;margin-top:18px;padding:15px 0}
+a{color:#105146;text-underline-offset:3px}a:hover{color:#0a685a}
+@media(max-width:770px){
+body{padding:0 12px 24px;max-width:510px}.intro{font-size:16px}header span,small{font-size:10px}
+.tabs{grid-template-columns:1fr 1fr}.pages,.bars{padding:15px}.view{grid-template-columns:1fr;gap:12px;grid-template-rows:auto 1fr;align-items:start}
+.number{font-size:47px}.legend{font-size:12px}
+.pair{font-size:13px;grid-template-columns:1fr 1fr 1fr}.pair span{font-size:10px}.pair strong{font-size:21px}.barpage p{font-size:14px}
+h2{font-size:28px}label{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){main{animation:enter .2s ease-out}@keyframes enter{from{opacity:0;transform:translateY(3px)}}::view-transition-group(*){animation-duration:.2s}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){transition:none!important;animation:none!important}}
+.plot{align-self:center}.number{font-variant-numeric:tabular-nums}.box{border-left:4px solid #bd7758;padding:1px 16px;margin:18px 0}.scale{font-size:13px}.pair{grid-template-columns:1.1fr 1fr 1fr}.pair small{letter-spacing:0}.pair strong{font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(121px,1fr));gap:6px;margin:18px 0}.tiles div{background:#d4ebdf;padding:12px;border-radius:7px}.tiles div.loss{background:#fae1c7}.tiles b{display:block;font:24px Georgia,serif}.tiles small{font-size:11px}.pair{grid-template-columns:1fr 1fr 1fr}.pair strong{font-size:clamp(20px,4vw,29px)}.extra{font-size:15px;line-height:1.5;max-width:800px}.view .extra{grid-column:1/-1;border-top:1px solid #608487;padding-top:13px}.view{row-gap:14px}.call{color:#9ce5c9}.pair strong:last-child{color:#834410}
+.tilemap{display:grid;grid-template-columns:repeat(auto-fit,minmax(94px,1fr));gap:5px;padding:10px 0}.tilemap div{padding:9px;background:#d4ebdf;border-radius:6px}.tilemap .lost{background:#fae1c7}.tilemap b{display:block;font:22px Georgia,serif}.tilemap small{font-size:11px}.pair strong{font-size:clamp(18px,3.3vw,28px)}
+</style></head>
+<body><header><b>BioTwinBench</b><span>TeloBench · Research</span></header>
+<main>
+<h1>Where do the repeats turn up?</h1>
+<p class="intro">Telomeres normally cap chromosome ends. Tumor genomes sometimes carry stretches of telomeric DNA elsewhere. Can we tell which tumors have these unusual junctions from a separate summary of their telomeres?</p>
+<div class="box"><p><b>Results depend on the test.</b> The first two junction tests fell short. In an exploratory comparison, telomere measurements reduced average error by 4.38%. They helped in 18 of 32 projects.</p></div>
+<h2>Choose the test</h2>
+<input type="radio" name="tests" id="raw" checked><input type="radio" name="tests" id="scaled" ><input type="radio" name="tests" id="refit" ><input type="radio" name="tests" id="cap" ><div class="tabs"><label for="raw">First test</label><label for="scaled">New samples</label><label for="refit">Rotation</label><label for="cap">RNA test</label></div>
+<div class="pages"><article class="view raw"><div><small>1,435 primary tumors</small><div class="number">2.29%</div>Add telomere features to the broad model.</div><div class="plot"><svg role="img" aria-label="Error reduction with uncertainty interval" viewBox="0 0 348 159"><text x="8" y="18" fill="#ffd28d">More error</text><text x="340" y="18" text-anchor="end" fill="#a2e5cd">Less error</text><path stroke="#9ab7c3" stroke-width="1" d="M20 117 H328 M174 26 V77" stroke-dasharray="3 3"/><text x="34" y="139" text-anchor="middle">-20%</text><text x="104" y="139" text-anchor="middle">-10%</text><text x="174" y="139" text-anchor="middle">0%</text><text x="244" y="139" text-anchor="middle">10%</text><text x="314" y="139" text-anchor="middle">20%</text><path stroke="#ffd28d" d="M126.4181167 66 H174" stroke-width="5"/><path stroke="#a2e5cd" d="M174 66 H221.7835617" stroke-width="5"/><path stroke="#fffdf6" d="M126.4181167 58 v16" stroke-width="2"/><path stroke="#fffdf6" d="M221.7835617 58 v16" stroke-width="2"/><text x="174" y="98" text-anchor="middle">95% interval  −6.80% to 6.83%</text><circle cx="190.0235754" cy="66" r="4" fill="#fffdf6" stroke="#182e41" stroke-width="3"/><text x="190.0235754" y="46" fill="#fffdf6" text-anchor="middle">2.29%</text></svg></div><div class="extra">The interval crosses zero. Results worsened in the combined set of Japanese and Chinese projects.</div></article><article class="view scaled"><div><small>289 excluded samples</small><div class="number">3.99%</div>Use the simpler model on small projects and on recurrent or metastatic tumors.</div><div class="plot"><svg role="img" aria-label="Error reduction with uncertainty interval" viewBox="0 0 348 159"><text x="8" y="18" fill="#ffd28d">More error</text><text x="340" y="18" text-anchor="end" fill="#a2e5cd">Less error</text><path stroke="#9ab7c3" stroke-width="1" d="M20 117 H328 M174 26 V77" stroke-dasharray="3 3"/><text x="34" y="139" text-anchor="middle">-20%</text><text x="104" y="139" text-anchor="middle">-10%</text><text x="174" y="139" text-anchor="middle">0%</text><text x="244" y="139" text-anchor="middle">10%</text><text x="314" y="139" text-anchor="middle">20%</text><path stroke="#ffd28d" d="M150.7480573 66 H174" stroke-width="5"/><path stroke="#a2e5cd" d="M174 66 H240.4162597" stroke-width="5"/><path stroke="#fffdf6" d="M150.7480573 58 v16" stroke-width="2"/><path stroke="#fffdf6" d="M240.4162597 58 v16" stroke-width="2"/><text x="174" y="98" text-anchor="middle">95% interval  −3.32% to 9.49%</text><circle cx="201.9075384" cy="66" r="4" fill="#fffdf6" stroke="#182e41" stroke-width="3"/><text x="201.9075384" y="46" fill="#fffdf6" text-anchor="middle">3.99%</text></svg></div><div class="extra">Average error fell in both groups. The interval still includes a loss.</div></article><article class="view refit"><div><small>Exploratory · 32 projects</small><div class="number">4.38%</div>Train on all but one project and evaluate on the one left out. Repeat for each project.</div><div class="plot"><svg role="img" aria-label="Error reduction with uncertainty interval" viewBox="0 0 348 159"><text x="8" y="18" fill="#ffd28d">More error</text><text x="340" y="18" text-anchor="end" fill="#a2e5cd">Less error</text><path stroke="#9ab7c3" stroke-width="1" d="M20 117 H328 M174 26 V77" stroke-dasharray="3 3"/><text x="34" y="139" text-anchor="middle">-20%</text><text x="104" y="139" text-anchor="middle">-10%</text><text x="174" y="139" text-anchor="middle">0%</text><text x="244" y="139" text-anchor="middle">10%</text><text x="314" y="139" text-anchor="middle">20%</text><path stroke="#ffd28d" d="M175.7631565 66 H175.7631565" stroke-width="5"/><path stroke="#a2e5cd" d="M175.7631565 66 H238.5771966" stroke-width="5"/><path stroke="#fffdf6" d="M175.7631565 58 v16" stroke-width="2"/><path stroke="#fffdf6" d="M238.5771966 58 v16" stroke-width="2"/><text x="174" y="98" text-anchor="middle">95% interval  0.25% to 9.23%</text><circle cx="204.692242" cy="66" r="4" fill="#fffdf6" stroke="#182e41" stroke-width="3"/><text x="204.692242" y="46" fill="#fffdf6" text-anchor="middle">4.38%</text></svg></div><div class="extra">We chose this test after seeing earlier results. The interval resamples projects with predictions fixed.</div></article><article class="view cap"><div><small>341 tumors · DNA to RNA</small><div class="number">−8.78%</div>Use DNA content to estimate an RNA signal called TERRA.</div><div class="plot"><svg role="img" aria-label="Error reduction with uncertainty interval" viewBox="0 0 348 159"><text x="8" y="18" fill="#ffd28d">More error</text><text x="340" y="18" text-anchor="end" fill="#a2e5cd">Less error</text><path stroke="#9ab7c3" stroke-width="1" d="M20 117 H328 M174 26 V77" stroke-dasharray="3 3"/><text x="34" y="139" text-anchor="middle">-20%</text><text x="104" y="139" text-anchor="middle">-10%</text><text x="174" y="139" text-anchor="middle">0%</text><text x="244" y="139" text-anchor="middle">10%</text><text x="314" y="139" text-anchor="middle">20%</text><path stroke="#ffd28d" d="M46.42729879999999 66 H172.3131134" stroke-width="5"/><path stroke="#a2e5cd" d="M172.3131134 66 H172.3131134" stroke-width="5"/><path stroke="#fffdf6" d="M46.42729879999999 58 v16" stroke-width="2"/><path stroke="#fffdf6" d="M172.3131134 58 v16" stroke-width="2"/><text x="174" y="98" text-anchor="middle">95% interval  −18.22% to −0.24%</text><circle cx="112.5263269" cy="66" r="4" fill="#fffdf6" stroke="#182e41" stroke-width="3"/><text x="112.5263269" y="46" fill="#fffdf6" text-anchor="middle">−8.78%</text></svg></div><div class="extra">The effect changed direction between training groups. Test error increased both ways. The first direction is shown.</div></article></div>
+<p class="caption">The dot marks relative error reduction from adding telomere measurements. The line shows the uncertainty interval for that comparison. Positive values mean lower prediction error. The first three tests use squared error in probabilities. The RNA test uses squared error in a different measurement.</p>
+<section>
+<h2>Does the training set matter?</h2>
+<p>Compare two versions of the same US model on 1,435 people outside its training projects. Then try the simpler model on 289 people excluded from the first junction study.</p>
+<input type="radio" name="display" id="repeat" checked><input type="radio" name="display" id="regression" ><div class="tabs"><label for="repeat">First test</label><label for="regression">New samples</label></div>
+<div class="bars"><div class="barpage repeat"><div class="pair"><span>Error ↓</span><span>Without</span><span>With</span></div><div class="pair"><div>Broad</div><strong>0.1766</strong><strong>0.1725</strong></div><div class="pair"><div>Simpler</div><strong>0.1668</strong><strong>0.1604</strong></div><p>Both fits used 646 US tumors. The simpler fit transferred better on average.</p></div><div class="barpage regression"><div class="pair"><span>Error ↓</span><span>Without</span><span>With</span></div><div class="pair"><div>Broad</div><strong>0.2398</strong><strong>0.2263</strong></div><div class="pair"><div>Simpler</div><strong>0.2016</strong><strong>0.1935</strong></div><p>Both fits used 2,081 primary tumors. The two sample groups get equal weight.</p></div></div>
+<p class="caption">Both versions include breakpoints, age, sex and tumor features. The broad model also includes 39 mutation signatures. The extra measurements are telomeric DNA content in the tumor and its matched sample, plus nine repeat patterns.</p>
+</section>
+<section>
+<h2>One project at a time</h2>
+<p>These predictions average a regression and a tree model. In each project both models were trained on the other 31 projects. The fit with telomere inputs beat all 999 checks that swapped those inputs between similar samples.</p>
+<div class="tilemap"><div class="won"><small>PAEN-AU</small><b>+48.4%</b></div><div class="won"><small>SARC-US</small><b>+30.3%</b></div><div class="won"><small>BOCA-UK</small><b>+28.0%</b></div><div class="won"><small>EOPC-DE</small><b>+24.0%</b></div><div class="won"><small>PAEN-IT</small><b>+19.9%</b></div><div class="won"><small>PBCA-DE</small><b>+16.9%</b></div><div class="won"><small>KIRP-US</small><b>+15.7%</b></div><div class="won"><small>KICH-US</small><b>+7.2%</b></div><div class="won"><small>LIRI-JP</small><b>+3.5%</b></div><div class="won"><small>COAD-US</small><b>+3.3%</b></div><div class="won"><small>STAD-US</small><b>+3.2%</b></div><div class="won"><small>LINC-JP</small><b>+2.4%</b></div><div class="won"><small>LUSC-US</small><b>+1.8%</b></div><div class="won"><small>OV-US</small><b>+1.7%</b></div><div class="won"><small>THCA-US</small><b>+1.3%</b></div><div class="won"><small>ESAD-UK</small><b>+1.1%</b></div><div class="won"><small>BRCA-UK</small><b>+0.6%</b></div><div class="won"><small>PRAD-CA</small><b>+0.2%</b></div><div class="lost"><small>CLLE-ES</small><b>-0.04%</b></div><div class="lost"><small>RECA-EU</small><b>-0.7%</b></div><div class="lost"><small>LUAD-US</small><b>-1.2%</b></div><div class="lost"><small>BRCA-US</small><b>-1.3%</b></div><div class="lost"><small>LIHC-US</small><b>-1.3%</b></div><div class="lost"><small>OV-AU</small><b>-1.5%</b></div><div class="lost"><small>UCEC-US</small><b>-1.5%</b></div><div class="lost"><small>GACA-CN</small><b>-1.8%</b></div><div class="lost"><small>PACA-AU</small><b>-3.8%</b></div><div class="lost"><small>HNSC-US</small><b>-4.0%</b></div><div class="lost"><small>PACA-CA</small><b>-4.5%</b></div><div class="lost"><small>KIRC-US</small><b>-4.8%</b></div><div class="lost"><small>BRCA-EU</small><b>-5.4%</b></div><div class="lost"><small>GBM-US</small><b>-5.8%</b></div></div>
+<p class="caption">Projects sorted by improvement in the exploratory rotation. The sign shows whether adding telomere measurements helped or hurt. Each project gets the same weight in the combined error.</p>
+<div class="box"><p><b>What if the entire tissue is new?</b></p><p>We grouped related tumors, then held out each of 17 families in turn. Average error reduction was 5.12%. Refitting after removing one family at a time gave an approximate 95% interval of −5.20% to 15.44%. Removing bone and soft tissue from training and testing left 0.08% after refitting.</p></div>
+</section>
+<section><h2>Would a second team see it?</h2>
+<p>Using their labels, the average error reduction was 6.25%. Without bone and soft tissue it fell to 1.13%, with a 95% interval from −0.81% to 3.04%.</p>
+<p class="caption">A second team classified events in the same 2,081 tumors. The model ranked tumors with new chromosome ends more reliably even after those two groups were removed. We need new samples to check that lead.</p></section>
+<section><h2>Does the signal travel to cell lines?</h2>
+<p>We held out each of 22 tissue groups in turn. Across 284 cell lines, a separate telomere measurement helped rank which lines had new chromosome ends. The ranking score (AUC) rose from 0.525 to 0.596, where 0.5 is chance. Probability error fell by 2.28% (95% interval for improvement from −1.17% to 7.86%).</p><div class="box"><p><b>Did it pass?</b> The uncertainty still includes a loss. On the larger panel using a different assay, arm fusions showed the bigger ranking gain.</p></div></section>
+<section><h2>Did it hold up in lung tumors?</h2>
+<p>No clear gain. We trained fresh models on 1,375 tumors from other tissues and tested them on 80 lung tumors outside the original dataset. Adding telomere measurements lowered AUC from 0.663 to 0.645. Probability error fell by 0.19%, with a 95% interval for improvement from −4.19% to 4.10%.</p><p class="caption">Only 14 samples had a candidate new chromosome end. These are existing tumors. The ranking measures how well the model distinguishes those samples in this dataset.</p></section>
+<section><h2>What the models can tell us</h2>
+<p>These measurements come from existing tumors and cell lines. Both junction calls and telomere features come from DNA sequencing, so shared measurement effects are possible. The separate RNA test failed. None of these scores tell us whether a person will get cancer, whether telomerase is safe to activate or how fast a person is aging.</p></section>
+<footer>BioTwinBench · Retrospective research · Official scores unchanged<br>
+<a href="https://doi.org/10.1038/s41467-019-13824-9">Original telomere study</a> · <a href="https://doi.org/10.1016/j.xgen.2024.100588">Second study</a> · <a href="https://doi.org/10.7554/eLife.66198">Cell-line estimates</a> · <a href="https://pcawg.xenahubs.net/">UCSC Xena</a> · <a href="README.md">Methods and replay</a>
+</footer></main></body></html>

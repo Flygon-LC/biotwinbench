@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a blood finding travel to the lung? · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+body{background:#f8f7f0;color:#152f32;margin:0 auto;padding:0 20px 32px;max-width:916px;font:16px/1.45 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0 15px;view-transition-name:brand;border-bottom:1px solid #aab8b0}
+header b{font-size:20px;letter-spacing:-.04em}
+header span,small{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase}
+h1,h2,.number{font:400 clamp(38px,5.6vw,60px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:27px 0 14px}
+h2{font-size:32px;margin:0}
+p{margin:10px 0}.intro{font-size:18px;max-width:735px}
+input{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:22px 0 12px}
+label{cursor:pointer;font-size:14px;font-weight:600;text-align:center;padding:10px 4px;border-radius:8px;border:1px solid #b6c4ba;position:relative;isolation:isolate;touch-action:manipulation}
+label:before{content:"";position:absolute;inset:0;background:#bce7c5;z-index:-1;border-radius:inherit;opacity:0;transition:opacity .18s}
+.pages,.bars{display:grid}
+.pages{background:#182e41;color:#fffdf6;border-radius:17px;padding:19px 27px}
+.view,.barpage{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s}
+.view{display:grid;grid-template-columns:1fr 1.5fr;gap:30px;align-items:center;font-size:15px}
+#raw:checked~.tabs label[for="raw"]:before{opacity:1}
+#raw:focus-visible~.tabs label[for="raw"]{outline:3px solid #bb5024}
+#raw:checked~.pages .raw{opacity:1;visibility:visible;transition-delay:0s}
+#scaled:checked~.tabs label[for="scaled"]:before{opacity:1}
+#scaled:focus-visible~.tabs label[for="scaled"]{outline:3px solid #bb5024}
+#scaled:checked~.pages .scaled{opacity:1;visibility:visible;transition-delay:0s}
+#refit:checked~.tabs label[for="refit"]:before{opacity:1}
+#refit:focus-visible~.tabs label[for="refit"]{outline:3px solid #bb5024}
+#refit:checked~.pages .refit{opacity:1;visibility:visible;transition-delay:0s}
+#cap:checked~.tabs label[for="cap"]:before{opacity:1}
+#cap:focus-visible~.tabs label[for="cap"]{outline:3px solid #bb5024}
+#cap:checked~.pages .cap{opacity:1;visibility:visible;transition-delay:0s}
+#repeat:checked~.tabs label[for="repeat"]:before{opacity:1}
+#repeat:focus-visible~.tabs label[for="repeat"]{outline:3px solid #bb5024}
+#repeat:checked~.bars .repeat{opacity:1;visibility:visible;transition-delay:0s}
+#regression:checked~.tabs label[for="regression"]:before{opacity:1}
+#regression:focus-visible~.tabs label[for="regression"]{outline:3px solid #bb5024}
+#regression:checked~.bars .regression{opacity:1;visibility:visible;transition-delay:0s}
+
+.number{font-size:64px;margin:10px 0;color:#a2e5cd}
+.ci,.call,.pair span{font:12px/1.5 ui-monospace,monospace}
+.ci{color:#b2ded4}svg{display:block;width:100%;font:14px system-ui,sans-serif;fill:#d2e1de}.view div{min-width:0}.legend{font-size:14px;text-align:center;display:flex;justify-content:space-around}.legend b{color:#a2e5cd}.legend span{color:#ffd28d}
+.caption,footer{font-size:14px;color:#42595a}.caption{max-width:795px}
+section{padding:26px 0 12px;margin-top:24px;border-top:1px solid #aab8b0}
+section .tabs{grid-template-columns:1fr 1fr}.bars{background:#e2ece4;border-radius:16px;padding:16px 23px}
+.pair{display:grid;grid-template-columns:1.25fr 1fr 1fr;border-bottom:1px solid #bccdc1;gap:7px;align-items:center;padding:9px 0;text-align:right}
+.pair>:first-child{text-align:left}
+.pair strong{font:400 30px Georgia,serif;color:#095748}
+.pair span{display:block;font-size:12px;color:#3d5c52}
+.barpage p{max-width:680px;margin:16px 0 2px}
+footer{border-top:1px solid #aab8b0;margin-top:18px;padding:15px 0}
+a{color:#105146;text-underline-offset:3px}a:hover{color:#0a685a}
+@media(max-width:770px){
+body{padding:0 12px 24px;max-width:510px}.intro{font-size:16px}header span,small{font-size:10px}
+.tabs{grid-template-columns:1fr 1fr}.pages,.bars{padding:15px}.view{grid-template-columns:1fr;gap:12px;grid-template-rows:auto 1fr;align-items:start}
+.number{font-size:47px}.legend{font-size:12px}
+.pair{font-size:13px;grid-template-columns:1fr 1fr 1fr}.pair span{font-size:10px}.pair strong{font-size:21px}.barpage p{font-size:14px}
+h2{font-size:28px}label{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){main{animation:enter .2s ease-out}@keyframes enter{from{opacity:0;transform:translateY(3px)}}::view-transition-group(*){animation-duration:.2s}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){transition:none!important;animation:none!important}}
+.plot{align-self:center}.number{font-variant-numeric:tabular-nums}.box{border-left:4px solid #bd7758;padding:1px 16px;margin:18px 0}.scale{font-size:13px}.pair{grid-template-columns:1.1fr 1fr 1fr}.pair small{letter-spacing:0}.pair strong{font-variant-numeric:tabular-nums}
+</style></head>
+<body><header><b>BioTwinBench</b><span>TeloBench · Research</span></header>
+<main>
+<h1>Can a blood finding travel to the lung?</h1>
+<p class="intro">In a US study of pulmonary fibrosis, people with shorter blood cell telomeres tended to have worse outcomes. We took a number from that study and tested it on lung tissue collected in the Netherlands.</p>
+<div class="box"><p><b>34 people. 462 comparisons.</b> The model put the earlier death first in 64.7% of comparisons, counting ties as half. Some people appeared in many pairs. Resampling whole people left the size and even the direction of the gain uncertain.</p></div>
+<small>01 &nbsp; / &nbsp; Pick a comparison</small>
+<h2>How much did the rule help?</h2>
+<p>We used the US estimate for each step from longer to shorter telomeres across four roughly equal groups. Change the comparison below. The line shows the central 95% of results when we resampled 34 people at a time.</p>
+<input type="radio" name="chapter" id="raw" checked><input type="radio" name="chapter" id="scaled" ><input type="radio" name="chapter" id="refit" ><input type="radio" name="chapter" id="cap" ><div class="tabs"><label for="raw">Even odds</label><label for="scaled">Local fit</label><label for="refit">Flexible fit</label><label for="cap">Two groups</label></div>
+<div class="pages"><div class="view raw"><div><small>Against Even odds</small><div class="number">12.2%</div><p>less error with four groups</p><p class="ci">Both people get an equal chance of having the earlier event.</p></div><div class="plot"><svg role="img" aria-label="Error reduction with participant resampling interval" viewBox="0 0 348 159"><text x="8" y="18" fill="#ffd28d">More error</text><text x="340" y="18" text-anchor="end" fill="#a2e5cd">Less error</text><path stroke="#9ab7c3" stroke-width="1" d="M20 117 H328 M174 28 V120" stroke-dasharray="3 3"/><text x="40.0" y="139" text-anchor="middle">-40%</text><text x="107.0" y="139" text-anchor="middle">-20%</text><text x="174.0" y="139" text-anchor="middle">0%</text><text x="241.0" y="139" text-anchor="middle">20%</text><text x="308.0" y="139" text-anchor="middle">40%</text><path stroke="#ffd28d" d="M126.899746179 66 H174.0" stroke-width="5"/><path stroke="#a2e5cd" d="M174.0 66 H267.1084851945" stroke-width="5"/><path stroke="#fffdf6" d="M126.899746179 58 v16" stroke-width="2"/><text x="126.899746179" y="96" text-anchor="middle">−14.1%</text><path stroke="#fffdf6" d="M267.1084851945 58 v16" stroke-width="2"/><text x="267.1084851945" y="96" text-anchor="middle">27.8%</text><circle cx="214.843806752" cy="66" r="8" fill="#fffdf6" stroke="#182e41" stroke-width="3"/><text x="214.843806752" y="46" fill="#fffdf6" text-anchor="middle">12.2%</text></svg></div></div><div class="view scaled"><div><small>Against Local fit</small><div class="number">9.6%</div><p>less error with four groups</p><p class="ci">Learn the trend from the other people’s ranked lung readings.</p></div><div class="plot"><svg role="img" aria-label="Error reduction with participant resampling interval" viewBox="0 0 348 159"><text x="8" y="18" fill="#ffd28d">More error</text><text x="340" y="18" text-anchor="end" fill="#a2e5cd">Less error</text><path stroke="#9ab7c3" stroke-width="1" d="M20 117 H328 M174 28 V120" stroke-dasharray="3 3"/><text x="40.0" y="139" text-anchor="middle">-40%</text><text x="107.0" y="139" text-anchor="middle">-20%</text><text x="174.0" y="139" text-anchor="middle">0%</text><text x="241.0" y="139" text-anchor="middle">20%</text><text x="308.0" y="139" text-anchor="middle">40%</text><path stroke="#ffd28d" d="M151.92832333 66 H174.0" stroke-width="5"/><path stroke="#a2e5cd" d="M174.0 66 H237.8413440605" stroke-width="5"/><path stroke="#fffdf6" d="M151.92832333 58 v16" stroke-width="2"/><text x="151.92832333" y="96" text-anchor="middle">−6.6%</text><path stroke="#fffdf6" d="M237.8413440605 58 v16" stroke-width="2"/><text x="237.8413440605" y="96" text-anchor="middle">19.1%</text><circle cx="206.244295447" cy="66" r="8" fill="#fffdf6" stroke="#182e41" stroke-width="3"/><text x="206.244295447" y="46" fill="#fffdf6" text-anchor="middle">9.6%</text></svg></div></div><div class="view refit"><div><small>Against Flexible fit</small><div class="number">18.3%</div><p>less error with four groups</p><p class="ci">Let that local trend bend by fitting a cubic curve.</p></div><div class="plot"><svg role="img" aria-label="Error reduction with participant resampling interval" viewBox="0 0 348 159"><text x="8" y="18" fill="#ffd28d">More error</text><text x="340" y="18" text-anchor="end" fill="#a2e5cd">Less error</text><path stroke="#9ab7c3" stroke-width="1" d="M20 117 H328 M174 28 V120" stroke-dasharray="3 3"/><text x="40.0" y="139" text-anchor="middle">-40%</text><text x="107.0" y="139" text-anchor="middle">-20%</text><text x="174.0" y="139" text-anchor="middle">0%</text><text x="241.0" y="139" text-anchor="middle">20%</text><text x="308.0" y="139" text-anchor="middle">40%</text><path stroke="#ffd28d" d="M101.41598067599999 66 H174.0" stroke-width="5"/><path stroke="#a2e5cd" d="M174.0 66 H309.760802344" stroke-width="5"/><path stroke="#fffdf6" d="M101.41598067599999 58 v16" stroke-width="2"/><text x="101.41598067599999" y="96" text-anchor="middle">−21.7%</text><path stroke="#fffdf6" d="M309.760802344 58 v16" stroke-width="2"/><text x="309.760802344" y="96" text-anchor="middle">40.5%</text><circle cx="235.43696045299998" cy="66" r="8" fill="#fffdf6" stroke="#182e41" stroke-width="3"/><text x="235.43696045299998" y="46" fill="#fffdf6" text-anchor="middle">18.3%</text></svg></div></div><div class="view cap"><div><small>Against Two groups</small><div class="number">3.8%</div><p>more error with four groups</p><p class="ci">Use a simpler US rule that splits readings at the middle.</p></div><div class="plot"><svg role="img" aria-label="Error reduction with participant resampling interval" viewBox="0 0 348 159"><text x="8" y="18" fill="#ffd28d">More error</text><text x="340" y="18" text-anchor="end" fill="#a2e5cd">Less error</text><path stroke="#9ab7c3" stroke-width="1" d="M20 117 H328 M174 28 V120" stroke-dasharray="3 3"/><text x="40.0" y="139" text-anchor="middle">-40%</text><text x="107.0" y="139" text-anchor="middle">-20%</text><text x="174.0" y="139" text-anchor="middle">0%</text><text x="241.0" y="139" text-anchor="middle">20%</text><text x="308.0" y="139" text-anchor="middle">40%</text><path stroke="#ffd28d" d="M122.750727696 66 H174.0" stroke-width="5"/><path stroke="#a2e5cd" d="M174.0 66 H206.3307690975" stroke-width="5"/><path stroke="#fffdf6" d="M122.750727696 58 v16" stroke-width="2"/><text x="122.750727696" y="96" text-anchor="middle">−15.3%</text><path stroke="#fffdf6" d="M206.3307690975 58 v16" stroke-width="2"/><text x="206.3307690975" y="96" text-anchor="middle">9.7%</text><circle cx="161.315002292" cy="66" r="8" fill="#fffdf6" stroke="#182e41" stroke-width="3"/><text x="161.315002292" y="46" fill="#fffdf6" text-anchor="middle">−3.8%</text></svg></div></div></div>
+<p class="caption">The dot is the change in squared probability error. Right of zero means less error with the four-group rule. Every range includes zero. The grouping uses the distribution of biopsy measurements, without survival labels.</p>
+<section><small>02 &nbsp; / &nbsp; Keep the people fixed</small>
+<h2>What changes when we use blood?</h2>
+<p>For 26 of the 34 people we also had a blood reading. First try the same US rule in both tissues. Then let the model learn the blood relationship locally, leaving both people in each test pair out of training.</p>
+<input type="radio" name="contrast" id="repeat" checked><input type="radio" name="contrast" id="regression" ><div class="tabs"><label for="repeat">Same US rule</label><label for="regression">Refit on blood</label></div>
+<div class="bars"><div class="barpage repeat"><div class="pair"><small>Error</small><small>Blood</small><small>Lung</small></div><div class="pair"><b>252 pairs</b><strong>0.346</strong><strong>0.229</strong></div><p>Using lung instead of blood reduced error by 33.7%. The 95% range was 6.6% to 53.1%.</p></div><div class="barpage regression"><div class="pair"><small>Error</small><small>Blood</small><small>Blood + lung</small></div><div class="pair"><b>252 pairs</b><strong>0.227</strong><strong>0.206</strong></div><p>Adding the fixed lung forecast to a refitted blood model reduced error by 9.2%. The 95% range was −22.2% to 37.7%.</p></div></div>
+<p class="caption">Lower error is better. Even odds scores 0.250. The apparent lung advantage disappears when we let the blood model learn locally. Adding lung to that model gave an uncertain gain. The blood sample dates were unavailable, so only the biopsy has a verified time relationship to survival.</p></section>
+<section><small>03 &nbsp; / &nbsp; Test the explanation</small>
+<h2>Was one cell type more informative?</h2>
+<p>In 15 people, the researchers measured telomeres in cells that help repair the air sacs, called AT2 cells, and in nearby cells. We compared their errors in two parts of the same lung.</p>
+<div class="bars"><div class="pair"><small>Area</small><small>AT2 cells</small><small>Neighbors</small></div><div class="pair"><b>Preserved</b><strong>0.246</strong><strong>0.196</strong></div><div class="pair"><b>Scarred</b><strong>0.236</strong><strong>0.282</strong></div></div>
+<p>The order flipped. Neither comparison established an advantage for one cell type.</p>
+<div class="box"><p><b>What the study can tell us</b></p><p>The lung readings came before the deaths. The public table lacked individual age, lung function and treatment history, so we could not test whether the measurement improves on standard clinical information.</p></div>
+<p class="caption">We compared a death within five years of biopsy with someone observed longer. We excluded ties in recorded months. The original reports were known before the analysis. This research cannot predict an individual’s survival or determine whether changing telomeres would help.</p>
+</section></main>
+<footer>BioTwinBench · Unranked research<br><a href="README.md">Methods and replay</a> · <a href="https://doi.org/10.1038/s41467-023-37193-6">US estimate</a> · <a href="https://doi.org/10.1371/journal.pone.0189467">Dutch biopsy study</a></footer></body></html>

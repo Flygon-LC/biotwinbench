@@ -1,0 +1,3 @@
+# Calibration amendment before scoring
+
+The first attempt stopped in inner fold 3. Just four aorta readings remained for seven nonintercept demographic terms plus the intercept. The existing near-unpenalized calibration fit had no usable residual variation, so no scores were produced. Instead of dropping a tissue, regularize the nonintercept demographic terms for all nine new targets with a fixed penalty of one in the training sum of squares. Keep the intercept free, container penalty ten, original 15-source calibration and all other rules unchanged. Report sensitivity to omitting the small aorta site. Apply this in inner training and final fitting, regardless of whether container adjustment is used.

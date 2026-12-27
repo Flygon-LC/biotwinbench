@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which end runs short? · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+body{background:#f8f7f0;color:#152f32;margin:0 auto;padding:0 20px 32px;max-width:916px;font:16px/1.45 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0 15px;view-transition-name:brand;border-bottom:1px solid #aab8b0}
+header b{font-size:20px;letter-spacing:-.04em}
+header span,small{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase}
+h1,h2,.number{font:400 clamp(38px,5.6vw,60px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:27px 0 14px}
+h2{font-size:32px;margin:0}
+p{margin:10px 0}.intro{font-size:18px;max-width:735px}
+input{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:22px 0 12px}
+label{cursor:pointer;font-size:14px;font-weight:600;text-align:center;padding:10px 4px;border-radius:8px;border:1px solid #b6c4ba;position:relative;isolation:isolate;touch-action:manipulation}
+label:before{content:"";position:absolute;inset:0;background:#bce7c5;z-index:-1;border-radius:inherit;opacity:0;transition:opacity .18s}
+.pages,.bars{display:grid}
+.pages{background:#12333b;color:#fffdf6;border-radius:17px;padding:19px 27px}
+.view,.barpage{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s;display:grid;align-items:center}
+.view{grid-template-columns:1.08fr 1fr;gap:32px}
+#healthy:checked~.tabs label[for="healthy"]:before{opacity:1}
+#healthy:focus-visible~.tabs label[for="healthy"]{outline:3px solid #bb5024}
+#healthy:checked~.pages .healthy{opacity:1;visibility:visible;transition-delay:0s}
+#wise:checked~.tabs label[for="wise"]:before{opacity:1}
+#wise:focus-visible~.tabs label[for="wise"]{outline:3px solid #bb5024}
+#wise:checked~.pages .wise{opacity:1;visibility:visible;transition-delay:0s}
+#fibroblast:checked~.tabs label[for="fibroblast"]:before{opacity:1}
+#fibroblast:focus-visible~.tabs label[for="fibroblast"]{outline:3px solid #bb5024}
+#fibroblast:checked~.bars .fibroblast{opacity:1;visibility:visible;transition-delay:0s}
+#ipsc:checked~.tabs label[for="ipsc"]:before{opacity:1}
+#ipsc:focus-visible~.tabs label[for="ipsc"]{outline:3px solid #bb5024}
+#ipsc:checked~.bars .ipsc{opacity:1;visibility:visible;transition-delay:0s}
+#replicate:checked~.tabs label[for="replicate"]:before{opacity:1}
+#replicate:focus-visible~.tabs label[for="replicate"]{outline:3px solid #bb5024}
+#replicate:checked~.bars .replicate{opacity:1;visibility:visible;transition-delay:0s}
+#later:checked~.tabs label[for="later"]:before{opacity:1}
+#later:focus-visible~.tabs label[for="later"]{outline:3px solid #bb5024}
+#later:checked~.bars .later{opacity:1;visibility:visible;transition-delay:0s}
+
+svg{display:block;width:100%;overflow:visible}text{font:11px system-ui;fill:#d8e6df}
+path{fill:none;stroke:#38575d;stroke-width:.8}.zero{stroke:#cbe7e2;stroke-width:1;stroke-dasharray:4 4}
+circle{fill:#93e0c7;stroke:#0e3039;stroke-width:.9}circle.mark{fill:#ffc578}.label{fill:#ffce86;font-weight:bold;font-size:13px}
+aside small{color:#cde1db}.number{font-size:clamp(50px,6vw,72px);margin:11px 0 3px;color:#a0e5c7}.loss{color:#ffba96}
+aside p{font-size:15px;margin:5px 0 10px}.note{color:#d3e8e5;border-top:1px solid #426068;padding-top:12px;margin-top:16px}
+.read{font-size:14px;color:#365556;margin:9px 2px 24px}
+.detail{background:#e1ede5;padding:24px;border-radius:17px;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.detail .tabs{grid-template-columns:1fr 1fr;margin:0 0 14px}.detail label:before{background:white}
+.row{display:grid;grid-template-columns:100px 1fr 50px;align-items:center;gap:10px;margin:6px 0;font:600 14px system-ui}
+.row strong{font-variant-numeric:tabular-nums;text-align:right}.row div{background:#c6d9d0;border-radius:5px;overflow:hidden}.row i{display:block;background:#167566;height:12px}.row+.row i{background:#984326}
+.detail p,.barpage p{font-size:14px;margin:8px 0 0}
+footer{font-size:14px;color:#3b595d;margin-top:22px}a{color:inherit;text-underline-offset:3px}
+@media(max-width:690px){header span,small{font-size:10px}body{padding:0 12px 30px;max-width:490px}.intro{font-size:16px}.tabs{grid-template-columns:1fr 1fr;margin-top:16px}.pages,.detail{padding:15px}.view,.detail{grid-template-columns:1fr;gap:14px}.view{grid-template-rows:auto 1fr;align-items:start}.number{font-size:46px}svg{max-width:349px;margin:auto}aside{min-height:234px}aside p{font-size:14px}.row{grid-template-columns:87px 1fr 45px}h1{margin-top:22px}h2{font-size:27px}}
+@media(prefers-reduced-motion:no-preference){main{animation:enter .2s ease-out}@keyframes enter{from{opacity:0;transform:translateY(3px)}}::view-transition-group(*){animation-duration:.2s}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){transition:none!important;animation:none!important}}
+
+.study .tabs{grid-template-columns:1fr 1fr}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tile{font:500 12px ui-monospace,monospace;display:grid;border-radius:7px;gap:3px;padding:7px 9px;background:#1c5052;color:#a7efd5}
+.tile b{font:600 19px system-ui;white-space:nowrap;letter-spacing:-.03em}
+.miss{background:#623c31;color:#ffcb9a}
+.legend{text-align:center;font-size:13px;color:#d6e8e1;margin-top:12px}
+.barpage small{margin-bottom:8px}.row+.row i{background:#537b85}.row+.row+.row i{background:#167566}.row i{background:#947043}
+.detail .row{grid-template-columns:82px 1fr 56px}aside b{color:#fff}footer{padding-top:15px;border-top:1px solid #c4cfc7}
+@media(max-width:480px){.grid{gap:4px}.tile{padding:5px}.tile b{font-size:16px}.study label{font-size:13px}.legend{font-size:12px}}
+</style></head><body><header><b>TeloBench</b><span>BioTwinBench / Research</span></header>
+<main><h1>Which end runs short?</h1>
+<p class="intro">Each chromosome has two ends, p and q. We used DNA sequencing studies to predict which end would have the shorter telomere, then checked published averages from microscope images. Switch studies to see which calls change.</p>
+<section aria-label="Imaging study" class="study"><input type="radio" name="study" id="healthy" checked><input type="radio" name="study" id="wise" ><div class="tabs"><label for="healthy">32 adults · Samassekou</label><label for="wise">17 people · Wise</label></div><div class="pages"><div class="view healthy"><div><div class="grid"><div class="tile hit" aria-label="Chromosome 1. Predicted q, measured q."><span>1</span><b>q → q</b></div><div class="tile hit" aria-label="Chromosome 2. Predicted q, measured q."><span>2</span><b>q → q</b></div><div class="tile hit" aria-label="Chromosome 3. Predicted q, measured q."><span>3</span><b>q → q</b></div><div class="tile hit" aria-label="Chromosome 4. Predicted p, measured p."><span>4</span><b>p → p</b></div><div class="tile hit" aria-label="Chromosome 5. Predicted q, measured q."><span>5</span><b>q → q</b></div><div class="tile hit" aria-label="Chromosome 6. Predicted p, measured p."><span>6</span><b>p → p</b></div><div class="tile hit" aria-label="Chromosome 7. Predicted p, measured p."><span>7</span><b>p → p</b></div><div class="tile hit" aria-label="Chromosome 8. Predicted q, measured q."><span>8</span><b>q → q</b></div><div class="tile hit" aria-label="Chromosome 9. Predicted q, measured q."><span>9</span><b>q → q</b></div><div class="tile miss" aria-label="Chromosome 10. Predicted p, measured q."><span>10</span><b>p → q</b></div><div class="tile hit" aria-label="Chromosome 11. Predicted p, measured p."><span>11</span><b>p → p</b></div><div class="tile hit" aria-label="Chromosome 12. Predicted p, measured p."><span>12</span><b>p → p</b></div><div class="tile miss" aria-label="Chromosome 16. Predicted q, measured p."><span>16</span><b>q → p</b></div><div class="tile hit" aria-label="Chromosome 17. Predicted p, measured p."><span>17</span><b>p → p</b></div><div class="tile hit" aria-label="Chromosome 19. Predicted p, measured p."><span>19</span><b>p → p</b></div><div class="tile hit" aria-label="Chromosome 20. Predicted q, measured q."><span>20</span><b>q → q</b></div></div><div class="legend">Chromosome &nbsp; · &nbsp; Prediction → Measurement</div></div>
+        <aside><small>Pairs in the right order</small><div class="number">14 / 16</div>
+        <p>Always guessing p gets 8 right. Copying the other imaging study gets 12 right.</p>
+        <p class="note">Across all 38 ends, adding the map to a model with anatomy and the other study’s ranks <b>cut squared rank error by 47.9%</b>.</p>
+        <p>95% range for error reduction<br>+27.4% to +63.0%</p></aside></div><div class="view wise"><div><div class="grid"><div class="tile hit" aria-label="Chromosome 1. Predicted q, measured q."><span>1</span><b>q → q</b></div><div class="tile hit" aria-label="Chromosome 2. Predicted q, measured q."><span>2</span><b>q → q</b></div><div class="tile hit" aria-label="Chromosome 3. Predicted q, measured q."><span>3</span><b>q → q</b></div><div class="tile hit" aria-label="Chromosome 4. Predicted p, measured p."><span>4</span><b>p → p</b></div><div class="tile miss" aria-label="Chromosome 5. Predicted q, measured p."><span>5</span><b>q → p</b></div><div class="tile hit" aria-label="Chromosome 6. Predicted p, measured p."><span>6</span><b>p → p</b></div><div class="tile hit" aria-label="Chromosome 7. Predicted p, measured p."><span>7</span><b>p → p</b></div><div class="tile miss" aria-label="Chromosome 8. Predicted q, measured p."><span>8</span><b>q → p</b></div><div class="tile miss" aria-label="Chromosome 9. Predicted q, measured p."><span>9</span><b>q → p</b></div><div class="tile hit" aria-label="Chromosome 10. Predicted p, measured p."><span>10</span><b>p → p</b></div><div class="tile hit" aria-label="Chromosome 11. Predicted p, measured p."><span>11</span><b>p → p</b></div><div class="tile hit" aria-label="Chromosome 12. Predicted p, measured p."><span>12</span><b>p → p</b></div><div class="tile miss" aria-label="Chromosome 16. Predicted q, measured p."><span>16</span><b>q → p</b></div><div class="tile hit" aria-label="Chromosome 17. Predicted p, measured p."><span>17</span><b>p → p</b></div><div class="tile hit" aria-label="Chromosome 19. Predicted p, measured p."><span>19</span><b>p → p</b></div><div class="tile hit" aria-label="Chromosome 20. Predicted q, measured q."><span>20</span><b>q → q</b></div></div><div class="legend">Chromosome &nbsp; · &nbsp; Prediction → Measurement</div></div>
+        <aside><small>Pairs in the right order</small><div class="number">12 / 16</div>
+        <p>Always guessing p gets 12 right. Copying the other imaging study gets 12 right.</p>
+        <p class="note">Across all 38 ends, adding the map to a model with anatomy and the other study’s ranks <b>raised squared rank error by 5.0%</b>.</p>
+        <p>95% range for error reduction<br>-22.5% to +7.7%</p></aside></div></div></section>
+<p class="read">Green calls match. Orange calls miss. Sixteen chromosomes have both ends on the map. Six more have one. The two studies disagree on four pairs. The map missed chromosome 16 in both.</p>
+<section class="detail" aria-label="First quartile prediction"><div><h2>Does it help in one sample?</h2>
+<p>For each end, a quarter of the measured lengths fall at or below Q25. We predicted the rank of that cutoff across ends. A model using the sample’s own measurements did most of the work. Adding the map gave no consistent gain.</p><p>Carry Q25 reuses the first ranking. Shorter bars mean less squared rank error. The scale runs from 0 to 0.10.</p></div>
+<div><input type="radio" name="sample" id="fibroblast" checked><input type="radio" name="sample" id="ipsc" ><input type="radio" name="sample" id="replicate" ><input type="radio" name="sample" id="later" ><div class="tabs"><label for="fibroblast">Skin cells</label><label for="ipsc">Stem cells</label><label for="replicate">Repeat</label><label for="later">Later</label></div><div class="bars"><div class="barpage fibroblast"><small>8 donors · disjoint readings</small><div class="row"><span>Carry Q25</span><div><i style="width:42.192%"></i></div><strong>0.0422</strong></div><div class="row"><span>No map</span><div><i style="width:33.971%"></i></div><strong>0.0340</strong></div><div class="row"><span>With map</span><div><i style="width:33.435%"></i></div><strong>0.0334</strong></div><p>95% range for the map’s added gain<br>+0.04% to +2.94%</p></div><div class="barpage ipsc"><small>6 paired donors · disjoint readings</small><div class="row"><span>Carry Q25</span><div><i style="width:88.232%"></i></div><strong>0.0882</strong></div><div class="row"><span>No map</span><div><i style="width:62.711%"></i></div><strong>0.0627</strong></div><div class="row"><span>With map</span><div><i style="width:62.934%"></i></div><strong>0.0629</strong></div><p>95% range for the map’s added gain<br>-2.36% to +0.87%</p></div><div class="barpage replicate"><small>One reference sample · second run</small><div class="row"><span>Carry Q25</span><div><i style="width:2.406%"></i></div><strong>0.0024</strong></div><div class="row"><span>No map</span><div><i style="width:12.232%"></i></div><strong>0.0122</strong></div><div class="row"><span>With map</span><div><i style="width:13.043%"></i></div><strong>0.0130</strong></div><p>95% range for the map’s added gain<br>-26.51% to +10.72%</p></div><div class="barpage later"><small>One cell line · five later profiles</small><div class="row"><span>Carry Q25</span><div><i style="width:23.137%"></i></div><strong>0.0231</strong></div><div class="row"><span>No map</span><div><i style="width:20.856%"></i></div><strong>0.0209</strong></div><div class="row"><span>With map</span><div><i style="width:21.139%"></i></div><strong>0.0211</strong></div><p>95% range for the map’s added gain<br>-10.72% to +5.00%</p></div></div></div></section>
+<footer>Exploratory comparisons. The ranges resample chromosomes, or donors for the split readings. They leave the fitted models fixed. Neither test measures cancer risk or longevity.
+<p><a href="FINDINGS.md">Methods and data</a> &nbsp; · &nbsp; <a href="demo.html">Original four studies</a> &nbsp; · &nbsp; <a href="https://doi.org/10.1593/neo.11358">Samassekou</a> &nbsp; · &nbsp; <a href="https://doi.org/10.1371/journal.pone.0006013">Wise</a> &nbsp; · &nbsp; <a href="https://doi.org/10.1038/s41467-024-48917-7">Schmidt</a></p></footer></main></body></html>

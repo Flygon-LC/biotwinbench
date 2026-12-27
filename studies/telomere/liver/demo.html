@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which liver sample helps? · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+body{background:#f8f7f0;color:#152f32;margin:0 auto;padding:0 20px 32px;max-width:916px;font:16px/1.45 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0 15px;view-transition-name:brand;border-bottom:1px solid #aab8b0}
+header b{font-size:20px;letter-spacing:-.04em}
+header span,small{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase}
+h1,h2,.number{font:400 clamp(38px,5.6vw,60px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:27px 0 14px}
+h2{font-size:32px;margin:0}
+p{margin:10px 0}.intro{font-size:18px;max-width:735px}
+input{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:22px 0 12px}
+label{cursor:pointer;font-size:14px;font-weight:600;text-align:center;padding:10px 4px;border-radius:8px;border:1px solid #b6c4ba;position:relative;isolation:isolate;touch-action:manipulation}
+label:before{content:"";position:absolute;inset:0;background:#bce7c5;z-index:-1;border-radius:inherit;opacity:0;transition:opacity .18s}
+.pages,.bars{display:grid}
+.pages{background:#17313b;color:#fffdf6;border-radius:17px;padding:19px 27px}
+.view,.barpage{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s}
+.view{display:grid;grid-template-columns:1fr 1.5fr;gap:30px;align-items:center;font-size:15px}
+#raw:checked~.tabs label[for="raw"]:before{opacity:1}
+#raw:focus-visible~.tabs label[for="raw"]{outline:3px solid #bb5024}
+#raw:checked~.pages .raw{opacity:1;visibility:visible;transition-delay:0s}
+#scaled:checked~.tabs label[for="scaled"]:before{opacity:1}
+#scaled:focus-visible~.tabs label[for="scaled"]{outline:3px solid #bb5024}
+#scaled:checked~.pages .scaled{opacity:1;visibility:visible;transition-delay:0s}
+#refit:checked~.tabs label[for="refit"]:before{opacity:1}
+#refit:focus-visible~.tabs label[for="refit"]{outline:3px solid #bb5024}
+#refit:checked~.pages .refit{opacity:1;visibility:visible;transition-delay:0s}
+#cap:checked~.tabs label[for="cap"]:before{opacity:1}
+#cap:focus-visible~.tabs label[for="cap"]{outline:3px solid #bb5024}
+#cap:checked~.pages .cap{opacity:1;visibility:visible;transition-delay:0s}
+#repeat:checked~.tabs label[for="repeat"]:before{opacity:1}
+#repeat:focus-visible~.tabs label[for="repeat"]{outline:3px solid #bb5024}
+#repeat:checked~.bars .repeat{opacity:1;visibility:visible;transition-delay:0s}
+#regression:checked~.tabs label[for="regression"]:before{opacity:1}
+#regression:focus-visible~.tabs label[for="regression"]{outline:3px solid #bb5024}
+#regression:checked~.bars .regression{opacity:1;visibility:visible;transition-delay:0s}
+
+.number{font-size:64px;margin:10px 0;color:#a2e5cd}
+.ci,.call,.pair span{font:12px/1.5 ui-monospace,monospace}
+.ci{color:#b2ded4}svg{display:block;width:100%;font:14px system-ui,sans-serif;fill:#d2e1de}.view div{min-width:0}.legend{font-size:14px;text-align:center;display:flex;justify-content:space-around}.legend b{color:#a2e5cd}.legend span{color:#ffd28d}
+.caption,footer{font-size:14px;color:#42595a}.caption{max-width:795px}
+section{padding:26px 0 12px;margin-top:24px;border-top:1px solid #aab8b0}
+section .tabs{grid-template-columns:1fr 1fr}.bars{background:#e2ece4;border-radius:16px;padding:16px 23px}
+.pair{display:grid;grid-template-columns:1.25fr 1fr 1fr;border-bottom:1px solid #bccdc1;gap:7px;align-items:center;padding:9px 0;text-align:right}
+.pair>:first-child{text-align:left}
+.pair strong{font:400 30px Georgia,serif;color:#095748}
+.pair span{display:block;font-size:12px;color:#3d5c52}
+.barpage p{max-width:680px;margin:16px 0 2px}
+footer{border-top:1px solid #aab8b0;margin-top:18px;padding:15px 0}
+a{color:#105146;text-underline-offset:3px}a:hover{color:#0a685a}
+@media(max-width:770px){
+body{padding:0 12px 24px;max-width:510px}.intro{font-size:16px}header span,small{font-size:10px}
+.tabs{grid-template-columns:1fr 1fr}.pages,.bars{padding:15px}.view{grid-template-columns:1fr;gap:12px;grid-template-rows:auto 1fr;align-items:start}
+.number{font-size:47px}.legend{font-size:12px}
+.pair{font-size:13px;grid-template-columns:1fr 1fr 1fr}.pair span{font-size:10px}.pair strong{font-size:21px}.barpage p{font-size:14px}
+h2{font-size:28px}label{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){main{animation:enter .2s ease-out}@keyframes enter{from{opacity:0;transform:translateY(3px)}}::view-transition-group(*){animation-duration:.2s}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){transition:none!important;animation:none!important}}
+.plot{align-self:center}.number{font-variant-numeric:tabular-nums}.box{border-left:4px solid #bd7758;padding:1px 16px;margin:18px 0}.scale{font-size:13px}.pair{grid-template-columns:1.1fr 1fr 1fr}.pair small{letter-spacing:0}.pair strong{font-variant-numeric:tabular-nums}
+</style></head>
+<body><header><b>BioTwinBench</b><span>TeloBench · Research</span></header>
+<main>
+<h1>Which liver sample helps?</h1>
+<p class="intro">Researchers measured telomeres in liver tumors and in nearby tissue. We tested whether the readings helped predict which person in a pair died earlier, beyond what their medical records already told us.</p>
+<div class="box"><p><b>103 people. 45 deaths. 260 comparisons.</b> Several comparisons involved the same person. We compared samples measured in the same laboratory batch and left that entire batch out of training.</p></div>
+<small>01 &nbsp; / &nbsp; Add a measurement</small>
+<h2>Does it improve the clinical model?</h2>
+<p>Start with age, sex, study group, tumor stage, size and grade. Choose what to add. A rule from a Korean study used the tumor reading divided by the nearby reading. We tested that ratio in US patients.</p>
+<input type="radio" name="chapter" id="raw" checked><input type="radio" name="chapter" id="scaled" ><input type="radio" name="chapter" id="refit" ><input type="radio" name="chapter" id="cap" ><div class="tabs"><label for="raw">Korean rule</label><label for="scaled">Tumor</label><label for="refit">Nearby tissue</label><label for="cap">Both tissues</label></div>
+<div class="pages"><div class="view raw"><div><small>Korean rule</small><div class="number" style="color:#ffd28d">5.0%</div><p>more error</p><p class="ci">Use the published hazard ratio for groups split at the average reading ratio, then fit a clinical correction.</p></div><div class="plot"><svg role="img" aria-label="Error reduction with participant resampling interval" viewBox="0 0 348 159"><text x="8" y="18" fill="#ffd28d">More error</text><text x="340" y="18" text-anchor="end" fill="#a2e5cd">Less error</text><path stroke="#9ab7c3" stroke-width="1" d="M20 117 H328 M174 28 V120" stroke-dasharray="3 3"/><text x="39.900000000000006" y="139" text-anchor="middle">-18%</text><text x="106.95" y="139" text-anchor="middle">-9%</text><text x="174.0" y="139" text-anchor="middle">0%</text><text x="241.05" y="139" text-anchor="middle">9%</text><text x="308.1" y="139" text-anchor="middle">18%</text><path stroke="#ffd28d" d="M66.3193787085 66 H174.0" stroke-width="5"/><path stroke="#a2e5cd" d="M174.0 66 H213.5560022995" stroke-width="5"/><path stroke="#fffdf6" d="M66.3193787085 58 v16" stroke-width="2"/><text x="66.3193787085" y="96" text-anchor="middle">−14.5%</text><path stroke="#fffdf6" d="M213.5560022995 58 v16" stroke-width="2"/><text x="213.5560022995" y="96" text-anchor="middle">5.3%</text><circle cx="136.7711431745" cy="66" r="8" fill="#fffdf6" stroke="#182e41" stroke-width="3"/><text x="136.7711431745" y="46" fill="#fffdf6" text-anchor="middle">−5.0%</text></svg></div></div><div class="view scaled"><div><small>Tumor</small><div class="number" style="color:#a2e5cd">0.5%</div><p>less error</p><p class="ci">Let the model learn how tumor readings relate to the outcome.</p></div><div class="plot"><svg role="img" aria-label="Error reduction with participant resampling interval" viewBox="0 0 348 159"><text x="8" y="18" fill="#ffd28d">More error</text><text x="340" y="18" text-anchor="end" fill="#a2e5cd">Less error</text><path stroke="#9ab7c3" stroke-width="1" d="M20 117 H328 M174 28 V120" stroke-dasharray="3 3"/><text x="39.900000000000006" y="139" text-anchor="middle">-18%</text><text x="106.95" y="139" text-anchor="middle">-9%</text><text x="174.0" y="139" text-anchor="middle">0%</text><text x="241.05" y="139" text-anchor="middle">9%</text><text x="308.1" y="139" text-anchor="middle">18%</text><path stroke="#ffd28d" d="M111.8523749795 66 H174.0" stroke-width="5"/><path stroke="#a2e5cd" d="M174.0 66 H249.323950481" stroke-width="5"/><path stroke="#fffdf6" d="M111.8523749795 58 v16" stroke-width="2"/><text x="111.8523749795" y="96" text-anchor="middle">−8.3%</text><path stroke="#fffdf6" d="M249.323950481 58 v16" stroke-width="2"/><text x="249.323950481" y="96" text-anchor="middle">10.1%</text><circle cx="177.9974765235" cy="66" r="8" fill="#fffdf6" stroke="#182e41" stroke-width="3"/><text x="177.9974765235" y="46" fill="#fffdf6" text-anchor="middle">0.5%</text></svg></div></div><div class="view refit"><div><small>Nearby tissue</small><div class="number" style="color:#a2e5cd">5.3%</div><p>less error</p><p class="ci">Use the tissue beside the tumor. This gave the lowest average error.</p></div><div class="plot"><svg role="img" aria-label="Error reduction with participant resampling interval" viewBox="0 0 348 159"><text x="8" y="18" fill="#ffd28d">More error</text><text x="340" y="18" text-anchor="end" fill="#a2e5cd">Less error</text><path stroke="#9ab7c3" stroke-width="1" d="M20 117 H328 M174 28 V120" stroke-dasharray="3 3"/><text x="39.900000000000006" y="139" text-anchor="middle">-18%</text><text x="106.95" y="139" text-anchor="middle">-9%</text><text x="174.0" y="139" text-anchor="middle">0%</text><text x="241.05" y="139" text-anchor="middle">9%</text><text x="308.1" y="139" text-anchor="middle">18%</text><path stroke="#ffd28d" d="M132.0652067405 66 H174.0" stroke-width="5"/><path stroke="#a2e5cd" d="M174.0 66 H292.819964921" stroke-width="5"/><path stroke="#fffdf6" d="M132.0652067405 58 v16" stroke-width="2"/><text x="132.0652067405" y="96" text-anchor="middle">−5.6%</text><path stroke="#fffdf6" d="M292.819964921 58 v16" stroke-width="2"/><text x="292.819964921" y="96" text-anchor="middle">15.9%</text><circle cx="213.361698477" cy="66" r="8" fill="#fffdf6" stroke="#182e41" stroke-width="3"/><text x="213.361698477" y="46" fill="#fffdf6" text-anchor="middle">5.3%</text></svg></div></div><div class="view cap"><div><small>Both tissues</small><div class="number" style="color:#a2e5cd">4.0%</div><p>less error</p><p class="ci">Learn separate weights for the tumor and the tissue next to it.</p></div><div class="plot"><svg role="img" aria-label="Error reduction with participant resampling interval" viewBox="0 0 348 159"><text x="8" y="18" fill="#ffd28d">More error</text><text x="340" y="18" text-anchor="end" fill="#a2e5cd">Less error</text><path stroke="#9ab7c3" stroke-width="1" d="M20 117 H328 M174 28 V120" stroke-dasharray="3 3"/><text x="39.900000000000006" y="139" text-anchor="middle">-18%</text><text x="106.95" y="139" text-anchor="middle">-9%</text><text x="174.0" y="139" text-anchor="middle">0%</text><text x="241.05" y="139" text-anchor="middle">9%</text><text x="308.1" y="139" text-anchor="middle">18%</text><path stroke="#ffd28d" d="M92.0714341715 66 H174.0" stroke-width="5"/><path stroke="#a2e5cd" d="M174.0 66 H295.28759653500003" stroke-width="5"/><path stroke="#fffdf6" d="M92.0714341715 58 v16" stroke-width="2"/><text x="92.0714341715" y="96" text-anchor="middle">−11.0%</text><path stroke="#fffdf6" d="M295.28759653500003 58 v16" stroke-width="2"/><text x="295.28759653500003" y="96" text-anchor="middle">16.3%</text><circle cx="203.7785545045" cy="66" r="8" fill="#fffdf6" stroke="#182e41" stroke-width="3"/><text x="203.7785545045" y="46" fill="#fffdf6" text-anchor="middle">4.0%</text></svg></div></div></div>
+<p class="caption">Right of zero means less squared probability error. The line shows the middle 95% of 2,000 resamples of laboratory batches. Every range includes zero. We used the average ratio in the training batches as the cutoff. Nobody crossed the original Korean cutoff of 3.97.</p>
+<section><small>02 &nbsp; / &nbsp; Count each death once</small>
+<h2>What if early deaths count less?</h2>
+<p>Early deaths create more pairs. Instead, at each death, we scored how much probability each model assigned to the person who died among those still being followed. Higher scores here are better.</p>
+<input type="radio" name="contrast" id="repeat" checked><input type="radio" name="contrast" id="regression" ><div class="tabs"><label for="repeat">Fixed penalty</label><label for="regression">Learn the penalty</label></div>
+<div class="bars"><div class="barpage repeat"><div class="pair"><small>Model</small><small>Clinical</small><small>+ Nearby</small></div><div class="pair"><b>Log gain</b><strong>0.237</strong><strong>0.254</strong></div><p>Adding the nearby sample raised the score by 0.0164 per death.</p></div><div class="barpage regression"><div class="pair"><small>Model</small><small>Clinical</small><small>+ Nearby</small></div><div class="pair"><b>Log gain</b><strong>0.237</strong><strong>0.233</strong></div><p>Adding the nearby sample lowered the score by 0.0045 per death.</p></div></div>
+<p class="caption">Scores show average log gains over equal probabilities. With a fixed penalty, the nearby tissue gain ranged from −0.040 to +0.082 in 1,000 batch resamples. Letting each model choose its penalty on training batches reversed the small advantage.</p></section>
+<section><small>03 &nbsp; / &nbsp; Try another organ</small>
+<h2>What did lung tissue teach us?</h2>
+<p>We learned a rule from 34 people with lung fibrosis in the Netherlands. There, shorter telomere readings went with earlier deaths. Applying that direction to tissue beside a liver tumor increased the clinical model’s error by <b>13.2%</b>. The locally fitted liver model pointed the other way.</p>
+<div class="box"><p><b>One direction did not fit both studies.</b> Disease, tissue, timing and laboratory methods all changed. These results cannot tell us whether changing telomere length would help anyone.</p></div>
+<p class="caption">We included people followed beyond six months after diagnosis and compared deaths through year five with longer observations. Tissue was collected before treatment. Exact collection dates were unavailable. Research only.</p></section></main>
+<footer>BioTwinBench · Unranked research<br><a href="README.md">Methods and replay</a> · <a href="https://doi.org/10.1097/MD.0000000000005766">Korean study</a> · <a href="https://doi.org/10.1371/journal.pone.0166828">US study</a> · <a href="https://doi.org/10.1371/journal.pone.0189467">Dutch study</a></footer></body></html>

@@ -1,0 +1,321 @@
+{
+  "plan": "dc613f20168bd93fd81060ecf2cf8c234ed8aebcc419eacccd9946a16943a31e",
+  "counts": {
+    "comparisons": 1312,
+    "people": 114,
+    "genomesMatched": 107,
+    "threeMatched": 94
+  },
+  "correlations": {
+    "G": {
+      "n": 470,
+      "groups": 19,
+      "blood": 0.1277358,
+      "tumor": 0.380262,
+      "withinA": 0.2972738,
+      "withinB": 0.38266,
+      "crossA": 0.0078971,
+      "crossB": 0.0754787,
+      "ratio": 0.4123859
+    },
+    "L": {
+      "n": 606,
+      "groups": 10,
+      "blood": 0.011585,
+      "tumor": 0.2036687,
+      "withinA": 0.4305839,
+      "withinB": 0.363696,
+      "crossA": 0.0106161,
+      "crossB": -0.0372316,
+      "ratio": 0.2101959
+    },
+    "genomes": {
+      "n": 87,
+      "groups": 6,
+      "blood": 0.3878934,
+      "tumor": 0.7040608,
+      "withinA": 0.326244,
+      "withinB": 0.4374061,
+      "crossA": 0.1892281,
+      "crossB": 0.2756716,
+      "ratio": 0.7138817
+    },
+    "three": {
+      "n": 88,
+      "groups": 8,
+      "blood": 0.4596084,
+      "tumor": 0.6459845,
+      "withinA": 0.254055,
+      "withinB": 0.4376309,
+      "crossA": 0.2192705,
+      "crossB": 0.3046946,
+      "ratio": 0.6752877
+    },
+    "threeX": {
+      "n": 88,
+      "groups": 8,
+      "blood": 0.1833455,
+      "tumor": 0.2426638,
+      "withinA": 0.254055,
+      "withinB": 0.2270384,
+      "crossA": -0.0900861,
+      "crossB": -0.0327006,
+      "ratio": 0.2270406
+    }
+  },
+  "lowToDeep": {
+    "mse": [
+      0.93464,
+      0.960715
+    ],
+    "gain": -2.7898431,
+    "wins": 3,
+    "effects": {
+      "BLCA/BI/HMS-RK": -27.2099346,
+      "LUAD/BI/HMS-RK": 13.1589201,
+      "PRAD/BI/HMS-RK": -10.7101475,
+      "STAD/BI/HMS-RK": 11.5061245,
+      "THCA/BI/HMS-RK": 20.2723699,
+      "UCEC/WUGSC/HMS-RK": -25.0111171
+    },
+    "omit": {
+      "BLCA": 2.5174804,
+      "LUAD": -6.3355963,
+      "PRAD": -1.1431342,
+      "STAD": -5.4067235,
+      "THCA": -7.4113038,
+      "UCEC": 1.0028133
+    },
+    "centers": {
+      "different": -2.7898431
+    },
+    "highPurity": -1.9316201,
+    "pureGroups": 5,
+    "refit": [
+      -19.4114016,
+      11.9387945
+    ],
+    "people": [
+      -16.7316103,
+      10.4376102
+    ],
+    "slope": 0.3176526,
+    "tree": 0.1748061,
+    "beaten": 959
+  },
+  "deepToLow": {
+    "mse": [
+      0.9139516,
+      0.8633078
+    ],
+    "gain": 5.5411922,
+    "wins": 3,
+    "effects": {
+      "BLCA/BI/HMS-RK": -13.8551987,
+      "LUAD/BI/HMS-RK": 32.2862369,
+      "PRAD/BI/HMS-RK": 23.3928095,
+      "STAD/BI/HMS-RK": -44.579783,
+      "THCA/BI/HMS-RK": 31.8520243,
+      "UCEC/WUGSC/HMS-RK": -4.3839905
+    },
+    "omit": {
+      "BLCA": 9.444432,
+      "LUAD": -1.0762822,
+      "PRAD": 2.0869648,
+      "STAD": 14.5335088,
+      "THCA": 0.4762496,
+      "UCEC": 7.4099609
+    },
+    "centers": {
+      "different": 5.5411922
+    },
+    "highPurity": 6.5617605,
+    "pureGroups": 5,
+    "refit": [
+      -16.9336615,
+      25.6379981
+    ],
+    "people": [
+      -6.1338248,
+      16.3189744
+    ],
+    "slope": 0.3176526,
+    "tree": 5.3571011,
+    "beaten": 993
+  },
+  "matched": {
+    "G": {
+      "mse": [
+        0.9571009,
+        0.91838
+      ],
+      "gain": 4.0456477,
+      "wins": 5,
+      "effects": {
+        "BLCA/BI/HMS-RK/BI": 21.4299155,
+        "ESCA/WUGSC/HMS-RK/WUGSC": -14.6454972,
+        "HNSC/BCM/HMS-RK/BI": -11.9608648,
+        "LUAD/BI/HMS-RK/BI": 6.6183401,
+        "PRAD/BI/HMS-RK/BI": 9.5605592,
+        "STAD/BI/HMS-RK/BI": -23.5091537,
+        "THCA/BI/HMS-RK/BI": 27.7176024,
+        "UCEC/WUGSC/HMS-RK/WUGSC": 15.6198693
+      },
+      "omit": {
+        "BLCA": 1.4305875,
+        "ESCA": 7.3502987,
+        "HNSC": 5.9038623,
+        "LUAD": 3.6502638,
+        "PRAD": 3.2501355,
+        "STAD": 7.5672999,
+        "THCA": 0.7482274,
+        "UCEC": 2.4654957
+      },
+      "centers": {
+        "different": 4.0456477
+      },
+      "highPurity": 15.4067437,
+      "pureGroups": 5,
+      "refit": [
+        -9.0070633,
+        15.6215399
+      ],
+      "people": [
+        -9.2082006,
+        14.5444034
+      ],
+      "slope": 0.3176526,
+      "tree": 7.2793794,
+      "beaten": 999
+    },
+    "L": {
+      "mse": [
+        0.9571009,
+        0.9568564
+      ],
+      "gain": 0.025546,
+      "wins": 5,
+      "effects": {
+        "BLCA/BI/HMS-RK/BI": -27.2099346,
+        "ESCA/WUGSC/HMS-RK/WUGSC": 4.300773,
+        "HNSC/BCM/HMS-RK/BI": 0.9102756,
+        "LUAD/BI/HMS-RK/BI": 13.1589201,
+        "PRAD/BI/HMS-RK/BI": -10.7101475,
+        "STAD/BI/HMS-RK/BI": 11.5061245,
+        "THCA/BI/HMS-RK/BI": 20.2723699,
+        "UCEC/WUGSC/HMS-RK/WUGSC": -11.1773626
+      },
+      "omit": {
+        "BLCA": 4.1224929,
+        "ESCA": -0.7303271,
+        "HNSC": -0.0771633,
+        "LUAD": -1.992855,
+        "PRAD": 1.574143,
+        "STAD": -1.4417339,
+        "THCA": -2.7947656,
+        "UCEC": 1.5550051
+      },
+      "centers": {
+        "different": 0.025546
+      },
+      "highPurity": -0.6464181,
+      "pureGroups": 5,
+      "refit": [
+        -12.0979117,
+        9.9342669
+      ],
+      "people": [
+        -14.5509816,
+        11.5743275
+      ],
+      "slope": 0.3176526,
+      "tree": 3.4531976,
+      "beaten": 979
+    },
+    "X": {
+      "mse": [
+        0.9571009,
+        1.1755307
+      ],
+      "gain": -22.8220194,
+      "wins": 0,
+      "effects": {
+        "BLCA/BI/HMS-RK/BI": -10.1050281,
+        "ESCA/WUGSC/HMS-RK/WUGSC": -12.9337182,
+        "HNSC/BCM/HMS-RK/BI": -44.0143475,
+        "LUAD/BI/HMS-RK/BI": -30.3440983,
+        "PRAD/BI/HMS-RK/BI": -10.9263044,
+        "STAD/BI/HMS-RK/BI": -31.3048966,
+        "THCA/BI/HMS-RK/BI": -24.4788539,
+        "UCEC/WUGSC/HMS-RK/WUGSC": -25.1348869
+      },
+      "omit": {
+        "BLCA": -24.734996,
+        "ESCA": -24.570301,
+        "HNSC": -20.3617775,
+        "LUAD": -21.6659896,
+        "PRAD": -24.5379466,
+        "STAD": -21.7378619,
+        "THCA": -22.5912281,
+        "UCEC": -22.5062589
+      },
+      "centers": {
+        "different": -22.8220194
+      },
+      "highPurity": -19.0604169,
+      "pureGroups": 5,
+      "refit": [
+        -35.3410429,
+        -12.1727801
+      ],
+      "people": [
+        -38.5761681,
+        -7.5510098
+      ],
+      "slope": 0.3176526,
+      "tree": -19.7797997,
+      "beaten": 234
+    }
+  },
+  "lowOverExome": {
+    "mse": [
+      1.1755307,
+      0.9568564
+    ],
+    "gain": 18.6021737,
+    "wins": 7,
+    "effects": {
+      "BLCA/BI/HMS-RK/BI": -15.535082,
+      "ESCA/WUGSC/HMS-RK/WUGSC": 15.2607135,
+      "HNSC/BCM/HMS-RK/BI": 31.1945468,
+      "LUAD/BI/HMS-RK/BI": 33.3755183,
+      "PRAD/BI/HMS-RK/BI": 0.1948653,
+      "STAD/BI/HMS-RK/BI": 32.6042838,
+      "THCA/BI/HMS-RK/BI": 35.9508643,
+      "UCEC/WUGSC/HMS-RK/WUGSC": 11.1539833
+    },
+    "omit": {
+      "BLCA": 23.1350381,
+      "ESCA": 19.1377669,
+      "HNSC": 16.8530364,
+      "LUAD": 16.1697897,
+      "PRAD": 20.9671753,
+      "STAD": 16.6719932,
+      "THCA": 16.1483516,
+      "UCEC": 19.6408446
+    },
+    "centers": {
+      "different": 18.6021737
+    },
+    "highPurity": 15.4660963,
+    "pureGroups": 5,
+    "refit": [
+      5.2369387,
+      29.7297676
+    ],
+    "people": [
+      2.2100007,
+      30.1608875
+    ]
+  }
+}

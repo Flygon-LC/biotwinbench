@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who has more telomeric DNA? · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:780px;padding:28px clamp(15px,4vw,40px) 44px;background:#f7f6ef;color:#182e27;font:17px/1.48 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;border-bottom:1px solid #9fae9b;padding-bottom:13px}
+header,big,button,.tag{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.04em}
+header span,.tag{color:#39634f}
+h1{font:normal clamp(39px,6.8vw,64px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:26px 0 16px}
+p{margin:12px 0 20px}
+section{background:#123c34;color:#fffcf3;border-radius:18px;padding:clamp(15px,3vw,26px)}
+nav{display:none;gap:4px;grid-template-columns:repeat(4,1fr);padding:4px;border-radius:12px;background:#092c27}
+.ready nav{display:grid}
+button{border:none;border-radius:8px;background:none;position:relative;isolation:isolate;color:#fff;cursor:pointer;min-height:42px;letter-spacing:0}
+button:before{content:"";position:absolute;inset:0;border-radius:8px;z-index:-1;background:#39695a;opacity:0;transition:opacity .21s}
+button[aria-pressed=true]:before{opacity:1}
+button:hover:before{opacity:.7}
+button:focus-visible{outline:2px solid #edfd85}
+#panels{display:grid}
+article{grid-area:1/1;display:grid;align-content:end;opacity:0;pointer-events:none;transition:opacity .15s ease-out}
+article[aria-hidden=false]{opacity:1;pointer-events:auto;transition:opacity .23s cubic-bezier(.75,0,.85,.8)}
+.chart{margin:20px 0 0}
+.line{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.line strong{font:normal 30px Georgia,serif;color:#eafa77;font-variant-numeric:tabular-nums}
+.track{position:relative;background:#2a5249;height:13px;border-radius:3px;margin:10px 0}
+.track:after{content:"";height:21px;width:1px;position:absolute;left:50%;top:-4px;background:#fff8}
+.track span,.track i{position:absolute;inset:0 auto;background:#9bcfc2;border-radius:3px}
+.track i{width:5px;margin-left:-3px;top:-3px;bottom:-3px;background:#eafa77;z-index:1}
+small,.hint{font-size:14px;line-height:1.42}
+small{display:block;color:#c8e2db}
+.hint{border-top:1px solid #497168;margin:19px 0 0;padding-top:14px}
+h2{font:normal 29px Georgia,serif;letter-spacing:-.025em;margin:25px 0 8px}
+a{color:#23624e}
+@media(max-width:510px){body{font-size:15px;padding-top:18px}nav{grid-template-columns:1fr 1fr}.line strong{font-size:24px}header{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){main{animation:fade .22s ease}@keyframes fade{from{opacity:0}}::view-transition-group(*){animation-duration:.2s}}
+@media(prefers-reduced-motion:reduce){* ,*:before{transition:none!important}::view-transition-group(*){animation:none}}
+</style>
+<header>TELOBENCH <span>RESEARCH / CLL</span></header>
+<main>
+<h1>Which sample has more telomeric DNA?</h1>
+<p>Take two leukemia samples. Only one shows a DNA mutation pattern called SBS9. Pick that one. How often do you get it right?</p>
+<section aria-label="Pairing experiment">
+<nav aria-label="Pair selection"><button aria-pressed="true">Original</button><button aria-pressed="false">Tighter</button><button aria-pressed="false">Looser</button><button aria-pressed="false">Balanced</button></nav>
+<div id="panels" aria-live="polite"><article aria-hidden="false"><p class="hint">Pair differences up to one standard deviation on three comparison measures.</p><div class="chart"><div class="line"><b>UK</b><strong>24 of 32 correct</strong></div>
+<div class="track" aria-hidden="true"><span style="left:46.875%;width:43.75%"></span><i style="left:75.0%"></i></div>
+<small>Possible correct counts · 15 to 29 of 32</small></div><div class="chart"><div class="line"><b>Spain</b><strong>15 of 16 correct</strong></div>
+<div class="track" aria-hidden="true"><span style="left:87.5%;width:12.5%"></span><i style="left:93.75%"></i></div>
+<small>Possible correct counts · 14 to 16 of 16</small></div></article><article aria-hidden="true"><p class="hint">Cut the maximum difference on each measure to half a standard deviation.</p><div class="chart"><div class="line"><b>UK</b><strong>18 of 24 correct</strong></div>
+<div class="track" aria-hidden="true"><span style="left:62.5%;width:25.0%"></span><i style="left:75.0%"></i></div>
+<small>Possible correct counts · 15 to 21 of 24</small></div><div class="chart"><div class="line"><b>Spain</b><strong>8 of 9 correct</strong></div>
+<div class="track" aria-hidden="true"><span style="left:88.88888888888889%;width:0.0%"></span><i style="left:88.88888888888889%"></i></div>
+<small>Possible correct counts · 8 to 8 of 9</small></div></article><article aria-hidden="true"><p class="hint">Allow differences up to two standard deviations on each measure.</p><div class="chart"><div class="line"><b>UK</b><strong>28 of 35 correct</strong></div>
+<div class="track" aria-hidden="true"><span style="left:25.714285714285715%;width:74.28571428571429%"></span><i style="left:80.0%"></i></div>
+<small>Possible correct counts · 9 to 35 of 35</small></div><div class="chart"><div class="line"><b>Spain</b><strong>20 of 22 correct</strong></div>
+<div class="track" aria-hidden="true"><span style="left:77.27272727272727%;width:18.181818181818183%"></span><i style="left:90.9090909090909%"></i></div>
+<small>Possible correct counts · 17 to 21 of 22</small></div></article><article aria-hidden="true"><p class="hint">Keep the original limits and bring each group average within 0.10 standard deviations.</p><div class="chart"><div class="line"><b>UK</b><strong>28 of 32 correct</strong></div>
+<div class="track" aria-hidden="true"><span style="left:46.875%;width:43.75%"></span><i style="left:87.5%"></i></div>
+<small>Possible correct counts · 15 to 29 of 32</small></div><div class="chart"><div class="line"><b>Spain</b><strong>9 of 11 correct</strong></div>
+<div class="track" aria-hidden="true"><span style="left:81.81818181818181%;width:18.181818181818183%"></span><i style="left:81.81818181818181%"></i></div>
+<small>Possible correct counts · 9 to 11 of 11</small></div></article></div>
+<p class="hint">The yellow tick shows the closest matches. The green band runs from the worst to the best possible score if you could see the answers and rearrange the pairs. The center line marks 50%.</p>
+</section>
+<h2>Can the choice of pairs erase the win?</h2>
+<p>With the original rules, even the worst pairing in Spain got 14 of 16 right. In the UK, getting down to 16 of 32 required at least 15% more total squared distance between matches. Balancing the group averages left just 11 Spanish pairs, below our minimum of 15.</p>
+<p>These are two measurements from the same specimens. The result cannot tell us whether the mutation process changes telomeres or predicts future aging.</p>
+<a href="README.md">Study, limits and replay</a> · <a href="bounds.json">Pairing bounds</a>
+</main>
+<script>
+const tabs=[...document.querySelectorAll('button')],panels=[...document.querySelectorAll('article')]
+tabs.forEach((b,i)=>b.onclick=()=>{tabs.forEach((t,j)=>{t.setAttribute('aria-pressed',j===i);panels[j].setAttribute('aria-hidden',j!==i)})})
+document.documentElement.classList.add('ready')
+</script></html>

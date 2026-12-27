@@ -1,0 +1,5 @@
+# Does partial personalization help?
+
+Exploratory, motivated by a within-arm shuffle tail near 0.019 despite full RNA losing to arm averages. Earlier error comparisons already imply that an intermediate weight may help in Texas. Keep the 196 pooled targets and demographic features unchanged. For a descriptive upper bound allow a single multiplier of the individual RNA deviation from its arm mean in [0,1], chosen with all responses visible. Also check a fixed halfway blend and fitting the weight in one arm to forecast the other. Hold all other coefficients fixed. Refit the weight on 5,000 stratified paired resamples. Compare against both endpoints. Test a halfway blend with the disjoint cross-half estimates. Retain the original same-day antibody comparison. Neither fitting within the test cohort nor a post hoc blend can count as independent confirmation. A positive gain requires positive lower intervals over both endpoints and no loss to concurrent antibodies to warrant further use.
+
+Derive and check the squared error decomposition that permits a successful shuffle test without individual accuracy over the group mean. No further comparison selected by outcome.

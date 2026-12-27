@@ -1,0 +1,17 @@
+# Can the reversal between two T-cell measurements help?
+
+This follow-up was chosen after the first adult comparison failed. Aubert et al. Table 1 already shows that the gap between the CD45RA+ CD20− and CD45RA− CD20− groups widens through childhood and narrows in adults. Dutch Figure 1b gives the same adult direction. The gates are imperfect proxies for naïve and memory T cells. Age 1 and 18 knots come from the source paper using the combined data. No claim of blind validation. No person is followed through these phases.
+
+## Prediction
+
+Use the two source sheets unchanged as separate development and test panels in each direction. Use every age with complete bulk lymphocyte, naïve-enriched and memory-enriched readings. Predict a distribution of chronological ages on the training ages. All models may see sex. The score is mean continuous ranked probability score (CRPS) in years. It credits useful uncertainty. Also report RMSE of the mean, central 80% interval coverage and width. Report separately on ages 1 and up, ages 1 to under 18, and ages 18 and up. Use only source data for fits. The age mix, including newborn prevalence, differs by sheet.
+
+Fit three integrated rates per channel using cumulative time before 1, from 1 to 18, and after 18, a sex term and an intercept by least squares. Fit a shared covariance of deviations about the age path with 5% diagonal shrinkage. Evaluate Gaussian likelihood at each observed training age with the test person's sex and weight the ages equally before seeing the measurements. Compute the posterior without test recalibration.
+
+## Controls
+
+Refit the same readout to bulk alone, naïve and memory alone together, bulk with the average of the two T-cell readings, and bulk plus each one. Refit with independent residuals, without the age-18 knot, and with a common mean path for naïve and memory plus constant offsets and separate sex terms. The last model keeps the difference available to correct for correlated errors. Compare the bulk-plus-average model to the full model to test the gap. Check the trajectories by measuring the age-1 to age-18 and adult slopes of the gap on each sheet with 2,000 refitted row bootstrap intervals.
+
+Fit two full-input statistical controls with tuning by five-fold validation of training CRPS, using seed 149. Use Gaussian kernel weights on training-standardized inputs with sex included and bandwidth in 0.12, 0.24, 0.48, 0.96. Use 100 extremely randomized trees fitted to chronological age, using empirical training ages in the reached leaves for the distribution and minimum leaf sizes 2, 5, 10 and 20. Refit both controls for bulk alone and for bulk plus the T-cell average. No extrapolation or test tuning.
+
+Require paired positive 95% lower bounds for CRPS improvement over both simulator bulk and bulk plus average, and both reduced statistical controls for each reduced input set in both directions before claiming useful joint information. Also require this for ages one and up. To credit the specific model, require gains over both full statistical controls, no knot at 18, shared age curve and independent residuals. Use 2,000 paired test resamples with fixed fits and explicitly check training sensitivity with 20 seeded omit-20% source refits for the full model, bulk, and bulk plus average, without retuning. Use no multiplicity correction. Do not infer a within-person aging rate, mechanism, diagnostic use or clinical outcome from age reconstruction.

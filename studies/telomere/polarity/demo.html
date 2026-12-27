@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a better forecast still lose to zero? · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+:root{--ink:#132e30;--note:#4c6464;--border:#c9d1c9;--paper:#f8f6f0;--mint:#97eed8;--gold:#ffd29b;color:var(--ink);background:var(--paper);font:16px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{max-width:850px;margin:auto;padding:0 20px 48px}
+header,.pair,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{border-bottom:1px solid var(--border);padding:16px 0;view-transition-name:brand}
+header b{font-size:22px;letter-spacing:-.05em}
+small,.eyebrow{font:600 12px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--note)}
+main{animation:in .2s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+h1,h2{letter-spacing:-.045em;line-height:1.09;text-wrap:balance}
+h1{font-size:clamp(34px,5.7vw,52px);margin:29px 0 15px}
+h2{font-size:clamp(24px,4.2vw,32px);margin:0 0 12px}
+p{margin:9px 0;max-width:73ch}
+.lead{font-size:clamp(17px,2.5vw,20px);margin-bottom:23px}
+.board{background:var(--ink);color:#fff;border-radius:17px;padding:24px 28px}
+.tabs{display:none;margin-bottom:22px;gap:7px}
+.ready .tabs{display:flex}
+button{border:1px solid #7fa49c;position:relative;isolation:isolate;flex:1;font:inherit;font-weight:600;font-size:15px;background:none;color:#fff;border-radius:9px;padding:10px 4px;cursor:pointer;transition:opacity .17s,transform .17s}
+button:before{content:"";position:absolute;inset:0;background:#386365;border-radius:8px;z-index:-1;opacity:0;transition:opacity .2s}
+button[aria-pressed=true]:before{opacity:1}
+button:hover{transform:translateY(-1px)}button:active{transform:scale(.99)}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.board small,.board .eyebrow,.explain,.scale{color:#c2d8d2}
+.board .pair{align-items:end}
+.unit{margin:16px 0 19px}.unit b{display:block;font-size:18px}
+.switch{display:grid;font-variant-numeric:tabular-nums}
+.switch span{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;text-align:right}
+.ready .switch span{visibility:visible}
+.switch .shown{opacity:1;transform:none;visibility:visible;transition:opacity .15s .09s,transform .15s .09s}
+.score{font-size:clamp(25px,5vw,38px);font-weight:670;letter-spacing:-.04em;line-height:1.2}
+.interval,.scale{font:12px/1.5 ui-monospace,monospace}
+.axis{height:26px;display:grid;align-items:center;position:relative;margin:6px 5px}
+.axis:before{content:"";height:1px;background:#698384}
+.axis:after{content:"";position:absolute;height:100%;width:1px;left:50%;background:#fff9}
+.line,.point{position:absolute;height:4px;width:100%;transition:transform .23s ease;z-index:1}
+.line{background:currentColor}
+.point:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;background:currentColor;transform:translate(-50%,-50%);box-shadow:0 0 0 3px var(--ink)}
+.plot{overflow:hidden}
+.scale{position:relative;height:1.5em;margin:0 5px}.scale{display:flex;justify-content:space-between}
+.explain{border-top:1px solid #486162;padding-top:14px;font-size:14px;margin:13px 0 0}
+section,footer{border-top:1px solid var(--border);padding-top:23px;margin-top:23px}
+a{color:#175f5a;text-underline-offset:3px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:14px 0}
+th,td{border-bottom:1px solid var(--border);padding:9px 0 9px 6px;text-align:right}
+th:first-child,td:first-child{padding-left:0;text-align:left}
+@media(max-width:540px){body{padding:0 14px 28px}.board{padding:19px 13px}.unit b{font-size:16px}.unit small,.eyebrow,.scale,small,.interval{font-size:11px}th,td,button{font-size:13px}.pair{gap:3px}footer{flex-wrap:wrap}button{font-size:12px}header small{max-width:110px;text-align:right}th,td{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}button:hover,button:active{transform:none}}
+</style></head>
+<body><header><b>TeloBench</b><small>BioTwinBench / Research</small></header>
+<main>
+<h1>Can a better forecast still lose to zero?</h1>
+<p class="lead">We used genetic links to blood telomere length and two lung diseases to predict a third, lung adenocarcinoma. Switch the comparison to see why a 25% gain fell short.</p>
+<div class="board">
+<div class="tabs" role="group" aria-label="Compare the same predictions against a different baseline"><button aria-pressed="true">Lung studies only</button><button aria-pressed="false">Predict zero</button></div>
+<div class="eyebrow">Change in error · positive is better</div>
+<div aria-live="polite"><div class="unit"><div class="pair"><div><b>106 variants</b><small>First set</small></div><div class="switch score" style="color:var(--mint)"><span class="shown" aria-hidden="false">0.8%</span><span class="" aria-hidden="true">45.5%</span></div></div><div class="plot"><div class="axis" aria-hidden="true" style="color:var(--mint)"><i class="line" style="transform:translateX(0.04119%) scaleX(0.1066233)"></i><i class="point" style="transform:translateX(0.37645%)"></i></div></div><div class="switch interval"><span class="shown" aria-hidden="false">−11.6% to 11.8%</span><span class="" aria-hidden="true">13.2% to 60.2%</span></div></div><div class="unit"><div class="pair"><div><b>105 variants</b><small>New locations</small></div><div class="switch score" style="color:var(--gold)"><span class="shown" aria-hidden="false">25.3%</span><span class="" aria-hidden="true">−52.5%</span></div></div><div class="plot"><div class="axis" aria-hidden="true" style="color:var(--gold)"><i class="line" style="transform:translateX(11.44961%) scaleX(0.0830620)"></i><i class="point" style="transform:translateX(11.50945%)"></i></div></div><div class="switch interval"><span class="shown" aria-hidden="false">16.1% to 34.3%</span><span class="" aria-hidden="true">−101.6% to −17.4%</span></div></div><div class="unit"><div class="pair"><div><b>207 variants</b><small>Weaker signals</small></div><div class="switch score" style="color:var(--gold)"><span class="shown" aria-hidden="false">17.7%</span><span class="" aria-hidden="true">−24.4%</span></div></div><div class="plot"><div class="axis" aria-hidden="true" style="color:var(--gold)"><i class="line" style="transform:translateX(7.99997%) scaleX(0.0645754)"></i><i class="point" style="transform:translateX(8.06659%)"></i></div></div><div class="switch interval"><span class="shown" aria-hidden="false">10.5% to 24.7%</span><span class="" aria-hidden="true">−46.1% to −4.9%</span></div></div></div>
+<div class="scale" aria-hidden="true"><span>−110%</span><span>−55</span><span>0</span><span>55</span><span>110%</span></div>
+<p class="explain">The dots show how much error the combined model saved against the selected comparison. Right of zero is better. The lines show the middle 95% of results when we resample chromosomes.</p></div>
+<section><h2>Does the signal travel?</h2>
+<p>Our lung studies cover squamous cell carcinoma and pulmonary fibrosis. We learned the relationship on the first set of variants, holding out one chromosome at a time. Then we froze the equations and tested two more sets of variants from the same studies.</p>
+<table><thead><tr><th>Variants</th><th>Adeno</th><th>Squamous</th><th>Fibrosis</th></tr></thead><tbody><tr><td>106</td><td>0.8%</td><td>−1.4%</td><td>42.1%</td></tr><tr><td>105</td><td>25.3%</td><td>−6.5%</td><td>17.3%</td></tr><tr><td>207</td><td>17.7%</td><td>−4.7%</td><td>19.1%</td></tr></tbody></table>
+<p>Each column gives the percentage reduction in weighted squared error after adding blood to the other two disease estimates. Negative numbers mean the predictions got worse.</p>
+<p>On both new sets, the combined forecast beat the lung-only model. Predicting zero was more accurate than either. The results did not meet the study criteria.</p></section>
+<section><h2>Where did the gain come from?</h2>
+<p>Adding blood data also changed how much weight the model gave the lung studies. So we tried keeping those weights while hiding the blood result for every new variant.</p>
+<p>On the 105 new sites, the gain rose from <b>25.3% to 28.7%</b>. On the 207 weaker sites, it rose from <b>17.7% to 19.6%</b>. We ran this check after seeing the scores. The smaller forecasts explain the apparent advantage without requiring a blood result at the new site.</p></section>
+<section><h2>Across populations</h2>
+<p>We applied the same adenocarcinoma predictions to a Taiwanese study without retraining. None of the three sets passed our external test. Each column compares the combined forecast with a different alternative. We could use fewer sites here.</p>
+<table><thead><tr><th>Variants</th><th>Lung only</th><th>Copy</th><th>Zero</th></tr></thead><tbody><tr><td>33</td><td>4.5%</td><td>15.0%</td><td>15.8%</td></tr><tr><td>24</td><td>7.8%</td><td>10.2%</td><td>−5.8%</td></tr><tr><td>67</td><td>−0.1%</td><td>−27.2%</td><td>2.4%</td></tr></tbody></table>
+<p>“Copy” uses the European adenocarcinoma estimate directly. “Zero” assumes no association. As above, positive values favor the combined model.</p></section>
+<section><h2>What is being predicted?</h2>
+<p>Imagine a genetic variant associated with longer telomeres in blood. Is it more or less common in people with a particular disease? We forecast the size and direction of that association across groups.</p>
+<p>These studies reuse participants. The two cancers share controls. We cannot infer an individual’s cancer risk, the effect of changing telomerase, or whether DNA copying errors explain a pattern.</p></section>
+<footer><small>Unranked · Retrospective</small><a href="README.md">Studies, limits and replay</a></footer>
+</main>
+<script>
+(()=>{
+const moves=[[["translateX(0.04119%) scaleX(0.1066233)", "translateX(0.37645%)"], ["translateX(16.68459%) scaleX(0.2138650)", "translateX(20.67397%)"]], [["translateX(11.44961%) scaleX(0.0830620)", "translateX(11.50945%)"], ["translateX(-27.05664%) scaleX(0.3824990)", "translateX(-23.88135%)"]], [["translateX(7.99997%) scaleX(0.0645754)", "translateX(8.06659%)"], ["translateX(-11.59943%) scaleX(0.1873225)", "translateX(-11.06830%)"]]],buttons=[...document.querySelectorAll("button")];
+function show(i){
+ document.querySelectorAll(".unit").forEach((unit,j)=>{
+  const [line,point]=moves[j][i];
+  unit.querySelector('.line').style.transform=line;
+  unit.querySelector('.point').style.transform=point;
+  unit.querySelectorAll('.switch').forEach(g=>[...g.children].forEach((s,k)=>{
+   s.classList.toggle("shown",k===i);s.setAttribute("aria-hidden",String(k!==i))
+  }))
+ });
+ buttons.forEach((b,k)=>b.setAttribute("aria-pressed",String(i===k)))
+}
+buttons.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+document.body.classList.add("ready")
+})();
+</script></body></html>

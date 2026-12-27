@@ -1,0 +1,104 @@
+{
+  "clinical": {
+    "target": "clinical",
+    "n": 249,
+    "chromosomes": 22,
+    "correct": {
+      "blood": 131,
+      "source": 136,
+      "joint": 142
+    },
+    "top_n": 124,
+    "top": {
+      "blood": 68,
+      "source": 69,
+      "joint": 72
+    },
+    "comparisons": {
+      "source": {
+        "gain": -2.0080321,
+        "range": [
+          -11.4173569,
+          8.0004219
+        ],
+        "min_delete": -4.2735043,
+        "p": 0.6796
+      },
+      "chance": {
+        "gain": 2.6104418,
+        "range": [
+          -4.6101427,
+          10.3773585
+        ],
+        "min_delete": 1.0373444,
+        "p": 0.2687
+      },
+      "joint": {
+        "gain": -4.4176707,
+        "range": [
+          -8.9553999,
+          -0.3484321
+        ],
+        "min_delete": -5.2401747,
+        "p": 0.982
+      }
+    },
+    "mse": {
+      "joint": 1.5453095,
+      "lung": 1.8314994,
+      "zero": 1.2937324
+    },
+    "passed": false
+  },
+  "ehr": {
+    "target": "ehr",
+    "n": 249,
+    "chromosomes": 22,
+    "correct": {
+      "blood": 138,
+      "source": 136,
+      "joint": 143
+    },
+    "top_n": 124,
+    "top": {
+      "blood": 71,
+      "source": 69,
+      "joint": 72
+    },
+    "comparisons": {
+      "source": {
+        "gain": 0.8032129,
+        "range": [
+          -9.0004098,
+          10.4530013
+        ],
+        "min_delete": -2.2222222,
+        "p": 0.4691
+      },
+      "chance": {
+        "gain": 5.4216867,
+        "range": [
+          0.9866809,
+          9.8327217
+        ],
+        "min_delete": 4.4303797,
+        "p": 0.0211
+      },
+      "joint": {
+        "gain": -2.0080321,
+        "range": [
+          -11.1111111,
+          7.4767275
+        ],
+        "min_delete": -5.3333333,
+        "p": 0.6841
+      }
+    },
+    "mse": {
+      "joint": 1.0719801,
+      "lung": 1.1114228,
+      "zero": 1.0334484
+    },
+    "passed": false
+  }
+}

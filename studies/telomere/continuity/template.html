@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Does the blood measurement help? · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+:root{--ink:#152e34;--muted:#485e60;--rule:#d4dcd7;--paper:#f8f8f3;--accent:#006e60;--risk:#ab441e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(840px,91%);margin:auto}
+header,footer,.spread,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding:22px 0 16px;border-bottom:1px solid var(--rule)}
+.brand{letter-spacing:-.6px;font-weight:800;font-size:18px}.brand b{color:var(--accent)}
+.eyebrow,header small{font:600 11px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.3px;color:var(--muted)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font:500 clamp(34px,5.3vw,56px)/1.06 Georgia,serif;letter-spacing:-1.6px;text-wrap:balance}
+h1{margin:27px 0 12px}h2{font-size:clamp(29px,4.5vw,39px);letter-spacing:-1px;margin:8px 0 12px}
+h3{font-size:17px;letter-spacing:-.3px}.lede{max-width:72ch;font-size:17px}
+small,.note,footer,.ref{color:var(--muted);font-size:14px}
+section{margin:24px 0 32px}
+.box{border:1px solid var(--rule);border-radius:14px;padding:20px;background:white}
+nav{display:none;justify-content:flex-start;flex-wrap:wrap;margin:10px 0 16px;gap:6px}
+.ready nav{display:flex}
+button{min-height:40px;font:600 14px/1.15 system-ui;color:var(--ink);background:#eef3ef;border:0;border-radius:7px;padding:9px 15px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff}button:focus-visible,a:focus-visible{outline:3px solid #c76f20;outline-offset:3px}
+button:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+.stack{display:grid;isolation:isolate}.layer{margin:14px 0}.ready .layer{grid-area:1/1;transition:opacity .2s,transform .2s;margin:0}
+.ready .layer[aria-hidden=true]{opacity:0;pointer-events:none;transform:translateY(3px)}
+.ready .layer[aria-hidden=false]{z-index:1}
+.big{font:500 clamp(36px,6vw,50px)/1 Georgia,serif;color:var(--accent);letter-spacing:-1.5px}
+.keyrow{display:flex;gap:17px;align-items:center}.keyrow p{max-width:46ch;font-size:15px}
+.chart{margin:17px 0 16px;position:relative}
+.track{height:26px;position:relative;background:#f1f4f1;border-radius:5px;margin-top:6px}
+.track:before{position:absolute;content:"";left:50%;top:-5px;bottom:-5px;border-left:1.5px dashed #425359}
+.ci{position:absolute;top:9px;height:8px;left:var(--x);width:var(--w);background:currentColor;border-radius:6px;color:var(--accent)}
+.dot{position:absolute;width:14px;height:14px;border-radius:50%;background:currentColor;left:var(--p);top:6px;transform:translateX(-50%);outline:2px solid #fff}
+.axis{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:6px;color:var(--muted);font-size:12px}.axis span:nth-child(2){text-align:center}.axis span:last-child{text-align:right}
+.label{font-size:13px;font-weight:600}.caption{font-size:15px;margin-top:12px;border-top:1px solid var(--rule);padding-top:12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:23px 0}
+.pair p{font-size:15px;margin-top:6px}
+.focus{border-top:1px solid var(--rule);padding-top:28px}
+.row{display:grid;grid-template-columns:155px 1fr 60px;gap:14px;align-items:center;font-size:14px;border-bottom:1px solid #eaecea;padding:9px 0}
+.row strong{text-align:right}.row:last-child{border:0}.row .track{height:18px;margin:0}.row .track:before{top:-9px;bottom:-9px}
+.bar{height:100%;background:currentColor;position:absolute;left:var(--x);width:var(--w);border-radius:3px}
+.green{color:var(--accent)}.rust{color:var(--risk)}
+a{color:#055f56;text-underline-offset:.18em}footer{display:block;margin-bottom:40px;border-top:1px solid var(--rule);padding-top:15px}footer p{margin-top:10px}
+@media(max-width:590px){
+body{font-size:15px}.lede{font-size:16px}header small{font-size:10px}
+.box{padding:14px}.keyrow{display:block}.keyrow p{margin-top:8px}.pair{grid-template-columns:1fr;gap:16px}
+.axis{font-size:11px}.row{grid-template-columns:110px 1fr 50px;gap:8px;font-size:12px}.spread.label{align-items:flex-start;flex-wrap:wrap}
+button{padding:8px 10px;font-size:13px}h1{letter-spacing:-1px}nav{gap:5px}
+}
+@media(prefers-reduced-motion:no-preference){
+@keyframes enter{from{opacity:0;transform:translateY(4px)}}main{animation:enter .21s ease-out}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}header{view-transition-name:mast}
+}
+@media(prefers-reduced-motion:reduce){*,::view-transition-new(root),::view-transition-old(root){animation:none!important;transition:none!important;transform:none!important}.dot{margin-left:-7px}}
+</style></head>
+<body>
+<header><span class="brand">BioTwin<b>Bench</b></span><small>TeloBench · Research</small></header>
+<main>
+<h1>Does the blood measurement help?</h1>
+<p class="lede">We added blood telomere length to a forecast of dementia status three years later. The result looks promising against one baseline and uncertain against two simpler ones. Try all three.</p>
+<section>
+<div class="box">
+<div class="eyebrow">01 &nbsp; Same study · different diagnoses</div>
+<p style="margin-top:7px">We fitted the models on 118 people with Parkinson’s disease. We tested them on 25 people with related diagnoses. Five had dementia at year three.</p>
+<h3 style="margin-top:16px">Compare the same telomere model with</h3>
+@@CLINICAL@@
+<div class="caption"><b>Reading the range.</b> The dot shows the reduction in squared probability error. The line covers the middle 95% of 2,000 resamples with model refitting. A range crossing zero leaves room for worse forecasts.</div>
+</div>
+<div class="pair">
+<div><h3>Does the sample have to match?</h3><p>We paired 24 of the 25 people by diagnosis, starting cognition and similar predicted risk. Of 4,096 ways to exchange their blood readings, 131 did as well as the real matches or better. Only five pairs differed in outcome. Risk matches were approximate.</p></div>
+<div><h3>What could erase the gain?</h3><p>Five more people lacked a three-year assessment. Two of 32 ways to fill in those missing outcomes erased the advantage over the full clinical comparison. All five events came from the subgroup where the authors had already reported the association.</p></div>
+</div>
+<p class="note">The main analysis within Parkinson’s disease found 10.5% lower error, with a range from −8.1% to +30.4%. The transfer above was exploratory. A separate <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7029330/">UK study</a> found shorter starting telomeres in people who developed dementia. The <a href="https://doi.org/10.1371/journal.pone.0113387">Swedish study</a> found longer ones. No second site has validated this model here.</p>
+</section>
+<section class="focus">
+<div class="eyebrow">02 &nbsp; A different question</div>
+<h2>Can we forecast the next telomere reading?</h2>
+<p>Five studies followed 525 people with three readings. We tested a simple way to reduce measurement noise. Take the average of the first two readings and fit a line to predict the third, leaving out the person and any twin.</p>
+<div class="box" style="margin-top:17px">
+<h3>Compare the average with</h3>
+@@ASSAY@@
+<p class="caption">These bars show percentage reductions in mean squared error. Each study gets equal weight. The two main studies were NYPUM and Panelli. For both, the 95% range includes zero when compared with the latest reading alone.</p>
+</div>
+</section>
+<section class="focus">
+<div class="eyebrow">03 &nbsp; Before the third visit</div>
+<h2>What if the lab has no follow-up results yet?</h2>
+<p>We used the first two visits to estimate how much measurements typically vary. The simulator then moves each person’s average toward the group’s recent average. This version never sees a third reading during fitting.</p>
+<div class="pair">
+<div><h3 class="green">25.1% lower error</h3><p>Compared with copying the last reading, the five-study average improved. The 95% range was +10.0% to +34.3%.</p></div>
+<div><h3>4.2% lower error</h3><p>Let the simpler rule move the last reading toward the same group average and the advantage shrinks. The 95% range was −4.4% to +11.1%.</p></div>
+</div>
+<p class="note">This exploratory comparison tests how we handle noisy measurements. It cannot establish how quickly an individual’s telomeres are shortening.</p>
+</section>
+</main>
+<footer><b>Retrospective research · unranked</b><p>Blood and saliva assays measure different things. These results cannot establish what drives aging or guide care. The studies use public supplements and the demo contains only summaries.</p>
+<p>Study sources &nbsp; <a href="https://doi.org/10.1371/journal.pone.0113387">NYPUM</a> · <a href="https://doi.org/10.1186/s12884-022-04693-0">Panelli</a> · <a href="https://doi.org/10.3389/fonc.2022.962929">Prague</a> · <a href="https://elifesciences.org/articles/51507">SATSA</a> · <a href="https://doi.org/10.1016/j.isci.2026.116546">BEE</a></p>
+</footer>
+<script>
+for(const el of document.querySelectorAll('.switcher')){
+ const controls=Array.from(el.querySelectorAll('button')),layers=Array.from(el.querySelectorAll('.layer'));
+ function select(i){
+  controls.forEach((c,k)=>c.setAttribute('aria-pressed',String(k===i)));
+  layers.forEach((l,k)=>l.setAttribute('aria-hidden',String(k!==i)));
+ }
+ controls.forEach((c,i)=>c.addEventListener('click',()=>select(i)));
+ select(0);el.classList.add('ready');
+}
+</script>
+</body></html>

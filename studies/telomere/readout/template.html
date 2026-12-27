@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>What did the twin add? · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+:root{--ink:#152e34;--muted:#485e60;--rule:#d4dcd7;--paper:#f8f8f3;--accent:#006e60;--risk:#ab441e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(840px,91%);margin:auto}
+header,footer,.spread,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding:22px 0 16px;border-bottom:1px solid var(--rule)}
+.brand{letter-spacing:-.6px;font-weight:800;font-size:18px}.brand b{color:var(--accent)}
+.eyebrow,header small{font:600 11px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.3px;color:var(--muted)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font:500 clamp(34px,5.3vw,56px)/1.06 Georgia,serif;letter-spacing:-1.6px;text-wrap:balance}
+h1{margin:27px 0 12px}h2{font-size:clamp(29px,4.5vw,39px);letter-spacing:-1px;margin:8px 0 12px}
+h3{font-size:17px;letter-spacing:-.3px}.lede{max-width:72ch;font-size:17px}
+small,.note,footer,.ref{color:var(--muted);font-size:14px}
+section{margin:24px 0 32px}
+.box{border:1px solid var(--rule);border-radius:14px;padding:20px;background:white}
+nav{display:none;justify-content:flex-start;flex-wrap:wrap;margin:10px 0 16px;gap:6px}
+.ready nav{display:flex}
+button{min-height:40px;font:600 14px/1.15 system-ui;color:var(--ink);background:#eef3ef;border:0;border-radius:7px;padding:9px 15px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff}button:focus-visible,a:focus-visible{outline:3px solid #c76f20;outline-offset:3px}
+button:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+.stack{display:grid;isolation:isolate}.layer{margin:14px 0}.ready .layer{grid-area:1/1;transition:opacity .2s,transform .2s;margin:0}
+.ready .layer[aria-hidden=true]{opacity:0;pointer-events:none;transform:translateY(4px)}
+.ready .layer[aria-hidden=false]{z-index:1}
+header{view-transition-name:brand}main{padding:1px 0}
+header .brand{letter-spacing:-.8px}header small{text-align:right}
+h1{max-width:720px}
+h3{font-size:19px;margin-bottom:6px}nav{margin:12px 0 22px}
+.box+.note{margin-top:14px}.box{margin-top:18px;box-shadow:0 4px 10px #16292505}
+.box .eyebrow{font-size:11px;color:var(--accent)}
+section+section,footer{border-top:1px solid var(--rule);padding-top:27px}
+footer{display:grid;margin-bottom:30px;padding-bottom:20px}
+a{color:var(--accent);text-underline-offset:3px}
+.layer{min-width:0}.layer .note{margin-top:7px}.figure{margin:19px 0 5px}
+.plot{padding:10px 0 12px}.spread{line-height:1.25}.desc{font-weight:600;font-size:15px}
+.kpi{font:500 30px/1 Georgia,serif;color:var(--accent);letter-spacing:-.9px;white-space:nowrap}
+.cross .kpi{color:var(--risk)}
+.track{margin:10px 2px 8px;height:22px;position:relative;background:linear-gradient(90deg,#f6eae2 66.667%,#edf4f1 66.667%);border-radius:5px}
+.track:before{position:absolute;content:"";left:66.667%;top:-4px;bottom:-4px;width:1px;background:#20373790}
+.line,.dot,.fill{position:absolute;top:50%;transform:translateY(-50%);border-radius:4px;background:var(--accent);height:4px}
+.dot{height:14px;width:14px;border:2px solid white;transform:translate(-50%,-50%);border-radius:100%}
+.cross .line,.cross .dot{background:var(--risk)}
+.axis{display:flex;color:var(--muted);font:12px/1.35 ui-monospace,monospace;justify-content:space-between;margin:0 2px 15px}
+.meta{font-size:13px;color:var(--muted)}.cap{padding-top:14px;margin-top:14px;border-top:1px solid var(--rule);color:var(--muted);font-size:14px}
+.skip{padding:16px;background:#f5f6f3;border-radius:10px;margin:8px 0 22px}
+.rate{margin:12px 0;display:grid;grid-template-columns:140px 1fr 50px;gap:10px;font-size:14px;align-items:center}
+.rate b{text-align:right}.bar{position:relative;height:14px;background:#eef2ef;border-radius:4px}
+.fill{left:0;background:#567176;height:100%}.rate:last-child .fill{background:var(--accent)}
+.cardpair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cardpair h3{margin:10px 0}
+.buttonset button{transition:transform .18s;position:relative;isolation:isolate;background:#eef3ef}
+.buttonset button:before{content:"";inset:0;position:absolute;border-radius:inherit;background:#193638;opacity:0;z-index:-1;transition:opacity .19s}
+.buttonset button[aria-pressed=true]:before{opacity:1}
+@media(max-width:610px){.box{padding:15px}.cardpair{grid-template-columns:1fr;gap:0}.kpi{font-size:25px}.rate{grid-template-columns:106px 1fr 44px;font-size:13px;gap:6px}.eyebrow,header small{font-size:10px;letter-spacing:1px}.desc{font-size:14px}button{font-size:13px;padding:8px}header{padding:14px 0}.meta{font-size:12px}.lede{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){main,footer{animation:enter .2s ease-out}@keyframes enter{from{opacity:0;transform:translateY(4px)}}}
+@media(prefers-reduced-motion:reduce){*,:before,:after{transition:none!important;animation:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+.kpi.risk{color:var(--risk)}
+h1{max-width:740px}
+.layer{display:grid;grid-template-rows:auto 1fr auto;gap:10px}
+.layer .rates{align-self:center}
+.rate{grid-template-columns:158px 1fr 70px}
+.ticks{position:relative;color:var(--muted);font:12px ui-monospace,monospace;height:18px}
+.ticks span{position:absolute}
+.ticks span:nth-child(2){left:33.333%;transform:translateX(-50%)}
+.ticks span:nth-child(3){left:66.667%;transform:translateX(-50%)}
+.ticks span:last-child{right:0}
+.layer .note{margin:0;min-height:4.5em}
+.plot{align-self:center}
+.slider{padding:20px 0 4px;display:none}
+.slider input{display:block;width:100%;accent-color:var(--accent);min-height:36px;margin:5px 0}
+.slider label{font-weight:600}
+.slider output{display:inline-grid;min-width:90px;text-align:right}
+.slider output span{grid-area:1/1;text-align:right}
+.slider small{font-size:12px}#amount{width:60px;display:inline-grid;text-align:center}#amount span{grid-area:1/1}.slider output{width:124px;text-align:right}
+summary{font-weight:600}
+@media(max-width:610px){.rate{font-size:12px;grid-template-columns:104px 1fr 59px}.layer .note{min-height:7.5em}.slider label{font-size:14px}h3{font-size:17px}.kpi{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.ready .layer[aria-hidden=true]{transform:none}}
+</style></head><body>
+<header><div class="brand">BioTwin<b>Bench</b></div><small>TeloBench / Research notes</small></header>
+<main>
+<h1>What did the twin add?</h1>
+<p class="lede">We used two early blood tests from each twin to predict a later telomere reading. In 100 Swedish families, real twins beat 485 of 500 substitute matches. <strong>A model that learned separate weights for the person’s own visits beat the original twin rule.</strong></p>
+<section>
+<div class="box switcher">
+<div class="eyebrow">Sweden &nbsp; / &nbsp; 166 people &nbsp; / &nbsp; Lower error is better</div>
+@@FAMILY@@
+<p class="cap">Negative percentages mean more error with the twin than with personal history alone. Bars show mean squared error on log blood T/S, a relative telomere measurement. The models learned from the other blocks of families. Change the matching scheme to see how the comparison shifts.</p>
+</div>
+<p class="note">Why compare twins? A relative’s reading might help separate a lasting family pattern from a noisy measurement. But adding a stranger’s reading can hurt just by adding noise. The personal model also learned separate visit weights. With both visits weighted equally, adding the twin lowered average error by 2.32%. That gain remains uncertain.</p>
+</section>
+<section>
+<div class="eyebrow">The forecast &nbsp; / &nbsp; Median gap of three years</div>
+<h2>Which blood draw matters?</h2>
+<p>Two labs measured the same blood samples from Dutch twins. We used those correlations to give a person’s own history 80% of the weight and their twin’s 20%. Then we tested that rule over time in Sweden.</p>
+<div class="box switcher">
+@@AUDIT@@
+<p class="cap">Here each test leaves one whole family out. Positive percentages mean less squared error than using both personal readings with learned weights. The ranges come from refitting on 1,000 resampled sets of families. Only the first rule was the main test.</p>
+</div>
+<div class="box">
+<div class="eyebrow">Try it &nbsp; / &nbsp; An upper limit with hindsight</div>
+<h3 style="margin:9px 0">How much of the original forecast would you keep?</h3>
+<p>Start with the own-history forecast. Even if you knew the outcomes and could pick the best mix, using <b>@@BEST@@%</b> of the original twin forecast would reduce squared error by only <b>@@MAX@@%</b>. This limit applies to these two fixed predictions.</p>
+<div class="slider" data-curve='@@CURVE@@'>
+<div class="spread"><label for="mix">Error reduction</label><output class="kpi" for="mix" id="gain"></output></div>
+<input type="range" id="mix" step="0.1" min="0" max="100" value="@@BEST@@" aria-label="Share of original twin forecast">
+<div class="spread"><small>Own history</small><small id="amount"></small><small>Twin forecast</small></div>
+</div></div>
+</section>
+<section>
+<div class="eyebrow">Across studies &nbsp; / &nbsp; Blood test methods</div>
+<h2>How much should we trust the first test?</h2>
+<p>In 17 cohorts covering 11,980 people, early readings tracked later ones more closely in all four studies using terminal restriction fragments (TRF) than in the 13 using qPCR. We tried adjusting how much to trust the initial reading.</p>
+<div class="box switcher">
+@@ASSAY@@
+<p class="cap">Percentages show the error reduction against the first bar. The 17-cohort test refits a regression without each study. For the same 20 men measured by both methods, we compare the simpler rules learned across the 17 cohorts. Squared errors use the baseline variance of each assay as the unit. We tried the paired adjustment after seeing the errors. It uses how closely the two assays agreed at the first visit to limit how far the forecast moves toward the average.</p>
+</div></section>
+<section>
+<div class="eyebrow">Two smaller studies &nbsp; / &nbsp; Further checks</div>
+<h2>Does the correction point the right way?</h2>
+<div class="cardpair">
+<div class="box"><div class="eyebrow">Saliva · 32 people</div><h3>A reversal did just as well</h3><p>Adjusting early readings for estimated changes in cell composition cut error by 1.23%. Reversing that adjustment did a little better. Simply averaging the two readings beat both.</p></div>
+<div class="box"><div class="eyebrow">Immune cells · 6 donors</div><h3>Two outcomes diverged</h3><p>We tried the twin weights on two types of immune cells in the same people. Compared with each type’s early average, forecast error fell 18.6% for CD8 cells and rose 23.3% for CD4 cells.</p></div>
+</div>
+</section>
+</main>
+<footer><b>Research preview · Official rankings unchanged</b>
+<p>These retrospective checks cannot separate laboratory effects from biological change. They offer no evidence about the safety of telomerase activation, cancer risk or treatment. The Swedish file has no labels distinguishing identical from fraternal twins.</p>
+<p>Sources &nbsp; <a href="https://elifesciences.org/articles/51507">Swedish twins</a> · <a href="https://doi.org/10.1371/journal.pone.0170765">Dutch twins</a> · <a href="https://doi.org/10.5281/zenodo.1240965">17 cohorts</a> · <a href="https://doi.org/10.5281/zenodo.3929510">Paired assays</a> · <a href="https://doi.org/10.6084/m9.figshare.30005287.v1">Saliva</a> · <a href="https://doi.org/10.3389/fimmu.2012.00271">Immune cells</a></p>
+</footer>
+<script>
+for(const el of document.querySelectorAll('.switcher')){
+ const controls=Array.from(el.querySelectorAll('button')),layers=Array.from(el.querySelectorAll('.layer'));
+ function select(i){
+  controls.forEach((c,k)=>c.setAttribute('aria-pressed',String(k===i)));
+  layers.forEach((l,k)=>l.setAttribute('aria-hidden',String(k!==i)));
+ }
+ controls.forEach((c,i)=>c.addEventListener('click',()=>select(i)));
+ select(0);el.classList.add('ready');
+}
+const slider=document.querySelector('.slider'), input=slider.querySelector('input'),output=slider.querySelector('output'),amount=document.querySelector('#amount');
+const [a,b,c]=JSON.parse(slider.dataset.curve);
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+function swap(container,fresh){
+ const old=container.lastElementChild;
+ container.replaceChildren(fresh);
+ if(old&&!motion.matches&&fresh.animate){
+  container.prepend(old); old.setAttribute('aria-hidden','true');
+  old.animate([{opacity:1},{opacity:0}],{duration:160,fill:'both'}).onfinish=()=>old.remove();
+  fresh.animate([{opacity:0},{opacity:1}],{duration:160});
+ }
+}
+function update(){
+ const t=Number(input.value)/100, score=-100*t*(a*t+b)/c;
+ const fresh=document.createElement('span');
+ fresh.textContent=(score>0?'+':'')+score.toFixed(3).replace('-','−')+'%';
+ fresh.style.color=score<0?'var(--risk)':'var(--accent)';
+ const share=document.createElement('span');
+ share.textContent=input.value+'%';
+ input.setAttribute('aria-valuetext',share.textContent+' twin forecast');
+ swap(output,fresh);swap(amount,share);
+}
+input.addEventListener('input',update);update();slider.style.display='block';
+</script></body></html>

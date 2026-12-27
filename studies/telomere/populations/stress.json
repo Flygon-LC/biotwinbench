@@ -1,0 +1,1487 @@
+{
+  "plan": "4117d2b23e70a11db05b34b3b151e2fb6278a490b12b547334dad6d100d8613d",
+  "profile": {
+    "Breast": [
+      0.189341982,
+      0.198850859,
+      0.111967613
+    ],
+    "Cervical": [
+      0.168436786,
+      0.2390169,
+      0.171154093
+    ],
+    "Colorectal": [
+      0.102457325,
+      0.131028262,
+      0.066346124
+    ],
+    "Larynx": [
+      0.531105027,
+      0.113328685,
+      0.290833929
+    ],
+    "Liver": [
+      -0.061875404,
+      -0.030459207,
+      0.128263636
+    ],
+    "Lung": [
+      0.528206672,
+      0.712949808,
+      0.18745405
+    ],
+    "Ovarian": [
+      0.024859886,
+      0.104360015,
+      0.211105707
+    ],
+    "Pancreatic": [
+      -0.410159788,
+      -0.494296322,
+      0.227121236
+    ],
+    "Prostate": [
+      0.210587715,
+      0.378436436,
+      0.124024614
+    ],
+    "Stomach": [
+      -0.220578925,
+      -0.162518929,
+      0.082821703
+    ],
+    "Thyroid": [
+      0.87697532,
+      1.071583616,
+      0.261614651
+    ]
+  },
+  "reflected": [],
+  "omitted_in_Egger_sources": [
+    "Lung"
+  ],
+  "methods": {
+    "IVW to IVW": {
+      "rho": 0.854545455,
+      "sign_agree": 11,
+      "nonzero": 11,
+      "site": {
+        "oracle": 82.890160439,
+        "source_mean": 82.982674146,
+        "zero": 86.493799901,
+        "local": 90.115458679
+      },
+      "precision": {
+        "oracle": 86.480011358,
+        "source_mean": 86.922382989,
+        "zero": 88.714799211,
+        "local": 92.389281474
+      }
+    },
+    "IVW to Egger": {
+      "rho": 0.718181818,
+      "sign_agree": 8,
+      "nonzero": 11,
+      "site": {
+        "oracle": 50.107168896,
+        "source_mean": 53.593266005,
+        "zero": 51.063888052,
+        "local": 72.411342907
+      },
+      "precision": {
+        "oracle": 36.543657976,
+        "source_mean": 36.667703236,
+        "zero": 37.788452848,
+        "local": 67.511353465
+      }
+    },
+    "IVW to median": {
+      "rho": 0.660593969,
+      "sign_agree": 10,
+      "nonzero": 11,
+      "site": {
+        "oracle": 65.84740847,
+        "source_mean": 65.849011798,
+        "zero": 72.967743781,
+        "local": 80.59342499
+      },
+      "precision": {
+        "oracle": 58.568223196,
+        "source_mean": 61.81277955,
+        "zero": 74.275450479,
+        "local": 74.954404062
+      }
+    },
+    "IVW to mode": {
+      "rho": 0.6,
+      "sign_agree": 8,
+      "nonzero": 11,
+      "site": {
+        "oracle": 38.537782914,
+        "source_mean": 39.01238261,
+        "zero": 49.327964315,
+        "local": 65.327675197
+      },
+      "precision": {
+        "oracle": 38.33665148,
+        "source_mean": 41.110323403,
+        "zero": 70.825053061,
+        "local": 67.7001148
+      }
+    },
+    "Egger to IVW": {
+      "rho": 0.76969697,
+      "sign_agree": 9,
+      "nonzero": 10,
+      "site": {
+        "oracle": 40.442585727,
+        "source_mean": 43.602255139,
+        "zero": 48.848478842,
+        "local": 65.363647367
+      },
+      "precision": {
+        "oracle": 69.279966348,
+        "source_mean": 69.444935328,
+        "zero": 73.286271454,
+        "local": 81.153568231
+      }
+    },
+    "Egger to Egger": {
+      "rho": 0.624242424,
+      "sign_agree": 6,
+      "nonzero": 10,
+      "site": {
+        "oracle": 30.714524142,
+        "source_mean": 30.734437996,
+        "zero": 31.820812639,
+        "local": 63.318384368
+      },
+      "precision": {
+        "oracle": 40.178485293,
+        "source_mean": 40.343712299,
+        "zero": 41.254346607,
+        "local": 73.220213987
+      }
+    },
+    "Egger to median": {
+      "rho": 0.899700205,
+      "sign_agree": 8,
+      "nonzero": 10,
+      "site": {
+        "oracle": 48.909307139,
+        "source_mean": 51.749673593,
+        "zero": 56.864211821,
+        "local": 71.289268905
+      },
+      "precision": {
+        "oracle": 76.898801868,
+        "source_mean": 78.010872993,
+        "zero": 83.557577516,
+        "local": 85.743180509
+      }
+    },
+    "Egger to mode": {
+      "rho": 0.696969697,
+      "sign_agree": 8,
+      "nonzero": 10,
+      "site": {
+        "oracle": 42.349846873,
+        "source_mean": 43.984001862,
+        "zero": 49.305607257,
+        "local": 68.911138134
+      },
+      "precision": {
+        "oracle": 64.384985591,
+        "source_mean": 66.031155941,
+        "zero": 76.810798008,
+        "local": 81.437327342
+      }
+    },
+    "median to IVW": {
+      "rho": 0.9,
+      "sign_agree": 10,
+      "nonzero": 11,
+      "site": {
+        "oracle": 79.603107948,
+        "source_mean": 79.614549886,
+        "zero": 83.899059693,
+        "local": 88.216492528
+      },
+      "precision": {
+        "oracle": 79.145034523,
+        "source_mean": 79.510995845,
+        "zero": 82.592258093,
+        "local": 88.260251075
+      }
+    },
+    "median to Egger": {
+      "rho": 0.690909091,
+      "sign_agree": 9,
+      "nonzero": 11,
+      "site": {
+        "oracle": 49.629569031,
+        "source_mean": 55.555419569,
+        "zero": 50.595446395,
+        "local": 72.147250077
+      },
+      "precision": {
+        "oracle": 38.482539521,
+        "source_mean": 42.521466521,
+        "zero": 39.689300215,
+        "local": 68.504030243
+      }
+    },
+    "median to median": {
+      "rho": 0.610479944,
+      "sign_agree": 11,
+      "nonzero": 11,
+      "site": {
+        "oracle": 73.269688848,
+        "source_mean": 73.657136031,
+        "zero": 78.842583022,
+        "local": 84.810997784
+      },
+      "precision": {
+        "oracle": 70.317101556,
+        "source_mean": 70.318258066,
+        "zero": 81.570204083,
+        "local": 82.056625661
+      }
+    },
+    "median to mode": {
+      "rho": 0.472727273,
+      "sign_agree": 9,
+      "nonzero": 11,
+      "site": {
+        "oracle": 54.316130633,
+        "source_mean": 56.230759242,
+        "zero": 62.336297509,
+        "local": 74.228623177
+      },
+      "precision": {
+        "oracle": 57.750189866,
+        "source_mean": 57.821869928,
+        "zero": 80.010233008,
+        "local": 77.869122424
+      }
+    },
+    "mode to IVW": {
+      "rho": 0.909090909,
+      "sign_agree": 9,
+      "nonzero": 11,
+      "site": {
+        "oracle": 63.006951082,
+        "source_mean": 63.107933951,
+        "zero": 70.798351489,
+        "local": 78.628711314
+      },
+      "precision": {
+        "oracle": 38.077770643,
+        "source_mean": 45.316834845,
+        "zero": 48.313211638,
+        "local": 65.142525586
+      }
+    },
+    "mode to Egger": {
+      "rho": 0.709090909,
+      "sign_agree": 8,
+      "nonzero": 11,
+      "site": {
+        "oracle": 32.104047597,
+        "source_mean": 41.143721561,
+        "zero": 33.405985307,
+        "local": 62.456366828
+      },
+      "precision": {
+        "oracle": 33.721450765,
+        "source_mean": 44.798532598,
+        "zero": 35.021607622,
+        "local": 66.066427873
+      }
+    },
+    "mode to median": {
+      "rho": 0.833715147,
+      "sign_agree": 10,
+      "nonzero": 11,
+      "site": {
+        "oracle": 58.361204705,
+        "source_mean": 59.336862521,
+        "zero": 67.04230828,
+        "local": 76.339528919
+      },
+      "precision": {
+        "oracle": 42.046762729,
+        "source_mean": 43.966745328,
+        "zero": 64.017451409,
+        "local": 64.967146573
+      }
+    },
+    "mode to mode": {
+      "rho": 0.727272727,
+      "sign_agree": 8,
+      "nonzero": 11,
+      "site": {
+        "oracle": 47.546308795,
+        "source_mean": 50.509374548,
+        "zero": 56.754971777,
+        "local": 70.409602765
+      },
+      "precision": {
+        "oracle": 41.601912851,
+        "source_mean": 42.008588179,
+        "zero": 72.369955008,
+        "local": 69.410491709
+      }
+    }
+  },
+  "permutations": {
+    "count": 4168,
+    "total": 39916800,
+    "fraction": 0.000104417
+  },
+  "worst": "Larynx",
+  "independent": [
+    -37.203713008,
+    55.812622721,
+    84.589203179
+  ],
+  "shared": [
+    -6.17790224,
+    69.528860726,
+    90.040181449
+  ],
+  "omissions": {
+    "Breast": {
+      "rho": 0.878787879,
+      "sign_agree": 10,
+      "nonzero": 10,
+      "site": {
+        "oracle": 82.894845103,
+        "source_mean": 82.990663027,
+        "zero": 86.251801835,
+        "local": 90.452149059
+      },
+      "precision": {
+        "oracle": 86.325814159,
+        "source_mean": 86.812423891,
+        "zero": 88.085816567,
+        "local": 92.747517359
+      }
+    },
+    "Cervical": {
+      "rho": 0.878787879,
+      "sign_agree": 10,
+      "nonzero": 10,
+      "site": {
+        "oracle": 83.16402001,
+        "source_mean": 83.225318702,
+        "zero": 86.366731068,
+        "local": 90.56387364
+      },
+      "precision": {
+        "oracle": 86.681950849,
+        "source_mean": 87.083070772,
+        "zero": 88.626479994,
+        "local": 92.788207823
+      }
+    },
+    "Colorectal": {
+      "rho": 0.866666667,
+      "sign_agree": 10,
+      "nonzero": 10,
+      "site": {
+        "oracle": 82.876806038,
+        "source_mean": 82.961762643,
+        "zero": 86.42525132,
+        "local": 90.74824046
+      },
+      "precision": {
+        "oracle": 86.841083144,
+        "source_mean": 87.258226537,
+        "zero": 88.249124133,
+        "local": 93.827482752
+      }
+    },
+    "Larynx": {
+      "rho": 0.987878788,
+      "sign_agree": 10,
+      "nonzero": 10,
+      "site": {
+        "oracle": 92.860883661,
+        "source_mean": 93.079787784,
+        "zero": 94.362037985,
+        "local": 96.754543672
+      },
+      "precision": {
+        "oracle": 90.698746954,
+        "source_mean": 91.099569534,
+        "zero": 92.216051966,
+        "local": 95.514977509
+      }
+    },
+    "Liver": {
+      "rho": 0.806060606,
+      "sign_agree": 10,
+      "nonzero": 10,
+      "site": {
+        "oracle": 82.32513862,
+        "source_mean": 82.413961364,
+        "zero": 86.532822811,
+        "local": 90.405398071
+      },
+      "precision": {
+        "oracle": 86.195503064,
+        "source_mean": 86.649290971,
+        "zero": 88.806407946,
+        "local": 93.228573064
+      }
+    },
+    "Lung": {
+      "rho": 0.866666667,
+      "sign_agree": 10,
+      "nonzero": 10,
+      "site": {
+        "oracle": 81.910929184,
+        "source_mean": 81.9345437,
+        "zero": 84.464008389,
+        "local": 89.480076608
+      },
+      "precision": {
+        "oracle": 85.299536462,
+        "source_mean": 85.757940894,
+        "zero": 87.216674405,
+        "local": 90.981413426
+      }
+    },
+    "Ovarian": {
+      "rho": 0.806060606,
+      "sign_agree": 10,
+      "nonzero": 10,
+      "site": {
+        "oracle": 83.143487157,
+        "source_mean": 83.20094352,
+        "zero": 86.714408069,
+        "local": 90.392018439
+      },
+      "precision": {
+        "oracle": 86.768983632,
+        "source_mean": 87.171674728,
+        "zero": 88.910573515,
+        "local": 92.370054715
+      }
+    },
+    "Pancreatic": {
+      "rho": 0.806060606,
+      "sign_agree": 10,
+      "nonzero": 10,
+      "site": {
+        "oracle": 75.824353054,
+        "source_mean": 76.152321294,
+        "zero": 85.174495846,
+        "local": 86.778235734
+      },
+      "precision": {
+        "oracle": 84.383909363,
+        "source_mean": 85.05664242,
+        "zero": 87.977170763,
+        "local": 92.096134026
+      }
+    },
+    "Prostate": {
+      "rho": 0.866666667,
+      "sign_agree": 10,
+      "nonzero": 10,
+      "site": {
+        "oracle": 84.208436612,
+        "source_mean": 84.230601301,
+        "zero": 86.921250327,
+        "local": 90.982249414
+      },
+      "precision": {
+        "oracle": 89.136966832,
+        "source_mean": 89.341808745,
+        "zero": 90.299097784,
+        "local": 94.172858942
+      }
+    },
+    "Stomach": {
+      "rho": 0.806060606,
+      "sign_agree": 10,
+      "nonzero": 10,
+      "site": {
+        "oracle": 81.501658747,
+        "source_mean": 81.582680277,
+        "zero": 86.484803941,
+        "local": 89.67753685
+      },
+      "precision": {
+        "oracle": 82.303130257,
+        "source_mean": 82.887195732,
+        "zero": 88.818723467,
+        "local": 91.595423153
+      }
+    },
+    "Thyroid": {
+      "rho": 0.806060606,
+      "sign_agree": 10,
+      "nonzero": 10,
+      "site": {
+        "oracle": 71.654856017,
+        "source_mean": 71.705549534,
+        "zero": 75.44334556,
+        "local": 80.756785455
+      },
+      "precision": {
+        "oracle": 82.840860551,
+        "source_mean": 83.504415915,
+        "zero": 85.510520476,
+        "local": 89.56161594
+      }
+    },
+    "Breast+Cervical": {
+      "rho": 0.9,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 83.169079235,
+        "source_mean": 83.232127434,
+        "zero": 86.115809567,
+        "local": 91.007897862
+      },
+      "precision": {
+        "oracle": 86.500615891,
+        "source_mean": 86.945151173,
+        "zero": 87.969358926,
+        "local": 93.282672798
+      }
+    },
+    "Breast+Colorectal": {
+      "rho": 0.9,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 82.879778968,
+        "source_mean": 82.968153242,
+        "zero": 86.180063581,
+        "local": 91.181505778
+      },
+      "precision": {
+        "oracle": 86.650425758,
+        "source_mean": 87.135340777,
+        "zero": 87.544050058,
+        "local": 94.334626603
+      }
+    },
+    "Breast+Larynx": {
+      "rho": 1.0,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 92.86492026,
+        "source_mean": 93.101246214,
+        "zero": 94.262860334,
+        "local": 96.970914692
+      },
+      "precision": {
+        "oracle": 90.597241822,
+        "source_mean": 91.040827941,
+        "zero": 91.785067808,
+        "local": 95.824534515
+      }
+    },
+    "Breast+Liver": {
+      "rho": 0.833333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 82.319705713,
+        "source_mean": 82.412130175,
+        "zero": 86.291432754,
+        "local": 90.737628959
+      },
+      "precision": {
+        "oracle": 86.086723287,
+        "source_mean": 86.586927827,
+        "zero": 88.182001621,
+        "local": 93.582391218
+      }
+    },
+    "Breast+Lung": {
+      "rho": 0.9,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 81.890549859,
+        "source_mean": 81.913361424,
+        "zero": 84.099648455,
+        "local": 89.946001678
+      },
+      "precision": {
+        "oracle": 84.912311028,
+        "source_mean": 85.430006063,
+        "zero": 86.250350578,
+        "local": 91.78613477
+      }
+    },
+    "Breast+Ovarian": {
+      "rho": 0.833333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 83.145603844,
+        "source_mean": 83.204552239,
+        "zero": 86.475230152,
+        "local": 90.637746404
+      },
+      "precision": {
+        "oracle": 86.619362985,
+        "source_mean": 87.06305324,
+        "zero": 88.289992684,
+        "local": 92.659406193
+      }
+    },
+    "Breast+Pancreatic": {
+      "rho": 0.833333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 75.699655718,
+        "source_mean": 76.050630191,
+        "zero": 84.874687667,
+        "local": 87.628644296
+      },
+      "precision": {
+        "oracle": 84.257394402,
+        "source_mean": 84.995963139,
+        "zero": 87.243553296,
+        "local": 92.601172803
+      }
+    },
+    "Breast+Prostate": {
+      "rho": 0.9,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 84.212598197,
+        "source_mean": 84.234294477,
+        "zero": 86.670489722,
+        "local": 91.429873518
+      },
+      "precision": {
+        "oracle": 88.883215756,
+        "source_mean": 89.112333349,
+        "zero": 89.651492273,
+        "local": 94.348642638
+      }
+    },
+    "Breast+Stomach": {
+      "rho": 0.833333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 81.482769589,
+        "source_mean": 81.566629782,
+        "zero": 86.239657402,
+        "local": 90.022858612
+      },
+      "precision": {
+        "oracle": 82.319479136,
+        "source_mean": 82.957926273,
+        "zero": 88.149151405,
+        "local": 92.209305453
+      }
+    },
+    "Breast+Thyroid": {
+      "rho": 0.833333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 71.444941214,
+        "source_mean": 71.493966881,
+        "zero": 74.501358332,
+        "local": 81.12959953
+      },
+      "precision": {
+        "oracle": 82.393134235,
+        "source_mean": 83.142578519,
+        "zero": 84.34723651,
+        "local": 89.972417747
+      }
+    },
+    "Cervical+Colorectal": {
+      "rho": 0.9,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 83.156268448,
+        "source_mean": 83.210051218,
+        "zero": 86.29532609,
+        "local": 91.204424185
+      },
+      "precision": {
+        "oracle": 87.027256087,
+        "source_mean": 87.402108918,
+        "zero": 88.137056861,
+        "local": 94.231469531
+      }
+    },
+    "Cervical+Larynx": {
+      "rho": 1.0,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 93.145548637,
+        "source_mean": 93.337294009,
+        "zero": 94.44434638,
+        "local": 97.078771373
+      },
+      "precision": {
+        "oracle": 90.947375521,
+        "source_mean": 91.313682521,
+        "zero": 92.248358109,
+        "local": 95.881570533
+      }
+    },
+    "Cervical+Liver": {
+      "rho": 0.833333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 82.620137832,
+        "source_mean": 82.675983431,
+        "zero": 86.406735598,
+        "local": 90.845145139
+      },
+      "precision": {
+        "oracle": 86.432818778,
+        "source_mean": 86.840871943,
+        "zero": 88.721157704,
+        "local": 93.595103777
+      }
+    },
+    "Cervical+Lung": {
+      "rho": 0.9,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 82.156001688,
+        "source_mean": 82.162235793,
+        "zero": 84.227091183,
+        "local": 90.063819212
+      },
+      "precision": {
+        "oracle": 85.447856998,
+        "source_mean": 85.859049318,
+        "zero": 87.028804822,
+        "local": 91.611445171
+      }
+    },
+    "Cervical+Ovarian": {
+      "rho": 0.833333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 83.425290116,
+        "source_mean": 83.456997158,
+        "zero": 86.592579358,
+        "local": 90.998907146
+      },
+      "precision": {
+        "oracle": 86.974859897,
+        "source_mean": 87.337320687,
+        "zero": 88.828640819,
+        "local": 92.8076816
+      }
+    },
+    "Cervical+Pancreatic": {
+      "rho": 0.833333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 76.208356593,
+        "source_mean": 76.454501288,
+        "zero": 84.991640739,
+        "local": 87.78128226
+      },
+      "precision": {
+        "oracle": 84.647420421,
+        "source_mean": 85.260775011,
+        "zero": 87.853081337,
+        "local": 92.457656301
+      }
+    },
+    "Cervical+Prostate": {
+      "rho": 0.9,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 84.473745389,
+        "source_mean": 84.48095263,
+        "zero": 86.797278914,
+        "local": 91.334817493
+      },
+      "precision": {
+        "oracle": 89.330485748,
+        "source_mean": 89.504936759,
+        "zero": 90.258678496,
+        "local": 94.570457745
+      }
+    },
+    "Cervical+Stomach": {
+      "rho": 0.833333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 81.813894824,
+        "source_mean": 81.861599533,
+        "zero": 86.355914305,
+        "local": 90.128942496
+      },
+      "precision": {
+        "oracle": 82.749628997,
+        "source_mean": 83.251076856,
+        "zero": 88.727801813,
+        "local": 92.182827094
+      }
+    },
+    "Cervical+Thyroid": {
+      "rho": 0.833333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 71.7047253,
+        "source_mean": 71.716326136,
+        "zero": 74.541869667,
+        "local": 81.598114386
+      },
+      "precision": {
+        "oracle": 82.972155886,
+        "source_mean": 83.576888636,
+        "zero": 85.228299742,
+        "local": 90.261931733
+      }
+    },
+    "Colorectal+Larynx": {
+      "rho": 0.983333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 92.875847531,
+        "source_mean": 93.100997748,
+        "zero": 94.355078492,
+        "local": 96.951481194
+      },
+      "precision": {
+        "oracle": 91.065627322,
+        "source_mean": 91.463122453,
+        "zero": 91.999440183,
+        "local": 96.338000517
+      }
+    },
+    "Colorectal+Liver": {
+      "rho": 0.816666667,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 82.260578241,
+        "source_mean": 82.3417195,
+        "zero": 86.464550988,
+        "local": 91.352848011
+      },
+      "precision": {
+        "oracle": 86.586157339,
+        "source_mean": 87.020033492,
+        "zero": 88.346791362,
+        "local": 95.197276317
+      }
+    },
+    "Colorectal+Lung": {
+      "rho": 0.883333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 81.958971058,
+        "source_mean": 81.975450558,
+        "zero": 84.354065064,
+        "local": 89.474413793
+      },
+      "precision": {
+        "oracle": 85.587104139,
+        "source_mean": 86.000118016,
+        "zero": 86.438329795,
+        "local": 89.796547207
+      }
+    },
+    "Colorectal+Ovarian": {
+      "rho": 0.816666667,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 83.112788972,
+        "source_mean": 83.162866253,
+        "zero": 86.647253778,
+        "local": 91.049770081
+      },
+      "precision": {
+        "oracle": 87.131222754,
+        "source_mean": 87.506849527,
+        "zero": 88.456831287,
+        "local": 93.833494124
+      }
+    },
+    "Colorectal+Pancreatic": {
+      "rho": 0.816666667,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 75.41790815,
+        "source_mean": 75.744646515,
+        "zero": 85.085717346,
+        "local": 87.959998541
+      },
+      "precision": {
+        "oracle": 84.830006884,
+        "source_mean": 85.483805988,
+        "zero": 87.40976261,
+        "local": 93.942992286
+      }
+    },
+    "Colorectal+Prostate": {
+      "rho": 0.883333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 84.222439963,
+        "source_mean": 84.238855144,
+        "zero": 86.85149194,
+        "local": 91.632537253
+      },
+      "precision": {
+        "oracle": 89.419469776,
+        "source_mean": 89.582806999,
+        "zero": 89.874042734,
+        "local": 95.369797789
+      }
+    },
+    "Colorectal+Stomach": {
+      "rho": 0.816666667,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 81.391796563,
+        "source_mean": 81.464535339,
+        "zero": 86.415347942,
+        "local": 90.080598255
+      },
+      "precision": {
+        "oracle": 82.177605082,
+        "source_mean": 82.7512616,
+        "zero": 88.325755461,
+        "local": 90.97488928
+      }
+    },
+    "Colorectal+Thyroid": {
+      "rho": 0.816666667,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 71.738796185,
+        "source_mean": 71.772756515,
+        "zero": 75.117575723,
+        "local": 83.473868235
+      },
+      "precision": {
+        "oracle": 83.177306241,
+        "source_mean": 83.79395319,
+        "zero": 84.509225382,
+        "local": 92.320316963
+      }
+    },
+    "Larynx+Liver": {
+      "rho": 0.983333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 92.633707376,
+        "source_mean": 92.872629774,
+        "zero": 94.404614459,
+        "local": 96.986011413
+      },
+      "precision": {
+        "oracle": 90.541760873,
+        "source_mean": 90.957735902,
+        "zero": 92.311280514,
+        "local": 96.101228092
+      }
+    },
+    "Larynx+Lung": {
+      "rho": 0.983333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 93.851652225,
+        "source_mean": 93.99306921,
+        "zero": 94.686251192,
+        "local": 97.357856763
+      },
+      "precision": {
+        "oracle": 90.67506278,
+        "source_mean": 91.075495047,
+        "zero": 91.864331607,
+        "local": 95.448714594
+      }
+    },
+    "Larynx+Ovarian": {
+      "rho": 0.983333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 93.17184423,
+        "source_mean": 93.359300241,
+        "zero": 94.623155916,
+        "local": 97.056998308
+      },
+      "precision": {
+        "oracle": 90.98802519,
+        "source_mean": 91.354550758,
+        "zero": 92.427038435,
+        "local": 95.668873161
+      }
+    },
+    "Larynx+Pancreatic": {
+      "rho": 0.983333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 90.069293587,
+        "source_mean": 90.669305381,
+        "zero": 94.018972099,
+        "local": 94.668384046
+      },
+      "precision": {
+        "oracle": 89.358682379,
+        "source_mean": 89.954249546,
+        "zero": 91.785107564,
+        "local": 95.257931787
+      }
+    },
+    "Larynx+Prostate": {
+      "rho": 0.983333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 94.389120187,
+        "source_mean": 94.506619808,
+        "zero": 95.341041951,
+        "local": 97.524071049
+      },
+      "precision": {
+        "oracle": 93.824252198,
+        "source_mean": 93.996799584,
+        "zero": 94.468684461,
+        "local": 97.22607602
+      }
+    },
+    "Larynx+Stomach": {
+      "rho": 0.983333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 92.357881745,
+        "source_mean": 92.600947381,
+        "zero": 94.448767211,
+        "local": 96.733979044
+      },
+      "precision": {
+        "oracle": 88.244995655,
+        "source_mean": 88.800382628,
+        "zero": 92.567203762,
+        "local": 95.383040308
+      }
+    },
+    "Larynx+Thyroid": {
+      "rho": 0.983333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 90.646995725,
+        "source_mean": 90.97250816,
+        "zero": 91.798093806,
+        "local": 93.375194179
+      },
+      "precision": {
+        "oracle": 88.683076916,
+        "source_mean": 89.271095766,
+        "zero": 90.409862849,
+        "local": 93.578890654
+      }
+    },
+    "Liver+Lung": {
+      "rho": 0.816666667,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 81.494688356,
+        "source_mean": 81.51114955,
+        "zero": 84.51359246,
+        "local": 90.022424186
+      },
+      "precision": {
+        "oracle": 85.066795987,
+        "source_mean": 85.525151025,
+        "zero": 87.336431584,
+        "local": 91.629638166
+      }
+    },
+    "Liver+Ovarian": {
+      "rho": 0.733333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 82.520677223,
+        "source_mean": 82.572945527,
+        "zero": 86.753717554,
+        "local": 90.693034722
+      },
+      "precision": {
+        "oracle": 86.489690934,
+        "source_mean": 86.901539593,
+        "zero": 89.00275566,
+        "local": 93.186671234
+      }
+    },
+    "Liver+Pancreatic": {
+      "rho": 0.733333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 73.627204834,
+        "source_mean": 73.997582372,
+        "zero": 85.217750585,
+        "local": 86.869095019
+      },
+      "precision": {
+        "oracle": 83.825184652,
+        "source_mean": 84.540439447,
+        "zero": 88.076070859,
+        "local": 93.305300391
+      }
+    },
+    "Liver+Prostate": {
+      "rho": 0.816666667,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 83.761058224,
+        "source_mean": 83.777684885,
+        "zero": 86.963171776,
+        "local": 91.264471304
+      },
+      "precision": {
+        "oracle": 89.028660795,
+        "source_mean": 89.225823208,
+        "zero": 90.409846238,
+        "local": 94.818924081
+      }
+    },
+    "Liver+Stomach": {
+      "rho": 0.733333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 80.554194397,
+        "source_mean": 80.631766167,
+        "zero": 86.524295448,
+        "local": 89.872366295
+      },
+      "precision": {
+        "oracle": 80.637842805,
+        "source_mean": 81.315051241,
+        "zero": 88.916889124,
+        "local": 93.502158875
+      }
+    },
+    "Liver+Thyroid": {
+      "rho": 0.733333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 70.977680598,
+        "source_mean": 71.011504127,
+        "zero": 75.514975194,
+        "local": 82.294863778
+      },
+      "precision": {
+        "oracle": 82.4756315,
+        "source_mean": 83.151451963,
+        "zero": 85.634604067,
+        "local": 90.837196177
+      }
+    },
+    "Lung+Ovarian": {
+      "rho": 0.816666667,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 82.309197726,
+        "source_mean": 82.313839224,
+        "zero": 84.737892113,
+        "local": 89.665494366
+      },
+      "precision": {
+        "oracle": 85.667744038,
+        "source_mean": 86.075963291,
+        "zero": 87.468633431,
+        "local": 91.283398078
+      }
+    },
+    "Lung+Pancreatic": {
+      "rho": 0.816666667,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 74.087471511,
+        "source_mean": 74.230078356,
+        "zero": 82.343743035,
+        "local": 85.953161684
+      },
+      "precision": {
+        "oracle": 82.536582306,
+        "source_mean": 83.288638603,
+        "zero": 86.028084616,
+        "local": 90.183553662
+      }
+    },
+    "Lung+Prostate": {
+      "rho": 0.883333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 83.20134913,
+        "source_mean": 83.202518223,
+        "zero": 84.844318344,
+        "local": 90.404473221
+      },
+      "precision": {
+        "oracle": 88.268720014,
+        "source_mean": 88.457543501,
+        "zero": 89.058547435,
+        "local": 93.92415428
+      }
+    },
+    "Lung+Stomach": {
+      "rho": 0.816666667,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 80.659093128,
+        "source_mean": 80.669315814,
+        "zero": 84.420261755,
+        "local": 89.314388
+      },
+      "precision": {
+        "oracle": 80.466802504,
+        "source_mean": 81.033767854,
+        "zero": 87.214712729,
+        "local": 88.935095614
+      }
+    },
+    "Lung+Thyroid": {
+      "rho": 0.816666667,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 57.056117142,
+        "source_mean": 57.084921959,
+        "zero": 59.027431747,
+        "local": 65.747372947
+      },
+      "precision": {
+        "oracle": 78.840667853,
+        "source_mean": 79.707257695,
+        "zero": 81.399103389,
+        "local": 82.832116465
+      }
+    },
+    "Ovarian+Pancreatic": {
+      "rho": 0.733333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 75.691124317,
+        "source_mean": 75.935857071,
+        "zero": 85.415337335,
+        "local": 87.083316235
+      },
+      "precision": {
+        "oracle": 84.718390319,
+        "source_mean": 85.334939734,
+        "zero": 88.186877794,
+        "local": 91.697860362
+      }
+    },
+    "Ovarian+Prostate": {
+      "rho": 0.816666667,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 84.506803905,
+        "source_mean": 84.512574879,
+        "zero": 87.159498702,
+        "local": 91.239097196
+      },
+      "precision": {
+        "oracle": 89.458102645,
+        "source_mean": 89.634193392,
+        "zero": 90.539933169,
+        "local": 94.254841856
+      }
+    },
+    "Ovarian+Stomach": {
+      "rho": 0.733333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 81.654138002,
+        "source_mean": 81.698543046,
+        "zero": 86.708049999,
+        "local": 90.074973924
+      },
+      "precision": {
+        "oracle": 82.628822757,
+        "source_mean": 83.15030847,
+        "zero": 89.028794887,
+        "local": 91.668688591
+      }
+    },
+    "Ovarian+Thyroid": {
+      "rho": 0.733333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 72.335368332,
+        "source_mean": 72.343338619,
+        "zero": 75.79061008,
+        "local": 81.961307041
+      },
+      "precision": {
+        "oracle": 83.241827671,
+        "source_mean": 83.839497468,
+        "zero": 85.766463273,
+        "local": 90.062281566
+      }
+    },
+    "Pancreatic+Prostate": {
+      "rho": 0.816666667,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 77.947852827,
+        "source_mean": 78.064744587,
+        "zero": 85.555553519,
+        "local": 87.788134824
+      },
+      "precision": {
+        "oracle": 87.509236195,
+        "source_mean": 87.835842129,
+        "zero": 89.575754584,
+        "local": 93.822075007
+      }
+    },
+    "Pancreatic+Stomach": {
+      "rho": 0.733333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 70.962754512,
+        "source_mean": 71.353755263,
+        "zero": 85.146388354,
+        "local": 85.506284066
+      },
+      "precision": {
+        "oracle": 76.266123305,
+        "source_mean": 77.499536341,
+        "zero": 88.034144569,
+        "local": 91.406173531
+      }
+    },
+    "Pancreatic+Thyroid": {
+      "rho": 0.733333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 49.415618335,
+        "source_mean": 49.91699805,
+        "zero": 68.961425283,
+        "local": 69.279120522
+      },
+      "precision": {
+        "oracle": 79.107554787,
+        "source_mean": 80.235019426,
+        "zero": 84.029900702,
+        "local": 88.988665482
+      }
+    },
+    "Prostate+Stomach": {
+      "rho": 0.816666667,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 83.050069981,
+        "source_mean": 83.061323087,
+        "zero": 86.917158529,
+        "local": 90.70116189
+      },
+      "precision": {
+        "oracle": 86.5759031,
+        "source_mean": 86.75996405,
+        "zero": 90.558578583,
+        "local": 93.759229667
+      }
+    },
+    "Prostate+Thyroid": {
+      "rho": 0.816666667,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 72.482402464,
+        "source_mean": 72.488061557,
+        "zero": 74.680936576,
+        "local": 83.126573762
+      },
+      "precision": {
+        "oracle": 85.727753901,
+        "source_mean": 86.042286854,
+        "zero": 86.994767797,
+        "local": 92.572680498
+      }
+    },
+    "Stomach+Thyroid": {
+      "rho": 0.733333333,
+      "sign_agree": 9,
+      "nonzero": 9,
+      "site": {
+        "oracle": 69.054975854,
+        "source_mean": 69.075387731,
+        "zero": 75.14218404,
+        "local": 79.038245043
+      },
+      "precision": {
+        "oracle": 75.69520692,
+        "source_mean": 76.672257797,
+        "zero": 85.335416634,
+        "local": 87.975121401
+      }
+    }
+  },
+  "pancreas": {
+    "Singapore_HR": [
+      1.26,
+      1.04,
+      1.53
+    ],
+    "Japan_OR": 0.61,
+    "Korea_OR": 0.663544216
+  }
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeloBench · When a better model still loses</title>
+<style>
+:root{--paper:#faf9f6;--ink:#132a32;--sub:#495e63;--line:#cbd4d1;--teal:#006e65;--wash:#e0eee9;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{max-width:790px;margin:auto;padding:36px 20px 52px}
+header{display:flex;justify-content:space-between;align-items:center;font:700 12px ui-monospace,monospace;letter-spacing:1px;color:var(--teal);border-top:3px solid;padding-top:13px}
+h1{font:500 clamp(34px,6vw,58px)/1.03 Georgia,serif;letter-spacing:-.035em;margin:38px 0 14px;max-width:660px}
+h2{font-size:19px;letter-spacing:-.025em;margin:0}p{margin:0;color:var(--sub);max-width:680px}
+nav{display:inline-flex;margin:27px 0 10px;padding:4px;background:var(--wash);border-radius:9px;position:relative}
+label{padding:7px 14px;border-radius:6px;font-weight:600;font-size:14px;cursor:pointer;position:relative}
+input{position:absolute;width:1px;height:1px;clip-path:inset(50%)}input:focus-visible+label{outline:2px solid var(--ink);outline-offset:3px}
+label:before{content:"";position:absolute;inset:0;background:var(--paper);border-radius:6px;opacity:0}label span{position:relative}input:checked+label:before{opacity:1}
+.views{display:grid}.view{grid-area:1/1}.second,main:has(#tissues:checked) .first{opacity:0;pointer-events:none;visibility:hidden}
+main:has(#tissues:checked) .second{opacity:1;pointer-events:auto;visibility:visible}
+section{border-top:1px solid var(--line);margin-top:24px;padding-top:18px}section p,small,.axis,.guide{color:var(--sub);font-size:13px}
+.row,.axis{display:grid;grid-template-columns:31% 1fr 12% 21%;align-items:center;gap:6px;font-size:14px;min-height:38px;font-variant-numeric:tabular-nums}
+.axis{display:flex;justify-content:space-between;margin:6px calc(33% + 12px) 0 calc(31% + 6px);font-size:11px;min-height:25px}
+.rail{height:38px;position:relative;background:linear-gradient(90deg,transparent calc(50% - .5px),var(--sub) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px))}
+.rail:before,.rail i,.rail b{content:"";position:absolute;top:50%;background:var(--teal)}
+.rail:before{left:0;right:0;height:1px;background:var(--line)}
+.rail i{height:3px;left:var(--lo);right:calc(100% - var(--hi));margin-top:-1px}
+.rail b{left:var(--x);width:10px;height:10px;border-radius:50%;margin:-4.5px 0 0 -5px;outline:1.5px solid var(--paper)}
+strong,small{text-align:right}
+footer{padding:20px;background:var(--wash);border-radius:10px;margin-top:20px}footer p{margin-top:10px;font-size:14px}
+@media(max-width:610px){main{padding:18px 15px 30px}.row{grid-template-columns:1fr auto;gap:0 4px;padding:6px 0}.rail{grid-row:2;grid-column:1/-1;height:18px}.axis{margin:8px 0 0}.row small{grid-row:3;grid-column:1/-1;font-size:11px}.row strong{grid-area:1/2}header{font-size:10px}h1{margin-top:25px}label{padding:6px 9px}footer{padding:15px}}
+@media(prefers-reduced-motion:no-preference){@keyframes enter{from{opacity:0;transform:translateY(3px)}}article{animation:enter .2s ease-out}label:before{transition:opacity .18s}.view{transition:opacity .2s,visibility .2s}}
+@supports not selector(:has(*)){nav{display:none}.views{display:block}.second{opacity:1;visibility:visible}}
+@media print{nav{display:none}.views{display:block}main .views .view{opacity:1!important;visibility:visible!important}section{break-inside:avoid}}
+
+@view-transition{navigation:auto}
+header{view-transition-name:study-header}
+::view-transition-group(study-header){animation:none}
+::view-transition-group(root){animation-duration:.2s}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){animation:none}}
+.row.loss{--teal:#984328}
+.row strong{color:var(--teal)}
+section p{margin-top:6px}
+.rail{background:linear-gradient(90deg,transparent calc(75% - .5px),var(--sub) calc(75% - .5px) calc(75% + .5px),transparent calc(75% + .5px))}
+.axis{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:0;position:relative}
+.axis span{position:absolute;left:75%;transform:translateX(-50%)}
+.axis em{position:absolute;right:0;font-style:normal}
+.guide{margin-top:12px}
+h1{text-wrap:balance}a{color:var(--teal)}
+@media(max-width:610px){label{font-size:13px}}
+</style>
+<main><header><span>BIOTWINBENCH / TELOBENCH</span><span>16 DONORS</span></header>
+<article>
+<h1>When a better model still loses</h1>
+<p>Can DNA changes tell us which of two blood cell colonies has longer telomeres? We added a count of one kind of mutation, a C to T change at a CpG site. We trained on one study and tested on the other, then reversed direction.</p>
+<nav aria-label="Choose eligible pairs"><input type="radio" name="view" id="controls" checked><label for="controls"><span>Mix cell groups</span></label><input type="radio" name="view" id="tissues"><label for="tissues"><span>Match cell groups</span></label></nav>
+<p class="guide">Reduction in squared error for the log length difference. Right of zero is better. Lines show paired 95% bootstrap intervals by donor.</p>
+<div class="views"><div class="view first"><section><h2>Leukemia study</h2><p>9 donors · 830 colonies · Allow differences in BCR::ABL1 status</p>
+<div class="axis"><i>−60%</i><span>0</span><em>+20%</em></div>
+<div class="row gain"><span>vs. total substitutions</span><div class="rail" aria-hidden="true" style="--lo:77.969%;--hi:87.393%;--x:83.149%"><i></i><b></b></div><strong>+6.52%</strong><small>+2.37 to +9.91</small></div><div class="row loss"><span>vs. equal lengths</span><div class="rail" aria-hidden="true" style="--lo:51.541%;--hi:78.174%;--x:64.709%"><i></i><b></b></div><strong>−8.23%</strong><small>−18.77 to +2.54</small></div></section><section><h2>Lymphocyte study</h2><p>7 donors · 717 colonies · Allow differences in cell type</p>
+<div class="axis"><i>−60%</i><span>0</span><em>+20%</em></div>
+<div class="row gain"><span>vs. total substitutions</span><div class="rail" aria-hidden="true" style="--lo:80.708%;--hi:88.436%;--x:85.844%"><i></i><b></b></div><strong>+8.68%</strong><small>+4.57 to +10.75</small></div><div class="row loss"><span>vs. equal lengths</span><div class="rail" aria-hidden="true" style="--lo:19.469%;--hi:50.116%;--x:28.055%"><i></i><b></b></div><strong>−37.56%</strong><small>−44.42 to −19.91</small></div></section><p class="guide">Allow different cell groups within each donor and sampling context. This sensitivity check includes smaller cell groups.</p></div><div class="view second"><section><h2>Leukemia study</h2><p>9 donors · 822 colonies · Match on BCR::ABL1 status</p>
+<div class="axis"><i>−60%</i><span>0</span><em>+20%</em></div>
+<div class="row loss"><span>vs. total substitutions</span><div class="rail" aria-hidden="true" style="--lo:63.204%;--hi:79.155%;--x:70.388%"><i></i><b></b></div><strong>−3.69%</strong><small>−9.44 to +3.32</small></div><div class="row loss"><span>vs. equal lengths</span><div class="rail" aria-hidden="true" style="--lo:61.739%;--hi:82.538%;--x:71.398%"><i></i><b></b></div><strong>−2.88%</strong><small>−10.61 to +6.03</small></div></section><section><h2>Lymphocyte study</h2><p>7 donors · 704 colonies · Match on cell type</p>
+<div class="axis"><i>−60%</i><span>0</span><em>+20%</em></div>
+<div class="row gain"><span>vs. total substitutions</span><div class="rail" aria-hidden="true" style="--lo:70.282%;--hi:78.971%;--x:77.105%"><i></i><b></b></div><strong>+1.68%</strong><small>−3.77 to +3.18</small></div><div class="row loss"><span>vs. equal lengths</span><div class="rail" aria-hidden="true" style="--lo:49.803%;--hi:72.302%;--x:59.253%"><i></i><b></b></div><strong>−12.60%</strong><small>−20.16 to −2.16</small></div></section><p class="guide">Primary test. Only compare colonies in the same cell group. Refit each model with this rule applied to its training data too.</p></div></div>
+<footer><h2>Which comparison matters?</h2>
+<p>The first model uses sequencing depth and total substitutions. The second simply predicts equal telomere lengths. The extra count helps against the first model when groups are mixed. Predicting equal lengths still has lower average error in both studies.</p>
+<p>These are estimates from the same sampling period. They cannot tell us how fast a person is aging. <a href="README.md">Methods and data sources</a></p></footer>
+</article></main></html>

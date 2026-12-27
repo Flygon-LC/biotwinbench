@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Good ranking, wrong odds · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+body{background:#f8f7f0;color:#152f32;margin:0 auto;padding:0 20px 32px;max-width:916px;font:16px/1.45 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0 15px;view-transition-name:brand;border-bottom:1px solid #aab8b0}
+header b{font-size:20px;letter-spacing:-.04em}
+header span,small{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase}
+h1,h2,.number{font:400 clamp(38px,5.6vw,60px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:27px 0 14px}
+h2{font-size:32px;margin:0}
+p{margin:10px 0}.intro{font-size:18px;max-width:735px}
+input{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:22px 0 12px}
+label{cursor:pointer;font-size:14px;font-weight:600;text-align:center;padding:10px 4px;border-radius:8px;border:1px solid #b6c4ba;position:relative;isolation:isolate;touch-action:manipulation}
+label:before{content:"";position:absolute;inset:0;background:#b9e6db;z-index:-1;border-radius:inherit;opacity:0;transition:opacity .18s}
+.pages,.bars{display:grid}
+.pages{background:#182639;color:#fffdf6;border-radius:17px;padding:19px 27px}
+.view,.barpage{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s}
+.view{display:grid;grid-template-columns:1fr 1.5fr;gap:30px;align-items:center;font-size:15px}
+#raw:checked~.tabs label[for="raw"]:before{opacity:1}
+#raw:focus-visible~.tabs label[for="raw"]{outline:3px solid #bb5024}
+#raw:checked~.pages .raw{opacity:1;visibility:visible;transition-delay:0s}
+#scaled:checked~.tabs label[for="scaled"]:before{opacity:1}
+#scaled:focus-visible~.tabs label[for="scaled"]{outline:3px solid #bb5024}
+#scaled:checked~.pages .scaled{opacity:1;visibility:visible;transition-delay:0s}
+#refit:checked~.tabs label[for="refit"]:before{opacity:1}
+#refit:focus-visible~.tabs label[for="refit"]{outline:3px solid #bb5024}
+#refit:checked~.pages .refit{opacity:1;visibility:visible;transition-delay:0s}
+#cap:checked~.tabs label[for="cap"]:before{opacity:1}
+#cap:focus-visible~.tabs label[for="cap"]{outline:3px solid #bb5024}
+#cap:checked~.pages .cap{opacity:1;visibility:visible;transition-delay:0s}
+#repeat:checked~.tabs label[for="repeat"]:before{opacity:1}
+#repeat:focus-visible~.tabs label[for="repeat"]{outline:3px solid #bb5024}
+#repeat:checked~.bars .repeat{opacity:1;visibility:visible;transition-delay:0s}
+#regression:checked~.tabs label[for="regression"]:before{opacity:1}
+#regression:focus-visible~.tabs label[for="regression"]{outline:3px solid #bb5024}
+#regression:checked~.bars .regression{opacity:1;visibility:visible;transition-delay:0s}
+
+.number{font-size:64px;margin:10px 0;color:#8ee6d0}
+.ci,.call,.pair span{font:12px/1.5 ui-monospace,monospace}
+.ci{color:#b2ded4}svg{display:block;width:100%;font:14px system-ui,sans-serif;fill:#d2e1de}.view div{min-width:0}.legend{font-size:14px;text-align:center;display:flex;justify-content:space-around}.legend b{color:#8ee6d0}.legend span{color:#ffd28d}
+.caption,footer{font-size:14px;color:#42595a}.caption{max-width:795px}
+section{padding:26px 0 12px;margin-top:24px;border-top:1px solid #aab8b0}
+section .tabs{grid-template-columns:1fr 1fr}.bars{background:#e2ece4;border-radius:16px;padding:16px 23px}
+.pair{display:grid;grid-template-columns:1.25fr 1fr 1fr;border-bottom:1px solid #bccdc1;gap:7px;align-items:center;padding:9px 0;text-align:right}
+.pair>:first-child{text-align:left}
+.pair strong{font:400 30px Georgia,serif;color:#095748}
+.pair span{display:block;font-size:12px;color:#3d5c52}
+.barpage p{max-width:680px;margin:16px 0 2px}
+footer{border-top:1px solid #aab8b0;margin-top:18px;padding:15px 0}
+a{color:#105146;text-underline-offset:3px}a:hover{color:#0a685a}
+@media(max-width:770px){
+body{padding:0 12px 24px;max-width:510px}.intro{font-size:16px}header span,small{font-size:10px}
+.tabs{grid-template-columns:1fr 1fr}.pages,.bars{padding:15px}.view{grid-template-columns:1fr;gap:12px;grid-template-rows:auto 1fr;align-items:start}
+.number{font-size:47px}.legend{font-size:12px}
+.pair{font-size:13px;grid-template-columns:1fr 1fr 1fr}.pair span{font-size:10px}.pair strong{font-size:21px}.barpage p{font-size:14px}
+h2{font-size:28px}label{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){main{animation:enter .2s ease-out}@keyframes enter{from{opacity:0;transform:translateY(3px)}}::view-transition-group(*){animation-duration:.2s}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){transition:none!important;animation:none!important}}
+.plot{align-self:center}.number{font-variant-numeric:tabular-nums}.box{border-left:4px solid #bd7758;padding:1px 16px;margin:18px 0}.scale{font-size:13px}.pair{grid-template-columns:1.1fr 1fr 1fr}.pair small{letter-spacing:0}.pair strong{font-variant-numeric:tabular-nums}
+</style></head>
+<body><header><b>BioTwinBench</b><span>TeloBench · Research</span></header>
+<main>
+<h1>Good ranking, wrong odds</h1>
+<p class="intro">We taught a model to predict a lab test from the amount of telomere DNA in a tumor compared with normal tissue. We used 180 childhood tumors to fit one equation, then tried it unchanged in two more cancers.</p>
+<div class="box"><p><b>In melanoma the model ranked 85% of positive–negative pairs correctly.</b> Yet its average prediction was three times the observed positive rate. A model can put samples in the right order and still give poor probabilities.</p></div>
+<small>01 &nbsp; / &nbsp; Same equation, new diseases</small>
+<h2>How often was the test positive?</h2>
+<p>Researchers measured C-circles, rings of DNA associated with an alternative way for tumor cells to maintain telomeres. Both measurements came from the same tumor.</p>
+<div class="bars"><div class="pair"><small>Test group</small><small>Predicted</small><small>Observed</small></div><div class="pair"><b>PanNET<span>32 of 86</span></b><strong>30.8%</strong><strong>37.2%</strong></div><div class="pair"><b>Melanoma<span>11 of 81</span></b><strong>40.9%</strong><strong>13.6%</strong></div></div>
+<p class="caption">The equation reduced squared probability error by 49% in pancreatic neuroendocrine tumors (PanNET). In melanoma, error rose 45%. Each comparison is against a constant set to that group’s actual positive rate, a number unavailable in advance.</p>
+<section><small>02 &nbsp; / &nbsp; Run a different test</small>
+<h2>Does the pattern of repeats help?</h2>
+<p>Now use one of the two new cancers to predict the other. Compare the amount of telomere DNA relative to normal tissue with the proportions of 19 different DNA repeats in the tumor. Switch how much the models know about the group they are predicting.</p>
+</section>
+<input type="radio" name="chapter" id="raw" checked><input type="radio" name="chapter" id="scaled" ><input type="radio" name="chapter" id="refit" ><input type="radio" name="chapter" id="cap" ><div class="tabs"><label for="raw">No adjustment</label><label for="scaled">Adjust odds</label><label for="refit">Match rates</label><label for="cap">Equal mix</label></div>
+<div class="pages"><div class="view raw"><div><small>Predicting each group</small><h2 style="margin:14px 0">Use the original fit</h2><p>The model sees only the training group’s results. Both error reductions stay positive across the 95% ranges.</p></div><div class="plot"><svg role="img" aria-label="Error reduction compared with amount alone" viewBox="0 0 354 207"><path stroke="#99b2b8" d="M92 26V175 M18 175H337" stroke-dasharray="3 4"/><text x="33.0" y="197" text-anchor="middle">-20%</text><text x="92.0" y="197" text-anchor="middle">0%</text><text x="151.0" y="197" text-anchor="middle">20%</text><text x="210.0" y="197" text-anchor="middle">40%</text><text x="269.0" y="197" text-anchor="middle">60%</text><text x="328.0" y="197" text-anchor="middle">80%</text><text x="10" y="27">PanNET</text><text x="340" y="27" fill="#85e4cc" text-anchor="end">55.1% less error</text><path stroke="#85e4cc" stroke-width="4" d="M154.6391789705 52 H291.77616412000003"/><circle cx="254.527418708" cy="52" r="7" fill="#fff" stroke="#182639" stroke-width="2"/><path stroke="#85e4cc" stroke-width="2" d="M154.6391789705 46 v12"/><text x="154.6391789705" y="74" text-anchor="middle">21.2%</text><path stroke="#85e4cc" stroke-width="2" d="M291.77616412000003 46 v12"/><text x="291.77616412000003" y="74" text-anchor="middle">67.7%</text><text x="10" y="107">Melanoma</text><text x="340" y="107" fill="#85e4cc" text-anchor="end">45.6% less error</text><path stroke="#85e4cc" stroke-width="4" d="M158.431821425 132 H300.909327776"/><circle cx="226.58892052550001" cy="132" r="7" fill="#fff" stroke="#182639" stroke-width="2"/><path stroke="#85e4cc" stroke-width="2" d="M158.431821425 126 v12"/><text x="158.431821425" y="154" text-anchor="middle">22.5%</text><path stroke="#85e4cc" stroke-width="2" d="M300.909327776 126 v12"/><text x="300.909327776" y="154" text-anchor="middle">70.8%</text></svg></div></div><div class="view scaled"><div><small>Predicting each group</small><h2 style="margin:14px 0">Assume a shift in frequency</h2><p>Correct each model’s odds using the true positive rates in both groups. This assumes the measurements within each class behave the same way across cancers.</p></div><div class="plot"><svg role="img" aria-label="Error reduction compared with amount alone" viewBox="0 0 354 207"><path stroke="#99b2b8" d="M92 26V175 M18 175H337" stroke-dasharray="3 4"/><text x="33.0" y="197" text-anchor="middle">-20%</text><text x="92.0" y="197" text-anchor="middle">0%</text><text x="151.0" y="197" text-anchor="middle">20%</text><text x="210.0" y="197" text-anchor="middle">40%</text><text x="269.0" y="197" text-anchor="middle">60%</text><text x="328.0" y="197" text-anchor="middle">80%</text><text x="10" y="27">PanNET</text><text x="340" y="27" fill="#ffd18b" text-anchor="end">38.1% less error</text><path stroke="#ffd18b" stroke-width="4" d="M74.4832526725 52 H266.557193677"/><circle cx="204.322860877" cy="52" r="7" fill="#fff" stroke="#182639" stroke-width="2"/><path stroke="#ffd18b" stroke-width="2" d="M74.4832526725 46 v12"/><text x="74.4832526725" y="74" text-anchor="middle">−5.9%</text><path stroke="#ffd18b" stroke-width="2" d="M266.557193677 46 v12"/><text x="266.557193677" y="74" text-anchor="middle">59.2%</text><text x="10" y="107">Melanoma</text><text x="340" y="107" fill="#85e4cc" text-anchor="end">38.1% less error</text><path stroke="#85e4cc" stroke-width="4" d="M113.7468720975 132 H264.97542884050006"/><circle cx="204.540300834" cy="132" r="7" fill="#fff" stroke="#182639" stroke-width="2"/><path stroke="#85e4cc" stroke-width="2" d="M113.7468720975 126 v12"/><text x="113.7468720975" y="154" text-anchor="middle">7.4%</text><path stroke="#85e4cc" stroke-width="2" d="M264.97542884050006 126 v12"/><text x="264.97542884050006" y="154" text-anchor="middle">58.6%</text></svg></div></div><div class="view refit"><div><small>Predicting each group</small><h2 style="margin:14px 0">Give away the answer on average</h2><p>Shift each model’s predictions until its average matches the test group’s true rate. Both ranges now cross zero. This check uses the test labels.</p></div><div class="plot"><svg role="img" aria-label="Error reduction compared with amount alone" viewBox="0 0 354 207"><path stroke="#99b2b8" d="M92 26V175 M18 175H337" stroke-dasharray="3 4"/><text x="33.0" y="197" text-anchor="middle">-20%</text><text x="92.0" y="197" text-anchor="middle">0%</text><text x="151.0" y="197" text-anchor="middle">20%</text><text x="210.0" y="197" text-anchor="middle">40%</text><text x="269.0" y="197" text-anchor="middle">60%</text><text x="328.0" y="197" text-anchor="middle">80%</text><text x="10" y="27">PanNET</text><text x="340" y="27" fill="#ffd18b" text-anchor="end">28.4% less error</text><path stroke="#ffd18b" stroke-width="4" d="M27.22866540049999 52 H253.7192355575"/><circle cx="175.8667230085" cy="52" r="7" fill="#fff" stroke="#182639" stroke-width="2"/><path stroke="#ffd18b" stroke-width="2" d="M27.22866540049999 46 v12"/><text x="27.22866540049999" y="74" text-anchor="middle">−22.0%</text><path stroke="#ffd18b" stroke-width="2" d="M253.7192355575 46 v12"/><text x="253.7192355575" y="74" text-anchor="middle">54.8%</text><text x="10" y="107">Melanoma</text><text x="340" y="107" fill="#ffd18b" text-anchor="end">28.8% less error</text><path stroke="#ffd18b" stroke-width="4" d="M82.31389344749999 132 H247.34763622650001"/><circle cx="176.8930453545" cy="132" r="7" fill="#fff" stroke="#182639" stroke-width="2"/><path stroke="#ffd18b" stroke-width="2" d="M82.31389344749999 126 v12"/><text x="82.31389344749999" y="154" text-anchor="middle">−3.3%</text><path stroke="#ffd18b" stroke-width="2" d="M247.34763622650001 126 v12"/><text x="247.34763622650001" y="154" text-anchor="middle">52.7%</text></svg></div></div><div class="view cap"><div><small>Predicting each group</small><h2 style="margin:14px 0">Weight both classes equally</h2><p>Use only the training frequency to adjust predictions to a 50% prior. Give positives and negatives equal total weight when scoring.</p></div><div class="plot"><svg role="img" aria-label="Error reduction compared with amount alone" viewBox="0 0 354 207"><path stroke="#99b2b8" d="M92 26V175 M18 175H337" stroke-dasharray="3 4"/><text x="33.0" y="197" text-anchor="middle">-20%</text><text x="92.0" y="197" text-anchor="middle">0%</text><text x="151.0" y="197" text-anchor="middle">20%</text><text x="210.0" y="197" text-anchor="middle">40%</text><text x="269.0" y="197" text-anchor="middle">60%</text><text x="328.0" y="197" text-anchor="middle">80%</text><text x="10" y="27">PanNET</text><text x="340" y="27" fill="#ffd18b" text-anchor="end">35.6% less error</text><path stroke="#ffd18b" stroke-width="4" d="M68.5126514435 52 H261.615131483"/><circle cx="197.0227338535" cy="52" r="7" fill="#fff" stroke="#182639" stroke-width="2"/><path stroke="#ffd18b" stroke-width="2" d="M68.5126514435 46 v12"/><text x="68.5126514435" y="74" text-anchor="middle">−8.0%</text><path stroke="#ffd18b" stroke-width="2" d="M261.615131483 46 v12"/><text x="261.615131483" y="74" text-anchor="middle">57.5%</text><text x="10" y="107">Melanoma</text><text x="340" y="107" fill="#85e4cc" text-anchor="end">34.5% less error</text><path stroke="#85e4cc" stroke-width="4" d="M126.3661294005 132 H280.778055363"/><circle cx="193.8903734675" cy="132" r="7" fill="#fff" stroke="#182639" stroke-width="2"/><path stroke="#85e4cc" stroke-width="2" d="M126.3661294005 126 v12"/><text x="126.3661294005" y="154" text-anchor="middle">11.6%</text><path stroke="#85e4cc" stroke-width="2" d="M280.778055363 126 v12"/><text x="280.778055363" y="154" text-anchor="middle">64.0%</text></svg></div></div></div>
+<p class="caption">Each dot shows the percentage reduction in squared error from using the pattern alone instead of the amount alone. The lines cover the middle 95% of 2,000 resamples with both models fitted again. A line crossing zero leaves the direction uncertain.</p>
+<section><small>03 &nbsp; / &nbsp; Simplify the model</small>
+<h2>Do we need all 19 measurements?</h2>
+<p>Compare the pattern with a single repeat selected on the training group. Lower error is better.</p>
+<input type="radio" name="contrast" id="repeat" checked><input type="radio" name="contrast" id="regression" ><div class="tabs"><label for="repeat">No adjustment</label><label for="regression">Match rates</label></div>
+<div class="bars"><div class="barpage repeat"><div class="pair"><small>Test group</small><small>One repeat</small><small>All 19</small></div><div class="pair"><b>PanNET</b><strong>0.195</strong><strong>0.115</strong></div><p>Error reduction 41.1% (95% range −5.3% to 59.7%).</p><div class="pair"><b>Melanoma</b><strong>0.177</strong><strong>0.128</strong></div><p>Error reduction 27.6% (95% range −23.1% to 58.4%).</p></div><div class="barpage regression"><div class="pair"><small>Test group</small><small>One repeat</small><small>All 19</small></div><div class="pair"><b>PanNET</b><strong>0.142</strong><strong>0.093</strong></div><p>Error reduction 34.9% (95% range −22.2% to 59.6%).</p><div class="pair"><b>Melanoma</b><strong>0.084</strong><strong>0.065</strong></div><p>Error reduction 22.2% (95% range −0.2% to 43.0%).</p></div></div>
+<div class="box"><p><b>The result depends on the comparison.</b> Using the repeat pattern helped against total content in both directions before adjusting for positive rates. We couldn’t establish that all 19 measurements improve on one well-chosen repeat.</p></div>
+<p class="caption">The original researchers already studied these repeat patterns. This retrospective analysis tests how the predictions travel. It cannot predict whether someone will develop cancer, measure DNA copying errors or establish the safety of changing telomerase activity.</p></section></main>
+<footer>BioTwinBench · Unranked research<br><a href="README.md">Methods and replay</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6007693/">Lee et al.</a> · <a href="https://doi.org/10.1038/s41467-021-21247-8">Hartlieb et al.</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10326481/">Stundon et al.</a></footer></body></html>

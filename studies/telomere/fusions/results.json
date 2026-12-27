@@ -1,0 +1,984 @@
+{
+  "plan": "664c4f51dbe4889b1ff9d20b2a3f0d427384d2ef4eec8682e0f6a6a61dc31ce8",
+  "assay": {
+    "Panc-Endocrine": {
+      "n": 53,
+      "positive": 23,
+      "models": {
+        "content": {
+          "auc": 0.918841,
+          "brier": 0.224356
+        },
+        "strong": {
+          "auc": 0.898551,
+          "brier": 0.171066
+        },
+        "directions": {
+          "auc": 0.96087,
+          "brier": 0.196591
+        },
+        "total": {
+          "auc": 0.902899,
+          "brier": 0.169404
+        },
+        "full": {
+          "auc": 0.904348,
+          "brier": 0.163821
+        }
+      },
+      "full_over_strong": {
+        "gain": 0.007245,
+        "interval": [
+          0.003337,
+          0.012119
+        ],
+        "swap_p": 0.0016,
+        "refit_ci": [
+          -0.020873,
+          0.03116
+        ],
+        "draws": 2000,
+        "pass": false
+      }
+    },
+    "Skin-Melanoma": {
+      "n": 42,
+      "positive": 7,
+      "models": {
+        "content": {
+          "auc": 0.840816,
+          "brier": 0.207494
+        },
+        "strong": {
+          "auc": 0.677551,
+          "brier": 0.151063
+        },
+        "directions": {
+          "auc": 0.763265,
+          "brier": 0.157096
+        },
+        "total": {
+          "auc": 0.763265,
+          "brier": 0.145641
+        },
+        "full": {
+          "auc": 0.759184,
+          "brier": 0.143881
+        }
+      },
+      "full_over_strong": {
+        "gain": 0.007183,
+        "interval": [
+          -0.005258,
+          0.021327
+        ],
+        "swap_p": 0.5366,
+        "refit_ci": [
+          -0.026233,
+          0.062425
+        ],
+        "draws": 2000,
+        "pass": false
+      }
+    }
+  },
+  "matched": {
+    "blood": {
+      "fusion": {
+        "n": 1604,
+        "pairs": 755,
+        "mse": 0.890015,
+        "linked": 0.835482,
+        "reduction_pct": 6.127192,
+        "swap_p": 0.0002,
+        "gain": 0.054533,
+        "interval": [
+          0.02835,
+          0.079809
+        ]
+      },
+      "chr9": {
+        "n": 1604,
+        "pairs": 755,
+        "mse": 0.085093,
+        "linked": 0.084729,
+        "reduction_pct": 0.427978,
+        "swap_p": 0.0034,
+        "gain": 0.000364,
+        "interval": [
+          -0.000312,
+          0.001025
+        ]
+      }
+    },
+    "tissue": {
+      "fusion": {
+        "n": 427,
+        "pairs": 188,
+        "mse": 0.927007,
+        "linked": 0.871498,
+        "reduction_pct": 5.987948,
+        "swap_p": 0.0002,
+        "gain": 0.055509,
+        "interval": [
+          0.014974,
+          0.097774
+        ]
+      },
+      "chr9": {
+        "n": 427,
+        "pairs": 188,
+        "mse": 0.076554,
+        "linked": 0.075853,
+        "reduction_pct": 0.916246,
+        "swap_p": 0.473,
+        "gain": 0.000701,
+        "interval": [
+          -0.000944,
+          0.002387
+        ]
+      }
+    }
+  },
+  "extra": {
+    "TF": {
+      "Blood": [
+        -0.243975,
+        0.563988
+      ],
+      "Serum": [
+        -0.146385,
+        0.74256
+      ]
+    },
+    "9_endogenous": {
+      "Blood": [
+        0.309524,
+        0.461806
+      ],
+      "Serum": [
+        0.619048,
+        0.11498
+      ]
+    }
+  },
+  "source": {
+    "counts": {
+      "PCAWG": 1604,
+      "CPTAC": 438,
+      "TARGET": 119,
+      "GTEx": 255,
+      "TOPMed": 304,
+      "KPGP": 99
+    },
+    "rank": [
+      6,
+      6
+    ],
+    "scores": {
+      "PCAWG/GTEx": {
+        "technical": [
+          0.50222,
+          0.275133
+        ],
+        "rates": [
+          0.670398,
+          0.23851
+        ],
+        "both": [
+          0.530043,
+          0.269494
+        ]
+      },
+      "PCAWG/TOPMed": {
+        "technical": [
+          0.288428,
+          0.335705
+        ],
+        "rates": [
+          0.581327,
+          0.244163
+        ],
+        "both": [
+          0.320931,
+          0.33176
+        ]
+      },
+      "PCAWG/KPGP": {
+        "technical": [
+          0.110437,
+          0.456431
+        ],
+        "rates": [
+          0.59697,
+          0.245706
+        ],
+        "both": [
+          0.169116,
+          0.43811
+        ]
+      },
+      "CPTAC/GTEx": {
+        "technical": [
+          0.021219,
+          0.527652
+        ],
+        "rates": [
+          0.504396,
+          0.242499
+        ],
+        "both": [
+          0.02737,
+          0.51096
+        ]
+      },
+      "CPTAC/TOPMed": {
+        "technical": [
+          0.023755,
+          0.450879
+        ],
+        "rates": [
+          0.595327,
+          0.240893
+        ],
+        "both": [
+          0.076379,
+          0.437109
+        ]
+      },
+      "CPTAC/KPGP": {
+        "technical": [
+          0.018795,
+          0.449818
+        ],
+        "rates": [
+          0.593077,
+          0.24491
+        ],
+        "both": [
+          0.117638,
+          0.422466
+        ]
+      },
+      "TARGET/GTEx": {
+        "technical": [
+          0.44551,
+          0.278716
+        ],
+        "rates": [
+          0.570769,
+          0.244554
+        ],
+        "both": [
+          0.492173,
+          0.276583
+        ]
+      },
+      "TARGET/TOPMed": {
+        "technical": [
+          0.196733,
+          0.368065
+        ],
+        "rates": [
+          0.50105,
+          0.258366
+        ],
+        "both": [
+          0.242011,
+          0.378008
+        ]
+      },
+      "TARGET/KPGP": {
+        "technical": [
+          0.158391,
+          0.333928
+        ],
+        "rates": [
+          0.494101,
+          0.280093
+        ],
+        "both": [
+          0.296834,
+          0.341847
+        ]
+      }
+    }
+  },
+  "checks": {
+    "TRANSPORT.md": "93325d408f9979b1079dbe10ec769f910661674e8d9cb81c1b32347b4ef12eee",
+    "ORIGIN.md": "db8600e236518afcc6924161da5419d378c451b5ad02ab73a1341216b8f595f0",
+    "PEERS.md": "b199c7decd3c19e56fe795c58791fed900dedf72ab7520b4ed265e2313145c9f"
+  },
+  "ridge": {
+    "blood": {
+      "project": {
+        "n": 1604,
+        "projects": 41,
+        "pct": 11.281152,
+        "bounds": [
+          5.682789,
+          15.775317
+        ],
+        "improve": 30,
+        "omit_min": 9.210183,
+        "paired_n": 1572,
+        "swap_p": 0.0002,
+        "swap_loss_increase": 0.081562,
+        "raw": {
+          "n": 1604,
+          "projects": 41,
+          "pct": 15.449499,
+          "bounds": [
+            3.868373,
+            47.339994
+          ],
+          "improve": 27,
+          "omit_min": 5.100227
+        },
+        "within": {
+          "n": 1545,
+          "projects": 35,
+          "pct": 3.936106,
+          "bounds": [
+            -0.393052,
+            7.392275
+          ],
+          "improve": 20,
+          "omit_min": 2.508928
+        }
+      },
+      "histology": {
+        "n": 1604,
+        "projects": 41,
+        "pct": 7.565993,
+        "bounds": [
+          3.296087,
+          11.157243
+        ],
+        "improve": 29,
+        "omit_min": 6.49571
+      },
+      "cross": {
+        "n": 1604,
+        "projects": 41,
+        "pct": 6.458947,
+        "bounds": [
+          3.730617,
+          9.450804
+        ],
+        "improve": 32,
+        "omit_min": 5.059125,
+        "paired_n": 1572,
+        "swap_p": 0.0002,
+        "swap_loss_increase": 0.032269,
+        "raw": {
+          "n": 1604,
+          "projects": 41,
+          "pct": 9.197421,
+          "bounds": [
+            1.242613,
+            31.051201
+          ],
+          "improve": 29,
+          "omit_min": 1.616483
+        },
+        "within": {
+          "n": 1545,
+          "projects": 35,
+          "pct": 3.087717,
+          "bounds": [
+            0.924539,
+            4.821485
+          ],
+          "improve": 24,
+          "omit_min": 2.338692
+        }
+      },
+      "chr9": {
+        "n": 1604,
+        "projects": 41,
+        "pct": -0.547976,
+        "bounds": [
+          -3.02077,
+          1.784708
+        ],
+        "improve": 21,
+        "omit_min": -1.042325
+      },
+      "chr9_input": {
+        "n": 1604,
+        "projects": 41,
+        "pct": -1.212687,
+        "bounds": [
+          -2.683492,
+          0.02033
+        ],
+        "improve": 15,
+        "omit_min": -1.608693
+      },
+      "direction": {
+        "n": 1604,
+        "projects": 41,
+        "pct": -0.025688,
+        "bounds": [
+          -0.503002,
+          0.349134
+        ],
+        "improve": 21,
+        "omit_min": -0.104944
+      }
+    },
+    "tissue": {
+      "project": {
+        "n": 427,
+        "projects": 27,
+        "pct": -1.908799,
+        "bounds": [
+          -13.921729,
+          3.415008
+        ],
+        "improve": 17,
+        "omit_min": -3.412181,
+        "paired_n": 404,
+        "swap_p": 0.2784,
+        "swap_loss_increase": 0.011708,
+        "raw": {
+          "n": 427,
+          "projects": 27,
+          "pct": -0.253259,
+          "bounds": [
+            -16.701356,
+            5.410152
+          ],
+          "improve": 17,
+          "omit_min": -4.300042
+        },
+        "within": {
+          "n": 362,
+          "projects": 12,
+          "pct": -2.659115,
+          "bounds": [
+            -13.961643,
+            2.589176
+          ],
+          "improve": 8,
+          "omit_min": -4.043989
+        }
+      },
+      "histology": {
+        "n": 427,
+        "projects": 27,
+        "pct": -1.172938,
+        "bounds": [
+          -13.711835,
+          4.456569
+        ],
+        "improve": 16,
+        "omit_min": -2.511447
+      },
+      "cross": {
+        "n": 427,
+        "projects": 27,
+        "pct": 1.488496,
+        "bounds": [
+          -13.683046,
+          11.048887
+        ],
+        "improve": 17,
+        "omit_min": -0.142046,
+        "paired_n": 404,
+        "swap_p": 0.0636,
+        "swap_loss_increase": 0.042316,
+        "raw": {
+          "n": 427,
+          "projects": 27,
+          "pct": 5.461752,
+          "bounds": [
+            -21.155544,
+            13.288753
+          ],
+          "improve": 18,
+          "omit_min": -3.564529
+        },
+        "within": {
+          "n": 362,
+          "projects": 12,
+          "pct": -0.094532,
+          "bounds": [
+            -10.20993,
+            6.163327
+          ],
+          "improve": 7,
+          "omit_min": -2.679049
+        }
+      },
+      "chr9": {
+        "n": 427,
+        "projects": 27,
+        "pct": 1.62246,
+        "bounds": [
+          -2.189111,
+          6.280712
+        ],
+        "improve": 12,
+        "omit_min": -0.175311
+      },
+      "chr9_input": {
+        "n": 427,
+        "projects": 27,
+        "pct": 0.197583,
+        "bounds": [
+          -2.482678,
+          2.017804
+        ],
+        "improve": 16,
+        "omit_min": -0.16154
+      },
+      "direction": {
+        "n": 427,
+        "projects": 27,
+        "pct": -0.602591,
+        "bounds": [
+          -1.519839,
+          0.035008
+        ],
+        "improve": 14,
+        "omit_min": -0.790035
+      }
+    }
+  },
+  "trees": {
+    "blood": {
+      "project": {
+        "n": 1604,
+        "projects": 41,
+        "pct": 6.92319,
+        "bounds": [
+          4.01066,
+          10.618273
+        ],
+        "improve": 30,
+        "omit_min": 5.958649
+      },
+      "histology": {
+        "n": 1604,
+        "projects": 41,
+        "pct": 6.974631,
+        "bounds": [
+          3.671029,
+          10.046628
+        ],
+        "improve": 30,
+        "omit_min": 5.797397
+      }
+    },
+    "tissue": {
+      "project": {
+        "n": 427,
+        "projects": 27,
+        "pct": 2.224181,
+        "bounds": [
+          -4.072866,
+          6.160428
+        ],
+        "improve": 17,
+        "omit_min": 1.06935
+      },
+      "histology": {
+        "n": 427,
+        "projects": 27,
+        "pct": 0.472235,
+        "bounds": [
+          -5.858173,
+          4.758437
+        ],
+        "improve": 15,
+        "omit_min": -0.993322
+      }
+    }
+  },
+  "origins": {
+    "US": {
+      "ridge": {
+        "n": 533,
+        "projects": 22,
+        "pct": 7.386486,
+        "bounds": [
+          -5.702121,
+          16.802409
+        ],
+        "improve": 17,
+        "omit_min": 4.157403,
+        "mse": [
+          0.959562,
+          1.019732,
+          0.944409
+        ],
+        "within": {
+          "n": 507,
+          "projects": 19,
+          "pct": -3.532853,
+          "bounds": [
+            -9.238071,
+            1.127969
+          ],
+          "improve": 8,
+          "omit_min": -4.534121
+        },
+        "refit_ci": [
+          -9.594601,
+          16.330949
+        ]
+      },
+      "tree": {
+        "n": 533,
+        "projects": 22,
+        "pct": 11.027992,
+        "bounds": [
+          3.310224,
+          16.74467
+        ],
+        "improve": 15,
+        "omit_min": 9.496132,
+        "mse": [
+          0.959562,
+          1.009174,
+          0.897883
+        ],
+        "within": {
+          "n": 507,
+          "projects": 19,
+          "pct": -1.502983,
+          "bounds": [
+            -6.747931,
+            3.080638
+          ],
+          "improve": 7,
+          "omit_min": -2.917822
+        }
+      }
+    },
+    "other": {
+      "ridge": {
+        "n": 1071,
+        "projects": 19,
+        "pct": 5.061392,
+        "bounds": [
+          2.12906,
+          8.058034
+        ],
+        "improve": 16,
+        "omit_min": 3.733215,
+        "mse": [
+          1.276742,
+          1.232777,
+          1.170381
+        ],
+        "within": {
+          "n": 1038,
+          "projects": 16,
+          "pct": 0.056224,
+          "bounds": [
+            -2.19851,
+            1.45605
+          ],
+          "improve": 8,
+          "omit_min": -0.581676
+        },
+        "refit_ci": [
+          -3.931353,
+          15.577756
+        ]
+      },
+      "tree": {
+        "n": 1071,
+        "projects": 19,
+        "pct": 6.82173,
+        "bounds": [
+          3.611069,
+          10.51495
+        ],
+        "improve": 16,
+        "omit_min": 5.657208,
+        "mse": [
+          1.276742,
+          1.218505,
+          1.135382
+        ],
+        "within": {
+          "n": 1038,
+          "projects": 16,
+          "pct": 2.694309,
+          "bounds": [
+            1.030968,
+            4.295455
+          ],
+          "improve": 11,
+          "omit_min": 2.335106
+        }
+      }
+    }
+  },
+  "peers": {
+    "US": {
+      "ridge": {
+        "mse": [
+          1.005691,
+          0.924579,
+          0.899071,
+          0.965455,
+          0.991934
+        ],
+        "self": {
+          "n": 507,
+          "projects": 19,
+          "pct": 8.065278,
+          "bounds": [
+            -5.112973,
+            17.741527
+          ],
+          "improve": 15,
+          "omit_min": 4.648951
+        },
+        "peers": {
+          "n": 507,
+          "projects": 19,
+          "pct": 10.601694,
+          "bounds": [
+            0.687211,
+            17.819464
+          ],
+          "improve": 14,
+          "omit_min": 8.025897
+        },
+        "self_over_peers": {
+          "n": 507,
+          "projects": 19,
+          "pct": -2.837209,
+          "bounds": [
+            -7.411992,
+            1.049515
+          ],
+          "improve": 8,
+          "omit_min": -3.710878
+        },
+        "centered": {
+          "n": 507,
+          "projects": 19,
+          "pct": -2.742635,
+          "bounds": [
+            -7.353491,
+            0.673924
+          ],
+          "improve": 8,
+          "omit_min": -3.63622
+        },
+        "centered_within": {
+          "n": 507,
+          "projects": 19,
+          "pct": -3.635457,
+          "bounds": [
+            -9.796753,
+            1.020484
+          ],
+          "improve": 8,
+          "omit_min": -4.724746
+        }
+      },
+      "tree": {
+        "mse": [
+          0.994181,
+          0.885162,
+          0.875363,
+          0.967375,
+          0.998196
+        ],
+        "self": {
+          "n": 507,
+          "projects": 19,
+          "pct": 10.965725,
+          "bounds": [
+            2.377265,
+            16.955342
+          ],
+          "improve": 13,
+          "omit_min": 9.150319
+        },
+        "peers": {
+          "n": 507,
+          "projects": 19,
+          "pct": 11.951403,
+          "bounds": [
+            6.164622,
+            16.318862
+          ],
+          "improve": 16,
+          "omit_min": 10.411048
+        },
+        "self_over_peers": {
+          "n": 507,
+          "projects": 19,
+          "pct": -1.119471,
+          "bounds": [
+            -5.721038,
+            2.807814
+          ],
+          "improve": 7,
+          "omit_min": -2.361579
+        },
+        "centered": {
+          "n": 507,
+          "projects": 19,
+          "pct": -3.186043,
+          "bounds": [
+            -7.65917,
+            0.188176
+          ],
+          "improve": 7,
+          "omit_min": -3.956759
+        },
+        "centered_within": {
+          "n": 507,
+          "projects": 19,
+          "pct": -2.892452,
+          "bounds": [
+            -8.689085,
+            1.537875
+          ],
+          "improve": 7,
+          "omit_min": -3.863378
+        }
+      }
+    },
+    "other": {
+      "ridge": {
+        "mse": [
+          1.244239,
+          1.179066,
+          1.179662,
+          1.285606,
+          1.292411
+        ],
+        "self": {
+          "n": 1038,
+          "projects": 16,
+          "pct": 5.238015,
+          "bounds": [
+            2.441181,
+            8.084535
+          ],
+          "improve": 13,
+          "omit_min": 3.908673
+        },
+        "peers": {
+          "n": 1038,
+          "projects": 16,
+          "pct": 5.190146,
+          "bounds": [
+            2.747274,
+            8.388797
+          ],
+          "improve": 14,
+          "omit_min": 3.719191
+        },
+        "self_over_peers": {
+          "n": 1038,
+          "projects": 16,
+          "pct": 0.050489,
+          "bounds": [
+            -1.617002,
+            1.136309
+          ],
+          "improve": 8,
+          "omit_min": -0.44669
+        },
+        "centered": {
+          "n": 1038,
+          "projects": 16,
+          "pct": -0.529349,
+          "bounds": [
+            -2.084439,
+            0.309113
+          ],
+          "improve": 8,
+          "omit_min": -0.880487
+        },
+        "centered_within": {
+          "n": 1038,
+          "projects": 16,
+          "pct": -0.768152,
+          "bounds": [
+            -2.730685,
+            0.460265
+          ],
+          "improve": 8,
+          "omit_min": -1.121521
+        }
+      },
+      "tree": {
+        "mse": [
+          1.231893,
+          1.142356,
+          1.167493,
+          1.289278,
+          1.268157
+        ],
+        "self": {
+          "n": 1038,
+          "projects": 16,
+          "pct": 7.268265,
+          "bounds": [
+            4.349442,
+            10.896168
+          ],
+          "improve": 13,
+          "omit_min": 6.153355
+        },
+        "peers": {
+          "n": 1038,
+          "projects": 16,
+          "pct": 5.227674,
+          "bounds": [
+            2.534841,
+            8.56592
+          ],
+          "improve": 13,
+          "omit_min": 4.06903
+        },
+        "self_over_peers": {
+          "n": 1038,
+          "projects": 16,
+          "pct": 2.153151,
+          "bounds": [
+            0.856647,
+            3.71435
+          ],
+          "improve": 11,
+          "omit_min": 1.842732
+        },
+        "centered": {
+          "n": 1038,
+          "projects": 16,
+          "pct": 1.638233,
+          "bounds": [
+            0.821409,
+            2.604368
+          ],
+          "improve": 13,
+          "omit_min": 1.448497
+        },
+        "centered_within": {
+          "n": 1038,
+          "projects": 16,
+          "pct": 1.958839,
+          "bounds": [
+            0.328027,
+            3.297308
+          ],
+          "improve": 14,
+          "omit_min": 1.032965
+        }
+      }
+    }
+  }
+}

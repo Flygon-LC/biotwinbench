@@ -1,0 +1,8 @@
+# Follow-up after seeing the main scores
+
+The fixed-coefficient intervals omit training uncertainty. The two-group swap standard failed in controls. Keep that decision unchanged.
+
+1. Repeat the swaps under global minimum total pair distance using all rows except one in the odd group (choose the omission to minimize distance). Report both groups. Matching uses only the two base inputs. Also report how often loss increases under 500 seeded random partitions into disjoint pairs of near neighbours using the closest remaining match to a random person. These checks change the pairs and cannot rescue the original test.
+2. Redraw both Brazilian groups independently with replacement 2000 times. Select the penalty again on the opposite group in each draw, holding out all copies of a row together. US estimates still fixed. 
+3. Give the controls local data. For every row in each group, fit a native-kb model using all other rows of that group. Compare nested ridge on age and qPCR, age and flow, all three and all degree-two terms for each set. Use training-only normalization. Calibrate the fixed US score with a fitted intercept and slope using only the other rows. Include unweighted assay average with the same calibration and the raw flow reading. Report paired descriptive errors without treating overlapping folds as independent. Compare each to an outcome-informed oracle given either qPCR alone or age and qPCR. Report leverage of the single largest reduction.
+4. Reverse the direction using published US correlations for scoring with no US rows or converted outputs. Fit each regression by averaging the Brazilian within-panel correlations with equal weight. This is reuse of development data in the other direction.

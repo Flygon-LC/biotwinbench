@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeloBench · When a better model still loses</title>
+<style>@style@
+@view-transition{navigation:auto}
+header{view-transition-name:study-header}
+::view-transition-group(study-header){animation:none}
+::view-transition-group(root){animation-duration:.2s}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){animation:none}}
+.row.loss{--teal:#984328}
+.row strong{color:var(--teal)}
+section p{margin-top:6px}
+.rail{background:linear-gradient(90deg,transparent calc(75% - .5px),var(--sub) calc(75% - .5px) calc(75% + .5px),transparent calc(75% + .5px))}
+.axis{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:0;position:relative}
+.axis span{position:absolute;left:75%;transform:translateX(-50%)}
+.axis em{position:absolute;right:0;font-style:normal}
+.guide{margin-top:12px}
+h1{text-wrap:balance}a{color:var(--teal)}
+@media(max-width:610px){label{font-size:13px}}
+</style>
+<main><header><span>BIOTWINBENCH / TELOBENCH</span><span>16 DONORS</span></header>
+<article>
+<h1>When a better model still loses</h1>
+<p>Can DNA changes tell us which of two blood cell colonies has longer telomeres? We added a count of one kind of mutation, a C to T change at a CpG site. We trained on one study and tested on the other, then reversed direction.</p>
+<nav aria-label="Choose eligible pairs"><input type="radio" name="view" id="controls" checked><label for="controls"><span>Mix cell groups</span></label><input type="radio" name="view" id="tissues"><label for="tissues"><span>Match cell groups</span></label></nav>
+<p class="guide">Reduction in squared error for the log length difference. Right of zero is better. Lines show paired 95% bootstrap intervals by donor.</p>
+<div class="views">@panels@</div>
+<footer><h2>Which comparison matters?</h2>
+<p>The first model uses sequencing depth and total substitutions. The second simply predicts equal telomere lengths. The extra count helps against the first model when groups are mixed. Predicting equal lengths still has lower average error in both studies.</p>
+<p>These are estimates from the same sampling period. They cannot tell us how fast a person is aging. <a href="README.md">Methods and data sources</a></p></footer>
+</article></main></html>

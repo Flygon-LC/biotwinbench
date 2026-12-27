@@ -1,0 +1,153 @@
+{
+  "plan": "bd964f419cf43a3a904e8602193b6c10244b1241eb4820a880babf2c9c19f4b8",
+  "sturm_age_ceiling_fit": {
+    "intercept_pdl": 45.69555555555554,
+    "slope_pdl_per_year": 0.0
+  },
+  "empirical_per_division_rates": {
+    "usa_sturm_dividing_trajectories": {
+      "n": 57,
+      "mean": -0.017365746221443698,
+      "median": -0.017191336773051596,
+      "iqr": [
+        -0.022138758586713863,
+        -0.010130066518830324
+      ]
+    },
+    "czech_dental_pulp_lineages": {
+      "n": 10,
+      "mean": -0.017250363764913474,
+      "median": -0.011849104871798664,
+      "iqr": [
+        -0.02534676627462367,
+        -0.0004150913907920292
+      ]
+    },
+    "korea_prefix_p1_to_p3": {
+      "n": 14,
+      "mean": -0.03414088720400848,
+      "median": -0.03134322498126567,
+      "iqr": [
+        -0.048113942834698095,
+        -0.015561463701170798
+      ]
+    },
+    "korea_future_p3_to_pk": {
+      "n": 32,
+      "mean": -0.03054450451346831,
+      "median": -0.022591161516433998,
+      "iqr": [
+        -0.03873111421229115,
+        -0.016553598792055493
+      ]
+    },
+    "korea_full_p1_to_last": {
+      "n": 14,
+      "mean": -0.02973863306430993,
+      "median": -0.028489673712960635,
+      "iqr": [
+        -0.03888855067493813,
+        -0.02032199540210075
+      ]
+    },
+    "korea_last_paired_cpdl": {
+      "n": 14,
+      "mean": 21.728571428571428,
+      "median": 22.6,
+      "iqr": [
+        17.0,
+        25.3
+      ]
+    }
+  },
+  "usa_division_kinematics": {
+    "hayflick_div_mse": 27.578377400695427,
+    "hayflick_div_rmse": 5.251511915695843,
+    "hayflick_div_bias": -0.008345056968228681,
+    "linear_div_mse": 285.63076475552555,
+    "linear_div_rmse": 16.900614330713708,
+    "linear_div_bias": 7.676200146096903,
+    "div_mse_reduction_pct": 90.34474545334777,
+    "dividing_tert_neg_improved": 48,
+    "dividing_tert_neg_total": 57,
+    "log_ts_traj_mse": {
+      "hayflick_gated_denoised": 0.056271780654297596,
+      "single_anchor_hayflick": 0.06117932593068771,
+      "empirical_bayes_single_anchor": 0.10738182482523913
+    }
+  },
+  "korea_audit": {
+    "division_kinematics": {
+      "models": {
+        "hayflick_gated": {
+          "donor_div_mse": 42.09830382370972,
+          "donor_div_rmse": 6.488320570356379,
+          "donor_div_bias": 5.019337167478624
+        },
+        "sturm_linear_division": {
+          "donor_div_mse": 161.13843267791714,
+          "donor_div_rmse": 12.694031380058785,
+          "donor_div_bias": 8.72825080032013
+        },
+        "age_hayflick_gated": {
+          "donor_div_mse": 24.366489796351928,
+          "donor_div_rmse": 4.936242477467241,
+          "donor_div_bias": 3.90889812286031
+        }
+      },
+      "hayflick_reduction_vs_linear_pct": 73.87444874317745,
+      "age_hayflick_reduction_vs_linear_pct": 84.87853618071638,
+      "donors_improved_hayflick_vs_linear": 14,
+      "donors_improved_age_vs_fixed_hayflick": 14,
+      "bootstrap": {
+        "draws": 5000,
+        "valid": 5000,
+        "hayflick_vs_linear_interval": [
+          58.861064122865095,
+          87.50605880952752
+        ],
+        "age_hayflick_vs_linear_interval": [
+          68.16581686942632,
+          94.72194654663885
+        ]
+      }
+    },
+    "three_term_log_tl_decomposition": {
+      "hayflick_gated": {
+        "total_mse": 0.030636766259803216,
+        "div_kinematics_term": 0.009216313857431376,
+        "known_division_rate_term": 0.05293033649941255,
+        "bias_cancellation_cross_term": -0.03150988409704071,
+        "max_identity_gap": 4.5102810375396984e-17
+      },
+      "sturm_linear_division": {
+        "total_mse": 0.02644424214345821,
+        "div_kinematics_term": 0.035277012021036634,
+        "known_division_rate_term": 0.05293033649941255,
+        "bias_cancellation_cross_term": -0.06176310637699098,
+        "max_identity_gap": 1.6653345369377348e-16
+      },
+      "age_hayflick_gated": {
+        "total_mse": 0.03490035838040792,
+        "div_kinematics_term": 0.0053344006092853865,
+        "known_division_rate_term": 0.05293033649941255,
+        "bias_cancellation_cross_term": -0.023364378728290003,
+        "max_identity_gap": 1.6653345369377348e-16
+      }
+    },
+    "anchor_and_shrinkage": {
+      "mean_denoised_anchor_upward_shift_log_kb": 0.05813330395234538,
+      "tau_pdl": 20.0,
+      "single_anchor_age_hayflick_mse": 0.018833819062068845,
+      "empirical_bayes_hayflick_mse": 0.020200855308395094,
+      "empirical_bayes_age_hayflick_mse": 0.018122475558487002
+    }
+  },
+  "czech_mitotic_slowdown": {
+    "n_lineages": 10,
+    "pearson_r_log_pdt_ratio_vs_log_ts_change": -0.6003510205304945,
+    "two_sided_permutation_p": 0.0655934406559344,
+    "mean_log_ts_change_pdt_ge_50h": -0.5095444333538998,
+    "mean_log_ts_change_pdt_lt_50h": -0.04448749736962052
+  }
+}

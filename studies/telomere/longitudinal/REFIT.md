@@ -1,0 +1,5 @@
+# Refitting the smallest functional connection
+
+This is an exploratory extension after seeing every original CRELES comparison. No new test set. The initial linear model gained about 3% for the functional pair in both regions. The quadratic version reversed it. The standalone grip comparison reversed across regions. This motivates testing just two measures, disability and cognitive impairment, as predictors of one another. Evaluate transfer, report both measures and test sensitivity to removing baseline proxy interviews. Do not interpret this as a telomere effect.
+
+Use the identical feature and visit rules as the original refits. For each target and fold independently, compare an own-history fit and a paired fit. Let inner folds choose linear versus quadratic at the same time as the penalty. Include a second comparison with education and baseline proxy status controlled, on the same training and test records. Test whether adding T/S helps the pair after adding the original technical controls on both sides. Keep all outcomes and the original findings regardless of the result. The observed scores here can justify an outside test only.

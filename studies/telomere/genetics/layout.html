@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One mismatch, half the error · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+:root{--ink:#112e38;--line:#ced6cb;--gold:#ffb780;--mint:#86f2c2;--muted:#506266;background:#f6f5ed;color:var(--ink);font:16px/1.52 system-ui,sans-serif}
+body{margin:auto;max-width:912px;padding:0 22px 42px}
+header,footer,.spread{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding:19px 0;border-bottom:1px solid var(--line);view-transition-name:brand}
+header b{font-size:23px;letter-spacing:-.055em}
+small,.num,.axis,.id{font:600 13px/1.45 ui-monospace,monospace}
+small{letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+@keyframes in{from{opacity:0;transform:translateY(3px)}}
+main{animation:in .2s ease-out}
+h1,h2{font-weight:640;line-height:1.04;letter-spacing:-.045em}
+h1{font-size:clamp(31px,5.3vw,49px);text-wrap:balance;margin:34px 0 14px}h2{font-size:30px;margin:0 0 16px}
+p{margin:10px 0;max-width:72ch}.lead{font-size:clamp(17px,2.2vw,20px);margin-bottom:24px}
+.board{background:var(--ink);color:white;border-radius:17px;padding:24px 28px;font-variant-numeric:tabular-nums}
+.board small,.axis,.id,.note{color:#bed6d7}
+button{position:relative;isolation:isolate;padding:9px 4px;border-radius:8px;border:1px solid #6e999a;background:transparent;color:white;cursor:pointer;font:inherit;font-weight:600;transition:transform .18s,opacity .18s}
+button:before{content:"";position:absolute;inset:0;background:#31616a;border-radius:7px;opacity:0;transition:opacity .2s;z-index:-1}
+button[aria-pressed=true]:before{opacity:1}button:hover{opacity:.83;transform:translateY(-1px)}
+button:active{transform:scale(.98)}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.choices{display:none;grid-template-columns:repeat(5,1fr);gap:7px;margin:13px 0 18px}.ready .choices{display:grid}
+.line{display:grid;grid-template-columns:112px 1fr 76px;align-items:center;height:46px;gap:12px}
+.track{overflow:clip;position:relative;height:100%;background:linear-gradient(90deg,transparent calc(50% - .5px),#afcfca calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px));display:grid;align-items:center}
+.line:not(.scale) .track:before{content:"";position:absolute;width:100%;height:1px;background:#37535b}
+.line.uk{color:var(--gold)}.line.us{color:var(--mint)}
+.mark{width:100%;height:0;position:relative;transition:opacity .2s,transform .22s ease}
+.mark:after{content:"";position:absolute;top:-6px;left:calc(50% - 6px);width:12px;height:12px;background:currentColor;border-radius:50%}
+.range{width:100%;height:3px;background:currentColor;position:absolute;top:-1.5px;transition:transform .22s ease;opacity:.83}
+.scale{height:28px}.axis{display:flex;justify-content:space-between}
+.swap{display:grid}.swap span{grid-area:1/1;opacity:0;transform:translateY(2px);transition:transform .2s,opacity .2s;visibility:hidden}
+.ready .swap span{visibility:visible}.swap .shown{visibility:visible;opacity:1;transform:none}
+.num{text-align:right;font-size:16px}.id{margin:7px 0 0}.note{font-size:14px;margin:12px 0 2px}
+section,footer{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;margin:18px 0;font-variant-numeric:tabular-nums}
+th,td{padding:9px 0;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+a{color:#175c55;text-underline-offset:3px}
+@media(max-width:600px){body{padding:0 13px 28px}header b{font-size:20px}small{font-size:11px}.board{padding:17px 12px}.choices{gap:4px}button{font-size:12px;padding:12px 0}.line{grid-template-columns:75px 1fr 49px;gap:6px;font-size:12px}.axis{font-size:10px}.num{font-size:13px}.note{font-size:13px}.id{font-size:12px}footer{flex-wrap:wrap}td,th{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important;transform:none}button:hover,button:active{transform:none}}
+</style>
+</head><body>
+<header><b>TeloBench</b><small>BioTwinBench / Research</small></header>
+<main>
+<h1>One mismatch, half the error.</h1>
+<p class="lead">UK and US sequencing studies agreed on the direction of <b>116 of 117</b> genetic associations with telomere length. The exception near DOC2B accounted for <b>55%</b> of our model’s weighted error.</p>
+<div class="board">
+<small>Blood telomere length</small>
+<div class="choices" role="group" aria-label="Region near the variant">%%buttons%%</div>
+<div aria-live="polite" class="id swap">%%ids%%</div>
+<div id="plot">
+<div class="line scale"><span></span><div class="axis"><span>−0.20</span><span>0</span><span>+0.20</span></div></div>
+%%lines%%
+</div>
+<p class="note">Each dot shows the association per copy of the indicated allele in the study’s transformed units. Lines show approximate 95% intervals. A dash means no direct estimate here.</p>
+</div>
+<p>EUR, AFR and AMR are the US study’s genetic ancestry group labels. Both countries used sequencing. The UK also measured the same trait with a different assay, qPCR.</p>
+<section><h2>Would the mismatch repeat?</h2>
+<p>We spotted the discrepancy in the European ancestry comparison. Before reading the other two US estimates, we predicted that each would fall closer to UK qPCR than to UK sequencing. %%verdict%%</p>
+<p>%%controls%% The gene names locate variants. They do not establish a cause.</p>
+<p>How unusual was this? After scoring, we compared the 98 sites present in every group. The site near DOC2B had the largest UK–US sequencing discrepancy in EUR and AFR and the fourth largest in AMR, after accounting for the precision of each estimate.</p></section>
+<section><h2>Can location improve a forecast?</h2>
+<p>Our rule trusted sequencing near a chromosome end and averaged the two UK assays elsewhere. We refitted the models without the chromosome under test. Lower error is better.</p>
+<table><thead><tr><th>UK inputs</th><th>Error</th></tr></thead><tbody>%%table%%</tbody></table>
+<p>Location failed to beat the simpler alternatives. %%general%%</p>
+<p>These are population associations. The data cannot say how a person will age, or what would happen if we changed telomerase activity.</p></section>
+<footer><small>Retrospective · Unranked</small><a href="README.md">See the methods and replay</a></footer>
+</main>
+<script>
+(()=>{
+const states=%%states%%,buttons=[...document.querySelectorAll("button")],marks=[...document.querySelectorAll(".mark")];
+function show(i){
+ buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+ document.querySelectorAll(".swap").forEach(el=>[...el.children].forEach((s,j)=>{s.classList.toggle("shown",j===i);s.setAttribute("aria-hidden",String(j!==i))}));
+ marks.forEach((m,j)=>{let [x,w,v]=states[i][j];m.style.transform=x;m.style.opacity=v;m.querySelector(".range").style.transform=w});
+}
+buttons.forEach((b,j)=>b.addEventListener("click",()=>show(j)));
+document.body.classList.add("ready");
+})();
+</script></body></html>

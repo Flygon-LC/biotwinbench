@@ -1,0 +1,9 @@
+# Does sequencing help when another imaging study is already available?
+
+Post-scoring check. The individual imaging tables and their transfer results, including the 31% point gain over the unadjusted Wise map, are known. This follow-up uses both healthy groups symmetrically. It is a sensitivity analysis, with no blind replication.
+
+For each of Samassekou and Wise, give the model the other study's percentile ranks on the same 38 ends, along with arm type, arm size and full chromosome size. Refit with and without the fixed two-study sequencing map using the same training-only nested chromosome splits as TRANSFER.md. Include linear and quadratic fits. Compare the fixed sequencing map against each of these baselines too. Also compare to copying the other imaging study and to a flat prediction. Report paired 95% ranges on whole chromosomes for each direction and their equal-weight mean loss. Resample the same chromosome IDs together across both directions.
+
+For specificity, compare the p-minus-q contrasts on chromosomes with both ends mapped. Assign a half to a tied prediction. Exclude tied observations. Report ordering accuracy against always choosing p as shorter and against the other imaging study. Report how often the map is correct when it predicts q shorter. Quantify similarity via a paired permutation test, swapping p and q with equal probability in the sequencing map within each complete chromosome. Use the same swaps across both studies. Score the average cross product of the predicted and observed rank differences. Whole chromosomes are the units here, never people.
+
+Treat the result as a consistent incremental association only if gains from adding the sequencing map are positive for both regression forms in both directions, both pooled paired ranges exclude zero, and the paired randomization fraction is below 0.05. Retain the negative first imaging result regardless.

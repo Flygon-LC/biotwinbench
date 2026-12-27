@@ -1,0 +1,447 @@
+{
+  "plan": "462395e1de58840fbd5c6b95e7685529a6868d36459cfc240cbbc46f5029bda5",
+  "donors": 949,
+  "all": {
+    "comparisons": 2172,
+    "pairs": 1891,
+    "concordance": 0.5776838,
+    "mse": {
+      "demographic": 2.3068844,
+      "transfer": 2.2435301,
+      "pooled": 2.2501898,
+      "by_pair": 2.3729765,
+      "ridge_base": 2.3447805,
+      "ridge_joint": 2.286294
+    },
+    "disjoint": {
+      "edges": 259,
+      "positive": 147,
+      "tail": 0.00075
+    },
+    "random": {
+      "edges": 242,
+      "positive": 131,
+      "tail": 0.00435
+    },
+    "raw_gain": 4.0766124,
+    "leave_site": {
+      "leg": 2.7096338,
+      "suprapubic": 2.5584631,
+      "colon": 2.7365182,
+      "sigmoid": 2.6914241,
+      "esophagus": 2.5155745,
+      "junction": 2.6817748,
+      "cerebellum": 2.4906254,
+      "hippocampus": 2.7915755,
+      "blood": 6.8036037,
+      "pancreas": 1.4179266,
+      "stomach": 2.771772,
+      "lung": 2.3658684,
+      "thyroid": 3.1353599,
+      "kidney": 2.5055516,
+      "nerve": 2.7442452
+    },
+    "donor": {
+      "units": 640,
+      "draws": 10000,
+      "gains": {
+        "transfer_vs_demographic": {
+          "gain": 2.7463153,
+          "interval": [
+            -0.6488818,
+            5.946193
+          ],
+          "worst_drop": 1.9026928
+        },
+        "transfer_vs_pooled": {
+          "gain": 0.2959616,
+          "interval": [
+            -0.3450132,
+            1.0002392
+          ],
+          "worst_drop": 0.2037996
+        },
+        "transfer_vs_by_pair": {
+          "gain": 5.4550221,
+          "interval": [
+            2.8185523,
+            8.1017453
+          ],
+          "worst_drop": 5.2052421
+        },
+        "transfer_vs_ridge_joint": {
+          "gain": 1.870447,
+          "interval": [
+            -1.808595,
+            5.1939327
+          ],
+          "worst_drop": 1.1091525
+        },
+        "ridge_joint_vs_ridge_base": {
+          "gain": 2.4943257,
+          "interval": [
+            -0.8386292,
+            5.5968803
+          ],
+          "worst_drop": 1.708029
+        }
+      }
+    },
+    "container": {
+      "units": 119,
+      "draws": 10000,
+      "gains": {
+        "transfer_vs_demographic": {
+          "gain": 2.7463153,
+          "interval": [
+            -0.8773079,
+            7.1413355
+          ],
+          "worst_drop": 1.5655938
+        },
+        "transfer_vs_pooled": {
+          "gain": 0.2959616,
+          "interval": [
+            -0.4523991,
+            0.954111
+          ],
+          "worst_drop": 0.1024456
+        },
+        "transfer_vs_by_pair": {
+          "gain": 5.4550221,
+          "interval": [
+            2.3866855,
+            8.9834094
+          ],
+          "worst_drop": 5.023634
+        },
+        "transfer_vs_ridge_joint": {
+          "gain": 1.870447,
+          "interval": [
+            -1.8283033,
+            5.2796008
+          ],
+          "worst_drop": 1.0957454
+        },
+        "ridge_joint_vs_ridge_base": {
+          "gain": 2.4943257,
+          "interval": [
+            -1.2091048,
+            7.3947755
+          ],
+          "worst_drop": 1.1695054
+        }
+      }
+    }
+  },
+  "subsets": {
+    "plan": "9498a6543c854722dc50456d695db57269277e6a99c7582a395dfd3490f65584",
+    "donor": {
+      "all": {
+        "raw": [
+          57.7683765,
+          53.4678784,
+          62.0759615
+        ],
+        "adjusted": [
+          57.5304072,
+          53.198921,
+          61.726835
+        ],
+        "gain": [
+          2.7463153,
+          -0.6488818,
+          5.946193
+        ]
+      },
+      "strict": {
+        "raw": [
+          50.8591065,
+          40.2519623,
+          61.0170448
+        ],
+        "adjusted": [
+          53.7800687,
+          43.6571423,
+          63.6005756
+        ],
+        "gain": [
+          -0.4949536,
+          -7.0403574,
+          5.6572622
+        ]
+      },
+      "others": {
+        "raw": [
+          59.025,
+          54.3572484,
+          63.5973216
+        ],
+        "adjusted": [
+          58.2125,
+          53.5752823,
+          62.6699111
+        ],
+        "gain": [
+          3.2829282,
+          -0.4452166,
+          6.7843682
+        ]
+      },
+      "all_minus_strict": {
+        "raw": [
+          6.90927,
+          -2.2207373,
+          16.6000082
+        ],
+        "adjusted": [
+          3.7503385,
+          -5.0478983,
+          12.7725001
+        ],
+        "gain": [
+          3.2412689,
+          -2.8537174,
+          9.5316109
+        ]
+      },
+      "others_minus_strict": {
+        "raw": [
+          8.1658935,
+          -2.6067642,
+          19.5432452
+        ],
+        "adjusted": [
+          4.4324313,
+          -5.9440476,
+          15.0320141
+        ],
+        "gain": [
+          3.7778817,
+          -3.3427114,
+          11.0037718
+        ]
+      }
+    },
+    "container": {
+      "all": {
+        "raw": [
+          57.7683765,
+          53.3434112,
+          62.9697115
+        ],
+        "adjusted": [
+          57.5304072,
+          53.3044568,
+          62.2755157
+        ],
+        "gain": [
+          2.7463153,
+          -0.8773079,
+          7.1413355
+        ]
+      },
+      "strict": {
+        "raw": [
+          50.8591065,
+          39.7769395,
+          63.8721914
+        ],
+        "adjusted": [
+          53.7800687,
+          44.4444444,
+          63.4749874
+        ],
+        "gain": [
+          -0.4949536,
+          -6.6296795,
+          6.197263
+        ]
+      },
+      "others": {
+        "raw": [
+          59.025,
+          54.3897964,
+          64.476835
+        ],
+        "adjusted": [
+          58.2125,
+          53.6915627,
+          63.2013276
+        ],
+        "gain": [
+          3.2829282,
+          -0.7188132,
+          7.9681769
+        ]
+      },
+      "all_minus_strict": {
+        "raw": [
+          6.90927,
+          -3.8940687,
+          17.6044442
+        ],
+        "adjusted": [
+          3.7503385,
+          -4.3583266,
+          12.5222721
+        ],
+        "gain": [
+          3.2412689,
+          -3.1531774,
+          8.9144613
+        ]
+      },
+      "others_minus_strict": {
+        "raw": [
+          8.1658935,
+          -4.6641901,
+          20.7297985
+        ],
+        "adjusted": [
+          4.4324313,
+          -5.1124093,
+          14.7209247
+        ],
+        "gain": [
+          3.7778817,
+          -3.6277857,
+          10.4130486
+        ]
+      }
+    }
+  },
+  "age_sex": {
+    "comparisons": 337,
+    "pairs": 291,
+    "concordance": 0.5085911,
+    "mse": {
+      "demographic": 2.1293011,
+      "transfer": 2.1398402,
+      "pooled": 2.1470957,
+      "by_pair": 2.2544771,
+      "ridge_base": 2.1940452,
+      "ridge_joint": 2.2187647
+    },
+    "disjoint": {
+      "edges": 113,
+      "positive": 61,
+      "tail": 0.03965
+    },
+    "random": {
+      "edges": 108,
+      "positive": 56,
+      "tail": 0.08105
+    },
+    "raw_gain": 0.7103573,
+    "leave_site": {
+      "leg": -0.5044168,
+      "suprapubic": -0.5361296,
+      "colon": -1.1781392,
+      "sigmoid": -0.2369218,
+      "esophagus": -0.2032408,
+      "junction": -0.2890613,
+      "cerebellum": -1.6033639,
+      "hippocampus": -0.6272111,
+      "blood": 3.0593087,
+      "pancreas": -0.7241138,
+      "stomach": -0.9523693,
+      "lung": -1.6223874,
+      "thyroid": 0.5975982,
+      "kidney": -0.6177683,
+      "nerve": -0.445486
+    },
+    "donor": {
+      "units": 275,
+      "draws": 10000,
+      "gains": {
+        "transfer_vs_demographic": {
+          "gain": -0.4949536,
+          "interval": [
+            -6.8594303,
+            5.4747554
+          ],
+          "worst_drop": -1.2238591
+        },
+        "transfer_vs_pooled": {
+          "gain": 0.3379242,
+          "interval": [
+            -1.0846116,
+            1.768883
+          ],
+          "worst_drop": 0.046718
+        },
+        "transfer_vs_by_pair": {
+          "gain": 5.0848556,
+          "interval": [
+            -2.1530479,
+            12.692401
+          ],
+          "worst_drop": 4.0128631
+        },
+        "transfer_vs_ridge_joint": {
+          "gain": 3.5571401,
+          "interval": [
+            -2.7335227,
+            9.5954473
+          ],
+          "worst_drop": 2.6273317
+        },
+        "ridge_joint_vs_ridge_base": {
+          "gain": -1.1266659,
+          "interval": [
+            -7.727239,
+            5.056878
+          ],
+          "worst_drop": -2.1249035
+        }
+      }
+    },
+    "container": {
+      "units": 104,
+      "draws": 10000,
+      "gains": {
+        "transfer_vs_demographic": {
+          "gain": -0.4949536,
+          "interval": [
+            -6.7748857,
+            6.2405266
+          ],
+          "worst_drop": -1.504564
+        },
+        "transfer_vs_pooled": {
+          "gain": 0.3379242,
+          "interval": [
+            -1.196941,
+            1.5524226
+          ],
+          "worst_drop": -0.0571336
+        },
+        "transfer_vs_by_pair": {
+          "gain": 5.0848556,
+          "interval": [
+            -2.9549433,
+            13.68468
+          ],
+          "worst_drop": 3.3329835
+        },
+        "transfer_vs_ridge_joint": {
+          "gain": 3.5571401,
+          "interval": [
+            -4.298841,
+            10.0556182
+          ],
+          "worst_drop": 1.3726251
+        },
+        "ridge_joint_vs_ridge_base": {
+          "gain": -1.1266659,
+          "interval": [
+            -7.8044531,
+            6.2276715
+          ],
+          "worst_drop": -2.4983803
+        }
+      }
+    }
+  }
+}

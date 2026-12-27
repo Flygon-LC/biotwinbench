@@ -1,0 +1,13 @@
+# A different setting and endpoint
+
+This exploratory check was designed after the first NHANES comparisons and after reading the published associations in [Schweiger et al.](https://doi.org/10.1371/journal.pone.0321491), before scoring the workbook. In that paper troponin predicted the death flag in a multivariable analysis. A favorable result would be a transfer test, not discovery of the association.
+
+The [public supplementary table](https://doi.org/10.1371/journal.pone.0321491.s001) has a death flag for 367 vascular patients in Graz without individual observation times. The study selected people with both a procedure and lab measurements. Time at risk, selection and case mix can confound ranking. No absolute risk calculation, survival estimates, time-specific claims, causal interpretation or combination with the main study. No telomere or cystatin C measurement here.
+
+Fit a smaller model on the 1999–2000 expanded complete cases only, using the same 10-year label, grouped folds and penalty grid as the main study. Covariates shared across studies are age in years, sex, current smoking (smoking flag in Austria) and diabetes (either type in Austria). Include age squared and age times sex. Refit after adding log NT-proBNP, log troponin T or both, as main effects. Use the reported NT-proBNP natural log, convert Austrian troponin ng/mL to ng/L and apply the 5 ng/L reporting floor to both studies. Score only the ordering in Graz via AUC with half credit for ties. Test the pair against each smaller model. Repeat in the subset with BMI, adding BMI and BMI squared to all fits. As a sensitivity check restrict Austrian evaluation to the age range used to train.
+
+Use paired 95% percentile intervals from 1,200 independent draws of US training sampling units within strata and Austrian individuals within flag groups, conditioning on selected penalties and case counts. Keep all measurements and predictions for each person together. Do not interpret these analyses as a replication of any fixed-horizon result.
+
+## After scoring Graz
+
+The troponin model nearly matched both cardiac markers in Austria. To check whether this comparison looks similar in the United States, transfer the identical reduced fits to each expanded NHANES test sample and compare troponin alone with NT-proBNP alone above the shared inputs. Resample survey units as in the primary analysis. Pair training draws across all sites and use independent test draws. Report Austrian minus US AUC contrasts with intervals. This is an exploratory comparison of tasks. The endpoints and sampling schemes differ, so it cannot isolate a country effect.

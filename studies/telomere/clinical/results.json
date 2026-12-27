@@ -1,0 +1,1869 @@
+{
+  "plan": "3a43f9ba1521ea93123806f2cd5ba55507f3adf3f09cfe8ed441bd8b682fb83b",
+  "assay0": {
+    "main": {
+      "train": 133,
+      "test": 117,
+      "comparison": {
+        "gain": 24.46479963,
+        "range": [
+          13.56737404,
+          34.45344019
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.1433214,
+          "auc": 0.865022,
+          "gap": 0.13606172
+        },
+        "linked": {
+          "brier": 0.10825811,
+          "auc": 0.97014456,
+          "gap": 0.13744523
+        },
+        "clinical": {
+          "brier": 0.24583375,
+          "auc": 0.74544312,
+          "gap": 0.20810337
+        },
+        "length": {
+          "brier": 0.15645328,
+          "auc": 0.96008799,
+          "gap": 0.17955141
+        },
+        "clinical_length": {
+          "brier": 0.16486576,
+          "auc": 0.93243243,
+          "gap": 0.1898293
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05,
+        "clinical": 0.05,
+        "length": 0.05,
+        "clinical_length": 0.05
+      },
+      "shuffle": {
+        "tail": 0.0001,
+        "gain_vs_median": 28.88421018,
+        "movable": 117
+      },
+      "event_rate": 0.36752137,
+      "extra": {
+        "clinical_length vs clinical": {
+          "gain": 32.93607766,
+          "range": [
+            24.42135695,
+            41.73015832
+          ]
+        },
+        "linked vs clinical": {
+          "gain": 55.96287836,
+          "range": [
+            44.01720817,
+            67.99747732
+          ]
+        },
+        "linked vs length": {
+          "gain": 30.8048343,
+          "range": [
+            7.75230552,
+            51.3341111
+          ]
+        }
+      }
+    },
+    "reverse": {
+      "train": 117,
+      "test": 133,
+      "comparison": {
+        "gain": 9.28086545,
+        "range": [
+          -30.89857428,
+          40.78364562
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.08765632,
+          "auc": 0.89444444,
+          "gap": -0.11993634
+        },
+        "linked": {
+          "brier": 0.07952105,
+          "auc": 0.97407407,
+          "gap": -0.12176101
+        },
+        "clinical": {
+          "brier": 0.16226824,
+          "auc": 0.72481481,
+          "gap": -0.1743049
+        },
+        "length": {
+          "brier": 0.1350893,
+          "auc": 0.90703704,
+          "gap": -0.17955177
+        },
+        "clinical_length": {
+          "brier": 0.11377718,
+          "auc": 0.92296296,
+          "gap": -0.15465154
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05,
+        "clinical": 0.05,
+        "length": 0.05,
+        "clinical_length": 0.05
+      },
+      "shuffle": {
+        "tail": 0.0001,
+        "gain_vs_median": 42.14629794,
+        "movable": 133
+      },
+      "event_rate": 0.18796992,
+      "extra": {
+        "clinical_length vs clinical": {
+          "gain": 29.88327082,
+          "range": [
+            5.76772576,
+            50.98604968
+          ]
+        },
+        "linked vs clinical": {
+          "gain": 50.99407526,
+          "range": [
+            32.08353598,
+            67.62776537
+          ]
+        },
+        "linked vs length": {
+          "gain": 41.13445522,
+          "range": [
+            33.06502985,
+            50.42652139
+          ]
+        }
+      }
+    },
+    "primary": {
+      "train": 133,
+      "test": 91,
+      "comparison": {
+        "gain": 21.68691911,
+        "range": [
+          8.28488432,
+          33.64954259
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.12710175,
+          "auc": 0.86807732,
+          "gap": 0.11799517
+        },
+        "linked": {
+          "brier": 0.09953729,
+          "auc": 0.96551724,
+          "gap": 0.12398881
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05
+      }
+    },
+    "tert": {
+      "train": 80,
+      "test": 117,
+      "comparison": {
+        "gain": 21.1048811,
+        "range": [
+          13.32813624,
+          29.57419467
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.12471191,
+          "auc": 0.94987429,
+          "gap": 0.1294859
+        },
+        "linked": {
+          "brier": 0.09839161,
+          "auc": 0.9698303,
+          "gap": 0.12350685
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05
+      }
+    },
+    "tuned": {
+      "train": 133,
+      "test": 117,
+      "comparison": {
+        "gain": 21.59544782,
+        "range": [
+          7.22332453,
+          32.36690621
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.1380763,
+          "auc": 0.8854494,
+          "gap": 0.12104591
+        },
+        "linked": {
+          "brier": 0.10825811,
+          "auc": 0.97014456,
+          "gap": 0.13744523
+        }
+      },
+      "penalties": {
+        "base": 0.005,
+        "linked": 0.05
+      }
+    },
+    "light": {
+      "train": 133,
+      "test": 117,
+      "comparison": {
+        "gain": 25.66717861,
+        "range": [
+          13.37391472,
+          38.09383636
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.1380763,
+          "auc": 0.8854494,
+          "gap": 0.12104591
+        },
+        "linked": {
+          "brier": 0.10263601,
+          "auc": 0.96920176,
+          "gap": 0.12137099
+        }
+      },
+      "penalties": {
+        "base": 0.005,
+        "linked": 0.005
+      }
+    },
+    "heavy": {
+      "train": 133,
+      "test": 117,
+      "comparison": {
+        "gain": 17.46567231,
+        "range": [
+          13.08091504,
+          21.68947551
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.19708697,
+          "auc": 0.85245129,
+          "gap": 0.1667736
+        },
+        "linked": {
+          "brier": 0.1626644,
+          "auc": 0.96794469,
+          "gap": 0.16565526
+        }
+      },
+      "penalties": {
+        "base": 0.5,
+        "linked": 0.5
+      }
+    },
+    "normal": {
+      "train": 133,
+      "test": 91,
+      "comparison": {
+        "gain": 28.87398514,
+        "range": [
+          19.51404788,
+          38.73790754
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.17024487,
+          "auc": 0.69115497,
+          "gap": 0.12118264
+        },
+        "linked": {
+          "brier": 0.12108839,
+          "auc": 0.93274854,
+          "gap": 0.1208995
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05
+      }
+    },
+    "no_known": {
+      "train": 133,
+      "test": 93,
+      "comparison": {
+        "gain": 28.87217724,
+        "range": [
+          19.10701579,
+          38.77110092
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.16663749,
+          "auc": 0.69452347,
+          "gap": 0.11758607
+        },
+        "linked": {
+          "brier": 0.11852562,
+          "auc": 0.93314367,
+          "gap": 0.11753694
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05
+      }
+    },
+    "no_amp": {
+      "train": 133,
+      "test": 88,
+      "comparison": {
+        "gain": 24.26719996,
+        "range": [
+          13.32522501,
+          34.22698587
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.18996371,
+          "auc": 0.81369509,
+          "gap": 0.1936838
+        },
+        "linked": {
+          "brier": 0.14386483,
+          "auc": 0.95400517,
+          "gap": 0.18689657
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05
+      }
+    },
+    "typed": {
+      "train": 126,
+      "test": 115,
+      "comparison": {
+        "gain": 25.358924,
+        "range": [
+          14.31218825,
+          35.61954209
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.14526749,
+          "auc": 0.87709948,
+          "gap": 0.13768967
+        },
+        "linked": {
+          "brier": 0.10842922,
+          "auc": 0.96963824,
+          "gap": 0.13726088
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05
+      }
+    },
+    "met": true
+  },
+  "death5": {
+    "main": {
+      "train": 115,
+      "test": 98,
+      "comparison": {
+        "gain": -1.69106689,
+        "range": [
+          -6.0997866,
+          2.69081166
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.21519479,
+          "auc": 0.6851369,
+          "gap": -0.04677073
+        },
+        "linked": {
+          "brier": 0.21883388,
+          "auc": 0.66536289,
+          "gap": -0.07025682
+        },
+        "length": {
+          "brier": 0.20989307,
+          "auc": 0.69708822,
+          "gap": -0.05213507
+        },
+        "circle": {
+          "brier": 0.21992774,
+          "auc": 0.66840504,
+          "gap": -0.05291858
+        },
+        "interaction": {
+          "brier": 0.2210976,
+          "auc": 0.65840939,
+          "gap": -0.07320982
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05,
+        "length": 0.05,
+        "circle": 0.05,
+        "interaction": 0.05
+      },
+      "shuffle": {
+        "tail": 0.7545,
+        "gain_vs_median": -1.15827201,
+        "movable": 98
+      },
+      "event_rate": 0.39795918,
+      "extra": {
+        "length vs base": {
+          "gain": 2.46368305,
+          "range": [
+            -1.57620986,
+            6.46064317
+          ]
+        },
+        "circle vs base": {
+          "gain": -2.19937826,
+          "range": [
+            -4.07416051,
+            -0.42744161
+          ]
+        },
+        "linked vs circle": {
+          "gain": 0.49737226,
+          "range": [
+            -3.97674027,
+            4.83197948
+          ]
+        },
+        "linked vs length": {
+          "gain": -4.25969533,
+          "range": [
+            -8.19553418,
+            -0.6182136
+          ]
+        },
+        "interaction vs linked": {
+          "gain": -1.03444868,
+          "range": [
+            -2.11994527,
+            0.03653231
+          ]
+        }
+      }
+    },
+    "reverse": {
+      "train": 98,
+      "test": 115,
+      "comparison": {
+        "gain": 1.79175635,
+        "range": [
+          -2.36620011,
+          5.72252015
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.26291358,
+          "auc": 0.59966727,
+          "gap": 0.07526587
+        },
+        "linked": {
+          "brier": 0.25820281,
+          "auc": 0.60889292,
+          "gap": 0.06714913
+        },
+        "length": {
+          "brier": 0.25817902,
+          "auc": 0.61101028,
+          "gap": 0.07653521
+        },
+        "circle": {
+          "brier": 0.26011578,
+          "auc": 0.60087719,
+          "gap": 0.06083633
+        },
+        "interaction": {
+          "brier": 0.25874707,
+          "auc": 0.6107078,
+          "gap": 0.06339718
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05,
+        "length": 0.05,
+        "circle": 0.05,
+        "interaction": 0.05
+      },
+      "shuffle": {
+        "tail": 0.3424,
+        "gain_vs_median": 0.7155196,
+        "movable": 115
+      },
+      "event_rate": 0.50434783,
+      "extra": {
+        "length vs base": {
+          "gain": 1.80080542,
+          "range": [
+            -2.21341424,
+            5.79665504
+          ]
+        },
+        "circle vs base": {
+          "gain": 1.06415016,
+          "range": [
+            -1.99986107,
+            3.96502948
+          ]
+        },
+        "linked vs circle": {
+          "gain": 0.7354323,
+          "range": [
+            -1.4146994,
+            2.9657847
+          ]
+        },
+        "linked vs length": {
+          "gain": -0.00921501,
+          "range": [
+            -1.57714756,
+            1.58417461
+          ]
+        },
+        "interaction vs linked": {
+          "gain": -0.2107901,
+          "range": [
+            -0.93458519,
+            0.54046804
+          ]
+        }
+      }
+    },
+    "primary": {
+      "train": 115,
+      "test": 77,
+      "comparison": {
+        "gain": -1.56176921,
+        "range": [
+          -6.7281385,
+          3.62203529
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.21211672,
+          "auc": 0.70115385,
+          "gap": -0.10501083
+        },
+        "linked": {
+          "brier": 0.2154295,
+          "auc": 0.69153846,
+          "gap": -0.12580822
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05
+      }
+    },
+    "tert": {
+      "train": 66,
+      "test": 98,
+      "comparison": {
+        "gain": -1.10776954,
+        "range": [
+          -3.22472538,
+          1.03865799
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.22321091,
+          "auc": 0.64863103,
+          "gap": 0.0375232
+        },
+        "linked": {
+          "brier": 0.22568358,
+          "auc": 0.6436332,
+          "gap": 0.02848591
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05
+      }
+    },
+    "tuned": {
+      "train": 115,
+      "test": 98,
+      "comparison": {
+        "gain": 1.00193946,
+        "range": [
+          -0.98443005,
+          2.92144186
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.2221634,
+          "auc": 0.66818774,
+          "gap": -0.07023549
+        },
+        "linked": {
+          "brier": 0.21993745,
+          "auc": 0.68535419,
+          "gap": -0.07668906
+        }
+      },
+      "penalties": {
+        "base": 0.5,
+        "linked": 0.5
+      }
+    },
+    "light": {
+      "train": 115,
+      "test": 98,
+      "comparison": {
+        "gain": -4.56828907,
+        "range": [
+          -11.44000923,
+          2.40927435
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.21941536,
+          "auc": 0.68252934,
+          "gap": -0.06794344
+        },
+        "linked": {
+          "brier": 0.22943889,
+          "auc": 0.65623642,
+          "gap": -0.09549439
+        }
+      },
+      "penalties": {
+        "base": 0.005,
+        "linked": 0.005
+      }
+    },
+    "heavy": {
+      "train": 115,
+      "test": 98,
+      "comparison": {
+        "gain": 1.00193946,
+        "range": [
+          -0.98443005,
+          2.92144186
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.2221634,
+          "auc": 0.66818774,
+          "gap": -0.07023549
+        },
+        "linked": {
+          "brier": 0.21993745,
+          "auc": 0.68535419,
+          "gap": -0.07668906
+        }
+      },
+      "penalties": {
+        "base": 0.5,
+        "linked": 0.5
+      }
+    },
+    "weighted": {
+      "train": 115,
+      "test": 98,
+      "comparison": {
+        "gain": -2.26999107,
+        "range": [
+          -6.85256743,
+          2.21838069
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.20932916,
+          "auc": 0.68315019,
+          "gap": -0.04388616
+        },
+        "linked": {
+          "brier": 0.21408091,
+          "auc": 0.65783497,
+          "gap": -0.06774957
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05
+      }
+    },
+    "high": {
+      "train": 115,
+      "test": 67,
+      "comparison": {
+        "gain": -2.4316526,
+        "range": [
+          -7.30883647,
+          2.51417536
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.25611398,
+          "auc": 0.53030303,
+          "gap": -0.04505397
+        },
+        "linked": {
+          "brier": 0.26234178,
+          "auc": 0.48752228,
+          "gap": -0.07153331
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05
+      }
+    },
+    "met": false
+  },
+  "first5": {
+    "main": {
+      "train": 119,
+      "test": 106,
+      "comparison": {
+        "gain": 0.13418508,
+        "range": [
+          -1.11739912,
+          1.55032511
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.19893577,
+          "auc": 0.68631791,
+          "gap": 0.00816439
+        },
+        "linked": {
+          "brier": 0.19866883,
+          "auc": 0.67525151,
+          "gap": -1.124e-05
+        },
+        "length": {
+          "brier": 0.20010287,
+          "auc": 0.67525151,
+          "gap": 0.00784282
+        },
+        "circle": {
+          "brier": 0.19790308,
+          "auc": 0.67726358,
+          "gap": 0.00384105
+        },
+        "interaction": {
+          "brier": 0.1982513,
+          "auc": 0.67364185,
+          "gap": -0.00201566
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05,
+        "length": 0.05,
+        "circle": 0.05,
+        "interaction": 0.05
+      },
+      "shuffle": {
+        "tail": 0.3134,
+        "gain_vs_median": 0.2694917,
+        "movable": 106
+      },
+      "event_rate": 0.66981132,
+      "extra": {
+        "length vs base": {
+          "gain": -0.5866723,
+          "range": [
+            -1.53684893,
+            0.33186092
+          ]
+        },
+        "circle vs base": {
+          "gain": 0.51910547,
+          "range": [
+            -0.38008537,
+            1.51180382
+          ]
+        },
+        "linked vs circle": {
+          "gain": -0.38692896,
+          "range": [
+            -1.42839271,
+            0.70716351
+          ]
+        },
+        "linked vs length": {
+          "gain": 0.71665297,
+          "range": [
+            -0.65284476,
+            2.25633261
+          ]
+        },
+        "interaction vs linked": {
+          "gain": 0.21016083,
+          "range": [
+            -0.29194847,
+            0.76684444
+          ]
+        }
+      }
+    },
+    "reverse": {
+      "train": 106,
+      "test": 119,
+      "comparison": {
+        "gain": -0.68247437,
+        "range": [
+          -3.16091164,
+          1.61008807
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.21260619,
+          "auc": 0.5948668,
+          "gap": -0.00922087
+        },
+        "linked": {
+          "brier": 0.21405717,
+          "auc": 0.58901884,
+          "gap": 0.00107061
+        },
+        "length": {
+          "brier": 0.21397129,
+          "auc": 0.58966862,
+          "gap": -0.00759494
+        },
+        "circle": {
+          "brier": 0.21360743,
+          "auc": 0.59291748,
+          "gap": 0.00400865
+        },
+        "interaction": {
+          "brier": 0.21403726,
+          "auc": 0.59129305,
+          "gap": 0.00421608
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05,
+        "length": 0.05,
+        "circle": 0.05,
+        "interaction": 0.05
+      },
+      "shuffle": {
+        "tail": 0.488,
+        "gain_vs_median": 0.03038991,
+        "movable": 119
+      },
+      "event_rate": 0.68067227,
+      "extra": {
+        "length vs base": {
+          "gain": -0.64207957,
+          "range": [
+            -3.21618556,
+            1.90078831
+          ]
+        },
+        "circle vs base": {
+          "gain": -0.47093943,
+          "range": [
+            -2.55621822,
+            1.38560964
+          ]
+        },
+        "linked vs circle": {
+          "gain": -0.21054341,
+          "range": [
+            -1.57501237,
+            1.15978359
+          ]
+        },
+        "linked vs length": {
+          "gain": -0.04013709,
+          "range": [
+            -1.4376584,
+            1.2710085
+          ]
+        },
+        "interaction vs linked": {
+          "gain": 0.00930316,
+          "range": [
+            -0.59912102,
+            0.60564573
+          ]
+        }
+      }
+    },
+    "primary": {
+      "train": 119,
+      "test": 81,
+      "comparison": {
+        "gain": 0.50291199,
+        "range": [
+          -0.92011099,
+          2.05556888
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.20842977,
+          "auc": 0.67771883,
+          "gap": -0.01221647
+        },
+        "linked": {
+          "brier": 0.20738155,
+          "auc": 0.6770557,
+          "gap": -0.02019954
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05
+      }
+    },
+    "tert": {
+      "train": 69,
+      "test": 106,
+      "comparison": {
+        "gain": 1.82858783,
+        "range": [
+          -0.4980438,
+          4.24744562
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.21169432,
+          "auc": 0.69678068,
+          "gap": 0.11208038
+        },
+        "linked": {
+          "brier": 0.2078233,
+          "auc": 0.69577465,
+          "gap": 0.10531069
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05
+      }
+    },
+    "tuned": {
+      "train": 119,
+      "test": 106,
+      "comparison": {
+        "gain": 0.25305249,
+        "range": [
+          -0.26278612,
+          0.85495281
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.20546848,
+          "auc": 0.67867203,
+          "gap": 0.00489715
+        },
+        "linked": {
+          "brier": 0.20494853,
+          "auc": 0.67404427,
+          "gap": 0.00115802
+        }
+      },
+      "penalties": {
+        "base": 0.5,
+        "linked": 0.5
+      }
+    },
+    "light": {
+      "train": 119,
+      "test": 106,
+      "comparison": {
+        "gain": -0.24642244,
+        "range": [
+          -2.05319289,
+          1.65492138
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.19316565,
+          "auc": 0.67344064,
+          "gap": -0.00266878
+        },
+        "linked": {
+          "brier": 0.19364165,
+          "auc": 0.67887324,
+          "gap": -0.01256606
+        }
+      },
+      "penalties": {
+        "base": 0.005,
+        "linked": 0.005
+      }
+    },
+    "heavy": {
+      "train": 119,
+      "test": 106,
+      "comparison": {
+        "gain": 0.25305249,
+        "range": [
+          -0.26278612,
+          0.85495281
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.20546848,
+          "auc": 0.67867203,
+          "gap": 0.00489715
+        },
+        "linked": {
+          "brier": 0.20494853,
+          "auc": 0.67404427,
+          "gap": 0.00115802
+        }
+      },
+      "penalties": {
+        "base": 0.5,
+        "linked": 0.5
+      }
+    },
+    "weighted": {
+      "train": 119,
+      "test": 106,
+      "comparison": {
+        "gain": 0.38324964,
+        "range": [
+          -1.06689554,
+          2.01320017
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.20640513,
+          "auc": 0.68532316,
+          "gap": 0.02793291
+        },
+        "linked": {
+          "brier": 0.20561408,
+          "auc": 0.67396401,
+          "gap": 0.01842039
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05
+      }
+    },
+    "high": {
+      "train": 119,
+      "test": 72,
+      "comparison": {
+        "gain": -0.41056083,
+        "range": [
+          -1.62318805,
+          1.0937389
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.1857656,
+          "auc": 0.57458848,
+          "gap": 0.03317176
+        },
+        "linked": {
+          "brier": 0.18652828,
+          "auc": 0.54115226,
+          "gap": 0.02585518
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05
+      }
+    },
+    "met": false
+  },
+  "death3": {
+    "main": {
+      "train": 127,
+      "test": 106,
+      "comparison": {
+        "gain": 4.83893614,
+        "range": [
+          -1.88218357,
+          11.26258745
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.18528853,
+          "auc": 0.72834967,
+          "gap": 0.02491528
+        },
+        "linked": {
+          "brier": 0.17632254,
+          "auc": 0.77165033,
+          "gap": 0.00544288
+        },
+        "length": {
+          "brier": 0.17495291,
+          "auc": 0.77410131,
+          "gap": 0.01687912
+        },
+        "circle": {
+          "brier": 0.18402487,
+          "auc": 0.74775327,
+          "gap": 0.02793052
+        },
+        "interaction": {
+          "brier": 0.17742012,
+          "auc": 0.76674837,
+          "gap": 0.00197314
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05,
+        "length": 0.05,
+        "circle": 0.05,
+        "interaction": 0.05
+      },
+      "shuffle": {
+        "tail": 0.0907,
+        "gain_vs_median": 3.76725744,
+        "movable": 106
+      },
+      "event_rate": 0.32075472,
+      "extra": {
+        "length vs base": {
+          "gain": 5.57812659,
+          "range": [
+            -0.99762339,
+            12.18396727
+          ]
+        },
+        "circle vs base": {
+          "gain": 0.68199667,
+          "range": [
+            -0.02984072,
+            1.48145945
+          ]
+        },
+        "linked vs circle": {
+          "gain": 4.18548434,
+          "range": [
+            -2.452315,
+            10.39791252
+          ]
+        },
+        "linked vs length": {
+          "gain": -0.78285933,
+          "range": [
+            -3.01838056,
+            1.27386861
+          ]
+        },
+        "interaction vs linked": {
+          "gain": -0.62248398,
+          "range": [
+            -1.60806468,
+            0.25764792
+          ]
+        }
+      }
+    },
+    "reverse": {
+      "train": 106,
+      "test": 127,
+      "comparison": {
+        "gain": 5.77857337,
+        "range": [
+          -0.09565086,
+          11.50901178
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.21255486,
+          "auc": 0.63882587,
+          "gap": -0.00877217
+        },
+        "linked": {
+          "brier": 0.20027222,
+          "auc": 0.69030062,
+          "gap": -0.00734837
+        },
+        "length": {
+          "brier": 0.19985236,
+          "auc": 0.69171866,
+          "gap": -0.0050981
+        },
+        "circle": {
+          "brier": 0.21160624,
+          "auc": 0.6552751,
+          "gap": -0.02055086
+        },
+        "interaction": {
+          "brier": 0.2007531,
+          "auc": 0.6894498,
+          "gap": -0.00880917
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05,
+        "length": 0.05,
+        "circle": 0.05,
+        "interaction": 0.05
+      },
+      "shuffle": {
+        "tail": 0.0101,
+        "gain_vs_median": 6.46281124,
+        "movable": 127
+      },
+      "event_rate": 0.32283465,
+      "extra": {
+        "length vs base": {
+          "gain": 5.97610491,
+          "range": [
+            0.07745222,
+            11.8136264
+          ]
+        },
+        "circle vs base": {
+          "gain": 0.44629385,
+          "range": [
+            -2.19885804,
+            2.79163412
+          ]
+        },
+        "linked vs circle": {
+          "gain": 5.35618383,
+          "range": [
+            0.80913667,
+            10.21214478
+          ]
+        },
+        "linked vs length": {
+          "gain": -0.21008654,
+          "range": [
+            -0.6079584,
+            0.1348169
+          ]
+        },
+        "interaction vs linked": {
+          "gain": -0.24011136,
+          "range": [
+            -0.53942475,
+            0.023626
+          ]
+        }
+      }
+    },
+    "primary": {
+      "train": 127,
+      "test": 82,
+      "comparison": {
+        "gain": 2.36411809,
+        "range": [
+          -6.65359841,
+          10.66671712
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.16354001,
+          "auc": 0.74886364,
+          "gap": -0.0151187
+        },
+        "linked": {
+          "brier": 0.15967373,
+          "auc": 0.7780303,
+          "gap": -0.03762004
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05
+      }
+    },
+    "tert": {
+      "train": 77,
+      "test": 106,
+      "comparison": {
+        "gain": 3.16196125,
+        "range": [
+          -0.69286137,
+          7.2357843
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.22314327,
+          "auc": 0.66748366,
+          "gap": 0.08771723
+        },
+        "linked": {
+          "brier": 0.21608757,
+          "auc": 0.68668301,
+          "gap": 0.09026722
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05
+      }
+    },
+    "tuned": {
+      "train": 127,
+      "test": 106,
+      "comparison": {
+        "gain": 4.71749112,
+        "range": [
+          0.7465734,
+          8.52026802
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.19739881,
+          "auc": 0.74101307,
+          "gap": 0.01476567
+        },
+        "linked": {
+          "brier": 0.18808654,
+          "auc": 0.77287582,
+          "gap": 0.01192835
+        }
+      },
+      "penalties": {
+        "base": 0.5,
+        "linked": 0.5
+      }
+    },
+    "light": {
+      "train": 127,
+      "test": 106,
+      "comparison": {
+        "gain": 1.9382156,
+        "range": [
+          -6.89603413,
+          10.37616904
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.18628615,
+          "auc": 0.7246732,
+          "gap": 0.01222025
+        },
+        "linked": {
+          "brier": 0.18267552,
+          "auc": 0.76021242,
+          "gap": -0.0193565
+        }
+      },
+      "penalties": {
+        "base": 0.005,
+        "linked": 0.005
+      }
+    },
+    "heavy": {
+      "train": 127,
+      "test": 106,
+      "comparison": {
+        "gain": 4.71749112,
+        "range": [
+          0.7465734,
+          8.52026802
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.19739881,
+          "auc": 0.74101307,
+          "gap": 0.01476567
+        },
+        "linked": {
+          "brier": 0.18808654,
+          "auc": 0.77287582,
+          "gap": 0.01192835
+        }
+      },
+      "penalties": {
+        "base": 0.5,
+        "linked": 0.5
+      }
+    },
+    "weighted": {
+      "train": 127,
+      "test": 106,
+      "comparison": {
+        "gain": 4.62032094,
+        "range": [
+          -2.13835296,
+          11.07993301
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.1817855,
+          "auc": 0.73352744,
+          "gap": 0.01777695
+        },
+        "linked": {
+          "brier": 0.17338642,
+          "auc": 0.77116999,
+          "gap": -0.00095561
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05
+      }
+    },
+    "high": {
+      "train": 127,
+      "test": 74,
+      "comparison": {
+        "gain": 5.24079976,
+        "range": [
+          -2.28731201,
+          12.15226264
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.22958879,
+          "auc": 0.61590398,
+          "gap": 0.05223199
+        },
+        "linked": {
+          "brier": 0.2175565,
+          "auc": 0.69167292,
+          "gap": 0.03046993
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05
+      }
+    },
+    "met": false
+  },
+  "first3": {
+    "main": {
+      "train": 128,
+      "test": 110,
+      "comparison": {
+        "gain": -2.97697552,
+        "range": [
+          -6.05791571,
+          -0.05332469
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.23371995,
+          "auc": 0.60946429,
+          "gap": 0.10487395
+        },
+        "linked": {
+          "brier": 0.24067774,
+          "auc": 0.59107143,
+          "gap": 0.10936841
+        },
+        "length": {
+          "brier": 0.23709192,
+          "auc": 0.59714286,
+          "gap": 0.10238927
+        },
+        "circle": {
+          "brier": 0.24060045,
+          "auc": 0.59142857,
+          "gap": 0.11609192
+        },
+        "interaction": {
+          "brier": 0.24083648,
+          "auc": 0.59107143,
+          "gap": 0.1096591
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05,
+        "length": 0.05,
+        "circle": 0.05,
+        "interaction": 0.05
+      },
+      "shuffle": {
+        "tail": 0.9354,
+        "gain_vs_median": -2.00878327,
+        "movable": 110
+      },
+      "event_rate": 0.63636364,
+      "extra": {
+        "length vs base": {
+          "gain": -1.44273961,
+          "range": [
+            -3.7217681,
+            0.75934031
+          ]
+        },
+        "circle vs base": {
+          "gain": -2.94390939,
+          "range": [
+            -5.40962791,
+            -0.57136218
+          ]
+        },
+        "linked vs circle": {
+          "gain": -0.03212054,
+          "range": [
+            -1.40874981,
+            1.3766612
+          ]
+        },
+        "linked vs length": {
+          "gain": -1.51241569,
+          "range": [
+            -2.71230169,
+            -0.34819291
+          ]
+        },
+        "interaction vs linked": {
+          "gain": -0.06595681,
+          "range": [
+            -0.14834561,
+            0.01465212
+          ]
+        }
+      }
+    },
+    "reverse": {
+      "train": 110,
+      "test": 128,
+      "comparison": {
+        "gain": -1.97275384,
+        "range": [
+          -5.11712268,
+          0.96874168
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.25612753,
+          "auc": 0.54234122,
+          "gap": -0.07901172
+        },
+        "linked": {
+          "brier": 0.2611803,
+          "auc": 0.53325031,
+          "gap": -0.06261326
+        },
+        "length": {
+          "brier": 0.26121143,
+          "auc": 0.53947696,
+          "gap": -0.07780055
+        },
+        "circle": {
+          "brier": 0.25980039,
+          "auc": 0.53648817,
+          "gap": -0.0590098
+        },
+        "interaction": {
+          "brier": 0.26136415,
+          "auc": 0.53125778,
+          "gap": -0.05713326
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05,
+        "length": 0.05,
+        "circle": 0.05,
+        "interaction": 0.05
+      },
+      "shuffle": {
+        "tail": 0.7866,
+        "gain_vs_median": -1.03100894,
+        "movable": 128
+      },
+      "event_rate": 0.5703125,
+      "extra": {
+        "length vs base": {
+          "gain": -1.98490647,
+          "range": [
+            -5.21323072,
+            1.09403887
+          ]
+        },
+        "circle vs base": {
+          "gain": -1.4339946,
+          "range": [
+            -4.25893404,
+            1.14987624
+          ]
+        },
+        "linked vs circle": {
+          "gain": -0.53114268,
+          "range": [
+            -1.8000049,
+            0.68086452
+          ]
+        },
+        "linked vs length": {
+          "gain": 0.01191611,
+          "range": [
+            -2.00570918,
+            1.96670432
+          ]
+        },
+        "interaction vs linked": {
+          "gain": -0.07039108,
+          "range": [
+            -0.92891742,
+            0.80293474
+          ]
+        }
+      }
+    },
+    "primary": {
+      "train": 128,
+      "test": 85,
+      "comparison": {
+        "gain": -3.89584504,
+        "range": [
+          -6.98981547,
+          -0.90031545
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.24284491,
+          "auc": 0.58852364,
+          "gap": 0.08266812
+        },
+        "linked": {
+          "brier": 0.25230578,
+          "auc": 0.55132641,
+          "gap": 0.08489042
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05
+      }
+    },
+    "tert": {
+      "train": 78,
+      "test": 110,
+      "comparison": {
+        "gain": -4.76255184,
+        "range": [
+          -7.52966216,
+          -2.06059581
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.27225681,
+          "auc": 0.60589286,
+          "gap": 0.21730156
+        },
+        "linked": {
+          "brier": 0.28522318,
+          "auc": 0.57607143,
+          "gap": 0.23426224
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05
+      }
+    },
+    "tuned": {
+      "train": 128,
+      "test": 110,
+      "comparison": {
+        "gain": -2.08311129,
+        "range": [
+          -3.85798223,
+          -0.31965876
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.22796969,
+          "auc": 0.63410714,
+          "gap": 0.08592485
+        },
+        "linked": {
+          "brier": 0.23271855,
+          "auc": 0.60821429,
+          "gap": 0.08863005
+        }
+      },
+      "penalties": {
+        "base": 0.5,
+        "linked": 0.5
+      }
+    },
+    "light": {
+      "train": 128,
+      "test": 110,
+      "comparison": {
+        "gain": -3.05530758,
+        "range": [
+          -6.67419766,
+          0.35641903
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.24086064,
+          "auc": 0.60482143,
+          "gap": 0.11219391
+        },
+        "linked": {
+          "brier": 0.24821967,
+          "auc": 0.57571429,
+          "gap": 0.11665488
+        }
+      },
+      "penalties": {
+        "base": 0.005,
+        "linked": 0.005
+      }
+    },
+    "heavy": {
+      "train": 128,
+      "test": 110,
+      "comparison": {
+        "gain": -2.08311129,
+        "range": [
+          -3.85798223,
+          -0.31965876
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.22796969,
+          "auc": 0.63410714,
+          "gap": 0.08592485
+        },
+        "linked": {
+          "brier": 0.23271855,
+          "auc": 0.60821429,
+          "gap": 0.08863005
+        }
+      },
+      "penalties": {
+        "base": 0.5,
+        "linked": 0.5
+      }
+    },
+    "weighted": {
+      "train": 128,
+      "test": 110,
+      "comparison": {
+        "gain": -2.9738556,
+        "range": [
+          -6.06553292,
+          -0.04057352
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.23434783,
+          "auc": 0.61490634,
+          "gap": 0.10521135
+        },
+        "linked": {
+          "brier": 0.241317,
+          "auc": 0.59334143,
+          "gap": 0.1098428
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05
+      }
+    },
+    "high": {
+      "train": 128,
+      "test": 75,
+      "comparison": {
+        "gain": -1.25006975,
+        "range": [
+          -4.94447673,
+          2.41489652
+        ]
+      },
+      "scores": {
+        "base": {
+          "brier": 0.22196871,
+          "auc": 0.50428816,
+          "gap": 0.11502562
+        },
+        "linked": {
+          "brier": 0.22474348,
+          "auc": 0.51286449,
+          "gap": 0.11854737
+        }
+      },
+      "penalties": {
+        "base": 0.05,
+        "linked": 0.05
+      }
+    },
+    "met": false
+  }
+}

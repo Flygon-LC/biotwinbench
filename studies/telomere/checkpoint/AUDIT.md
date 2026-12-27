@@ -1,0 +1,8 @@
+# After scoring
+
+The weight search assigned no additional weight to either panel or the interaction. They still contribute their ordinary weight to the whole profile. Check two alternatives without using outside labels to choose settings.
+
+1. Remove both sets from the whole profile and reselect the whole-profile weight. Compare with all genes on both outside sets. Also force the smallest nonzero weight on the cross term using the full reference and compare against that same reference. Report rank errors.
+2. The secondary local calibration reduced log-scale error on the 84 exact pairs by 4.9%. Check this with a curved starting-value comparator. Refit with a quadratic log starting value, then add either the full frozen RNA forecast or a forecast from the proliferation panel alone. Compare across the same 84 pairs and all 98 exact cases. Report 2,000 paired resamples, resampling the training series and the outside series separately. Hold kernel weights fixed. In each outside resample fit calibration leaving out every copy of the evaluation person. Permute training labels 499 times and refit at fixed weight. These exploratory diagnostics cannot rescue a failed primary comparison.
+
+Independently recalculate the nested length forecasts with a direct least-squares solver on augmented matrices, and the selected kernel validation errors with explicit case deletion. Check all 720 activity allocations directly. Test people contribute no outcomes to the fit of the frozen score. Baseline ranks, probe coverage and eligibility are population dependent. The local calibration fits on other people's outcomes in the target series.

@@ -1,0 +1,7 @@
+# Stress tests for the exploratory subgroup
+
+These checks follow inspection of the shared forecasts in breast studies. They are descriptive. The main five-gene failure stands.
+
+1. Reconstruct the shared subgroup scores from the 99 training targets using direct, per-gene regression on predictions left out of training folds. Recompute both forecasts from scratch. Fit the second stage only on this subgroup, and also fit an expanded reference using separate positive and negative co-expression averages of the top 20 peers in each direction, plus the squared baseline, as extra inputs. Add the true two map features and refit. Report all losses. Use the same baseline and label eligibility rules.
+2. For the expanded refit, resample entire development people and test people separately, keeping all their genes together. Refit coefficients on the resampled fold predictions and regenerate the first-stage external predictions from resampled development rows, including reranking baseline correlations. Condition on the original development fold predictions and batch normalization. Use 500 replicates.
+3. Remove one whole chromosome arm of target genes at a time from the external score. Compare gains in the original subgroup against 999 non-telomere panels matched on arm with equal counts, without replacement within a panel. Report these descriptive comparators even if they erase specificity. No selection among the comparisons.

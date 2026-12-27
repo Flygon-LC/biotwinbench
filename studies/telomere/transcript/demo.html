@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same ages, different cells · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+:root{--ink:#172e34;--rust:#a13b22;--teal:#006759;--paper:#f9f8f2;color-scheme:light}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.55 system-ui,sans-serif}
+main{max-width:770px;width:91%;margin:auto}
+header,footer,.legend,.row,.tabs{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,.tag,button{font:600 12px/1.4 ui-monospace,monospace}
+header,.tag{text-transform:uppercase;letter-spacing:.04em;color:var(--teal)}
+header{border-bottom:1px solid #c8ccc4;padding:24px 0}
+h1,h2{font:normal clamp(38px,7vw,61px)/1.06 Georgia,serif;letter-spacing:-.04em;text-wrap:balance;margin:26px 0 15px}
+h2{font-size:clamp(29px,4.2vw,38px);margin:10px 0 15px}
+p{max-width:68ch;margin:12px 0}
+.lead{font-size:clamp(17px,2.5vw,21px)}
+section{margin:32px 0}
+.legend,small,footer{font-size:14px;color:#425a59;line-height:1.45}
+.legend{justify-content:flex-start;column-gap:20px}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;background:var(--teal);margin-right:7px;border-radius:2px}
+.legend span+span::before{background:var(--rust)}
+.cohort{display:grid;grid-template-columns:4.5em 1fr 2.4em;align-items:center;gap:10px;margin:16px 0;font-variant-numeric:tabular-nums}
+.cohort strong{text-align:right}
+.bar{height:35px;display:flex;border-radius:4px;overflow:hidden;background:var(--rust);color:white;text-align:center;font-weight:600;font-size:15px;line-height:35px}
+.bar b{background:var(--teal)}.bar i{flex:1;font-style:normal}
+.slab{padding:clamp(16px,4vw,32px);background:var(--ink);color:var(--paper);border-radius:18px}
+.slab .tag{color:#8ae3c7}
+.slab small,.slab p{color:#d0dfda}
+.tabs{margin:22px 0;justify-content:flex-start;gap:8px;display:none}
+.live .tabs{display:flex}
+button{font-size:13px;cursor:pointer;position:relative;isolation:isolate;background:transparent;color:inherit;border:1px solid #bfd0ce;padding:10px 15px;border-radius:36px}
+button::before{content:"";position:absolute;inset:0;z-index:-1;background:#365b60;border-radius:inherit;opacity:0;transition:opacity .2s}
+button[aria-pressed=true]::before{opacity:1}
+button:hover,button:focus-visible{outline:2px solid #a2ebd5;outline-offset:2px}
+.track{height:28px;position:relative;background:linear-gradient(#72898c,#72898c) center/100% 1px no-repeat;margin-bottom:17px}
+.track::after{position:absolute;content:"";height:28px;width:1px;left:25%;background:#9cb4b5}
+.track{overflow:clip}.track i{position:absolute;left:0;right:0;height:100%;z-index:1;pointer-events:none;transform:translateX(85%);transition:transform .24s ease-in-out}
+.track i::before{content:"";width:16px;height:16px;border-radius:50%;background:#9bebc9;position:absolute;top:6px;left:-8px}
+#adj{transform:translateX(8.82%)}
+#adj::before{background:#ffbd85}
+.axis{position:relative;font:13px ui-monospace,monospace;color:#deebe9;height:2em}
+.axis span{position:absolute;transform:translateX(-50%)}
+.axis span:first-child{left:0;transform:none}.axis span:nth-child(2){left:25%}.axis span:last-child{right:0;transform:none}
+.row{font-size:15px;flex-wrap:nowrap}
+.row strong,output{font:600 23px ui-monospace,monospace;color:#9bebc9}
+output{display:grid;color:#ffbd85}
+output b{grid-area:1/1;opacity:0;transition:opacity .2s cubic-bezier(.1,.9,.1,1)}
+output b.on{opacity:1;transition-timing-function:cubic-bezier(.7,0,.8,.35)}
+footer{border-top:1px solid #c8ccc4;padding:22px 0 42px}
+a{color:var(--teal);text-underline-offset:3px}
+@media(max-width:450px){body{font-size:15px}header{font-size:11px;padding:17px 0}.legend{column-gap:12px;font-size:13px}button{padding:10px}.row{font-size:14px}.row strong,output{font-size:20px}.cohort{gap:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important}::view-transition-old(*),::view-transition-new(*),::view-transition-group(*){animation:none!important}}
+</style>
+<main>
+<header><span>BioTwinBench / TeloBench</span><span>Research note 40</span></header>
+<h1>Same ages, different cells</h1>
+<p class="lead">A published analysis found more telomere RNA in older blood samples. We traced all 222 sequencing records to the original studies. Every sample aged 60 or older came from reprogrammed stem cells.</p>
+<p>Telomere RNA, or TERRA, is made from repeating DNA near chromosome ends and at some internal sites. We asked whether an age comparison could separate aging from the kind of cell measured.</p>
+<section>
+<div class="tag">01 / Source records</div>
+<h2>What went into the blood panel?</h2>
+<div class="legend"><span>Sorted T cells</span><span>Reprogrammed cells</span></div>
+<div class="cohort"><span>Under 30</span><div class="bar"><b style="width:100%">44</b></div><strong>44</strong>
+<span>30–59</span><div class="bar"><b style="width:82.58%">128</b><i>27</i></div><strong>155</strong>
+<span>60+</span><div class="bar"><i>23</i></div><strong>23</strong></div>
+<small>Bars show the mix within each age group. Counts refer to sequencing records. The 172 sorted T cell records came from 29 participants aged 24–58. The other 50 were induced pluripotent stem cells made from blood cells.</small>
+</section>
+<section class="slab">
+<div class="tag">02 / Sensitivity test</div>
+<h2>One chart, two possible answers</h2>
+<p>We found 198 plotted marks for 222 entries. Suppose the remaining 24 sit behind other marks at the same ages. One such reconstruction matches the reported correlation of 0.3141.</p>
+<p>Switch the source labels of visible readings at identical ages. Every plotted position and the pooled correlation stay fixed.</p>
+<div class="tabs"><button aria-pressed="true">Assignment A</button><button aria-pressed="false">Assignment B</button></div>
+<div class="row">All samples aged 60+ vs 30–59<strong>+2.40</strong></div>
+<div class="track"><i></i></div>
+<div class="row">After accounting for cell source<output aria-live="polite"><b class="on">−0.65</b><b aria-hidden="true">+1.40</b></output></div>
+<div class="track"><i id="adj"></i></div>
+<div class="axis"><span>−1</span><span>0</span><span>+3</span></div>
+<small>Differences in plotted TERRA units. Only reprogrammed cells span both age groups. Neither assignment measures change in older T cells.</small>
+<p><strong>Four swaps can flip the sign.</strong> Starting at −0.65, exchanging four pairs of labels takes the adjusted difference to +0.17. All 15 exchanges take it to +1.40.</p>
+<p>That reversal works for any values of the 24 missing points. Both assignments can place them all in the sorted T-cell group. We don’t know the true labels.</p>
+</section>
+<section>
+<div class="tag">03 / Separate blood PCR experiment</div>
+<h2>How much does RNA tell us about DNA length?</h2>
+<p>Across 69 plotted measurements, the correlation was <strong>−0.400</strong>. Within the two age groups combined, it fell to <strong>−0.043</strong>. Adding TERRA to a predictor that already knew the age group increased held-out squared error by 1.7%.</p>
+<p>That check uses points from a different experiment in the same paper. The sequencing panel’s source issue does not invalidate the PCR findings.</p>
+</section>
+<section>
+<div class="tag">04 / Skin fibroblasts</div>
+<h2>One result survived the stress test</h2>
+<p>In 132 skin cell lines, samples from ages 70+ had higher TERRA than ages 30–69. Even the lowest compatible difference was <strong>+3.51</strong> plotted units after accounting for platform, sex and sampling site. We allowed four unaccounted points to fall anywhere on the vertical axis.</p>
+<p>One curve with a steeper rise after 75 beat a straight line under the published correlation constraint. A quadratic curve could still win. The samples span different people, so this comparison cannot tell us when any one person’s cells will change.</p>
+</section>
+<footer><a href="README.md">Methods and limitations</a><a href="https://doi.org/10.1093/nar/gkaf597">Original study</a><a href="origin.json">Source audit</a></footer>
+</main>
+<script>
+const buttons=document.querySelectorAll("button"),numbers=document.querySelectorAll("output b")
+buttons.forEach((b,i)=>b.onclick=()=>{
+ buttons.forEach((el,k)=>{
+  el.setAttribute("aria-pressed",k===i)
+  numbers[k].classList.toggle("on",k===i)
+  numbers[k].setAttribute("aria-hidden",k!==i)
+ })
+ document.querySelector("#adj").style.transform='translateX('+(i?59.92:8.82)+'%)'
+})
+document.documentElement.classList.add("live")
+</script>
+</html>

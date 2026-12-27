@@ -1,0 +1,5 @@
+# Sequencing follow-up
+
+The first three candidates did not meet the criteria in REPLICATION.md. In the GSE77314 expression spreadsheet the ALB and CCNB1 symbols are absent. GSE36376 matrix titles identify array positions and the shared numeric part occurs up to twelve times. GSE63898 titles supply fewer than 30 repeated numeric sample codes even before verifying patient linkage. Exclude these without scoring. GSE135631 is also too small at 15 pairs.
+
+Before testing any additional RNA panel, apply the complete REPLICATION.md comparisons to GSE124535 (author FPKM) and GSE144269 (author RSEM counts divided by the library sum, all rows). Both are paired liver RNA sequencing studies with all requested symbols. No pooling, no retuning. Validate tumor and non-tumor orientation against the corresponding series labels. Drop ambiguous gene symbols from the replacement panel universe. Use only aggregate results. This extension was motivated by TCGA and cannot turn an initially failed test into a successful one.

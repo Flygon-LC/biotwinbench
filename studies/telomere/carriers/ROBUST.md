@@ -1,0 +1,7 @@
+# How fragile is the concentration in one diagnosis?
+
+Exploratory check after both scores. Resample diagnosis families as blocks with replacement 10,000 times, with both countries and all models kept together. Show the 2.5th and 97.5th percentiles of the relative deviance reduction for the sparse forecast against target controls, full transfer and the fibrosis-only alternative. Repeat after excluding pulmonary fibrosis. Because no destination carrier counts train these models, no refit is required. These are sensitivity ranges over this set of families, not participant uncertainty or evidence of a general mechanism.
+
+Reassign source evidence within cancer/noncancer strata 4,999 times. Each reassigned piece of evidence carries its own source baseline and carrier count. Transport to the correct target control rate. Report the fraction of randomized scores at least as good as the true pairing with plus-one correction. Repeat without fibrosis, randomizing only the remaining endpoints. Strata alone cannot ensure exchangeability, and we selected the follow-up after seeing the first scores.
+
+As an outcome-independent check of the computation use a second integration method at the observed source baseline for every endpoint in both studies. Compare odds-shift grid expectations with quadrature over the real line using Gaussian weights. Differences should be below 0.000001 probability. These checks cannot reverse a failure of the first plan.

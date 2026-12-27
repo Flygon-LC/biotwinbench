@@ -1,0 +1,1094 @@
+{
+  "plan": "d1774a333b638cd1d39e8342e66f248eab420e730239ce70c2a4852164f72067",
+  "sources": {
+    "sturm.csv": "d17808caa67130a4758dd681ad033f4ffbcdb8b73b384aaa5c3f0b5451883949",
+    "lee_s1.docx": "3c3c46505e933b8c87e8cb74e22e7c52482acf504cc739cb030b5ffe587da4d1",
+    "lee_s2.docx": "3c74c9b873c98fd6d4985d85bd7a88cb56ed39a30e13bc6a04ac1a67bda51341"
+  },
+  "coverage": {
+    "sturm": {
+      "donors": 9,
+      "series": 16,
+      "forecasts": 276,
+      "negative_growth": 0
+    },
+    "lee": {
+      "donors": 14,
+      "series": 14,
+      "forecasts": 97,
+      "negative_growth": 0
+    }
+  },
+  "tests": {
+    "sturm": {
+      "scores": {
+        "all": {
+          "capacity": {
+            "mse": 145.4023101,
+            "mae": 8.1705835
+          },
+          "reserve": {
+            "mse": 55.0752396,
+            "mae": 5.6630287
+          },
+          "zero": {
+            "mse": 701.2817679,
+            "mae": 21.8342324
+          },
+          "continue": {
+            "mse": 723.5498393,
+            "mae": 15.0563205
+          },
+          "days": {
+            "mse": 148.2509176,
+            "mae": 8.9306403
+          },
+          "rescaled": {
+            "mse": 189.8534153,
+            "mae": 8.9514924
+          },
+          "linear": {
+            "mse": 110.1831711,
+            "mae": 7.2801422
+          },
+          "linear_tl": {
+            "mse": 93.6242271,
+            "mae": 6.9074116
+          },
+          "quadratic": {
+            "mse": 118.6442656,
+            "mae": 8.2101764
+          },
+          "quadratic_tl": {
+            "mse": 122.0256355,
+            "mae": 7.7895077
+          },
+          "substitute": {
+            "mse": 150.6523967,
+            "mae": 8.4199865
+          }
+        },
+        "first": {
+          "capacity": {
+            "mse": 0.502081,
+            "mae": 0.4832087
+          },
+          "reserve": {
+            "mse": 0.7609355,
+            "mae": 0.8089362
+          },
+          "zero": {
+            "mse": 13.1036833,
+            "mae": 3.5472222
+          },
+          "continue": {
+            "mse": 0.2531735,
+            "mae": 0.3809077
+          },
+          "days": {
+            "mse": 3.2770949,
+            "mae": 1.670311
+          },
+          "rescaled": {
+            "mse": 3.479779,
+            "mae": 1.7919707
+          },
+          "linear": {
+            "mse": 136.9855981,
+            "mae": 9.9359339
+          },
+          "linear_tl": {
+            "mse": 139.9195772,
+            "mae": 10.3190333
+          },
+          "quadratic": {
+            "mse": 123.1928433,
+            "mae": 10.2671258
+          },
+          "quadratic_tl": {
+            "mse": 143.0656219,
+            "mae": 11.1030452
+          },
+          "substitute": {
+            "mse": 0.7834176,
+            "mae": 0.822897
+          }
+        },
+        "last": {
+          "capacity": {
+            "mse": 516.9501149,
+            "mae": 18.2053494
+          },
+          "reserve": {
+            "mse": 118.7836103,
+            "mae": 9.5331413
+          },
+          "zero": {
+            "mse": 1279.4808639,
+            "mae": 31.9502778
+          },
+          "continue": {
+            "mse": 4686.7320475,
+            "mae": 47.4383899
+          },
+          "days": {
+            "mse": 620.6081678,
+            "mae": 18.6914
+          },
+          "rescaled": {
+            "mse": 952.8129352,
+            "mae": 20.5397922
+          },
+          "linear": {
+            "mse": 196.945345,
+            "mae": 11.0704561
+          },
+          "linear_tl": {
+            "mse": 163.2868873,
+            "mae": 10.0237807
+          },
+          "quadratic": {
+            "mse": 227.0885601,
+            "mae": 11.9694278
+          },
+          "quadratic_tl": {
+            "mse": 273.1181424,
+            "mae": 11.9263424
+          },
+          "substitute": {
+            "mse": 361.4476522,
+            "mae": 14.7959782
+          }
+        }
+      },
+      "reserve_vs": {
+        "capacity": {
+          "mse_gain_pct": 62.1221701,
+          "interval_pct": [
+            26.043983,
+            81.6718954
+          ],
+          "mae_gain_pct": 30.6900343,
+          "donors_improved": 8,
+          "donors_tied": 0
+        },
+        "rescaled": {
+          "mse_gain_pct": 70.9906511,
+          "interval_pct": [
+            20.314014,
+            87.0444994
+          ],
+          "mae_gain_pct": 36.7364862,
+          "donors_improved": 7,
+          "donors_tied": 0
+        },
+        "linear": {
+          "mse_gain_pct": 50.0148352,
+          "interval_pct": [
+            -37.948545,
+            77.1572195
+          ],
+          "mae_gain_pct": 22.2126638,
+          "donors_improved": 5,
+          "donors_tied": 0
+        },
+        "quadratic": {
+          "mse_gain_pct": 53.5795183,
+          "interval_pct": [
+            3.9109296,
+            79.7036056
+          ],
+          "mae_gain_pct": 31.0242758,
+          "donors_improved": 6,
+          "donors_tied": 0
+        },
+        "substitute": {
+          "mse_gain_pct": 63.4421749,
+          "interval_pct": [
+            34.4283448,
+            83.2051177
+          ],
+          "mae_gain_pct": 32.7430199,
+          "donors_improved": 9,
+          "donors_tied": 0
+        }
+      },
+      "ridge_additions": {
+        "linear": {
+          "mse_gain_pct": 15.0285601,
+          "interval_pct": [
+            2.8954987,
+            23.8812478
+          ],
+          "mae_gain_pct": 5.1198256,
+          "donors_improved": 6,
+          "donors_tied": 0
+        },
+        "quadratic": {
+          "mse_gain_pct": -2.850007,
+          "interval_pct": [
+            -18.4021753,
+            21.9986197
+          ],
+          "mae_gain_pct": 5.1237474,
+          "donors_improved": 4,
+          "donors_tied": 0
+        }
+      },
+      "nonzero_b_fits": 9,
+      "fits": 9,
+      "refit_omission_gain_pct": {
+        "target": [
+          34.3142878,
+          64.5909017
+        ]
+      },
+      "passes": false
+    },
+    "lee_to_sturm": {
+      "scores": {
+        "all": {
+          "capacity": {
+            "mse": 227.5433258,
+            "mae": 9.724939
+          },
+          "reserve": {
+            "mse": 215.2620896,
+            "mae": 9.7542379
+          },
+          "zero": {
+            "mse": 701.2817679,
+            "mae": 21.8342324
+          },
+          "continue": {
+            "mse": 723.5498393,
+            "mae": 15.0563205
+          },
+          "days": {
+            "mse": 393.5316755,
+            "mae": 15.9267772
+          },
+          "rescaled": {
+            "mse": 217.3075064,
+            "mae": 11.1323056
+          },
+          "linear": {
+            "mse": 191.4443472,
+            "mae": 8.9761048
+          },
+          "linear_tl": {
+            "mse": 191.9030813,
+            "mae": 9.0118396
+          },
+          "quadratic": {
+            "mse": 165.2308846,
+            "mae": 10.5072487
+          },
+          "quadratic_tl": {
+            "mse": 153.8988773,
+            "mae": 10.0364843
+          },
+          "substitute": {
+            "mse": 229.3641512,
+            "mae": 9.7305353
+          }
+        },
+        "first": {
+          "capacity": {
+            "mse": 1.3418802,
+            "mae": 1.0765547
+          },
+          "reserve": {
+            "mse": 1.3304804,
+            "mae": 1.0742701
+          },
+          "zero": {
+            "mse": 13.1036833,
+            "mae": 3.5472222
+          },
+          "continue": {
+            "mse": 0.2531735,
+            "mae": 0.3809077
+          },
+          "days": {
+            "mse": 9.1714717,
+            "mae": 2.9526429
+          },
+          "rescaled": {
+            "mse": 6.2085898,
+            "mae": 2.4350237
+          },
+          "linear": {
+            "mse": 46.0698644,
+            "mae": 6.7130683
+          },
+          "linear_tl": {
+            "mse": 45.1517885,
+            "mae": 6.6463683
+          },
+          "quadratic": {
+            "mse": 73.6863309,
+            "mae": 6.6072537
+          },
+          "quadratic_tl": {
+            "mse": 72.7205982,
+            "mae": 6.8036502
+          },
+          "substitute": {
+            "mse": 1.3455061,
+            "mae": 1.0776818
+          }
+        },
+        "last": {
+          "capacity": {
+            "mse": 442.9862248,
+            "mae": 15.0941723
+          },
+          "reserve": {
+            "mse": 417.4060893,
+            "mae": 15.1417302
+          },
+          "zero": {
+            "mse": 1279.4808639,
+            "mae": 31.9502778
+          },
+          "continue": {
+            "mse": 4686.7320475,
+            "mae": 47.4383899
+          },
+          "days": {
+            "mse": 548.6198541,
+            "mae": 19.0350343
+          },
+          "rescaled": {
+            "mse": 333.0269879,
+            "mae": 13.5459014
+          },
+          "linear": {
+            "mse": 306.2100682,
+            "mae": 12.0388631
+          },
+          "linear_tl": {
+            "mse": 306.6469044,
+            "mae": 12.0678278
+          },
+          "quadratic": {
+            "mse": 215.9974825,
+            "mae": 11.6645212
+          },
+          "quadratic_tl": {
+            "mse": 193.2593063,
+            "mae": 10.4710707
+          },
+          "substitute": {
+            "mse": 446.5151661,
+            "mae": 15.0773692
+          }
+        }
+      },
+      "reserve_vs": {
+        "capacity": {
+          "mse_gain_pct": 5.3973177,
+          "interval_pct": [
+            -11.2105975,
+            11.6719735
+          ],
+          "mae_gain_pct": -0.3012759,
+          "donors_improved": 4,
+          "donors_tied": 0
+        },
+        "rescaled": {
+          "mse_gain_pct": 0.9412546,
+          "interval_pct": [
+            -26.3407927,
+            26.2940703
+          ],
+          "mae_gain_pct": 12.3789966,
+          "donors_improved": 6,
+          "donors_tied": 0
+        },
+        "linear": {
+          "mse_gain_pct": -12.441079,
+          "interval_pct": [
+            -46.9428405,
+            -2.1466296
+          ],
+          "mae_gain_pct": -8.6689388,
+          "donors_improved": 3,
+          "donors_tied": 0
+        },
+        "quadratic": {
+          "mse_gain_pct": -30.2795722,
+          "interval_pct": [
+            -100.532394,
+            36.8015398
+          ],
+          "mae_gain_pct": 7.1665843,
+          "donors_improved": 4,
+          "donors_tied": 0
+        },
+        "substitute": {
+          "mse_gain_pct": 6.1483286,
+          "interval_pct": [
+            -11.7719079,
+            12.9666708
+          ],
+          "mae_gain_pct": -0.2435899,
+          "donors_improved": 4,
+          "donors_tied": 0
+        }
+      },
+      "ridge_additions": {
+        "linear": {
+          "mse_gain_pct": -0.2396175,
+          "interval_pct": [
+            -1.370982,
+            -0.001112
+          ],
+          "mae_gain_pct": -0.3981104,
+          "donors_improved": 4,
+          "donors_tied": 0
+        },
+        "quadratic": {
+          "mse_gain_pct": 6.8582864,
+          "interval_pct": [
+            -3.6795856,
+            13.9122974
+          ],
+          "mae_gain_pct": 4.4803771,
+          "donors_improved": 6,
+          "donors_tied": 0
+        }
+      },
+      "nonzero_b_fits": 1,
+      "fits": 1,
+      "refit_omission_gain_pct": {
+        "target": [
+          3.4769014,
+          6.9066165
+        ],
+        "source": [
+          3.6992877,
+          7.4685247
+        ]
+      },
+      "passes": false
+    },
+    "lee": {
+      "scores": {
+        "all": {
+          "capacity": {
+            "mse": 8.5458968,
+            "mae": 2.1236442
+          },
+          "reserve": {
+            "mse": 7.1018698,
+            "mae": 1.9973016
+          },
+          "zero": {
+            "mse": 110.6545077,
+            "mae": 9.2510534
+          },
+          "continue": {
+            "mse": 461.6750019,
+            "mae": 13.7429287
+          },
+          "days": {
+            "mse": 17.1346804,
+            "mae": 3.2448337
+          },
+          "rescaled": {
+            "mse": 18.9646328,
+            "mae": 3.3212327
+          },
+          "linear": {
+            "mse": 9.1196705,
+            "mae": 2.448689
+          },
+          "linear_tl": {
+            "mse": 10.387055,
+            "mae": 2.6227968
+          },
+          "quadratic": {
+            "mse": 7.6846261,
+            "mae": 2.2248471
+          },
+          "quadratic_tl": {
+            "mse": 8.4005963,
+            "mae": 2.2483502
+          },
+          "substitute": {
+            "mse": 8.9545476,
+            "mae": 2.1432758
+          }
+        },
+        "first": {
+          "capacity": {
+            "mse": 0.8052782,
+            "mae": 0.7627681
+          },
+          "reserve": {
+            "mse": 0.803604,
+            "mae": 0.7620672
+          },
+          "zero": {
+            "mse": 8.1121429,
+            "mae": 2.7071429
+          },
+          "continue": {
+            "mse": 3.3872901,
+            "mae": 1.5315126
+          },
+          "days": {
+            "mse": 2.3372145,
+            "mae": 1.381561
+          },
+          "rescaled": {
+            "mse": 2.5956026,
+            "mae": 1.4405395
+          },
+          "linear": {
+            "mse": 8.9353533,
+            "mae": 2.7086958
+          },
+          "linear_tl": {
+            "mse": 13.9861665,
+            "mae": 3.4706661
+          },
+          "quadratic": {
+            "mse": 2.903147,
+            "mae": 1.3508977
+          },
+          "quadratic_tl": {
+            "mse": 2.2819274,
+            "mae": 1.1828971
+          },
+          "substitute": {
+            "mse": 0.8061343,
+            "mae": 0.7628114
+          }
+        },
+        "last": {
+          "capacity": {
+            "mse": 22.2425666,
+            "mae": 4.1159092
+          },
+          "reserve": {
+            "mse": 18.7989733,
+            "mae": 3.8060081
+          },
+          "zero": {
+            "mse": 162.6892857,
+            "mae": 11.9214286
+          },
+          "continue": {
+            "mse": 1813.8141977,
+            "mae": 34.7304352
+          },
+          "days": {
+            "mse": 35.8215237,
+            "mae": 4.6416399
+          },
+          "rescaled": {
+            "mse": 53.1207388,
+            "mae": 4.8538015
+          },
+          "linear": {
+            "mse": 15.5556643,
+            "mae": 3.3819065
+          },
+          "linear_tl": {
+            "mse": 12.9682243,
+            "mae": 2.786852
+          },
+          "quadratic": {
+            "mse": 15.5781009,
+            "mae": 3.5142163
+          },
+          "quadratic_tl": {
+            "mse": 18.4348574,
+            "mae": 3.6843057
+          },
+          "substitute": {
+            "mse": 23.3401719,
+            "mae": 4.1426937
+          }
+        }
+      },
+      "reserve_vs": {
+        "capacity": {
+          "mse_gain_pct": 16.8973138,
+          "interval_pct": [
+            -2.9298023,
+            33.2442866
+          ],
+          "mae_gain_pct": 5.949332,
+          "donors_improved": 8,
+          "donors_tied": 0
+        },
+        "rescaled": {
+          "mse_gain_pct": 62.5520311,
+          "interval_pct": [
+            34.4043855,
+            77.3323288
+          ],
+          "mae_gain_pct": 39.8626422,
+          "donors_improved": 11,
+          "donors_tied": 0
+        },
+        "linear": {
+          "mse_gain_pct": 22.1258076,
+          "interval_pct": [
+            -6.6442415,
+            46.0172297
+          ],
+          "mae_gain_pct": 18.4338408,
+          "donors_improved": 10,
+          "donors_tied": 0
+        },
+        "quadratic": {
+          "mse_gain_pct": 7.5834051,
+          "interval_pct": [
+            -36.4350506,
+            37.0681731
+          ],
+          "mae_gain_pct": 10.2274666,
+          "donors_improved": 9,
+          "donors_tied": 0
+        },
+        "substitute": {
+          "mse_gain_pct": 20.6897977,
+          "interval_pct": [
+            2.0447343,
+            35.8345043
+          ],
+          "mae_gain_pct": 6.8107995,
+          "donors_improved": 9,
+          "donors_tied": 0
+        }
+      },
+      "ridge_additions": {
+        "linear": {
+          "mse_gain_pct": -13.8972613,
+          "interval_pct": [
+            -30.5257,
+            -3.9595943
+          ],
+          "mae_gain_pct": -7.1102453,
+          "donors_improved": 3,
+          "donors_tied": 0
+        },
+        "quadratic": {
+          "mse_gain_pct": -9.3169167,
+          "interval_pct": [
+            -44.6553681,
+            24.2676352
+          ],
+          "mae_gain_pct": -1.0563953,
+          "donors_improved": 7,
+          "donors_tied": 0
+        }
+      },
+      "nonzero_b_fits": 14,
+      "fits": 14,
+      "refit_omission_gain_pct": {
+        "target": [
+          -7.158809,
+          31.7996271
+        ]
+      },
+      "passes": false
+    },
+    "sturm_to_lee": {
+      "scores": {
+        "all": {
+          "capacity": {
+            "mse": 87.0925419,
+            "mae": 7.0425082
+          },
+          "reserve": {
+            "mse": 118.8229451,
+            "mae": 8.3874564
+          },
+          "zero": {
+            "mse": 110.6545077,
+            "mae": 9.2510534
+          },
+          "continue": {
+            "mse": 461.6750019,
+            "mae": 13.7429287
+          },
+          "days": {
+            "mse": 458.797775,
+            "mae": 16.7095816
+          },
+          "rescaled": {
+            "mse": 47.1790972,
+            "mae": 3.9130391
+          },
+          "linear": {
+            "mse": 65.126795,
+            "mae": 6.8414551
+          },
+          "linear_tl": {
+            "mse": 88.250598,
+            "mae": 8.2259265
+          },
+          "quadratic": {
+            "mse": 352.2672783,
+            "mae": 16.4269291
+          },
+          "quadratic_tl": {
+            "mse": 349.2722346,
+            "mae": 15.0235894
+          },
+          "substitute": {
+            "mse": 111.7636643,
+            "mae": 8.1710102
+          }
+        },
+        "first": {
+          "capacity": {
+            "mse": 2.7430695,
+            "mae": 1.379448
+          },
+          "reserve": {
+            "mse": 5.9055711,
+            "mae": 2.1366149
+          },
+          "zero": {
+            "mse": 8.1121429,
+            "mae": 2.7071429
+          },
+          "continue": {
+            "mse": 3.3872901,
+            "mae": 1.5315126
+          },
+          "days": {
+            "mse": 8.4042624,
+            "mae": 2.4688093
+          },
+          "rescaled": {
+            "mse": 1.117878,
+            "mae": 0.8657301
+          },
+          "linear": {
+            "mse": 56.1362471,
+            "mae": 6.4912289
+          },
+          "linear_tl": {
+            "mse": 76.9695535,
+            "mae": 7.9812969
+          },
+          "quadratic": {
+            "mse": 319.1056925,
+            "mae": 15.7436083
+          },
+          "quadratic_tl": {
+            "mse": 362.3421806,
+            "mae": 15.6854577
+          },
+          "substitute": {
+            "mse": 5.9401408,
+            "mae": 2.1177904
+          }
+        },
+        "last": {
+          "capacity": {
+            "mse": 283.079494,
+            "mae": 15.8135506
+          },
+          "reserve": {
+            "mse": 336.3243356,
+            "mae": 16.4740589
+          },
+          "zero": {
+            "mse": 162.6892857,
+            "mae": 11.9214286
+          },
+          "continue": {
+            "mse": 1813.8141977,
+            "mae": 34.7304352
+          },
+          "days": {
+            "mse": 1671.1464247,
+            "mae": 39.7438419
+          },
+          "rescaled": {
+            "mse": 234.7503041,
+            "mae": 11.176198
+          },
+          "linear": {
+            "mse": 171.2095221,
+            "mae": 11.5169749
+          },
+          "linear_tl": {
+            "mse": 221.7453628,
+            "mae": 13.9493936
+          },
+          "quadratic": {
+            "mse": 474.6669631,
+            "mae": 19.1091777
+          },
+          "quadratic_tl": {
+            "mse": 457.0740688,
+            "mae": 17.340149
+          },
+          "substitute": {
+            "mse": 319.5191966,
+            "mae": 16.0518028
+          }
+        }
+      },
+      "reserve_vs": {
+        "capacity": {
+          "mse_gain_pct": -36.432974,
+          "interval_pct": [
+            -115.1302521,
+            22.3923784
+          ],
+          "mae_gain_pct": -19.0975749,
+          "donors_improved": 5,
+          "donors_tied": 0
+        },
+        "rescaled": {
+          "mse_gain_pct": -151.8550633,
+          "interval_pct": [
+            -355.0628625,
+            -85.034197
+          ],
+          "mae_gain_pct": -114.3463486,
+          "donors_improved": 1,
+          "donors_tied": 0
+        },
+        "linear": {
+          "mse_gain_pct": -82.4486299,
+          "interval_pct": [
+            -230.0010342,
+            9.2829836
+          ],
+          "mae_gain_pct": -22.5975517,
+          "donors_improved": 4,
+          "donors_tied": 0
+        },
+        "quadratic": {
+          "mse_gain_pct": 66.2690938,
+          "interval_pct": [
+            21.1297358,
+            85.1620998
+          ],
+          "mae_gain_pct": 48.940813,
+          "donors_improved": 10,
+          "donors_tied": 0
+        },
+        "substitute": {
+          "mse_gain_pct": -6.3162574,
+          "interval_pct": [
+            -77.9651136,
+            41.2807262
+          ],
+          "mae_gain_pct": -2.6489526,
+          "donors_improved": 8,
+          "donors_tied": 0
+        }
+      },
+      "ridge_additions": {
+        "linear": {
+          "mse_gain_pct": -35.5058207,
+          "interval_pct": [
+            -67.0345833,
+            -18.1819283
+          ],
+          "mae_gain_pct": -20.236505,
+          "donors_improved": 1,
+          "donors_tied": 0
+        },
+        "quadratic": {
+          "mse_gain_pct": 0.8502191,
+          "interval_pct": [
+            -27.247023,
+            41.3646919
+          ],
+          "mae_gain_pct": 8.5429214,
+          "donors_improved": 4,
+          "donors_tied": 0
+        }
+      },
+      "nonzero_b_fits": 1,
+      "fits": 1,
+      "refit_omission_gain_pct": {
+        "target": [
+          -48.042113,
+          -7.5324131
+        ],
+        "source": [
+          -98.7061963,
+          -18.3991175
+        ]
+      },
+      "passes": false
+    }
+  },
+  "exploratory": {
+    "plan": "40630ca71a200973facee6653a37ff3e157195ed2687b72dd4dec7b46cf93afb",
+    "sturm": {
+      "full_fits_b_c_g": [
+        [
+          0.0,
+          50,
+          1.0
+        ],
+        [
+          0.4,
+          40,
+          1.25
+        ]
+      ],
+      "age": {
+        "reference_mse": 101.6806732,
+        "linked_mse": 82.7510468,
+        "gain_pct": 18.6167399,
+        "interval_pct": [
+          -38.5678824,
+          56.0954574
+        ],
+        "improved": 5,
+        "omission_range_pct": [
+          -13.9847533,
+          49.3776116
+        ]
+      },
+      "initial_count": {
+        "reference_mse": 54.8456835,
+        "linked_mse": 65.4343146,
+        "gain_pct": -19.3062249,
+        "interval_pct": [
+          -47.3831171,
+          11.1720282
+        ],
+        "improved": 3,
+        "omission_range_pct": [
+          -47.2878696,
+          11.7383754
+        ]
+      },
+      "day30": {
+        "reference_mse": 21.6952941,
+        "linked_mse": 15.885719,
+        "gain_pct": 26.7780425,
+        "interval_pct": [
+          -139.5354379,
+          46.5040834
+        ],
+        "improved": 4
+      },
+      "fixed_b": {
+        "reference_mse": 145.4023101,
+        "linked_mse": 90.03236,
+        "gain_pct": 38.0805161,
+        "interval_pct": [
+          -2.503718,
+          59.5389368
+        ],
+        "improved": 7,
+        "vs_local_pct": -63.4715719
+      },
+      "local": {
+        "reference_mse": 145.4023101,
+        "linked_mse": 55.0752396,
+        "gain_pct": 62.1221701,
+        "interval_pct": [
+          26.043983,
+          81.6718954
+        ],
+        "improved": 8
+      }
+    },
+    "lee": {
+      "full_fits_b_c_g": [
+        [
+          0.0,
+          20,
+          0.75
+        ],
+        [
+          0.1,
+          20,
+          0.75
+        ]
+      ],
+      "age": {
+        "reference_mse": 5.5045906,
+        "linked_mse": 6.3389965,
+        "gain_pct": -15.1583635,
+        "interval_pct": [
+          -42.6295046,
+          2.0039035
+        ],
+        "improved": 4,
+        "omission_range_pct": [
+          -21.102505,
+          15.7787226
+        ]
+      },
+      "initial_count": {
+        "reference_mse": 9.1338265,
+        "linked_mse": 8.4600574,
+        "gain_pct": 7.3766354,
+        "interval_pct": [
+          -28.3678683,
+          27.9543243
+        ],
+        "improved": 7,
+        "omission_range_pct": [
+          -40.326284,
+          15.7505002
+        ]
+      },
+      "day30": {
+        "reference_mse": 1.9923961,
+        "linked_mse": 2.016014,
+        "gain_pct": -1.1854003,
+        "interval_pct": [
+          -17.5379531,
+          8.0045372
+        ],
+        "improved": 7
+      },
+      "fixed_b": {
+        "reference_mse": 8.5458968,
+        "linked_mse": 11.0715263,
+        "gain_pct": -29.5537094,
+        "interval_pct": [
+          -97.353718,
+          28.4237141
+        ],
+        "improved": 6,
+        "vs_local_pct": -55.8959347
+      },
+      "local": {
+        "reference_mse": 8.5458968,
+        "linked_mse": 7.1018698,
+        "gain_pct": 16.8973138,
+        "interval_pct": [
+          -2.9298023,
+          33.2442866
+        ],
+        "improved": 8
+      }
+    },
+    "control_21": {
+      "donors": 9,
+      "forecasts": 255,
+      "reference_mse": 165.3916142,
+      "linked_mse": 58.4953862,
+      "gain_pct": 64.6321934,
+      "interval_pct": [
+        30.5649259,
+        82.5999137
+      ],
+      "improved": 7
+    }
+  },
+  "passes": false
+}

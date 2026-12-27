@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blood, lungs and the next variant · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+:root{--ink:#132e30;--note:#4c6464;--border:#c9d1c9;--paper:#f8f6f0;--mint:#97eed8;--gold:#ffd29b;color:var(--ink);background:var(--paper);font:16px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{max-width:850px;margin:auto;padding:0 20px 48px}
+header,.pair,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{border-bottom:1px solid var(--border);padding:16px 0;view-transition-name:brand}
+header b{font-size:22px;letter-spacing:-.05em}
+small,.eyebrow{font:600 12px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--note)}
+main{animation:in .2s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+h1,h2{letter-spacing:-.045em;line-height:1.09;text-wrap:balance}
+h1{font-size:clamp(34px,5.7vw,52px);margin:29px 0 15px}
+h2{font-size:clamp(24px,4.2vw,32px);margin:0 0 12px}
+p{margin:9px 0;max-width:73ch}
+.lead{font-size:clamp(17px,2.5vw,20px);margin-bottom:23px}
+.board{background:var(--ink);color:#fff;border-radius:17px;padding:24px 28px}
+.tabs{display:none;margin-bottom:22px;gap:7px}
+.ready .tabs{display:flex}
+button{border:1px solid #7fa49c;position:relative;isolation:isolate;flex:1;font:inherit;font-weight:600;font-size:15px;background:none;color:#fff;border-radius:9px;padding:10px 4px;cursor:pointer;transition:opacity .17s,transform .17s}
+button:before{content:"";position:absolute;inset:0;background:#386365;border-radius:8px;z-index:-1;opacity:0;transition:opacity .2s}
+button[aria-pressed=true]:before{opacity:1}
+button:hover{transform:translateY(-1px)}button:active{transform:scale(.99)}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.board small,.board .eyebrow,.explain,.scale{color:#c2d8d2}
+.board .pair{align-items:end}
+.unit{margin:16px 0 19px}.unit b{display:block;font-size:18px}
+.switch{display:grid;font-variant-numeric:tabular-nums}
+.switch span{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;text-align:right}
+.ready .switch span{visibility:visible}
+.switch .shown{opacity:1;transform:none;visibility:visible;transition:opacity .15s .09s,transform .15s .09s}
+.score{font-size:clamp(25px,5vw,38px);font-weight:670;letter-spacing:-.04em;line-height:1.2}
+.interval,.scale{font:12px/1.5 ui-monospace,monospace}
+.axis{height:26px;display:grid;align-items:center;position:relative;margin:6px 5px}
+.axis:before{content:"";height:1px;background:#698384}
+.axis:after{content:"";position:absolute;height:100%;width:1px;left:40%;background:#fff9}
+.line,.point{position:absolute;height:4px;width:100%;transition:transform .23s ease;z-index:1}
+.line{background:currentColor}
+.point:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;background:currentColor;transform:translate(-50%,-50%);box-shadow:0 0 0 3px var(--ink)}
+.plot{overflow:hidden}
+.scale{position:relative;height:1.5em;margin:0 5px}.scale span{position:absolute;left:0}.scale span:nth-child(2){left:20%}.scale span:nth-child(3){left:40%}.scale span:nth-child(4){left:60%}.scale span:nth-child(5){left:80%}.scale span:last-child{right:0;left:auto}.scale span:not(:first-child,:last-child){transform:translateX(-50%)}
+.explain{border-top:1px solid #486162;padding-top:14px;font-size:14px;margin:13px 0 0}
+section,footer{border-top:1px solid var(--border);padding-top:23px;margin-top:23px}
+a{color:#175f5a;text-underline-offset:3px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:14px 0}
+th,td{border-bottom:1px solid var(--border);padding:9px 0 9px 6px;text-align:right}
+th:first-child,td:first-child{padding-left:0;text-align:left}
+@media(max-width:540px){body{padding:0 14px 28px}.board{padding:19px 13px}.unit b{font-size:16px}.unit small,.eyebrow,.scale,small,.interval{font-size:11px}th,td,button{font-size:13px}.pair{gap:3px}footer{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}button:hover,button:active{transform:none}}
+</style></head>
+<body><header><b>TeloBench</b><small>BioTwinBench / Research</small></header>
+<main>
+<h1>Does a blood signal travel to the lungs?</h1>
+<p class="lead">We used blood telomere measurements to predict which genetic variants are linked to lung scarring. The first result looked strong. Then we tried new parts of the genome.</p>
+<div class="board">
+<div class="tabs" role="group" aria-label="Which lung study to predict"><button aria-pressed="true">Clinical study</button><button aria-pressed="false">Health records</button></div>
+<div class="eyebrow">Error reduction from blood</div>
+<div aria-live="polite"><div class="unit"><div class="pair"><div><b>126 variants</b><small>Initial fit</small></div><div class="switch score" style="color:var(--mint)"><span class="shown" aria-hidden="false">42.7%</span><span class="" aria-hidden="true">−1.3%</span></div></div><div class="plot"><div class="axis" aria-hidden="true" style="color:var(--mint)"><i class="line" style="transform:translateX(30.72775%) scaleX(0.2105552)"></i><i class="point" style="transform:translateX(32.73431%)"></i></div></div><div class="switch interval"><span class="shown" aria-hidden="false">30.2% to 51.3%</span><span class="" aria-hidden="true">−4.0% to 1.0%</span></div></div><div class="unit"><div class="pair"><div><b>119 variants</b><small>New locations</small></div><div class="switch score" style="color:var(--gold)"><span class="shown" aria-hidden="false">11.7%</span><span class="" aria-hidden="true">4.4%</span></div></div><div class="plot"><div class="axis" aria-hidden="true" style="color:var(--gold)"><i class="line" style="transform:translateX(3.29160%) scaleX(0.3668964)"></i><i class="point" style="transform:translateX(1.69544%)"></i></div></div><div class="switch interval"><span class="shown" aria-hidden="false">−5.1% to 31.6%</span><span class="" aria-hidden="true">2.4% to 6.3%</span></div></div></div>
+<div class="scale"><span>−40%</span><span>−20</span><span>0</span><span>20</span><span>40</span><span>60%</span></div>
+<p class="explain">Each dot compares predictions with and without the blood result. Both use the other lung study’s result. We measure squared errors relative to the uncertainty at each site. Lines show the middle 95% of estimates when we resample chromosomes. Left of zero means adding blood made the forecast worse.</p>
+</div>
+<section><h2>Two studies of the same diagnosis</h2>
+<p>One study used specialist diagnoses of idiopathic pulmonary fibrosis. The other identified cases in health records. Each reports how strongly individual genetic variants are associated with the disease.</p>
+<p>We first fitted both models on all but one chromosome at a time. We then froze their coefficients and tested 119 new variants far from the initial sites. These tests reuse the same studies.</p>
+<table><thead><tr><th>Target</th><th>Initial 126</th><th>New 119</th></tr></thead><tbody><tr><td>Clinical study</td><td>42.7%</td><td>11.7%</td></tr><tr><td>Health records</td><td>−1.3%</td><td>4.4%</td></tr></tbody></table>
+<p>For the new clinical results, simply halving the health record estimates came within 0.6% of the combined model’s error. The new test failed our standard in both directions.</p></section>
+<section><h2>Can we get the direction right?</h2>
+<p>For another group of variants, we asked a simpler question. If a variant points to shorter telomeres in two blood studies, does it also point to higher odds of fibrosis?</p>
+<table><thead><tr><th>Correct signs out of 249</th><th>Clinical</th><th>Records</th></tr></thead><tbody><tr><td>Blood alone</td><td>131</td><td>138</td></tr><tr><td>Other lung study</td><td>136</td><td>136</td></tr><tr><td>Both together</td><td>142</td><td>143</td></tr></tbody></table>
+<p>Blood alone predicted 53% of the clinical directions correctly. That fell short of the 60% threshold. For both studies, predicting zero at every site gave a smaller average squared error than the combined model on this set.</p></section>
+<section><h2>What happens after diagnosis?</h2>
+<p>In separate analyses of people already diagnosed, the blood signal failed our tests for change in lung capacity, gas transfer and survival without a transplant.</p>
+<p>The scores measure errors in genetic associations across groups. They cannot tell an individual what will happen, identify a treatment, or establish that changing telomerase would change a disease.</p></section>
+<footer><small>Unranked · Retrospective</small><a href="README.md">Studies, limits and replay</a></footer>
+</main>
+<script>
+(()=>{
+const moves=[[["translateX(30.72775%) scaleX(0.2105552)", "translateX(32.73431%)"], ["translateX(-11.52054%) scaleX(0.0500787)", "translateX(-11.31023%)"]], [["translateX(3.29160%) scaleX(0.3668964)", "translateX(1.69544%)"], ["translateX(-5.67767%) scaleX(0.0387536)", "translateX(-5.64434%)"]]],buttons=[...document.querySelectorAll("button")];
+function show(i){
+ document.querySelectorAll(".unit").forEach((unit,j)=>{
+  const [line,point]=moves[j][i];
+  unit.querySelector('.line').style.transform=line;
+  unit.querySelector('.point').style.transform=point;
+  unit.querySelectorAll('.switch').forEach(g=>[...g.children].forEach((s,k)=>{
+   s.classList.toggle("shown",k===i);s.setAttribute("aria-hidden",String(k!==i))
+  }))
+ });
+ buttons.forEach((b,k)=>b.setAttribute("aria-pressed",String(i===k)))
+}
+buttons.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+document.body.classList.add("ready")
+})();
+</script></body></html>

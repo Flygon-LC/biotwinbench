@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whose blood counts? · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+:root{--ink:#172e34;--rust:#a13b22;--teal:#006759;--paper:#f9f8f2;color-scheme:light}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.55 system-ui,sans-serif}
+main{max-width:770px;width:91%;margin:auto}
+header,footer,.legend,.row,.tabs{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,.tag,button{font:600 12px/1.4 ui-monospace,monospace}
+header,.tag{text-transform:uppercase;letter-spacing:.04em;color:var(--teal)}
+header{border-bottom:1px solid #c8ccc4;padding:24px 0}
+h1,h2{font:normal clamp(38px,7vw,61px)/1.06 Georgia,serif;letter-spacing:-.04em;text-wrap:balance;margin:26px 0 15px}
+h2{font-size:clamp(29px,4.2vw,38px);margin:10px 0 15px}
+p{max-width:68ch;margin:12px 0}
+.lead{font-size:clamp(17px,2.5vw,21px)}
+section{margin:32px 0}
+.legend,small,footer{font-size:14px;color:#425a59;line-height:1.45}
+.slab{padding:clamp(16px,4vw,32px);background:var(--ink);color:var(--paper);border-radius:18px}
+.slab .tag{color:#8ae3c7}
+.slab small,.slab p{color:#d0dfda}
+.tabs{margin:22px 0;justify-content:flex-start;gap:8px;display:none}
+.live .tabs{display:flex}
+button{font-size:13px;cursor:pointer;position:relative;isolation:isolate;background:transparent;color:inherit;border:1px solid #bfd0ce;padding:10px 15px;border-radius:36px}
+button::before{content:"";position:absolute;inset:0;z-index:-1;background:#365b60;border-radius:inherit;opacity:0;transition:opacity .2s}
+button[aria-pressed=true]::before{opacity:1}
+button:hover,button:focus-visible{outline:2px solid #a2ebd5;outline-offset:2px}
+.row{font-size:15px;flex-wrap:nowrap}
+.row strong,output{font:600 23px ui-monospace,monospace;color:#9bebc9}
+output{display:grid;color:#9bebc9}
+output b{grid-area:1/1;opacity:0;transition:opacity .24s ease-in-out}
+output b.on{opacity:1;transition-timing-function:ease-in-out}
+footer{border-top:1px solid #c8ccc4;padding:22px 0 42px}
+a{color:var(--teal);text-underline-offset:3px}
+@media(max-width:450px){body{font-size:15px}header{font-size:11px;padding:17px 0}.legend{column-gap:12px;font-size:13px}button{padding:10px}.row{font-size:14px}.row strong,output{font-size:20px}.cohort{gap:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important}::view-transition-old(*),::view-transition-new(*),::view-transition-group(*){animation:none!important}}
+
+.big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big output{font:normal clamp(42px,10vw,82px) Georgia,serif;letter-spacing:-.05em}
+.big b{font-weight:400}
+.rail{height:14px;background:#38585b;border-radius:3px;margin:7px 0 18px;overflow:hidden}
+.rail i{height:100%;display:block;transform-origin:left;background:#9bebc9;transition:transform .24s ease}
+.rail.base i{background:#cadbd9}
+.rail.orange i{background:#ffbd85}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.duo div{border-top:2px solid;padding:10px 0;color:var(--teal);font-size:14px}
+.duo div+div{color:var(--rust)}
+.duo div{display:grid;grid-template-rows:2.8em auto 1fr}.duo b{display:block;font:normal clamp(28px,6vw,46px) Georgia,serif}
+.duo span{display:block;color:var(--ink);margin-top:6px}
+.mini{display:block;margin:9px 0}
+.lead{font-family:system-ui,sans-serif}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+</style>
+<main>
+<header><span>BioTwinBench / TeloBench</span><span>Research note 41</span></header>
+<h1>Whose blood counts?</h1>
+<p class="lead">Blood RNA helped our model forecast antibody levels in 196 people. Then we took away each person’s own RNA. The gain survived.</p>
+<p>We trained on nine flu vaccine studies in Georgia and Connecticut. In a separate Texas study, we used early measurements to predict where each person would rank on a day 28 antibody test.</p>
+<section class="slab">
+<div class="tag">01 / Texas · Same 196 people</div>
+<h2>Change whose RNA goes in</h2>
+<p>Keep each person’s age, recorded sex and initial antibody readings. Add six groups of genes measured on day 14.</p>
+<div class="tabs"><button aria-pressed="true">Own RNA</button><button aria-pressed="false">Other people’s RNA</button><button aria-pressed="false">Half of each</button></div>
+<div class="big"><output aria-live="polite"><b class="on">38.98%</b><b aria-hidden="true">39.34%</b><b aria-hidden="true">40.90%</b></output>lower squared error</div>
+<small class="mini">Shorter bars mean smaller errors in predicted rank.</small>
+<div class="row">Baseline only<strong>0.03410</strong></div>
+<div class="rail base"><i style="transform:scaleX(.85256)"></i></div>
+<div class="row">With RNA<output><b class="on">0.02081</b><b aria-hidden="true">0.02069</b><b aria-hidden="true">0.02016</b></output></div>
+<div class="rail"><i id="marker" style="transform:scaleX(.52019)"></i></div>
+<p>Personal RNA reduced error by 38.98%. Giving each person the average RNA scores of a separate half of their group reduced it by 39.34%, averaged over 500 splits.</p>
+<small>We also tried a half-and-half blend after seeing the results. It cut error by 40.90%. The differences among the three are uncertain. The paired 95% range for using only other people’s RNA instead of personal RNA goes from an 8.7% loss to a 9.4% gain.</small>
+</section>
+<section>
+<div class="tag">02 / What the model learned</div>
+<h2>It separated two groups</h2>
+<p>The Texas study had two groups. Each had a different recorded sex and expression batch. We can’t separate these influences. Group membership alone accounted for 49% of the variation in the antibody target.</p>
+<div class="duo"><div>Group mean error<b>−98.8%</b><span>Much smaller</span></div><div>Within-group error<b>+4.7%</b><span>Slightly larger</span></div></div>
+<p>These are the two parts of the same squared error. The gain came entirely from getting the group averages closer. Within the groups, individual forecasts got a little worse.</p>
+<p>There was an even simpler check. For the 176 people with complete visits, copying their day 14 antibody rank gave about one fifth the squared error of using RNA with baseline information.</p>
+</section>
+<section>
+<div class="tag">03 / A different test · Day 7</div>
+<h2>First to last</h2>
+<p>Which group of genes helped most when predicting antibody levels? We compared 346 options. A plasma cell signature called S3 won across the flu studies. We froze the fits and changed the task.</p>
+<div class="duo"><div>Flu · 273 records<b>1 / 346</b><span>13.15% lower error</span></div><div>Other vaccines · 77 records<b>346 / 346</b><span>9.40% higher error</span></div></div>
+<p>S3 improved on the comparison model in all nine flu studies. The second test used different vaccines and a different antibody assay. It was small. In resampled tests its rank ranged from fourth to last across the middle 95% of draws.</p>
+</section>
+<section>
+<div class="tag">04 / The aging hypothesis</div>
+<h2>Did the telomere link help?</h2>
+<p>We tested whether RNA signals related to telomere protection and DNA copying worked better together than separately. Error fell 5.56% in Connecticut and rose 0.83% in Georgia. Holding the amount of statistical shrinkage fixed left at most a 0.19% Connecticut gain at the two settings we tested.</p>
+<p>This research measured gene expression and relative antibody levels. It cannot establish telomere length, errors in DNA copying, protection from illness or a change in aging rate.</p>
+</section>
+<footer><a href="README.md">Methods and limitations</a><a href="https://doi.org/10.6084/m9.figshare.17096978.v1">Public archive</a><a href="alignment.json">Audit</a></footer>
+</main>
+<script>
+const buttons=document.querySelectorAll("button")
+buttons.forEach((b,i)=>b.onclick=()=>{
+ buttons.forEach((el,k)=>el.setAttribute("aria-pressed",k===i))
+ document.querySelectorAll("output").forEach(o=>Array.from(o.children).forEach((el,k)=>{
+  el.classList.toggle("on",k===i)
+  el.setAttribute("aria-hidden",k!==i)
+ }))
+ document.querySelector("#marker").style.transform='scaleX('+[.52019,.51719,.50389][i]+')'
+})
+document.documentElement.classList.add("live")
+</script>
+</html>

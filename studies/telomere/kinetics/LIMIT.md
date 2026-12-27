@@ -1,0 +1,14 @@
+# Is an end-independent length rule even possible?
+
+Follow-up after observing the mapped tail fractions, errors and several outlying ends. The earlier test failed. This check is exploratory because whole-sample outcomes are known. None of these empirical distributions measure the same molecules twice. The calculations below concern the distributions of observed reads.
+
+Suppose the probability of being below a later cutoff is some nonincreasing function g of earlier length in [0,1], shared across chromosome ends. Thus the later fraction at end j equals the integral of g against its earlier distribution. A monotone g is a mixture of steps including the two constant functions. For any two weighted groups of ends A and B, the difference in later fractions, A minus B, cannot exceed the largest earlier difference in cumulative fractions at any one threshold. This applies even if the rule is stochastic and different for every horizon and donor. Arm-specific measurement and selection can break it.
+
+Within each end and sample split reads randomly into halves, starting from a sorted list, seed 190712. Keep the same 39 eligible labels and require at least 20 reads in each sample for a contrast. On first halves choose weights A and B by maximizing that violation with an LP. Give each side total weight one and cap each end at 0.20. Penalize low depth with 0.5 times the square root of the sum of the two inverse validation counts per unit of absolute weight. Freeze those weights. On second halves measure the gap and a conservative one-sided Hoeffding lower bound. Under independent reads within and across samples, the empirical maximum dominates the empirical integral of any one fixed true optimal g, so no threshold search adjustment is needed. Use a Bonferroni allocation over four comparisons and report the design effect needed to erase a positive bound. This is a conditional measurement model only. Dependence and prior inspection of aggregate results limit inference. Report gaps without corrections as well.
+
+1. Stage 85 to 96, cutoff 1,000 bp.
+2. Stage 85 to 106.1, same cutoff.
+3. Reference sample HG002, first run to second, cutoff at the pooled second run discovery quartile. A repeatability check.
+4. Fibroblast to matched induced pluripotent cells, cutoff at the corresponding destination discovery quartile per donor. Equal weight over six donors, each gets their own weights and length rule. A different comparison in the same paper, without a common elapsed time. No extrapolation to people.
+
+In a sensitivity analysis repeat the split over 20 additional seeds and report the full spread. No seed replacement. A violation would establish a limit on what a shared measurement model explains under these assumptions. Predictive value of specific biological inputs would require a separate test.

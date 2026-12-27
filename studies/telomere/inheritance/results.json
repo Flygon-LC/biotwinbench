@@ -1,0 +1,463 @@
+{
+  "plan": "8e1abc5840cc868058d0bd8a80c1ff5466269f9242f34f3ff6f648ab590886aa",
+  "training_pairs": 1571,
+  "slope": 0.1757513,
+  "daughter": {
+    "ends": 42,
+    "chromosomes": 22,
+    "rmse": {
+      "arm": 1355.7503785,
+      "linked": 1202.1517943,
+      "unit": 1270.632223,
+      "constant": 1288.8855342,
+      "linear_base": 1228.2620123,
+      "linear_linked": 1108.4819336,
+      "linear_free": 1177.7576763,
+      "quadratic_base": 1244.6710463,
+      "quadratic_linked": 1144.1476471,
+      "quadratic_free": 1163.6688183
+    },
+    "tests": {
+      "linked_vs_arm": {
+        "gain": 21.3752732,
+        "range": [
+          12.29013,
+          30.2019443
+        ],
+        "deletion": [
+          19.4480144,
+          24.5068779
+        ]
+      },
+      "linked_vs_unit": {
+        "gain": 10.488489,
+        "range": [
+          -64.5630565,
+          48.2861099
+        ],
+        "deletion": [
+          -10.5375699,
+          19.7315913
+        ]
+      },
+      "linked_vs_constant": {
+        "gain": 13.005876,
+        "range": [
+          -42.3983006,
+          37.3192593
+        ],
+        "deletion": [
+          -3.2772338,
+          18.8102779
+        ]
+      },
+      "linear_linked_vs_linear_base": {
+        "gain": 18.5529802,
+        "range": [
+          8.4888922,
+          32.9319206
+        ],
+        "deletion": [
+          16.2010562,
+          25.5445436
+        ]
+      },
+      "linear_linked_vs_linear_free": {
+        "gain": 11.4180265,
+        "range": [
+          -3.453906,
+          37.1398395
+        ],
+        "deletion": [
+          3.4110645,
+          19.7255378
+        ]
+      },
+      "quadratic_linked_vs_quadratic_base": {
+        "gain": 15.5003384,
+        "range": [
+          3.7387732,
+          27.4640393
+        ],
+        "deletion": [
+          13.3902402,
+          21.1595321
+        ]
+      },
+      "quadratic_linked_vs_quadratic_free": {
+        "gain": 3.3269658,
+        "range": [
+          -33.9200729,
+          34.4142562
+        ],
+        "deletion": [
+          -7.5997886,
+          15.6342051
+        ]
+      }
+    },
+    "uncalibrated": {
+      "arm": {
+        "r": 0.3165357,
+        "rmse": 2090.0718987,
+        "bias": 1618.1014912
+      },
+      "linked": {
+        "r": 0.4496838,
+        "rmse": 1925.3043145,
+        "bias": 1527.5875454
+      },
+      "unit": {
+        "r": 0.5887172,
+        "rmse": 1662.046957,
+        "bias": 1103.0900428
+      }
+    },
+    "contrast": {
+      "pairs": 20,
+      "exact_swap_p": 0.0029507,
+      "rmse": {
+        "linked": 1678.3675576,
+        "absent": 1935.2770167,
+        "swapped": 2243.169701
+      }
+    }
+  },
+  "drop_short": {
+    "ends": 37,
+    "chromosomes": 22,
+    "rmse": {
+      "arm": 1120.3436241,
+      "linked": 1018.4057021,
+      "unit": 1230.6178099,
+      "constant": 1311.8013051,
+      "linear_base": 1152.8380579,
+      "linear_linked": 1073.2618416,
+      "linear_free": 1139.3520847,
+      "quadratic_base": 1277.1645455,
+      "quadratic_linked": 1012.9225962,
+      "quadratic_free": 1121.6662282
+    },
+    "tests": {
+      "linked_vs_arm": {
+        "gain": 17.369734,
+        "range": [
+          7.1728313,
+          28.6423176
+        ],
+        "deletion": [
+          14.0654442,
+          22.0244983
+        ]
+      },
+      "linked_vs_unit": {
+        "gain": 31.5150327,
+        "range": [
+          -32.7543155,
+          59.3115853
+        ],
+        "deletion": [
+          14.1636952,
+          35.5989673
+        ]
+      },
+      "linked_vs_constant": {
+        "gain": 39.7293983,
+        "range": [
+          -1.2734196,
+          55.4894215
+        ],
+        "deletion": [
+          32.5213392,
+          43.8154168
+        ]
+      },
+      "linear_linked_vs_linear_base": {
+        "gain": 13.3288084,
+        "range": [
+          3.1749411,
+          28.2038197
+        ],
+        "deletion": [
+          10.613241,
+          20.4627155
+        ]
+      },
+      "linear_linked_vs_linear_free": {
+        "gain": 11.2648935,
+        "range": [
+          -2.6021911,
+          37.9862321
+        ],
+        "deletion": [
+          0.0023059,
+          19.5781447
+        ]
+      },
+      "quadratic_linked_vs_quadratic_base": {
+        "gain": 37.0988173,
+        "range": [
+          22.0552619,
+          45.0194537
+        ],
+        "deletion": [
+          34.4960507,
+          40.8289674
+        ]
+      },
+      "quadratic_linked_vs_quadratic_free": {
+        "gain": 18.4497624,
+        "range": [
+          -18.7903099,
+          40.789334
+        ],
+        "deletion": [
+          6.3132841,
+          24.4122933
+        ]
+      }
+    },
+    "uncalibrated": {
+      "arm": {
+        "r": 0.5404601,
+        "rmse": 1708.7230919,
+        "bias": 1318.8910333
+      },
+      "linked": {
+        "r": 0.6336464,
+        "rmse": 1615.9678041,
+        "bias": 1279.1142118
+      },
+      "unit": {
+        "r": 0.5991394,
+        "rmse": 1625.399542,
+        "bias": 1092.5665893
+      }
+    },
+    "contrast": {
+      "pairs": 15,
+      "exact_swap_p": 0.0365906,
+      "rmse": {
+        "linked": 1401.8564113,
+        "absent": 1555.810302,
+        "swapped": 1776.7222549
+      }
+    }
+  },
+  "mother": {
+    "ends": 38,
+    "chromosomes": 22,
+    "rmse": {
+      "arm": 1725.1916508,
+      "linked": 1581.8333809,
+      "unit": 1655.157693,
+      "constant": 1419.7295659,
+      "linear_base": 1399.7147375,
+      "linear_linked": 1338.2303762,
+      "linear_free": 1341.7808832,
+      "quadratic_base": 1474.8153077,
+      "quadratic_linked": 1389.5927565,
+      "quadratic_free": 1442.4107776
+    },
+    "tests": {
+      "linked_vs_arm": {
+        "gain": 15.9288909,
+        "range": [
+          6.8988808,
+          24.2619123
+        ],
+        "deletion": [
+          14.3078826,
+          18.574392
+        ]
+      },
+      "linked_vs_unit": {
+        "gain": 8.6638464,
+        "range": [
+          -76.4732778,
+          46.3529738
+        ],
+        "deletion": [
+          -15.8950776,
+          17.8955671
+        ]
+      },
+      "linked_vs_constant": {
+        "gain": -24.1395649,
+        "range": [
+          -73.9741433,
+          6.1201013
+        ],
+        "deletion": [
+          -38.4996718,
+          -12.4935068
+        ]
+      },
+      "linear_linked_vs_linear_base": {
+        "gain": 8.5923178,
+        "range": [
+          -5.3332432,
+          23.5936836
+        ],
+        "deletion": [
+          2.735432,
+          13.6827224
+        ]
+      },
+      "linear_linked_vs_linear_free": {
+        "gain": 0.5285229,
+        "range": [
+          -5.2696303,
+          6.3879759
+        ],
+        "deletion": [
+          -0.4386853,
+          4.3594339
+        ]
+      },
+      "quadratic_linked_vs_quadratic_base": {
+        "gain": 11.2231339,
+        "range": [
+          1.035163,
+          23.9168352
+        ],
+        "deletion": [
+          9.0632113,
+          14.9554645
+        ]
+      },
+      "quadratic_linked_vs_quadratic_free": {
+        "gain": 7.1894886,
+        "range": [
+          -0.0876425,
+          16.9106484
+        ],
+        "deletion": [
+          5.6444739,
+          9.9277314
+        ]
+      }
+    },
+    "uncalibrated": {
+      "arm": {
+        "r": -0.0623575,
+        "rmse": 2309.5298387,
+        "bias": 1583.2177144
+      },
+      "linked": {
+        "r": 0.061554,
+        "rmse": 2106.9538274,
+        "bias": 1437.2179923
+      },
+      "unit": {
+        "r": 0.3634242,
+        "rmse": 1765.5134594,
+        "bias": 752.5001081
+      }
+    },
+    "contrast": {
+      "pairs": 16,
+      "exact_swap_p": 0.0011749,
+      "rmse": {
+        "linked": 2344.9473077,
+        "absent": 2556.077113,
+        "swapped": 2783.8114071
+      }
+    }
+  },
+  "two_step": {
+    "ends": 37,
+    "chromosomes": 22,
+    "rmse": {
+      "arm": 1360.0729369,
+      "linked": 1342.27309,
+      "unit": 1434.0395202,
+      "observed_mother": 1202.6002603,
+      "constant": 1266.737584
+    },
+    "tests": {
+      "linked_vs_arm": {
+        "gain": 2.6003561,
+        "range": [
+          -2.6504808,
+          6.5476773
+        ],
+        "deletion": [
+          0.775681,
+          3.7251754
+        ]
+      },
+      "linked_vs_unit": {
+        "gain": 12.3888206,
+        "range": [
+          -93.129907,
+          56.5925299
+        ],
+        "deletion": [
+          -20.1562194,
+          23.5375908
+        ]
+      },
+      "linked_vs_observed_mother": {
+        "gain": -24.5773763,
+        "range": [
+          -45.3525014,
+          -9.2841552
+        ],
+        "deletion": [
+          -32.1664488,
+          -21.1426216
+        ]
+      },
+      "linked_vs_constant": {
+        "gain": -12.2815643,
+        "range": [
+          -121.7536444,
+          28.8899882
+        ],
+        "deletion": [
+          -50.6625803,
+          -3.4048816
+        ]
+      }
+    },
+    "uncalibrated": {
+      "arm": {
+        "r": 0.2892133,
+        "rmse": 2106.0703594,
+        "bias": 1639.3960299
+      },
+      "linked": {
+        "r": 0.3029513,
+        "rmse": 2235.5117915,
+        "bias": 1815.919045
+      },
+      "unit": {
+        "r": 0.4385018,
+        "rmse": 2468.1586504,
+        "bias": 2040.8057967
+      },
+      "observed_mother": {
+        "r": 0.4269931,
+        "rmse": 1947.522215,
+        "bias": 1559.1037537
+      }
+    },
+    "contrast": {
+      "pairs": 15,
+      "exact_swap_p": 0.0341187,
+      "rmse": {
+        "linked": 1925.9460385,
+        "absent": 1982.590334,
+        "swapped": 2046.7230507
+      }
+    }
+  },
+  "decision": {
+    "adjusted_gains": true,
+    "pairing": true,
+    "earlier_and_exclusion": true,
+    "signal": true,
+    "superiority": false
+  }
+}

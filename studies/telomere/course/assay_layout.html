@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where the cutoff moves · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 22px 40px;max-width:810px;background:#f9f7ef;color:#132e31;font:16px/1.48 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0 16px;border-bottom:1px solid #afbaaf;view-transition-name:brand}
+header,small,.note{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.04em}
+small{color:#546565}
+a{color:inherit;text-underline-offset:3px}
+h1{max-width:720px;font:normal clamp(37px,6.8vw,62px)/1.02 Georgia,serif;letter-spacing:-.045em;margin:28px 0 12px}
+p{margin:12px 0}
+.control{background:#153a3b;color:#faf8ef;border-radius:12px;padding:18px 24px 12px;margin:24px 0}
+.line{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.num{display:inline-block;position:relative;white-space:nowrap;font-variant-numeric:tabular-nums}
+#factor{width:6ch;text-align:right}
+#changes{width:2ch;text-align:right}
+.line .num{font-size:24px;color:#dbf3ae}
+input{accent-color:#d2ec9a;width:100%;margin:0;height:32px;cursor:pointer}
+.control p{margin:5px 0;font-size:15px}
+.control .note{display:flex;justify-content:space-between;color:#bed7cd}
+button{background:transparent;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer;border:0;padding:8px 0;font:inherit}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 0;border-bottom:1px solid #c5cec3}
+th{font-weight:600;width:32%}
+thead th{font-size:14px;color:#4d6561}
+td .num{width:4.6em;font:600 17px/1.3 ui-monospace,monospace}
+svg{display:inline-block;vertical-align:middle;width:calc(100% - 5.9em);max-width:122px;overflow:visible}
+polyline{stroke:currentColor;stroke-width:1.6;fill:none}circle{fill:currentColor;transition:transform .18s ease-out}
+tbody tr:first-child{color:#a6411d}
+tbody tr:nth-child(2){color:#007170}
+.ghost{position:absolute;right:0;top:0}
+footer{border-top:1px solid #afbaaf;margin-top:25px;padding-top:16px;font-size:14px;color:#47605d}
+@media(max-width:620px){body{padding:0 16px 30px;font-size:15px}.control{padding:12px 14px}.line .num{font-size:20px}td .num{display:block;font-size:15px}svg{width:84%;display:block}thead th{font-size:12px}th{font-size:13px;padding-right:6px;width:34%}td,th{padding:6px 0}}
+@media(prefers-reduced-motion:no-preference){main{animation:enter .2s ease-out}@keyframes enter{from{opacity:0;transform:translateY(3px)}}::view-transition-group(*){animation-duration:.2s}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}::view-transition-group(*){animation:none!important}}
+</style></head>
+<body><header><b>BioTwinBench / TeloBench</b><a href="demo.html">Study ↗</a></header>
+<main><h1>Same blood, different forecast?</h1>
+<p>In a study of 40 people with multiple sclerosis, <strong>@DISAGREE@ had readings on both sides of a cutoff</strong> across three lab runs. The cutoff was a telomere ratio of 1, set by the lab’s reference DNA.</p>
+<div class="control">
+<div class="line"><label for="scale">Measurement scale</label><span class="num" id="factor">1.00×</span></div>
+<div hidden id="interactive">
+<input id="scale" type="range" min="90" max="110" step="1" value="100" aria-describedby="explain">
+<div class="note"><span>0.90×</span><button id="reset" type="button">Reset to 1.00×</button><span>1.10×</span></div>
+</div>
+<p aria-live="polite"><b class="num" id="changes">0</b> of 40 switch sides relative to the original scale.</p></div>
+<p id="explain">This experiment rescales everyone’s readings together and keeps the cutoff at 1. Each line shows forecast error across the full range. The dot marks the selected scale. <strong>Lower is better.</strong></p>
+<table aria-label="Average prediction error across years 3 to 10">
+<thead><tr><th scope="col">Model</th><th scope="col">Progression</th><th scope="col">First relapse</th></tr></thead>
+<tbody>@ROWS@</tbody></table>
+<p><small>Brier error · years 3–10 · each column has its own vertical scale</small></p>
+<p><strong>The cutoff moves people between groups.</strong> At 0.90×, 11 people switch. The healthy reference compares each reading with 60 controls after adjusting for age and sex. Their relative positions stay the same.</p>
+<p><strong>Stability alone wasn’t enough.</strong> The healthy reference reduced average error for progression, with a 95% resampling interval that includes no gain. For relapse, clinical history alone did better.</p>
+<footer>Retrospective German study. Each prediction excludes that person from fitting. We weighted errors for incomplete follow-up. The US coefficient came from a separate study. The scale changes are hypothetical and say nothing about the effect of changing someone’s telomeres. <a href="assay_results.md">Methods and uncertainty</a></footer></main>
+<script>
+const panels=@DATA@;
+const range=document.querySelector('#scale'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+function replaceValue(el,value){
+ const old=el.firstChild.textContent;
+ if(old===value)return;
+ el.querySelectorAll('.ghost').forEach(n=>n.remove());
+ el.firstChild.textContent=value;
+ if(motion.matches||!el.animate)return;
+ const exit=document.createElement('span');
+ exit.className='ghost';exit.setAttribute('aria-hidden','true');exit.textContent=old;el.append(exit);
+ const go=exit.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'});
+ go.onfinish=()=>exit.remove();
+ const layer=document.createElement('span');
+ layer.textContent=value;el.firstChild.replaceWith(layer);
+ layer.animate([{opacity:0},{opacity:1}],{duration:180});
+}
+function update(){
+ const i=Number(range.value)-90;
+ range.setAttribute('aria-valuetext',((i+90)/100).toFixed(2)+' times');
+ replaceValue(document.querySelector('#factor'),((i+90)/100).toFixed(2)+'×');
+ replaceValue(document.querySelector('#changes'),String(panels[0][i][0]));
+ document.querySelectorAll('tbody td').forEach((cell,j)=>{
+  const v=panels[j%2][i][1+Math.floor(j/2)];
+  replaceValue(cell.querySelector('.num'),v.toFixed(4));
+  const p=cell.querySelector('polyline').points.getItem(i);
+  cell.querySelector('circle').style.transform='translate('+p.x+'px,'+p.y+'px)';
+ });
+}
+range.oninput=update;
+document.querySelector('#reset').onclick=()=>{range.value=100;update()};
+update();
+document.querySelector('#interactive').hidden=false;
+</script></body></html>

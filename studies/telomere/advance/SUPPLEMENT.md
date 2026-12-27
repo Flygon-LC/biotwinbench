@@ -1,0 +1,5 @@
+# Reference count discrepancy
+
+During extraction checks we found that Figure S3a groups 119, 22 and 128 diagnostic specimens, and its caption mentions one other specimen positive on both tissue markers. In contrast, the main graphic's gray and white shading yielded 285 apparently complete columns. Treat its classifications as approximate even if repeated fits agree. The effect of this discrepancy on scores has not yet been calculated.
+
+As a separate reconstruction, read the three contiguous strips in the supplement. Their plotted boundaries are already known approximately. Assign consecutive regions by their dominant color, fit change points to minimize the misclassified pixel columns and round boundary positions to the nearest specimen. Vary all nine rounded interior boundaries by one specimen each way with fixed group totals. Summarize worst and best gains across the 3^9 settings. Omit the one case absent from the three grouped strips. This checks sensitivity to transcription, not underlying truth. Include a second full resampling check with this alternative reference. Keep the primary local comparisons unchanged.

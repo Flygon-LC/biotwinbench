@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>128,800 readings, 14 people · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+:root{color-scheme:light;--ink:#172d32;--mint:#006555;--rust:#aa3927}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6ef;color:var(--ink);font:16px/1.52 system-ui,sans-serif}
+main{width:min(780px,92%);margin:0 auto}
+header,footer,.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+header{padding:24px 0;border-bottom:1px solid #bfcac4}
+small,header,button,.tag{font:600 12px/1.35 ui-monospace,monospace;letter-spacing:.025em}
+.tag,header{color:var(--mint);text-transform:uppercase}
+h1,h2{font:normal clamp(36px,6vw,62px)/1.04 Georgia,serif;letter-spacing:-.038em;margin:28px 0 14px;text-wrap:balance}
+h2{font-size:clamp(28px,5vw,38px);margin-top:0}
+p{margin:12px 0;max-width:70ch}
+.lead{font-size:clamp(17px,2.1vw,20px)}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;margin:22px 0 10px;table-layout:fixed}
+td,th{text-align:right;padding:12px 0;border-bottom:1px solid #c5cfca}
+th:first-child{text-align:left;width:47%}
+th{font-weight:500}
+td{font:bold clamp(18px,4vw,28px)/1.25 ui-monospace,monospace;color:var(--mint)}
+thead th,.caption,footer{font-size:14px;line-height:1.45;color:#405956}
+tbody tr:last-child td{color:var(--rust)}
+section{margin:36px 0}
+.lab{background:var(--ink);color:#faf9f2;padding:clamp(14px,4vw,30px);border-radius:16px}
+.lab p{color:#cee1dc;font-size:15px}
+.lab .tag{color:#91e5ca;margin-bottom:12px}
+.lab .row{flex-wrap:wrap}
+button{border:1px solid #98bbb6;border-radius:24px;padding:10px 12px;cursor:pointer;position:relative;background:transparent;color:inherit;isolation:isolate}
+button::before{content:"";position:absolute;inset:0;border-radius:inherit;background:#a4f2cb;z-index:-1;opacity:0;transition:opacity .18s}
+button[aria-pressed=true]::before{opacity:1}
+button[aria-pressed=true]{color:#142e30}
+button:hover,button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.controls{display:none}
+.enhanced .controls{display:block}
+.chart{margin:24px 0 14px;display:grid;grid-template-columns:repeat(14,1fr);height:155px;gap:2%;border-bottom:1px solid #708b8a;background:repeating-linear-gradient(#54707570 0 1px,transparent 1px 25%)}
+.slot{position:relative}
+.bar,.mark{position:absolute;inset:0 9%;background:#74c5b2;transform-origin:bottom;transition:transform .21s ease-in-out}
+.mark{background:#ffb88a;inset:0;clip-path:polygon(0 0,100% 0,100% 2.5%,0 2.5%)}
+.legend{font-size:13px;color:#92e5d0}.legend span{color:#ffbc92}
+output{display:grid;font:bold clamp(22px,4vw,32px) ui-monospace,monospace;color:#fff}
+output b{grid-area:1/1;transition:opacity .18s cubic-bezier(.1,.95,.15,1);opacity:0}
+output b.active{opacity:1;transition-timing-function:cubic-bezier(.65,0,.8,.35)}
+footer{padding:20px 0 40px;flex-wrap:wrap;border-top:1px solid #bfcac4}
+a{color:var(--mint);text-underline-offset:3px}
+@media(max-width:540px){body{font-size:15px}.caption,thead th{font-size:13px}header{padding:16px 0;font-size:11px}th:first-child{width:43%}.lab .row{gap:6px}button{font-size:11px;padding:10px 8px}}
+@media(prefers-reduced-motion:reduce){* ,*::before{transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+<main>
+<header><span>BioTwinBench / TeloBench</span><span>Research note 39</span></header>
+<article>
+<h1>128,800 readings.<br>Only 14 people.</h1>
+<p class="lead">Can a blood sample predict mean telomere fluorescence three months after treatment? A model scored highly even when we shuffled the answers between people.</p>
+<table aria-label="Fresh XGBoost runs, predictive R squared"><thead><tr><th>Who appeared in training?</th><th>Full precision</th><th>Rounded to units</th></tr></thead>
+<tbody>
+<tr><th>Same people</th><td>0.923</td><td>0.109</td></tr>
+<tr><th>Same people, shuffled answers</th><td>0.871</td><td>0.076</td></tr>
+<tr><th>New people</th><td>−0.302</td><td>−0.112</td></tr>
+</tbody></table>
+<p class="caption">Predictive R² on one mean per person. Higher is better. Zero is the score of the observed group average. Each shuffled cell shows the median of 24 refits. Rounding was a follow-up check.</p>
+<section class="lab">
+<div class="tag">Explore the shortcut</div>
+<h2>Make up the answers.</h2>
+<p>Each exact spot value in these early samples belonged to just one person. A lookup can use that value to retrieve the answer attached to a training spot, even if the answer is arbitrary.</p>
+<div class="controls">
+<div class="row"><button id="seen" aria-pressed="true">Same people</button><button id="new" aria-pressed="false">New people</button><button id="roll">Roll again ↻</button></div>
+<div class="chart" aria-hidden="true"></div>
+<div class="row"><div class="legend">▮ Invented answer<br><span>━ Lookup forecast</span></div><output aria-live="polite"><b class="active">R² 0.9992</b><b aria-hidden="true">R² −0.1598</b></output></div>
+<p>Illustration with 14 invented outcomes. We give everyone the worst observed match rate on the same-person split. For a new person, every lookup misses and returns the other 13 people’s mean.</p>
+</div>
+<p>On the archived spot split, even the least matched person had 1,789 matches in 1,840 test readings. That guarantees the lookup at least 0.9992 R² for any answers that vary across people. The guarantee applies only to this lookup.</p>
+</section>
+<section>
+<h2>What did the archive show?</h2>
+<p>We rescored 14 saved models. Each had left one person out of training. The average R² across panels containing all 14 people was <strong>0.847</strong>. Keeping only the omitted person in each panel and scoring those 14 forecasts together gave <strong>−0.317</strong>.</p>
+<p>The root mean square error for omitted people was 15.37 fluorescence units. Using the other 13 people’s average gave 14.43. With only 14 people the difference is uncertain.</p>
+<p>Adding a second blood measurement did not reliably improve forecasts for new people. This study cannot establish how telomerase affects cancer or aging.</p>
+</section>
+</article>
+<footer><a href="README.md">Methods and replay</a><a href="https://doi.org/10.3390/jpm11030188">Original study</a><a href="results.json">Aggregate results</a></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),chart=$('.chart'),n=14
+let fresh=false, values=Array.from({length:n},(_,i)=>((i*5+3)%14+2)/17)
+const slots=values.map(()=>{
+ const el=document.createElement('div')
+ el.className='slot'
+ el.innerHTML='<i class="bar"></i><i class="mark"></i>'
+ chart.append(el)
+ return el.children
+})
+function draw(){
+ const total=values.reduce((a,b)=>a+b,0)
+ values.forEach((x,i)=>{
+   const estimate=fresh?(total-x)/13:x+(total/n-x)*51/1840
+   slots[i][0].style.transform='scaleY('+x+')'
+   slots[i][1].style.transform='translateY('+100*(1-estimate)+'%)'
+ })
+ for(const [i,node] of document.querySelectorAll('output b').entries()){
+   node.classList.toggle('active',i===Number(fresh))
+   node.setAttribute('aria-hidden',i!==Number(fresh))
+ }
+ $('#seen').setAttribute('aria-pressed',!fresh)
+ $('#new').setAttribute('aria-pressed',fresh)
+}
+$('#seen').onclick=()=>{fresh=false;draw()}
+$('#new').onclick=()=>{fresh=true;draw()}
+$('#roll').onclick=()=>{values=values.map(()=>.08+Math.random()*.85);draw()}
+draw()
+document.documentElement.classList.add('enhanced')
+</script>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20 splits, one study · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+:root{font:16px/1.5 system-ui,sans-serif;background:#f8f6f0;color:#142f30;--paper:#f8f6f0;--ink:#142f30;--mint:#9eecd5;--peach:#ffbca6}
+body{max-width:790px;margin:auto;padding:0 20px 56px}
+header,.row,footer,.legend,.out{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{border-bottom:1px solid #bac8c4;padding:16px 0;view-transition-name:brand}
+header b{font-size:22px;letter-spacing:-.05em}
+small,.legend{font:600 12px/1.4 ui-monospace,monospace;color:#486462;text-transform:uppercase;letter-spacing:.04em}
+h1,h2{line-height:1.07;letter-spacing:-.042em;text-wrap:balance}
+h1{font-size:clamp(35px,5.9vw,58px);margin:29px 0 15px}
+h2{font-size:clamp(23px,3.6vw,31px);margin:0 0 14px}
+p{margin:10px 0;max-width:70ch}
+.lead{font-size:clamp(17px,2.4vw,20px);margin:0 0 22px}
+main{animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.board{padding:24px 28px 21px;background:var(--ink);border-radius:18px;color:#fff}
+button{position:relative;isolation:isolate;cursor:pointer;font:inherit;border:0;background:none;color:inherit;padding:0;transition:transform .18s}
+button:hover{transform:translateY(-1px)}
+button:focus-visible{outline:2px solid white;outline-offset:2px}
+.tabs,.out{display:none}
+.active .tabs{display:flex;gap:6px}
+.tabs button{flex:1;padding:10px 4px;border:1px solid #91afaa;border-radius:10px;font-size:15px;font-weight:620}
+.tabs button:before{position:absolute;content:"";inset:0;border-radius:9px;background:#345958;opacity:0;transition:opacity .2s;z-index:-1}
+.tabs button[aria-pressed=true]:before{opacity:1}
+.board .row{margin:21px 0 9px;line-height:1.25}
+.row b,.out b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.row b{font-size:24px;letter-spacing:-.04em}
+.row strong{font-size:17px}
+.tiles{display:grid;gap:5px}
+.splits{grid-template-columns:repeat(20,1fr)}
+.cohorts{grid-template-columns:repeat(14,1fr)}
+.tile{height:44px;border-radius:6px;cursor:default;pointer-events:none}
+.tile span{position:absolute;inset:0;display:grid;place-items:center;border-radius:6px;font-size:19px;font-weight:660;color:#132d2c;transition:opacity .19s,transform .19s}
+.tile:after{content:"";position:absolute;inset:-3px;border:2px solid white;border-radius:8px;opacity:0;transition:opacity .18s}
+.tile[aria-pressed=true]:after{opacity:1}
+.active .tile{pointer-events:auto;cursor:pointer}
+.good{background:var(--mint)}.bad{background:var(--peach)}
+.chance,.alt .main{opacity:0;transform:translateY(3px)}
+.alt .chance{opacity:1;transform:none}
+.legend{justify-content:start;margin:16px 0 14px;gap:21px}
+.legend span:first-child{color:var(--mint)}.legend span:last-child{color:var(--peach)}
+.active .out{display:grid;grid-template-columns:1fr;position:relative;border-top:1px solid #527070;padding-top:12px}
+.reading{grid-area:1/1;display:flex;gap:8px;align-items:center;justify-content:space-between;transition:opacity .16s,transform .16s;min-height:2.5em;line-height:1.25}
+.reading[aria-hidden=true]{opacity:0;transform:translateY(3px)}
+.reading[aria-hidden=false]{transition-delay:.08s}
+.reading b{font-size:22px}
+.note{font-size:14px;color:#bfdbd4;margin:10px 0 0}
+section,footer{margin-top:25px;border-top:1px solid #bac8c4;padding-top:22px}
+a{color:#165753;text-underline-offset:3px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+td,th{text-align:right;padding:8px 0 8px 5px;border-bottom:1px solid #c2d1ca}
+th:first-child{text-align:left;padding-left:0}
+tbody th{font-weight:530}tbody tr:first-child{background:#e0ece5}
+@media(max-width:660px){.splits{grid-template-columns:repeat(10,1fr)}.cohorts{grid-template-columns:repeat(7,1fr)}.tile{height:34px}.board{padding:18px}.tabs button{font-size:14px}.row strong{font-size:15px}.row b{font-size:20px}.out,.note,td,th{font-size:14px}.reading b{font-size:19px}}
+@media(max-width:420px){body{padding:0 14px 40px}.board{padding:15px 13px}.tiles{gap:5px}.tile{height:31px}.row strong{font-size:14px}.tabs button,td,th,.out,.note{font-size:13px}.out{min-height:3.8em}.reading b{font-size:17px}small,.legend{font-size:11px}header small{max-width:120px;text-align:right}footer{flex-wrap:wrap}.legend{gap:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-new(root),::view-transition-old(root){transition:none!important;animation:none!important}button:hover{transform:none}}
+</style></head>
+<body><header><b>TeloBench</b><small>BioTwinBench / Research</small></header>
+<main><h1>20 splits. One study.</h1>
+<p class="lead">A model that combined telomere content and mutation burden improved survival predictions across 20 reshuffles of the same 87 people with leukemia. How well did it travel?</p>
+<div class="board">
+<div class="tabs" role="group" aria-label="Comparison forecast"><button aria-pressed="true">vs. separate terms</button><button aria-pressed="false">vs. even odds</button></div>
+%%groups%%
+<div class="legend"><span>+ Lower error</span><span>− Higher error</span></div>
+<div class="out" aria-live="polite" aria-atomic="true"><div class="reading" aria-hidden="false"><span></span><b></b></div><div class="reading" aria-hidden="true"><span></span><b></b></div></div>
+<p class="note">Each sign shows one comparison. The top group reuses one Spanish cohort. The bottom group tests a fixed Spanish model on 1,065 people across 14 other cancer groups. The controls each win in 11 groups, with different exceptions.</p>
+</div>
+<noscript><p>The signs compare the interaction model with the two inputs entered separately. The table shows both comparisons.</p></noscript>
+<section><h2>What counts as a win?</h2>
+<p>The models estimate who died earlier in pairs where the order is known. We measure log loss, which penalizes confident mistakes. A positive percentage means less error. Even odds means giving each person a 50% chance of dying first.</p>
+<p>Both fitted models use the same clinical and genomic inputs. One also multiplies the ranks of tumor telomeric DNA and single-letter DNA changes. On the original split, that term cut error by 2.94% in Spain. On the 14 outside groups, giving each group equal weight, error increased by %%mean%%.</p>
+<p>The 95% ranges were −3.43% to +13.92% in Spain and −7.15% to +0.04% outside it. Twenty reshuffles can agree even when the result is uncertain across people.</p></section>
+<section><h2>Where the result changed</h2>
+<table><thead><tr><th>Group</th><th>Separate terms</th><th>Even odds</th></tr></thead><tbody>%%table%%</tbody></table>
+<p>The diseases and populations changed together. We still need another leukemia cohort to test whether the signal repeats there. The samples may have been taken after follow-up began. These estimates cannot guide care.</p></section>
+<section><h2>The first test failed</h2>
+<p>We originally asked whether a tumor telomere reading could help estimate existing chromosome damage. It raised error by 1.75% when we trained in the UK and tested in Spain. Reversing the two cohorts cut error by 1.30%. The survival analysis came later.</p>
+<p>These data measure telomeric DNA content and observed changes in tumor genomes. They cannot tell us whether telomerase activation would be safe or how accurately DNA was copied.</p></section>
+<footer><small>Unranked · Retrospective</small><a href="README.md">Study, data and replay</a></footer></main>
+<script>
+(()=>{
+ const board=document.querySelector('.board'),tabs=[...document.querySelectorAll('.tabs button')],tiles=[...document.querySelectorAll('.tile')],out=[...document.querySelectorAll('.reading')];
+ let mode=0,shown=0,current=tiles[0];
+ function render(tile,first=false){
+  current=tile;
+  tiles.forEach(t=>t.setAttribute('aria-pressed',String(t===tile)));
+  const next=first?0:1-shown,r=out[next],value=mode?tile.dataset.chance:tile.dataset.main;
+  r.children[0].textContent=tile.dataset.name;
+  r.children[1].textContent=value;
+  r.children[1].style.color=value.startsWith('+')?'var(--mint)':'var(--peach)';
+  out[shown].setAttribute('aria-hidden','true');r.setAttribute('aria-hidden','false');shown=next
+ }
+ tabs.forEach((button,i)=>button.onclick=()=>{
+  if(mode===i)return;
+  mode=i;board.classList.toggle('alt',!!i);tabs.forEach((t,k)=>t.setAttribute('aria-pressed',String(k===mode)));render(current)
+ });
+ tiles.forEach(tile=>{tile.disabled=false;tile.onclick=()=>{if(tile!==current)render(tile)}});
+ render(tiles[0],true);document.body.classList.add('active')
+})();
+</script></body></html>

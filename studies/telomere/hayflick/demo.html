@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When two errors cancel in physical telomere forecasts · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}html{background:#f7f6ee;color:#152e2b}
+body{max-width:808px;margin:auto;padding:20px clamp(12px,4vw,30px) 36px;font:17px/1.45 system-ui,sans-serif}
+header,.cap,small{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+header{display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #adbbb4;view-transition-name:mast}
+h1,h2{font:normal clamp(34px,6vw,50px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:21px 0 12px;text-wrap:balance}
+h2{font-size:31px}
+p{margin:10px 0 16px}section{background:#112f2b;color:#fcf9ec;border-radius:20px;padding:clamp(14px,4vw,25px)}
+.cap{color:#a7d7c9}small{color:#add0c7;letter-spacing:.02em}
+.controls{display:none}.ready .controls{display:grid;gap:4px;padding:4px;border-radius:11px;background:#08211e;margin:8px 0 14px;grid-template-columns:1fr 1fr}
+button{position:relative;isolation:isolate;background:none;border:none;color:inherit;font:600 15px/1.2 system-ui,sans-serif;border-radius:8px;cursor:pointer;min-height:44px}
+button:before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:#38685c;opacity:0;transition:opacity .18s}
+button:hover:before{opacity:.45}button[aria-pressed=true]:before{opacity:1}button:focus-visible{outline:2px solid #e0f592}
+.legend,.summary{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.legend{color:#c4dbd4;font:13px/1.3 system-ui,sans-serif;margin:6px 0 16px}
+.stack{display:grid;align-items:center}.stack>*{grid-area:1/1;opacity:0;transition:opacity .15s ease-out;pointer-events:none}
+.stack>[aria-hidden=false]{opacity:1;transition:opacity .22s cubic-bezier(.67,.05,.68,.82);pointer-events:auto}
+.read{font:normal clamp(24px,4vw,35px)/1 Georgia,serif;letter-spacing:-.03em;text-align:right}
+.pos{color:#e1f79b}.neg{color:#ffaf89}.summary b{font-size:17px}.plot{overflow:clip;position:relative;height:22px;margin:6px 0;background:#21463e;border-radius:4px}
+.plot:before{content:"";position:absolute;top:-4px;height:30px;left:61.54%;border-left:1px solid #b7cfc4}
+.track,.point{position:absolute;inset:0;transform-origin:0 50%;transition:transform .23s ease-in-out}
+.track{height:3px;top:9.5px;background:#abe2d0}
+.point:after{content:"";position:absolute;width:12px;height:12px;left:-6px;top:5px;border-radius:50%;background:#f9f8ec;box-shadow:0 0 0 2px #112f2b}
+.interval{font:13px/1.35 system-ui;color:#bcdbd2;margin-bottom:14px}
+.desc{border-top:1px solid #54726a;padding-top:13px;color:#d1e6dd;font-size:15px}
+#study{margin:0 0 14px;font-size:15px}.status{margin:18px 0 0;font-size:15px;color:#455f57}
+a{color:#185c54}noscript{display:block;margin:9px 0}
+@media(max-width:520px){body{font-size:15px;padding-top:14px}.summary b{font-size:13px}button{font-size:13px;padding:3px}.interval,.legend{font-size:12px}#study,.desc,.status{font-size:14px}header,small,.cap{font-size:11px}h2{font-size:28px}}
+@media(prefers-reduced-motion:no-preference){main{animation:fade .2s ease}@keyframes fade{from{opacity:0}}::view-transition-group(*){animation-duration:.2s}}
+@media(prefers-reduced-motion:reduce){*,*:before{transition:none!important}::view-transition-group(*){animation:none!important}}
+</style>
+<header>TeloBench <span>3 studies · 34 cell lines</span></header>
+<main>
+<h1>When two errors cancel</h1>
+<p>The growth model improved division forecasts for <strong>14 of 14 Korean donors</strong> compared with extending the initial growth rate. Yet its telomere estimates got worse. Only the test that supplied later division counts passed. A scoring correction changed the US verdict because one comparison ended in a tie.</p>
+<section aria-label="Change in held-out donor or trajectory mean squared error across three countries">
+<div class="cap">Cohort and evaluation lens</div>
+<div role="group" class="controls" aria-label="Cohort group"><button aria-pressed="true">Zero-shot Korea</button><button aria-pressed="false">USA &amp; Czech transfer</button></div>
+<div id="study" class="stack"><span data-n="0" aria-hidden="false">Korea forecast (failed) · Zero-shot forecast of 32 future Southern-blot kilobase readings across 14 adult Korean chondrocyte donors (PMC4669191).</span><span data-n="1" aria-hidden="true">Post-scoring audit + Gate 3 · Prospective cell-division accuracy (14/14 donors won) and known-division transfer in PMC4669191.</span><span data-n="2" aria-hidden="true">US forecast failed the strict check. Omitting the only telomerase-positive line made the two versions tie.</span><span data-n="3" aria-hidden="true">US forecast and two estimates given later divisions. Only the latter met the criteria. Both external ranges include losses.</span></div>
+<div role="group" class="controls" aria-label="Evaluation lens"><button aria-pressed="true">Locked primary (log TL)</button><button aria-pressed="false">Kinematics &amp; division law</button></div>
+<noscript>Showing the locked zero-shot Korean prospective evaluation, including the −15.9% miss against undecelerated linear projection.</noscript>
+<div aria-live="polite" aria-atomic="true">
+<div class="legend"><span>← Higher error</span><span>Lower error →</span></div>
+<div class="summary"><b class="stack"><span data-n="0" aria-hidden="false">Korea zero-shot · vs prefix mean (13/14)</span><span data-n="1" aria-hidden="true">Korea future cPDL · Hayflick vs linear (14/14)</span><span data-n="2" aria-hidden="true">USA Sturm holdout · vs prefix mean</span><span data-n="3" aria-hidden="true">USA Sturm holdout · Hayflick ceiling vs linear</span></b><div class="stack read"><span data-n="0" aria-hidden="false"><span class="pos">+79.2%</span></span><span data-n="1" aria-hidden="true"><span class="pos">+73.9%</span></span><span data-n="2" aria-hidden="true"><span class="pos">+59.6%</span></span><span data-n="3" aria-hidden="true"><span class="pos">+47.7%</span></span></div></div><div class="plot" aria-hidden="true"><i class="track" style="transform:translateX(85.8786685020654%) scaleX(0.10015048809072492)"></i><i class="point" style="transform:translateX(91.99580434090454%)"></i></div><div class="stack interval"><span data-n="0" aria-hidden="false">95% donor bootstrap +63.3% to +89.3%</span><span data-n="1" aria-hidden="true">95% donor bootstrap +58.9% to +87.5%</span><span data-n="2" aria-hidden="true">95% donor bootstrap +36.0% to +70.2%</span><span data-n="3" aria-hidden="true">95% donor bootstrap +24.7% to +81.4%</span></div><div class="summary"><b class="stack"><span data-n="0" aria-hidden="false">Korea zero-shot · vs Sturm calendar drift</span><span data-n="1" aria-hidden="true">Korea future cPDL · 45.7 ceiling vs linear (14/14)</span><span data-n="2" aria-hidden="true">USA Sturm holdout · vs calendar-day drift</span><span data-n="3" aria-hidden="true">Korea given divisions · vs repeat P3</span></b><div class="stack read"><span data-n="0" aria-hidden="false"><span class="pos">+16.3%</span></span><span data-n="1" aria-hidden="true"><span class="pos">+84.9%</span></span><span data-n="2" aria-hidden="true"><span class="pos">+46.8%</span></span><span data-n="3" aria-hidden="true"><span class="pos">+33.7%</span></span></div></div><div class="plot" aria-hidden="true"><i class="track" style="transform:translateX(3.4847322469697963%) scaleX(0.8850012288422523)"></i><i class="point" style="transform:translateX(67.8208251727044%)"></i></div><div class="stack interval"><span data-n="0" aria-hidden="false">95% donor bootstrap −150.9% to +79.2%</span><span data-n="1" aria-hidden="true">95% donor bootstrap +68.2% to +94.7%</span><span data-n="2" aria-hidden="true">95% donor bootstrap +9.1% to +74.2%</span><span data-n="3" aria-hidden="true">95% donor bootstrap −7.0% to +65.9%</span></div><div class="summary"><b class="stack"><span data-n="0" aria-hidden="false">Korea zero-shot · vs undecelerated linear</span><span data-n="1" aria-hidden="true">Korea known divisions · frozen rate vs repeat P3</span><span data-n="2" aria-hidden="true">USA Sturm holdout · vs 7-feature ridge</span><span data-n="3" aria-hidden="true">Czech MSC zero-shot · frozen rate vs repeat p2</span></b><div class="stack read"><span data-n="0" aria-hidden="false"><span class="neg">−15.9%</span></span><span data-n="1" aria-hidden="true"><span class="pos">+33.7%</span></span><span data-n="2" aria-hidden="true"><span class="pos">+39.1%</span></span><span data-n="3" aria-hidden="true"><span class="pos">+31.2%</span></span></div></div><div class="plot" aria-hidden="true"><i class="track" style="transform:translateX(22.731852762054235%) scaleX(0.6140201725227343)"></i><i class="point" style="transform:translateX(55.44069073917162%)"></i></div><div class="stack interval"><span data-n="0" aria-hidden="false">95% donor bootstrap −100.9% to +58.7%</span><span data-n="1" aria-hidden="true">95% donor bootstrap −7.0% to +65.9%</span><span data-n="2" aria-hidden="true">95% donor bootstrap −8.9% to +72.4%</span><span data-n="3" aria-hidden="true">95% donor bootstrap −93.8% to +59.2%</span></div>
+<div class="stack desc"><span data-n="0" aria-hidden="false">The model lost to straight-line growth. It beat the calendar trend in 8 of 14 donors. The rule required 10.</span><span data-n="1" aria-hidden="true">A second ceiling of 45.7 doublings improved division estimates. Its fitted age slope was zero. A slower straight line performed better still.</span><span data-n="2" aria-hidden="true">The US model lowered average error against seven comparisons. The interval against regression includes zero.</span><span data-n="3" aria-hidden="true">Sturm's frozen dimensionless rate (−1.48% / division) cut known-division MSE by 33.7% in Korean chondrocytes (kb) and 31.2% in Czech dental-pulp stem cells (qPCR T/S).</span></div>
+</div></section>
+<p class="status">Dots show percent reduction in held-out donor or trajectory mean squared error on an unclipped −160% to +100% axis. Horizontal bars show paired 95% donor bootstrap intervals (5,000 draws). The vertical tick marks zero.</p>
+<h2>Why a simpler model won</h2>
+<p>The straight-line forecast predicted too many divisions. The model also expected too little telomere loss per division. These errors partly cancelled. Improving the growth estimate exposed the second error.</p>
+<p>In a follow-up, a straight line at roughly half the initial speed beat both growth forecasts. Starting at the second telomere measurement alone changed the ranking again. The scores depend on the starting estimate and the timing of the samples.</p>
+<h2>Scope and limits</h2>
+<p>Cultured primary fibroblasts, chondrocytes and dental-pulp stem cells do not establish in-vivo clinical aging reversal, telomerase-therapy safety or cancer-risk claims. No individual donor rows ship in this archive.</p>
+<p><a href="README.md">Study and replay</a> · <a href="results.json">Locked primary archive</a> · <a href="cancellation.json">Kinematics and cancellation audit</a></p>
+</main>
+<script>
+const vals=[[[91.99580434090454, 85.8786685020654, 0.10015048809072492], [67.8208251727044, 3.4847322469697963, 0.8850012288422523], [55.44069073917162, 22.731852762054235, 0.6140201725227343]], [[89.95171105506824, 84.1773323549481, 0.11017305648716316], [94.1840523771986, 87.75608341131782, 0.10213896029697125], [74.49307350782097, 58.84058808957707, 0.28036624183123443]], [[84.47777116756218, 75.37957105258727, 0.13151823318583716], [79.55371327913528, 65.02661451684517, 0.2506878380483646], [76.56108507036338, 58.12022229048481, 0.31254066677164716]], [[79.88716743049987, 71.04423973326722, 0.21802482690702307], [74.49307350782097, 58.84058808957707, 0.28036624183123443], [73.52226306448237, 25.47480621939285, 0.5883831020544168]]], buttons=[...document.querySelectorAll('.controls')], choices=[0,0]
+function pick(k,j){
+ choices[k]=j
+ const i=choices[0]*2+choices[1]
+ buttons[k].querySelectorAll('button').forEach((b,t)=>b.setAttribute('aria-pressed',j===t))
+ document.querySelectorAll('[data-n]').forEach(n=>n.setAttribute('aria-hidden',Number(n.dataset.n)!==i))
+ document.querySelectorAll('.plot').forEach((el,h)=>{
+ const [mid,left,len]=vals[i][h]
+ el.children[0].style.transform='translateX('+left+'%) scaleX('+len+')'
+ el.children[1].style.transform='translateX('+mid+'%)'
+ })
+}
+buttons.forEach((g,k)=>g.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>pick(k,j)))
+document.documentElement.classList.add('ready')
+</script></html>

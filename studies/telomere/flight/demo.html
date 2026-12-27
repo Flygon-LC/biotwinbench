@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pre-flight telomerase and post-flight telomeres · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}html{background:#f7f6ee;color:#152e2b}
+body{max-width:808px;margin:auto;padding:20px clamp(12px,4vw,30px) 36px;font:17px/1.45 system-ui,sans-serif}
+header,.cap,small{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+header{display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #adbbb4;view-transition-name:mast}
+h1,h2{font:normal clamp(36px,6.2vw,52px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:21px 0 12px;text-wrap:balance}
+h2{font-size:31px}
+p{margin:10px 0 16px}section{background:#112f2b;color:#fcf9ec;border-radius:20px;padding:clamp(14px,4vw,25px)}
+.cap{color:#a7d7c9}small{color:#add0c7;letter-spacing:.02em}
+.controls{display:none}.ready .controls{display:grid;gap:4px;padding:4px;border-radius:11px;background:#08211e;margin:8px 0 14px;grid-template-columns:1fr 1fr}
+.ready .mode{grid-template-columns:repeat(3,1fr)}
+button{position:relative;isolation:isolate;background:none;border:none;color:inherit;font:600 15px/1.2 system-ui,sans-serif;border-radius:8px;cursor:pointer;min-height:44px}
+button:before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:#38685c;opacity:0;transition:opacity .18s}
+button:hover:before{opacity:.45}button[aria-pressed=true]:before{opacity:1}button:focus-visible{outline:2px solid #e0f592}
+.legend,.summary{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.legend{color:#c4dbd4;font:13px/1.3 system-ui,sans-serif;margin:6px 0 16px}
+.stack{display:grid;align-items:center}.stack>*{grid-area:1/1;opacity:0;transition:opacity .15s ease-out;pointer-events:none}
+.stack>[aria-hidden=false]{opacity:1;transition:opacity .22s cubic-bezier(.67,.05,.68,.82);pointer-events:auto}
+.read{font:normal clamp(25px,4vw,35px)/1 Georgia,serif;letter-spacing:-.03em;text-align:right}
+.pos{color:#e1f79b}.neg{color:#ffaf89}.summary b{font-size:17px}.plot{overflow:clip;position:relative;height:22px;margin:6px 0;background:#21463e;border-radius:4px}
+.plot:before{content:"";position:absolute;top:-4px;height:30px;left:75%;border-left:1px solid #b7cfc4}
+.track,.point{position:absolute;inset:0;transform-origin:0 50%;transition:transform .23s ease-in-out}
+.track{height:3px;top:9.5px;background:#abe2d0}
+.point:after{content:"";position:absolute;width:12px;height:12px;left:-6px;top:5px;border-radius:50%;background:#f9f8ec;box-shadow:0 0 0 2px #112f2b}
+.interval{font:13px/1.35 system-ui;color:#bcdbd2;margin-bottom:14px}
+.desc{border-top:1px solid #54726a;padding-top:13px;color:#d1e6dd;font-size:15px}
+#study{margin:0 0 14px;font-size:15px}.status{margin:18px 0 0;font-size:15px;color:#455f57}
+a{color:#185c54}noscript{display:block;margin:9px 0}
+@media(max-width:520px){body{font-size:15px;padding-top:14px}.summary b{font-size:13px}button{font-size:13px;padding:3px}.interval,.legend{font-size:12px}#study,.desc,.status{font-size:14px}header,small,.cap{font-size:11px}h2{font-size:28px}}
+@media(prefers-reduced-motion:no-preference){main{animation:fade .2s ease}@keyframes fade{from{opacity:0}}::view-transition-group(*){animation-duration:.2s}}
+@media(prefers-reduced-motion:reduce){*,*:before{transition:none!important}::view-transition-group(*){animation:none!important}}
+</style>
+<header>TeloBench <span>11 flight histories · 6 lymphoma cases</span></header>
+<main>
+<h1>Did pre-flight telomerase improve the recovery forecast?</h1>
+<p>In 11 astronauts with two pre-flight visits and a complete R+180 follow-up, adding measured telomerase activity raised held-out error. Repeating each person’s pre-flight average beat every fitted regression.</p>
+<section aria-label="Change in R+180 prediction error across baseline formulations and numbering checks">
+<div class="cap">Forecast target</div>
+<div role="group" class="controls" aria-label="Baseline formulation"><button aria-pressed="true">Fitted level</button><button aria-pressed="false">Anchored offset</button></div>
+<div id="study" class="stack"><span data-n="0" aria-hidden="false">Predict log R+180 Telo-FISH directly with ridge penalty 0.25, leaving out one astronaut per fit.</span><span data-n="1" aria-hidden="true">Swap the two uncertain helper codes (10 and 11) before fitting the level forecast.</span><span data-n="2" aria-hidden="true">Omit both uncertain codes and refit the level forecast across the nine agreed histories.</span><span data-n="3" aria-hidden="true">Fix unit weight on each person's pre-flight average and predict only the R+180 log offset.</span><span data-n="4" aria-hidden="true">Swap the two uncertain codes in the anchored offset comparison.</span><span data-n="5" aria-hidden="true">Omit both uncertain codes and score anchored offsets on the remaining nine histories.</span></div>
+<div role="group" class="controls mode" aria-label="Participant numbering"><button aria-pressed="true">Published · 11</button><button aria-pressed="false">Swap last 2</button><button aria-pressed="false">Omit last 2 · 9</button></div>
+<noscript>Showing the fitted-level comparison on all 11 published numbers.</noscript>
+<div aria-live="polite" aria-atomic="true">
+<div class="legend"><span>← Higher error</span><span>Lower error →</span></div>
+<div class="summary"><b class="stack"><span data-n="0" aria-hidden="false">Linked vs length history</span><span data-n="1" aria-hidden="true">Linked vs length history</span><span data-n="2" aria-hidden="true">Linked vs length history</span><span data-n="3" aria-hidden="true">Linked vs change offset</span><span data-n="4" aria-hidden="true">Linked vs change offset</span><span data-n="5" aria-hidden="true">Linked vs change offset</span></b><div class="stack read"><span data-n="0" aria-hidden="false"><span class="neg">−3.9%</span></span><span data-n="1" aria-hidden="true"><span class="neg">−4.4%</span></span><span data-n="2" aria-hidden="true"><span class="neg">−3.1%</span></span><span data-n="3" aria-hidden="true"><span class="neg">−6.7%</span></span><span data-n="4" aria-hidden="true"><span class="neg">−7.5%</span></span><span data-n="5" aria-hidden="true"><span class="neg">−8.1%</span></span></div></div><div class="plot" aria-hidden="true"><i class="track" style="transform:translateX(67.62278229342034%) scaleX(0.08511294854420332)"></i><i class="point" style="transform:translateX(73.04746745504531%)"></i></div><div class="stack interval"><span data-n="0" aria-hidden="false">Single-person omissions −14.8% to +2.3% · 95% bootstrap −137.7% to +28.8%</span><span data-n="1" aria-hidden="true">Swapped numbering sensitivity · primary 95% bootstrap spans −137.7% to +28.8%</span><span data-n="2" aria-hidden="true">Nine-person subset · omits both uncertain participant mappings</span><span data-n="3" aria-hidden="true">Single-person omissions −19.7% to +1.7% · 95% bootstrap −152.1% to +22.1%</span><span data-n="4" aria-hidden="true">Swapped numbering on anchored post-flight offsets</span><span data-n="5" aria-hidden="true">Nine-person anchored subset · pre-flight change plus activity vs change alone</span></div><div class="summary"><b class="stack"><span data-n="0" aria-hidden="false">Linked vs ridge on pre-flight mean</span><span data-n="1" aria-hidden="true">Linked vs ridge on pre-flight mean</span><span data-n="2" aria-hidden="true">Linked vs ridge on pre-flight mean</span><span data-n="3" aria-hidden="true">Activity offset vs pre-flight average</span><span data-n="4" aria-hidden="true">Activity offset vs pre-flight average</span><span data-n="5" aria-hidden="true">Activity offset vs pre-flight average</span></b><div class="stack read"><span data-n="0" aria-hidden="false"><span class="neg">−13.2%</span></span><span data-n="1" aria-hidden="true"><span class="neg">−13.8%</span></span><span data-n="2" aria-hidden="true"><span class="neg">−16.3%</span></span><span data-n="3" aria-hidden="true"><span class="neg">−26.2%</span></span><span data-n="4" aria-hidden="true"><span class="neg">−26.9%</span></span><span data-n="5" aria-hidden="true"><span class="neg">−29.7%</span></span></div></div><div class="plot" aria-hidden="true"><i class="track" style="transform:translateX(62.3863094711185%) scaleX(0.12)"></i><i class="point" style="transform:translateX(68.3863094711185%)"></i></div><div class="stack interval"><span data-n="0" aria-hidden="false">95% paired bootstrap −232.2% to +32.0%</span><span data-n="1" aria-hidden="true">Swapped numbering against ridge on early mean telomere length alone</span><span data-n="2" aria-hidden="true">Nine-person subset against ridge on early mean telomere length alone</span><span data-n="3" aria-hidden="true">0 of 11 single omissions positive (−38.2% to −15.1%)</span><span data-n="4" aria-hidden="true">Swapped numbering · ridge on pre-flight activity offset vs zero shift</span><span data-n="5" aria-hidden="true">Nine-person subset · ridge on pre-flight activity offset vs zero shift</span></div><div class="summary"><b class="stack"><span data-n="0" aria-hidden="false">Linked vs repeating pre-flight average</span><span data-n="1" aria-hidden="true">Linked vs repeating pre-flight average</span><span data-n="2" aria-hidden="true">Linked vs repeating pre-flight average</span><span data-n="3" aria-hidden="true">Oracle hindsight ceiling vs pre-flight average</span><span data-n="4" aria-hidden="true">Oracle hindsight ceiling vs pre-flight average</span><span data-n="5" aria-hidden="true">Oracle hindsight ceiling vs pre-flight average</span></b><div class="stack read"><span data-n="0" aria-hidden="false"><span class="neg">−89.8%</span></span><span data-n="1" aria-hidden="true"><span class="neg">−90.8%</span></span><span data-n="2" aria-hidden="true"><span class="neg">−113.5%</span></span><span data-n="3" aria-hidden="true"><span class="pos">+3.0%</span></span><span data-n="4" aria-hidden="true"><span class="pos">+2.6%</span></span><span data-n="5" aria-hidden="true"><span class="pos">+3.5%</span></span></div></div><div class="plot" aria-hidden="true"><i class="track" style="transform:translateX(17.600928573873453%) scaleX(0.225)"></i><i class="point" style="transform:translateX(30.100928573873453%)"></i></div><div class="stack interval"><span data-n="0" aria-hidden="false">Pre-flight average MSE 0.0134 vs linked 0.0255 · 95% bootstrap −619.3% to +32.8%</span><span data-n="1" aria-hidden="true">Swapped numbering · repeating pre-flight average requires zero fitted parameters</span><span data-n="2" aria-hidden="true">Nine-person subset · pre-flight average MSE 0.0149 vs linked 0.0262</span><span data-n="3" aria-hidden="true">Exact hindsight max +3.0% at β* = -0.0201 (r = −0.175); any β > 0 hurts</span><span data-n="4" aria-hidden="true">Exact swapped hindsight max +2.6% at β* = -0.0188 (r = −0.163)</span><span data-n="5" aria-hidden="true">Exact nine-person hindsight max +3.5% at β* = -0.0228 (r = −0.192)</span></div>
+<div class="stack desc"><span data-n="0" aria-hidden="false">Primary check · Linked model MSE 0.0255 vs 0.0246 for length history and 0.0134 for repeating the pre-flight average. Permutation tail 0.338.</span><span data-n="1" aria-hidden="true">Numbering swap · Reversing participants 10 and 11 leaves the linked level forecast behind length history (−4.4%) and far behind the pre-flight average.</span><span data-n="2" aria-hidden="true">Nine agreed records · Dropping both ambiguous IDs gives −3.1% against length history and −76.1% against repeating the pre-flight average.</span><span data-n="3" aria-hidden="true">Anchored offset · Removing baseline shrinkage lowers error, yet adding activity still loses to pre-flight change (−6.7%) and zero offset (−26.2%).</span><span data-n="4" aria-hidden="true">Anchored swap · With codes 10 and 11 reversed, activity offset loses by 26.9% to zero offset; hindsight ceiling is +2.6%.</span><span data-n="5" aria-hidden="true">Anchored nine · Across the nine agreed histories, activity offset loses by 29.7% to zero offset; hindsight ceiling is +3.5%.</span></div>
+</div></section>
+<p class="status">Dots mark percent reduction in held-out log mean squared error at R+180. Horizontal bars span single-omission or hindsight ranges on the −150% to +50% axis. The vertical tick marks zero.</p>
+<h2>Why every regression lost to the pre-flight average</h2>
+<p>Fitting an intercept and penalized slope across ten training people pulls each forecast toward the group mean (log MSE 0.0319 versus 0.0134 for repeating each person’s two-visit pre-flight average). Switching to anchored offsets removes that baseline shrinkage, yet pre-flight telomerase activity still increases held-out error (−6.7% against pre-flight change and −26.2% against zero offset).</p>
+<p>Even with all 11 R+180 answers visible, the best fixed linear weight on standardized pre-flight activity is slightly negative (r = −0.175) and can cut squared error over the pre-flight average by at most 3.02%. Any positive activity weight increases error.</p>
+<h2>Limits of this test</h2>
+<p>Eleven astronauts and six published lymphoma follow-ups are too few to rule out modest biological effects in larger cohorts. Assays, cell mixtures and exposures differ across studies. No individual records are bundled, and these checks support no clinical, intervention or spaceflight-safety conclusion.</p>
+<p><a href="README.md">Study and replay</a> · <a href="results.json">Primary archive</a> · <a href="offset.json">Offset and hindsight bounds</a></p>
+</main>
+<script>
+const vals=[[[73.04746745504531, 67.62278229342034, 0.08511294854420332], [68.3863094711185, 62.3863094711185, 0.12], [30.100928573873453, 17.600928573873453, 0.225]], [[72.78437000684906, 67.6, 0.0855], [68.09960703754162, 62.09960703754162, 0.12], [29.62034173228296, 17.12034173228296, 0.225]], [[73.44348604387052, 67.6, 0.0855], [66.8721765221999, 60.87217652219989, 0.12], [18.233739769719314, 5.733739769719307, 0.22500000000000006]], [[71.66446772391015, 65.16999324568667, 0.10684835663910414], [61.88593392267659, 55.886508476306005, 0.11572925374387646], [75.0, 75.0, 0.01508671538951073]], [[71.24117269072819, 66.24117269072819, 0.09], [61.53309334908336, 56.53309334908336, 0.09999999999999998], [75.0, 75.0, 0.013212654169482918]], [[70.95870240603982, 65.95870240603982, 0.09], [60.170519432677004, 55.170519432677004, 0.10000000000000002], [75.0, 75.0, 0.017462557513686472]]], buttons=[...document.querySelectorAll('.controls')], choices=[0,0]
+function pick(k,j){
+ choices[k]=j
+ const i=choices[0]*3+choices[1]
+ buttons[k].querySelectorAll('button').forEach((b,t)=>b.setAttribute('aria-pressed',j===t))
+ document.querySelectorAll('[data-n]').forEach(n=>n.setAttribute('aria-hidden',Number(n.dataset.n)!==i))
+ document.querySelectorAll('.plot').forEach((el,h)=>{
+ const [mid,left,len]=vals[i][h]
+ el.children[0].style.transform='translateX('+left+'%) scaleX('+len+')'
+ el.children[1].style.transform='translateX('+mid+'%)'
+ })
+}
+buttons.forEach((g,k)=>g.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>pick(k,j)))
+document.documentElement.classList.add('ready')
+</script></html>

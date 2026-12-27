@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two ways to count cell growth · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}html{background:#f7f6ee;color:#152e2b}
+body{max-width:808px;margin:auto;padding:20px clamp(12px,4vw,30px) 36px;font:17px/1.45 system-ui,sans-serif}
+header,.cap,small{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+header{display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #adbbb4;view-transition-name:mast}
+h1,h2{font:normal clamp(34px,6vw,50px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:21px 0 12px;text-wrap:balance}
+h2{font-size:31px}
+p{margin:10px 0 16px}section{background:#112f2b;color:#fcf9ec;border-radius:20px;padding:clamp(14px,4vw,25px)}
+.cap{color:#a7d7c9}small{color:#add0c7;letter-spacing:.02em}
+.controls{display:none}.ready .controls{display:grid;gap:4px;padding:4px;border-radius:11px;background:#08211e;margin:8px 0 14px;grid-template-columns:1fr 1fr}
+button{position:relative;isolation:isolate;background:none;border:none;color:inherit;font:600 15px/1.2 system-ui,sans-serif;border-radius:8px;cursor:pointer;min-height:44px}
+button:before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:#38685c;opacity:0;transition:opacity .18s}
+button:hover:before{opacity:.45}button[aria-pressed=true]:before{opacity:1}button:focus-visible{outline:2px solid #e0f592}
+.legend,.summary{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.legend{color:#c4dbd4;font:13px/1.3 system-ui,sans-serif;margin:6px 0 16px}
+.stack{display:grid;align-items:center}.stack>*{grid-area:1/1;opacity:0;transition:opacity .15s ease-out;pointer-events:none}
+.stack>[aria-hidden=false]{opacity:1;transition:opacity .22s cubic-bezier(.67,.05,.68,.82);pointer-events:auto}
+.read{font:normal clamp(24px,4vw,35px)/1 Georgia,serif;letter-spacing:-.03em;text-align:right}
+.pos{color:#e1f79b}.neg{color:#ffaf89}.summary b{font-size:17px}.plot{overflow:clip;position:relative;height:22px;margin:6px 0;background:#21463e;border-radius:4px}
+.plot:before{content:"";position:absolute;top:-4px;height:30px;left:61.54%;border-left:1px solid #b7cfc4}
+.track,.point{position:absolute;inset:0;transform-origin:0 50%;transition:transform .23s ease-in-out}
+.track{height:3px;top:9.5px;background:#abe2d0}
+.point:after{content:"";position:absolute;width:12px;height:12px;left:-6px;top:5px;border-radius:50%;background:#f9f8ec;box-shadow:0 0 0 2px #112f2b}
+.interval{font:13px/1.35 system-ui;color:#bcdbd2;margin-bottom:14px}
+.desc{border-top:1px solid #54726a;padding-top:13px;color:#d1e6dd;font-size:15px}
+#study{margin:0 0 14px;font-size:15px}.status{margin:18px 0 0;font-size:15px;color:#455f57}
+a{color:#185c54}noscript{display:block;margin:9px 0}
+@media(max-width:520px){body{font-size:15px;padding-top:14px}.summary b{font-size:13px}button{font-size:13px;padding:3px}.interval,.legend{font-size:12px}#study,.desc,.status{font-size:14px}header,small,.cap{font-size:11px}h2{font-size:28px}}
+@media(prefers-reduced-motion:no-preference){main{animation:fade .2s ease}@keyframes fade{from{opacity:0}}::view-transition-group(*){animation-duration:.2s}}
+@media(prefers-reduced-motion:reduce){*,*:before{transition:none!important}::view-transition-group(*){animation:none!important}}
+</style>
+<header>TeloBench <span>Cell cultures · 3 studies</span></header>
+<main>
+<h1>Which count explains telomere loss?</h1>
+<p>Lab teams record how often they transfer cells into a new culture. Each transfer is a <strong>passage</strong>. A second count tracks how many times the cell population doubled. We tested whether that extra detail helped estimate how much telomere length changed.</p>
+<section aria-label="Held-out results compared with a passage count">
+<div class="cap">When do we know the growth?</div>
+<div role="group" class="controls" aria-label="Growth information"><button aria-pressed="true">Measured later</button><button aria-pressed="false">Forecast early</button></div>
+<div class="cap">Compare with passage alone</div>
+<div role="group" class="controls" aria-label="Model inputs"><button aria-pressed="true">Growth alone</button><button aria-pressed="false">Growth + passage</button></div>
+<noscript>Showing measured growth alone. A separate early forecast helped in Sturm but failed to replicate in Lee and Oja.</noscript>
+<div aria-live="polite" aria-atomic="true">
+<div id="study" class="stack"><span data-n="0" aria-hidden="false">Start at the first reading. Estimate later telomere loss using the measured population growth between visits.</span><span data-n="1" aria-hidden="true">Start at the first reading. Use both measured growth and the number of transfers between visits.</span><span data-n="2" aria-hidden="true">Use two early readings. Predict growth from the initial pace and a slowing curve, then estimate telomere loss.</span><span data-n="3" aria-hidden="true">Use two early readings. Combine predicted growth with the number of transfers to estimate telomere loss.</span></div>
+<div class="legend"><span>← Higher error</span><span>Lower error →</span></div>
+<div class="summary"><b class="stack"><span data-n="0" aria-hidden="false">Sturm · fibroblasts · 9 lines</span><span data-n="1" aria-hidden="true">Sturm · fibroblasts · 9 lines</span><span data-n="2" aria-hidden="true">Sturm · fibroblasts · 9 lines</span><span data-n="3" aria-hidden="true">Sturm · fibroblasts · 9 lines</span></b><div class="stack read"><span data-n="0" aria-hidden="false"><span class="neg">−17.5%</span></span><span data-n="1" aria-hidden="true"><span class="neg">−3.5%</span></span><span data-n="2" aria-hidden="true"><span class="pos">+25.4%</span></span><span data-n="3" aria-hidden="true"><span class="pos">+21.9%</span></span></div></div><div class="plot" aria-hidden="true"><i class="track" style="transform:translateX(33.11066440376484%) scaleX(0.34955005293735186)"></i><i class="point" style="transform:translateX(54.79206919804729%)"></i></div><div class="stack interval"><span data-n="0" aria-hidden="false">95% interval −73.9% to +17.0%</span><span data-n="1" aria-hidden="true">95% interval −22.4% to +4.7%</span><span data-n="2" aria-hidden="true">95% interval +8.6% to +33.0%</span><span data-n="3" aria-hidden="true">95% interval −1.8% to +32.6%</span></div><div class="summary"><b class="stack"><span data-n="0" aria-hidden="false">Lee · disc cells · 14 lines</span><span data-n="1" aria-hidden="true">Lee · disc cells · 14 lines</span><span data-n="2" aria-hidden="true">Lee · disc cells · 14 lines</span><span data-n="3" aria-hidden="true">Lee · disc cells · 14 lines</span></b><div class="stack read"><span data-n="0" aria-hidden="false"><span class="neg">−22.4%</span></span><span data-n="1" aria-hidden="true"><span class="neg">−16.4%</span></span><span data-n="2" aria-hidden="true"><span class="neg">−2.1%</span></span><span data-n="3" aria-hidden="true"><span class="neg">−19.9%</span></span></div></div><div class="plot" aria-hidden="true"><i class="track" style="transform:translateX(36.12695676524788%) scaleX(0.2922221757936966)"></i><i class="point" style="transform:translateX(52.92839899638026%)"></i></div><div class="stack interval"><span data-n="0" aria-hidden="false">95% interval −66.1% to +9.9%</span><span data-n="1" aria-hidden="true">95% interval −29.0% to −1.0%</span><span data-n="2" aria-hidden="true">95% interval −30.8% to +22.6%</span><span data-n="3" aria-hidden="true">95% interval −42.8% to −0.9%</span></div><div class="summary"><b class="stack"><span data-n="0" aria-hidden="false">Oja · stromal cells · 6 lines</span><span data-n="1" aria-hidden="true">Oja · stromal cells · 6 lines</span><span data-n="2" aria-hidden="true">Oja · stromal cells · 4 lines</span><span data-n="3" aria-hidden="true">Oja · stromal cells · 4 lines</span></b><div class="stack read"><span data-n="0" aria-hidden="false"><span class="neg">−85.3%</span></span><span data-n="1" aria-hidden="true"><span class="neg">−5.1%</span></span><span data-n="2" aria-hidden="true"><span class="neg">−68.6%</span></span><span data-n="3" aria-hidden="true"><span class="pos">+87.8%</span></span></div></div><div class="plot" aria-hidden="true"><i class="track" style="transform:translateX(2.6822467970851647%) scaleX(0.5857400385348099)"></i><i class="point" style="transform:translateX(28.73654922824095%)"></i></div><div class="stack interval"><span data-n="0" aria-hidden="false">95% interval −153.0% to −0.7%</span><span data-n="1" aria-hidden="true">95% interval −44.9% to +47.3%</span><span data-n="2" aria-hidden="true">95% interval −87.3% to −18.9%</span><span data-n="3" aria-hidden="true">95% interval +34.0% to +94.0%</span></div>
+<div class="stack desc"><span data-n="0" aria-hidden="false">The simpler transfer count had lower average error in all three studies. Two intervals include a possible gain from population growth.</span><span data-n="1" aria-hidden="true">Adding measured growth raised average squared error in all three studies. Only the Lee interval excludes zero.</span><span data-n="2" aria-hidden="true">Growth helped on the Sturm data, where the curve was developed. The gain disappeared in Lee and reversed in Oja.</span><span data-n="3" aria-hidden="true">The largest gain came from four Oja donors. It failed the donor omission check and the model lost ground in Lee.</span></div>
+</div></section>
+<p class="status">Each dot gives the reduction in mean squared error for log telomere change against a fitted passage count. Zero marks a tie. Bars span 95% of 5,000 donor resamples with predictions fixed. All charts share a scale from −160% to +100%.</p>
+<h2>Why the answer changes</h2>
+<p>The measured comparison uses later growth information. The forecast has to predict it first. Switching to the forecast also moves the starting point forward. That leaves fewer readings and only four eligible Oja donors. Compare the models within each view.</p>
+<p>We refit each model in its own study, holding out one donor line at a time. Procedures and cell types vary between labs. We read the Oja measurements from a published graph. These small, retrospective tests cannot tell us how to change aging or cancer risk in people.</p>
+<p><a href="README.md">Read the study</a> · <a href="clocks.json">Inspect results</a> · <a href="CLOCKS.md">Check the rules</a></p>
+</main>
+<script>
+const vals=[[[54.79206919804729, 33.11066440376484, 0.34955005293735186], [52.92839899638026, 36.12695676524788, 0.2922221757936966], [28.73654922824095, 2.6822467970851647, 0.5857400385348099]], [[60.17875155171999, 52.919167899706686, 0.10418305135463858], [55.212328133745984, 50.39627649243698, 0.1077613091075743], [59.56302753290643, 44.259190284475466, 0.3545256799952674]], [[71.29342275934815, 64.84895065707452, 0.09380065313760269], [60.743382762814505, 49.710393721491386, 0.205241663586438], [35.16845505031355, 27.96261929681679, 0.2630779622046934]], [[69.95634336029612, 60.85274140434438, 0.13223530228048455], [53.89301143691691, 45.07857143746823, 0.16105426428569405], [95.31296393205048, 74.61465593995642, 0.2306819467574744]]], buttons=[...document.querySelectorAll('.controls')], choices=[0,0]
+function pick(k,j){
+ choices[k]=j
+ const i=choices[0]*2+choices[1]
+ buttons[k].querySelectorAll('button').forEach((b,t)=>b.setAttribute('aria-pressed',j===t))
+ document.querySelectorAll('[data-n]').forEach(n=>n.setAttribute('aria-hidden',Number(n.dataset.n)!==i))
+ document.querySelectorAll('.plot').forEach((el,h)=>{
+ const [mid,left,len]=vals[i][h]
+ el.children[0].style.transform='translateX('+left+'%) scaleX('+len+')'
+ el.children[1].style.transform='translateX('+mid+'%)'
+ })
+}
+buttons.forEach((g,k)=>g.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>pick(k,j)))
+document.documentElement.classList.add('ready')
+</script></html>

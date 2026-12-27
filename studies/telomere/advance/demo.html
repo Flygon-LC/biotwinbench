@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two surgeries · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.2s}
+*{box-sizing:border-box}
+:root{--fg:#143933;--muted:#486561;--line:#d4dfd8;--teal:#006c5c;--rust:#9b432c;--paper:#f7f7ef;--zero:50%}
+body{margin:0;background:var(--paper);color:var(--fg);font:16px/1.45 system-ui,sans-serif}
+main,header,footer{max-width:870px;margin:auto;padding:0 22px}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:20px}
+header{font-size:16px;font-weight:700;letter-spacing:-.6px}
+header em{font:11px ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+header strong:before{display:inline-block;content:"";width:5px;height:14px;transform:rotate(26deg);border-radius:2px;box-shadow:8px -2px 0 #81af91;margin-right:17px;background:var(--teal)}
+h1,h2,p{margin:0}h1,h2{font:normal clamp(37px,6.2vw,64px)/1.02 Georgia,serif;letter-spacing:-.046em;text-wrap:balance}
+h1{padding:24px 0 16px;border-top:1px solid var(--line)}h2{font-size:clamp(26px,4vw,36px);margin:27px 0 10px}
+p{max-width:72ch;color:var(--muted);text-wrap:pretty}
+.intro{max-width:66ch;font-size:clamp(16px,2.25vw,19px);margin-bottom:22px}
+.box{padding:22px 28px;border-radius:18px;border:1px solid var(--line);background:#fffefa;box-shadow:0 12px 38px -20px #173f3730}
+.label,.tabs{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.label{font-weight:650;font-size:18px;letter-spacing:-.4px}
+.tabs{display:none;gap:1px;border-radius:10px;padding:3px;background:#edf0e8;position:relative;isolation:isolate}
+.live .tabs{display:flex}
+button{background:transparent;position:relative;border:none;font:600 14px/1 system-ui;color:var(--fg);padding:12px 10px;cursor:pointer}
+button:before{content:"";position:absolute;inset:0;background:#16483f;border-radius:8px;opacity:0;z-index:-1;transition:opacity .18s}
+button[aria-pressed=true]{color:#fff}button[aria-pressed=true]:before{opacity:1}
+button:focus-visible{outline:3px solid #ce873e;border-radius:8px}
+.panels{display:grid}article{grid-area:1 / 1;transition:opacity .18s ease-out,transform .2s;align-self:stretch}
+article:not(:first-child){visibility:hidden}
+.live article{visibility:visible}
+article:not(.on):not(:first-child),.live article:not(.on){opacity:0;transform:translateY(4px);pointer-events:none}
+
+header{view-transition-name:masthead}
+article{background:#fffefa}.on{z-index:1;transition-timing-function:ease-in}
+.score{display:flex;align-items:center;gap:16px;margin:20px 0 15px}
+.score strong{font:normal clamp(42px,7vw,60px)/1 Georgia,serif;color:var(--teal);letter-spacing:-2px;white-space:nowrap}
+.score small{font:normal 24px/1 Georgia,serif;color:var(--muted)}
+.score p{font-size:15px;max-width:53ch}
+.key{font-size:14px;margin-top:16px}
+.dark{background:#173b35;color:white;padding:22px 26px;margin:26px 0;border-radius:17px}
+.dark h2{margin-top:0}
+.dark p{color:#e3ebe2;font-size:15px}
+.tests{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:16px 0}
+.tests div{display:grid;grid-template-rows:subgrid;grid-row:span 3;gap:6px;border-top:1px solid #60887c;padding-block:9px;font-size:14px}
+.tests b{display:block;font:32px/1.2 Georgia,serif;color:#b7f0c9}
+.tests div+div b{color:#ffd8b9}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+td,th{border-bottom:1px solid var(--line);text-align:right;padding:8px}
+tr>*:first-child{text-align:left}
+.caption{margin:15px 0;font-size:14px}
+footer{justify-content:flex-start;flex-wrap:wrap;margin-top:25px;border-top:1px solid var(--line);font-size:14px;gap:18px}
+a{color:var(--teal);text-underline-offset:3px}
+@media(max-width:750px){
+  header,main,footer{padding-inline:14px}header{padding-block:14px}.box,.dark{padding:16px 13px}
+
+  .live .tabs{display:grid;width:100%;grid-template-columns:repeat(2,1fr)}
+  button{font-size:14px;padding:13px 0}.key,.caption{font-size:13px}
+  .score{display:block;margin:12px 0}.score p{font-size:14px;margin-top:6px}
+  h1{padding:18px 0 12px}.intro{margin-bottom:16px}td,th{padding:7px 2px;font-size:12px}.tests b{font-size:clamp(18px,5.8vw,28px)}.tests div{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){main{animation:enter .2s ease-out}@keyframes enter{from{opacity:0;transform:translateY(4px)}}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}::view-transition-group(*){animation:none}}
+
+.plot{display:grid;gap:13px}
+.metric{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;font-variant-numeric:tabular-nums}
+.rail{position:relative;background:#ecf0e9;height:10px;border-radius:3px;margin-top:5px}
+.rail i{display:block;height:100%;background:#16715f;border-radius:3px}
+.rail i{position:absolute;top:0}.rail i.bad{background:#ac5636}.bad strong{color:#9b432c}
+.chance .rail:after{content:"";position:absolute;left:50%;top:-3px;height:16px;border-left:2px solid #262c25}
+.output{margin-top:15px;font-size:15px}
+.demo{display:none}.live .demo{display:block}
+.sandbox{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;margin:18px 0 12px}
+.sandbox span{font-variant-numeric:tabular-nums}
+.sandbox input{width:100%;min-width:40px;accent-color:#17614e;margin:0}
+.split{height:19px;background:#4c6662;border-radius:4px;overflow:hidden}
+.split i{display:block;height:100%;background:#c1e4bf;transition:transform .18s;transform:scaleX(.5);transform-origin:left}
+.share{display:flex;justify-content:space-between;margin:10px 0 6px;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.share{color:#fff}.demo input{accent-color:#b7f0c9}.demo label{color:white}.demo .metric{margin:15px 0 5px;display:grid;grid-template-columns:1fr auto}.demo .share>span .readout{font-size:19px;min-width:3em}.demo .readout{font-size:26px;color:#b7f0c9}.dark .caption{font-size:14px}
+.readout{display:inline-grid;min-width:3.9em;text-align:right}
+.readout b{grid-area:1 / 1;transition:opacity .16s ease-out}
+.readout b+ b{opacity:0}
+@media(max-width:550px){.metric,.output,.share,.sandbox{font-size:14px}.score strong{font-size:40px}header em{font-size:10px}}
+.grid{display:grid;grid-template-columns:repeat(32,1fr);gap:3px;margin:7px 0 0}.grid i{border-radius:2px;background:#16715f;height:12px}.grid .pale{background:#e1e9e3}.score strong{font-size:clamp(35px,6vw,52px)}.dark .readout b{font-size:22px}.dark .readout{min-width:5.6em}@media(max-width:450px){.grid{grid-template-columns:repeat(16,1fr)}.grid i{height:8px}.metric{font-size:13px}.metric b{white-space:nowrap}}
+</style>
+<noscript><style>.panels{display:block}article:not(:first-child){visibility:visible!important;opacity:1!important;transform:none!important;border-top:1px solid var(--line);padding-top:12px;margin-top:14px}</style></noscript>
+<header><strong>TeloBench</strong><em>Two surgeries / 56</em></header>
+<main>
+<h1>Same starting markers. Different outcomes.</h1>
+<p class="intro">In 64 people with glioma, researchers measured two ways tumors can maintain chromosome ends. Could we predict which tests would be positive at the next surgery?</p>
+<section class="box">
+<div class="label">64 paired observations<div class="tabs" role="group" aria-label="Choose a comparison">
+<button>Mistakes</button><button>Changes</button><button>All inputs</button><button>Forecast</button>
+</div></div>
+<div class="panels" aria-live="polite"><article><div class="score"><strong>31 misses</strong><p>Even after seeing every later result, a rule using only the two tissue markers and tumor type must miss at least 31 cases.</p></div><div class="plot"><div><div class="metric"><span>Best marker and type lookup</span><b>31 / 64</b></div><div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i></div></div><div><div class="metric"><span>Repeat first test pair</span><b>26 / 64</b></div><div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i></div></div><div><div class="metric"><span>Best lookup with all inputs</span><b>19 / 64</b></div><div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i></div></div></div><p class="output">Each dark square is one incorrect classification. Rows show totals. Both lookups get the answers in advance. Repeating the first tests needs no training.</p></article><article><div class="score"><strong>38 stayed</strong><p>At the next surgery, both tests kept their initial classifications in 38 cases. The other 26 changed on at least one test.</p></div><div class="plot"><div><div class="metric"><span>Same at second surgery</span><b>38 / 64</b></div><div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i></div></div><div><div class="metric"><span>Same at final surgery</span><b>37 / 64</b></div><div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i></div></div><div><div class="metric"><span>Had a third surgery</span><b>5 / 64</b></div><div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i></div></div></div><p class="output">Each dark square is one matching case. The five people with three observations each count once per comparison.</p></article><article><div class="score"><strong>19 misses</strong><p>Even knowing the starting test pair, the two markers and tumor type leaves identical starting profiles with different outcomes.</p></div><div class="plot"><div><div class="metric"><span>Best lookup with all inputs</span><b>19 / 64</b></div><div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i></div></div><div><div class="metric"><span>Best lookup with tests alone</span><b>26 / 64</b></div><div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i></div></div><div><div class="metric"><span>Best marker and type lookup</span><b>31 / 64</b></div><div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i></div></div></div><p class="output">These are minimum mistakes in this sample. A rule must give the same answer to identical inputs. Other measurements or visit timing might distinguish them.</p></article><article><div class="score"><strong>2.1% worse</strong><p>Adding the markers to a fitted forecast based on the tests and tumor type increased probability error. We held out each person in turn.</p></div><div class="plot"><div><div class="metric"><span>Omissions with higher error</span><b>64 / 64</b></div><div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div><div class="metric"><span>Cases eligible for shuffling</span><b>45 / 64</b></div><div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i><i class="pale"></i></div></div></div><p class="output">Removing any one person and refitting left that conclusion intact. Shuffled markers did as well or better in 751 of 999 trials. This metric scores probabilities, unlike the mistake counts.</p></article></div>
+</section>
+<p class="caption">One test measures telomerase activity. The other detects a sign of alternative lengthening of telomeres (ALT). The two tissue markers are TERT promoter status and ATRX loss.</p>
+<section class="dark">
+<h2>How much should the first tests count?</h2>
+<p>At zero, the model uses the rates reported in a separate group of 412 tumors. At 100%, it predicts the initial test pair will repeat with certainty.</p>
+<div class="demo">
+<div class="sandbox"><label for="weight">First tests</label><input id="weight" type="range" min="0" max="100" value="50" step="1"></div>
+<div class="share"><span>Weight</span><span class="readout"><b>50%</b><b></b></span></div>
+<div class="metric">Probability error<span class="readout"><b></b><b></b></span></div>
+<div class="metric">Error reduction<span class="readout"><b></b><b></b></span></div>
+<p class="caption">Lower probability error is better. Error reduction uses the best marker and tumor type lookup as the reference. The slider uses known outcomes.</p>
+</div>
+<div class="tests"><div><span>Half weight</span><b>0.585</b><span>With first test results</span></div><div><span>Best marker lookup</span><b>0.613</b><span>Even with hindsight</span></div></div>
+<p>At half weight the forecast beat the lookup by 4.6%. The advantage fell to 0.05% when we used the last surgery for everyone. We noticed this comparison after scoring.</p>
+</section>
+<h2>What did the markers add?</h2>
+<p>A second model learned the weight from other people. Giving it marker-specific starting rates reduced error by only 0.19% over using the same rates for everyone. The resampling range ran from 4.7% worse to 4.1% better.</p>
+<h2>Where does the result stop?</h2>
+<p>These observations come from one hospital. The chart groups tumors into categories, and the time between surgeries varies. The tests do not tell us how much telomere DNA a person lost or how quickly they aged.</p>
+<p class="caption">Research only. No individual predictions or treatment recommendations. Outside the official leaderboard.</p>
+</main>
+<footer><a href="README.md">Study and replay</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9367055/">Kim et al. · original study</a></footer>
+<script>
+const tabs=[...document.querySelectorAll('button')],frames=[...document.querySelectorAll('article')];
+function choose(i){
+ tabs.forEach((tab,j)=>{
+ tab.setAttribute('aria-pressed',String(i===j));
+ frames[j].classList.toggle('on',i===j);
+ frames[j].setAttribute('aria-hidden',String(i!==j));
+ });
+}
+tabs.forEach((b,j)=>b.addEventListener('click',()=>choose(j)));
+choose(0);
+const input=document.querySelector('#weight'),values=[...document.querySelectorAll('.readout')];
+let layer=0;
+function adjust(){
+ const j=Number(input.value);
+ const f=j/100,[a,b,c]=[0.712452281, -0.610280776, 0.710328495],loss=a+b*f+c*f*f;const labels=[j+"%",loss.toFixed(3),(100*(1-loss/0.612952152)).toFixed(2).replace("-","−")+"%"];
+ layer=1-layer;
+ values.forEach((v,i)=>{
+  v.children[layer].textContent=labels[i];
+  v.children[layer].style.opacity=1;
+  v.children[1-layer].style.opacity=0;
+  v.children[layer].setAttribute('aria-hidden','false');
+  v.children[1-layer].setAttribute('aria-hidden','true');
+ });
+ input.setAttribute('aria-valuetext',labels[0]+", error "+labels[1]+", reduction "+labels[2]);
+}
+input.addEventListener('input',adjust);
+adjust();
+document.documentElement.classList.add('live');
+</script>
+</html>

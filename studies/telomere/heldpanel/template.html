@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The eight pairs · TeloBench</title>
+<style>
+@view-transition{navigation:auto}header{view-transition-name:masthead}::view-transition-old(masthead),::view-transition-new(masthead){animation:none}
+*{box-sizing:border-box}
+:root{--ink:#132f39;--muted:#4c686e;--line:#cfdbd7;--bg:#faf9f4;--mint:#36b9a1;--teal:#087663;--orange:#f8af49;--light:#e0eeea}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+header,main,footer{max-width:1056px;margin:auto;padding-inline:clamp(16px,4vw,52px)}
+header,footer,.split,.buttons,.legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+header,footer{padding-block:24px}
+header{font-size:15px}
+.logo{letter-spacing:-.045em;font-weight:800;font-size:21px}
+.logo::before{content:"";display:inline-block;vertical-align:-1px;width:21px;height:17px;transform:skewX(-16deg);margin-right:9px;background:repeating-linear-gradient(90deg,var(--teal) 0 4px,transparent 4px 7px)}
+small,.mono,.num,.note,.eyebrow,button{font-variant-numeric:tabular-nums}
+.mono,.eyebrow{font:600 11px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.115em;color:var(--teal)}
+h1,h2{font-family:Georgia,serif;font-weight:400;text-wrap:balance;letter-spacing:-.045em;line-height:1.07}
+h1{font-size:clamp(40px,6.2vw,74px);margin:24px 0 18px}
+h2{font-size:clamp(31px,4.5vw,45px);margin:12px 0}
+p{margin:.65em 0 1em;max-width:72ch}
+.lead{max-width:750px;color:var(--muted);font-size:clamp(17px,2vw,21px)}
+.hero{padding:20px 0 15px;border-top:1px solid var(--line)}
+figure{margin:0}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+.stage{background:var(--ink);color:white;padding:clamp(15px,3vw,32px);border-radius:18px}
+.stage .mono{color:#abdfd3}
+.stage p,figcaption{color:#cee0df;font-size:14px}
+.buttons{display:none;gap:4px;border-radius:18px;padding:4px;background:#09232b}
+.js .buttons{display:flex}
+button{position:relative;border:0;cursor:pointer;color:inherit;padding:8px 13px;font-size:14px;letter-spacing:-.01em;background:none;isolation:isolate;font-weight:600}
+button:before{content:"";position:absolute;inset:0;background:#31505c;border-radius:14px;z-index:-1;opacity:0;transition:opacity 180ms}
+button:hover:before{opacity:.55}
+button[aria-pressed=true]:before{background:#286c61;opacity:1}
+button:focus-visible{outline:3px solid var(--orange);border-radius:14px}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:34px;margin:24px 0 20px}
+.matrix{display:grid;grid-template-columns:repeat(15,1fr);gap:clamp(3px,.55vw,6px)}
+i{display:block;background:var(--mint);aspect-ratio:1;border-radius:22%}
+.add{background:var(--orange);border-radius:50%}
+.err{border:2px solid #c6d8df;background:none}
+.matrix i{transition:opacity 200ms,transform 200ms}
+.filtered .matrix .cross{transform:scale(.7);opacity:.115}
+.legend{justify-content:flex-start;font-size:13px;column-gap:20px}
+.legend i{width:12px;display:inline-block;margin-right:6px;vertical-align:-1px}
+.cell{padding:14px 0;border-bottom:1px solid #43616b}
+.cell small{font-size:14px;color:#daebe7}
+.num{font-size:clamp(32px,5vw,52px);letter-spacing:-.045em;font-weight:540;line-height:1.15}
+.cell:last-child .num{color:var(--orange)}
+.swap{display:grid}
+.swap>*{grid-area:1/1;transition:opacity .19s,transform .19s}
+.swap>[aria-hidden=true]{opacity:0;transform:translateY(3px);pointer-events:none}
+.swap p{margin:10px 0}
+figcaption{margin-top:15px}
+.note,footer,.fine{color:var(--muted);font-size:14px}
+.note{border-left:3px solid #cc7c22;padding-left:15px}
+.rows{display:grid;gap:14px;margin:22px 0}
+.row{display:grid;grid-template-columns:minmax(155px,1fr) 2fr 68px;align-items:center;gap:16px;font-size:15px}
+.track{background:#e0eae6;border-radius:3px}
+.bar{height:14px;border-radius:3px;background:#799497}
+.best{background:var(--teal)}
+.row b{font-variant-numeric:tabular-nums;text-align:right}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{padding:20px 22px;background:var(--light);border-radius:15px;font-size:15px}
+.card p:last-child{margin-bottom:0}
+.card h3{margin:6px 0;font-size:20px;letter-spacing:-.03em}
+a{color:var(--teal);text-underline-offset:3px}
+footer{padding-bottom:46px}
+@media(max-width:680px){.grid,.cards{grid-template-columns:1fr;gap:16px}.stats{display:flex;justify-content:space-between;gap:8px}.cell{flex:1;padding-top:0}.cell .num{white-space:nowrap;font-size:clamp(16px,5.2vw,34px)}.cell .num span{word-spacing:-.16em}.cell small{font-size:clamp(10px,3.2vw,13px)}.grid{margin:16px 0}.row{grid-template-columns:1fr 66px;gap:5px}.row .track{grid-column:span 2;grid-row:2}.stage .split{justify-content:center}header{gap:6px;padding-block:14px}header .mono{font-size:10px}.hero{padding-top:0}.hero h1{font-size:clamp(33px,9.6vw,45px)}.buttons{width:100%;justify-content:stretch}button{flex:1;font-size:13px;padding-inline:4px;white-space:nowrap}}
+@media(prefers-reduced-motion:no-preference){main{animation:enter 220ms}::view-transition-old(root),::view-transition-new(root){animation-duration:180ms}}
+@keyframes enter{from{opacity:0;transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){*,:before,::view-transition-old(root),::view-transition-new(root){transition:none!important;animation:none!important}}
+#mix .bar{transform-origin:left;transition:transform 180ms}#mix input{accent-color:var(--teal);width:100%;margin:14px 0;height:25px}
+output.count{width:6em;text-align:right}.count{position:relative;font-weight:650;font-variant-numeric:tabular-nums}.count .old{position:absolute;right:0;pointer-events:none}
+.slider{display:none}.live .slider{display:block}
+@media(prefers-reduced-motion:reduce){#mix .bar{transition:none}}
+</style>
+<header><span class="logo">TeloBench</span><span class="mono">BioTwinBench / Research</span></header>
+<main>
+<div class="hero">
+<h1>Eight pairs changed the story.</h1>
+<p class="lead">Did measuring telomerase activity help predict C-circles, tiny rings of telomeric DNA? In 26 tumors the answer depended on which pairs we compared.</p>
+</div>
+<figure class="stage">
+<div class="split"><span class="mono">Liposarcoma · 26 tumors</span>
+<div class="buttons" role="group" aria-label="Compare tumor pairs">
+<button type="button" aria-pressed="true">All pairs</button>
+<button type="button" aria-pressed="false">Same subtype</button>
+</div></div>
+<div class="grid">
+<div class="matrix" aria-hidden="true">@@MATRIX@@</div>
+<div class="summary" aria-live="polite">
+<div class="stats">@@NUMBERS@@</div>
+<div class="swap"><p aria-hidden="false">Adding the enzyme test corrected eight comparisons. Every one paired two different tumor subtypes.</p><p aria-hidden="true">Within the same subtype the models tied. The eight extra correct comparisons all disappeared.</p></div>
+</div>
+</div>
+<div class="legend"><span><i></i>Both correct</span><span><i class="add"></i>Only combined correct</span><span><i class="err"></i>Both missed</span></div>
+<figcaption>Each row is one C-circle positive tumor. Each column is one negative tumor. A correct result gives the positive tumor a higher score. The 11 × 15 pairs reuse the same 26 tumors. Within subtypes, both methods got 51 of 55 pairs right.</figcaption>
+</figure>
+<section>
+<div class="eyebrow">01 / The original test</div>
+<h2>Two readings beat either alone.</h2>
+<p>We left out one cancer category at a time, refit the models on the others, then predicted C-circle results in 943 cell lines. Only 39 tested positive. The bars show mean squared probability error, also called Brier score. Shorter is better.</p>
+<div class="rows">@@ROWS@@</div>
+<p>Using DNA content and telomerase activity together reduced error by @@DNA@@ against DNA alone and @@ACT@@ against activity alone. The combined model won against both in 5 of 12 categories. Removing any two categories still left a pooled gain.</p>
+<p class="note"><b>A simpler test almost tied.</b> Keeping only whether activity crossed the study cutoff, plus DNA content, scored @@SHORT@@. The benefit of measuring the precise amount of activity remains uncertain.</p>
+</section>
+<section>
+<div class="eyebrow">02 / Independent studies</div>
+<h2>Ranking and odds can disagree.</h2>
+<p>The tumor study reported only a positive or negative activity call. We trained the model on cell lines using that call and the rank of the DNA measurement. Each study used its own batch of measurements to calculate ranks.</p>
+<div class="cards">@@CARDS@@</div>
+<p class="fine">The pooled tumor result fell short of the replication rule. Six additional tumors lacked an interpretable enzyme reading. The authors used prior tumor classifications when choosing the C-circle cutoff. The subtype check and reverse transfer came after scoring.</p>
+</section>
+<section>
+<div id="mix">
+<div class="eyebrow">03 / Change the comparison</div>
+<h2>Which model wins depends on the mix.</h2>
+<p>The two readings together gave lower probability error for the 16 dedifferentiated tumors. Activity alone did better for the 10 pleomorphic tumors. Change their share while keeping the errors for each subtype fixed.</p>
+<div class="slider"><label class="split" for="share">Pleomorphic share <output class="count" for="share">38.5%</output></label>
+<input type="range" min="0" max="1300" value="500" id="share" aria-valuetext="38.5 percent pleomorphic">
+<div class="split fine"><span>All dedifferentiated</span><span>All pleomorphic</span></div></div>
+<div class="rows">@@MIX@@</div>
+<p class="note">At the observed mix, the combined model had less error. Above about <b>@@POINT@@ pleomorphic</b>, activity alone wins. This reweights 26 existing cases. It cannot predict performance in a new study.</p>
+</div>
+</section>
+<section>
+<div class="eyebrow">04 / Limits</div>
+<h2>What happens later?</h2>
+<p>The main result links measurements taken in the same samples. In a separate time-ordered test on 34 cell lines, using the first interval of telomere change raised prediction error for the third interval by 18.6% against the training mean.</p>
+<p class="fine">These data do not establish how to change telomeres safely, measure polymerase errors, predict cancer risk or forecast human aging.</p>
+</section>
+</main>
+<footer><span>Research preview · Unranked</span><a href="README.md">Methods &amp; replay</a><a href="https://doi.org/10.1038/s41467-025-67190-w">Cell lines ↗</a><a href="https://doi.org/10.1158/1541-7786.MCR-13-0013">Tumors ↗</a></footer>
+<script>
+const stage=document.querySelector('figure');
+const buttons=stage.querySelectorAll('button');
+buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+  stage.classList.toggle('filtered',i===1);
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  stage.querySelectorAll('.swap').forEach(pair=>{
+    [...pair.children].forEach((item,j)=>item.setAttribute('aria-hidden',String(i!==j)));
+  });
+}));
+stage.classList.add('js');
+const mix=document.querySelector('#mix'), slider=mix.querySelector('input');
+function setNumber(node,value) {
+  const previous=node.firstChild.textContent;
+  if(previous===value)return;
+  node.textContent=value;
+  if(!node.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const ghost=document.createElement('span');
+  ghost.setAttribute('aria-hidden','true');
+  ghost.className='old';ghost.textContent=previous;
+  const fresh=document.createElement('span');fresh.textContent=value;
+  node.replaceChildren(fresh,ghost);
+  ghost.animate([{opacity:1},{opacity:0}],160).onfinish=()=>ghost.remove();
+  fresh.animate([{opacity:0},{opacity:1}],160);
+}
+slider.addEventListener('input',()=>{
+  const f=slider.valueAsNumber/1300;
+  slider.setAttribute('aria-valuetext',(f*100).toFixed(1)+' percent pleomorphic');
+  setNumber(mix.querySelector('output'),(100*f).toFixed(1)+'%');
+  for(const row of mix.querySelectorAll('.row')){
+    const err=(1-f)*Number(row.dataset.left)+f*Number(row.dataset.right);
+    row.querySelector('.bar').style.transform='scaleX('+(err/.25)+')';
+    setNumber(row.querySelector('b'),err.toFixed(4));
+  }
+});
+mix.classList.add('live');
+</script>
+</html>

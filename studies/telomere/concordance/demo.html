@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why do short telomeres cluster? · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+:root{--ink:#102e35;--dim:#455e62;--mark:#007369;--warm:#ae4422;--rule:#c1cdca;background:#f8f7ef;color:var(--ink);font:16px/1.52 system-ui,sans-serif}
+body{width:min(922px,91%);margin:0 auto;padding:23px 0 38px}
+header,footer,.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header,footer,.cap{font:600 12px/1.35 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em}
+header{border-bottom:1px solid;padding-bottom:16px}
+footer{border-top:1px solid;margin-top:32px;padding-top:14px}
+main{animation:appear .22s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(4px)}}
+h1,h2,b{font:normal clamp(38px,6.5vw,64px)/1.04 Georgia,serif;letter-spacing:-.045em;text-wrap:balance;margin:26px 0 12px}
+h2{font-size:clamp(28px,5vw,40px);margin-top:32px}
+p{max-width:49em;margin:12px 0}
+a{color:var(--mark)}
+small{display:block;color:var(--dim);font-size:14px;max-width:55em}
+.tools{display:none;gap:6px;margin:18px 0 8px}
+.js .tools{display:flex;justify-content:flex-start}
+button{border:1px solid #93a8a8;color:inherit;font:600 14px/1.2 system-ui;padding:11px 14px;position:relative;background:transparent;border-radius:24px;cursor:pointer;isolation:isolate;min-height:44px}
+button::before{position:absolute;inset:0;content:"";border-radius:inherit;z-index:-1;opacity:0;background:#b9e8d7;transition:opacity .16s}
+button:hover::before{opacity:.42}
+button[aria-pressed=true]::before{opacity:1}
+button:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+.case{padding:20px 0;border-bottom:1px solid var(--rule)}
+.js .stack{display:grid}
+.js .case{grid-area:1/1;transition:opacity .22s ease,transform .22s ease}
+.js .case[aria-hidden=true]{opacity:0;transform:translateY(6px);pointer-events:none}
+.row{justify-content:flex-start;gap:20px}
+b{font-size:56px;color:var(--mark);min-width:110px;margin:0}
+h3{font-size:18px;line-height:1.25;margin:0 0 5px}
+.chart{position:relative;margin:25px 0 20px;background:#e0e6df;height:28px;background-image:repeating-linear-gradient(to right, transparent 0 calc(3.33333% - 2px), #f8f7ef calc(3.33333% - 2px) 3.33333%)}
+.chart i{display:block;background-color:var(--mark);background-image:inherit;background-size:var(--size) 100%;height:100%;width:var(--pct)}
+.chart::after{content:"";position:absolute;left:83.333%;top:-7px;bottom:-7px;border-left:3px solid var(--warm)}
+.chart span{position:absolute;bottom:calc(100% + 7px);right:16.667%;padding-right:5px;font:600 13px system-ui;color:var(--warm)}
+.stack + small{margin-top:10px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.metrics strong{font:normal clamp(25px,5vw,42px) Georgia,serif;display:block}
+.metrics div{border-top:2px solid var(--mark);padding-top:10px}
+.metrics div:first-child{border-color:var(--dim)}
+@media(max-width:590px){.row{display:block}.row h3{margin:4px 0 20px}.chart{margin-top:35px}button{padding:8px 10px}.cap{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><span>BioTwinBench / TeloBench</span><span>Research replay</span></header>
+<main>
+<h1>Why do short telomeres cluster?</h1>
+<p>Among 247 people with aplastic anaemia, <strong>25</strong> had unusually short telomeres in at least three of four immune cell types. If we knew the rate in each type separately, could we predict how often the same person would have several short readings?</p>
+<section>
+<div class="tools"><button type="button" aria-controls="model0">Independent</button><button type="button" aria-controls="model1">Healthy</button><button type="button" aria-controls="model2">Adjusted</button><button type="button" aria-controls="model3">Common only</button></div><div class="stack" aria-live="polite"><article class="case" id="model0"><div class="row"><b>2.25</b><h3>If the four readings were independent</h3></div><div aria-hidden="true" class="chart" style="--pct:7.4855782696845585%;--size:1335.9021360445142%"><i></i><span>25 observed</span></div><small>In 19,999 random rearrangements preserving each rate, the highest count was 10.</small></article><article class="case" id="model1"><div class="row"><b>15.78</b><h3>Using correlations from healthy blood</h3></div><div aria-hidden="true" class="chart" style="--pct:52.58399358542908%;--size:190.17193861005987%"><i></i><span>25 observed</span></div><small>The model learns which readings tend to move together from 131 complete fresh samples.</small></article><article class="case" id="model2"><div class="row"><b>23.27</b><h3>Allowing extra variation shared by all cells</h3></div><div aria-hidden="true" class="chart" style="--pct:77.56448762385448%;--size:128.9249797986748%"><i></i><span>25 observed</span></div><small>This exploratory fit gives everyone a common shift across cell types, in addition to the healthy correlations.</small></article><article class="case" id="model3"><div class="row"><b>25.82</b><h3>Giving every pair the same correlation</h3></div><div aria-hidden="true" class="chart" style="--pct:86.05168965210414%;--size:116.20922308938626%"><i></i><span>25 observed</span></div><small>This simpler comparison ignores which cells are biologically closer. It comes closest to the total.</small></article></div>
+<p><strong>The cell labels barely mattered.</strong> We tried all 24 ways to assign the four cell types to the adjusted model. Thirteen alternative assignments scored better than the real one. A shared influence could reflect illness, inherited length or how the samples were measured.</p>
+<small>Each bar spans 30 people. The orange mark shows the observed count. Adjusted and common models use two severity groups to estimate the third, repeated for each group. The ranking uses conditional log loss, which also checks agreement with the bulk test.</small>
+</section>
+<section>
+<h2>How much do 16 disagreements matter?</h2>
+<p>The same hospital studied 439 people in total. A bulk lymphocyte test and the four-subset rule flagged the same 18 of 23 study-defined cases. Among everyone else, 14 were flagged only by the bulk test and two only by the subset rule.</p>
+<p>Genetic testing was incomplete. See what happens if some people flagged only by the bulk test were actually cases.</p>
+<div class="tools"><button type="button" aria-controls="label0">Published</button><button type="button" aria-controls="label1">+1 case</button><button type="button" aria-controls="label2">+2 cases</button><button type="button" aria-controls="label3">+3 cases</button><button type="button" aria-controls="label4">+6 cases</button></div><div class="stack" aria-live="polite"><article class="case" id="label0"><div class="metrics"><div><span class="cap">Bulk</span><strong>0.03792</strong></div><div><span class="cap">Four subsets</span><strong>0.03349</strong></div></div><p>Published · Four subsets had lower error.</p></article><article class="case" id="label1"><div class="metrics"><div><span class="cap">Bulk</span><strong>0.03851</strong></div><div><span class="cap">Four subsets</span><strong>0.03576</strong></div></div><p>+1 case · Four subsets had lower error.</p></article><article class="case" id="label2"><div class="metrics"><div><span class="cap">Bulk</span><strong>0.03910</strong></div><div><span class="cap">Four subsets</span><strong>0.03804</strong></div></div><p>+2 cases · Four subsets had lower error.</p></article><article class="case" id="label3"><div class="metrics"><div><span class="cap">Bulk</span><strong>0.03969</strong></div><div><span class="cap">Four subsets</span><strong>0.04031</strong></div></div><p>+3 cases · Bulk had lower error.</p></article><article class="case" id="label4"><div class="metrics"><div><span class="cap">Bulk</span><strong>0.04145</strong></div><div><span class="cap">Four subsets</span><strong>0.04713</strong></div></div><p>+6 cases · Bulk had lower error.</p></article></div>
+<small>Lower Brier scores mean smaller probability errors. Both rules use published family-study rates and the same assumed 5% prior probability. Only the first scenario uses the reported labels. The others test sensitivity to possible errors. None is an estimate of missed cases.</small>
+</section>
+</main>
+<footer><a href="README.md">Study &amp; replay</a><a href="https://doi.org/10.1111/bjh.70155">Texas study ↗</a><span>Retrospective · Unranked</span></footer>
+<script>
+const sections=[...document.querySelectorAll('section')];
+for(const section of sections){
+ const buttons=[...section.querySelectorAll('button')],views=[...section.querySelectorAll('.case')];
+ function activate(k){
+   buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===k)));
+   views.forEach((view,i)=>view.setAttribute('aria-hidden',String(i!==k)));
+ }
+ buttons.forEach((button,i)=>button.addEventListener('click',()=>activate(i)));
+ activate(0);
+}
+document.documentElement.classList.add('js');
+</script>
+</body>
+</html>

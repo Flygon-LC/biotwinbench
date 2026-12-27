@@ -1,0 +1,2900 @@
+{
+  "plan": "f319ffa2b655c89bc5c0af6bb52bed0a84446e5180658f9969c83ed1ae17e0f9",
+  "amendment": "7eb376fb18d002c3a0148dd310d0a3439c51fa751d4dc91d69e8d8d8e8b81a9d",
+  "train": 487,
+  "test": 465,
+  "adjusted": {
+    "rho": 0.1471559,
+    "weights": {
+      "leg": 0.4318055,
+      "suprapubic": 0.536572,
+      "colon": 0.4704479,
+      "sigmoid": 0.5625401,
+      "esophagus": 0.4111801,
+      "junction": 0.608905,
+      "cerebellum": 0.3074582,
+      "hippocampus": 0.2008241,
+      "blood": 0.2652988,
+      "pancreas": 0.3992105,
+      "stomach": 0.3438036,
+      "lung": 0.525932,
+      "thyroid": 0.2444445,
+      "kidney": 0.5340704,
+      "nerve": 0.4877196,
+      "testis": 0.287824,
+      "ovary": 0.3137696,
+      "vagina": 0.2386062,
+      "prostate": 0.4909949,
+      "breast": 0.195056,
+      "muscle": 0.3872257,
+      "coronary": 0.2755967,
+      "aorta": 0.3979484,
+      "cortex": 0.337498
+    },
+    "train_masks": {
+      "prostate": 92,
+      "testis": 120,
+      "coronary": 27,
+      "vagina": 52,
+      "cortex": 17,
+      "ovary": 71,
+      "breast": 31,
+      "muscle": 35,
+      "aorta": 10
+    },
+    "overall": {
+      "people": 267,
+      "masks": 479,
+      "mse": {
+        "base": 1.5244676,
+        "model": 1.464876,
+        "gaussian": 1.4383852,
+        "equal": 1.4630954,
+        "common": 1.4388228,
+        "slope": 1.4455957,
+        "pooled": 1.4685454,
+        "local": 1.4598758,
+        "flags": 1.6588007,
+        "linear": 1.5669047,
+        "quadratic": 11.2094717
+      },
+      "gains": {
+        "model_vs_base": {
+          "gain": 3.9090106,
+          "interval": [
+            -1.0849166,
+            8.7129305
+          ],
+          "worst": 2.9625648,
+          "wins": 145
+        },
+        "model_vs_gaussian": {
+          "gain": -1.8417014,
+          "interval": [
+            -3.7052534,
+            -0.2345087
+          ],
+          "worst": -2.1990353,
+          "wins": 116
+        },
+        "model_vs_equal": {
+          "gain": -0.1216983,
+          "interval": [
+            -1.4555216,
+            1.3549282
+          ],
+          "worst": -0.2945903,
+          "wins": 129
+        },
+        "model_vs_common": {
+          "gain": -1.810728,
+          "interval": [
+            -3.901576,
+            0.1362522
+          ],
+          "worst": -2.0375063,
+          "wins": 120
+        },
+        "model_vs_slope": {
+          "gain": -1.3337275,
+          "interval": [
+            -3.3268672,
+            0.6182569
+          ],
+          "worst": -1.7358142,
+          "wins": 125
+        },
+        "model_vs_pooled": {
+          "gain": 0.2498674,
+          "interval": [
+            -3.1821204,
+            3.6296598
+          ],
+          "worst": -0.3738603,
+          "wins": 145
+        },
+        "model_vs_local": {
+          "gain": -0.3425077,
+          "interval": [
+            -2.6821601,
+            1.9833843
+          ],
+          "worst": -0.9216068,
+          "wins": 132
+        },
+        "model_vs_flags": {
+          "gain": 11.6906559,
+          "interval": [
+            6.1262578,
+            17.3264679
+          ],
+          "worst": 11.0795542,
+          "wins": 163
+        },
+        "model_vs_linear": {
+          "gain": 6.5114824,
+          "interval": [
+            1.8400256,
+            10.9382515
+          ],
+          "worst": 5.6868973,
+          "wins": 163
+        },
+        "model_vs_quadratic": {
+          "gain": 86.9318017,
+          "interval": [
+            11.7131318,
+            95.5447097
+          ],
+          "worst": 40.3552623,
+          "wins": 154
+        },
+        "linear_vs_flags": {
+          "gain": 5.5399034,
+          "interval": [
+            1.3727356,
+            10.4210558
+          ],
+          "worst": 4.4315289,
+          "wins": 151
+        },
+        "quadratic_vs_flags": {
+          "gain": -575.7576073,
+          "interval": [
+            -1866.4813216,
+            -0.6708207
+          ],
+          "worst": -623.3688063,
+          "wins": 153
+        }
+      }
+    },
+    "swap": {
+      "people": 156,
+      "masks": 265,
+      "mse": {
+        "model": 1.6112676,
+        "base": 1.6562052,
+        "wrong": 1.6804081
+      },
+      "gains": {
+        "model_vs_wrong": {
+          "gain": 4.1145056,
+          "interval": [
+            -2.0322253,
+            9.9578811
+          ],
+          "worst": 2.8011397,
+          "wins": 94
+        },
+        "model_vs_base": {
+          "gain": 2.7132907,
+          "interval": [
+            -3.2755773,
+            8.4763406
+          ],
+          "worst": 1.5634385,
+          "wins": 90
+        },
+        "wrong_vs_base": {
+          "gain": -1.4613419,
+          "interval": [
+            -4.263981,
+            1.5689328
+          ],
+          "worst": -2.3016808,
+          "wins": 66
+        }
+      }
+    },
+    "sites": {
+      "testis": {
+        "people": 130,
+        "masks": 130,
+        "mse": {
+          "base": 1.5914266,
+          "model": 1.6137713,
+          "gaussian": 1.6212728,
+          "equal": 1.6429518,
+          "common": 1.6483463,
+          "slope": 1.6042913,
+          "pooled": 1.656066,
+          "local": 1.5943296,
+          "flags": 2.0510195,
+          "linear": 1.7776774,
+          "quadratic": 1.7900293
+        },
+        "gains": {
+          "model_vs_base": {
+            "gain": -1.404063,
+            "interval": [
+              -8.4583664,
+              5.2887746
+            ],
+            "worst": -2.2290134,
+            "wins": 68
+          },
+          "model_vs_gaussian": {
+            "gain": 0.4626943,
+            "interval": [
+              -0.7477977,
+              1.8016699
+            ],
+            "worst": 0.1488615,
+            "wins": 65
+          },
+          "model_vs_equal": {
+            "gain": 1.7761027,
+            "interval": [
+              -0.8132122,
+              4.6032052
+            ],
+            "worst": 1.2256663,
+            "wins": 74
+          },
+          "model_vs_common": {
+            "gain": 2.0975619,
+            "interval": [
+              -0.7927083,
+              5.2175371
+            ],
+            "worst": 1.4037662,
+            "wins": 70
+          },
+          "model_vs_slope": {
+            "gain": -0.5909159,
+            "interval": [
+              -2.4670349,
+              1.5309845
+            ],
+            "worst": -1.020597,
+            "wins": 65
+          },
+          "model_vs_pooled": {
+            "gain": 2.5539299,
+            "interval": [
+              -1.3937296,
+              6.7492022
+            ],
+            "worst": 1.8599208,
+            "wins": 66
+          },
+          "model_vs_local": {
+            "gain": -1.2194269,
+            "interval": [
+              -3.4009592,
+              1.0049468
+            ],
+            "worst": -1.5452512,
+            "wins": 64
+          },
+          "model_vs_flags": {
+            "gain": 21.3185788,
+            "interval": [
+              11.3004289,
+              32.4063531
+            ],
+            "worst": 19.560761,
+            "wins": 83
+          },
+          "model_vs_linear": {
+            "gain": 9.2202386,
+            "interval": [
+              1.493974,
+              16.8994387
+            ],
+            "worst": 7.9991348,
+            "wins": 78
+          },
+          "model_vs_quadratic": {
+            "gain": 9.846656,
+            "interval": [
+              -0.3657682,
+              20.7513782
+            ],
+            "worst": 7.1323958,
+            "wins": 65
+          },
+          "linear_vs_flags": {
+            "gain": 13.3271337,
+            "interval": [
+              3.7208646,
+              23.2774357
+            ],
+            "worst": 11.2121924,
+            "wins": 77
+          },
+          "quadratic_vs_flags": {
+            "gain": 12.7248999,
+            "interval": [
+              1.7844861,
+              23.1856234
+            ],
+            "worst": 11.1328963,
+            "wins": 86
+          }
+        }
+      },
+      "ovary": {
+        "people": 70,
+        "masks": 70,
+        "mse": {
+          "base": 0.9207653,
+          "model": 0.9276212,
+          "gaussian": 0.9256182,
+          "equal": 0.9393991,
+          "common": 0.9231131,
+          "slope": 0.9158957,
+          "pooled": 0.9517312,
+          "local": 0.9650919,
+          "flags": 0.9210026,
+          "linear": 0.9177777,
+          "quadratic": 1.0196666
+        },
+        "gains": {
+          "model_vs_base": {
+            "gain": -0.7445895,
+            "interval": [
+              -13.4598244,
+              13.8615667
+            ],
+            "worst": -3.3446403,
+            "wins": 39
+          },
+          "model_vs_gaussian": {
+            "gain": -0.2163984,
+            "interval": [
+              -9.7264396,
+              5.6283898
+            ],
+            "worst": -4.9428053,
+            "wins": 30
+          },
+          "model_vs_equal": {
+            "gain": 1.2537658,
+            "interval": [
+              -1.4713341,
+              5.0364855
+            ],
+            "worst": 0.7352009,
+            "wins": 37
+          },
+          "model_vs_common": {
+            "gain": -0.4883618,
+            "interval": [
+              -8.5995241,
+              4.5108718
+            ],
+            "worst": -2.9430706,
+            "wins": 32
+          },
+          "model_vs_slope": {
+            "gain": -1.2802251,
+            "interval": [
+              -7.5511206,
+              2.8187938
+            ],
+            "worst": -2.739661,
+            "wins": 34
+          },
+          "model_vs_pooled": {
+            "gain": 2.5332721,
+            "interval": [
+              -8.8287232,
+              9.3221273
+            ],
+            "worst": -0.744499,
+            "wins": 38
+          },
+          "model_vs_local": {
+            "gain": 3.8826063,
+            "interval": [
+              -5.4956081,
+              9.7498191
+            ],
+            "worst": 1.0026316,
+            "wins": 33
+          },
+          "model_vs_flags": {
+            "gain": -0.7186273,
+            "interval": [
+              -13.3429522,
+              13.6970958
+            ],
+            "worst": -3.3112485,
+            "wins": 39
+          },
+          "model_vs_linear": {
+            "gain": -1.0725363,
+            "interval": [
+              -13.5682112,
+              13.1106638
+            ],
+            "worst": -3.6133021,
+            "wins": 39
+          },
+          "model_vs_quadratic": {
+            "gain": 9.0270112,
+            "interval": [
+              -8.1727146,
+              20.6859786
+            ],
+            "worst": 6.0763264,
+            "wins": 42
+          },
+          "linear_vs_flags": {
+            "gain": 0.3501534,
+            "interval": [
+              -0.0418169,
+              0.8861437
+            ],
+            "worst": 0.2418003,
+            "wins": 38
+          },
+          "quadratic_vs_flags": {
+            "gain": -10.7126727,
+            "interval": [
+              -21.3652826,
+              1.2517519
+            ],
+            "worst": -11.7032814,
+            "wins": 31
+          }
+        }
+      },
+      "vagina": {
+        "people": 54,
+        "masks": 54,
+        "mse": {
+          "base": 1.8531725,
+          "model": 1.6866731,
+          "gaussian": 1.6780736,
+          "equal": 1.6339021,
+          "common": 1.6104895,
+          "slope": 1.655211,
+          "pooled": 1.6237229,
+          "local": 1.7030995,
+          "flags": 1.8602566,
+          "linear": 1.8562926,
+          "quadratic": 1.9512692
+        },
+        "gains": {
+          "model_vs_base": {
+            "gain": 8.9845579,
+            "interval": [
+              -1.5610786,
+              16.7513329
+            ],
+            "worst": 6.7196424,
+            "wins": 32
+          },
+          "model_vs_gaussian": {
+            "gain": -0.5124624,
+            "interval": [
+              -5.558542,
+              3.7206417
+            ],
+            "worst": -1.8631496,
+            "wins": 29
+          },
+          "model_vs_equal": {
+            "gain": -3.2297525,
+            "interval": [
+              -8.9117646,
+              2.9751145
+            ],
+            "worst": -5.1015409,
+            "wins": 27
+          },
+          "model_vs_common": {
+            "gain": -4.7304635,
+            "interval": [
+              -14.8678253,
+              4.4613144
+            ],
+            "worst": -7.6065493,
+            "wins": 29
+          },
+          "model_vs_slope": {
+            "gain": -1.9007933,
+            "interval": [
+              -6.6217922,
+              2.4419051
+            ],
+            "worst": -3.5046475,
+            "wins": 22
+          },
+          "model_vs_pooled": {
+            "gain": -3.8769061,
+            "interval": [
+              -18.6548877,
+              6.7237709
+            ],
+            "worst": -6.1708394,
+            "wins": 24
+          },
+          "model_vs_local": {
+            "gain": 0.9645025,
+            "interval": [
+              -3.0834892,
+              3.9941384
+            ],
+            "worst": 0.2429694,
+            "wins": 29
+          },
+          "model_vs_flags": {
+            "gain": 9.3311581,
+            "interval": [
+              -1.0763078,
+              17.2885076
+            ],
+            "worst": 6.9449263,
+            "wins": 34
+          },
+          "model_vs_linear": {
+            "gain": 9.1375401,
+            "interval": [
+              -1.2642455,
+              17.0981971
+            ],
+            "worst": 6.6682366,
+            "wins": 33
+          },
+          "model_vs_quadratic": {
+            "gain": 13.5602057,
+            "interval": [
+              -0.3253425,
+              25.3910178
+            ],
+            "worst": 9.8012663,
+            "wins": 30
+          },
+          "linear_vs_flags": {
+            "gain": 0.213089,
+            "interval": [
+              -0.0012145,
+              0.5704575
+            ],
+            "worst": 0.1645537,
+            "wins": 31
+          },
+          "quadratic_vs_flags": {
+            "gain": -4.8924776,
+            "interval": [
+              -14.8012562,
+              2.8349389
+            ],
+            "worst": -6.8904608,
+            "wins": 27
+          }
+        }
+      },
+      "prostate": {
+        "people": 90,
+        "masks": 90,
+        "mse": {
+          "base": 0.9762482,
+          "model": 0.9078118,
+          "gaussian": 0.8221813,
+          "equal": 0.8782191,
+          "common": 0.8282312,
+          "slope": 0.848171,
+          "pooled": 0.8988327,
+          "local": 0.835618,
+          "flags": 1.0867491,
+          "linear": 0.9849996,
+          "quadratic": 1.1637879
+        },
+        "gains": {
+          "model_vs_base": {
+            "gain": 7.0101408,
+            "interval": [
+              -15.1076518,
+              23.8876532
+            ],
+            "worst": 3.921049,
+            "wins": 47
+          },
+          "model_vs_gaussian": {
+            "gain": -10.4150477,
+            "interval": [
+              -20.5366704,
+              -2.5826841
+            ],
+            "worst": -11.5464918,
+            "wins": 35
+          },
+          "model_vs_equal": {
+            "gain": -3.369634,
+            "interval": [
+              -9.5019676,
+              2.344068
+            ],
+            "worst": -4.1264627,
+            "wins": 41
+          },
+          "model_vs_common": {
+            "gain": -9.6085035,
+            "interval": [
+              -18.9159865,
+              -0.8566962
+            ],
+            "worst": -11.371998,
+            "wins": 41
+          },
+          "model_vs_slope": {
+            "gain": -7.0316946,
+            "interval": [
+              -19.3820527,
+              4.4324792
+            ],
+            "worst": -9.1487204,
+            "wins": 38
+          },
+          "model_vs_pooled": {
+            "gain": -0.9989728,
+            "interval": [
+              -12.2217741,
+              9.1760372
+            ],
+            "worst": -3.8534898,
+            "wins": 44
+          },
+          "model_vs_local": {
+            "gain": -8.6395754,
+            "interval": [
+              -18.8374079,
+              -0.2397987
+            ],
+            "worst": -10.1823222,
+            "wins": 41
+          },
+          "model_vs_flags": {
+            "gain": 16.4653694,
+            "interval": [
+              -3.5924161,
+              31.9204241
+            ],
+            "worst": 14.3662813,
+            "wins": 53
+          },
+          "model_vs_linear": {
+            "gain": 7.8363261,
+            "interval": [
+              -8.8453911,
+              22.3961535
+            ],
+            "worst": 5.6802166,
+            "wins": 55
+          },
+          "model_vs_quadratic": {
+            "gain": 21.9950777,
+            "interval": [
+              -2.3399586,
+              39.2781727
+            ],
+            "worst": 15.9790988,
+            "wins": 46
+          },
+          "linear_vs_flags": {
+            "gain": 9.362738,
+            "interval": [
+              -6.4226895,
+              23.1957864
+            ],
+            "worst": 4.3373888,
+            "wins": 50
+          },
+          "quadratic_vs_flags": {
+            "gain": -7.0889223,
+            "interval": [
+              -27.2644812,
+              10.7313658
+            ],
+            "worst": -9.1947072,
+            "wins": 47
+          }
+        }
+      },
+      "breast": {
+        "people": 29,
+        "masks": 29,
+        "mse": {
+          "base": 1.3653918,
+          "model": 1.365721,
+          "gaussian": 1.3755074,
+          "equal": 1.4035317,
+          "common": 1.4188132,
+          "slope": 1.4177196,
+          "pooled": 1.4059243,
+          "local": 1.3725282,
+          "flags": 1.3663302,
+          "linear": 1.3652621,
+          "quadratic": 1.4065504
+        },
+        "gains": {
+          "model_vs_base": {
+            "gain": -0.0241122,
+            "interval": [
+              -7.0426328,
+              13.0961598
+            ],
+            "worst": -2.2596502,
+            "wins": 15
+          },
+          "model_vs_gaussian": {
+            "gain": 0.7114796,
+            "interval": [
+              -0.5027567,
+              3.3789203
+            ],
+            "worst": 0.403004,
+            "wins": 16
+          },
+          "model_vs_equal": {
+            "gain": 2.6939659,
+            "interval": [
+              -8.8561392,
+              8.3981071
+            ],
+            "worst": -0.7615209,
+            "wins": 15
+          },
+          "model_vs_common": {
+            "gain": 3.7420175,
+            "interval": [
+              -5.1194363,
+              9.7927751
+            ],
+            "worst": 1.4852007,
+            "wins": 15
+          },
+          "model_vs_slope": {
+            "gain": 3.6677651,
+            "interval": [
+              -4.0109458,
+              8.4132007
+            ],
+            "worst": 0.189112,
+            "wins": 14
+          },
+          "model_vs_pooled": {
+            "gain": 2.8595651,
+            "interval": [
+              -1.4427143,
+              10.460626
+            ],
+            "worst": 2.0947502,
+            "wins": 17
+          },
+          "model_vs_local": {
+            "gain": 0.4959582,
+            "interval": [
+              -10.5339851,
+              19.219118
+            ],
+            "worst": -2.8078406,
+            "wins": 17
+          },
+          "model_vs_flags": {
+            "gain": 0.0445846,
+            "interval": [
+              -7.1781616,
+              13.4380936
+            ],
+            "worst": -2.2991993,
+            "wins": 15
+          },
+          "model_vs_linear": {
+            "gain": -0.0336113,
+            "interval": [
+              -7.390715,
+              13.4929254
+            ],
+            "worst": -2.4097921,
+            "wins": 15
+          },
+          "model_vs_quadratic": {
+            "gain": 2.9028042,
+            "interval": [
+              -6.8063066,
+              20.3497632
+            ],
+            "worst": 0.1665904,
+            "wins": 13
+          },
+          "linear_vs_flags": {
+            "gain": 0.0781697,
+            "interval": [
+              -0.4378609,
+              0.3914333
+            ],
+            "worst": -0.0243666,
+            "wins": 16
+          },
+          "quadratic_vs_flags": {
+            "gain": -2.9436685,
+            "interval": [
+              -11.6913772,
+              1.0854828
+            ],
+            "worst": -4.7788976,
+            "wins": 13
+          }
+        }
+      },
+      "muscle": {
+        "people": 37,
+        "masks": 37,
+        "mse": {
+          "base": 2.3155507,
+          "model": 2.3897698,
+          "gaussian": 2.3870835,
+          "equal": 2.365284,
+          "common": 2.3647127,
+          "slope": 2.318954,
+          "pooled": 2.3964502,
+          "local": 2.3444976,
+          "flags": 2.3232905,
+          "linear": 2.3152197,
+          "quadratic": 2.2271209
+        },
+        "gains": {
+          "model_vs_base": {
+            "gain": -3.2052451,
+            "interval": [
+              -13.6055,
+              6.8840257
+            ],
+            "worst": -5.3431306,
+            "wins": 18
+          },
+          "model_vs_gaussian": {
+            "gain": -0.1125345,
+            "interval": [
+              -2.8609515,
+              2.8296098
+            ],
+            "worst": -1.1155156,
+            "wins": 13
+          },
+          "model_vs_equal": {
+            "gain": -1.0352151,
+            "interval": [
+              -2.8542537,
+              1.1615234
+            ],
+            "worst": -1.3301568,
+            "wins": 18
+          },
+          "model_vs_common": {
+            "gain": -1.0596246,
+            "interval": [
+              -4.2153568,
+              2.148723
+            ],
+            "worst": -1.9883908,
+            "wins": 15
+          },
+          "model_vs_slope": {
+            "gain": -3.0537805,
+            "interval": [
+              -6.5154534,
+              -0.8420954
+            ],
+            "worst": -4.2259846,
+            "wins": 15
+          },
+          "model_vs_pooled": {
+            "gain": 0.2787622,
+            "interval": [
+              -7.8597156,
+              14.5280229
+            ],
+            "worst": -3.8604996,
+            "wins": 18
+          },
+          "model_vs_local": {
+            "gain": -1.9309997,
+            "interval": [
+              -5.2720468,
+              0.2600329
+            ],
+            "worst": -2.603577,
+            "wins": 13
+          },
+          "model_vs_flags": {
+            "gain": -2.8614291,
+            "interval": [
+              -13.1979061,
+              7.3310972
+            ],
+            "worst": -4.9567152,
+            "wins": 18
+          },
+          "model_vs_linear": {
+            "gain": -3.2200016,
+            "interval": [
+              -13.5709119,
+              6.6529727
+            ],
+            "worst": -5.2842815,
+            "wins": 17
+          },
+          "model_vs_quadratic": {
+            "gain": -7.3030992,
+            "interval": [
+              -20.3619145,
+              3.9728588
+            ],
+            "worst": -9.5194762,
+            "wins": 16
+          },
+          "linear_vs_flags": {
+            "gain": 0.3473866,
+            "interval": [
+              -0.0534574,
+              1.0898861
+            ],
+            "worst": 0.2549486,
+            "wins": 21
+          },
+          "quadratic_vs_flags": {
+            "gain": 4.1393679,
+            "interval": [
+              1.2506534,
+              7.8343347
+            ],
+            "worst": 3.6331786,
+            "wins": 28
+          }
+        }
+      },
+      "coronary": {
+        "people": 26,
+        "masks": 26,
+        "mse": {
+          "base": 1.3052415,
+          "model": 1.0845997,
+          "gaussian": 1.0371475,
+          "equal": 1.0598623,
+          "common": 0.9931107,
+          "slope": 1.0609086,
+          "pooled": 1.0374026,
+          "local": 1.2215559,
+          "flags": 1.3055093,
+          "linear": 1.3000221,
+          "quadratic": 2.5775495
+        },
+        "gains": {
+          "model_vs_base": {
+            "gain": 16.9042895,
+            "interval": [
+              6.5802294,
+              27.7661278
+            ],
+            "worst": 12.9182395,
+            "wins": 18
+          },
+          "model_vs_gaussian": {
+            "gain": -4.5752646,
+            "interval": [
+              -13.6178454,
+              3.0836025
+            ],
+            "worst": -5.5081507,
+            "wins": 14
+          },
+          "model_vs_equal": {
+            "gain": -2.3340272,
+            "interval": [
+              -11.8180598,
+              2.3649981
+            ],
+            "worst": -4.9168811,
+            "wins": 10
+          },
+          "model_vs_common": {
+            "gain": -9.2123739,
+            "interval": [
+              -25.9560871,
+              3.8038412
+            ],
+            "worst": -12.1114904,
+            "wins": 9
+          },
+          "model_vs_slope": {
+            "gain": -2.2330969,
+            "interval": [
+              -8.7546455,
+              4.2325243
+            ],
+            "worst": -3.6523133,
+            "wins": 11
+          },
+          "model_vs_pooled": {
+            "gain": -4.5495508,
+            "interval": [
+              -33.2426845,
+              9.1758384
+            ],
+            "worst": -8.5713034,
+            "wins": 14
+          },
+          "model_vs_local": {
+            "gain": 11.211618,
+            "interval": [
+              3.9082773,
+              19.0359545
+            ],
+            "worst": 8.7613074,
+            "wins": 17
+          },
+          "model_vs_flags": {
+            "gain": 16.9213298,
+            "interval": [
+              6.7304995,
+              27.8699912
+            ],
+            "worst": 12.9564951,
+            "wins": 17
+          },
+          "model_vs_linear": {
+            "gain": 16.5706704,
+            "interval": [
+              6.5128725,
+              26.8082634
+            ],
+            "worst": 13.0512688,
+            "wins": 17
+          },
+          "model_vs_quadratic": {
+            "gain": 57.9212844,
+            "interval": [
+              -26.4616587,
+              81.9973979
+            ],
+            "worst": 31.4290329,
+            "wins": 11
+          },
+          "linear_vs_flags": {
+            "gain": 0.4203071,
+            "interval": [
+              -0.5792649,
+              1.9103451
+            ],
+            "worst": -0.1089995,
+            "wins": 16
+          },
+          "quadratic_vs_flags": {
+            "gain": -97.4363261,
+            "interval": [
+              -310.9160423,
+              30.7197089
+            ],
+            "worst": -168.4898079,
+            "wins": 17
+          }
+        }
+      },
+      "aorta": {
+        "people": 25,
+        "masks": 25,
+        "mse": {
+          "base": 4.0880209,
+          "model": 3.5110669,
+          "gaussian": 3.3863312,
+          "equal": 3.5535254,
+          "common": 3.4019872,
+          "slope": 3.6124526,
+          "pooled": 3.3455765,
+          "local": 3.732243,
+          "flags": 4.0929411,
+          "linear": 4.1695659,
+          "quadratic": 301.5630066
+        },
+        "gains": {
+          "model_vs_base": {
+            "gain": 14.1132841,
+            "interval": [
+              -4.4292379,
+              21.7803704
+            ],
+            "worst": 7.3547877,
+            "wins": 13
+          },
+          "model_vs_gaussian": {
+            "gain": -3.6835051,
+            "interval": [
+              -8.9476415,
+              1.6624232
+            ],
+            "worst": -4.8929576,
+            "wins": 9
+          },
+          "model_vs_equal": {
+            "gain": 1.1948279,
+            "interval": [
+              -3.1322566,
+              3.4537628
+            ],
+            "worst": -0.7066022,
+            "wins": 11
+          },
+          "model_vs_common": {
+            "gain": -3.2063519,
+            "interval": [
+              -7.9751459,
+              1.745408
+            ],
+            "worst": -4.252245,
+            "wins": 11
+          },
+          "model_vs_slope": {
+            "gain": 2.8065618,
+            "interval": [
+              -1.7192166,
+              5.942231
+            ],
+            "worst": 1.4812609,
+            "wins": 13
+          },
+          "model_vs_pooled": {
+            "gain": -4.9465434,
+            "interval": [
+              -25.7996848,
+              11.6052844
+            ],
+            "worst": -9.1356971,
+            "wins": 15
+          },
+          "model_vs_local": {
+            "gain": 5.9260918,
+            "interval": [
+              -2.4309606,
+              9.8635722
+            ],
+            "worst": 3.7333731,
+            "wins": 12
+          },
+          "model_vs_flags": {
+            "gain": 14.2165306,
+            "interval": [
+              -4.026289,
+              21.8390217
+            ],
+            "worst": 7.5297577,
+            "wins": 13
+          },
+          "model_vs_linear": {
+            "gain": 15.7929874,
+            "interval": [
+              -1.1362927,
+              23.6064797
+            ],
+            "worst": 10.3304479,
+            "wins": 13
+          },
+          "model_vs_quadratic": {
+            "gain": 98.8357104,
+            "interval": [
+              23.1473256,
+              99.7272123
+            ],
+            "worst": 83.3906409,
+            "wins": 14
+          },
+          "linear_vs_flags": {
+            "gain": -1.8721205,
+            "interval": [
+              -8.1442202,
+              0.1968517
+            ],
+            "worst": -3.1233458,
+            "wins": 11
+          },
+          "quadratic_vs_flags": {
+            "gain": -7267.880452,
+            "interval": [
+              -33037.7024595,
+              -11.2438256
+            ],
+            "worst": -11329.6642149,
+            "wins": 13
+          }
+        }
+      },
+      "cortex": {
+        "people": 18,
+        "masks": 18,
+        "mse": {
+          "base": 1.4836503,
+          "model": 1.29167,
+          "gaussian": 1.2632619,
+          "equal": 1.287243,
+          "common": 1.2652437,
+          "slope": 1.3061615,
+          "pooled": 1.3452245,
+          "local": 1.3237884,
+          "flags": 1.4823602,
+          "linear": 1.4742377,
+          "quadratic": 2.1003083
+        },
+        "gains": {
+          "model_vs_base": {
+            "gain": 12.9397324,
+            "interval": [
+              7.0639178,
+              28.9190347
+            ],
+            "worst": 11.4508995,
+            "wins": 13
+          },
+          "model_vs_gaussian": {
+            "gain": -2.2487893,
+            "interval": [
+              -23.9687306,
+              3.6729312
+            ],
+            "worst": -7.9541089,
+            "wins": 10
+          },
+          "model_vs_equal": {
+            "gain": -0.3439136,
+            "interval": [
+              -3.6827574,
+              10.462007
+            ],
+            "worst": -1.3513245,
+            "wins": 12
+          },
+          "model_vs_common": {
+            "gain": -2.0886305,
+            "interval": [
+              -19.108222,
+              10.2668316
+            ],
+            "worst": -3.9026229,
+            "wins": 6
+          },
+          "model_vs_slope": {
+            "gain": 1.1094772,
+            "interval": [
+              -7.616224,
+              8.8014068
+            ],
+            "worst": 0.2872652,
+            "wins": 9
+          },
+          "model_vs_pooled": {
+            "gain": 3.9810856,
+            "interval": [
+              -12.1268893,
+              11.4060425
+            ],
+            "worst": 2.237306,
+            "wins": 8
+          },
+          "model_vs_local": {
+            "gain": 2.4262535,
+            "interval": [
+              -4.0271405,
+              9.5177567
+            ],
+            "worst": 1.5134123,
+            "wins": 10
+          },
+          "model_vs_flags": {
+            "gain": 12.8639635,
+            "interval": [
+              7.2234297,
+              28.4269248
+            ],
+            "worst": 11.4562022,
+            "wins": 13
+          },
+          "model_vs_linear": {
+            "gain": 12.3838771,
+            "interval": [
+              7.2591975,
+              27.018326
+            ],
+            "worst": 11.0144244,
+            "wins": 13
+          },
+          "model_vs_quadratic": {
+            "gain": 38.5009352,
+            "interval": [
+              1.7714246,
+              79.5977724
+            ],
+            "worst": 10.9242709,
+            "wins": 14
+          },
+          "linear_vs_flags": {
+            "gain": 0.547943,
+            "interval": [
+              -0.4441612,
+              2.2206919
+            ],
+            "worst": 0.2679658,
+            "wins": 10
+          },
+          "quadratic_vs_flags": {
+            "gain": -41.6867667,
+            "interval": [
+              -280.9193784,
+              13.7958675
+            ],
+            "worst": -91.592705,
+            "wins": 9
+          }
+        }
+      }
+    },
+    "leave_out": {
+      "testis": {
+        "gain": 6.7690128,
+        "interval": [
+          -0.1886707,
+          12.9167314
+        ],
+        "worst": 5.6556199,
+        "wins": 121
+      },
+      "ovary": {
+        "gain": 4.8026028,
+        "interval": [
+          -0.1944335,
+          9.7244675
+        ],
+        "worst": 3.860788,
+        "wins": 128
+      },
+      "vagina": {
+        "gain": 2.9711631,
+        "interval": [
+          -2.2209291,
+          8.443109
+        ],
+        "worst": 1.9211542,
+        "wins": 134
+      },
+      "prostate": {
+        "gain": 2.8065017,
+        "interval": [
+          -2.0261694,
+          7.4527882
+        ],
+        "worst": 1.8166173,
+        "wins": 138
+      },
+      "breast": {
+        "gain": 4.1296758,
+        "interval": [
+          -1.0027632,
+          8.8998164
+        ],
+        "worst": 3.1763162,
+        "wins": 141
+      },
+      "muscle": {
+        "gain": 4.6238931,
+        "interval": [
+          -0.8803445,
+          9.6321539
+        ],
+        "worst": 3.4058115,
+        "wins": 146
+      },
+      "coronary": {
+        "gain": 3.9213401,
+        "interval": [
+          -1.1092436,
+          8.8201638
+        ],
+        "worst": 2.9712601,
+        "wins": 145
+      },
+      "aorta": {
+        "gain": 2.5210477,
+        "interval": [
+          -2.0234583,
+          7.0928116
+        ],
+        "worst": 1.9514798,
+        "wins": 141
+      },
+      "cortex": {
+        "gain": 3.2812772,
+        "interval": [
+          -2.0853495,
+          8.3107778
+        ],
+        "worst": 2.3114586,
+        "wins": 143
+      }
+    },
+    "gap": {
+      "people": 78,
+      "others_minus_testis": 10.7932695,
+      "interval": [
+        -4.6221382,
+        22.8083642
+      ]
+    },
+    "criteria": {
+      "useful": false,
+      "advantage": false,
+      "loadings": false,
+      "tails": false
+    }
+  },
+  "unadjusted": {
+    "rho": 0.1488438,
+    "weights": {
+      "leg": 0.4686167,
+      "suprapubic": 0.5762898,
+      "colon": 0.4751846,
+      "sigmoid": 0.6077999,
+      "esophagus": 0.4137228,
+      "junction": 0.5823282,
+      "cerebellum": 0.3383907,
+      "hippocampus": 0.2189,
+      "blood": 0.3054715,
+      "pancreas": 0.3973125,
+      "stomach": 0.3364232,
+      "lung": 0.5064239,
+      "thyroid": 0.258595,
+      "kidney": 0.5648802,
+      "nerve": 0.4808298,
+      "testis": 0.3875037,
+      "ovary": 0.3482736,
+      "vagina": 0.3086665,
+      "prostate": 0.5039329,
+      "breast": 0.2350037,
+      "muscle": 0.4632852,
+      "coronary": 0.285025,
+      "aorta": 0.4139359,
+      "cortex": 0.338143
+    },
+    "train_masks": {
+      "prostate": 92,
+      "testis": 120,
+      "coronary": 27,
+      "vagina": 52,
+      "cortex": 17,
+      "ovary": 71,
+      "breast": 31,
+      "muscle": 35,
+      "aorta": 10
+    },
+    "overall": {
+      "people": 267,
+      "masks": 479,
+      "mse": {
+        "base": 1.2464761,
+        "model": 1.1682,
+        "gaussian": 1.1481384,
+        "equal": 1.160433,
+        "common": 1.1431465,
+        "slope": 1.1480005,
+        "pooled": 1.1764176,
+        "local": 1.1579596,
+        "flags": 1.3622269,
+        "linear": 1.3128304,
+        "quadratic": 1.3658961
+      },
+      "gains": {
+        "model_vs_base": {
+          "gain": 6.2797974,
+          "interval": [
+            0.0897325,
+            11.8993411
+          ],
+          "worst": 5.3092683,
+          "wins": 147
+        },
+        "model_vs_gaussian": {
+          "gain": -1.7473095,
+          "interval": [
+            -3.6580566,
+            -0.1073501
+          ],
+          "worst": -2.1632263,
+          "wins": 123
+        },
+        "model_vs_equal": {
+          "gain": -0.6693135,
+          "interval": [
+            -1.9629835,
+            0.6899814
+          ],
+          "worst": -0.8172818,
+          "wins": 125
+        },
+        "model_vs_common": {
+          "gain": -2.1916178,
+          "interval": [
+            -4.2869055,
+            -0.2698186
+          ],
+          "worst": -2.424384,
+          "wins": 123
+        },
+        "model_vs_slope": {
+          "gain": -1.7595369,
+          "interval": [
+            -3.9719228,
+            0.3505815
+          ],
+          "worst": -2.0582442,
+          "wins": 120
+        },
+        "model_vs_pooled": {
+          "gain": 0.6985287,
+          "interval": [
+            -2.2805172,
+            3.5286899
+          ],
+          "worst": 0.221684,
+          "wins": 142
+        },
+        "model_vs_local": {
+          "gain": -0.8843475,
+          "interval": [
+            -3.138483,
+            1.2992716
+          ],
+          "worst": -1.4066292,
+          "wins": 137
+        },
+        "model_vs_flags": {
+          "gain": 14.2433654,
+          "interval": [
+            7.9693824,
+            20.4072859
+          ],
+          "worst": 13.519352,
+          "wins": 167
+        },
+        "model_vs_linear": {
+          "gain": 11.0166898,
+          "interval": [
+            4.9362865,
+            16.6428696
+          ],
+          "worst": 10.2408073,
+          "wins": 165
+        },
+        "model_vs_quadratic": {
+          "gain": 14.4737356,
+          "interval": [
+            4.956223,
+            24.7052235
+          ],
+          "worst": 10.4056038,
+          "wins": 146
+        },
+        "linear_vs_flags": {
+          "gain": 3.6261582,
+          "interval": [
+            -1.9528094,
+            9.8522361
+          ],
+          "worst": 2.1266686,
+          "wins": 148
+        },
+        "quadratic_vs_flags": {
+          "gain": -0.2693561,
+          "interval": [
+            -11.526122,
+            8.4000675
+          ],
+          "worst": -0.8698612,
+          "wins": 150
+        }
+      }
+    },
+    "swap": {
+      "people": 156,
+      "masks": 265,
+      "mse": {
+        "model": 1.264937,
+        "base": 1.3412335,
+        "wrong": 1.3316813
+      },
+      "gains": {
+        "model_vs_wrong": {
+          "gain": 5.0120314,
+          "interval": [
+            -2.4408547,
+            11.7033814
+          ],
+          "worst": 3.8250265,
+          "wins": 94
+        },
+        "model_vs_base": {
+          "gain": 5.6885319,
+          "interval": [
+            -1.6049651,
+            12.4132047
+          ],
+          "worst": 4.5772821,
+          "wins": 93
+        },
+        "wrong_vs_base": {
+          "gain": 0.712196,
+          "interval": [
+            -3.2504811,
+            4.724843
+          ],
+          "worst": -0.1746466,
+          "wins": 74
+        }
+      }
+    },
+    "sites": {
+      "testis": {
+        "people": 130,
+        "masks": 130,
+        "mse": {
+          "base": 1.2907698,
+          "model": 1.2910095,
+          "gaussian": 1.2935798,
+          "equal": 1.2880582,
+          "common": 1.2909372,
+          "slope": 1.2712453,
+          "pooled": 1.311328,
+          "local": 1.272428,
+          "flags": 1.6832874,
+          "linear": 1.4124473,
+          "quadratic": 1.4584456
+        },
+        "gains": {
+          "model_vs_base": {
+            "gain": -0.018573,
+            "interval": [
+              -10.4193855,
+              9.2818163
+            ],
+            "worst": -1.2270429,
+            "wins": 66
+          },
+          "model_vs_gaussian": {
+            "gain": 0.1986945,
+            "interval": [
+              -1.5950752,
+              1.9213731
+            ],
+            "worst": -0.1706961,
+            "wins": 68
+          },
+          "model_vs_equal": {
+            "gain": -0.2291298,
+            "interval": [
+              -1.7927811,
+              1.6523025
+            ],
+            "worst": -0.6945008,
+            "wins": 62
+          },
+          "model_vs_common": {
+            "gain": -0.0056014,
+            "interval": [
+              -2.2135134,
+              2.4581583
+            ],
+            "worst": -0.6275972,
+            "wins": 63
+          },
+          "model_vs_slope": {
+            "gain": -1.5547167,
+            "interval": [
+              -4.3008494,
+              1.1468572
+            ],
+            "worst": -2.0392552,
+            "wins": 65
+          },
+          "model_vs_pooled": {
+            "gain": 1.5494552,
+            "interval": [
+              -2.4297808,
+              5.3385495
+            ],
+            "worst": 0.9050637,
+            "wins": 63
+          },
+          "model_vs_local": {
+            "gain": -1.4603233,
+            "interval": [
+              -4.1391681,
+              1.2178581
+            ],
+            "worst": -1.9564457,
+            "wins": 66
+          },
+          "model_vs_flags": {
+            "gain": 23.3042722,
+            "interval": [
+              12.4566469,
+              34.8105542
+            ],
+            "worst": 21.3859585,
+            "wins": 86
+          },
+          "model_vs_linear": {
+            "gain": 8.5976872,
+            "interval": [
+              -0.4100593,
+              16.6716003
+            ],
+            "worst": 7.5140614,
+            "wins": 76
+          },
+          "model_vs_quadratic": {
+            "gain": 11.4804472,
+            "interval": [
+              -0.0980694,
+              22.6882233
+            ],
+            "worst": 8.3555929,
+            "wins": 70
+          },
+          "linear_vs_flags": {
+            "gain": 16.0899485,
+            "interval": [
+              5.2293668,
+              26.7872268
+            ],
+            "worst": 13.6694706,
+            "wins": 73
+          },
+          "quadratic_vs_flags": {
+            "gain": 13.3573031,
+            "interval": [
+              0.8369513,
+              24.2106277
+            ],
+            "worst": 11.7337451,
+            "wins": 83
+          }
+        }
+      },
+      "ovary": {
+        "people": 70,
+        "masks": 70,
+        "mse": {
+          "base": 0.7679875,
+          "model": 0.7717566,
+          "gaussian": 0.7719538,
+          "equal": 0.7722772,
+          "common": 0.7561439,
+          "slope": 0.761913,
+          "pooled": 0.7925387,
+          "local": 0.8010932,
+          "flags": 0.7683128,
+          "linear": 0.7665303,
+          "quadratic": 0.8627406
+        },
+        "gains": {
+          "model_vs_base": {
+            "gain": -0.4907742,
+            "interval": [
+              -16.8758429,
+              16.9913854
+            ],
+            "worst": -3.7540546,
+            "wins": 35
+          },
+          "model_vs_gaussian": {
+            "gain": 0.0255504,
+            "interval": [
+              -9.8608713,
+              6.1859363
+            ],
+            "worst": -5.0931691,
+            "wins": 35
+          },
+          "model_vs_equal": {
+            "gain": 0.0674108,
+            "interval": [
+              -2.6133488,
+              3.858813
+            ],
+            "worst": -0.4614636,
+            "wins": 42
+          },
+          "model_vs_common": {
+            "gain": -2.0647702,
+            "interval": [
+              -9.3769149,
+              3.0196296
+            ],
+            "worst": -3.7345724,
+            "wins": 42
+          },
+          "model_vs_slope": {
+            "gain": -1.2919554,
+            "interval": [
+              -8.2666505,
+              3.4873237
+            ],
+            "worst": -2.7238085,
+            "wins": 36
+          },
+          "model_vs_pooled": {
+            "gain": 2.6222297,
+            "interval": [
+              -5.7720036,
+              8.1011432
+            ],
+            "worst": 0.4858564,
+            "wins": 37
+          },
+          "model_vs_local": {
+            "gain": 3.6620749,
+            "interval": [
+              -4.4574569,
+              9.4811321
+            ],
+            "worst": 2.1144207,
+            "wins": 40
+          },
+          "model_vs_flags": {
+            "gain": -0.4482297,
+            "interval": [
+              -16.9569505,
+              16.943627
+            ],
+            "worst": -3.7107994,
+            "wins": 36
+          },
+          "model_vs_linear": {
+            "gain": -0.6818137,
+            "interval": [
+              -16.8580149,
+              16.2456177
+            ],
+            "worst": -3.8702015,
+            "wins": 36
+          },
+          "model_vs_quadratic": {
+            "gain": 10.545936,
+            "interval": [
+              -9.7111264,
+              23.890382
+            ],
+            "worst": 6.8828612,
+            "wins": 39
+          },
+          "linear_vs_flags": {
+            "gain": 0.2320021,
+            "interval": [
+              -0.2956175,
+              0.9301658
+            ],
+            "worst": 0.1433427,
+            "wins": 39
+          },
+          "quadratic_vs_flags": {
+            "gain": -12.2902921,
+            "interval": [
+              -23.608339,
+              -0.3846376
+            ],
+            "worst": -13.4641082,
+            "wins": 27
+          }
+        }
+      },
+      "vagina": {
+        "people": 54,
+        "masks": 54,
+        "mse": {
+          "base": 1.6097222,
+          "model": 1.4295291,
+          "gaussian": 1.4312634,
+          "equal": 1.4082056,
+          "common": 1.3991321,
+          "slope": 1.4187272,
+          "pooled": 1.4368321,
+          "local": 1.4151969,
+          "flags": 1.6152931,
+          "linear": 1.6096344,
+          "quadratic": 1.6701951
+        },
+        "gains": {
+          "model_vs_base": {
+            "gain": 11.194047,
+            "interval": [
+              -3.6547091,
+              22.2374741
+            ],
+            "worst": 7.4948736,
+            "wins": 28
+          },
+          "model_vs_gaussian": {
+            "gain": 0.1211704,
+            "interval": [
+              -5.5637798,
+              4.6511705
+            ],
+            "worst": -1.6269873,
+            "wins": 25
+          },
+          "model_vs_equal": {
+            "gain": -1.5142325,
+            "interval": [
+              -4.5670913,
+              1.6586655
+            ],
+            "worst": -2.445039,
+            "wins": 26
+          },
+          "model_vs_common": {
+            "gain": -2.1725682,
+            "interval": [
+              -9.2269863,
+              3.7197763
+            ],
+            "worst": -4.4591274,
+            "wins": 24
+          },
+          "model_vs_slope": {
+            "gain": -0.7613797,
+            "interval": [
+              -5.7826633,
+              3.5853622
+            ],
+            "worst": -2.5150834,
+            "wins": 23
+          },
+          "model_vs_pooled": {
+            "gain": 0.5082651,
+            "interval": [
+              -9.5519436,
+              8.4548931
+            ],
+            "worst": -1.2013796,
+            "wins": 35
+          },
+          "model_vs_local": {
+            "gain": -1.0127389,
+            "interval": [
+              -6.6714609,
+              3.8391711
+            ],
+            "worst": -2.9656008,
+            "wins": 23
+          },
+          "model_vs_flags": {
+            "gain": 11.5003229,
+            "interval": [
+              -3.1043566,
+              22.7034768
+            ],
+            "worst": 7.6592141,
+            "wins": 30
+          },
+          "model_vs_linear": {
+            "gain": 11.1892036,
+            "interval": [
+              -3.3684816,
+              22.3087863
+            ],
+            "worst": 7.3500451,
+            "wins": 29
+          },
+          "model_vs_quadratic": {
+            "gain": 14.4094491,
+            "interval": [
+              -1.070566,
+              26.8627791
+            ],
+            "worst": 8.869335,
+            "wins": 26
+          },
+          "linear_vs_flags": {
+            "gain": 0.350317,
+            "interval": [
+              0.1238722,
+              0.6415032
+            ],
+            "worst": 0.3039692,
+            "wins": 34
+          },
+          "quadratic_vs_flags": {
+            "gain": -3.3988872,
+            "interval": [
+              -11.0517122,
+              3.7258196
+            ],
+            "worst": -4.8806225,
+            "wins": 34
+          }
+        }
+      },
+      "prostate": {
+        "people": 90,
+        "masks": 90,
+        "mse": {
+          "base": 0.8321577,
+          "model": 0.729113,
+          "gaussian": 0.6636045,
+          "equal": 0.7116378,
+          "common": 0.6773639,
+          "slope": 0.6825347,
+          "pooled": 0.7010043,
+          "local": 0.6719898,
+          "flags": 0.9323653,
+          "linear": 1.1441503,
+          "quadratic": 0.8745766
+        },
+        "gains": {
+          "model_vs_base": {
+            "gain": 12.3828259,
+            "interval": [
+              -10.6517043,
+              30.3156969
+            ],
+            "worst": 8.766896,
+            "wins": 43
+          },
+          "model_vs_gaussian": {
+            "gain": -9.8716287,
+            "interval": [
+              -19.4496588,
+              -2.7605565
+            ],
+            "worst": -10.9056646,
+            "wins": 42
+          },
+          "model_vs_equal": {
+            "gain": -2.4556406,
+            "interval": [
+              -9.089055,
+              3.9709569
+            ],
+            "worst": -3.3880137,
+            "wins": 41
+          },
+          "model_vs_common": {
+            "gain": -7.6397828,
+            "interval": [
+              -17.6552659,
+              1.7539905
+            ],
+            "worst": -9.344573,
+            "wins": 40
+          },
+          "model_vs_slope": {
+            "gain": -6.8243142,
+            "interval": [
+              -18.152779,
+              3.9253459
+            ],
+            "worst": -8.4315852,
+            "wins": 39
+          },
+          "model_vs_pooled": {
+            "gain": -4.0097771,
+            "interval": [
+              -13.127699,
+              4.5341539
+            ],
+            "worst": -5.8105885,
+            "wins": 44
+          },
+          "model_vs_local": {
+            "gain": -8.5006052,
+            "interval": [
+              -17.6222767,
+              -0.8162465
+            ],
+            "worst": -9.8653247,
+            "wins": 38
+          },
+          "model_vs_flags": {
+            "gain": 21.7996356,
+            "interval": [
+              0.5930395,
+              38.0995813
+            ],
+            "worst": 19.058296,
+            "wins": 53
+          },
+          "model_vs_linear": {
+            "gain": 36.2747141,
+            "interval": [
+              16.7702709,
+              51.8088647
+            ],
+            "worst": 33.9118753,
+            "wins": 60
+          },
+          "model_vs_quadratic": {
+            "gain": 16.6324584,
+            "interval": [
+              -4.7950573,
+              33.3626143
+            ],
+            "worst": 13.2945126,
+            "wins": 46
+          },
+          "linear_vs_flags": {
+            "gain": -22.7148114,
+            "interval": [
+              -56.6343262,
+              4.6063636
+            ],
+            "worst": -31.4954809,
+            "wins": 35
+          },
+          "quadratic_vs_flags": {
+            "gain": 6.1980683,
+            "interval": [
+              -2.0897347,
+              14.6907266
+            ],
+            "worst": 4.562174,
+            "wins": 50
+          }
+        }
+      },
+      "breast": {
+        "people": 29,
+        "masks": 29,
+        "mse": {
+          "base": 1.0808599,
+          "model": 1.1127213,
+          "gaussian": 1.1155282,
+          "equal": 1.1630056,
+          "common": 1.1665834,
+          "slope": 1.1881253,
+          "pooled": 1.186519,
+          "local": 1.0813526,
+          "flags": 1.081996,
+          "linear": 1.0817028,
+          "quadratic": 1.1180727
+        },
+        "gains": {
+          "model_vs_base": {
+            "gain": -2.9477796,
+            "interval": [
+              -13.2805288,
+              15.8199847
+            ],
+            "worst": -5.6495153,
+            "wins": 18
+          },
+          "model_vs_gaussian": {
+            "gain": 0.2516213,
+            "interval": [
+              -1.306698,
+              3.726323
+            ],
+            "worst": -0.1095094,
+            "wins": 16
+          },
+          "model_vs_equal": {
+            "gain": 4.3236511,
+            "interval": [
+              -5.0387858,
+              9.6145792
+            ],
+            "worst": 1.9652285,
+            "wins": 15
+          },
+          "model_vs_common": {
+            "gain": 4.617083,
+            "interval": [
+              -2.1166721,
+              10.5284277
+            ],
+            "worst": 3.5348056,
+            "wins": 15
+          },
+          "model_vs_slope": {
+            "gain": 6.3464717,
+            "interval": [
+              -3.1402973,
+              11.9795643
+            ],
+            "worst": 2.0169393,
+            "wins": 15
+          },
+          "model_vs_pooled": {
+            "gain": 6.2196818,
+            "interval": [
+              1.6378407,
+              12.5372693
+            ],
+            "worst": 5.1824416,
+            "wins": 19
+          },
+          "model_vs_local": {
+            "gain": -2.9008738,
+            "interval": [
+              -12.8772155,
+              15.2699036
+            ],
+            "worst": -5.5084379,
+            "wins": 18
+          },
+          "model_vs_flags": {
+            "gain": -2.8396817,
+            "interval": [
+              -13.3836947,
+              16.2054453
+            ],
+            "worst": -5.6642069,
+            "wins": 17
+          },
+          "model_vs_linear": {
+            "gain": -2.8675598,
+            "interval": [
+              -13.5654374,
+              16.3415575
+            ],
+            "worst": -5.6980514,
+            "wins": 17
+          },
+          "model_vs_quadratic": {
+            "gain": 0.4786295,
+            "interval": [
+              -11.9194376,
+              22.4171306
+            ],
+            "worst": -2.3409267,
+            "wins": 14
+          },
+          "linear_vs_flags": {
+            "gain": 0.027101,
+            "interval": [
+              -0.5721434,
+              0.30768
+            ],
+            "worst": -0.1103861,
+            "wins": 14
+          },
+          "quadratic_vs_flags": {
+            "gain": -3.33427,
+            "interval": [
+              -13.1628951,
+              0.7716446
+            ],
+            "worst": -5.5995994,
+            "wins": 13
+          }
+        }
+      },
+      "muscle": {
+        "people": 37,
+        "masks": 37,
+        "mse": {
+          "base": 1.7707111,
+          "model": 1.8925787,
+          "gaussian": 1.8840021,
+          "equal": 1.8317332,
+          "common": 1.8183165,
+          "slope": 1.7776486,
+          "pooled": 1.8774184,
+          "local": 1.8234916,
+          "flags": 1.775264,
+          "linear": 1.7680728,
+          "quadratic": 1.7479957
+        },
+        "gains": {
+          "model_vs_base": {
+            "gain": -6.8824143,
+            "interval": [
+              -26.6876118,
+              5.0135857
+            ],
+            "worst": -12.5550661,
+            "wins": 17
+          },
+          "model_vs_gaussian": {
+            "gain": -0.4552326,
+            "interval": [
+              -5.3640187,
+              5.4752366
+            ],
+            "worst": -2.6581399,
+            "wins": 13
+          },
+          "model_vs_equal": {
+            "gain": -3.321747,
+            "interval": [
+              -7.6966125,
+              -0.7422437
+            ],
+            "worst": -4.4657194,
+            "wins": 16
+          },
+          "model_vs_common": {
+            "gain": -4.0841201,
+            "interval": [
+              -9.3340544,
+              -0.6102802
+            ],
+            "worst": -5.3335489,
+            "wins": 14
+          },
+          "model_vs_slope": {
+            "gain": -6.4652928,
+            "interval": [
+              -13.2940239,
+              -2.885766
+            ],
+            "worst": -8.8030885,
+            "wins": 11
+          },
+          "model_vs_pooled": {
+            "gain": -0.8075101,
+            "interval": [
+              -10.8828981,
+              11.9990736
+            ],
+            "worst": -5.4601822,
+            "wins": 13
+          },
+          "model_vs_local": {
+            "gain": -3.7887276,
+            "interval": [
+              -9.3458535,
+              1.5504306
+            ],
+            "worst": -5.6972576,
+            "wins": 13
+          },
+          "model_vs_flags": {
+            "gain": -6.6082975,
+            "interval": [
+              -26.1798252,
+              5.1813408
+            ],
+            "worst": -12.0943827,
+            "wins": 19
+          },
+          "model_vs_linear": {
+            "gain": -7.041899,
+            "interval": [
+              -26.9234267,
+              4.6410321
+            ],
+            "worst": -12.8974212,
+            "wins": 18
+          },
+          "model_vs_quadratic": {
+            "gain": -8.2713626,
+            "interval": [
+              -49.8254299,
+              17.988003
+            ],
+            "worst": -15.6414002,
+            "wins": 13
+          },
+          "linear_vs_flags": {
+            "gain": 0.4050765,
+            "interval": [
+              -0.0443569,
+              1.2313615
+            ],
+            "worst": 0.3079888,
+            "wins": 24
+          },
+          "quadratic_vs_flags": {
+            "gain": 1.5360157,
+            "interval": [
+              -25.7481274,
+              22.1086955
+            ],
+            "worst": -1.6358833,
+            "wins": 25
+          }
+        }
+      },
+      "coronary": {
+        "people": 26,
+        "masks": 26,
+        "mse": {
+          "base": 1.0852046,
+          "model": 0.8690241,
+          "gaussian": 0.8424969,
+          "equal": 0.8454607,
+          "common": 0.7990449,
+          "slope": 0.8269657,
+          "pooled": 0.8218234,
+          "local": 0.9926593,
+          "flags": 1.0852835,
+          "linear": 1.080584,
+          "quadratic": 2.7433352
+        },
+        "gains": {
+          "model_vs_base": {
+            "gain": 19.9207197,
+            "interval": [
+              9.2230619,
+              31.9427485
+            ],
+            "worst": 15.0497153,
+            "wins": 19
+          },
+          "model_vs_gaussian": {
+            "gain": -3.1486297,
+            "interval": [
+              -11.1187929,
+              2.9566671
+            ],
+            "worst": -4.1414128,
+            "wins": 13
+          },
+          "model_vs_equal": {
+            "gain": -2.7870393,
+            "interval": [
+              -13.3093114,
+              2.7575708
+            ],
+            "worst": -6.1128982,
+            "wins": 11
+          },
+          "model_vs_common": {
+            "gain": -8.7578443,
+            "interval": [
+              -25.4753581,
+              2.5422114
+            ],
+            "worst": -12.015602,
+            "wins": 10
+          },
+          "model_vs_slope": {
+            "gain": -5.0858599,
+            "interval": [
+              -15.6511215,
+              3.2158887
+            ],
+            "worst": -7.3221686,
+            "wins": 13
+          },
+          "model_vs_pooled": {
+            "gain": -5.7434057,
+            "interval": [
+              -27.2580843,
+              6.4370827
+            ],
+            "worst": -7.802272,
+            "wins": 15
+          },
+          "model_vs_local": {
+            "gain": 12.4549486,
+            "interval": [
+              5.3201925,
+              20.3890569
+            ],
+            "worst": 9.5083698,
+            "wins": 18
+          },
+          "model_vs_flags": {
+            "gain": 19.9265397,
+            "interval": [
+              9.5220373,
+              31.968984
+            ],
+            "worst": 15.0789393,
+            "wins": 19
+          },
+          "model_vs_linear": {
+            "gain": 19.5782994,
+            "interval": [
+              9.3909878,
+              30.6650443
+            ],
+            "worst": 15.2658733,
+            "wins": 19
+          },
+          "model_vs_quadratic": {
+            "gain": 68.3223528,
+            "interval": [
+              -14.0582061,
+              88.2795807
+            ],
+            "worst": 23.9373934,
+            "wins": 13
+          },
+          "linear_vs_flags": {
+            "gain": 0.4330178,
+            "interval": [
+              -0.7450094,
+              2.2268068
+            ],
+            "worst": -0.2206125,
+            "wins": 15
+          },
+          "quadratic_vs_flags": {
+            "gain": -152.7759074,
+            "interval": [
+              -491.7943757,
+              24.6612163
+            ],
+            "worst": -250.8528812,
+            "wins": 14
+          }
+        }
+      },
+      "aorta": {
+        "people": 25,
+        "masks": 25,
+        "mse": {
+          "base": 3.1837501,
+          "model": 2.6369077,
+          "gaussian": 2.5083207,
+          "equal": 2.7023565,
+          "common": 2.557992,
+          "slope": 2.6636658,
+          "pooled": 2.4794762,
+          "local": 2.7768351,
+          "flags": 3.1879992,
+          "linear": 3.205321,
+          "quadratic": 3.1945028
+        },
+        "gains": {
+          "model_vs_base": {
+            "gain": 17.1760457,
+            "interval": [
+              -3.4788666,
+              25.170099
+            ],
+            "worst": 10.5242184,
+            "wins": 13
+          },
+          "model_vs_gaussian": {
+            "gain": -5.1264207,
+            "interval": [
+              -13.0064729,
+              2.517419
+            ],
+            "worst": -6.6171748,
+            "wins": 12
+          },
+          "model_vs_equal": {
+            "gain": 2.4219143,
+            "interval": [
+              -2.0917813,
+              4.7229871
+            ],
+            "worst": 0.3083225,
+            "wins": 12
+          },
+          "model_vs_common": {
+            "gain": -3.0850678,
+            "interval": [
+              -9.2754443,
+              3.3966581
+            ],
+            "worst": -4.3892379,
+            "wins": 11
+          },
+          "model_vs_slope": {
+            "gain": 1.004556,
+            "interval": [
+              -3.6557934,
+              6.393112
+            ],
+            "worst": -0.1510834,
+            "wins": 14
+          },
+          "model_vs_pooled": {
+            "gain": -6.3493856,
+            "interval": [
+              -29.2926231,
+              11.8016467
+            ],
+            "worst": -10.1774407,
+            "wins": 16
+          },
+          "model_vs_local": {
+            "gain": 5.0390961,
+            "interval": [
+              -0.9667286,
+              9.5888032
+            ],
+            "worst": 3.2797986,
+            "wins": 13
+          },
+          "model_vs_flags": {
+            "gain": 17.2864371,
+            "interval": [
+              -3.1160028,
+              25.2378292
+            ],
+            "worst": 10.7246325,
+            "wins": 13
+          },
+          "model_vs_linear": {
+            "gain": 17.7334255,
+            "interval": [
+              -2.9238083,
+              25.8150431
+            ],
+            "worst": 10.7839095,
+            "wins": 13
+          },
+          "model_vs_quadratic": {
+            "gain": 17.4548304,
+            "interval": [
+              2.4500329,
+              29.4521195
+            ],
+            "worst": 13.502637,
+            "wins": 14
+          },
+          "linear_vs_flags": {
+            "gain": -0.5433414,
+            "interval": [
+              -1.4756394,
+              0.6159388
+            ],
+            "worst": -0.7463475,
+            "wins": 13
+          },
+          "quadratic_vs_flags": {
+            "gain": -0.2040014,
+            "interval": [
+              -24.4021453,
+              8.5677117
+            ],
+            "worst": -5.6601162,
+            "wins": 12
+          }
+        }
+      },
+      "cortex": {
+        "people": 18,
+        "masks": 18,
+        "mse": {
+          "base": 1.2655915,
+          "model": 1.0201706,
+          "gaussian": 1.0016409,
+          "equal": 1.0091057,
+          "common": 0.998393,
+          "slope": 1.0156501,
+          "pooled": 1.0203772,
+          "local": 1.0787338,
+          "flags": 1.2617512,
+          "linear": 1.252924,
+          "quadratic": 1.271132
+        },
+        "gains": {
+          "model_vs_base": {
+            "gain": 19.3917978,
+            "interval": [
+              7.0104693,
+              30.9061167
+            ],
+            "worst": 17.9952015,
+            "wins": 15
+          },
+          "model_vs_gaussian": {
+            "gain": -1.8499271,
+            "interval": [
+              -25.0824675,
+              4.2651425
+            ],
+            "worst": -9.597883,
+            "wins": 8
+          },
+          "model_vs_equal": {
+            "gain": -1.0965063,
+            "interval": [
+              -4.2252101,
+              8.5496875
+            ],
+            "worst": -2.5169507,
+            "wins": 11
+          },
+          "model_vs_common": {
+            "gain": -2.1812582,
+            "interval": [
+              -23.8574958,
+              8.0862028
+            ],
+            "worst": -5.9816413,
+            "wins": 8
+          },
+          "model_vs_slope": {
+            "gain": -0.445082,
+            "interval": [
+              -18.1648564,
+              7.3864203
+            ],
+            "worst": -4.3827847,
+            "wins": 11
+          },
+          "model_vs_pooled": {
+            "gain": 0.020254,
+            "interval": [
+              -13.7635781,
+              7.4594258
+            ],
+            "worst": -1.6402376,
+            "wins": 9
+          },
+          "model_vs_local": {
+            "gain": 5.4288891,
+            "interval": [
+              -6.9020895,
+              11.038174
+            ],
+            "worst": 1.523757,
+            "wins": 12
+          },
+          "model_vs_flags": {
+            "gain": 19.1464575,
+            "interval": [
+              8.227721,
+              27.2834061
+            ],
+            "worst": 16.6565558,
+            "wins": 14
+          },
+          "model_vs_linear": {
+            "gain": 18.5768208,
+            "interval": [
+              6.8726012,
+              28.9903704
+            ],
+            "worst": 17.1552081,
+            "wins": 15
+          },
+          "model_vs_quadratic": {
+            "gain": 19.7431474,
+            "interval": [
+              10.7523716,
+              28.7183105
+            ],
+            "worst": 18.4129204,
+            "wins": 14
+          },
+          "linear_vs_flags": {
+            "gain": 0.6996003,
+            "interval": [
+              -7.2125652,
+              5.351147
+            ],
+            "worst": -1.3488953,
+            "wins": 10
+          },
+          "quadratic_vs_flags": {
+            "gain": -0.7434753,
+            "interval": [
+              -10.0756114,
+              5.7044312
+            ],
+            "worst": -3.0287804,
+            "wins": 8
+          }
+        }
+      }
+    },
+    "leave_out": {
+      "testis": {
+        "gain": 9.3965441,
+        "interval": [
+          1.8349073,
+          16.2107743
+        ],
+        "worst": 8.2606202,
+        "wins": 123
+      },
+      "ovary": {
+        "gain": 7.3434224,
+        "interval": [
+          1.1649435,
+          13.3061141
+        ],
+        "worst": 6.3792625,
+        "wins": 130
+      },
+      "vagina": {
+        "gain": 5.160401,
+        "interval": [
+          -1.2192217,
+          11.5811467
+        ],
+        "worst": 4.0708758,
+        "wins": 134
+      },
+      "prostate": {
+        "gain": 4.6309998,
+        "interval": [
+          -1.4951375,
+          10.4057516
+        ],
+        "worst": 3.5987604,
+        "wins": 135
+      },
+      "breast": {
+        "gain": 6.5575491,
+        "interval": [
+          0.3948392,
+          12.1562903
+        ],
+        "worst": 5.5842936,
+        "wins": 141
+      },
+      "muscle": {
+        "gain": 7.0251975,
+        "interval": [
+          0.34269,
+          12.9488652
+        ],
+        "worst": 5.7973172,
+        "wins": 146
+      },
+      "coronary": {
+        "gain": 6.3051251,
+        "interval": [
+          0.2179581,
+          12.1636408
+        ],
+        "worst": 5.3310077,
+        "wins": 146
+      },
+      "aorta": {
+        "gain": 4.9693621,
+        "interval": [
+          -0.7779647,
+          10.4893391
+        ],
+        "worst": 4.194813,
+        "wins": 141
+      },
+      "cortex": {
+        "gain": 5.3558698,
+        "interval": [
+          -1.1341545,
+          11.2516537
+        ],
+        "worst": 4.3520978,
+        "wins": 145
+      }
+    },
+    "gap": {
+      "people": 78,
+      "others_minus_testis": 14.7539369,
+      "interval": [
+        -1.8363535,
+        30.1346496
+      ]
+    },
+    "criteria": {
+      "useful": false,
+      "advantage": false,
+      "loadings": false,
+      "tails": false
+    }
+  }
+}

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does it matter which parent is older? · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.2s}
+*{box-sizing:border-box}
+:root{--fg:#143933;--muted:#486561;--line:#d4dfd8;--teal:#006c5c;--rust:#9b432c;--paper:#f7f7ef;--zero:50%}
+body{margin:0;background:var(--paper);color:var(--fg);font:16px/1.45 system-ui,sans-serif}
+main,header,footer{max-width:870px;margin:auto;padding:0 22px}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:20px}
+header{font-size:16px;font-weight:700;letter-spacing:-.6px}
+header em{font:11px ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+header strong:before{display:inline-block;content:"";width:5px;height:14px;transform:rotate(26deg);border-radius:2px;box-shadow:8px -2px 0 #81af91;margin-right:17px;background:var(--teal)}
+h1,h2,p{margin:0}h1,h2{font:normal clamp(37px,6.2vw,64px)/1.02 Georgia,serif;letter-spacing:-.046em;text-wrap:balance}
+h1{padding:24px 0 16px;border-top:1px solid var(--line)}h2{font-size:clamp(26px,4vw,36px);margin:27px 0 10px}
+p{max-width:72ch;color:var(--muted);text-wrap:pretty}
+.intro{max-width:66ch;font-size:clamp(16px,2.25vw,19px);margin-bottom:22px}
+.box{padding:22px 28px;border-radius:18px;border:1px solid var(--line);background:#fffefa;box-shadow:0 12px 38px -20px #173f3730}
+.label,.tabs{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.label{font-weight:650;font-size:18px;letter-spacing:-.4px}
+.tabs{display:none;gap:1px;border-radius:10px;padding:3px;background:#edf0e8;position:relative;isolation:isolate}
+.live .tabs{display:flex}
+button{background:transparent;position:relative;border:none;font:600 14px/1 system-ui;color:var(--fg);padding:12px 10px;cursor:pointer}
+button:before{content:"";position:absolute;inset:0;background:#16483f;border-radius:8px;opacity:0;z-index:-1;transition:opacity .18s}
+button[aria-pressed=true]{color:#fff}button[aria-pressed=true]:before{opacity:1}
+button:focus-visible{outline:3px solid #ce873e;border-radius:8px}
+.panels{display:grid}article{grid-area:1 / 1;transition:opacity .18s ease-out,transform .2s;align-self:stretch}
+article:not(:first-child){visibility:hidden}
+.live article{visibility:visible}
+article:not(.on):not(:first-child),.live article:not(.on){opacity:0;transform:translateY(4px);pointer-events:none}
+
+header{view-transition-name:masthead}
+article{background:#fffefa}.on{z-index:1;transition-timing-function:ease-in}
+.score{display:flex;align-items:center;gap:16px;margin:20px 0 15px}
+.score strong{font:normal clamp(42px,7vw,60px)/1 Georgia,serif;color:var(--teal);letter-spacing:-2px;white-space:nowrap}
+.score small{font:normal 24px/1 Georgia,serif;color:var(--muted)}
+.score p{font-size:15px;max-width:53ch}
+.key{font-size:14px;margin-top:16px}
+.dark{background:#173b35;color:white;padding:22px 26px;margin:26px 0;border-radius:17px}
+.dark h2{margin-top:0}
+.dark p{color:#e3ebe2;font-size:15px}
+.tests{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:16px 0}
+.tests div{display:grid;grid-template-rows:subgrid;grid-row:span 3;gap:6px;border-top:1px solid #60887c;padding-block:9px;font-size:14px}
+.tests b{display:block;font:32px/1.2 Georgia,serif;color:#b7f0c9}
+.tests div+div b{color:#ffd8b9}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+td,th{border-bottom:1px solid var(--line);text-align:right;padding:8px}
+tr>*:first-child{text-align:left}
+.caption{margin:15px 0;font-size:14px}
+footer{justify-content:flex-start;flex-wrap:wrap;margin-top:25px;border-top:1px solid var(--line);font-size:14px;gap:18px}
+a{color:var(--teal);text-underline-offset:3px}
+@media(max-width:750px){
+  header,main,footer{padding-inline:14px}header{padding-block:14px}.box,.dark{padding:16px 13px}
+
+  .live .tabs{display:grid;width:100%;grid-template-columns:repeat(2,1fr)}
+  button{font-size:14px;padding:13px 0}.key,.caption{font-size:13px}
+  .score{display:block;margin:12px 0}.score p{font-size:14px;margin-top:6px}
+  h1{padding:18px 0 12px}.intro{margin-bottom:16px}td,th{padding:7px 2px;font-size:12px}.tests b{font-size:clamp(18px,5.8vw,28px)}.tests div{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){main{animation:enter .2s ease-out}@keyframes enter{from{opacity:0;transform:translateY(4px)}}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}::view-transition-group(*){animation:none}}
+
+.plot{display:grid;gap:13px}
+.metric{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;font-variant-numeric:tabular-nums}
+.rail{position:relative;background:#ecf0e9;height:10px;border-radius:3px;margin-top:5px}
+.rail i{display:block;height:100%;background:#16715f;border-radius:3px}
+.rail i{position:absolute;top:0}.rail i.bad{background:#ac5636}.bad strong{color:#9b432c}
+.chance .rail:after{content:"";position:absolute;left:50%;top:-3px;height:16px;border-left:2px solid #262c25}
+.output{margin-top:15px;font-size:15px}
+.demo{display:none}.live .demo{display:block}
+.sandbox{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;margin:18px 0 12px}
+.sandbox span{font-variant-numeric:tabular-nums}
+.sandbox input{width:100%;min-width:40px;accent-color:#17614e;margin:0}
+.split{height:19px;background:#4c6662;border-radius:4px;overflow:hidden}
+.split i{display:block;height:100%;background:#c1e4bf;transition:transform .18s;transform:scaleX(.5);transform-origin:left}
+.share{display:flex;justify-content:space-between;margin:10px 0 6px;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.share{color:#fff}.demo input{accent-color:#b7f0c9}.demo label{color:white}.demo .metric{margin:15px 0 5px;display:grid;grid-template-columns:1fr auto}.demo .share>span .readout{font-size:19px;min-width:3em}.demo .readout{font-size:26px;color:#b7f0c9}.dark .caption{font-size:14px}
+.readout{display:inline-grid;min-width:3.9em;text-align:right}
+.readout b{grid-area:1 / 1;transition:opacity .16s ease-out}
+.readout b+ b{opacity:0}
+@media(max-width:550px){.metric,.output,.share,.sandbox{font-size:14px}.score strong{font-size:40px}header em{font-size:10px}}
+</style>
+<noscript><style>.panels{display:block}article:not(:first-child){visibility:visible!important;opacity:1!important;transform:none!important;border-top:1px solid var(--line);padding-top:12px;margin-top:14px}</style></noscript>
+<header><strong>TeloBench</strong><em>Family study / 52</em></header>
+<main>
+<h1>Does it matter which parent is older?</h1>
+<p class="intro">Telomeres are protective DNA at chromosome ends. We tested a prediction about the length of a child’s telomeres using blood measurements and ages from 71 families.</p>
+<section class="box">
+<div class="label">Four checks<div class="tabs" role="group" aria-label="Choose a comparison">
+<button>Prediction</button><button>Pairing</button><button>Age groups</button><button>Outside test</button>
+</div></div>
+<div class="panels" aria-live="polite"><article class="bad"><div class="score"><strong>−2.17%</strong><p>Giving the father’s age extra weight raised squared error. The 95% range for error reduction was −4.67% to 0.35%.</p></div><div class="plot chance"><div><div class="metric"><span>Against average age</span><b>−2.17%</b></div><div class="rail"><i class="bad" style="width:25.8612%;left:24.1388%"></i></div></div><div><div class="metric"><span>Against reversed roles</span><b>−3.94%</b></div><div class="rail"><i class="bad" style="width:46.9006%;left:3.0994%"></i></div></div><div><div class="metric"><span>Against a fitted gap</span><b>−3.51%</b></div><div class="rail"><i class="bad" style="width:41.7398%;left:8.2602%"></i></div></div></div><p class="output">We held out one family at a time. Each comparison used both parents’ blood readings and the child’s age. Negative means worse.</p></article><article class=""><div class="score"><strong>28.9 bp</strong><p>The smallest possible mean difference in favor of paternal copies among children with both measurements, given the published lists.</p></div><div class="plot chance"><div><div class="metric"><span>Overall</span><b>29 to 838</b></div><div class="rail"><i class="" style="width:26.9649%;left:50.9633%"></i></div></div><div><div class="metric"><span>Short group</span><b>122 to 1,390</b></div><div class="rail"><i class="" style="width:42.2686%;left:54.0781%"></i></div></div><div><div class="metric"><span>Long group</span><b>−804 to 837</b></div><div class="rail"><i class="bad" style="width:54.7053%;left:23.1927%"></i></div></div></div><p class="output">Possible mean gaps in base pairs. The published lists omit family links. These bounds cover missing pairings and say nothing about sampling uncertainty.</p></article><article class=""><div class="score"><strong>566 bp</strong><p>The difference grew by this much between the youngest and oldest published groups. Children can appear in different groups for each parent.</p></div><div class="plot chance"><div><div class="metric"><span>Under 28</span><b>−1,170 to 1,579</b></div><div class="rail"><i class="bad" style="width:65.4545%;left:22.1362%"></i></div></div><div><div class="metric"><span>28 to 33</span><b>−1,398 to 1,898</b></div><div class="rail"><i class="bad" style="width:78.4661%;left:16.7229%"></i></div></div><div><div class="metric"><span>Over 33</span><b>−562 to 2,007</b></div><div class="rail"><i class="bad" style="width:61.1613%;left:36.6146%"></i></div></div></div><p class="output">Possible gaps in bp for children whose parents were both in the indicated age band. Each range includes zero.</p></article><article class=""><div class="score"><strong>127 bp</strong><p>Average paternal minus maternal span across 110 family groups. The 95% range ran from −55 to 306 bp.</p></div><div class="plot chance"><div><div class="metric"><span>Family study</span><b>448 bp</b></div><div class="rail"><i class="" style="width:44.7591%;left:50.0000%"></i></div></div><div><div class="metric"><span>Outside assemblies</span><b>127 bp</b></div><div class="rail"><i class="" style="width:12.7437%;left:50.0000%"></i></div></div><div><div class="metric"><span>Unassigned copies</span><b>133 bp</b></div><div class="rail"><i class="" style="width:13.2507%;left:50.0000%"></i></div></div></div><p class="output">The outside study used assembled DNA spans. A similar gap appeared for copies without parent labels. Their order has no parental interpretation.</p></article></div>
+</section>
+<section class="dark">
+<h2>Try the outside test</h2>
+<p>Compare the lengths of two assembled DNA stretches at each of 2,365 chromosome ends. Pick one gap in base pairs (bp) to predict for all of them. A positive gap favors the copy inherited from the father.</p>
+<div class="demo">
+<div class="sandbox"><label for="weight">Your gap</label><input id="weight" type="range" min="-500" max="500" value="448" step="1"></div>
+<div class="share"><span>Forecast</span><span class="readout"><b>448 bp</b><b></b></span></div>
+<div class="metric">Error reduction<span class="readout"><b>−0.338%</b><b></b></span></div>
+<p class="caption">Zero predicts equal lengths. Negative percentages mean more squared error than that guess. Each sample counts equally.</p>
+</div>
+<div class="tests"><div><span>Best gap in hindsight</span><b>127.4 bp</b><span>With all answers visible</span></div>
+<div><span>Most error it could remove</span><b>0.063%</b><span>Using a single gap</span></div></div>
+<p>One average difference can be real and still tell us very little about which copy will be longer at an individual chromosome end.</p>
+</section>
+<h2>What else would we need?</h2>
+<p>Paired summaries for the same children in each age group would help separate a difference between parents from differences in who was measured. Direct measurements from another set of families could test whether the pattern travels beyond this study.</p>
+<p class="caption">Retrospective research. This study cannot establish a cause, predict aging or guide reproductive decisions. It carries no leaderboard points.</p>
+</main>
+<footer><a href="README.md">Methods and replay</a><a href="https://doi.org/10.1093/molehr/gas028">Age estimate</a><a href="https://doi.org/10.1038/s41467-026-78944-5">Family data</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13174434/">Outside data</a></footer>
+<script>
+const tabs=[...document.querySelectorAll('button')],frames=[...document.querySelectorAll('article')];
+function choose(i){
+ tabs.forEach((tab,j)=>{
+ tab.setAttribute('aria-pressed',String(i===j));
+ frames[j].classList.toggle('on',i===j);
+ frames[j].setAttribute('aria-hidden',String(i!==j));
+ });
+}
+tabs.forEach((b,j)=>b.addEventListener('click',()=>choose(j)));
+choose(0);
+const input=document.querySelector('#weight'),values=[...document.querySelectorAll('.readout')],mean=127.43694229,square=25590466.989256084;
+let layer=0;
+function adjust(){
+ const j=Number(input.value);
+ const labels=[j+' bp',(100*(2*mean*j-j*j)/square).toFixed(3)+'%'].map(t=>t.replace('-','−'));
+ layer=1-layer;
+ values.forEach((v,i)=>{
+  v.children[layer].textContent=labels[i];
+  v.children[layer].style.opacity=1;
+  v.children[1-layer].style.opacity=0;
+  v.children[layer].setAttribute('aria-hidden','false');
+  v.children[1-layer].setAttribute('aria-hidden','true');
+ });
+ input.setAttribute('aria-valuetext',labels[0]+', error reduction '+labels[1]);
+}
+input.addEventListener('input',adjust);
+adjust();
+document.documentElement.classList.add('live');
+</script>
+</html>

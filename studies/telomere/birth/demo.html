@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeloBench · From birth to age four</title>
+<style>
+:root{--paper:#faf9f6;--ink:#132a32;--sub:#495e63;--line:#cbd4d1;--teal:#006e65;--wash:#e0eee9;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{max-width:790px;margin:auto;padding:36px 20px 52px}
+header{display:flex;justify-content:space-between;align-items:center;font:700 12px ui-monospace,monospace;letter-spacing:1px;color:var(--teal);border-top:3px solid;padding-top:13px}
+h1{font:500 clamp(34px,6vw,58px)/1.03 Georgia,serif;letter-spacing:-.035em;margin:38px 0 14px;max-width:660px}
+h2{font-size:19px;letter-spacing:-.025em;margin:0}p{margin:0;color:var(--sub);max-width:680px}
+nav{display:inline-flex;margin:27px 0 10px;padding:4px;background:var(--wash);border-radius:9px;position:relative}
+label{padding:7px 14px;border-radius:6px;font-weight:600;font-size:14px;cursor:pointer;position:relative}
+input{position:absolute;width:1px;height:1px;clip-path:inset(50%)}input:focus-visible+label{outline:2px solid var(--ink);outline-offset:3px}
+label:before{content:"";position:absolute;inset:0;background:var(--paper);border-radius:6px;opacity:0}label span{position:relative}input:checked+label:before{opacity:1}
+.views{display:grid}.view{grid-area:1/1}.second,main:has(#tissues:checked) .first{opacity:0;pointer-events:none;visibility:hidden}
+main:has(#tissues:checked) .second{opacity:1;pointer-events:auto;visibility:visible}
+section{border-top:1px solid var(--line);margin-top:24px;padding-top:18px}section p,small,.axis,.guide{color:var(--sub);font-size:13px}
+.row,.axis{display:grid;grid-template-columns:31% 1fr 12% 21%;align-items:center;gap:6px;font-size:14px;min-height:38px;font-variant-numeric:tabular-nums}
+.axis{display:flex;justify-content:space-between;margin:6px calc(33% + 12px) 0 calc(31% + 6px);font-size:11px;min-height:25px}
+.rail{height:38px;position:relative;background:linear-gradient(90deg,transparent calc(50% - .5px),var(--sub) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px))}
+.rail:before,.rail i,.rail b{content:"";position:absolute;top:50%;background:var(--teal)}
+.rail:before{left:0;right:0;height:1px;background:var(--line)}
+.rail i{height:3px;left:var(--lo);right:calc(100% - var(--hi));margin-top:-1px}
+.rail b{left:var(--x);width:10px;height:10px;border-radius:50%;margin:-4.5px 0 0 -5px;outline:1.5px solid var(--paper)}
+strong,small{text-align:right}
+footer{padding:20px;background:var(--wash);border-radius:10px;margin-top:20px}footer p{margin-top:10px;font-size:14px}
+@media(max-width:610px){main{padding:18px 15px 30px}.row{grid-template-columns:1fr auto;gap:0 4px;padding:6px 0}.rail{grid-row:2;grid-column:1/-1;height:18px}.axis{margin:8px 0 0}.row small{grid-row:3;grid-column:1/-1;font-size:11px}.row strong{grid-area:1/2}header{font-size:10px}h1{margin-top:25px}label{padding:6px 9px}footer{padding:15px}}
+@media(prefers-reduced-motion:no-preference){@keyframes enter{from{opacity:0;transform:translateY(3px)}}article{animation:enter .2s ease-out}label:before{transition:opacity .18s}.view{transition:opacity .2s,visibility .2s}}
+@supports not selector(:has(*)){nav{display:none}.views{display:block}.second{opacity:1;visibility:visible}}
+@media print{nav{display:none}.views{display:block}main .views .view{opacity:1!important;visibility:visible!important}section{break-inside:avoid}}
+
+h1{max-width:740px}footer{margin-top:30px}a{color:var(--teal)}
+.axis{margin:12px 0 0;position:relative;font-variant-numeric:tabular-nums}
+.axis span:nth-child(2){position:absolute;left:20%;transform:translateX(-50%)}
+.line{padding:10px 0 5px;border-bottom:1px solid var(--line)}
+.line div{display:flex;align-items:center;justify-content:space-between;gap:5px;font:500 15px system-ui}
+.line strong{font:600 14px ui-monospace,monospace;white-space:nowrap}
+.line .track{height:32px;position:relative;background:linear-gradient(90deg,transparent calc(20% - .5px),var(--sub) calc(20% - .5px),var(--sub) calc(20% + .5px),transparent calc(20% + .5px))}
+.track i{position:absolute;height:8px;background:var(--teal);border-radius:2px}
+.track i.cross{background:#915322}
+section>p{margin-top:6px}article>p:last-child{font-size:13px;margin-top:20px}
+@media(max-width:500px){.line div{font-size:13px}.line strong{font-size:12px}header{letter-spacing:.5px}}
+@view-transition{navigation:auto}header{view-transition-name:mast}
+@media(prefers-reduced-motion:no-preference){::view-transition-group(root){animation-duration:.2s}::view-transition-old(mast){animation:none;opacity:0}::view-transition-new(mast){animation:none}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+</style>
+<main><header><span>BIOTWINBENCH / TELOBENCH</span><span>FROM BIRTH TO FOUR</span></header>
+<article>
+<h1>What does a second tissue tell us at birth?</h1>
+<p>In a Belgian study, a score combining placenta and cord blood tracked a child’s blood telomere reading at age four more closely than cord blood alone. A simple average might work just as well.</p>
+<nav aria-label="Information used"><input type="radio" name="view" id="controls" checked><label for="controls"><span>Any 242 children</span></label><input type="radio" name="view" id="tissues"><label for="tissues"><span>Use group counts</span></label></nav>
+<p class="guide">The study reported cord blood results for 273 children. Only 242 had placenta readings. Explore what changes when we use five group counts from the published figure to narrow the possibilities.</p>
+<div class="views"><div class="view first"><section><h2>Difference in correlation</h2><p>Above zero favors the two-tissue score. The bars bound what fits the published summaries under the plotting assumptions. They are not confidence intervals.</p>
+<div class="axis"><span>−0.10</span><span>0</span><span>+0.40</span></div><div class="line"><div>Cord blood alone<strong>+0.005 to +0.048</strong></div><div class="track" aria-hidden="true"><i class="" style="left:21.132%;width:8.331%"></i></div></div><div class="line"><div>Placenta alone<strong>−0.036 to +0.316</strong></div><div class="track" aria-hidden="true"><i class="cross" style="left:12.925%;width:70.144%"></i></div></div><div class="line"><div>Equal average<strong>−0.072 to +0.065</strong></div><div class="track" aria-hidden="true"><i class="cross" style="left:5.790%;width:27.095%"></i></div></div><div class="line"><div>Refitted regression<strong>−0.079 to 0.000</strong></div><div class="track" aria-hidden="true"><i class="cross" style="left:4.304%;width:15.696%"></i></div></div></section></div><div class="view second"><section><h2>Difference in correlation</h2><p>Above zero favors the two-tissue score. The bars bound what fits the published summaries under the plotting assumptions. They are not confidence intervals.</p>
+<div class="axis"><span>−0.10</span><span>0</span><span>+0.40</span></div><div class="line"><div>Cord blood alone<strong>+0.009 to +0.037</strong></div><div class="track" aria-hidden="true"><i class="" style="left:21.993%;width:5.358%"></i></div></div><div class="line"><div>Placenta alone<strong>+0.056 to +0.279</strong></div><div class="track" aria-hidden="true"><i class="" style="left:31.400%;width:44.253%"></i></div></div><div class="line"><div>Equal average<strong>−0.038 to +0.051</strong></div><div class="track" aria-hidden="true"><i class="cross" style="left:12.577%;width:17.560%"></i></div></div><div class="line"><div>Refitted regression<strong>−0.039 to 0.000</strong></div><div class="track" aria-hidden="true"><i class="cross" style="left:12.268%;width:7.732%"></i></div></div></section></div></div>
+<footer><h2>Does this validate the simulator?</h2>
+<p>A single stable trait measured with noise can reproduce every correlation in the main range. The second tissue might simply give us a better reading of that trait. A regression with both inputs can match or beat the model on these data.</p>
+<p>Samples for each child shared a lab plate. That might explain part of the association. With ten times the assumed plotting error, even the comparison with cord blood becomes uncertain.</p>
+<p>This is a retrospective check of published summaries. It tells us about relative telomere readings. It cannot establish a change in aging rate.</p></footer>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7808927/#fig0002">Original study</a> · <a href="README.md">Methods</a> · <a href="../longitudinal/demo.html">Growth and function</a> · <a href="../tissues/demo.html">Adult tissues</a></p>
+</article></main></html>

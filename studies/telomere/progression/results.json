@@ -1,0 +1,251 @@
+{
+  "plan": "283c51d5640f7a8b006ab42dbdc742ffdc104c8dbe7c830353461d44542f6412",
+  "counts": {
+    "atlas": 11160,
+    "unique_primary_score": 8358,
+    "matched": 7529,
+    "clinical": 5407,
+    "measured": 5231,
+    "dated": 3300,
+    "timely": 1573,
+    "observed_past_one": 997
+  },
+  "main": {
+    "n": 106,
+    "events": 17,
+    "sites": 17,
+    "scores": {
+      "clinical": {
+        "brier": 0.14983471,
+        "bias": 0.02906337,
+        "auc": 0.58691342
+      },
+      "proliferation": {
+        "brier": 0.15299654,
+        "bias": 0.03022849,
+        "auc": 0.61335096
+      },
+      "control": {
+        "brier": 0.15860875,
+        "bias": 0.02953118,
+        "auc": 0.62392597
+      },
+      "extend": {
+        "brier": 0.1525859,
+        "bias": 0.02869745,
+        "auc": 0.65895572
+      },
+      "main": {
+        "brier": 0.15132068,
+        "bias": 0.03313168,
+        "auc": 0.67151355
+      },
+      "linked": {
+        "brier": 0.15061055,
+        "bias": 0.03435453,
+        "auc": 0.6688698
+      },
+      "richer": {
+        "brier": 0.18504,
+        "bias": 0.07328533,
+        "auc": 0.57237277
+      },
+      "richer_linked": {
+        "brier": 0.17213246,
+        "bias": 0.07204143,
+        "auc": 0.5978189
+      }
+    },
+    "gain": 5.04272139,
+    "by_type": {
+      "BRCA": 53,
+      "THCA": 53
+    },
+    "extra": {
+      "linked over clinical": -0.51780131,
+      "control over proliferation": -3.66819192,
+      "linked over main": 0.46928899,
+      "richer_linked over richer": 6.97553945
+    },
+    "sensitivity": {
+      "0.003": 4.34109084,
+      "0.3": 5.79542149,
+      "tuned": 4.61183339
+    },
+    "omit": {
+      "BRCA": -1.93402718,
+      "THCA": 11.9948236
+    },
+    "age60": 10.86995633,
+    "shuffle": 0.004,
+    "uncertainty": {
+      "valid": 498,
+      "fixed": {
+        "control": [
+          -5.1139568,
+          17.93307585
+        ],
+        "main": [
+          -5.58249784,
+          7.34559637
+        ]
+      },
+      "refit": {
+        "control": [
+          -31.07917545,
+          22.83812182
+        ],
+        "main": [
+          -24.16956943,
+          14.93897785
+        ]
+      }
+    }
+  },
+  "two": {
+    "n": 215,
+    "events": 14,
+    "sites": 27,
+    "scores": {
+      "clinical": {
+        "brier": 0.05898822,
+        "bias": 0.00861814,
+        "auc": 0.64374556
+      },
+      "proliferation": {
+        "brier": 0.05865584,
+        "bias": 0.01193878,
+        "auc": 0.70326937
+      },
+      "control": {
+        "brier": 0.05858972,
+        "bias": 0.01135016,
+        "auc": 0.71179815
+      },
+      "extend": {
+        "brier": 0.05776225,
+        "bias": 0.01289295,
+        "auc": 0.74928927
+      },
+      "main": {
+        "brier": 0.0590762,
+        "bias": 0.01230931,
+        "auc": 0.71215352
+      },
+      "linked": {
+        "brier": 0.0604673,
+        "bias": 0.01492734,
+        "auc": 0.69260839
+      },
+      "richer": {
+        "brier": 0.06235952,
+        "bias": 0.02102346,
+        "auc": 0.64090263
+      },
+      "richer_linked": {
+        "brier": 0.06508153,
+        "bias": 0.02224925,
+        "auc": 0.61833689
+      }
+    },
+    "gain": -3.2046302
+  },
+  "death": {
+    "n": 101,
+    "events": 9,
+    "sites": 16,
+    "scores": {
+      "clinical": {
+        "brier": 0.06950821,
+        "bias": 0.01410116,
+        "auc": 0.85386473
+      },
+      "proliferation": {
+        "brier": 0.06882842,
+        "bias": 0.01587325,
+        "auc": 0.83937198
+      },
+      "control": {
+        "brier": 0.07489561,
+        "bias": 0.03635068,
+        "auc": 0.8031401
+      },
+      "extend": {
+        "brier": 0.07660225,
+        "bias": 0.04104825,
+        "auc": 0.80072464
+      },
+      "main": {
+        "brier": 0.06882475,
+        "bias": 0.04142812,
+        "auc": 0.81099034
+      },
+      "linked": {
+        "brier": 0.06853323,
+        "bias": 0.04189047,
+        "auc": 0.82910628
+      },
+      "richer": {
+        "brier": 0.09642524,
+        "bias": 0.06604286,
+        "auc": 0.77294686
+      },
+      "richer_linked": {
+        "brier": 0.091614,
+        "bias": 0.07044876,
+        "auc": 0.772343
+      }
+    },
+    "gain": 8.49499324
+  },
+  "early": {
+    "n": 61,
+    "events": 10,
+    "sites": 12,
+    "scores": {
+      "clinical": {
+        "brier": 0.12499636,
+        "bias": 0.05124706,
+        "auc": 0.77843137
+      },
+      "proliferation": {
+        "brier": 0.11939951,
+        "bias": 0.05370212,
+        "auc": 0.84705882
+      },
+      "control": {
+        "brier": 0.1473169,
+        "bias": 0.04819096,
+        "auc": 0.76960784
+      },
+      "extend": {
+        "brier": 0.14423027,
+        "bias": 0.05203182,
+        "auc": 0.79019608
+      },
+      "main": {
+        "brier": 0.14497603,
+        "bias": 0.05646375,
+        "auc": 0.79705882
+      },
+      "linked": {
+        "brier": 0.10073292,
+        "bias": 0.04668809,
+        "auc": 0.87647059
+      },
+      "richer": {
+        "brier": 0.11681557,
+        "bias": 0.06615018,
+        "auc": 0.84705882
+      },
+      "richer_linked": {
+        "brier": 0.09167662,
+        "bias": 0.04026187,
+        "auc": 0.89411765
+      }
+    },
+    "gain": 31.62161546
+  },
+  "met": false,
+  "interaction": false
+}

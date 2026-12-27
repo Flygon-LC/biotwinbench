@@ -1,0 +1,7 @@
+# Which pairing transfers?
+
+The two largest standardized pair gains in the Canadian data were generally N–M and G–B. This is a post hoc test of the structure, using all four outcomes. The Dutch published figure appears less supportive. No new validation is implied.
+
+For each of the four hidden channels, use the two readings from the opposite pair and compare with adding the third. For example, to predict naïve-enriched T, compare G and B versus G and B plus memory-enriched T. Fit the conditional readout with 5% shrinkage and the integrated age basis. Refit the model without shrinkage too. Report average of the four mean squared errors in kb squared. Compare against every allocation of the omitted reading that uses each predictor once and never drops the target as a predictor. The full model stays fixed. Identify which missing partner hurts most. Report 95% paired intervals from 2,000 refits, including a comparison against the best rival on every draw. Check whether the ordering holds using ages one and up, and separately with five-fold calibration within each preparation (fixed-prediction intervals). Compare N and M alone too. Descriptive results only, selected after seeing the pair pattern.
+
+Finally check the estimated correlation change within each age phase. A measurement system, composition or age misspecification could induce this pattern. No clinical, causal or longitudinal interpretation.

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whose tumor matters? · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+:root{--ink:#172e34;--rust:#a13b22;--teal:#006759;--paper:#f9f8f2;color-scheme:light}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.55 system-ui,sans-serif}
+main{max-width:770px;width:91%;margin:auto}
+header,footer,.legend,.row,.tabs{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,.tag,button{font:600 12px/1.4 ui-monospace,monospace}
+header,.tag{text-transform:uppercase;letter-spacing:.04em;color:var(--teal)}
+header{border-bottom:1px solid #c8ccc4;padding:24px 0}
+h1,h2{font:normal clamp(38px,7vw,61px)/1.06 Georgia,serif;letter-spacing:-.04em;text-wrap:balance;margin:26px 0 15px}
+h2{font-size:clamp(29px,4.2vw,38px);margin:10px 0 15px}
+p{max-width:68ch;margin:12px 0}
+.lead{font-size:clamp(17px,2.5vw,21px)}
+section{margin:32px 0}
+.legend,small,footer{font-size:14px;color:#425a59;line-height:1.45}
+.slab{padding:clamp(16px,4vw,32px);background:var(--ink);color:var(--paper);border-radius:18px}
+.slab .tag{color:#8ae3c7}
+.slab small,.slab p{color:#d0dfda}
+.tabs{margin:22px 0;justify-content:flex-start;gap:8px;display:none}
+.live .tabs{display:flex}
+button{font-size:13px;cursor:pointer;position:relative;isolation:isolate;background:transparent;color:inherit;border:1px solid #bfd0ce;padding:10px 15px;border-radius:36px}
+button::before{content:"";position:absolute;inset:0;z-index:-1;background:#365b60;border-radius:inherit;opacity:0;transition:opacity .2s}
+button[aria-pressed=true]::before{opacity:1}
+button:hover,button:focus-visible{outline:2px solid #a2ebd5;outline-offset:2px}
+.row{font-size:15px;flex-wrap:nowrap}
+.row strong,output{font:600 23px ui-monospace,monospace;color:#9bebc9}
+output{display:grid;color:#9bebc9}
+output b{grid-area:1/1;opacity:0;transition:opacity .24s ease-in-out}
+output b.on{opacity:1;transition-timing-function:ease-in-out}
+footer{border-top:1px solid #c8ccc4;padding:22px 0 42px}
+a{color:var(--teal);text-underline-offset:3px}
+@media(max-width:450px){body{font-size:15px}header{font-size:11px;padding:17px 0}.legend{column-gap:12px;font-size:13px}button{padding:10px}.row{font-size:14px}.row strong,output{font-size:20px}.cohort{gap:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important}::view-transition-old(*),::view-transition-new(*),::view-transition-group(*){animation:none!important}}
+
+.big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big output{font:normal clamp(42px,10vw,82px) Georgia,serif;letter-spacing:-.05em}
+.big b{font-weight:400}
+.rail{height:14px;background:#38585b;border-radius:3px;margin:7px 0 18px;overflow:hidden}
+.rail i{height:100%;display:block;transform-origin:left;background:#9bebc9;transition:transform .24s ease}
+.rail.base i{background:#cadbd9}
+.rail.orange i{background:#ffbd85}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.duo div{border-top:2px solid;padding:10px 0;color:var(--teal);font-size:14px}
+.duo div+div{color:var(--rust)}
+.duo div{display:grid;grid-template-rows:2.8em auto 1fr}.duo b{display:block;font:normal clamp(28px,6vw,46px) Georgia,serif}
+.duo span{display:block;color:var(--ink);margin-top:6px}
+.mini{display:block;margin:9px 0}
+.lead{font-family:system-ui,sans-serif}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+</style>
+<style>
+.big{margin:16px 0 10px;gap:8px;flex-wrap:nowrap;justify-content:space-between}
+.big output{font-size:clamp(29px,8vw,64px)}
+.big .delta{font-size:14px;text-align:right;max-width:14em}
+.bar{position:relative;height:15px;border-radius:3px;background:#2e494d;margin:5px 0 22px}
+.bar:before{content:"";position:absolute;left:25%;height:125%;top:-12%;width:1px;background:white}
+.bar i{position:absolute;left:25%;width:5%;height:100%;background:#9bebc9;transform-origin:left;transition:transform .24s ease}
+.bar.second i{background:#ffbd85}
+.row:last-of-type output,.second output{color:#ffbd85}
+.axis{font-size:12px;display:flex;justify-content:space-between;color:#cbe3df;position:relative}
+.axis b{position:absolute;left:25%;transform:translateX(-50%)}
+table{font-size:15px;font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse}
+th,td{border-bottom:1px solid #c8ccc4;text-align:right;padding:10px 2px}th:first-child{text-align:left}
+@media(max-width:480px){.tabs{gap:4px}button{font-size:12px;padding:10px 7px}.big .delta{font-size:12px}.row{font-size:13px}table{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){main>section,main>h1,main>p{animation:arrive .22s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(4px)}}}
+</style>
+<main>
+<header><span>BioTwinBench / TeloBench</span><span>Research · Unranked</span></header>
+<h1>Whose tumor matters?</h1>
+<p class="lead">We asked a model to predict a signal in blood using measurements from a tumor. Then we gave it a test. Could it do just as well with help from other people’s tumors?</p>
+<p>We studied 1,604 people with paired samples. Researchers had counted DNA fragments that look like two chromosome ends joined together. We call this the fusion signal. For this comparison we withheld each test group’s blood measurements from the model.</p>
+<section class="slab">
+<div class="tag">01 / Follow the signal</div>
+<h2>How much did error fall?</h2>
+<p>Start with a person’s age, sex and tumor profile. Add the tumor’s fusion signal. Each bar shows the change in squared error against a fresh fit without that signal.</p>
+<div class="tabs" aria-label="Choose a model or test"><button aria-pressed="true">Trees</button><button aria-pressed="false">Linear</button><button aria-pressed="false">Peers only</button></div>
+<small>US projects · 507 people</small>
+<div class="big"><output aria-live="polite"><b class="on">+10.97%</b><b aria-hidden="true">+8.07%</b><b aria-hidden="true">+11.95%</b></output><span class="delta">Positive values mean lower error</span></div>
+<div class="bar"><i id="a" style="transform:scaleX(10.97)"></i></div>
+<div class="row second">Other projects · 1,038 people<output><b class="on">+7.27%</b><b aria-hidden="true">+5.24%</b><b aria-hidden="true">+5.23%</b></output></div>
+<div class="bar second"><i id="b" style="transform:scaleX(7.27)"></i></div>
+<div class="axis"><span>−5%</span><b>0</b><span>+15%</span></div>
+<p>“Peers only” keeps each person’s starting estimate from the trees. It replaces the extra adjustment with the average adjustment for everyone else in the same project with the same tumor type.</p>
+<small>Each side learned from the other. We used 1,545 people in groups of at least ten. Error is measured on a log scale. Project codes describe studies and say little about the lab that processed a sample.</small>
+</section>
+<section>
+<div class="tag">02 / Run the swap</div>
+<h2>The answer depends on the group.</h2>
+<table><thead><tr><th>Tree model</th><th>US</th><th>Other</th></tr></thead>
+<tbody><tr><th>Own adjustment</th><td>+10.97%</td><td>+7.27%</td></tr>
+<tr><th>Peers’ average</th><td>+11.95%</td><td>+5.23%</td></tr>
+<tr><th>Linear model, own</th><td>+8.07%</td><td>+5.24%</td></tr></tbody></table>
+<p>Now compare the tree predictions directly. Using a person’s own adjustment instead of the peers’ average changed error by the following amounts.</p>
+<div class="duo"><div>US projects<b>1.12%</b><span>Higher error. The range goes from 2.81% lower to 5.72% higher.</span></div><div>Other projects<b>2.15%</b><span>Lower error. The range goes from 0.86% to 3.71% lower.</span></div></div>
+<p>These 95% ranges come from resampling projects with the models held fixed. The linear model showed no clear personal advantage in either direction. Shared biology or lab procedures could explain some of the gain.</p>
+</section>
+<section>
+<div class="tag">03 / An independent measurement</div>
+<h2>Do we know what caused it?</h2>
+<p>No. In 95 tumors we also checked a biochemical test for one way cells maintain chromosome ends, called alternative lengthening of telomeres. The fusion measurements improved average prediction error slightly in two tumor types. Both gains were uncertain when we repeated the training.</p>
+<p>Eight additional people with glioblastoma showed no clear correspondence between tumor and blood. This small group leaves a wide range of possible effects.</p>
+<p>These retrospective checks cannot tell us whether the DNA in blood came from the tumor, predict future cancer, or establish how changing telomerase or DNA copying would affect aging.</p>
+</section>
+<footer><a href="README.md">Methods and replay</a><a href="results.json">All scores</a><a href="https://doi.org/10.1038/s41467-023-44287-8">Source study</a></footer>
+</main>
+<script>
+const buttons=document.querySelectorAll("button")
+buttons.forEach((b,i)=>b.onclick=()=>{
+ buttons.forEach((el,k)=>el.setAttribute("aria-pressed",k===i))
+ document.querySelectorAll("output").forEach(o=>Array.from(o.children).forEach((el,k)=>{
+  el.classList.toggle("on",k===i)
+  el.setAttribute("aria-hidden",k!==i)
+ }))
+ for(const [id,values] of [["a",[10.97,8.07,11.95]],["b",[7.27,5.24,5.23]]])document.getElementById(id).style.transform="scaleX("+values[i]+")"
+})
+document.documentElement.classList.add("live")
+</script>
+</html>

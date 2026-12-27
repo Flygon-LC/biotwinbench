@@ -1,0 +1,602 @@
+{
+  "plan": "699020c23e9ad7718b27d2bb364421251783f4f3acdfb6b5b1efb278d498d110",
+  "main": {
+    "train": 133,
+    "test": 39,
+    "comparison": {
+      "gain": 12.01400732,
+      "range": [
+        -0.75803594,
+        23.36790536
+      ]
+    },
+    "scores": {
+      "base": {
+        "brier": 0.29057817,
+        "auc": 0.69210526,
+        "gap": 0.29439991
+      },
+      "linked": {
+        "brier": 0.25566809,
+        "auc": 0.89736842,
+        "gap": 0.29876067
+      },
+      "clinical": {
+        "brier": 0.3321976,
+        "auc": 0.68289474,
+        "gap": 0.31723156
+      },
+      "length": {
+        "brier": 0.24491879,
+        "auc": 0.90526316,
+        "gap": 0.29924667
+      },
+      "clinical_length": {
+        "brier": 0.26752055,
+        "auc": 0.86842105,
+        "gap": 0.31524905
+      }
+    },
+    "penalties": {
+      "base": 0.05,
+      "linked": 0.05,
+      "clinical": 0.05,
+      "length": 0.05,
+      "clinical_length": 0.05
+    },
+    "shuffle": {
+      "tail": 0.0001,
+      "gain_vs_median": 13.02886229,
+      "movable": 38
+    },
+    "event_rate": 0.48717949,
+    "extra": {
+      "clinical_length vs clinical": {
+        "gain": 19.46945193,
+        "range": [
+          2.88420011,
+          34.68754728
+        ]
+      },
+      "linked vs clinical": {
+        "gain": 23.03734578,
+        "range": [
+          2.75912989,
+          44.87696797
+        ]
+      },
+      "linked vs length": {
+        "gain": -4.38892454,
+        "range": [
+          -41.54254544,
+          27.67334072
+        ]
+      }
+    },
+    "threshold": {
+      "brier": 0.23076923,
+      "auc": 0.76315789,
+      "gap": 0.23076923
+    },
+    "refit": {
+      "base": {
+        "gain": 12.01400732,
+        "range": [
+          0.38383641,
+          26.4722549
+        ]
+      },
+      "rank_only": {
+        "gain": -4.38892454,
+        "range": [
+          -44.43273591,
+          28.69947305
+        ]
+      }
+    },
+    "pair_products": {
+      "base": {
+        "gain": 11.70840151,
+        "range": [
+          3.30775633,
+          23.08182213
+        ]
+      }
+    }
+  },
+  "unpaired": {
+    "train": 133,
+    "test": 25,
+    "comparison": {
+      "gain": 12.26573271,
+      "range": [
+        -8.24145126,
+        30.76195561
+      ]
+    },
+    "scores": {
+      "base": {
+        "brier": 0.26352888,
+        "auc": 0.80128205,
+        "gap": 0.27639817
+      },
+      "linked": {
+        "brier": 0.23120513,
+        "auc": 0.91025641,
+        "gap": 0.27830894
+      },
+      "clinical": {
+        "brier": 0.29681738,
+        "auc": 0.76923077,
+        "gap": 0.29476672
+      },
+      "length": {
+        "brier": 0.2449836,
+        "auc": 0.87179487,
+        "gap": 0.29212714
+      },
+      "clinical_length": {
+        "brier": 0.24328164,
+        "auc": 0.87179487,
+        "gap": 0.28894183
+      }
+    },
+    "penalties": {
+      "base": 0.05,
+      "linked": 0.05,
+      "clinical": 0.05,
+      "length": 0.05,
+      "clinical_length": 0.05
+    },
+    "shuffle": {
+      "tail": 0.0039,
+      "gain_vs_median": 15.16083621,
+      "movable": 25
+    },
+    "event_rate": 0.48,
+    "extra": {
+      "clinical_length vs clinical": {
+        "gain": 18.03659053,
+        "range": [
+          -6.76464664,
+          42.50746602
+        ]
+      },
+      "linked vs clinical": {
+        "gain": 22.10525901,
+        "range": [
+          -6.30089922,
+          53.03682004
+        ]
+      },
+      "linked vs length": {
+        "gain": 5.62424254,
+        "range": [
+          -38.26192858,
+          41.00780371
+        ]
+      }
+    },
+    "threshold": {
+      "brier": 0.24,
+      "auc": 0.75,
+      "gap": 0.24
+    }
+  },
+  "europe": {
+    "train": 111,
+    "test": 39,
+    "comparison": {
+      "gain": 29.19985183,
+      "range": [
+        6.28026396,
+        52.53719589
+      ]
+    },
+    "scores": {
+      "base": {
+        "brier": 0.22411923,
+        "auc": 0.73684211,
+        "gap": 0.18385564
+      },
+      "linked": {
+        "brier": 0.15867675,
+        "auc": 0.90789474,
+        "gap": 0.17441943
+      },
+      "clinical": {
+        "brier": 0.21570124,
+        "auc": 0.66710526,
+        "gap": 0.10909829
+      },
+      "length": {
+        "brier": 0.13409348,
+        "auc": 0.90526316,
+        "gap": 0.12682725
+      },
+      "clinical_length": {
+        "brier": 0.14415566,
+        "auc": 0.90526316,
+        "gap": 0.12481314
+      }
+    },
+    "penalties": {
+      "base": 0.05,
+      "linked": 0.05,
+      "clinical": 0.05,
+      "length": 0.05,
+      "clinical_length": 0.05
+    },
+    "shuffle": {
+      "tail": 0.0008,
+      "gain_vs_median": 36.05864365,
+      "movable": 38
+    },
+    "event_rate": 0.48717949,
+    "extra": {
+      "clinical_length vs clinical": {
+        "gain": 33.1688301,
+        "range": [
+          -1.98089506,
+          61.17860294
+        ]
+      },
+      "linked vs clinical": {
+        "gain": 26.43679297,
+        "range": [
+          -10.25721846,
+          59.63468843
+        ]
+      },
+      "linked vs length": {
+        "gain": -18.33293337,
+        "range": [
+          -81.49046001,
+          23.28837818
+        ]
+      }
+    },
+    "threshold": {
+      "brier": 0.23076923,
+      "auc": 0.76315789,
+      "gap": 0.23076923
+    }
+  },
+  "current": {
+    "train": 133,
+    "test": 40,
+    "comparison": {
+      "gain": 12.56590698,
+      "range": [
+        -0.03996341,
+        24.27170288
+      ]
+    },
+    "scores": {
+      "base": {
+        "brier": 0.28386093,
+        "auc": 0.68045113,
+        "gap": 0.28334124
+      },
+      "linked": {
+        "brier": 0.24819123,
+        "auc": 0.89724311,
+        "gap": 0.28841208
+      },
+      "clinical": {
+        "brier": 0.32552345,
+        "auc": 0.67042607,
+        "gap": 0.30291563
+      },
+      "length": {
+        "brier": 0.23572971,
+        "auc": 0.9047619,
+        "gap": 0.28706512
+      },
+      "clinical_length": {
+        "brier": 0.25864681,
+        "auc": 0.86967419,
+        "gap": 0.30232378
+      }
+    },
+    "penalties": {
+      "base": 0.05,
+      "linked": 0.05,
+      "clinical": 0.05,
+      "length": 0.05,
+      "clinical_length": 0.05
+    },
+    "shuffle": {
+      "tail": 0.0001,
+      "gain_vs_median": 13.62823554,
+      "movable": 39
+    },
+    "event_rate": 0.475,
+    "extra": {
+      "clinical_length vs clinical": {
+        "gain": 20.54433883,
+        "range": [
+          4.67305343,
+          35.89502165
+        ]
+      },
+      "linked vs clinical": {
+        "gain": 23.75626963,
+        "range": [
+          3.80175354,
+          46.02924865
+        ]
+      },
+      "linked vs length": {
+        "gain": -5.28635892,
+        "range": [
+          -43.03351987,
+          26.22152436
+        ]
+      }
+    },
+    "threshold": {
+      "brier": 0.225,
+      "auc": 0.76315789,
+      "gap": 0.225
+    }
+  },
+  "diagnosis": {
+    "train": 133,
+    "test": 117,
+    "comparison": {
+      "gain": 24.46479963,
+      "range": [
+        13.56737404,
+        34.45344019
+      ]
+    },
+    "scores": {
+      "base": {
+        "brier": 0.1433214,
+        "auc": 0.865022,
+        "gap": 0.13606172
+      },
+      "linked": {
+        "brier": 0.10825811,
+        "auc": 0.97014456,
+        "gap": 0.13744523
+      },
+      "clinical": {
+        "brier": 0.24583375,
+        "auc": 0.74544312,
+        "gap": 0.20810337
+      },
+      "length": {
+        "brier": 0.15645328,
+        "auc": 0.96008799,
+        "gap": 0.17955141
+      },
+      "clinical_length": {
+        "brier": 0.16486576,
+        "auc": 0.93243243,
+        "gap": 0.1898293
+      }
+    },
+    "penalties": {
+      "base": 0.05,
+      "linked": 0.05,
+      "clinical": 0.05,
+      "length": 0.05,
+      "clinical_length": 0.05
+    },
+    "shuffle": {
+      "tail": 0.0001,
+      "gain_vs_median": 28.88421018,
+      "movable": 117
+    },
+    "event_rate": 0.36752137,
+    "extra": {
+      "clinical_length vs clinical": {
+        "gain": 32.93607766,
+        "range": [
+          24.42135695,
+          41.73015832
+        ]
+      },
+      "linked vs clinical": {
+        "gain": 55.96287836,
+        "range": [
+          44.01720817,
+          67.99747732
+        ]
+      },
+      "linked vs length": {
+        "gain": 30.8048343,
+        "range": [
+          7.75230552,
+          51.3341111
+        ]
+      }
+    },
+    "threshold": {
+      "brier": 0.11111111,
+      "auc": 0.85857951,
+      "gap": 0.07692308
+    },
+    "refit": {
+      "base": {
+        "gain": 24.46479963,
+        "range": [
+          8.77848277,
+          41.01439091
+        ]
+      },
+      "rank_only": {
+        "gain": 30.8048343,
+        "range": [
+          5.63519063,
+          50.93357126
+        ]
+      }
+    },
+    "pair_products": {
+      "base": {
+        "gain": 20.34654899,
+        "range": [
+          7.5416188,
+          35.19552928
+        ]
+      }
+    }
+  },
+  "reverse": {
+    "train": 117,
+    "test": 133,
+    "comparison": {
+      "gain": 9.28086545,
+      "range": [
+        -30.89857428,
+        40.78364562
+      ]
+    },
+    "scores": {
+      "base": {
+        "brier": 0.08765632,
+        "auc": 0.89444444,
+        "gap": -0.11993634
+      },
+      "linked": {
+        "brier": 0.07952105,
+        "auc": 0.97407407,
+        "gap": -0.12176101
+      },
+      "clinical": {
+        "brier": 0.16226824,
+        "auc": 0.72481481,
+        "gap": -0.1743049
+      },
+      "length": {
+        "brier": 0.1350893,
+        "auc": 0.90703704,
+        "gap": -0.17955177
+      },
+      "clinical_length": {
+        "brier": 0.11377718,
+        "auc": 0.92296296,
+        "gap": -0.15465154
+      }
+    },
+    "penalties": {
+      "base": 0.05,
+      "linked": 0.05,
+      "clinical": 0.05,
+      "length": 0.05,
+      "clinical_length": 0.05
+    },
+    "shuffle": {
+      "tail": 0.0001,
+      "gain_vs_median": 42.14629794,
+      "movable": 133
+    },
+    "event_rate": 0.18796992,
+    "extra": {
+      "clinical_length vs clinical": {
+        "gain": 29.88327082,
+        "range": [
+          5.76772576,
+          50.98604968
+        ]
+      },
+      "linked vs clinical": {
+        "gain": 50.99407526,
+        "range": [
+          32.08353598,
+          67.62776537
+        ]
+      },
+      "linked vs length": {
+        "gain": 41.13445522,
+        "range": [
+          33.06502985,
+          50.42652139
+        ]
+      }
+    },
+    "refit": {
+      "base": {
+        "gain": 9.28086545,
+        "range": [
+          -34.9947825,
+          40.76996772
+        ]
+      },
+      "rank_only": {
+        "gain": 41.13445522,
+        "range": [
+          27.63975711,
+          54.00082227
+        ]
+      }
+    },
+    "pair_products": {
+      "base": {
+        "gain": 19.05907993,
+        "range": [
+          -24.72072315,
+          48.91045501
+        ]
+      }
+    }
+  },
+  "tert": {
+    "train": 80,
+    "test": 30,
+    "comparison": {
+      "gain": 11.94284377,
+      "range": [
+        2.13467757,
+        21.84721618
+      ]
+    },
+    "scores": {
+      "base": {
+        "brier": 0.24072979,
+        "auc": 0.88444444,
+        "gap": 0.26527646
+      },
+      "linked": {
+        "brier": 0.2119798,
+        "auc": 0.93777778,
+        "gap": 0.26161591
+      }
+    },
+    "penalties": {
+      "base": 0.05,
+      "linked": 0.05
+    }
+  },
+  "mortality": {
+    "base": {
+      "gain": -1.69106689,
+      "range": [
+        -14.10414646,
+        7.065222
+      ]
+    }
+  },
+  "rna_validation": {
+    "base": {
+      "gain": 2.19600121,
+      "range": [
+        -3.21455479,
+        8.14407333
+      ]
+    }
+  },
+  "rna_cog": {
+    "base": {
+      "gain": 5.26527201,
+      "range": [
+        -1.08236329,
+        12.26196458
+      ]
+    }
+  },
+  "met": true
+}

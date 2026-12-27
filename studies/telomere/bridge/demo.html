@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One person, two roles · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:27px clamp(14px,4vw,34px) 42px;max-width:800px;background:#faf8f1;color:#122e29;font:17px/1.47 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;border-bottom:1px solid #a5b6ad;padding-bottom:12px}
+header,.cap{font:600 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+header span{color:#456356}
+h1,h2,strong{font:normal clamp(37px,6vw,57px)/1.05 Georgia,serif;letter-spacing:-.044em;margin:23px 0 14px}
+h2{font-size:30px}
+p{margin:12px 0 17px}
+section{border-radius:21px;background:#112f2b;color:#faf8ef;padding:clamp(15px,3vw,24px)}
+.cap{color:#a6ccc5}
+.controls{display:none}
+.ready .controls{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#08211e;border-radius:12px;padding:4px;margin-top:12px}
+button{cursor:pointer;border:0;background:none;color:#f3fff9;font:600 14px/1.35 system-ui,sans-serif;border-radius:9px;min-height:44px;position:relative;isolation:isolate}
+button:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;opacity:0;background:#37665d;transition:opacity .18s}
+button:hover:before{opacity:.52}
+button[aria-pressed=true]:before{opacity:1}
+button:focus-visible{outline:2px solid #e6fd73}
+.notes,.numbers{display:grid}
+.notes{font-size:15px;color:#d3e6e1;margin:14px 0 10px}
+[data-state]{grid-area:1/1;opacity:0;transition:opacity .15s ease-out;pointer-events:none}
+[data-state][aria-hidden=false]{opacity:1;transition:opacity .23s cubic-bezier(.75,0,.8,.9);pointer-events:auto}
+.chart{margin-top:15px}
+.row{display:flex;justify-content:space-between;align-items:baseline}
+strong{margin:0;font-size:clamp(27px,5vw,38px);font-variant-numeric:tabular-nums}
+.plus{color:#d9f78a}
+.minus{color:#ffa582}
+.track{background:#2b4b43;position:relative;border-radius:3px;height:13px;margin-top:9px}
+.track:after{content:"";height:23px;position:absolute;left:25%;top:-5px;border-left:1px solid #d5e4dd}
+.track i{position:absolute;left:25%;height:100%;width:75%;background:#d9f78a;transform-origin:0 50%;transition:transform .23s}
+.track i + i{background:#ffa582}
+small{display:block;color:#c3dad1;font-size:14px;line-height:1.42}
+.legend{display:grid;grid-template-columns:25% 75%;margin:13px 0 19px}
+.legend small+small{display:flex;justify-content:space-between}
+.footer{padding-top:16px;border-top:1px solid #4d7066}
+.ready .controls.method{grid-template-columns:1fr 1fr;margin-top:0;margin-bottom:14px}
+a{color:#185e54}
+@media(max-width:500px){body{font-size:15px;padding-top:16px}.notes{font-size:14px}button{font-size:13px;padding:3px}header,.cap{font-size:11px}.row b{font-size:14px}small{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){main{animation:fade .21s ease}@keyframes fade{from{opacity:0}}::view-transition-group(*){animation-duration:.2s}}
+@media(prefers-reduced-motion:reduce){*,*:before{transition:none!important}::view-transition-group(*){animation:none}}
+</style>
+<header>TeloBench <span>Blood · 04 visits</span></header>
+<main>
+<h1>One person, two roles</h1>
+<p>Can a mutation label help predict how fast its share of a blood sample will change? We used the first two visits to predict change between the last two. Each country took a turn training the model for the other.</p>
+<section aria-label="How one participant affects both forecasts">
+<div class="cap">Keep or remove one US participant</div>
+<div role="group" class="controls" aria-label="Removal">
+<button aria-pressed="true">Keep all</button><button aria-pressed="false">Test only</button><button aria-pressed="false">Both roles</button>
+</div>
+<div class="notes" aria-live="polite"><div data-state="0" aria-hidden="false">All 55 US and 189 Italian participants contribute. Each person is tested in one direction and used for training in the other.</div><div data-state="1" aria-hidden="true">Remove one person from US scoring. The Italian score stays the same because that person still helps train the model.</div><div data-state="2" aria-hidden="true">Also remove that person from US training. Refit the model and check the new Italian score.</div><div data-state="3" aria-hidden="true">All 55 US and 189 Italian participants contribute. Each person is tested in one direction and used for training in the other.</div><div data-state="4" aria-hidden="true">Remove one person from US scoring. The Italian score stays the same because that person still helps train the model.</div><div data-state="5" aria-hidden="true">Also remove that person from US training. Refit the model and check the new Italian score.</div></div>
+<div aria-live="polite"><div class="chart"><div class="row"><b>Italy → US test</b><div class="numbers"><div data-state="0" aria-hidden="false"><strong class="plus">+22.4%</strong></div><div data-state="1" aria-hidden="true"><strong class="minus">−2.0%</strong></div><div data-state="2" aria-hidden="true"><strong class="minus">−2.0%</strong></div><div data-state="3" aria-hidden="true"><strong class="plus">+27.8%</strong></div><div data-state="4" aria-hidden="true"><strong class="minus">−5.7%</strong></div><div data-state="5" aria-hidden="true"><strong class="minus">−5.7%</strong></div></div></div><div class="track" aria-hidden="true"><i style="transform:scaleX(0.7461708810451662)"></i><i style="transform:scaleX(0)"></i></div></div><div class="chart"><div class="row"><b>US → Italy test</b><div class="numbers"><div data-state="0" aria-hidden="false"><strong class="plus">+8.5%</strong></div><div data-state="1" aria-hidden="true"><strong class="plus">+8.5%</strong></div><div data-state="2" aria-hidden="true"><strong class="plus">+0.9%</strong></div><div data-state="3" aria-hidden="true"><strong class="plus">+18.9%</strong></div><div data-state="4" aria-hidden="true"><strong class="plus">+18.9%</strong></div><div data-state="5" aria-hidden="true"><strong class="minus">−2.6%</strong></div></div></div><div class="track" aria-hidden="true"><i style="transform:scaleX(0.283211881569659)"></i><i style="transform:scaleX(0)"></i></div></div></div>
+<div class="legend"><small>Worse</small><small><span>0</span>Better</small></div>
+<div class="footer">
+<div class="controls method" role="group" aria-label="Tuning partitions"><button aria-pressed="true">21 fits averaged</button><button aria-pressed="false">First fit</button></div>
+<small>Bars show the percent reduction in squared error from adding the mutation group to each marker’s early history. A negative number means the prediction got worse.</small>
+</div></section>
+<h2>Why both roles matter</h2>
+<p>We also tried all <b>10,395 pairs</b> of one person from each country. When we left them out of scoring alone, the two countries’ average gain turned negative in <b>0 cases</b>. When we also retrained without them, it turned negative in <b>181 cases</b>.</p>
+<p>One US participant contributed to the US test score and helped train the forecast for Italy. We chose this person after checking all 244 possible removals. The first fit lost in both countries without them. None of the other 20 splits repeated that double reversal.</p>
+<p>These exploratory scores use annual changes in the fraction of sequencing reads carrying each marker. The main analysis used a different scale to limit the influence of large changes. It found no reliable gain. A separate group-level telomere estimate added no consistent benefit.</p>
+<small style="color:#405d52">The studies selected markers with known follow-up. They did not measure each person’s telomere length for this test.</small>
+<p><a href="README.md">Study and replay</a> · <a href="pool.json">Average results</a> · <a href="repeat.json">All tuning splits</a></p>
+</main>
+<script>
+const values=[[22.385126431354983, 8.49635644708977], [-1.9949488932243353, 8.49635644708977], [-1.9949488932243353, 0.878330877281619], [27.79644989225695, 18.904940752777136], [-5.65561133624196, 18.904940752777136], [-5.65561133624196, -2.575013983984787]],root=document.documentElement,groups=[...document.querySelectorAll('.controls')],choices=[0,0]
+function select(group,index){
+ choices[group]=index
+ const i=choices[0]+3*choices[1]
+ groups[group].querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',index===j))
+ document.querySelectorAll('[data-state]').forEach(e=>e.setAttribute('aria-hidden',Number(e.dataset.state)!==i))
+ document.querySelectorAll('.track').forEach((bar,j)=>{
+   const val=values[i][j]/30
+   bar.children[0].style.transform='scaleX('+Math.max(0,val)+')'
+   bar.children[1].style.transform='scaleX('+Math.min(0,val)+')'
+ })
+}
+groups.forEach((g,k)=>g.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>select(k,j)))
+root.classList.add('ready')
+</script></html>

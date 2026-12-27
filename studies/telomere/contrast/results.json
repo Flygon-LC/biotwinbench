@@ -1,0 +1,1386 @@
+{
+  "bootstrap": 1000,
+  "forward": {
+    "bounds": {
+      "age_pair": [
+        -10.1529621,
+        7.1840463
+      ],
+      "alone": [
+        -10.6887429,
+        7.0135168
+      ],
+      "context": [
+        1.7769756,
+        12.920118
+      ],
+      "copy": [
+        -7.0930665,
+        15.2302829
+      ],
+      "histology": [
+        -3.3406551,
+        16.8572029
+      ],
+      "interaction": [
+        -2.1200823,
+        11.9601512
+      ],
+      "no_flags": [
+        -3.9674052,
+        4.6255998
+      ]
+    },
+    "complete": {
+      "gain": {
+        "age_pair": 1.9947908,
+        "alone": 2.1810325,
+        "context": 6.3436584,
+        "copy": 8.0403576,
+        "histology": 9.225188,
+        "interaction": 4.9151644,
+        "no_flags": 0.9117456
+      },
+      "mse": {
+        "age_pair": 0.3743352,
+        "alone": 0.375048,
+        "basic": 0.3913554,
+        "context": 0.3917172,
+        "copy": 0.3989446,
+        "genome": 0.3924286,
+        "histology": 0.4041518,
+        "interaction": 0.3782675,
+        "matched": 0.366868,
+        "no_flags": 0.3702437,
+        "quadratic": 0.3978211
+      },
+      "projects": 10,
+      "raw": {
+        "age_pair": 0.6449046,
+        "alone": 0.6452152,
+        "basic": 0.7391779,
+        "context": 0.7188992,
+        "copy": 0.7029439,
+        "genome": 0.7215705,
+        "histology": 0.8679605,
+        "interaction": 0.5899027,
+        "matched": 0.5447067,
+        "no_flags": 0.5448976,
+        "quadratic": 0.7178417
+      },
+      "raw_gain": {
+        "age_pair": 15.5368523,
+        "alone": 15.5775183,
+        "context": 24.2304515,
+        "copy": 22.5106386,
+        "histology": 37.242917,
+        "interaction": 17.822723,
+        "no_flags": 0.0350305
+      }
+    },
+    "gain": {
+      "age_pair": 2.0221315,
+      "alone": 2.1991155,
+      "context": 7.5385617,
+      "copy": 7.9672974,
+      "histology": 9.4230434,
+      "interaction": 5.8398475,
+      "no_flags": 0.9409014
+    },
+    "mse": {
+      "age_pair": 0.3712867,
+      "alone": 0.3719585,
+      "basic": 0.3950105,
+      "context": 0.3934383,
+      "copy": 0.3952712,
+      "genome": 0.3945706,
+      "histology": 0.4016239,
+      "interaction": 0.3758275,
+      "matched": 0.3637787,
+      "no_flags": 0.3672341,
+      "quadratic": 0.3991365
+    },
+    "omit": {
+      "Breast-AdenoCA": {
+        "age_pair": 2.0807284,
+        "alone": 2.3191359,
+        "context": 6.562927,
+        "copy": 8.7355718,
+        "histology": 9.174138,
+        "interaction": 6.5312506,
+        "no_flags": 1.0389879
+      },
+      "Kidney-RCC": {
+        "age_pair": 1.8439847,
+        "alone": 2.1622887,
+        "context": 6.7315509,
+        "copy": 7.715555,
+        "histology": 8.3365366,
+        "interaction": 5.5341442,
+        "no_flags": 1.645704
+      },
+      "Liver-HCC": {
+        "age_pair": 4.7325182,
+        "alone": 4.6637339,
+        "context": 8.3276267,
+        "copy": 11.9693629,
+        "histology": 12.1195331,
+        "interaction": 6.0000663,
+        "no_flags": 1.9575305
+      },
+      "Ovary-AdenoCA": {
+        "age_pair": 1.2689963,
+        "alone": 1.4836184,
+        "context": 8.1395509,
+        "copy": 7.6226707,
+        "histology": 9.4566774,
+        "interaction": 6.002522,
+        "no_flags": 0.9185379
+      },
+      "Panc-AdenoCA": {
+        "age_pair": 1.8886233,
+        "alone": 2.0532842,
+        "context": 7.4141437,
+        "copy": 6.9196631,
+        "histology": 9.1148044,
+        "interaction": 5.7329507,
+        "no_flags": 0.9305579
+      },
+      "Panc-Endocrine": {
+        "age_pair": -1.9554222,
+        "alone": -1.8037498,
+        "context": 9.0515856,
+        "copy": 2.6858687,
+        "histology": 7.3870364,
+        "interaction": 6.2109398,
+        "no_flags": -1.5392098
+      },
+      "Prost-AdenoCA": {
+        "age_pair": 1.8404176,
+        "alone": 2.0358419,
+        "context": 8.0731536,
+        "copy": 6.8449287,
+        "histology": 9.8650586,
+        "interaction": 6.1716642,
+        "no_flags": 1.0550047
+      },
+      "Stomach-AdenoCA": {
+        "age_pair": 4.2664436,
+        "alone": 4.4444627,
+        "context": 6.1787961,
+        "copy": 11.0061647,
+        "histology": 10.0982537,
+        "interaction": 4.703279,
+        "no_flags": 1.4217832
+      }
+    },
+    "penalties": {
+      "0.01": {
+        "gain": {
+          "age_pair": -0.1506302,
+          "alone": 0.053143,
+          "context": 6.7438374,
+          "copy": 6.0926365,
+          "histology": 7.5780353,
+          "interaction": 5.1060531,
+          "no_flags": 1.1721155
+        },
+        "mse": {
+          "age_pair": 0.3706305,
+          "alone": 0.3713861,
+          "basic": 0.3951233,
+          "context": 0.3980313,
+          "copy": 0.3952712,
+          "genome": 0.3993255,
+          "histology": 0.4016239,
+          "interaction": 0.3874162,
+          "matched": 0.3711887,
+          "no_flags": 0.3755911,
+          "quadratic": 0.4082623
+        },
+        "projects": 10,
+        "raw": {
+          "age_pair": 0.624608,
+          "alone": 0.6230258,
+          "basic": 0.714939,
+          "context": 0.6859174,
+          "copy": 0.6989984,
+          "genome": 0.690954,
+          "histology": 0.8617079,
+          "interaction": 0.5526847,
+          "matched": 0.5137381,
+          "no_flags": 0.514921,
+          "quadratic": 0.683563
+        },
+        "raw_gain": {
+          "age_pair": 17.7503297,
+          "alone": 17.5414459,
+          "context": 25.1020552,
+          "copy": 26.5036841,
+          "histology": 40.381412,
+          "interaction": 19.1464895,
+          "no_flags": 0.2297324
+        }
+      },
+      "1.0": {
+        "gain": {
+          "age_pair": 2.5163309,
+          "alone": 2.5807012,
+          "context": 4.4507979,
+          "copy": 5.607719,
+          "histology": 7.100788,
+          "interaction": 3.778189,
+          "no_flags": 0.7587244
+        },
+        "mse": {
+          "age_pair": 0.3827364,
+          "alone": 0.3829893,
+          "basic": 0.3942724,
+          "context": 0.3904852,
+          "copy": 0.3952712,
+          "genome": 0.3929548,
+          "histology": 0.4016239,
+          "interaction": 0.3777064,
+          "matched": 0.3731055,
+          "no_flags": 0.375958,
+          "quadratic": 0.3925372
+        },
+        "projects": 10,
+        "raw": {
+          "age_pair": 0.7444985,
+          "alone": 0.7482944,
+          "basic": 0.7848028,
+          "context": 0.7760379,
+          "copy": 0.6989984,
+          "genome": 0.7784051,
+          "histology": 0.8617079,
+          "interaction": 0.7059445,
+          "matched": 0.679055,
+          "no_flags": 0.6805592,
+          "quadratic": 0.7752386
+        },
+        "raw_gain": {
+          "age_pair": 8.7902846,
+          "alone": 9.2529616,
+          "context": 12.4971874,
+          "copy": 2.8531387,
+          "histology": 21.1966121,
+          "interaction": 8.9384202,
+          "no_flags": 0.2210265
+        }
+      }
+    },
+    "project": {
+      "BRCA-EU": {
+        "gain": {
+          "age_pair": -1.4308555,
+          "alone": -1.5494475,
+          "context": 8.7557512,
+          "copy": 8.1931021,
+          "histology": -1.2505829,
+          "interaction": 10.2988247,
+          "no_flags": 0.2418944
+        },
+        "n": 68,
+        "r": {
+          "age_pair": 0.1079143,
+          "alone": 0.10948,
+          "basic": 0.0747939,
+          "context": 0.0790114,
+          "copy": 0.10948,
+          "genome": 0.0781639,
+          "interaction": 0.173737,
+          "matched": 0.1693011,
+          "no_flags": 0.1684281,
+          "quadratic": 0.0497464
+        },
+        "raw_gain": {
+          "age_pair": 8.1284756,
+          "alone": 7.2628464,
+          "context": 26.6463518,
+          "copy": -105.0842443,
+          "histology": 38.0081326,
+          "interaction": 22.0250468,
+          "no_flags": -2.9802603
+        }
+      },
+      "BRCA-UK": {
+        "gain": {
+          "age_pair": 3.7345261,
+          "alone": 3.6572631,
+          "context": 13.2750999,
+          "copy": 1.8949414,
+          "histology": 16.7482612,
+          "interaction": -1.4217207,
+          "no_flags": 0.6870244
+        },
+        "n": 42,
+        "r": {
+          "age_pair": 0.4022573,
+          "alone": 0.4053397,
+          "basic": 0.2739086,
+          "context": 0.2201955,
+          "copy": 0.4053397,
+          "genome": 0.1981465,
+          "interaction": 0.1511245,
+          "matched": 0.4118754,
+          "no_flags": 0.4042472,
+          "quadratic": 0.1672518
+        },
+        "raw_gain": {
+          "age_pair": 17.100325,
+          "alone": 16.4872689,
+          "context": 24.7843886,
+          "copy": -36.3447866,
+          "histology": 42.4753421,
+          "interaction": 5.5214674,
+          "no_flags": -3.6479828
+        }
+      },
+      "EOPC-DE": {
+        "gain": {
+          "age_pair": 3.5746602,
+          "alone": 3.5965592,
+          "context": 2.612782,
+          "copy": 16.6966951,
+          "histology": 5.3876601,
+          "interaction": 2.7616159,
+          "no_flags": -0.0627198
+        },
+        "n": 33,
+        "r": {
+          "age_pair": 0.1657207,
+          "alone": 0.1657038,
+          "basic": 0.2128084,
+          "context": 0.1696285,
+          "copy": 0.1657038,
+          "genome": 0.1671235,
+          "interaction": 0.218055,
+          "matched": 0.2378834,
+          "no_flags": 0.2385949,
+          "quadratic": 0.143042
+        },
+        "raw_gain": {
+          "age_pair": 2.5627236,
+          "alone": 2.5885654,
+          "context": 12.0675111,
+          "copy": 51.0426247,
+          "histology": 5.1798322,
+          "interaction": 8.8403065,
+          "no_flags": -0.8514982
+        }
+      },
+      "GACA-CN": {
+        "gain": {
+          "age_pair": -45.444793,
+          "alone": -45.3457837,
+          "context": 23.0616992,
+          "copy": -75.4217818,
+          "histology": -1.1530094,
+          "interaction": 19.3607459,
+          "no_flags": -6.2762799
+        },
+        "n": 32,
+        "r": {
+          "age_pair": 0.6434792,
+          "alone": 0.6509101,
+          "basic": -0.0410496,
+          "context": -0.1208348,
+          "copy": 0.6509101,
+          "genome": -0.0889544,
+          "interaction": 0.1950388,
+          "matched": 0.2145051,
+          "no_flags": 0.2723217,
+          "quadratic": -0.0960461
+        },
+        "raw_gain": {
+          "age_pair": 24.2440198,
+          "alone": 22.8339313,
+          "context": 43.377115,
+          "copy": -428.1544459,
+          "histology": 53.9681139,
+          "interaction": 33.7590552,
+          "no_flags": 1.7817048
+        }
+      },
+      "KIRC-US": {
+        "gain": {
+          "age_pair": 19.0973594,
+          "alone": 18.7950358,
+          "context": -8.2791622,
+          "copy": 47.5431051,
+          "histology": 16.4615098,
+          "interaction": -50.2903473,
+          "no_flags": -3.870293
+        },
+        "n": 37,
+        "r": {
+          "age_pair": 0.1970946,
+          "alone": 0.1932155,
+          "basic": 0.4922759,
+          "context": 0.478293,
+          "copy": 0.1932155,
+          "genome": 0.5163649,
+          "interaction": 0.2798677,
+          "matched": 0.4391962,
+          "no_flags": 0.4614136,
+          "quadratic": 0.4629809
+        },
+        "raw_gain": {
+          "age_pair": 30.0014652,
+          "alone": 30.8705715,
+          "context": -47.0948547,
+          "copy": 71.1365131,
+          "histology": 7.6557206,
+          "interaction": -73.8167186,
+          "no_flags": -2.3753292
+        }
+      },
+      "KIRP-US": {
+        "gain": {
+          "age_pair": -5.0729846,
+          "alone": -7.6803287,
+          "context": 25.1860386,
+          "copy": -33.991183,
+          "histology": 23.594629,
+          "interaction": 29.4101996,
+          "no_flags": -11.8513011
+        },
+        "n": 32,
+        "r": {
+          "age_pair": 0.6202316,
+          "alone": 0.6567949,
+          "basic": 0.3069962,
+          "context": 0.1280646,
+          "copy": 0.6567949,
+          "genome": 0.2734241,
+          "interaction": 0.5193934,
+          "matched": 0.4904806,
+          "no_flags": 0.5863659,
+          "quadratic": 0.1363514
+        },
+        "raw_gain": {
+          "age_pair": 39.0379949,
+          "alone": 40.1351679,
+          "context": 12.6097493,
+          "copy": 66.9243445,
+          "histology": 44.2931679,
+          "interaction": 11.5598509,
+          "no_flags": -13.5432314
+        }
+      },
+      "LIHC-US": {
+        "gain": {
+          "age_pair": -7.9082876,
+          "alone": -6.7254199,
+          "context": 4.8905232,
+          "copy": -7.8997867,
+          "histology": -0.5573187,
+          "interaction": 5.3084746,
+          "no_flags": -2.4969365
+        },
+        "n": 53,
+        "r": {
+          "age_pair": 0.2998749,
+          "alone": 0.2677968,
+          "basic": 0.0482337,
+          "context": -0.0572248,
+          "copy": 0.2677968,
+          "genome": 0.046981,
+          "interaction": 0.0599304,
+          "matched": 0.098026,
+          "no_flags": 0.1574549,
+          "quadratic": -0.0829774
+        },
+        "raw_gain": {
+          "age_pair": -2.9650496,
+          "alone": -1.3945781,
+          "context": 30.792559,
+          "copy": 14.6518034,
+          "histology": 36.7475384,
+          "interaction": 31.8049002,
+          "no_flags": -0.7265036
+        }
+      },
+      "OV-US": {
+        "gain": {
+          "age_pair": 5.7622725,
+          "alone": 5.7601631,
+          "context": 4.280321,
+          "copy": 9.7196467,
+          "histology": 9.2476457,
+          "interaction": 4.9698769,
+          "no_flags": 1.0570932
+        },
+        "n": 41,
+        "r": {
+          "age_pair": 0.1926657,
+          "alone": 0.1926776,
+          "basic": 0.1434868,
+          "context": 0.2360223,
+          "copy": 0.1926776,
+          "genome": 0.214296,
+          "interaction": 0.2830266,
+          "matched": 0.3094365,
+          "no_flags": 0.2914865,
+          "quadratic": 0.1669119
+        },
+        "raw_gain": {
+          "age_pair": 16.3386864,
+          "alone": 16.274352,
+          "context": 16.8903169,
+          "copy": 17.0457842,
+          "histology": 31.5672699,
+          "interaction": 9.5075382,
+          "no_flags": 0.771659
+        }
+      },
+      "PACA-AU": {
+        "gain": {
+          "age_pair": 8.292751,
+          "alone": 9.006636,
+          "context": 13.3870047,
+          "copy": 41.213785,
+          "histology": 22.6113786,
+          "interaction": 11.0098968,
+          "no_flags": 1.4578728
+        },
+        "n": 90,
+        "r": {
+          "age_pair": 0.4052806,
+          "alone": 0.3988357,
+          "basic": 0.2736984,
+          "context": 0.3406461,
+          "copy": 0.3988357,
+          "genome": 0.3196266,
+          "interaction": 0.4863606,
+          "matched": 0.4940282,
+          "no_flags": 0.4851982,
+          "quadratic": 0.357469
+        },
+        "raw_gain": {
+          "age_pair": 39.3804608,
+          "alone": 39.3815433,
+          "context": 47.5846619,
+          "copy": 84.3018578,
+          "histology": 70.1044748,
+          "interaction": 40.7686897,
+          "no_flags": -0.8068185
+        }
+      },
+      "PAEN-IT": {
+        "gain": {
+          "age_pair": 19.3390872,
+          "alone": 19.5965294,
+          "context": -1.7792186,
+          "copy": 29.1326087,
+          "histology": 19.1983505,
+          "interaction": 3.5189248,
+          "no_flags": 12.6780713
+        },
+        "n": 34,
+        "r": {
+          "age_pair": 0.105757,
+          "alone": 0.1001282,
+          "basic": 0.1845845,
+          "context": 0.4774374,
+          "copy": 0.1001282,
+          "genome": 0.3165688,
+          "interaction": 0.4954725,
+          "matched": 0.4451572,
+          "no_flags": 0.2774397,
+          "quadratic": 0.47227
+        },
+        "raw_gain": {
+          "age_pair": 16.5246383,
+          "alone": 16.7185815,
+          "context": -1.3172482,
+          "copy": 29.6818043,
+          "histology": 16.2288707,
+          "interaction": 5.4427516,
+          "no_flags": 10.8071397
+        }
+      }
+    },
+    "projects": 10,
+    "purity": {
+      "gain": {
+        "age_pair": 1.506939,
+        "alone": 2.0084085,
+        "context": 3.8378209,
+        "copy": 3.9795237,
+        "histology": 5.7681106,
+        "interaction": 1.7475817,
+        "no_flags": 0.1021009
+      },
+      "mse": {
+        "age_pair": 0.6344761,
+        "alone": 0.637723,
+        "basic": 0.6575241,
+        "context": 0.6498552,
+        "copy": 0.6508143,
+        "genome": 0.6446872,
+        "histology": 0.6631672,
+        "interaction": 0.6498455,
+        "matched": 0.624915,
+        "no_flags": 0.6255537,
+        "quadratic": 0.6614041
+      },
+      "projects": 6,
+      "raw": {
+        "age_pair": 0.9167074,
+        "alone": 0.9241567,
+        "basic": 1.0118876,
+        "context": 0.957275,
+        "copy": 1.1019316,
+        "genome": 0.967201,
+        "histology": 1.0772053,
+        "interaction": 0.8495445,
+        "matched": 0.8190372,
+        "no_flags": 0.8198271,
+        "quadratic": 0.9567546
+      },
+      "raw_gain": {
+        "age_pair": 10.6544574,
+        "alone": 11.3746341,
+        "context": 14.4407623,
+        "copy": 25.6725891,
+        "histology": 23.9664696,
+        "interaction": 11.2055999,
+        "no_flags": 0.0963489
+      }
+    },
+    "raw": {
+      "age_pair": 0.6435218,
+      "alone": 0.6432534,
+      "basic": 0.7257107,
+      "context": 0.7041444,
+      "copy": 0.6989984,
+      "genome": 0.7073004,
+      "histology": 0.8617079,
+      "interaction": 0.5792431,
+      "matched": 0.5372849,
+      "no_flags": 0.5375758,
+      "quadratic": 0.7035234
+    },
+    "raw_bounds": {
+      "age_pair": [
+        5.9558466,
+        21.9493671
+      ],
+      "alone": [
+        5.7835237,
+        22.05902
+      ],
+      "context": [
+        17.8021199,
+        29.4239315
+      ],
+      "copy": [
+        5.4844361,
+        33.4787878
+      ],
+      "histology": [
+        27.4391558,
+        43.6372257
+      ],
+      "interaction": [
+        8.4469592,
+        24.5792942
+      ],
+      "no_flags": [
+        -3.7703613,
+        2.8383828
+      ]
+    },
+    "raw_gain": {
+      "age_pair": 16.5086649,
+      "alone": 16.4738353,
+      "context": 23.6967651,
+      "copy": 23.1350254,
+      "histology": 37.6488305,
+      "interaction": 17.6654094,
+      "no_flags": 0.0541007
+    },
+    "shuffle": [
+      {
+        "bounds": [
+          -6.6518912,
+          0.9181084
+        ],
+        "eligible": 455,
+        "mean": -2.9123425,
+        "tail": 0.001
+      },
+      {
+        "bounds": [
+          -6.1317722,
+          1.4041331
+        ],
+        "eligible": 447,
+        "mean": -2.4762981,
+        "tail": 0.001
+      }
+    ],
+    "test_n": 462
+  },
+  "plan": "4b32358a284c726f37a131a5ff6ed716852855e0b007576ba0ae26493ab029a8",
+  "reverse": {
+    "bounds": {
+      "age_pair": [
+        -20.3761075,
+        4.2036399
+      ],
+      "alone": [
+        -20.9813985,
+        4.1440869
+      ],
+      "context": [
+        6.5133846,
+        16.8032947
+      ],
+      "copy": [
+        -9.6882449,
+        15.0614738
+      ],
+      "histology": [
+        -6.711314,
+        17.7420221
+      ],
+      "interaction": [
+        -4.7204646,
+        14.0934195
+      ],
+      "no_flags": [
+        -4.571759,
+        3.7785398
+      ]
+    },
+    "complete": {
+      "gain": {
+        "age_pair": -3.4821316,
+        "alone": -3.335673,
+        "context": 11.8163576,
+        "copy": 7.3031379,
+        "histology": 10.1719625,
+        "interaction": 9.8484302,
+        "no_flags": 0.7959292
+      },
+      "mse": {
+        "age_pair": 0.4296671,
+        "alone": 0.4302761,
+        "basic": 0.4735832,
+        "context": 0.5042077,
+        "copy": 0.4796588,
+        "genome": 0.5078896,
+        "histology": 0.4949776,
+        "interaction": 0.4560021,
+        "matched": 0.4446287,
+        "no_flags": 0.448196,
+        "quadratic": 0.5058172
+      },
+      "projects": 8,
+      "raw": {
+        "age_pair": 0.6863669,
+        "alone": 0.6870967,
+        "basic": 0.8899684,
+        "context": 0.9577908,
+        "copy": 0.6613623,
+        "genome": 0.9461161,
+        "histology": 0.962565,
+        "interaction": 0.6939221,
+        "matched": 0.7062023,
+        "no_flags": 0.7053749,
+        "quadratic": 0.9693325
+      },
+      "raw_gain": {
+        "age_pair": -2.8899232,
+        "alone": -2.7806353,
+        "context": 26.2675807,
+        "copy": -6.7799507,
+        "histology": 26.633286,
+        "interaction": 28.4123754,
+        "no_flags": -0.1172964
+      }
+    },
+    "gain": {
+      "age_pair": -2.0506971,
+      "alone": -1.9155767,
+      "context": 11.9578989,
+      "copy": 8.7928188,
+      "histology": 11.4743965,
+      "interaction": 9.4179744,
+      "no_flags": 0.9431607
+    },
+    "mse": {
+      "age_pair": 0.428652,
+      "alone": 0.4292203,
+      "basic": 0.4723064,
+      "context": 0.4968559,
+      "copy": 0.4796139,
+      "genome": 0.5012634,
+      "histology": 0.4941422,
+      "interaction": 0.4533087,
+      "matched": 0.4374423,
+      "no_flags": 0.4416074,
+      "quadratic": 0.50044
+    },
+    "omit": {
+      "Breast-AdenoCA": {
+        "age_pair": -1.5123008,
+        "alone": -1.1509648,
+        "context": 13.621049,
+        "copy": 10.0425597,
+        "histology": 13.3101362,
+        "interaction": 10.7519454,
+        "no_flags": 2.1397712
+      },
+      "Kidney-RCC": {
+        "age_pair": -1.6487749,
+        "alone": -1.6299564,
+        "context": 10.5388537,
+        "copy": 9.1902949,
+        "histology": 10.3596213,
+        "interaction": 7.7325824,
+        "no_flags": 1.1477099
+      },
+      "Liver-HCC": {
+        "age_pair": -1.2348414,
+        "alone": -1.0701914,
+        "context": 11.2396124,
+        "copy": 11.3424185,
+        "histology": 11.6505794,
+        "interaction": 9.2244071,
+        "no_flags": 1.2673216
+      },
+      "Ovary-AdenoCA": {
+        "age_pair": -1.5640002,
+        "alone": -1.3584753,
+        "context": 13.489332,
+        "copy": 8.9467292,
+        "histology": 13.6605635,
+        "interaction": 10.122104,
+        "no_flags": 1.2969157
+      },
+      "Panc-AdenoCA": {
+        "age_pair": -4.3088103,
+        "alone": -3.8873767,
+        "context": 9.1839147,
+        "copy": 4.4125493,
+        "histology": 7.2115689,
+        "interaction": 6.7507291,
+        "no_flags": 1.1094848
+      },
+      "Panc-Endocrine": {
+        "age_pair": -7.4907604,
+        "alone": -7.9032353,
+        "context": 14.2068884,
+        "copy": 6.2228974,
+        "histology": 9.8364182,
+        "interaction": 12.0393486,
+        "no_flags": -1.7911153
+      },
+      "Prost-AdenoCA": {
+        "age_pair": 0.9271279,
+        "alone": 1.0931967,
+        "context": 11.699666,
+        "copy": 9.271084,
+        "histology": 13.8056745,
+        "interaction": 9.6642796,
+        "no_flags": 0.3990606
+      },
+      "Stomach-AdenoCA": {
+        "age_pair": -0.9008186,
+        "alone": -0.8380431,
+        "context": 11.8358804,
+        "copy": 10.2541813,
+        "histology": 11.319404,
+        "interaction": 9.2864268,
+        "no_flags": 1.5791452
+      }
+    },
+    "penalties": {
+      "0.01": {
+        "gain": {
+          "age_pair": -4.9700384,
+          "alone": -4.9964218,
+          "context": 11.6644,
+          "copy": 6.3267605,
+          "histology": 9.0808427,
+          "interaction": 7.7925794,
+          "no_flags": 1.1968505
+        },
+        "mse": {
+          "age_pair": 0.4279982,
+          "alone": 0.4278907,
+          "basic": 0.4712265,
+          "context": 0.5085944,
+          "copy": 0.4796139,
+          "genome": 0.5150331,
+          "histology": 0.4941422,
+          "interaction": 0.4737873,
+          "matched": 0.4492699,
+          "no_flags": 0.4547121,
+          "quadratic": 0.5138277
+        },
+        "projects": 8,
+        "raw": {
+          "age_pair": 0.6612676,
+          "alone": 0.6626412,
+          "basic": 0.8731953,
+          "context": 0.9482477,
+          "copy": 0.6628905,
+          "genome": 0.9393806,
+          "histology": 0.9579518,
+          "interaction": 0.7015705,
+          "matched": 0.6875386,
+          "no_flags": 0.6907023,
+          "quadratic": 0.9676385
+        },
+        "raw_gain": {
+          "age_pair": -3.9728256,
+          "alone": -3.7572897,
+          "context": 27.4937802,
+          "copy": -3.7182815,
+          "histology": 28.2282684,
+          "interaction": 27.4966369,
+          "no_flags": 0.4580376
+        }
+      },
+      "1.0": {
+        "gain": {
+          "age_pair": 1.0715002,
+          "alone": 1.1713553,
+          "context": 8.0041739,
+          "copy": 6.7054768,
+          "histology": 9.4484243,
+          "interaction": 8.2765365,
+          "no_flags": 0.7303033
+        },
+        "mse": {
+          "age_pair": 0.4522999,
+          "alone": 0.4527569,
+          "basic": 0.4835777,
+          "context": 0.4863846,
+          "copy": 0.4796139,
+          "genome": 0.4891102,
+          "histology": 0.4941422,
+          "interaction": 0.4483891,
+          "matched": 0.4474535,
+          "no_flags": 0.4507453,
+          "quadratic": 0.4888488
+        },
+        "projects": 8,
+        "raw": {
+          "age_pair": 0.8096844,
+          "alone": 0.8097273,
+          "basic": 0.9178727,
+          "context": 0.9396244,
+          "copy": 0.6628905,
+          "genome": 0.9359567,
+          "histology": 0.9579518,
+          "interaction": 0.7923242,
+          "matched": 0.802095,
+          "no_flags": 0.8013162,
+          "quadratic": 0.9486501
+        },
+        "raw_gain": {
+          "age_pair": 0.9373208,
+          "alone": 0.9425707,
+          "context": 14.6366315,
+          "copy": -20.9996349,
+          "histology": 16.2697917,
+          "interaction": 16.4787742,
+          "no_flags": -0.0971962
+        }
+      }
+    },
+    "project": {
+      "BRCA-US": {
+        "gain": {
+          "age_pair": -5.843083,
+          "alone": -7.4001455,
+          "context": -1.2064123,
+          "copy": -0.6538784,
+          "histology": -3.3039675,
+          "interaction": -1.2337407,
+          "no_flags": -7.9763672
+        },
+        "n": 83,
+        "r": {
+          "age_pair": 0.1611167,
+          "alone": 0.1954916,
+          "basic": 0.297713,
+          "context": 0.0893306,
+          "copy": 0.1954916,
+          "genome": 0.1858973,
+          "interaction": 0.1273084,
+          "matched": 0.1252955,
+          "no_flags": 0.2176234,
+          "quadratic": 0.1090352
+        },
+        "raw_gain": {
+          "age_pair": -2.8293288,
+          "alone": -3.7230947,
+          "context": 24.1385437,
+          "copy": -23.1802375,
+          "histology": 26.0205323,
+          "interaction": 25.2673641,
+          "no_flags": -7.984666
+        }
+      },
+      "LIRI-JP": {
+        "gain": {
+          "age_pair": -5.7764916,
+          "alone": -5.7827425,
+          "context": 14.9654984,
+          "copy": -4.3191016,
+          "histology": 10.696043,
+          "interaction": 10.2211835,
+          "no_flags": -0.4989802
+        },
+        "n": 219,
+        "r": {
+          "age_pair": 0.4181751,
+          "alone": 0.421072,
+          "basic": 0.1247489,
+          "context": 0.0501056,
+          "copy": 0.421072,
+          "genome": 0.0675357,
+          "interaction": 0.2877973,
+          "matched": 0.3288776,
+          "no_flags": 0.3347566,
+          "quadratic": 0.0217568
+        },
+        "raw_gain": {
+          "age_pair": -3.9481574,
+          "alone": -2.4377157,
+          "context": 40.1475969,
+          "copy": -3.9048094,
+          "histology": 44.6874155,
+          "interaction": 41.5713429,
+          "no_flags": -2.8207375
+        }
+      },
+      "OV-AU": {
+        "gain": {
+          "age_pair": -5.3254643,
+          "alone": -5.6844675,
+          "context": 0.533499,
+          "copy": 7.7814284,
+          "histology": -5.9281918,
+          "interaction": 4.2474309,
+          "no_flags": -1.4151605
+        },
+        "n": 60,
+        "r": {
+          "age_pair": 0.1069284,
+          "alone": 0.1116276,
+          "basic": 0.0196676,
+          "context": -0.0400082,
+          "copy": 0.1116276,
+          "genome": -0.0397385,
+          "interaction": 0.0753826,
+          "matched": 0.037418,
+          "no_flags": 0.0436921,
+          "quadratic": -0.0879468
+        },
+        "raw_gain": {
+          "age_pair": -2.1696462,
+          "alone": -2.0125504,
+          "context": 17.4609852,
+          "copy": -44.4920197,
+          "histology": 17.9151868,
+          "interaction": 16.2537934,
+          "no_flags": -2.589723
+        }
+      },
+      "PACA-CA": {
+        "gain": {
+          "age_pair": 11.0827948,
+          "alone": 9.769299,
+          "context": 27.1419727,
+          "copy": 30.5171827,
+          "histology": 32.6009039,
+          "interaction": 23.4386016,
+          "no_flags": -0.2067584
+        },
+        "n": 137,
+        "r": {
+          "age_pair": 0.4932151,
+          "alone": 0.5065949,
+          "basic": 0.3491899,
+          "context": 0.2823138,
+          "copy": 0.5065949,
+          "genome": 0.285134,
+          "interaction": 0.5125193,
+          "matched": 0.5825544,
+          "no_flags": 0.5868179,
+          "quadratic": 0.1982726
+        },
+        "raw_gain": {
+          "age_pair": 16.2001389,
+          "alone": 15.6351606,
+          "context": 34.487476,
+          "copy": 56.2659429,
+          "histology": 44.8517437,
+          "interaction": 30.5377656,
+          "no_flags": -0.391617
+        }
+      },
+      "PAEN-AU": {
+        "gain": {
+          "age_pair": 12.6832647,
+          "alone": 13.9965326,
+          "context": 3.5258053,
+          "copy": 16.4288654,
+          "histology": 16.5302595,
+          "interaction": -0.1185212,
+          "no_flags": 9.0855975
+        },
+        "n": 47,
+        "r": {
+          "age_pair": 0.218044,
+          "alone": 0.1725141,
+          "basic": 0.2203985,
+          "context": 0.4255383,
+          "copy": 0.1725141,
+          "genome": 0.2411376,
+          "interaction": 0.334369,
+          "matched": 0.4338956,
+          "no_flags": 0.2956161,
+          "quadratic": 0.3593786
+        },
+        "raw_gain": {
+          "age_pair": 11.89683,
+          "alone": 13.2265117,
+          "context": 3.3411303,
+          "copy": 16.1015869,
+          "histology": 15.7023568,
+          "interaction": -0.1257222,
+          "no_flags": 8.0737081
+        }
+      },
+      "PRAD-CA": {
+        "gain": {
+          "age_pair": -93.0434887,
+          "alone": -94.8886886,
+          "context": 15.8186554,
+          "copy": 0.5735661,
+          "histology": -53.731185,
+          "interaction": 5.5148028,
+          "no_flags": 8.7596171
+        },
+        "n": 110,
+        "r": {
+          "age_pair": 0.4749948,
+          "alone": 0.4799983,
+          "basic": 0.3279778,
+          "context": -0.0863476,
+          "copy": 0.4799983,
+          "genome": -0.0965634,
+          "interaction": 0.2914524,
+          "matched": 0.2113049,
+          "no_flags": 0.1762405,
+          "quadratic": -0.0622201
+        },
+        "raw_gain": {
+          "age_pair": -90.0391732,
+          "alone": -94.6558815,
+          "context": 20.5715945,
+          "copy": 68.5057966,
+          "histology": -50.0166828,
+          "interaction": 6.3243147,
+          "no_flags": 9.1342147
+        }
+      },
+      "RECA-EU": {
+        "gain": {
+          "age_pair": -9.8707526,
+          "alone": -7.3460982,
+          "context": 31.5129199,
+          "copy": 0.9920641,
+          "histology": 27.6667356,
+          "interaction": 33.3178374,
+          "no_flags": -2.8892214
+        },
+        "n": 74,
+        "r": {
+          "age_pair": 0.608428,
+          "alone": 0.6018541,
+          "basic": 0.2922561,
+          "context": 0.014166,
+          "copy": 0.6018541,
+          "genome": 0.0836535,
+          "interaction": 0.5565702,
+          "matched": 0.534169,
+          "no_flags": 0.5582979,
+          "quadratic": 0.1160709
+        },
+        "raw_gain": {
+          "age_pair": 10.7157498,
+          "alone": 13.226361,
+          "context": 3.6511981,
+          "copy": -72.8726633,
+          "histology": 14.887714,
+          "interaction": 0.952586,
+          "no_flags": -6.2426447
+        }
+      },
+      "STAD-US": {
+        "gain": {
+          "age_pair": -17.3954513,
+          "alone": -16.1513882,
+          "context": 13.3336362,
+          "copy": -12.1535153,
+          "histology": 13.2141296,
+          "interaction": 11.0646531,
+          "no_flags": -6.9862071
+        },
+        "n": 36,
+        "r": {
+          "age_pair": 0.530783,
+          "alone": 0.5343364,
+          "basic": 0.2648443,
+          "context": 0.2986401,
+          "copy": 0.5343364,
+          "genome": 0.3331387,
+          "interaction": 0.5116499,
+          "matched": 0.460244,
+          "no_flags": 0.4893537,
+          "quadratic": 0.35393
+        },
+        "raw_gain": {
+          "age_pair": -13.2134432,
+          "alone": -15.0436344,
+          "context": 35.1021029,
+          "copy": -182.7974783,
+          "histology": 29.7191369,
+          "interaction": 43.8096893,
+          "no_flags": 2.1701954
+        }
+      }
+    },
+    "projects": 8,
+    "purity": {
+      "gain": {
+        "age_pair": -1.5419086,
+        "alone": -1.3180546,
+        "context": 10.5126489,
+        "copy": 9.4825771,
+        "histology": 10.7621341,
+        "interaction": 7.901316,
+        "no_flags": 3.2319234
+      },
+      "mse": {
+        "age_pair": 0.5358444,
+        "alone": 0.5370283,
+        "basic": 0.5968002,
+        "context": 0.6080263,
+        "copy": 0.601107,
+        "genome": 0.625794,
+        "histology": 0.6097261,
+        "interaction": 0.5640053,
+        "matched": 0.5441066,
+        "no_flags": 0.562279,
+        "quadratic": 0.6123923
+      },
+      "projects": 6,
+      "raw": {
+        "age_pair": 0.7912691,
+        "alone": 0.7921071,
+        "basic": 0.9814584,
+        "context": 0.9768572,
+        "copy": 0.9748422,
+        "genome": 0.9699693,
+        "histology": 1.1007216,
+        "interaction": 0.8005255,
+        "matched": 0.7439256,
+        "no_flags": 0.7501236,
+        "quadratic": 1.023567
+      },
+      "raw_gain": {
+        "age_pair": 5.98323,
+        "alone": 6.0826935,
+        "context": 23.844996,
+        "copy": 23.6875892,
+        "histology": 32.4147344,
+        "interaction": 21.7906059,
+        "no_flags": 0.8262588
+      }
+    },
+    "raw": {
+      "age_pair": 0.6836545,
+      "alone": 0.6846891,
+      "basic": 0.8784645,
+      "context": 0.9368048,
+      "copy": 0.6628905,
+      "genome": 0.9262221,
+      "histology": 0.9579518,
+      "interaction": 0.6984776,
+      "matched": 0.6918751,
+      "no_flags": 0.6915748,
+      "quadratic": 0.9555136
+    },
+    "raw_bounds": {
+      "age_pair": [
+        -20.3276796,
+        8.5167633
+      ],
+      "alone": [
+        -20.3694936,
+        8.3811849
+      ],
+      "context": [
+        16.8822613,
+        32.5180016
+      ],
+      "copy": [
+        -33.6989298,
+        10.0772109
+      ],
+      "histology": [
+        11.4653652,
+        36.0577827
+      ],
+      "interaction": [
+        12.3590053,
+        31.8361656
+      ],
+      "no_flags": [
+        -5.8157462,
+        3.5112605
+      ]
+    },
+    "raw_gain": {
+      "age_pair": -1.2024583,
+      "alone": -1.0495264,
+      "context": 26.1452214,
+      "copy": -4.3724685,
+      "histology": 27.7755794,
+      "interaction": 26.9002946,
+      "no_flags": -0.0434293
+    },
+    "shuffle": [
+      {
+        "bounds": [
+          -11.0179076,
+          -2.5784503
+        ],
+        "eligible": 756,
+        "mean": -6.9667403,
+        "tail": 0.001
+      },
+      {
+        "bounds": [
+          -9.7094634,
+          -1.2657042
+        ],
+        "eligible": 749,
+        "mean": -5.5713318,
+        "tail": 0.001
+      }
+    ],
+    "test_n": 766
+  }
+}

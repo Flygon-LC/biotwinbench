@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What did the family tree know? · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 20px 30px;max-width:840px;color:#162e36;background:#f7f6ef;font:16px/1.5 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;view-transition-name:brand;padding:21px 0 16px;border-bottom:1px solid #a9b9b5}
+header,.caption,.legend,.scale,.note{font:600 12px/1.4 ui-monospace,monospace}
+h1,h2,.number{font:400 clamp(40px,6.5vw,65px)/1 Georgia,serif;letter-spacing:-.04em;margin:26px 0 14px}
+h2{font-size:30px;margin:0 0 12px}
+p{margin:10px 0}
+.lede{font-size:18px}
+.interactive{margin-top:22px;background:#12343c;border-radius:16px;color:#fffdf4;padding:24px}
+.toggles{display:flex;gap:14px}
+input{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+label{cursor:pointer;position:relative;padding:10px 12px 10px 56px;border:1px solid #658084;border-radius:10px;display:flex;align-items:center;font-weight:600;font-size:14px;flex:1}
+label:before,label:after{content:"";position:absolute;left:12px;top:calc(50% - 10px);width:35px;height:20px;border-radius:20px;background:#628084;transition:opacity .18s,transform .18s}
+label:after{width:14px;height:14px;background:white;top:calc(50% - 7px);left:15px}
+#marker:checked~.toggles [for=marker]:after,#run:checked~.toggles [for=run]:after{transform:translateX(15px);background:#143637}
+#marker:checked~.toggles [for=marker]:before,#run:checked~.toggles [for=run]:before{background:#c3eea6}
+#marker:focus-visible~.toggles [for=marker],#run:focus-visible~.toggles [for=run]{outline:2px solid #e5fbab}
+.pages{display:grid;margin:22px 0 8px}
+.view{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(4px);transition:transform .2s,opacity .2s,visibility 0s .2s}
+#marker:not(:checked)~#run:checked~.pages .view:first-child,#marker:checked~#run:checked~.pages .view:nth-child(2),#marker:not(:checked)~#run:not(:checked)~.pages .view:nth-child(3),#marker:checked~#run:not(:checked)~.pages .view:nth-child(4){opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.caption,.scale,.legend{color:#b9d1ce}
+.number{font-size:clamp(60px,10vw,84px);color:#c3eea6;margin:10px 0;font-variant-numeric:tabular-nums}
+.legend{margin-top:20px;padding-top:16px;border-top:1px solid #537478}
+.row,.scale{display:grid;grid-template-columns:170px 1fr 74px;gap:12px;align-items:center;font-size:14px;margin-top:12px}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.axis{position:relative;height:12px;background:#26464d;border-radius:3px}
+.axis:before{position:absolute;content:'';left:25%;top:-3px;bottom:-3px;width:1px;background:#fcf7e2}
+.bar{height:100%;position:absolute;background:#c3eea6;border-radius:2px}
+.scale{display:flex;justify-content:space-between;font-size:11px;margin:12px 86px 0 182px}
+.note,footer{color:#40575e}
+.sections{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:28px 0 18px}
+article,footer{padding-top:18px;border-top:1px solid #a9b9b5}
+svg{width:100%;display:block}
+polyline{fill:none;stroke-width:3}.cml{stroke:#ab4d30}.stem{stroke:#007765}
+text{font:11px system-ui;fill:#203c45}
+footer{font-size:14px}
+a{color:inherit;text-underline-offset:3px}
+@media(max-width:650px){body{padding:0 15px 25px;font-size:15px}header{font-size:11px}.lede{font-size:16px}.interactive{padding:16px}.toggles{gap:7px}label{font-size:12px;padding:9px 6px 9px 48px}label:before{left:7px}label:after{left:10px}.row{font-size:12px;grid-template-columns:95px 1fr 58px;gap:6px;min-height:36px}.scale{margin:4px 60px 0 100px;font-size:10px}.sections{grid-template-columns:1fr;gap:18px}.caption{min-height:34px}.pages{margin:18px 0 0}h1{margin-top:20px}}
+@media(prefers-reduced-motion:no-preference){main{animation:enter .2s ease-out}@keyframes enter{from{opacity:0;transform:translateY(3px)}}::view-transition-group(*){animation-duration:.2s}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*){transition:none!important;animation:none!important}}
+</style></head>
+<body><header><b>BioTwinBench / TeloBench</b><span>Cell lineages</span></header>
+<main><h1>What did the family tree know?</h1>
+<p class="lede">Hide one blood colony’s telomere length. Can its closest relatives help fill in the missing measurement? The answer depends on what else we tell the model.</p>
+<p>Try matching colonies by the leukemia marker BCR::ABL1. The same 810 colonies stay in the experiment. A second switch keeps different sequencing runs apart.</p>
+<div class="interactive">
+<input id="marker" type="checkbox"><input id="run" type="checkbox" checked>
+<div class="toggles"><label for="marker">Match marker status</label><label for="run">Match lab run</label></div>
+<div class="pages"><section class="view">
+        <div class="caption">Keep runs separate · 29 groups</div>
+        <div class="number">+1.46%</div>
+        <p>Tree gain over regression using sequencing depth and mutation count. It helped in 5 of 9 donors.</p>
+        <div class="legend">Tree gain by comparison</div>
+        <div class="row"><span>Group average</span><div class="axis"><div class="bar" style="left:25.00%;width:52.955%"></div></div><b>+3.31%</b></div><div class="row"><span>Depth and count</span><div class="axis"><div class="bar" style="left:25.00%;width:23.403%"></div></div><b>+1.46%</b></div><div class="row"><span>Nonlinear similarity</span><div class="axis"><div class="bar" style="left:25.00%;width:1.256%"></div></div><b>+0.08%</b></div>
+        <div class="scale"><span>← Worse</span><span>Better →</span></div>
+        </section>
+<section class="view">
+        <div class="caption">Keep runs and marker groups separate · 32 groups</div>
+        <div class="number">+0.07%</div>
+        <p>Tree gain over regression using sequencing depth and mutation count. It helped in 3 of 9 donors.</p>
+        <div class="legend">Tree gain by comparison</div>
+        <div class="row"><span>Group average</span><div class="axis"><div class="bar" style="left:25.00%;width:17.766%"></div></div><b>+1.11%</b></div><div class="row"><span>Depth and count</span><div class="axis"><div class="bar" style="left:25.00%;width:1.141%"></div></div><b>+0.07%</b></div><div class="row"><span>Nonlinear similarity</span><div class="axis"><div class="bar" style="left:21.03%;width:3.968%"></div></div><b>-0.25%</b></div>
+        <div class="scale"><span>← Worse</span><span>Better →</span></div>
+        </section>
+<section class="view">
+        <div class="caption">Pool runs and marker groups · 14 groups</div>
+        <div class="number">+1.56%</div>
+        <p>Tree gain over regression using sequencing depth and mutation count. It helped in 7 of 9 donors.</p>
+        <div class="legend">Tree gain by comparison</div>
+        <div class="row"><span>Group average</span><div class="axis"><div class="bar" style="left:25.00%;width:67.664%"></div></div><b>+4.23%</b></div><div class="row"><span>Depth and count</span><div class="axis"><div class="bar" style="left:25.00%;width:24.975%"></div></div><b>+1.56%</b></div><div class="row"><span>Nonlinear similarity</span><div class="axis"><div class="bar" style="left:18.96%;width:6.043%"></div></div><b>-0.38%</b></div>
+        <div class="scale"><span>← Worse</span><span>Better →</span></div>
+        </section>
+<section class="view">
+        <div class="caption">Keep marker groups separate · 17 groups</div>
+        <div class="number">+0.07%</div>
+        <p>Tree gain over regression using sequencing depth and mutation count. It helped in 5 of 9 donors.</p>
+        <div class="legend">Tree gain by comparison</div>
+        <div class="row"><span>Group average</span><div class="axis"><div class="bar" style="left:25.00%;width:26.032%"></div></div><b>+1.63%</b></div><div class="row"><span>Depth and count</span><div class="axis"><div class="bar" style="left:25.00%;width:1.122%"></div></div><b>+0.07%</b></div><div class="row"><span>Nonlinear similarity</span><div class="axis"><div class="bar" style="left:11.80%;width:13.195%"></div></div><b>-0.82%</b></div>
+        <div class="scale"><span>← Worse</span><span>Better →</span></div>
+        </section></div></div>
+<p class="note">Exploratory comparison · Percent reduction in squared log error. Positive favors the tree. Each donor counts equally. Each colony within a donor counts equally.</p>
+<div class="sections">
+<article><h2>A useful clue disappears</h2>
+<p>With lab runs matched, adding the tree cut error by <b>1.46%</b> when the model lacked marker status. Matching that status left a gain of <b>0.07%</b>. Adjusting for three more technical measurements reduced it to <b>0.01%</b>.</p>
+<p>Only three donors had both marker groups in the same visit and run. The tree can indirectly reveal group membership. This comparison cannot tell us why a particular cell has shorter telomeres.</p>
+<p>The original test weighted groups equally within donors. It failed across the two studies. In a separate two-donor check, the tree also failed to beat the earlier group average at the later visit.</p></article>
+<article><h2>Could we detect a real effect?</h2>
+<p>Imagine a signal that follows the tree exactly, mixed with independent noise. These curves show the expected gain over the group mean if we already knew the correct model.</p>
+<svg role="img" aria-label="Hypothetical gain as the share of variance following the tree increases from zero to ninety percent. At fifty percent the expected gain is 2.46 percent on stem cell trees and 0.69 percent on leukemia trees." viewBox="0 0 324 165">
+<path d="M12 21H300M12 75H300M12 129H300" stroke="#bdc9bf" stroke-dasharray="3 3"/>
+<text x="12" y="16">6% gain</text><text x="12" y="70">3%</text><text x="12" y="124">0%</text>
+<polyline class="cml" points="12,129.000 28,128.885 44,128.538 60,127.957 76,127.135 92,126.065 108,124.736 124,123.134 140,121.246 156,119.051 172,116.529 188,113.654 204,110.395 220,106.718 236,102.579 252,97.926 268,92.690 284,86.785 300,80.087"/><polyline class="stem" points="12,129.000 28,128.045 44,125.833 60,122.744 76,118.937 92,114.507 108,109.518 124,104.017 140,98.038 156,91.609 172,84.751 188,77.482 204,69.816 220,61.764 236,53.333 252,44.531 268,35.363 284,25.832 300,15.939"/>
+<text x="12" y="148">0%</text><text x="156" y="148" text-anchor="middle">45%</text><text x="300" y="148" text-anchor="end">90%</text><text x="156" y="163" text-anchor="middle">Assumed share of variance</text></svg>
+<p>At a 50% share the expected gain is <b style="color:#007765">2.46% on stem cell trees</b> and <b style="color:#ab4d30">0.69% on leukemia trees</b>. These are hypothetical values. The share in real cells is unknown.</p>
+</article></div>
+<footer>Two retrospective studies · 2,613 colonies from 15 people · No individual records in this display. <a href="README.md">Read the methods and limitations</a></footer></main></body></html>

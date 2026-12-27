@@ -1,0 +1,615 @@
+{
+  "plan": "c7e391f19593dabb33d21f1d2004a09466ef0f74ef02b200b0aeef67c6c09c03",
+  "progression": {
+    "n": 27,
+    "positive": 12,
+    "unknown": 13,
+    "scores": {
+      "clinical": {
+        "brier": 0.251074,
+        "bias": 0.011909,
+        "auc": 0.555556,
+        "log_loss": 0.703053
+      },
+      "fixed": {
+        "brier": 0.229942,
+        "bias": 0.010694,
+        "auc": 0.705556,
+        "log_loss": 0.662261
+      },
+      "free": {
+        "brier": 0.236908,
+        "bias": 0.01177,
+        "auc": 0.672222,
+        "log_loss": 0.677302
+      },
+      "split": {
+        "brier": 0.228513,
+        "bias": 0.008214,
+        "auc": 0.644444,
+        "log_loss": 0.654185
+      },
+      "half": {
+        "brier": 0.25,
+        "bias": 0.055556,
+        "auc": 0.5,
+        "log_loss": 0.693147
+      },
+      "prevalence": {
+        "brier": 0.266272,
+        "bias": 0.0,
+        "auc": 0.0,
+        "log_loss": 0.726222
+      }
+    },
+    "against": {
+      "clinical": {
+        "gain": 0.021131,
+        "relative": 8.416445,
+        "interval": [
+          -0.005712,
+          0.049871
+        ],
+        "worst_delete": 0.012537,
+        "wins": 16
+      },
+      "free": {
+        "gain": 0.006966,
+        "relative": 2.940431,
+        "interval": [
+          0.003078,
+          0.011894
+        ],
+        "worst_delete": 0.005172,
+        "wins": 21
+      },
+      "split": {
+        "gain": -0.001429,
+        "relative": -0.62543,
+        "interval": [
+          -0.025815,
+          0.025406
+        ],
+        "worst_delete": -0.008539,
+        "wins": 12
+      },
+      "half": {
+        "gain": 0.020058,
+        "relative": 8.023175,
+        "interval": [
+          -0.049836,
+          0.080667
+        ],
+        "worst_delete": 0.012465,
+        "wins": 16
+      },
+      "prevalence": {
+        "gain": 0.03633,
+        "relative": 13.643981,
+        "interval": [
+          -0.034584,
+          0.095645
+        ],
+        "worst_delete": 0.027164,
+        "wins": 17
+      }
+    },
+    "bounds": {
+      "clinical": [
+        -0.007471,
+        0.032757
+      ],
+      "free": [
+        0.002846,
+        0.006058
+      ],
+      "split": [
+        -0.016969,
+        0.015246
+      ]
+    },
+    "sensitivity": {
+      "run1": {
+        "gain": 0.015004,
+        "relative": 5.975926,
+        "interval": [
+          -0.008489,
+          0.038168
+        ],
+        "worst_delete": 0.010545,
+        "wins": 16
+      },
+      "run2": {
+        "gain": 0.020447,
+        "relative": 8.143692,
+        "interval": [
+          -0.007314,
+          0.051826
+        ],
+        "worst_delete": 0.010002,
+        "wins": 16
+      },
+      "run3": {
+        "gain": 0.02505,
+        "relative": 9.977295,
+        "interval": [
+          -0.005945,
+          0.059913
+        ],
+        "worst_delete": 0.013675,
+        "wins": 18
+      },
+      "lean": {
+        "gain": 0.01758,
+        "relative": 5.909307,
+        "interval": [
+          -0.010574,
+          0.045946
+        ],
+        "worst_delete": 0.011174,
+        "wins": 18
+      },
+      "quadratic": {
+        "gain": 0.015264,
+        "relative": 5.597348,
+        "interval": [
+          -0.013904,
+          0.045735
+        ],
+        "worst_delete": 0.007429,
+        "wins": 16
+      },
+      "light": {
+        "gain": 0.023168,
+        "relative": 8.306747,
+        "interval": [
+          -0.00299,
+          0.052764
+        ],
+        "worst_delete": 0.01409,
+        "wins": 17
+      },
+      "heavy": {
+        "gain": 0.019654,
+        "relative": 7.750246,
+        "interval": [
+          -0.008165,
+          0.048298
+        ],
+        "worst_delete": 0.011865,
+        "wins": 17
+      },
+      "low": {
+        "gain": -0.049041,
+        "relative": -19.532467,
+        "interval": [
+          -0.092974,
+          -0.009444
+        ],
+        "worst_delete": -0.055298,
+        "wins": 10
+      },
+      "high": {
+        "gain": 0.012307,
+        "relative": 4.901569,
+        "interval": [
+          -0.066667,
+          0.089102
+        ],
+        "worst_delete": -0.003759,
+        "wins": 16
+      }
+    },
+    "shuffle": {
+      "fixed": {
+        "worse": 0.933934,
+        "median": 0.254763
+      },
+      "free": {
+        "worse": 0.905906,
+        "median": 0.257038
+      }
+    },
+    "refit": {
+      "valid": 2000,
+      "interval": {
+        "clinical": [
+          -0.009309,
+          0.020806,
+          0.063188
+        ],
+        "free": [
+          -0.017308,
+          0.009889,
+          0.030774
+        ],
+        "split": [
+          -0.0508,
+          0.001806,
+          0.045109
+        ]
+      }
+    }
+  },
+  "five_year": {
+    "n": 33,
+    "positive": 5,
+    "unknown": 7,
+    "scores": {
+      "clinical": {
+        "brier": 0.133687,
+        "bias": 0.001548,
+        "auc": 0.514286,
+        "log_loss": 0.438311
+      },
+      "fixed": {
+        "brier": 0.126256,
+        "bias": -3.1e-05,
+        "auc": 0.664286,
+        "log_loss": 0.412483
+      },
+      "free": {
+        "brier": 0.130147,
+        "bias": 0.001779,
+        "auc": 0.585714,
+        "log_loss": 0.426266
+      },
+      "split": {
+        "brier": 0.126586,
+        "bias": -0.000842,
+        "auc": 0.664286,
+        "log_loss": 0.409702
+      },
+      "half": {
+        "brier": 0.25,
+        "bias": 0.348485,
+        "auc": 0.5,
+        "log_loss": 0.693147
+      },
+      "prevalence": {
+        "brier": 0.136719,
+        "bias": 0.0,
+        "auc": 0.0,
+        "log_loss": 0.459224
+      }
+    },
+    "against": {
+      "clinical": {
+        "gain": 0.00743,
+        "relative": 5.557905,
+        "interval": [
+          -0.000995,
+          0.016747
+        ],
+        "worst_delete": 0.005034,
+        "wins": 22
+      },
+      "free": {
+        "gain": 0.003891,
+        "relative": 2.989619,
+        "interval": [
+          0.000353,
+          0.008061
+        ],
+        "worst_delete": 0.002717,
+        "wins": 21
+      },
+      "split": {
+        "gain": 0.00033,
+        "relative": 0.260564,
+        "interval": [
+          -0.007074,
+          0.007334
+        ],
+        "worst_delete": -0.001182,
+        "wins": 14
+      },
+      "half": {
+        "gain": 0.123744,
+        "relative": 49.497421,
+        "interval": [
+          0.03408,
+          0.199219
+        ],
+        "worst_delete": 0.119898,
+        "wins": 28
+      },
+      "prevalence": {
+        "gain": 0.010462,
+        "relative": 7.652427,
+        "interval": [
+          -0.008158,
+          0.033712
+        ],
+        "worst_delete": 0.001519,
+        "wins": 23
+      }
+    },
+    "bounds": {
+      "clinical": [
+        -0.002093,
+        0.008179
+      ],
+      "free": [
+        0.000172,
+        0.003816
+      ],
+      "split": [
+        -0.00507,
+        0.001817
+      ]
+    }
+  },
+  "relapse": {
+    "n": 31,
+    "positive": 18,
+    "unknown": 9,
+    "scores": {
+      "clinical": {
+        "brier": 0.243663,
+        "bias": 0.009365,
+        "auc": 0.551282,
+        "log_loss": 0.678748
+      },
+      "fixed": {
+        "brier": 0.279841,
+        "bias": 0.007343,
+        "auc": 0.431624,
+        "log_loss": 0.756144
+      },
+      "free": {
+        "brier": 0.22738,
+        "bias": 0.012206,
+        "auc": 0.615385,
+        "log_loss": 0.646737
+      },
+      "split": {
+        "brier": 0.24948,
+        "bias": 0.009352,
+        "auc": 0.555556,
+        "log_loss": 0.692346
+      },
+      "half": {
+        "brier": 0.25,
+        "bias": -0.080645,
+        "auc": 0.5,
+        "log_loss": 0.693147
+      },
+      "prevalence": {
+        "brier": 0.26,
+        "bias": -0.0,
+        "auc": 0.0,
+        "log_loss": 0.714048
+      }
+    },
+    "against": {
+      "clinical": {
+        "gain": -0.036178,
+        "relative": -14.847478,
+        "interval": [
+          -0.066031,
+          -0.007618
+        ],
+        "worst_delete": -0.041348,
+        "wins": 13
+      },
+      "free": {
+        "gain": -0.052461,
+        "relative": -23.072058,
+        "interval": [
+          -0.109262,
+          0.005131
+        ],
+        "worst_delete": -0.065836,
+        "wins": 13
+      },
+      "split": {
+        "gain": -0.030361,
+        "relative": -12.169855,
+        "interval": [
+          -0.066547,
+          0.005253
+        ],
+        "worst_delete": -0.038067,
+        "wins": 14
+      },
+      "half": {
+        "gain": -0.029841,
+        "relative": -11.9364,
+        "interval": [
+          -0.088308,
+          0.027061
+        ],
+        "worst_delete": -0.038396,
+        "wins": 14
+      },
+      "prevalence": {
+        "gain": -0.019841,
+        "relative": -7.631153,
+        "interval": [
+          -0.06827,
+          0.028283
+        ],
+        "worst_delete": -0.028875,
+        "wins": 15
+      }
+    },
+    "bounds": {
+      "clinical": [
+        -0.03974,
+        -0.012006
+      ],
+      "free": [
+        -0.06134,
+        -0.00771
+      ],
+      "split": [
+        -0.038768,
+        -0.001532
+      ]
+    }
+  },
+  "disability": {
+    "all": {
+      "n": 36,
+      "visits": 303,
+      "rmse": {
+        "clinical": 1.067233,
+        "fixed": 1.112726,
+        "free": 1.089182,
+        "split": 1.088376,
+        "repeat": 1.095797
+      },
+      "against": {
+        "clinical": {
+          "gain": -0.099174,
+          "relative": -8.707216,
+          "interval": [
+            -0.233381,
+            0.036245
+          ],
+          "worst_delete": -0.12858,
+          "wins": 12
+        },
+        "free": {
+          "gain": -0.051843,
+          "relative": -4.370118,
+          "interval": [
+            -0.185969,
+            0.090899
+          ],
+          "worst_delete": -0.089007,
+          "wins": 13
+        },
+        "split": {
+          "gain": -0.053597,
+          "relative": -4.524631,
+          "interval": [
+            -0.15519,
+            0.048629
+          ],
+          "worst_delete": -0.078083,
+          "wins": 14
+        },
+        "repeat": {
+          "gain": -0.037389,
+          "relative": -3.113717,
+          "interval": [
+            -0.434145,
+            0.354489
+          ],
+          "worst_delete": -0.144439,
+          "wins": 15
+        }
+      }
+    },
+    "early": {
+      "n": 36,
+      "visits": 171,
+      "rmse": {
+        "clinical": 0.896481,
+        "fixed": 0.936634,
+        "free": 0.909825,
+        "split": 0.90936,
+        "repeat": 0.86194
+      },
+      "against": {
+        "clinical": {
+          "gain": -0.073605,
+          "relative": -9.158562,
+          "interval": [
+            -0.185981,
+            0.041703
+          ],
+          "worst_delete": -0.095434,
+          "wins": 13
+        },
+        "free": {
+          "gain": -0.049502,
+          "relative": -5.980045,
+          "interval": [
+            -0.153351,
+            0.062634
+          ],
+          "worst_delete": -0.07242,
+          "wins": 12
+        },
+        "split": {
+          "gain": -0.050348,
+          "relative": -6.088504,
+          "interval": [
+            -0.138743,
+            0.037608
+          ],
+          "worst_delete": -0.067608,
+          "wins": 15
+        },
+        "repeat": {
+          "gain": -0.134344,
+          "relative": -18.082796,
+          "interval": [
+            -0.365043,
+            0.077487
+          ],
+          "worst_delete": -0.175706,
+          "wins": 13
+        }
+      }
+    },
+    "late": {
+      "n": 32,
+      "visits": 132,
+      "rmse": {
+        "clinical": 1.322204,
+        "fixed": 1.378312,
+        "free": 1.355116,
+        "split": 1.353331,
+        "repeat": 1.418672
+      },
+      "against": {
+        "clinical": {
+          "gain": -0.151518,
+          "relative": -8.666979,
+          "interval": [
+            -0.352059,
+            0.049882
+          ],
+          "worst_delete": -0.194997,
+          "wins": 14
+        },
+        "free": {
+          "gain": -0.063403,
+          "relative": -3.4527,
+          "interval": [
+            -0.276521,
+            0.16732
+          ],
+          "worst_delete": -0.123398,
+          "wins": 15
+        },
+        "split": {
+          "gain": -0.068238,
+          "relative": -3.72578,
+          "interval": [
+            -0.216172,
+            0.080388
+          ],
+          "worst_delete": -0.107335,
+          "wins": 14
+        },
+        "repeat": {
+          "gain": 0.112887,
+          "relative": 5.608946,
+          "interval": [
+            -0.616971,
+            0.887032
+          ],
+          "worst_delete": -0.127856,
+          "wins": 18
+        }
+      }
+    }
+  },
+  "conversion_gate": false,
+  "broad_gate": false
+}

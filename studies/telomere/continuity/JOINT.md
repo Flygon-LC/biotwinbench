@@ -1,0 +1,9 @@
+# Can the model work before the last wave is measured?
+
+Exploratory after all outcome comparisons. We saw favorable estimates in three short blood panels and a reversal in the longer Swedish twin series. Keep all five panels, evaluate only the first three eligible waves per panel, and report the three short blood panels together as a post hoc subset. Do not interpret this subset as a general rule about time intervals or tissue.
+
+Compare against both refitted single waves, their better realized score (an optimistic comparator using outcomes) and the freely fitted two-wave model. Use equal weights on percentage MSE changes across studies, with independent within-study family or participant resampling, refitting on each draw. Retain studies in every draw. A study-level sampling interval is out of scope.
+
+Also simulate the next reading with no local third-wave labels. Suppose that each reading consists of a stable person-specific level and independent noise with common variance. Estimate repeatability from the first two readings in everyone with both, including those who do not return. Use twice the covariance divided by the sum of the variances, clipped to [0,1]. Center around the mean of wave two, shrink the centered average of the two earlier readings toward that mean by multiplying by 2r/(1+r). Compare with the latest reading alone shrunk with r, copying the latest and the raw average. Include a sensitivity that estimates noise after removing the difference between the two wave means in the inputs. No future means available. This batch calibration includes the observed histories of the people forecast. It cannot learn new lab offsets or systematic aging.
+
+For the same-site patient transfer, check the full linked score against source prevalence and the simpler clinical fits. The independent reviewer found these stronger baselines after scoring. Report them with paired refitted ranges and keep the original comparison.

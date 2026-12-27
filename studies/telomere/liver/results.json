@@ -1,0 +1,1031 @@
+{
+  "plan": "ebdb427df2e5ec062be36593e7bdc83d3a2f506578e25c9f3e32777509a02bf0",
+  "people": 103,
+  "plates": 13,
+  "pairs": 260,
+  "contributing_plates": 10,
+  "distinct_earlier_deaths": 45,
+  "metrics": {
+    "flat": {
+      "error": 0.25,
+      "ordering": 0.5
+    },
+    "clinical": {
+      "error": 0.19371886,
+      "ordering": 0.7
+    },
+    "tumor": {
+      "error": 0.19267941,
+      "ordering": 0.66923077
+    },
+    "joint": {
+      "error": 0.18597568,
+      "ordering": 0.71153846
+    },
+    "nearby": {
+      "error": 0.18348382,
+      "ordering": 0.7
+    },
+    "product": {
+      "error": 0.18627886,
+      "ordering": 0.72307692
+    },
+    "continuous": {
+      "error": 0.19658729,
+      "ordering": 0.68461538
+    },
+    "binary": {
+      "error": 0.19671692,
+      "ordering": 0.68461538
+    },
+    "linked": {
+      "error": 0.2033993,
+      "ordering": 0.68076923
+    },
+    "external": {
+      "error": 0.23426464,
+      "ordering": 0.59423077
+    },
+    "literal": {
+      "error": 0.19371886,
+      "ordering": 0.7
+    },
+    "median": {
+      "error": 0.20416371,
+      "ordering": 0.67307692
+    },
+    "parity": {
+      "error": 0.20173336,
+      "ordering": 0.67307692
+    },
+    "weak": {
+      "error": 0.19390978,
+      "ordering": 0.69615385
+    },
+    "strong": {
+      "error": 0.22069943,
+      "ordering": 0.66153846
+    },
+    "reverse": {
+      "error": 0.20008224,
+      "ordering": 0.69615385
+    }
+  },
+  "gains": {
+    "linked vs clinical": -4.99716199,
+    "linked vs flat": 18.64027812,
+    "linked vs binary": -3.39695701,
+    "linked vs continuous": -3.46513265,
+    "joint vs clinical": 3.99712141,
+    "joint vs tumor": 3.47921596,
+    "joint vs nearby": -1.3580816,
+    "product vs joint": -0.16301805,
+    "clinical vs flat": 22.5124562,
+    "external vs flat": 6.29414404,
+    "continuous vs clinical": -1.48072042,
+    "binary vs clinical": -1.54763257,
+    "tumor vs clinical": 0.53657403,
+    "nearby vs clinical": 5.28344946,
+    "weak vs clinical": -0.09855334,
+    "strong vs clinical": -13.9276934,
+    "parity vs clinical": -4.1371789,
+    "median vs clinical": -5.39175912,
+    "literal vs clinical": 0.0,
+    "reverse vs clinical": -3.28485295
+  },
+  "cutoff_exceeded": 0,
+  "mismatches": 1,
+  "draws": 2000,
+  "bounds": {
+    "linked vs clinical": [
+      -14.45377467,
+      5.30953051
+    ],
+    "linked vs flat": [
+      -11.57908163,
+      33.48337496
+    ],
+    "linked vs binary": [
+      -15.73762047,
+      6.47975247
+    ],
+    "linked vs continuous": [
+      -15.10836445,
+      8.46987852
+    ],
+    "joint vs clinical": [
+      -10.99712293,
+      16.2802143
+    ],
+    "joint vs tumor": [
+      -5.1956196,
+      12.18451291
+    ],
+    "joint vs nearby": [
+      -8.07319549,
+      4.11594944
+    ],
+    "product vs joint": [
+      -3.65261271,
+      5.09880431
+    ],
+    "clinical vs flat": [
+      -10.09351224,
+      38.38168866
+    ],
+    "external vs flat": [
+      0.82955502,
+      12.07384748
+    ],
+    "continuous vs clinical": [
+      -7.95012219,
+      2.0046219
+    ],
+    "binary vs clinical": [
+      -6.8630755,
+      2.72088305
+    ],
+    "tumor vs clinical": [
+      -8.34196309,
+      10.11059738
+    ],
+    "nearby vs clinical": [
+      -5.62883131,
+      15.94898858
+    ]
+  },
+  "tail": {
+    "linked vs clinical": 0.879,
+    "joint vs tumor": 0.05
+  },
+  "sensitivity": {
+    "low": {
+      "people": 103,
+      "plates": 13,
+      "pairs": 260,
+      "contributing_plates": 10,
+      "distinct_earlier_deaths": 45,
+      "metrics": {
+        "flat": {
+          "error": 0.25,
+          "ordering": 0.5
+        },
+        "clinical": {
+          "error": 0.1994943,
+          "ordering": 0.69230769
+        },
+        "tumor": {
+          "error": 0.19883307,
+          "ordering": 0.65
+        },
+        "joint": {
+          "error": 0.18201824,
+          "ordering": 0.71923077
+        },
+        "nearby": {
+          "error": 0.17937217,
+          "ordering": 0.73461538
+        },
+        "product": {
+          "error": 0.18301972,
+          "ordering": 0.72692308
+        },
+        "continuous": {
+          "error": 0.20264701,
+          "ordering": 0.69230769
+        },
+        "binary": {
+          "error": 0.20369058,
+          "ordering": 0.68846154
+        },
+        "linked": {
+          "error": 0.21003607,
+          "ordering": 0.68461538
+        },
+        "external": {
+          "error": 0.23426464,
+          "ordering": 0.59423077
+        }
+      },
+      "gains": {
+        "linked vs clinical": -5.28424316,
+        "linked vs flat": 15.98557396,
+        "linked vs binary": -3.11525485,
+        "linked vs continuous": -3.6462698,
+        "joint vs clinical": 8.76018272,
+        "joint vs tumor": 8.45676059,
+        "joint vs nearby": -1.47518103,
+        "product vs joint": -0.55021042,
+        "clinical vs flat": 20.20227955,
+        "external vs flat": 6.29414404,
+        "continuous vs clinical": -1.58034956,
+        "binary vs clinical": -2.10346017,
+        "tumor vs clinical": 0.33145226,
+        "nearby vs clinical": 10.0865686
+      }
+    },
+    "high": {
+      "people": 103,
+      "plates": 13,
+      "pairs": 260,
+      "contributing_plates": 10,
+      "distinct_earlier_deaths": 45,
+      "metrics": {
+        "flat": {
+          "error": 0.25,
+          "ordering": 0.5
+        },
+        "clinical": {
+          "error": 0.20309993,
+          "ordering": 0.69615385
+        },
+        "tumor": {
+          "error": 0.20110063,
+          "ordering": 0.69230769
+        },
+        "joint": {
+          "error": 0.19987569,
+          "ordering": 0.68846154
+        },
+        "nearby": {
+          "error": 0.20086803,
+          "ordering": 0.7
+        },
+        "product": {
+          "error": 0.19999862,
+          "ordering": 0.68846154
+        },
+        "continuous": {
+          "error": 0.2039149,
+          "ordering": 0.70384615
+        },
+        "binary": {
+          "error": 0.2026688,
+          "ordering": 0.68846154
+        },
+        "linked": {
+          "error": 0.20465906,
+          "ordering": 0.67307692
+        },
+        "external": {
+          "error": 0.23426464,
+          "ordering": 0.59423077
+        }
+      },
+      "gains": {
+        "linked vs clinical": -0.76766877,
+        "linked vs flat": 18.13637551,
+        "linked vs binary": -0.98202887,
+        "linked vs continuous": -0.36493717,
+        "joint vs clinical": 1.58751262,
+        "joint vs tumor": 0.60911968,
+        "joint vs nearby": 0.49402595,
+        "product vs joint": -0.06150162,
+        "clinical vs flat": 18.7600294,
+        "external vs flat": 6.29414404,
+        "continuous vs clinical": -0.40126723,
+        "binary vs clinical": 0.21227549,
+        "tumor vs clinical": 0.98438905,
+        "nearby vs clinical": 1.0989156
+      }
+    },
+    "flex": {
+      "people": 103,
+      "plates": 13,
+      "pairs": 260,
+      "contributing_plates": 10,
+      "distinct_earlier_deaths": 45,
+      "metrics": {
+        "flat": {
+          "error": 0.25,
+          "ordering": 0.5
+        },
+        "clinical": {
+          "error": 0.19679459,
+          "ordering": 0.71153846
+        },
+        "tumor": {
+          "error": 0.19860267,
+          "ordering": 0.68846154
+        },
+        "joint": {
+          "error": 0.19392785,
+          "ordering": 0.69615385
+        },
+        "nearby": {
+          "error": 0.18946077,
+          "ordering": 0.70384615
+        },
+        "product": {
+          "error": 0.19360747,
+          "ordering": 0.7
+        },
+        "continuous": {
+          "error": 0.20104325,
+          "ordering": 0.69615385
+        },
+        "binary": {
+          "error": 0.2000582,
+          "ordering": 0.70384615
+        },
+        "linked": {
+          "error": 0.20676232,
+          "ordering": 0.66153846
+        },
+        "external": {
+          "error": 0.23426464,
+          "ordering": 0.59423077
+        }
+      },
+      "gains": {
+        "linked vs clinical": -5.0650425,
+        "linked vs flat": 17.29507309,
+        "linked vs binary": -3.35108294,
+        "linked vs continuous": -2.84469599,
+        "joint vs clinical": 1.45671796,
+        "joint vs tumor": 2.35385994,
+        "joint vs nearby": -2.35778402,
+        "product vs joint": 0.16520432,
+        "clinical vs flat": 21.2821649,
+        "external vs flat": 6.29414404,
+        "continuous vs clinical": -2.15893147,
+        "binary vs clinical": -1.65838568,
+        "tumor vs clinical": -0.9187685,
+        "nearby vs clinical": 3.72663595
+      }
+    },
+    "reconstructed": {
+      "people": 103,
+      "plates": 13,
+      "pairs": 260,
+      "contributing_plates": 10,
+      "distinct_earlier_deaths": 45,
+      "metrics": {
+        "flat": {
+          "error": 0.25,
+          "ordering": 0.5
+        },
+        "clinical": {
+          "error": 0.19371886,
+          "ordering": 0.7
+        },
+        "tumor": {
+          "error": 0.19267941,
+          "ordering": 0.66923077
+        },
+        "joint": {
+          "error": 0.18597568,
+          "ordering": 0.71153846
+        },
+        "nearby": {
+          "error": 0.18348382,
+          "ordering": 0.7
+        },
+        "product": {
+          "error": 0.18627886,
+          "ordering": 0.72307692
+        },
+        "continuous": {
+          "error": 0.19640538,
+          "ordering": 0.68461538
+        },
+        "binary": {
+          "error": 0.1955413,
+          "ordering": 0.68461538
+        },
+        "linked": {
+          "error": 0.2009038,
+          "ordering": 0.68846154
+        },
+        "external": {
+          "error": 0.23485804,
+          "ordering": 0.59230769
+        }
+      },
+      "gains": {
+        "linked vs clinical": -3.7089548,
+        "linked vs flat": 19.63847823,
+        "linked vs binary": -2.74238813,
+        "linked vs continuous": -2.29037489,
+        "joint vs clinical": 3.99712141,
+        "joint vs tumor": 3.47921596,
+        "joint vs nearby": -1.3580816,
+        "product vs joint": -0.16301805,
+        "clinical vs flat": 22.5124562,
+        "external vs flat": 6.05678281,
+        "continuous vs clinical": -1.38681661,
+        "binary vs clinical": -0.94076719,
+        "tumor vs clinical": 0.53657403,
+        "nearby vs clinical": 5.28344946
+      }
+    },
+    "omit": {
+      "people": 102,
+      "plates": 13,
+      "pairs": 251,
+      "contributing_plates": 10,
+      "distinct_earlier_deaths": 44,
+      "metrics": {
+        "flat": {
+          "error": 0.25,
+          "ordering": 0.5
+        },
+        "clinical": {
+          "error": 0.19997751,
+          "ordering": 0.69721116
+        },
+        "tumor": {
+          "error": 0.1994518,
+          "ordering": 0.64143426
+        },
+        "joint": {
+          "error": 0.19225053,
+          "ordering": 0.69322709
+        },
+        "nearby": {
+          "error": 0.18932932,
+          "ordering": 0.69721116
+        },
+        "product": {
+          "error": 0.19262773,
+          "ordering": 0.70916335
+        },
+        "continuous": {
+          "error": 0.20301109,
+          "ordering": 0.67729084
+        },
+        "binary": {
+          "error": 0.2027608,
+          "ordering": 0.6812749
+        },
+        "linked": {
+          "error": 0.20924062,
+          "ordering": 0.67729084
+        },
+        "external": {
+          "error": 0.23603873,
+          "ordering": 0.5876494
+        }
+      },
+      "gains": {
+        "linked vs clinical": -4.63207737,
+        "linked vs flat": 16.30375088,
+        "linked vs binary": -3.19579915,
+        "linked vs continuous": -3.06856934,
+        "joint vs clinical": 3.8639225,
+        "joint vs tumor": 3.61052869,
+        "joint vs nearby": -1.54292573,
+        "product vs joint": -0.19620281,
+        "clinical vs flat": 20.00899607,
+        "external vs flat": 5.58450713,
+        "continuous vs clinical": -1.51695908,
+        "binary vs clinical": -1.39179911,
+        "tumor vs clinical": 0.26288536,
+        "nearby vs clinical": 5.32469219
+      }
+    },
+    "all": {
+      "people": 103,
+      "plates": 13,
+      "pairs": 3519,
+      "contributing_plates": 10,
+      "distinct_earlier_deaths": 45,
+      "metrics": {
+        "flat": {
+          "error": 0.25,
+          "ordering": 0.5
+        },
+        "clinical": {
+          "error": 0.18312848,
+          "ordering": 0.72406934
+        },
+        "tumor": {
+          "error": 0.18272443,
+          "ordering": 0.72804774
+        },
+        "joint": {
+          "error": 0.1807256,
+          "ordering": 0.73060529
+        },
+        "nearby": {
+          "error": 0.17736263,
+          "ordering": 0.7354362
+        },
+        "product": {
+          "error": 0.18188177,
+          "ordering": 0.73032111
+        },
+        "continuous": {
+          "error": 0.18781761,
+          "ordering": 0.71980676
+        },
+        "binary": {
+          "error": 0.1868016,
+          "ordering": 0.72151179
+        },
+        "linked": {
+          "error": 0.19320278,
+          "ordering": 0.70730321
+        },
+        "external": {
+          "error": 0.24210956,
+          "ordering": 0.56237567
+        }
+      },
+      "gains": {
+        "linked vs clinical": -5.50121827,
+        "linked vs flat": 22.71888742,
+        "linked vs binary": -3.42672959,
+        "linked vs continuous": -2.86723191,
+        "joint vs clinical": 1.31212987,
+        "joint vs tumor": 1.09390552,
+        "joint vs nearby": -1.89609867,
+        "product vs joint": -0.63973589,
+        "clinical vs flat": 26.74860646,
+        "external vs flat": 3.15617684,
+        "continuous vs clinical": -2.56056891,
+        "binary vs clinical": -2.00575681,
+        "tumor vs clinical": 0.22063793,
+        "nearby vs clinical": 3.14852932
+      }
+    },
+    "entry 0": {
+      "people": 114,
+      "plates": 13,
+      "pairs": 348,
+      "contributing_plates": 12,
+      "distinct_earlier_deaths": 56,
+      "metrics": {
+        "flat": {
+          "error": 0.25,
+          "ordering": 0.5
+        },
+        "clinical": {
+          "error": 0.17306873,
+          "ordering": 0.72988506
+        },
+        "tumor": {
+          "error": 0.17158428,
+          "ordering": 0.73275862
+        },
+        "joint": {
+          "error": 0.16733824,
+          "ordering": 0.75287356
+        },
+        "nearby": {
+          "error": 0.16517359,
+          "ordering": 0.77011494
+        },
+        "product": {
+          "error": 0.16727168,
+          "ordering": 0.74712644
+        },
+        "continuous": {
+          "error": 0.17598865,
+          "ordering": 0.72413793
+        },
+        "binary": {
+          "error": 0.17579616,
+          "ordering": 0.72988506
+        },
+        "linked": {
+          "error": 0.18640312,
+          "ordering": 0.69827586
+        },
+        "external": {
+          "error": 0.23781044,
+          "ordering": 0.57902299
+        },
+        "literal": {
+          "error": 0.17206106,
+          "ordering": 0.73563218
+        },
+        "median": {
+          "error": 0.18499813,
+          "ordering": 0.6954023
+        },
+        "parity": {
+          "error": 0.18183559,
+          "ordering": 0.71264368
+        },
+        "weak": {
+          "error": 0.17358001,
+          "ordering": 0.72701149
+        },
+        "strong": {
+          "error": 0.20696914,
+          "ordering": 0.67241379
+        },
+        "reverse": {
+          "error": 0.1756355,
+          "ordering": 0.72988506
+        }
+      },
+      "gains": {
+        "linked vs clinical": -7.70467532,
+        "linked vs flat": 25.43875273,
+        "linked vs binary": -6.03367076,
+        "linked vs continuous": -5.9176927,
+        "joint vs clinical": 3.31111158,
+        "joint vs tumor": 2.474612,
+        "joint vs nearby": -1.31052492,
+        "product vs joint": 0.03977175,
+        "clinical vs flat": 30.77250635,
+        "external vs flat": 4.87582337,
+        "continuous vs clinical": -1.68714269,
+        "binary vs clinical": -1.5759188,
+        "tumor vs clinical": 0.85772495,
+        "nearby vs clinical": 4.56185229,
+        "weak vs clinical": -0.29541761,
+        "strong vs clinical": -19.58782672,
+        "parity vs clinical": -5.06553367,
+        "median vs clinical": -6.89286803,
+        "literal vs clinical": 0.58223798,
+        "reverse vs clinical": -1.4830882
+      }
+    },
+    "entry 3": {
+      "people": 108,
+      "plates": 13,
+      "pairs": 298,
+      "contributing_plates": 11,
+      "distinct_earlier_deaths": 50,
+      "metrics": {
+        "flat": {
+          "error": 0.25,
+          "ordering": 0.5
+        },
+        "clinical": {
+          "error": 0.17595871,
+          "ordering": 0.73154362
+        },
+        "tumor": {
+          "error": 0.1745023,
+          "ordering": 0.7147651
+        },
+        "joint": {
+          "error": 0.17185559,
+          "ordering": 0.72483221
+        },
+        "nearby": {
+          "error": 0.17001587,
+          "ordering": 0.72147651
+        },
+        "product": {
+          "error": 0.1704239,
+          "ordering": 0.74496644
+        },
+        "continuous": {
+          "error": 0.17878855,
+          "ordering": 0.70805369
+        },
+        "binary": {
+          "error": 0.17967093,
+          "ordering": 0.7114094
+        },
+        "linked": {
+          "error": 0.18540649,
+          "ordering": 0.70805369
+        },
+        "external": {
+          "error": 0.23191582,
+          "ordering": 0.60234899
+        },
+        "literal": {
+          "error": 0.1752163,
+          "ordering": 0.73154362
+        },
+        "median": {
+          "error": 0.18578854,
+          "ordering": 0.7114094
+        },
+        "parity": {
+          "error": 0.18235177,
+          "ordering": 0.71812081
+        },
+        "weak": {
+          "error": 0.17614946,
+          "ordering": 0.72483221
+        },
+        "strong": {
+          "error": 0.20209664,
+          "ordering": 0.68456376
+        },
+        "reverse": {
+          "error": 0.18209391,
+          "ordering": 0.73154362
+        }
+      },
+      "gains": {
+        "linked vs clinical": -5.36931667,
+        "linked vs flat": 25.83740506,
+        "linked vs binary": -3.1922549,
+        "linked vs continuous": -3.70154442,
+        "joint vs clinical": 2.33186239,
+        "joint vs tumor": 1.51671934,
+        "joint vs nearby": -1.08208626,
+        "product vs joint": 0.8330765,
+        "clinical vs flat": 29.61651714,
+        "external vs flat": 7.23367173,
+        "continuous vs clinical": -1.60824244,
+        "binary vs clinical": -2.10971431,
+        "tumor vs clinical": 0.82769689,
+        "nearby vs clinical": 3.37740224,
+        "weak vs clinical": -0.10840843,
+        "strong vs clinical": -14.85458196,
+        "parity vs clinical": -3.63327422,
+        "median vs clinical": -5.58644436,
+        "literal vs clinical": 0.42192108,
+        "reverse vs clinical": -3.48672707
+      }
+    },
+    "entry 12": {
+      "people": 90,
+      "plates": 13,
+      "pairs": 173,
+      "contributing_plates": 10,
+      "distinct_earlier_deaths": 32,
+      "metrics": {
+        "flat": {
+          "error": 0.25,
+          "ordering": 0.5
+        },
+        "clinical": {
+          "error": 0.23457655,
+          "ordering": 0.67052023
+        },
+        "tumor": {
+          "error": 0.23695194,
+          "ordering": 0.6416185
+        },
+        "joint": {
+          "error": 0.23403681,
+          "ordering": 0.64739884
+        },
+        "nearby": {
+          "error": 0.22979315,
+          "ordering": 0.63583815
+        },
+        "product": {
+          "error": 0.23348175,
+          "ordering": 0.6300578
+        },
+        "continuous": {
+          "error": 0.23843606,
+          "ordering": 0.64739884
+        },
+        "binary": {
+          "error": 0.23853812,
+          "ordering": 0.65317919
+        },
+        "linked": {
+          "error": 0.25119506,
+          "ordering": 0.63583815
+        },
+        "external": {
+          "error": 0.24321685,
+          "ordering": 0.56069364
+        },
+        "literal": {
+          "error": 0.23457655,
+          "ordering": 0.67052023
+        },
+        "median": {
+          "error": 0.24352475,
+          "ordering": 0.62427746
+        },
+        "parity": {
+          "error": 0.25423697,
+          "ordering": 0.60115607
+        },
+        "weak": {
+          "error": 0.23540615,
+          "ordering": 0.66473988
+        },
+        "strong": {
+          "error": 0.27359239,
+          "ordering": 0.59537572
+        },
+        "reverse": {
+          "error": 0.23262602,
+          "ordering": 0.67052023
+        }
+      },
+      "gains": {
+        "linked vs clinical": -7.08447066,
+        "linked vs flat": -0.47802333,
+        "linked vs binary": -5.30604422,
+        "linked vs continuous": -5.35112045,
+        "joint vs clinical": 0.2300915,
+        "joint vs tumor": 1.23026381,
+        "joint vs nearby": -1.84673193,
+        "product vs joint": 0.23717014,
+        "clinical vs flat": 6.16937945,
+        "external vs flat": 2.71325907,
+        "continuous vs clinical": -1.64530781,
+        "binary vs clinical": -1.68881706,
+        "tumor vs clinical": -1.01263034,
+        "nearby vs clinical": 2.03916551,
+        "weak vs clinical": -0.35365734,
+        "strong vs clinical": -16.63245369,
+        "parity vs clinical": -8.38123879,
+        "median vs clinical": -3.81461792,
+        "literal vs clinical": 0.0,
+        "reverse vs clinical": 0.83151049
+      }
+    },
+    "end 36": {
+      "people": 103,
+      "plates": 13,
+      "pairs": 200,
+      "contributing_plates": 10,
+      "distinct_earlier_deaths": 33,
+      "metrics": {
+        "flat": {
+          "error": 0.25,
+          "ordering": 0.5
+        },
+        "clinical": {
+          "error": 0.17456048,
+          "ordering": 0.705
+        },
+        "tumor": {
+          "error": 0.17401064,
+          "ordering": 0.715
+        },
+        "joint": {
+          "error": 0.16381481,
+          "ordering": 0.76
+        },
+        "nearby": {
+          "error": 0.15960589,
+          "ordering": 0.76
+        },
+        "product": {
+          "error": 0.16489404,
+          "ordering": 0.76
+        },
+        "continuous": {
+          "error": 0.17785169,
+          "ordering": 0.705
+        },
+        "binary": {
+          "error": 0.17996493,
+          "ordering": 0.705
+        },
+        "linked": {
+          "error": 0.18659111,
+          "ordering": 0.725
+        },
+        "external": {
+          "error": 0.23455742,
+          "ordering": 0.5925
+        }
+      },
+      "gains": {
+        "linked vs clinical": -6.89195683,
+        "linked vs flat": 25.36355548,
+        "linked vs binary": -3.6819271,
+        "linked vs continuous": -4.91388055,
+        "joint vs clinical": 6.15584541,
+        "joint vs tumor": 5.85931941,
+        "joint vs nearby": -2.63706507,
+        "product vs joint": -0.6588117,
+        "clinical vs flat": 30.17580861,
+        "external vs flat": 6.17703112,
+        "continuous vs clinical": -1.88542857,
+        "binary vs clinical": -3.09603595,
+        "tumor vs clinical": 0.31498179,
+        "nearby vs clinical": 8.56699329
+      }
+    },
+    "end inf": {
+      "people": 103,
+      "plates": 13,
+      "pairs": 317,
+      "contributing_plates": 12,
+      "distinct_earlier_deaths": 66,
+      "metrics": {
+        "flat": {
+          "error": 0.25,
+          "ordering": 0.5
+        },
+        "clinical": {
+          "error": 0.20813163,
+          "ordering": 0.67507886
+        },
+        "tumor": {
+          "error": 0.20623758,
+          "ordering": 0.65930599
+        },
+        "joint": {
+          "error": 0.20126681,
+          "ordering": 0.68769716
+        },
+        "nearby": {
+          "error": 0.19977497,
+          "ordering": 0.68454259
+        },
+        "product": {
+          "error": 0.1989767,
+          "ordering": 0.68138801
+        },
+        "continuous": {
+          "error": 0.20993432,
+          "ordering": 0.66246057
+        },
+        "binary": {
+          "error": 0.20982219,
+          "ordering": 0.65930599
+        },
+        "linked": {
+          "error": 0.21816284,
+          "ordering": 0.63722397
+        },
+        "external": {
+          "error": 0.23946434,
+          "ordering": 0.57413249
+        }
+      },
+      "gains": {
+        "linked vs clinical": -4.81964447,
+        "linked vs flat": 12.7348645,
+        "linked vs binary": -3.9751047,
+        "linked vs continuous": -3.91957042,
+        "joint vs clinical": 3.29830778,
+        "joint vs tumor": 2.4102136,
+        "joint vs nearby": -0.74675909,
+        "product vs joint": 1.13785096,
+        "clinical vs flat": 16.74734642,
+        "external vs flat": 4.21426297,
+        "continuous vs clinical": -0.86612565,
+        "binary vs clinical": -0.81225191,
+        "tumor vs clinical": 0.9100278,
+        "nearby vs clinical": 4.01508387
+      }
+    }
+  },
+  "omissions": {
+    "linked vs clinical": [
+      -7.84456535,
+      -1.29487947
+    ],
+    "linked vs flat": [
+      14.23721946,
+      25.71213585
+    ],
+    "linked vs binary": [
+      -7.32449856,
+      -0.46097101
+    ],
+    "linked vs continuous": [
+      -7.69708971,
+      0.6628452
+    ],
+    "joint vs clinical": [
+      0.03600763,
+      8.26159576
+    ],
+    "joint vs tumor": [
+      0.98333257,
+      6.06922604
+    ],
+    "joint vs nearby": [
+      -1.90614411,
+      -1.07683403
+    ],
+    "product vs joint": [
+      -0.98868382,
+      0.88501861
+    ],
+    "clinical vs flat": [
+      15.33354797,
+      28.65604646
+    ],
+    "external vs flat": [
+      4.79695514,
+      7.37197254
+    ],
+    "continuous vs clinical": [
+      -2.03839865,
+      -0.13693559
+    ],
+    "binary vs clinical": [
+      -2.39904693,
+      -0.48457417
+    ],
+    "tumor vs clinical": [
+      -0.9567328,
+      2.61573771
+    ],
+    "nearby vs clinical": [
+      1.90582399,
+      9.23894172
+    ]
+  },
+  "met": {
+    "transfer": false,
+    "joint": false,
+    "product": false
+  }
+}

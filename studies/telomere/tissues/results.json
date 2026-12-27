@@ -1,0 +1,489 @@
+{
+  "plan": "788d43088ac87f1243188bcd23ff52666c07c86de545646c477c62cd47d2adf8",
+  "calibration_train": 482,
+  "calibration_test": 463,
+  "paired_train": 144,
+  "pair_passed": false,
+  "shared_passed": false,
+  "main": {
+    "donors": 154,
+    "targets": {
+      "colon": {
+        "n": 98,
+        "rmse": {
+          "nuisance": 0.2993524,
+          "blood": 0.2978815,
+          "skin": 0.2997574,
+          "pair": 0.296665,
+          "direct_blood": 0.3011848,
+          "direct_skin": 0.2993586,
+          "direct_pair": 0.3005226,
+          "quadratic": 0.3010989
+        },
+        "gain": [
+          1.7873967,
+          -7.2961733,
+          9.5308714
+        ]
+      },
+      "pancreas": {
+        "n": 93,
+        "rmse": {
+          "nuisance": 0.3952494,
+          "blood": 0.3883361,
+          "skin": 0.382328,
+          "pair": 0.37836,
+          "direct_blood": 0.3906189,
+          "direct_skin": 0.3815615,
+          "direct_pair": 0.3771112,
+          "quadratic": 0.3807993
+        },
+        "gain": [
+          8.3636049,
+          1.5879157,
+          15.6021768
+        ]
+      },
+      "lung": {
+        "n": 98,
+        "rmse": {
+          "nuisance": 0.2307765,
+          "blood": 0.2253969,
+          "skin": 0.228298,
+          "pair": 0.2220682,
+          "direct_blood": 0.2305406,
+          "direct_skin": 0.2371021,
+          "direct_pair": 0.23616,
+          "quadratic": 0.3454712
+        },
+        "gain": [
+          7.4045826,
+          -1.2125943,
+          15.968614
+        ]
+      },
+      "esophagus": {
+        "n": 95,
+        "rmse": {
+          "nuisance": 0.3514594,
+          "blood": 0.3495622,
+          "skin": 0.3518634,
+          "pair": 0.3476677,
+          "direct_blood": 0.3522469,
+          "direct_skin": 0.3507124,
+          "direct_pair": 0.3493933,
+          "quadratic": 0.3492996
+        },
+        "gain": [
+          2.1460051,
+          -6.2322321,
+          11.4807568
+        ]
+      },
+      "stomach": {
+        "n": 83,
+        "rmse": {
+          "nuisance": 0.3547982,
+          "blood": 0.3524358,
+          "skin": 0.3976753,
+          "pair": 0.3751299,
+          "direct_blood": 0.352337,
+          "direct_skin": 0.3523723,
+          "direct_pair": 0.3523441,
+          "quadratic": 0.3515747
+        },
+        "gain": [
+          -11.7893685,
+          -27.6361873,
+          1.6984909
+        ]
+      }
+    },
+    "normalized_mse": {
+      "nuisance": 1.0,
+      "blood": 0.9770805,
+      "skin": 1.0351264,
+      "pair": 0.9841756,
+      "direct_blood": 0.9955207,
+      "direct_skin": 0.993935,
+      "direct_pair": 0.9879698,
+      "quadratic": 1.2301143
+    },
+    "gain_over": {
+      "nuisance": [
+        1.5824442,
+        -3.9726691,
+        6.8790386
+      ],
+      "blood": [
+        -0.7261517,
+        -5.780139,
+        3.7618356
+      ],
+      "skin": [
+        4.9221829,
+        1.5288694,
+        8.9486189
+      ],
+      "direct_blood": [
+        1.1396188,
+        -5.4012335,
+        6.5148367
+      ],
+      "direct_skin": [
+        0.9819041,
+        -3.9358552,
+        5.5157426
+      ],
+      "direct_pair": [
+        0.3840467,
+        -4.9020688,
+        4.9128283
+      ],
+      "quadratic": [
+        19.9931649,
+        -0.8578004,
+        43.6140701
+      ]
+    },
+    "omit": {
+      "colon": 1.531206,
+      "pancreas": -0.112846,
+      "lung": 0.1269096,
+      "esophagus": 1.4415539,
+      "stomach": 4.9253973
+    }
+  },
+  "slopes": {
+    "colon": {
+      "blood": 0.115551,
+      "skin": 0.1905659,
+      "pair": 0.2380488
+    },
+    "pancreas": {
+      "blood": 0.1030679,
+      "skin": 0.1849308,
+      "pair": 0.2342913
+    },
+    "lung": {
+      "blood": 0.1459088,
+      "skin": 0.2140693,
+      "pair": 0.2923464
+    },
+    "esophagus": {
+      "blood": 0.1047057,
+      "skin": 0.2022478,
+      "pair": 0.2463249
+    },
+    "stomach": {
+      "blood": 0.1379328,
+      "skin": 0.2312993,
+      "pair": 0.3005812
+    }
+  },
+  "no_container": {
+    "donors": 154,
+    "targets": {
+      "colon": {
+        "n": 98,
+        "rmse": {
+          "nuisance": 0.313727,
+          "blood": 0.3114446,
+          "skin": 0.3077023,
+          "pair": 0.3060934,
+          "direct_blood": 0.3158262,
+          "direct_skin": 0.3103567,
+          "direct_pair": 0.309843,
+          "quadratic": 0.3254701
+        },
+        "gain": [
+          4.8072342,
+          -3.1992705,
+          12.1317598
+        ]
+      },
+      "pancreas": {
+        "n": 93,
+        "rmse": {
+          "nuisance": 0.393092,
+          "blood": 0.3863879,
+          "skin": 0.3807882,
+          "pair": 0.3760016,
+          "direct_blood": 0.3881049,
+          "direct_skin": 0.3808117,
+          "direct_pair": 0.3764903,
+          "quadratic": 0.379204
+        },
+        "gain": [
+          8.5063255,
+          1.4518095,
+          16.0063175
+        ]
+      },
+      "lung": {
+        "n": 98,
+        "rmse": {
+          "nuisance": 0.2423256,
+          "blood": 0.2351843,
+          "skin": 0.2408615,
+          "pair": 0.2313339,
+          "direct_blood": 0.2406895,
+          "direct_skin": 0.2475296,
+          "direct_pair": 0.2459545,
+          "quadratic": 0.2456522
+        },
+        "gain": [
+          8.866063,
+          -0.4216895,
+          17.8024937
+        ]
+      },
+      "esophagus": {
+        "n": 95,
+        "rmse": {
+          "nuisance": 0.3507257,
+          "blood": 0.3474243,
+          "skin": 0.3523137,
+          "pair": 0.3447801,
+          "direct_blood": 0.3488991,
+          "direct_skin": 0.3500802,
+          "direct_pair": 0.3472582,
+          "quadratic": 0.354049
+        },
+        "gain": [
+          3.3617048,
+          -5.9092958,
+          13.9083061
+        ]
+      },
+      "stomach": {
+        "n": 83,
+        "rmse": {
+          "nuisance": 0.365099,
+          "blood": 0.3625985,
+          "skin": 0.4100085,
+          "pair": 0.38293,
+          "direct_blood": 0.3629744,
+          "direct_skin": 0.3630009,
+          "direct_pair": 0.3629767,
+          "quadratic": 0.3812634
+        },
+        "gain": [
+          -10.0063171,
+          -25.7216685,
+          3.9649785
+        ]
+      }
+    },
+    "normalized_mse": {
+      "nuisance": 1.0,
+      "blood": 0.9722449,
+      "skin": 1.0317027,
+      "pair": 0.96893,
+      "direct_blood": 0.9905527,
+      "direct_skin": 0.9890797,
+      "direct_pair": 0.9783232,
+      "quadratic": 1.0288087
+    },
+    "gain_over": {
+      "nuisance": [
+        3.1070021,
+        -2.4591122,
+        8.7029101
+      ],
+      "blood": [
+        0.3409566,
+        -4.5816397,
+        4.9939747
+      ],
+      "skin": [
+        6.0843795,
+        2.2122116,
+        10.7148837
+      ],
+      "direct_blood": [
+        2.1828977,
+        -4.354826,
+        7.7483973
+      ],
+      "direct_skin": [
+        2.0372209,
+        -2.8118911,
+        6.7359202
+      ],
+      "direct_pair": [
+        0.9601379,
+        -3.9297809,
+        5.4412676
+      ],
+      "quadratic": [
+        5.8202028,
+        0.2703249,
+        11.985989
+      ]
+    },
+    "omit": {
+      "colon": 2.681944,
+      "pancreas": 1.7571712,
+      "lung": 1.6672368,
+      "esophagus": 3.0433264,
+      "stomach": 6.3853318
+    }
+  },
+  "distinct": {
+    "donors": 154,
+    "targets": {
+      "colon": {
+        "n": 98,
+        "rmse": {
+          "nuisance": 0.2993524,
+          "blood": 0.2978778,
+          "skin": 0.2998478,
+          "pair": 0.2967066,
+          "direct_blood": 0.3006157,
+          "direct_skin": 0.2988015,
+          "direct_pair": 0.2999636,
+          "quadratic": 0.3005343
+        },
+        "gain": [
+          1.7598598,
+          -7.4780148,
+          9.628292
+        ]
+      },
+      "pancreas": {
+        "n": 93,
+        "rmse": {
+          "nuisance": 0.3952494,
+          "blood": 0.3883834,
+          "skin": 0.3823423,
+          "pair": 0.3784117,
+          "direct_blood": 0.3906189,
+          "direct_skin": 0.3815615,
+          "direct_pair": 0.3771112,
+          "quadratic": 0.3807993
+        },
+        "gain": [
+          8.3385738,
+          1.5908723,
+          15.5499579
+        ]
+      },
+      "lung": {
+        "n": 98,
+        "rmse": {
+          "nuisance": 0.2307765,
+          "blood": 0.2254176,
+          "skin": 0.2282785,
+          "pair": 0.2220718,
+          "direct_blood": 0.2305406,
+          "direct_skin": 0.2371021,
+          "direct_pair": 0.23616,
+          "quadratic": 0.3454712
+        },
+        "gain": [
+          7.4016133,
+          -1.185962,
+          15.9521695
+        ]
+      },
+      "esophagus": {
+        "n": 95,
+        "rmse": {
+          "nuisance": 0.3514594,
+          "blood": 0.3496056,
+          "skin": 0.3517258,
+          "pair": 0.3476296,
+          "direct_blood": 0.3528303,
+          "direct_skin": 0.3511675,
+          "direct_pair": 0.3498665,
+          "quadratic": 0.3492851
+        },
+        "gain": [
+          2.1674421,
+          -5.9952677,
+          11.3096996
+        ]
+      },
+      "stomach": {
+        "n": 83,
+        "rmse": {
+          "nuisance": 0.3547982,
+          "blood": 0.3524273,
+          "skin": 0.397511,
+          "pair": 0.3749857,
+          "direct_blood": 0.352337,
+          "direct_skin": 0.3523723,
+          "direct_pair": 0.3523441,
+          "quadratic": 0.3515747
+        },
+        "gain": [
+          -11.7034403,
+          -27.498615,
+          1.7376167
+        ]
+      }
+    },
+    "normalized_mse": {
+      "nuisance": 1.0,
+      "blood": 0.9771972,
+      "skin": 1.0348636,
+      "pair": 0.9840719,
+      "direct_blood": 0.9954223,
+      "direct_skin": 0.9937084,
+      "direct_pair": 0.9877564,
+      "quadratic": 1.2293398
+    },
+    "gain_over": {
+      "nuisance": [
+        1.5928097,
+        -3.9441751,
+        6.8790493
+      ],
+      "blood": [
+        -0.7035104,
+        -5.7398404,
+        3.7631569
+      ],
+      "skin": [
+        4.9080539,
+        1.5194764,
+        8.9057336
+      ],
+      "direct_blood": [
+        1.1402585,
+        -5.3201863,
+        6.4355865
+      ],
+      "direct_skin": [
+        0.9697476,
+        -3.9063746,
+        5.4968239
+      ],
+      "direct_pair": [
+        0.3730189,
+        -4.8820045,
+        4.8514089
+      ],
+      "quadratic": [
+        19.9511879,
+        -0.8660504,
+        43.588579
+      ]
+    },
+    "omit": {
+      "colon": 1.5510472,
+      "pancreas": -0.0936313,
+      "lung": 0.1406088,
+      "esophagus": 1.4491516,
+      "stomach": 4.9168722
+    }
+  },
+  "swaps": {
+    "donors": 107,
+    "pairs": 329,
+    "matched": 0.9718807,
+    "swapped": 1.0933256,
+    "gain": 11.107848
+  }
+}

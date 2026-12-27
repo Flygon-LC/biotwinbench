@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The shared reading · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.2s}
+*{box-sizing:border-box}
+:root{--fg:#143933;--muted:#486561;--line:#d4dfd8;--teal:#006c5c;--rust:#9b432c;--paper:#f7f7ef;--zero:50%}
+body{margin:0;background:var(--paper);color:var(--fg);font:16px/1.45 system-ui,sans-serif}
+main,header,footer{max-width:870px;margin:auto;padding:0 22px}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:20px}
+header{font-size:16px;font-weight:700;letter-spacing:-.6px}
+header em{font:11px ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+header strong:before{display:inline-block;content:"";width:5px;height:14px;transform:rotate(26deg);border-radius:2px;box-shadow:8px -2px 0 #81af91;margin-right:17px;background:var(--teal)}
+h1,h2,p{margin:0}h1,h2{font:normal clamp(37px,6.2vw,64px)/1.02 Georgia,serif;letter-spacing:-.046em;text-wrap:balance}
+h1{padding:24px 0 16px;border-top:1px solid var(--line)}h2{font-size:clamp(26px,4vw,36px);margin:27px 0 10px}
+p{max-width:72ch;color:var(--muted);text-wrap:pretty}
+.intro{max-width:66ch;font-size:clamp(16px,2.25vw,19px);margin-bottom:22px}
+.box{padding:22px 28px;border-radius:18px;border:1px solid var(--line);background:#fffefa;box-shadow:0 12px 38px -20px #173f3730}
+.label,.tabs{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.label{font-weight:650;font-size:18px;letter-spacing:-.4px}
+.tabs{display:none;gap:1px;border-radius:10px;padding:3px;background:#edf0e8;position:relative;isolation:isolate}
+.live .tabs{display:flex}
+button{flex:1;white-space:nowrap;background:transparent;position:relative;border:none;font:600 14px/1 system-ui;color:var(--fg);padding:12px 10px;cursor:pointer}
+button:before{content:"";position:absolute;inset:0;background:#16483f;border-radius:8px;opacity:0;z-index:-1;transition:opacity .18s}
+button[aria-pressed=true]{color:#fff}button[aria-pressed=true]:before{opacity:1}
+button:focus-visible{outline:3px solid #ce873e;border-radius:8px}
+.panels{display:grid}article{grid-area:1 / 1;transition:opacity .18s ease-out,transform .2s;align-self:stretch}
+article:not(:first-child){visibility:hidden}
+.live article{visibility:visible}
+article:not(.on):not(:first-child),.live article:not(.on){opacity:0;transform:translateY(4px);pointer-events:none}
+
+header{view-transition-name:masthead}
+article{background:#fffefa}.on{z-index:1;transition-timing-function:ease-in}
+.score{display:flex;align-items:center;gap:16px;margin:20px 0 15px}
+.score strong{font:normal clamp(42px,7vw,60px)/1 Georgia,serif;color:var(--teal);letter-spacing:-2px;white-space:nowrap}
+.score small{font:normal 24px/1 Georgia,serif;color:var(--muted)}
+.score p{font-size:15px;max-width:53ch}
+.key{font-size:14px;margin-top:16px}
+.dark{background:#173b35;color:white;padding:22px 26px;margin:26px 0;border-radius:17px}
+.dark h2{margin-top:0}
+.dark p{color:#e3ebe2;font-size:15px}
+.tests{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:16px 0}
+.tests div{display:grid;grid-template-rows:subgrid;grid-row:span 3;gap:6px;border-top:1px solid #60887c;padding-block:9px;font-size:14px}
+.tests b{display:block;font:32px/1.2 Georgia,serif;color:#b7f0c9}
+.tests div+div b{color:#ffd8b9}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+td,th{border-bottom:1px solid var(--line);text-align:right;padding:8px}
+tr>*:first-child{text-align:left}
+.caption{margin:15px 0;font-size:14px}
+footer{justify-content:flex-start;flex-wrap:wrap;margin-top:25px;border-top:1px solid var(--line);font-size:14px;gap:18px}
+a{color:var(--teal);text-underline-offset:3px}
+@media(max-width:750px){
+  header,main,footer{padding-inline:14px}header{padding-block:14px}.box,.dark{padding:16px 13px}
+
+  .live .tabs{display:grid;width:100%;grid-template-columns:repeat(2,1fr)}
+  button{font-size:14px;padding:13px 0}.key,.caption{font-size:13px}
+  .score{display:block;margin:12px 0}.score p{font-size:14px;margin-top:6px}
+  h1{padding:18px 0 12px}.intro{margin-bottom:16px}td,th{padding:7px 2px;font-size:12px}.tests b{font-size:clamp(18px,5.8vw,28px)}.tests div{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){main{animation:enter .2s ease-out}@keyframes enter{from{opacity:0;transform:translateY(4px)}}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}::view-transition-group(*){animation:none}}
+
+.plot{display:grid;gap:13px}
+.metric{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;font-variant-numeric:tabular-nums}
+.rail{position:relative;background:#ecf0e9;height:10px;border-radius:3px;margin-top:5px}
+.rail i{display:block;height:100%;background:#16715f;border-radius:3px}
+.rail i{position:absolute;top:0}.rail i.bad{background:#ac5636}.bad strong{color:#9b432c}
+.chance .rail:after{content:"";position:absolute;left:50%;top:-3px;height:16px;border-left:2px solid #262c25}
+.output{margin-top:15px;font-size:15px}
+.demo{display:none}.live .demo{display:block}
+.sandbox{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;margin:18px 0 12px}
+.sandbox span{font-variant-numeric:tabular-nums}
+.sandbox input{width:100%;min-width:40px;accent-color:#17614e;margin:0}
+.split{height:19px;background:#4c6662;border-radius:4px;overflow:hidden}
+.split i{display:block;height:100%;background:#c1e4bf;transition:transform .18s;transform:scaleX(.5);transform-origin:left}
+.share{display:flex;justify-content:space-between;margin:10px 0 6px;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.share{color:#fff}.demo input{accent-color:#b7f0c9}.demo label{color:white}.demo .metric{margin:15px 0 5px;display:grid;grid-template-columns:1fr auto}.demo .share>span .readout{font-size:19px;min-width:3em}.demo .readout{font-size:26px;color:#b7f0c9}.dark .caption{font-size:14px}
+.readout{display:inline-grid;min-width:3.9em;text-align:right}
+.readout b{grid-area:1 / 1;transition:opacity .16s ease-out}
+.readout b+ b{opacity:0}
+@media(max-width:550px){.metric,.output,.share,.sandbox{font-size:14px}.score strong{font-size:40px}header em{font-size:10px}}
+
+.rail i.neutral{background:#7d9c97}.rail i.oracle{background:#b07432}
+.rail{height:13px}.metric b{font-size:16px}.score strong{font-size:clamp(42px,6.8vw,60px)}.output b{white-space:nowrap}
+.dark .readout{font:normal 22px/1.3 ui-monospace,monospace}
+.dark .caption{font-size:14px}
+@media(max-width:400px){.metric{font-size:13px}.tabs button{font-size:13px}.output{font-size:14px}}
+html:not(.live) .panels{display:block}html:not(.live) article:not(:first-child){visibility:visible;opacity:1;transform:none;border-top:1px solid var(--line);margin-top:14px;padding-top:10px}.sequence{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-block:0 22px}
+.sequence>div{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;align-items:center}
+.sequence small{grid-column:1/5;font-weight:650;font-size:14px}
+.sequence b{display:block;text-align:center;background:#e2e7dd;padding:4px 0;border-radius:4px}
+.sequence .given{background:#b5dbc6}.sequence .later{background:#f6d2a7}
+.sequence .joint{background:linear-gradient(116deg,#b5dbc6 49%,#f6d2a7 51%)}
+.sequence span{font-size:12px;color:var(--muted);text-align:center}
+.sequence .start{grid-column:1/3}.sequence .end{grid-column:3/5}.sequence .middle{grid-column:2/4}.sequence .third{grid-column:3/5}
+@media(max-width:520px){.sequence{gap:12px}.sequence span{font-size:11px}.metric{font-size:13px}.sequence small{font-size:13px}}
+@media(max-width:370px){.metric{font-size:12px}.metric b{font-size:13px}}
+</style>
+
+
+<header><strong>TeloBench</strong><em>Research / 58</em></header>
+<main>
+<h1>Shuffle the visits. The forecast still wins.</h1>
+<p class="intro">If one reading is unusually high, the rise into that visit looks bigger and the change after it looks smaller. A rule that bets on a reversal can beat a simple baseline even after we scramble time.</p>
+<div class="sequence">
+<div><small>Shared reading</small><b>1</b><b class="given">2</b><b class="joint">3</b><b class="later">4</b><span class="middle">Input 2 → 3</span><span class="third">Target 3 → 4</span></div>
+<div><small>Separate readings</small><b class="given">1</b><b class="given">2</b><b class="later">3</b><b class="later">4</b><span class="start">Input 1 → 2</span><span class="end">Target 3 → 4</span></div>
+</div>
+<section class="box">
+<div class="label">Error reduction<div class="tabs" role="group" aria-label="Choose comparison">
+<button>Sweden</button><button>California</button><button>Telomeres</button><button>Full history</button>
+</div></div>
+<div class="panels" aria-live="polite"><article><div class="score"><strong>+13.8%</strong><p>average gain after scrambling. Sweden, nine measures including blood telomeres, four DNA methylation clocks and four measures of health and function.</p></div><div class="plot"><div class="chance"><div class="metric"><span>Shared reading · observed</span><b>+12.3%</b></div><div class="rail" aria-hidden="true"><i class="" style="left:50%;width:22.10153384976472%"></i></div></div><div class="chance"><div class="metric"><span>Shared reading · shuffled</span><b>+13.8%</b></div><div class="rail" aria-hidden="true"><i class="" style="left:50%;width:24.902949807496057%"></i></div></div><div class="chance"><div class="metric"><span>Separate readings · observed</span><b>−16.1%</b></div><div class="rail" aria-hidden="true"><i class="bad" style="left:20.98314852468837%;width:29.01685147531163%"></i></div></div><div class="chance"><div class="metric"><span>Separate readings · shuffled</span><b>−15.5%</b></div><div class="rail" aria-hidden="true"><i class="bad" style="left:22.083558491659467%;width:27.916441508340533%"></i></div></div></div><p class="output">The rule beat the timing and demographic model on average in 199 of 199 shuffles with a shared reading, and 0 of 199 without.</p></article><article><div class="score"><strong>+23.5%</strong><p>average gain after scrambling. California, 321 participants with four visits. We used grip strength, lean mass and fat mass.</p></div><div class="plot"><div class="chance"><div class="metric"><span>Shared reading · observed</span><b>+3.4%</b></div><div class="rail" aria-hidden="true"><i class="" style="left:50%;width:6.164930493271415%"></i></div></div><div class="chance"><div class="metric"><span>Shared reading · shuffled</span><b>+23.5%</b></div><div class="rail" aria-hidden="true"><i class="" style="left:50%;width:42.340393989662154%"></i></div></div><div class="chance"><div class="metric"><span>Separate readings · observed</span><b>−19.6%</b></div><div class="rail" aria-hidden="true"><i class="bad" style="left:14.78901731285584%;width:35.21098268714416%"></i></div></div><div class="chance"><div class="metric"><span>Separate readings · shuffled</span><b>−15.6%</b></div><div class="rail" aria-hidden="true"><i class="bad" style="left:21.90114070430952%;width:28.09885929569048%"></i></div></div></div><p class="output">The rule beat the timing and demographic model on average in 199 of 199 shuffles with a shared reading, and 0 of 199 without.</p></article><article><div class="score"><strong>+16.9%</strong><p>against demographics and timing for blood telomere change in 163 people in Sweden. The result depends on what the comparison knows.</p></div><div class="plot"><div class="chance"><div class="metric"><span>Shared · versus timing</span><b>+16.9%</b></div><div class="rail" aria-hidden="true"><i class="" style="left:50%;width:30.413623430451885%"></i></div></div><div class="chance"><div class="metric"><span>Separate · versus timing</span><b>−15.7%</b></div><div class="rail" aria-hidden="true"><i class="bad" style="left:21.709677387575343%;width:28.290322612424657%"></i></div></div><div class="chance"><div class="metric"><span>Shared · versus last reading model</span><b>+7.9%</b></div><div class="rail" aria-hidden="true"><i class="" style="left:50%;width:14.278901786176286%"></i></div></div><div class="chance"><div class="metric"><span>Shared · versus full history</span><b>−12.1%</b></div><div class="rail" aria-hidden="true"><i class="bad" style="left:28.18179770368749%;width:21.81820229631251%"></i></div></div></div><p class="output">Using the shared reading lost to a model fitted on the three earlier readings on average. The uncertainty range includes both wins and losses.</p></article><article><div class="score"><strong>3 → 4</strong><p>is always the target. The rule predicts a partial reversal of the earlier change. Here it competes with models allowed to learn from all three earlier readings.</p></div><div class="plot"><div class="chance"><div class="metric"><span>Sweden · visits 2 → 3</span><b>−6.7%</b></div><div class="rail" aria-hidden="true"><i class="bad" style="left:37.87304644849561%;width:12.126953551504393%"></i></div></div><div class="chance"><div class="metric"><span>Sweden · visits 1 → 3</span><b>−7.1%</b></div><div class="rail" aria-hidden="true"><i class="bad" style="left:37.167895774377556%;width:12.832104225622444%"></i></div></div><div class="chance"><div class="metric"><span>California · visits 2 → 3</span><b>−6.6%</b></div><div class="rail" aria-hidden="true"><i class="bad" style="left:38.1653655486315%;width:11.834634451368498%"></i></div></div><div class="chance"><div class="metric"><span>California · visits 1 → 3</span><b>−14.2%</b></div><div class="rail" aria-hidden="true"><i class="bad" style="left:24.47389146836284%;width:25.52610853163716%"></i></div></div></div><p class="output">Both versions use visit three. Neither beat the full history model on average in either cohort. All four resampling ranges include zero.</p></article></div>
+</section>
+<p class="caption">Right means lower squared error. Left means higher error. The target is the rate of change from visit three to four. Each shuffle rearranges the four values within each person before we refit the models.</p>
+<section class="dark">
+<h2>Try it with no time order</h2>
+<p>Imagine four equally spaced visits in random order. Predict that some fraction of the previous change will reverse. At 39%, the fraction used in this study, the arithmetic alone produces a gain.</p>
+<div class="demo">
+<div class="sandbox"><label for="weight">Reversal</label><input id="weight" type="range" min="0" max="100" value="39" step="1"></div>
+<div class="share"><span>Fraction predicted</span><span class="readout"><b>39%</b><b></b></span></div>
+<div class="metric">Shared reading<span class="readout"><b></b><b></b></span></div>
+<div class="metric">Separate readings<span class="readout"><b></b><b></b></span></div>
+</div>
+<div class="tests"><div><span>Shared at 39%</span><b>+23.79%</b><span>Lower error</span></div><div><span>Separate at 39%</span><b>−15.21%</b><span>Higher error</span></div></div>
+<p>These are exact changes in expected squared error against always predicting zero change. The cohort results above use fitted baselines and the study visit intervals.</p>
+</section>
+<h2>What happens with real visits?</h2>
+<p>Across the nine Swedish measures in their original order, the shared rule cut error by 12.3% against a model using age, sex and timing. Against a model using the full history, it increased error by 6.7%. A gain over timing alone cannot establish that the rule learned how people age.</p>
+<h2>Did other measurements help?</h2>
+<p>We also tested 52 connections between different measures in Sweden. None cut error by 5% against both history models. The data leave room for weaker links.</p>
+<p class="caption">Retrospective research. The Swedish study measured blood telomere ratios. The California study tested physical measurements only. The shuffles do not estimate the share of the observed effect due to measurement error. No leaderboard changes.</p>
+</main>
+<footer><a href="README.md">Methods and replay</a><a href="check_order.py">Offline checker</a><a href="https://elifesciences.org/articles/51507">Swedish study</a><a href="https://data.mendeley.com/datasets/pfxd9j49xg/4">California study</a></footer>
+<script>
+const tabs=[...document.querySelectorAll('button')],frames=[...document.querySelectorAll('article')];
+function choose(i){
+ tabs.forEach((tab,j)=>{
+ tab.setAttribute('aria-pressed',String(i===j));
+ frames[j].classList.toggle('on',i===j);
+ frames[j].setAttribute('aria-hidden',String(i!==j));
+ });
+
+}
+
+let layer=0;
+
+const input=document.querySelector('#weight'),values=[...document.querySelectorAll('.readout')];
+function adjust(){
+ const j=Number(input.value),p=j/100;
+ const gain=x=>(100*x).toFixed(2).replace("-","−")+"%";
+ const labels=[j+"%",gain(p-p*p),gain(-p*p)];
+ layer=1-layer;
+ values.forEach((v,i)=>{
+  v.children[layer].textContent=labels[i];
+  v.children[layer].style.opacity=1;
+  v.children[1-layer].style.opacity=0;
+  v.children[layer].setAttribute('aria-hidden','false');
+  v.children[1-layer].setAttribute('aria-hidden','true');
+ });
+ input.setAttribute('aria-valuetext',labels[0]+", shared gain "+labels[1]+", separate gain "+labels[2]);
+}
+input.addEventListener('input',adjust);
+tabs.forEach((b,j)=>b.addEventListener("click",()=>choose(j)));
+choose(0);adjust();
+document.documentElement.classList.add('live');
+</script>
+</html>

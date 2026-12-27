@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When two clocks disagree · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+:root{color:#192d44;background:#f7f8f5;font:16px/1.55 system-ui,sans-serif;--teal:#006960;--line:#bbc8cc;--muted:#465d70}
+body{width:min(92%,950px);margin:22px auto 48px}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer,.cap{font:600 12px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.05em}
+header{padding-bottom:14px;border-bottom:1px solid}
+footer{padding-top:18px;border-top:1px solid;margin-top:32px;gap:18px}
+main{animation:enter .2s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(5px)}}
+a,.cap{color:var(--teal)}
+.cap{margin:26px 0 12px}
+h1,h2{font:normal clamp(40px,6.6vw,67px)/1 Georgia,serif;letter-spacing:-.045em;margin:0 0 16px;text-wrap:balance}
+h2{font-size:clamp(28px,4.5vw,37px);margin-top:30px}
+h3{font-size:17px;margin:0}
+p{max-width:48em;margin:10px 0 16px}
+small{display:block;color:var(--muted);font-size:14px;line-height:1.48}
+figure{margin:22px 0;background:white;border:1px solid var(--line);padding:clamp(12px,2.5vw,24px)}
+.graph,.controls{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:24px}
+svg{width:100%;display:block;font:14px system-ui,sans-serif;overflow:visible}
+.box{padding:10px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.key{display:inline-block;vertical-align:middle;margin-right:8px}
+.key i{display:inline-block;width:10px;height:10px;background:currentColor}
+.box:nth-child(1) i{border-radius:50%}.box:nth-child(3) i{transform:rotate(45deg)}
+#factor,.num{overflow:hidden;align-items:center}.num{display:grid;position:relative;font:normal 32px/1.2 Georgia,serif;letter-spacing:-.03em;min-height:39px}
+#factor span,.num span{grid-area:1/1;white-space:nowrap}
+.controls{display:none;align-items:center;border-top:1px solid var(--line);padding-top:15px;margin-top:10px}
+.js .controls{display:grid}
+input{width:100%;accent-color:var(--teal);height:38px;display:block;margin:0;cursor:pointer}
+button{background:white;border:1px solid #749995;border-radius:99px;padding:11px 16px;min-height:44px;color:#163244;font-weight:650;cursor:pointer}
+button:hover{background:#eff8f4}
+button:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+#factor{font-weight:700;font-size:20px}
+figcaption{margin-top:18px}
+ul{max-width:47em;padding-left:22px}li{margin-bottom:9px}
+circle,rect.dot,.guide{transition:transform .18s ease-out}
+@media(max-width:720px){.graph,.js .controls{grid-template-columns:1fr;gap:6px}.box{display:grid;grid-template-columns:1fr 99px;align-items:center;gap:4px}.num{font-size:25px;min-height:31px}.box small{grid-column:1/-1}.num span{text-align:right}svg{max-width:480px;justify-self:center}.row{font-size:14px}header{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><span>BioTwinBench / TeloBench</span><span>Research note</span></header>
+<main>
+<div class="cap">Two blood clocks · Three tests</div>
+<h1>When two clocks disagree</h1>
+<p>Two methods estimate age from chemical marks on DNA. Could the difference between their readings help predict a separate blood test for telomere length?</p>
+<p>We learned one rule from 1,160 US adults and recalibrated age and sex trends in each study. It improved the estimate in a second US survey. In Sweden, the same adjustment pushed predictions too far.</p>
+<figure>
+<h3>Reduction in squared error</h3>
+<small>Above zero means the clocks helped. Below zero means the simpler estimate did better.</small>
+<div class="graph">
+<svg viewBox="0 0 382 312" role="img" aria-label="Point estimates for gains as the strength of the correction increases from zero to one and a half times the original estimate."><path d="M48 26H360" stroke="#d9e0e2"/><text x="38" y="31" fill="#42586c" text-anchor="end">4%</text><path d="M48 66H360" stroke="#d9e0e2"/><text x="38" y="71" fill="#42586c" text-anchor="end">2%</text><path d="M48 106H360" stroke="#5f7783"/><text x="38" y="111" fill="#42586c" text-anchor="end">0%</text><path d="M48 146H360" stroke="#d9e0e2"/><text x="38" y="151" fill="#42586c" text-anchor="end">-2%</text><path d="M48 186H360" stroke="#d9e0e2"/><text x="38" y="191" fill="#42586c" text-anchor="end">-4%</text><path d="M48 226H360" stroke="#d9e0e2"/><text x="38" y="231" fill="#42586c" text-anchor="end">-6%</text><path d="M48 266H360" stroke="#d9e0e2"/><text x="38" y="271" fill="#42586c" text-anchor="end">-8%</text><text fill="#42586c" x="48" y="292" text-anchor="middle">0×</text><text fill="#42586c" x="152" y="292" text-anchor="middle">0.5×</text><text fill="#42586c" x="256" y="292" text-anchor="middle">1×</text><text fill="#42586c" x="360" y="292" text-anchor="middle">1.5×</text><path class="guide" d="M0 16V270" stroke="#78919b" stroke-dasharray="3 4" style="transform:translateX(256px)"/><path d="M48 106 Q204 31.936454 360 45.920398" fill="none" stroke="#006960" stroke-width="2.8" stroke-dasharray=""/><circle r="5" class="dot" fill="#006960" stroke="#fff" style="transform:translate(256px,46.380822927702866px)"/><path d="M48 106 Q204 74.515446 360 222.763064" fill="none" stroke="#984424" stroke-width="2.8" stroke-dasharray="7 3"/><rect x="-4" y="-4" width="8" height="8" class="dot" fill="#984424" stroke="#fff" style="transform:translate(256px,143.90155969139875px)"/><path d="M48 106 Q204 83.024761 360 233.669653" fill="none" stroke="#684590" stroke-width="2.8" stroke-dasharray="2 3"/><rect x="-4" y="-4" width="8" height="8" rx="3" class="dot" fill="#684590" stroke="#fff" style="transform:translate(256px,152.530850935103px)"/></svg>
+<div id="results" aria-live="polite"><div class="box"><strong><span class="key" style="color:#006960"><i></i></span>US · Same visit</strong><div class="num" style="color:#006960"><span>+2.98%</span></div><small>1,230 people</small></div><div class="box"><strong><span class="key" style="color:#984424"><i></i></span>Sweden · Same visit</strong><div class="num" style="color:#984424"><span>−1.90%</span></div><small>358 people</small></div><div class="box"><strong><span class="key" style="color:#684590"><i></i></span>Sweden · Later visit</strong><div class="num" style="color:#684590"><span>−2.33%</span></div><small>247 people</small></div></div>
+</div>
+<div class="controls">
+<div>
+<div class="row"><label for="strength">Strength of clock adjustment</label><output for="strength" id="factor" style="display:grid"><span style="grid-area:1/1">1.00×</span></output></div>
+<input id="strength" type="range" min="0" max="150" value="100" step="1">
+<div class="row"><small>0 · No adjustment</small><small>1 · US fit</small><small>1.5×</small></div>
+</div>
+<div class="row"><button type="button" data-value="0">None</button><button type="button" data-value="25">Quarter</button><button type="button" data-value="100">US fit</button></div>
+</div>
+<figcaption><small>Each curve shows all strengths on these same samples. The 1× setting uses the original US coefficient. We chose this test after seeing earlier results. Adjusting it after seeing outcomes cannot establish a new winning model.</small></figcaption>
+</figure>
+<h2>Why a smaller correction helps</h2>
+<p>The two clocks are Horvath and Hannum. We compared their readings after adjusting each for age and sex. The US rule raised the predicted telomere signal when the first clock ran further ahead of its expected value than the second, in standardized units.</p>
+<p>Even if we used the Swedish answers to pick the best strength, this single correction could cut error by at most <strong>0.28%</strong> at the same visit and <strong>0.15%</strong> at the later visit. These are limits for this rule on these data.</p>
+<h2>What the uncertainty allows</h2>
+<p>At the original strength the 95% resampling intervals for the reduction in squared error were</p>
+<ul><li>US · Same visit &nbsp; <strong>+0.86% to +5.12%</strong></li><li>Sweden · Same visit &nbsp; <strong>−10.71% to +3.78%</strong></li><li>Sweden · Later visit &nbsp; <strong>−12.56% to +3.81%</strong></li></ul>
+<p>The US and Swedish estimates differ by 4.88 percentage points, with a 95% interval from −1.56 to 14.17. The interval includes zero. The differences between samples and laboratory methods remain possible explanations.</p>
+<h2>What about predicting aging?</h2>
+<p>In 169 Swedish adults with follow-up data, a separate US model combining four clocks and a telomere test increased average squared error for later function by 0.26%. Starting function, age, sex and time between visits were already available.</p>
+<small>Exploratory study of public NHANES and Swedish twin data. US and Swedish clocks use different measurement platforms. T/S is a relative blood assay. The later test here hides the initial T/S reading. Swedish participants can appear in both comparisons.</small>
+</main>
+<footer><a href="README.md">Study and methods</a><a href="shift.json">Curve data</a><a href="https://wwwn.cdc.gov/nchs/nhanes/dnam/">US data ↗</a><a href="https://elifesciences.org/articles/51507">Swedish data ↗</a></footer>
+<script>
+const slider=document.getElementById('strength'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+const lines=[[4.937569730621558, 1.9566108770067085], [2.098970287042396, 3.9940482716122903], [1.531682570711924, 3.858225117467151]], output=[...document.querySelectorAll('.num')], dots=[...document.querySelectorAll('.dot')];
+function change(box,txt){
+ if(box.lastChild.textContent===txt)return;
+ const prev=box.lastChild,next=document.createElement('span');
+ next.textContent=txt;box.replaceChildren(prev,next);
+ if(motion.matches||!next.animate){prev.remove();return}
+ prev.setAttribute('aria-hidden','true');
+ prev.animate([{opacity:1,transform:"translateY(0)"},{opacity:0,transform:"translateY(-108%)"}],{duration:160,fill:'forwards'}).onfinish=()=>prev.remove();
+ next.animate([{opacity:0,transform:"translateY(108%)"},{opacity:1,transform:"translateY(0)"}],{duration:160});
+}
+function update(){
+ const s=Number(slider.value)/100;
+ change(document.querySelector('#factor'),s.toFixed(2)+'×');
+ document.querySelector('.guide').style.transform='translateX('+(48+208*s)+'px)';
+ lines.forEach(([a,b],i)=>{
+   const v=s*(a-s*b);
+   dots[i].style.transform='translate('+(48+s*208)+'px,'+(106-20*v)+'px)';
+   change(output[i],(v<0?'−':v>0?'+':'')+Math.abs(v).toFixed(2)+'%');
+ });
+}
+slider.addEventListener('input',update);
+document.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{slider.value=b.dataset.value;update()}));
+document.documentElement.classList.add('js');
+</script>
+</body>
+</html>

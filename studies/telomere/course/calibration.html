@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where the cutoff moves · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 22px 40px;max-width:810px;background:#f9f7ef;color:#132e31;font:16px/1.48 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0 16px;border-bottom:1px solid #afbaaf;view-transition-name:brand}
+header,small,.note{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.04em}
+small{color:#546565}
+a{color:inherit;text-underline-offset:3px}
+h1{max-width:720px;font:normal clamp(37px,6.8vw,62px)/1.02 Georgia,serif;letter-spacing:-.045em;margin:28px 0 12px}
+p{margin:12px 0}
+.control{background:#153a3b;color:#faf8ef;border-radius:12px;padding:18px 24px 12px;margin:24px 0}
+.line{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.num{display:inline-block;position:relative;white-space:nowrap;font-variant-numeric:tabular-nums}
+#factor{width:6ch;text-align:right}
+#changes{width:2ch;text-align:right}
+.line .num{font-size:24px;color:#dbf3ae}
+input{accent-color:#d2ec9a;width:100%;margin:0;height:32px;cursor:pointer}
+.control p{margin:5px 0;font-size:15px}
+.control .note{display:flex;justify-content:space-between;color:#bed7cd}
+button{background:transparent;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer;border:0;padding:8px 0;font:inherit}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 0;border-bottom:1px solid #c5cec3}
+th{font-weight:600;width:32%}
+thead th{font-size:14px;color:#4d6561}
+td .num{width:4.6em;font:600 17px/1.3 ui-monospace,monospace}
+svg{display:inline-block;vertical-align:middle;width:calc(100% - 5.9em);max-width:122px;overflow:visible}
+polyline{stroke:currentColor;stroke-width:1.6;fill:none}circle{fill:currentColor;transition:transform .18s ease-out}
+tbody tr:first-child{color:#a6411d}
+tbody tr:nth-child(2){color:#007170}
+.ghost{position:absolute;right:0;top:0}
+footer{border-top:1px solid #afbaaf;margin-top:25px;padding-top:16px;font-size:14px;color:#47605d}
+@media(max-width:620px){body{padding:0 16px 30px;font-size:15px}.control{padding:12px 14px}.line .num{font-size:20px}td .num{display:block;font-size:15px}svg{width:84%;display:block}thead th{font-size:12px}th{font-size:13px;padding-right:6px;width:34%}td,th{padding:6px 0}}
+@media(prefers-reduced-motion:no-preference){main{animation:enter .2s ease-out}@keyframes enter{from{opacity:0;transform:translateY(3px)}}::view-transition-group(*){animation-duration:.2s}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}::view-transition-group(*){animation:none!important}}
+</style></head>
+<body><header><b>BioTwinBench / TeloBench</b><a href="demo.html">Study ↗</a></header>
+<main><h1>Same blood, different forecast?</h1>
+<p>In a study of 40 people with multiple sclerosis, <strong>8 had readings on both sides of a cutoff</strong> across three lab runs. The cutoff was a telomere ratio of 1, set by the lab’s reference DNA.</p>
+<div class="control">
+<div class="line"><label for="scale">Measurement scale</label><span class="num" id="factor">1.00×</span></div>
+<div hidden id="interactive">
+<input id="scale" type="range" min="90" max="110" step="1" value="100" aria-describedby="explain">
+<div class="note"><span>0.90×</span><button id="reset" type="button">Reset to 1.00×</button><span>1.10×</span></div>
+</div>
+<p aria-live="polite"><b class="num" id="changes">0</b> of 40 switch sides relative to the original scale.</p></div>
+<p id="explain">This experiment rescales everyone’s readings together and keeps the cutoff at 1. Each line shows forecast error across the full range. The dot marks the selected scale. <strong>Lower is better.</strong></p>
+<table aria-label="Average prediction error across years 3 to 10">
+<thead><tr><th scope="col">Model</th><th scope="col">Progression</th><th scope="col">First relapse</th></tr></thead>
+<tbody><tr><th scope="row">Cutoff at 1</th><td><span class="num">0.1311</span><svg aria-hidden="true" viewBox="-3 -3 106 34"><polyline points="0,10.389 5,10.787 10,15.446 15,15.446 20,15.446 25,15.143 30,20.896 35,20.896 40,22.637 45,20.212 50,20.212 55,20.182 60,20.182 65,20.182 70,13.595 75,14.814 80,13.329 85,13.329 90,10.852 95,8.494 100,8.494"/><circle cx="0" cy="0" r="2.7" style="transform:translate(50px,20.212px)"/></svg></td><td><span class="num">0.2526</span><svg aria-hidden="true" viewBox="-3 -3 106 34"><polyline points="0,17.728 5,19.400 10,23.610 15,23.610 20,23.610 25,19.487 30,20.189 35,20.189 40,18.570 45,19.178 50,19.178 55,18.774 60,18.774 65,18.774 70,18.107 75,19.478 80,18.089 85,18.089 90,18.798 95,17.549 100,17.549"/><circle cx="0" cy="0" r="2.7" style="transform:translate(50px,19.178px)"/></svg></td></tr>
+<tr><th scope="row">Healthy reference</th><td><span class="num">0.1391</span><svg aria-hidden="true" viewBox="-3 -3 106 34"><polyline points="0,14.646 5,14.646 10,14.646 15,14.646 20,14.646 25,14.646 30,14.646 35,14.646 40,14.646 45,14.646 50,14.646 55,14.646 60,14.646 65,14.646 70,14.646 75,14.646 80,14.646 85,14.646 90,14.646 95,14.646 100,14.646"/><circle cx="0" cy="0" r="2.7" style="transform:translate(50px,14.646px)"/></svg></td><td><span class="num">0.2521</span><svg aria-hidden="true" viewBox="-3 -3 106 34"><polyline points="0,19.496 5,19.496 10,19.496 15,19.496 20,19.496 25,19.496 30,19.496 35,19.496 40,19.496 45,19.496 50,19.496 55,19.496 60,19.496 65,19.496 70,19.496 75,19.496 80,19.496 85,19.496 90,19.496 95,19.496 100,19.496"/><circle cx="0" cy="0" r="2.7" style="transform:translate(50px,19.496px)"/></svg></td></tr>
+<tr><th scope="row">US coefficient</th><td><span class="num">0.1387</span><svg aria-hidden="true" viewBox="-3 -3 106 34"><polyline points="0,14.533 5,14.577 10,14.620 15,14.661 20,14.701 25,14.741 30,14.779 35,14.816 40,14.853 45,14.888 50,14.922 55,14.955 60,14.988 65,15.018 70,15.049 75,15.077 80,15.105 85,15.132 90,15.158 95,15.182 100,15.206"/><circle cx="0" cy="0" r="2.7" style="transform:translate(50px,14.922px)"/></svg></td><td><span class="num">0.2705</span><svg aria-hidden="true" viewBox="-3 -3 106 34"><polyline points="0,9.105 5,8.868 10,8.629 15,8.389 20,8.148 25,7.905 30,7.662 35,7.417 40,7.171 45,6.924 50,6.675 55,6.426 60,6.175 65,5.923 70,5.671 75,5.417 80,5.161 85,4.906 90,4.648 95,4.390 100,4.131"/><circle cx="0" cy="0" r="2.7" style="transform:translate(50px,6.675px)"/></svg></td></tr>
+<tr><th scope="row">Clinical only</th><td><span class="num">0.1505</span><svg aria-hidden="true" viewBox="-3 -3 106 34"><polyline points="0,6.653 5,6.653 10,6.653 15,6.653 20,6.653 25,6.653 30,6.653 35,6.653 40,6.653 45,6.653 50,6.653 55,6.653 60,6.653 65,6.653 70,6.653 75,6.653 80,6.653 85,6.653 90,6.653 95,6.653 100,6.653"/><circle cx="0" cy="0" r="2.7" style="transform:translate(50px,6.653px)"/></svg></td><td><span class="num">0.2456</span><svg aria-hidden="true" viewBox="-3 -3 106 34"><polyline points="0,24.068 5,24.068 10,24.068 15,24.068 20,24.068 25,24.068 30,24.068 35,24.068 40,24.068 45,24.068 50,24.068 55,24.068 60,24.068 65,24.068 70,24.068 75,24.068 80,24.068 85,24.068 90,24.068 95,24.068 100,24.068"/><circle cx="0" cy="0" r="2.7" style="transform:translate(50px,24.068px)"/></svg></td></tr></tbody></table>
+<p><small>Brier error · years 3–10 · each column has its own vertical scale</small></p>
+<p><strong>The cutoff moves people between groups.</strong> At 0.90×, 11 people switch. The healthy reference compares each reading with 60 controls after adjusting for age and sex. Their relative positions stay the same.</p>
+<p><strong>Stability alone wasn’t enough.</strong> The healthy reference reduced average error for progression, with a 95% resampling interval that includes no gain. For relapse, clinical history alone did better.</p>
+<footer>Retrospective German study. Each prediction excludes that person from fitting. We weighted errors for incomplete follow-up. The US coefficient came from a separate study. The scale changes are hypothetical and say nothing about the effect of changing someone’s telomeres. <a href="assay_results.md">Methods and uncertainty</a></footer></main>
+<script>
+const panels=[[[11,0.145158,0.139077,0.139238,0.150496],[10,0.14459,0.139077,0.139176,0.150496],[8,0.137934,0.139077,0.139115,0.150496],[8,0.137934,0.139077,0.139056,0.150496],[8,0.137934,0.139077,0.138998,0.150496],[7,0.138367,0.139077,0.138942,0.150496],[4,0.130148,0.139077,0.138887,0.150496],[4,0.130148,0.139077,0.138834,0.150496],[3,0.127661,0.139077,0.138782,0.150496],[0,0.131126,0.139077,0.138731,0.150496],[0,0.131126,0.139077,0.138683,0.150496],[2,0.131168,0.139077,0.138635,0.150496],[2,0.131168,0.139077,0.138589,0.150496],[2,0.131168,0.139077,0.138545,0.150496],[3,0.140578,0.139077,0.138502,0.150496],[5,0.138837,0.139077,0.138461,0.150496],[6,0.140958,0.139077,0.138421,0.150496],[6,0.140958,0.139077,0.138383,0.150496],[7,0.144497,0.139077,0.138346,0.150496],[8,0.147866,0.139077,0.138311,0.150496],[8,0.147866,0.139077,0.138277,0.150496]],[[11,0.254675,0.252148,0.266993,0.245617],[10,0.252286,0.252148,0.267332,0.245617],[8,0.246271,0.252148,0.267673,0.245617],[8,0.246271,0.252148,0.268016,0.245617],[8,0.246271,0.252148,0.26836,0.245617],[7,0.252162,0.252148,0.268707,0.245617],[4,0.251159,0.252148,0.269055,0.245617],[4,0.251159,0.252148,0.269405,0.245617],[3,0.253471,0.252148,0.269756,0.245617],[0,0.252603,0.252148,0.270109,0.245617],[0,0.252603,0.252148,0.270464,0.245617],[2,0.25318,0.252148,0.27082,0.245617],[2,0.25318,0.252148,0.271178,0.245617],[2,0.25318,0.252148,0.271538,0.245617],[3,0.254133,0.252148,0.271899,0.245617],[5,0.252175,0.252148,0.272262,0.245617],[6,0.254159,0.252148,0.272627,0.245617],[6,0.254159,0.252148,0.272992,0.245617],[7,0.253145,0.252148,0.27336,0.245617],[8,0.25493,0.252148,0.273729,0.245617],[8,0.25493,0.252148,0.274099,0.245617]]];
+const range=document.querySelector('#scale'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+function replaceValue(el,value){
+ const old=el.firstChild.textContent;
+ if(old===value)return;
+ el.querySelectorAll('.ghost').forEach(n=>n.remove());
+ el.firstChild.textContent=value;
+ if(motion.matches||!el.animate)return;
+ const exit=document.createElement('span');
+ exit.className='ghost';exit.setAttribute('aria-hidden','true');exit.textContent=old;el.append(exit);
+ const go=exit.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'});
+ go.onfinish=()=>exit.remove();
+ const layer=document.createElement('span');
+ layer.textContent=value;el.firstChild.replaceWith(layer);
+ layer.animate([{opacity:0},{opacity:1}],{duration:180});
+}
+function update(){
+ const i=Number(range.value)-90;
+ range.setAttribute('aria-valuetext',((i+90)/100).toFixed(2)+' times');
+ replaceValue(document.querySelector('#factor'),((i+90)/100).toFixed(2)+'×');
+ replaceValue(document.querySelector('#changes'),String(panels[0][i][0]));
+ document.querySelectorAll('tbody td').forEach((cell,j)=>{
+  const v=panels[j%2][i][1+Math.floor(j/2)];
+  replaceValue(cell.querySelector('.num'),v.toFixed(4));
+  const p=cell.querySelector('polyline').points.getItem(i);
+  cell.querySelector('circle').style.transform='translate('+p.x+'px,'+p.y+'px)';
+ });
+}
+range.oninput=update;
+document.querySelector('#reset').onclick=()=>{range.value=100;update()};
+update();
+document.querySelector('#interactive').hidden=false;
+</script></body></html>

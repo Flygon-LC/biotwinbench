@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What did the two signals add? · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+:root{--ink:#132e30;--note:#4c6464;--border:#c9d1c9;--paper:#f8f6f0;--mint:#97eed8;--gold:#ffd29b;color:var(--ink);background:var(--paper);font:16px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{max-width:850px;margin:auto;padding:0 20px 48px}
+header,.pair,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{border-bottom:1px solid var(--border);padding:16px 0;view-transition-name:brand}
+header b{font-size:22px;letter-spacing:-.05em}
+small,.eyebrow{font:600 12px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--note)}
+main{animation:in .2s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+h1,h2{letter-spacing:-.045em;line-height:1.09;text-wrap:balance}
+h1{font-size:clamp(34px,5.7vw,52px);margin:29px 0 15px}
+h2{font-size:clamp(24px,4.2vw,32px);margin:0 0 12px}
+p{margin:9px 0;max-width:73ch}
+.lead{font-size:clamp(17px,2.5vw,20px);margin-bottom:23px}
+.board{background:var(--ink);color:#fff;border-radius:17px;padding:24px 28px}
+.tabs{display:none;margin-bottom:22px;gap:7px}
+.ready .tabs{display:flex}
+button{border:1px solid #7fa49c;position:relative;isolation:isolate;flex:1;font:inherit;font-weight:600;font-size:15px;background:none;color:#fff;border-radius:9px;padding:10px 4px;cursor:pointer;transition:opacity .17s,transform .17s}
+button:before{content:"";position:absolute;inset:0;background:#386365;border-radius:8px;z-index:-1;opacity:0;transition:opacity .2s}
+button[aria-pressed=true]:before{opacity:1}
+button:hover{transform:translateY(-1px)}button:active{transform:scale(.99)}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.board small,.board .eyebrow,.explain,.scale{color:#c2d8d2}
+.board .pair{align-items:end}
+.unit{margin:16px 0 19px}.unit b{display:block;font-size:18px}
+.switch{display:grid;font-variant-numeric:tabular-nums}
+.switch span{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;text-align:right}
+.ready .switch span{visibility:visible}
+.switch .shown{opacity:1;transform:none;visibility:visible;transition:opacity .15s .09s,transform .15s .09s}
+.score{font-size:clamp(25px,5vw,38px);font-weight:670;letter-spacing:-.04em;line-height:1.2}
+.interval,.scale{font:12px/1.5 ui-monospace,monospace}
+.axis{height:26px;display:grid;align-items:center;position:relative;margin:6px 5px}
+.axis:before{content:"";height:1px;background:#698384}
+.axis:after{content:"";position:absolute;height:100%;width:1px;left:50%;background:#fff9}
+.line,.point{position:absolute;height:4px;width:100%;transition:transform .23s ease;z-index:1}
+.line{background:currentColor;transform-origin:center}
+.point:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;background:currentColor;transform:translate(-50%,-50%);box-shadow:0 0 0 3px var(--ink)}
+.plot{overflow:hidden}
+.scale{position:relative;height:1.5em;margin:0 5px}.scale{display:flex;justify-content:space-between}
+.explain{border-top:1px solid #486162;padding-top:14px;font-size:14px;margin:13px 0 0}
+section,footer{border-top:1px solid var(--border);padding-top:23px;margin-top:23px}
+a{color:#175f5a;text-underline-offset:3px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:14px 0}
+th,td{border-bottom:1px solid var(--border);padding:9px 0 9px 6px;text-align:right}
+th:first-child,td:first-child{padding-left:0;text-align:left}
+@media(max-width:540px){body{padding:0 14px 28px}.board{padding:19px 13px}.unit b{font-size:16px}.unit small,.eyebrow,.scale,small,.interval{font-size:11px}th,td,button{font-size:13px}.pair{gap:3px}footer{flex-wrap:wrap}button{font-size:12px}header small{max-width:110px;text-align:right}th,td{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}button:hover,button:active{transform:none}}
+@media(max-width:380px){.tabs{gap:4px}button{font-size:11px}.unit b{font-size:14px}.unit small{font-size:10px}}
+</style></head>
+<body><header><b>TeloBench</b><small>BioTwinBench / Research</small></header>
+<main>
+<h1>What did the two signals add?</h1>
+<p class="lead">In idiopathic pulmonary fibrosis, does the combination of two blood RNA signals tell us more than each alone? The extra term reduced prediction error by less than 1% in both tests.</p>
+<div class="board">
+<div class="tabs" role="group" aria-label="Compare the joint forecast with"><button aria-pressed="true">Separate terms</button><button aria-pressed="false">Immune + cycling</button><button aria-pressed="false">Age + sex</button></div>
+<div class="eyebrow">Reduction in prediction error</div>
+<div aria-live="polite"><div class="unit"><div class="pair"><div><b>Death or transplant</b><small>45 people · 15 events</small></div><div class="switch score" style="color:var(--mint)"><span class="shown" aria-hidden="false">0.7%</span><span class="" aria-hidden="true">−12.8%</span><span class="" aria-hidden="true">10.8%</span></div></div><div class="plot"><div class="axis" aria-hidden="true" style="color:var(--mint)"><i class="line" style="transform:translateX(1.19032%) scaleX(0.023806)"></i><i class="point" style="transform:translateX(2.38064%)"></i></div></div></div><div class="unit"><div class="pair"><div><b>Death or lung decline</b><small>57 people · 34 events</small></div><div class="switch score" style="color:var(--gold)"><span class="shown" aria-hidden="false">0.1%</span><span class="" aria-hidden="true">−3.1%</span><span class="" aria-hidden="true">7.5%</span></div></div><div class="plot"><div class="axis" aria-hidden="true" style="color:var(--gold)"><i class="line" style="transform:translateX(0.18269%) scaleX(0.003654)"></i><i class="point" style="transform:translateX(0.36538%)"></i></div></div></div></div>
+<div class="scale" aria-hidden="true"><span>−15%</span><span>−7.5</span><span>0</span><span>7.5</span><span>15%</span></div>
+<p class="explain">Right of zero means the joint forecast did better. We trained it in 75 people with pulmonary fibrosis. It predicts who had an event first among pairs where we know the order. Error is average log loss, which penalizes confident mistakes.</p></div>
+<section><h2>The test that matters</h2>
+<p>The first comparison gives both models the same seven panels. Only one includes a term for the combination of telomere protection and copying signals.</p>
+<table><thead><tr><th>Comparison</th><th>45 people</th><th>57 people</th></tr></thead><tbody><tr><td>Separate terms</td><td>0.7%</td><td>0.1%</td></tr><tr><td>Immune + cycling</td><td>−12.8%</td><td>−3.1%</td></tr><tr><td>Age + sex</td><td>10.8%</td><td>7.5%</td></tr></tbody></table>
+<p>When we resampled people and refitted the models, the 95% ranges for that first comparison were −14.9% to 7.1% and −7.0% to 8.0%. The data allow for both help and harm.</p></section>
+<section><h2>Can a blood score travel to the lung?</h2>
+<p>We also took the simpler immune and cycling model and applied its RNA weights to cells collected from the lungs. In Freiburg we fitted a model that combined that score with age, sex and a clinical severity score called GAP. Then we predicted the order of deaths in two other cities.</p>
+<table><thead><tr><th>Added to clinical data</th><th>Siena</th><th>Leuven</th></tr></thead><tbody><tr><td>Blood weights</td><td>−0.2%</td><td>−0.8%</td></tr><tr><td>Lung weights</td><td>9.0%</td><td>6.1%</td></tr><tr><td>Six lung markers</td><td>16.5%</td><td>23.3%</td></tr></tbody></table>
+<p>The second and third rows are follow-up checks. The six published markers were selected in earlier research on these cohorts. They are a strong comparison with a head start. Neither test shows that blood measurements can substitute for lung measurements.</p></section>
+<section><h2>What happened over a year?</h2>
+<p>In 56 more people, we compared the four-month change in the blood score with subsequent loss of lung function. The joint model correctly ordered 47.0% of pairs for breathing capacity and 47.0% for gas transfer. A coin flip would average 50%.</p>
+<p>RNA measurements do not tell us how long someone’s telomeres are, how often DNA copying went wrong or whether a treatment would help. These are retrospective research comparisons.</p></section>
+<footer><small>Unranked · Retrospective</small><a href="README.md">Studies, limits and replay</a></footer>
+</main>
+<script>
+(()=>{
+const moves=[[["translateX(1.19032%) scaleX(0.023806)", "translateX(2.38064%)"], ["translateX(-21.36429%) scaleX(0.427286)", "translateX(-42.72859%)"], ["translateX(17.93796%) scaleX(0.358759)", "translateX(35.87592%)"]], [["translateX(0.18269%) scaleX(0.003654)", "translateX(0.36538%)"], ["translateX(-5.12894%) scaleX(0.102579)", "translateX(-10.25788%)"], ["translateX(12.42026%) scaleX(0.248405)", "translateX(24.84052%)"]]],buttons=[...document.querySelectorAll("button")];
+function show(i){
+ document.querySelectorAll(".unit").forEach((unit,j)=>{
+  const [line,point]=moves[j][i];
+  unit.querySelector('.line').style.transform=line;
+  unit.querySelector('.point').style.transform=point;
+  unit.querySelectorAll('.switch').forEach(g=>[...g.children].forEach((s,k)=>{
+   s.classList.toggle("shown",k===i);s.setAttribute("aria-hidden",String(k!==i))
+  }))
+ });
+ buttons.forEach((b,k)=>b.setAttribute("aria-pressed",String(i===k)))
+}
+buttons.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+document.body.classList.add("ready")
+})();
+</script></body></html>

@@ -1,0 +1,3 @@
+# Matching clarification before scoring
+
+The first extraction stopped on an ambiguous allele pair. At 5:154724666 the US file has both A:AT and AT:A, an insertion and a deletion. Neither frequency matches the UK row within 0.1 after alignment. Drop all ambiguous pairs as their own category. Four of the 80 US EUR source checks have X coordinates absent under the published keys. Require all 76 autosomal keys to match both their published frequency within 0.011 and direction. No X variants enter the analysis. This diagnostic used frequency and sign agreement against published US values before any forecast scores.

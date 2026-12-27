@@ -1,13 +1,18 @@
-# TeloBench v0.1
+# TeloBench
 
-**BioTwinBench Layer 0 (`L0_molecular_machinery`) — Telomere Maintenance, Telomerase RNP, Shelterin, ALT & Attrition**
+TeloBench is BioTwinBench’s telomere suite. Its central forecasting question is whether early observations can tell us **which cell lines will lose more telomere signal over time**.
 
-`TeloBench` evaluates whether AI models, biological foundation models, and bioinformatics agents can reason mechanistically and compute accurately over the coupled protein–RNA–DNA telomere maintenance system in human aging and cancer.
+## Three questions with separate scores
 
-## Why TeloBench Exists (Zero Duplication)
-While standalone ML classifiers exist for isolated pieces (e.g., *CharacTERT* for hTERT missense pathogenicity, *TeloQuest* for TCGA tumor detection, *TelomereHunter2* / *Telogator* / *TECAT* for sequencing read calling), no canonical, contamination-resistant AI benchmark suite tests the full mechanistic telomere stack alongside epistemic anti-overclaim grading.
+| Question | Evidence | How to read the score |
+|---|---|---|
+| Can a model solve telomere problems? | [35 founding tasks](suite.json) covering 14 control, 3 frontier, 10 extreme and 8 apex tasks | [Tasks passed](../../evals/overall/LEADERBOARD.md) out of 35. One [ambiguous prompt](../../spec/overall_results.md#a-conflict-in-one-telomere-question) asks for measurements absent from the table. |
+| Can it reconstruct a missing measurement? | [Molecular transfer](../../spec/v3_assays.md#molecular-contrasts) uses samples from seven development and six test donors | 50 points matches predicting zero difference from the donor’s other samples on a log scale. This is a single-time comparison. |
+| Can it predict a later measurement? | [Exploratory replay](../../spec/telobench_forecasts.md) of six cultured cell lines across 13 later observation windows | Lower error is better. A shared change curve slightly outperformed the strongest submitted telomere forecast. |
 
-## Task Families (14 Verified Tasks in v0.1)
+The [linked fibroblast study](../../studies/telomere/README.md) compares forecasts on held-out lines. Four RNA panels helped forecast missing gene activity, but did not reliably improve later telomere measurements. The published tasks, answers and grades stay frozen.
+
+## Original 14 control tasks
 
 | Family | Count | What It Tests | Data Assets |
 |---|---|---|---|
@@ -16,12 +21,16 @@ While standalone ML classifiers exist for isolated pieces (e.g., *CharacTERT* fo
 | **A3: `longread_telomere_pipeline`** | 3 | Deterministic QC artifact filtering, canonical `(TTAGGG)_n` tract lengths, shortest-10% critical tail (`p10`) vs. median length, chromosome-arm-specific shortening (`chr17p`), and pooled TVR degeneracy (`TCAGGG`/`TGAGGG`/`TTGGGG`). | `data/longread_telomere_reads.tsv` (48 synthetic reads: 46 PASS, 2 artifacts) |
 | **A4: `attrition_scaling_and_overclaim`** | 4 | Quantitative log-log power-law regression of shortening rate vs. initial length across 9 vertebrate species (Whittemore et al., *PNAS* 2019), mouse-vs-human paradox ratios, and hard-fail claim-scope audits on AAV9-mTERT mice and leukocyte TL biomarkers. | `data/whittemore_2019_species_telomeres.tsv` |
 
-## Upstream / Downstream Coupling in BioTwinBench
-- **Feeds into L3 (`SenescenceBench`):** Critically short chromosome-arm telomere tail (`p10_canonical_bp`) drives uncapping, persistent ATM/ATR DNA damage signaling, and p53/p21 senescence entry.
-- **Feeds into L5 (`CouplingBench`):** Telomere attrition rate feeds directly into the L0→L3→L5 multi-scale bridge ODE (`telomere_senescence_inflammaging_bridge`).
+## Links to the simulator
 
-## Local Verification
-```bash
+The [telomere simulator](../../biotwinbench/simulators/telomere_engine.py) and [coupling pilot](../coupling_pilot/README.md) explore how short chromosome ends could relate to cellular senescence and inflammation. Those connections are modeling assumptions. The six-line replay measures relative telomere signal and cannot validate the shortest ends or their downstream effects.
+
+## Local verification
+
+Run from the repository root.
+
+```sh
+python3 -m scripts.telo_forecast
 biotwinbench validate
 biotwinbench grade telobench benchmarks/telobench/examples/gold.json
 biotwinbench grade telobench benchmarks/telobench/examples/adversarial_overclaim.json

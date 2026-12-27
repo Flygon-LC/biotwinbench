@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The family signal · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#f6f4ec;--ink:#112f38;--muted:#496269;--rule:#c8d1c8;--teal:#00715b;--red:#a13c1c;--mint:#92ecc8;--coral:#ffa882;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+body{max-width:962px;margin:0 auto;padding:0 24px 44px}
+header,footer,.between,.line,.key{display:flex;justify-content:space-between;align-items:center;gap:8px}
+header{view-transition-name:brand;border-bottom:1px solid var(--rule);padding:17px 0}
+header b{font-size:22px;letter-spacing:-.05em}
+main{animation:show .2s ease-out}
+@keyframes show{from{opacity:.3;transform:translateY(2px)}}
+h1,h2,.value{font:normal  clamp(41px,6vw,67px)/1.04 Georgia,serif;letter-spacing:-.046em;margin:30px 0 14px;text-wrap:balance}
+h2{font-size:clamp(29px,4vw,39px);margin:0 0 15px}
+p{max-width:75ch;margin:10px 0}
+.intro{font-size:clamp(17px,2.2vw,20px);max-width:760px;margin-bottom:28px}
+label{position:relative;text-align:center;cursor:pointer;padding:10px;border-radius:7px;isolation:isolate;align-content:center;font-weight:630;line-height:1.32}
+label:before{position:absolute;content:"";inset:0;border-radius:inherit;background:#c0e8d8;opacity:0;transition:opacity .19s;z-index:-1}
+label:hover:before{opacity:.35}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:11px;border:1px solid #a7b9b1;margin:10px 0}
+input{clip-path:inset(50%);position:absolute;width:1px;height:1px}
+#america:checked~.controls [for=america]:before,#china:checked~.controls [for=china]:before{opacity:1}
+#america:focus-visible~.controls [for=america],#china:focus-visible~.controls [for=china]{outline:3px solid var(--teal)}
+.stack{display:grid}
+.card{grid-area:1/1;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .2s, visibility 0s .2s}
+#america:checked~.stack .america,#china:checked~.stack .china{opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s}
+.board{background:var(--ink);padding:24px 28px;color:#fff;border-radius:14px}
+.tag,small,.number,.legend{font:600 12px/1.45 ui-monospace,monospace;letter-spacing:.045em;text-transform:uppercase}
+.tag,small,.caption,footer{color:var(--muted)}
+.caption,footer{font-size:14px}
+.board .tag{color:#d0e1db;letter-spacing:.02em}
+
+section,footer{border-top:1px solid var(--rule);margin-top:25px;padding-top:22px}footer{flex-wrap:wrap}
+a{color:var(--teal);text-underline-offset:3px}
+.chart{padding:12px 0 4px}
+.measure{padding:10px 0 16px}
+.measure strong{color:var(--mint);font-size:18px;white-space:nowrap}
+.rail{height:14px;position:relative;background:#244650;border-radius:3px;margin:9px 0 4px}
+.rail:before{content:"";position:absolute;width:1px;background:#a9c2cb;top:-5px;bottom:-5px;left:28.57143%}
+.interval{position:absolute;top:6px;height:2px;background:var(--mint)}
+.interval:after{position:absolute;content:"";border-radius:50%;width:13px;height:13px;top:-5.5px;left:var(--dot);transform:translateX(-50%);background:var(--mint)}
+.cross .interval,.cross .interval:after{background:var(--coral)}
+.cross strong{color:var(--coral)}
+.axis{position:relative;font:12px ui-monospace,monospace;color:#c2d5d8;display:flex;justify-content:space-between}
+.axis i{font-style:normal;position:absolute;left:28.57143%;transform:translateX(-50%)}
+.legend{color:#d1dfe2;text-transform:none;font-weight:400;letter-spacing:0}
+.note{padding-top:16px;border-top:1px solid #46636b;margin-bottom:0}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.columns b{color:var(--teal);font-size:20px}
+@media(max-width:670px){
+ body{padding:0 15px 35px}header b{font-size:19px}label{font-size:14px;padding:9px 4px}
+ .board{padding:16px 14px}.board .tag,.legend{font-size:11px}
+ .line{font-size:14px}.measure strong{font-size:16px}.note{font-size:14px}
+ .columns{grid-template-columns:1fr;gap:3px}
+}
+@media(prefers-reduced-motion:reduce){*,:before,:after,::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<header><b>BioTwinBench</b><small>TeloBench · Research</small></header>
+<main>
+<h1>The family signal</h1>
+<p class="intro">Does a mother’s blood reading help estimate her child’s telomere length? We moved one number between two studies to see how far the family resemblance travels.</p>
+<div role="group" aria-label="Choose the families to predict">
+<small>Choose the test group</small>
+<input type="radio" name="test" id="china" checked><input type="radio" name="test" id="america">
+<div class="controls"><label for="china">China · 453 pairs</label><label for="america">US · 71 trios</label></div>
+<div class="stack">%%cards%%</div></div>
+<p class="caption">Dots show reductions in mean squared error on a normalized rank scale. Positive is better. Each line spans a 95% family bootstrap interval. Orange means the range includes zero. Each comparison uses a different baseline.</p>
+<section><h2>What crossed the border?</h2>
+<p>We measured how strongly a mother’s position in her study predicted her child’s position after accounting for age. We kept this link fixed when moving from one study to the other. Local families provided the scale and age adjustment. Each test family stayed out of the fit.</p>
+<p>One study used blood from mothers and newborns at delivery. The other used long-read DNA sequencing in families with children. The link helped relative to age alone in China. In the US, the uncertainty was wide. A regression fitted in each country was competitive in both.</p></section>
+<section><h2>Relative position is easier</h2>
+<p>Applying the same idea directly to the original readings increased squared error in China by %%raw%%%. A few unusually large values had a big effect. We kept all the families and tried a second method after seeing that failure. It uses the middle half of local readings to set the scale.</p>
+<div class="columns">%%units%%</div>
+<p class="caption">Mean absolute errors. Smaller is better. The two studies use different units. The US range for improvement over ages includes zero.</p></section>
+<section><h2>A measurement trap</h2>
+<p>Two laboratory readings can look more closely linked when both are divided by the same reference. We kept each person’s measurements fixed in a German study and changed only how the reference readings were paired.</p>
+<div class="columns">%%balance%%</div>
+<p>These are reductions in apparent prediction error when references match. Both comparisons count each reference equally. This is a calculation experiment in one study. It cannot tell us how much of the original signal was a measurement error.</p></section>
+<section><h2>Where the link failed</h2>
+<p>A link between mitochondrial DNA and telomere length failed to improve predictions consistently across countries. It also failed to improve prediction of a later live birth in the Italian study. These tests give us no basis for predicting aging speed, cancer risk or treatment effects.</p></section>
+<footer><span>Retrospective · Unranked</span><a href="README.md">Methods and replay</a><a href="family.json">All family results</a></footer>
+</main></body></html>

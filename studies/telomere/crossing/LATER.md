@@ -1,0 +1,9 @@
+# Can one marker do the work of three?
+
+This follow-up was chosen after seeing both initial results. The leukocyte T/S comparison failed. The blood panel helped in both directions at ages 61 to under 85, but failed in Costa Rica with the age restriction lifted. Check a different set of outcomes before attributing the improvement to a combination of biological signals.
+
+Keep training in Costa Rica only, exactly as in the reverse check. Lock the plain logistic model and its independently tuned refits with each single marker or pair in the same log units as the original blood block. Also check rich logistic and boosted function-only versus full blood. Each includes the same background and function measures. No new model uses T/S. Keep all training people as before.
+
+Primary new test is NHANES 2009–10, ages 61–79 to avoid top coding. Report 2003–08 separately by cycle and pooled with 2009–10. These earlier waves appeared in our prior US-only survival studies, never in this model's fit. Same five-year endpoint, survey unit resampling and exclusions as before except no T/S requirement. No changing intercepts or thresholds for US outcomes. Report the check including older people separately with released age codes unchanged.
+
+Require a positive paired 95% lower bound for adding blood to function on the new cycle, positive results in rich and boosted models, and the same sign for plain in all three supporting cycles. To credit multiple measurements, also require beating the best single-marker refit in the new cycle, reselecting the strongest opponent inside each resample with a positive lower bound. Check the best pair too. Report individual errors and all failures. This tests additional survey years in one destination country, not an independent third country or a fresh test of telomere length.

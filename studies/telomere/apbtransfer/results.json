@@ -1,0 +1,254 @@
+{
+  "checks": {
+    "circle": {
+      "auc_positive": true,
+      "lower_positive": false,
+      "margin": false
+    },
+    "content": {
+      "auc_positive": true,
+      "lower_positive": false,
+      "margin": false
+    }
+  },
+  "paired_95": {
+    "draws": 4000,
+    "gains": {
+      "circle": {
+        "auc_increase": [
+          -0.058160460992907774,
+          0.06493506493506485
+        ],
+        "brier_reduction": [
+          -0.08005200206492664,
+          0.004609517580679134
+        ],
+        "percent_reduction": [
+          -19.193804990882917,
+          1.4009817153259227
+        ]
+      },
+      "content": {
+        "auc_increase": [
+          0.0627829313543599,
+          0.416994159365874
+        ],
+        "brier_reduction": [
+          -0.06650481471909765,
+          0.05892335542396182
+        ],
+        "percent_reduction": [
+          -15.417023545676187,
+          16.992149595499345
+        ]
+      }
+    },
+    "models": {
+      "both": {
+        "auc": [
+          0.7870011238761239,
+          0.9714795008912656
+        ],
+        "brier": [
+          0.25456004510578556,
+          0.6222641724214723
+        ]
+      },
+      "circle": {
+        "auc": [
+          0.7826882798573975,
+          0.9654754667824577
+        ],
+        "brier": [
+          0.2450353958099368,
+          0.5779943401168078
+        ]
+      },
+      "content": {
+        "auc": [
+          0.4444444444444444,
+          0.8574423480083857
+        ],
+        "brier": [
+          0.27737132123248653,
+          0.5859984837269635
+        ]
+      }
+    },
+    "seed": 18307,
+    "skipped_auc_only": 0,
+    "skipped_training": 0
+  },
+  "passed": false,
+  "plan_sha256": "7075500d635f7319f1f832e1ce6234d72f3142ff835d3a3b3b947a8812487163",
+  "primary": {
+    "gains": {
+      "circle": {
+        "auc_increase": 0.018333333333333313,
+        "brier_reduction": -0.03407485066898186,
+        "percent_reduction": -8.582122509415763
+      },
+      "content": {
+        "auc_increase": 0.2416666666666667,
+        "brier_reduction": -0.01750974293425611,
+        "percent_reduction": -4.233397873532942
+      }
+    },
+    "hindsight_min_constant_brier": 0.15608740894901144,
+    "models": {
+      "both": {
+        "auc": 0.9033333333333333,
+        "brier": 0.4311194119834712,
+        "mean_probability": 0.26950277340921847
+      },
+      "circle": {
+        "auc": 0.885,
+        "brier": 0.39704456131448934,
+        "mean_probability": 0.3069904133303576
+      },
+      "content": {
+        "auc": 0.6616666666666666,
+        "brier": 0.4136096690492151,
+        "mean_probability": 0.30557259268329295
+      },
+      "training_constant": {
+        "auc": 0.5,
+        "brier": 0.406984269215452,
+        "mean_probability": 0.30555555555555564
+      }
+    },
+    "observed_positive": 50,
+    "observed_tumors": 62,
+    "ranked_tumors": 62,
+    "training_lines": 36,
+    "training_positive": 11
+  },
+  "sensitivity": {
+    "dim_infrequent_negative": {
+      "gains": {
+        "circle": {
+          "auc_increase": 0.0033333333333332993,
+          "brier_reduction": -0.01197663263563864,
+          "percent_reduction": -2.49965385466776
+        },
+        "content": {
+          "auc_increase": 0.22666666666666668,
+          "brier_reduction": 0.003483709881482111,
+          "percent_reduction": 0.7043603553459227
+        }
+      },
+      "hindsight_min_constant_brier": 0.15608740894901144,
+      "models": {
+        "both": {
+          "auc": 0.8883333333333333,
+          "brier": 0.4911082777341759,
+          "mean_probability": 0.2084729853330812
+        },
+        "circle": {
+          "auc": 0.885,
+          "brier": 0.4791316450985373,
+          "mean_probability": 0.22035933481279743
+        },
+        "content": {
+          "auc": 0.6616666666666666,
+          "brier": 0.49459198761565804,
+          "mean_probability": 0.22000271560422263
+        },
+        "training_constant": {
+          "auc": 0.5,
+          "brier": 0.5000129032258063,
+          "mean_probability": 0.22000000000000022
+        }
+      },
+      "observed_positive": 50,
+      "observed_tumors": 62,
+      "ranked_tumors": 62,
+      "training_lines": 50,
+      "training_positive": 11
+    },
+    "dim_infrequent_positive": {
+      "gains": {
+        "circle": {
+          "auc_increase": 0.020000000000000018,
+          "brier_reduction": 0.0035404774591562826,
+          "percent_reduction": 1.5537803084195578
+        },
+        "content": {
+          "auc_increase": 0.2433333333333334,
+          "brier_reduction": 0.030664350746872404,
+          "percent_reduction": 12.02589399904481
+        }
+      },
+      "hindsight_min_constant_brier": 0.15608740894901144,
+      "models": {
+        "both": {
+          "auc": 0.905,
+          "brier": 0.22432168812315262,
+          "mean_probability": 0.49486864344789905
+        },
+        "circle": {
+          "auc": 0.885,
+          "brier": 0.2278621655823089,
+          "mean_probability": 0.5020379914102672
+        },
+        "content": {
+          "auc": 0.6616666666666666,
+          "brier": 0.254986038870025,
+          "mean_probability": 0.5000029034507272
+        },
+        "training_constant": {
+          "auc": 0.5,
+          "brier": 0.25,
+          "mean_probability": 0.5
+        }
+      },
+      "observed_positive": 50,
+      "observed_tumors": 62,
+      "ranked_tumors": 62,
+      "training_lines": 50,
+      "training_positive": 25
+    },
+    "rank_all_tumors": {
+      "gains": {
+        "circle": {
+          "auc_increase": 0.013333333333333308,
+          "brier_reduction": -0.04435298677786936,
+          "percent_reduction": -9.795910852614748
+        },
+        "content": {
+          "auc_increase": 0.2366666666666667,
+          "brier_reduction": -0.07293269003590219,
+          "percent_reduction": -17.19337247107007
+        }
+      },
+      "hindsight_min_constant_brier": 0.15608740894901144,
+      "models": {
+        "both": {
+          "auc": 0.8983333333333333,
+          "brier": 0.49712340746856565,
+          "mean_probability": 0.21130039262927966
+        },
+        "circle": {
+          "auc": 0.885,
+          "brier": 0.4527704206906963,
+          "mean_probability": 0.25227931209718324
+        },
+        "content": {
+          "auc": 0.6616666666666666,
+          "brier": 0.42419071743266346,
+          "mean_probability": 0.29314798599670067
+        },
+        "training_constant": {
+          "auc": 0.5,
+          "brier": 0.406984269215452,
+          "mean_probability": 0.30555555555555564
+        }
+      },
+      "observed_positive": 50,
+      "observed_tumors": 62,
+      "ranked_tumors": 98,
+      "training_lines": 36,
+      "training_positive": 11
+    }
+  }
+}

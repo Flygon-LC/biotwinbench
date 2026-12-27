@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Growth and telomere loss · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}html{background:#f7f6ee;color:#152e2b}
+body{max-width:808px;margin:auto;padding:20px clamp(12px,4vw,30px) 36px;font:17px/1.45 system-ui,sans-serif}
+header,.cap,small{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+header{display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #adbbb4;view-transition-name:mast}
+h1,h2{font:normal clamp(34px,6vw,50px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:21px 0 12px;text-wrap:balance}
+h2{font-size:31px}
+p{margin:10px 0 16px}section{background:#112f2b;color:#fcf9ec;border-radius:20px;padding:clamp(14px,4vw,25px)}
+.cap{color:#a7d7c9}small{color:#add0c7;letter-spacing:.02em}
+.controls{display:none}.ready .controls{display:grid;gap:4px;padding:4px;border-radius:11px;background:#08211e;margin:8px 0 14px;grid-template-columns:1fr 1fr}
+button{position:relative;isolation:isolate;background:none;border:none;color:inherit;font:600 15px/1.2 system-ui,sans-serif;border-radius:8px;cursor:pointer;min-height:44px}
+button:before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:#38685c;opacity:0;transition:opacity .18s}
+button:hover:before{opacity:.45}button[aria-pressed=true]:before{opacity:1}button:focus-visible{outline:2px solid #e0f592}
+.legend,.summary{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.legend{color:#c4dbd4;font:13px/1.3 system-ui,sans-serif;margin:6px 0 16px}
+.stack{display:grid;align-items:center}.stack>*{grid-area:1/1;opacity:0;transition:opacity .15s ease-out;pointer-events:none}
+.stack>[aria-hidden=false]{opacity:1;transition:opacity .22s cubic-bezier(.67,.05,.68,.82);pointer-events:auto}
+.read{font:normal clamp(24px,4vw,35px)/1 Georgia,serif;letter-spacing:-.03em;text-align:right}
+.pos{color:#e1f79b}.neg{color:#ffaf89}.summary b{font-size:17px}.plot{overflow:clip;position:relative;height:22px;margin:6px 0;background:#21463e;border-radius:4px}
+.plot:before{content:"";position:absolute;top:-4px;height:30px;left:66.6667%;border-left:1px solid #b7cfc4}
+.track,.point{position:absolute;inset:0;transform-origin:0 50%;transition:transform .23s ease-in-out}
+.track{height:3px;top:9.5px;background:#abe2d0}
+.point:after{content:"";position:absolute;width:12px;height:12px;left:-6px;top:5px;border-radius:50%;background:#f9f8ec;box-shadow:0 0 0 2px #112f2b}
+.interval{font:13px/1.35 system-ui;color:#bcdbd2;margin-bottom:14px}
+.desc{border-top:1px solid #54726a;padding-top:13px;color:#d1e6dd;font-size:15px}
+#study{margin:0 0 14px;font-size:15px}.status{margin:18px 0 0;font-size:15px;color:#455f57}
+a{color:#185c54}noscript{display:block;margin:9px 0}
+@media(max-width:520px){body{font-size:15px;padding-top:14px}.summary b{font-size:13px}button{font-size:13px;padding:3px}.interval,.legend{font-size:12px}#study,.desc,.status{font-size:14px}header,small,.cap{font-size:11px}h2{font-size:28px}}
+@media(prefers-reduced-motion:no-preference){main{animation:fade .2s ease}@keyframes fade{from{opacity:0}}::view-transition-group(*){animation-duration:.2s}}
+@media(prefers-reduced-motion:reduce){*,*:before{transition:none!important}::view-transition-group(*){animation:none!important}}
+
+.ready .controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.legend{position:relative}.legend i{position:absolute;left:66.6667%;transform:translateX(-50%);font-style:normal}
+#range{display:none;accent-color:#176252;width:100%;height:34px;margin:0;cursor:ew-resize}.ready #range{display:block}
+.result{font-size:21px;color:#964121;font-weight:600;font-variant-numeric:tabular-nums}
+label{font-weight:600}figure{margin:20px 0 10px;padding:16px 4px 0;border-block:1px solid #a3bbb0}
+svg{width:100%;height:119px;display:block;overflow:visible}.curve-label{font:14px system-ui,sans-serif;color:#3f6257}
+#dot{overflow:clip;overflow-clip-margin:12px;height:119px;margin-top:-119px;pointer-events:none;position:relative}
+#dot i{display:block;width:12px;height:12px;border-radius:50%;background:#a64218;position:absolute;left:-6px;top:-6px;box-shadow:0 0 0 3px #f7f6ee}
+#pin{position:relative;will-change:transform}
+#pin,#pin i{transition:transform .15s ease-out}
+@media(prefers-reduced-motion:reduce){#pin,#pin i{transition:none}}
+@media(max-width:438px){.legend i{display:none}.result{font-size:clamp(13px,4.2vw,17px)}button{font-size:12px}}
+</style>
+<header>TeloBench<span>Research · unranked</span></header>
+<main>
+<h1>When a useful signal stops travelling</h1>
+<p>Can two early measurements predict how much telomere length will change? We gave a model one more clue, <strong>how fast each cell culture grew</strong> compared with its lab’s typical pace.</p>
+<section aria-label="Effect of adding early growth on telomere forecasts">
+<div class="cap">Change in mean squared error</div>
+<div role="group" class="controls" aria-label="Training and comparison">
+<button aria-pressed="true">New lab</button><button aria-pressed="false">Same lab</button><button aria-pressed="false">Tougher test</button>
+</div>
+<noscript>Showing predictions transferred between labs.</noscript>
+<div aria-live="polite" aria-atomic="true">
+<div id="study" class="stack"><span data-n="0" aria-hidden="false">Fit in another lab. Compare with a model using earlier telomere change and timing alone.</span><span data-n="1" aria-hidden="true">Fit in the same lab, leaving the test donor out. Compare with earlier telomere change and timing alone.</span><span data-n="2" aria-hidden="true">Fit in another lab. Let the comparison model learn curves and interactions from telomere history and timing.</span></div>
+<div class="legend"><span>← Worse</span><i>0</i><span>Better →</span></div>
+<div class="summary"><b>Sturm · 9 donors</b><div class="stack read"><span data-n="0" aria-hidden="false"><span class="pos">+20.5%</span></span><span data-n="1" aria-hidden="true"><span class="pos">+6.0%</span></span><span data-n="2" aria-hidden="true"><span class="pos">+3.8%</span></span></div></div><div class="plot" aria-hidden="true"><i class="track" style="transform:translateX(67.31858564440874%) scaleX(0.24701238424018557)"></i><i class="point" style="transform:translateX(83.79025018763053%)"></i></div><div class="stack interval"><span data-n="0" aria-hidden="false">95% interval +0.8% to +30.4%</span><span data-n="1" aria-hidden="true">95% interval −13.4% to +20.0%</span><span data-n="2" aria-hidden="true">95% interval −13.6% to +20.0%</span></div><div class="summary"><b>Salpea · 4 donors</b><div class="stack read"><span data-n="0" aria-hidden="false"><span class="pos">+3.6%</span></span><span data-n="1" aria-hidden="true"><span class="pos">+2.8%</span></span><span data-n="2" aria-hidden="true"><span class="pos">+1.8%</span></span></div></div><div class="plot" aria-hidden="true"><i class="track" style="transform:translateX(62.72120702510324%) scaleX(0.17121815484970512)"></i><i class="point" style="transform:translateX(69.67508528674587%)"></i></div><div class="stack interval"><span data-n="0" aria-hidden="false">95% interval −4.7% to +15.8%</span><span data-n="1" aria-hidden="true">95% interval −7.1% to +19.9%</span><span data-n="2" aria-hidden="true">95% interval −8.3% to +15.0%</span></div><div class="summary"><b>Oja · 4 donors</b><div class="stack read"><span data-n="0" aria-hidden="false"><span class="neg">−43.2%</span></span><span data-n="1" aria-hidden="true"><span class="pos">+3.4%</span></span><span data-n="2" aria-hidden="true"><span class="neg">−50.5%</span></span></div></div><div class="plot" aria-hidden="true"><i class="track" style="transform:translateX(19.652116808678375%) scaleX(0.2942112935819902)"></i><i class="point" style="transform:translateX(30.651045993663804%)"></i></div><div class="stack interval"><span data-n="0" aria-hidden="false">95% interval −56.4% to −21.1%</span><span data-n="1" aria-hidden="true">95% interval −7.0% to +11.9%</span><span data-n="2" aria-hidden="true">95% interval −66.1% to −25.6%</span></div>
+<div class="stack desc"><span data-n="0" aria-hidden="false">Growth helped on average in both fibroblast studies. It hurt on all four Oja lines, where we averaged the two external forecasts.</span><span data-n="1" aria-hidden="true">All three estimates favor adding growth. Every range includes zero, so these small gains remain uncertain.</span><span data-n="2" aria-hidden="true">Giving the baseline more flexibility shrinks the apparent benefit in both fibroblast studies. Neither gain is clear.</span></div>
+</div>
+</section>
+<p class="status">Each dot shows the percentage reduction in squared error for changes in log telomere signal. Lines span 95% of paired donor resamples with predictions held fixed. With so few donors, these ranges can shift substantially.</p>
+<h2>Can a different blend fix it?</h2>
+<p>Both source studies used fibroblasts. The Oja study measured a different cell type and used a different assay. We tested eight later readings from four bone-marrow cell lines.</p>
+<figure>
+<figcaption>
+<label for="range">Weight on the Sturm forecast</label>
+<div class="curve-label">The remaining weight goes to Salpea. Above zero, adding growth makes the error larger.</div>
+</figcaption>
+<svg aria-label="Extra mean squared error on Oja, positive at every blend" role="img" viewBox="0 0 600 119" preserveAspectRatio="none">
+<path d="M0,27.607 L3,27.389 L6,27.176 L9,26.966 L12,26.760 L15,26.559 L18,26.362 L21,26.169 L24,25.980 L27,25.795 L30,25.614 L33,25.438 L36,25.265 L39,25.097 L42,24.933 L45,24.773 L48,24.617 L51,24.466 L54,24.318 L57,24.175 L60,24.035 L63,23.900 L66,23.769 L69,23.643 L72,23.520 L75,23.401 L78,23.287 L81,23.177 L84,23.071 L87,22.969 L90,22.871 L93,22.777 L96,22.688 L99,22.602 L102,22.521 L105,22.444 L108,22.371 L111,22.302 L114,22.238 L117,22.177 L120,22.121 L123,22.069 L126,22.021 L129,21.977 L132,21.937 L135,21.901 L138,21.870 L141,21.843 L144,21.819 L147,21.800 L150,21.785 L153,21.775 L156,21.768 L159,21.765 L162,21.767 L165,21.773 L168,21.783 L171,21.797 L174,21.815 L177,21.838 L180,21.864 L183,21.895 L186,21.929 L189,21.968 L192,22.012 L195,22.059 L198,22.110 L201,22.166 L204,22.225 L207,22.289 L210,22.357 L213,22.429 L216,22.505 L219,22.586 L222,22.670 L225,22.759 L228,22.852 L231,22.949 L234,23.050 L237,23.155 L240,23.265 L243,23.378 L246,23.496 L249,23.618 L252,23.744 L255,23.874 L258,24.008 L261,24.146 L264,24.289 L267,24.436 L270,24.586 L273,24.741 L276,24.900 L279,25.064 L282,25.231 L285,25.403 L288,25.578 L291,25.758 L294,25.942 L297,26.130 L300,26.323 L303,26.519 L306,26.720 L309,26.924 L312,27.133 L315,27.346 L318,27.563 L321,27.785 L324,28.010 L327,28.239 L330,28.473 L333,28.711 L336,28.953 L339,29.199 L342,29.449 L345,29.704 L348,29.962 L351,30.225 L354,30.492 L357,30.763 L360,31.038 L363,31.317 L366,31.601 L369,31.888 L372,32.180 L375,32.476 L378,32.776 L381,33.080 L384,33.388 L387,33.701 L390,34.017 L393,34.338 L396,34.663 L399,34.992 L402,35.325 L405,35.663 L408,36.004 L411,36.350 L414,36.699 L417,37.053 L420,37.411 L423,37.773 L426,38.140 L429,38.510 L432,38.885 L435,39.263 L438,39.646 L441,40.033 L444,40.425 L447,40.820 L450,41.219 L453,41.623 L456,42.031 L459,42.443 L462,42.859 L465,43.279 L468,43.703 L471,44.132 L474,44.564 L477,45.001 L480,45.442 L483,45.887 L486,46.336 L489,46.789 L492,47.247 L495,47.708 L498,48.174 L501,48.644 L504,49.118 L507,49.596 L510,50.079 L513,50.565 L516,51.056 L519,51.550 L522,52.049 L525,52.552 L528,53.060 L531,53.571 L534,54.086 L537,54.606 L540,55.130 L543,55.658 L546,56.190 L549,56.726 L552,57.266 L555,57.811 L558,58.359 L561,58.912 L564,59.469 L567,60.030 L570,60.595 L573,61.165 L576,61.738 L579,62.316 L582,62.898 L585,63.484 L588,64.074 L591,64.668 L594,65.266 L597,65.869 L600,66.475 L600,116 L0,116Z" fill="#e9c5aa" opacity=".55"/>
+<path d="M0,27.607 L3,27.389 L6,27.176 L9,26.966 L12,26.760 L15,26.559 L18,26.362 L21,26.169 L24,25.980 L27,25.795 L30,25.614 L33,25.438 L36,25.265 L39,25.097 L42,24.933 L45,24.773 L48,24.617 L51,24.466 L54,24.318 L57,24.175 L60,24.035 L63,23.900 L66,23.769 L69,23.643 L72,23.520 L75,23.401 L78,23.287 L81,23.177 L84,23.071 L87,22.969 L90,22.871 L93,22.777 L96,22.688 L99,22.602 L102,22.521 L105,22.444 L108,22.371 L111,22.302 L114,22.238 L117,22.177 L120,22.121 L123,22.069 L126,22.021 L129,21.977 L132,21.937 L135,21.901 L138,21.870 L141,21.843 L144,21.819 L147,21.800 L150,21.785 L153,21.775 L156,21.768 L159,21.765 L162,21.767 L165,21.773 L168,21.783 L171,21.797 L174,21.815 L177,21.838 L180,21.864 L183,21.895 L186,21.929 L189,21.968 L192,22.012 L195,22.059 L198,22.110 L201,22.166 L204,22.225 L207,22.289 L210,22.357 L213,22.429 L216,22.505 L219,22.586 L222,22.670 L225,22.759 L228,22.852 L231,22.949 L234,23.050 L237,23.155 L240,23.265 L243,23.378 L246,23.496 L249,23.618 L252,23.744 L255,23.874 L258,24.008 L261,24.146 L264,24.289 L267,24.436 L270,24.586 L273,24.741 L276,24.900 L279,25.064 L282,25.231 L285,25.403 L288,25.578 L291,25.758 L294,25.942 L297,26.130 L300,26.323 L303,26.519 L306,26.720 L309,26.924 L312,27.133 L315,27.346 L318,27.563 L321,27.785 L324,28.010 L327,28.239 L330,28.473 L333,28.711 L336,28.953 L339,29.199 L342,29.449 L345,29.704 L348,29.962 L351,30.225 L354,30.492 L357,30.763 L360,31.038 L363,31.317 L366,31.601 L369,31.888 L372,32.180 L375,32.476 L378,32.776 L381,33.080 L384,33.388 L387,33.701 L390,34.017 L393,34.338 L396,34.663 L399,34.992 L402,35.325 L405,35.663 L408,36.004 L411,36.350 L414,36.699 L417,37.053 L420,37.411 L423,37.773 L426,38.140 L429,38.510 L432,38.885 L435,39.263 L438,39.646 L441,40.033 L444,40.425 L447,40.820 L450,41.219 L453,41.623 L456,42.031 L459,42.443 L462,42.859 L465,43.279 L468,43.703 L471,44.132 L474,44.564 L477,45.001 L480,45.442 L483,45.887 L486,46.336 L489,46.789 L492,47.247 L495,47.708 L498,48.174 L501,48.644 L504,49.118 L507,49.596 L510,50.079 L513,50.565 L516,51.056 L519,51.550 L522,52.049 L525,52.552 L528,53.060 L531,53.571 L534,54.086 L537,54.606 L540,55.130 L543,55.658 L546,56.190 L549,56.726 L552,57.266 L555,57.811 L558,58.359 L561,58.912 L564,59.469 L567,60.030 L570,60.595 L573,61.165 L576,61.738 L579,62.316 L582,62.898 L585,63.484 L588,64.074 L591,64.668 L594,65.266 L597,65.869 L600,66.475" fill="none" stroke="#ae521f" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+<path d="M0 116 H600" stroke="#456c5d" vector-effect="non-scaling-stroke"/>
+</svg>
+<div id="dot" aria-hidden="true"><div id="pin" style="transform:translateX(50%)"><i style="transform:translateY(26.32260683988885px)"></i></div></div>
+<input id="range" type="range" min="0" max="100" value="50" step="1" aria-describedby="difference">
+<div class="summary curve-label"><span>All Salpea</span><span>All Sturm</span></div>
+<p id="difference" class="result"><output for="range">50% Sturm · +0.01446 excess MSE</output></p>
+</figure>
+<p><strong>Every blend lost.</strong> Changing the weights also failed when we removed one cell line at a time. This result applies to these two frozen forecasts on this small sample.</p>
+<h2>Five more fibroblast lines</h2>
+<p>We kept the coefficients fixed and tested another published figure. Adding growth <strong>raised average squared error by 34.8%</strong> against the history model. Only one of five lines improved. Timing and growth come from chart estimates, and the small sample leaves substantial uncertainty. <a href="EXTERNAL.md">How we read the chart</a></p>
+<h2>What the model can tell us</h2>
+<p>We can test whether early growth helps predict a later lab reading. The result depends on the cell type, assay and model. These experiments cannot show that maintaining telomeres prevents aging or is safe.</p>
+<p class="status"><a href="README.md">Read the study</a> · <a href="batch.json">Check the scores</a> · <a href="mixture.json">Inspect the curve</a></p>
+</main>
+<script>
+const vals=[[[83.79025018763053, 67.31858564440874, 0.24701238424018557], [69.67508528674587, 62.72120702510324, 0.17121815484970512], [30.651045993663804, 19.652116808678375, 0.2942112935819902]], [[71.69176537222617, 55.48931988343276, 0.27856097922593037], [69.03525549353695, 60.71882617714852, 0.22505752554238515], [69.46215724065779, 60.83795543758451, 0.15717905777643276]], [[69.8422972667846, 55.328292309703265, 0.2798065191669875], [68.194588242384, 59.761779766047766, 0.19432854684047315], [24.61163672588971, 11.59861389920297, 0.337382611781147]]], buttons=[...document.querySelectorAll('button')]
+buttons.forEach((b,i)=>b.onclick=()=>{
+ buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j))
+ document.querySelectorAll('[data-n]').forEach(n=>n.setAttribute('aria-hidden',Number(n.dataset.n)!==i))
+ document.querySelectorAll('.plot').forEach((el,h)=>{
+ const [mid,left,len]=vals[i][h]
+ el.children[0].style.transform='translateX('+left+'%) scaleX('+len+')'
+ el.children[1].style.transform='translateX('+mid+'%)'
+ })
+})
+const [q,d,c]=[-0.013366948500723095, 0.007097924448315866, 0.014256870572008511],control=document.querySelector('#range'),pin=document.querySelector('#pin'),out=document.querySelector('output')
+control.oninput=()=>{
+ const t=control.value/100,err=(q*t+d)*t+c
+ pin.style.transform='translateX('+control.value+'%)'
+ pin.firstElementChild.style.transform='translateY('+(116-6200*err)+'px)'
+ out.textContent=control.value+'% Sturm · +'+err.toFixed(5)+' excess MSE'
+ if(out.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)out.animate([{opacity:.75},{opacity:1}],{duration:160})
+}
+document.documentElement.classList.add('ready')
+</script></html>

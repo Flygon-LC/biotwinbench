@@ -1,0 +1,462 @@
+{
+  "probes": {
+    "27957": {
+      "ACD": 1,
+      "BRCA1": 2,
+      "CD14": 1,
+      "CD28": 3,
+      "CDKN1A": 1,
+      "CDKN2A": 3,
+      "ICOS": 1,
+      "IL6": 1,
+      "ITK": 1,
+      "LCK": 2,
+      "LMNB1": 1,
+      "LST1": 6,
+      "MCM2": 1,
+      "MCM5": 2,
+      "MKI67": 4,
+      "MLH1": 1,
+      "MSH2": 1,
+      "MSH6": 3,
+      "POLD1": 1,
+      "POLD2": 1,
+      "POLD3": 1,
+      "POLD4": 1,
+      "POLE": 1,
+      "POLE2": 1,
+      "POT1": 2,
+      "RAD51": 2,
+      "S100A8": 2,
+      "S100A9": 1,
+      "SERPINE1": 3,
+      "TERF1": 2,
+      "TERF2": 5,
+      "TINF2": 3,
+      "TOP2A": 2,
+      "XRCC1": 1
+    },
+    "28042": {
+      "ACD": 1,
+      "BRCA1": 1,
+      "CD14": 1,
+      "CD28": 1,
+      "CDKN1A": 2,
+      "CDKN2A": 2,
+      "ICOS": 1,
+      "IL6": 1,
+      "ITK": 2,
+      "LCK": 1,
+      "LMNB1": 1,
+      "LST1": 2,
+      "MCM2": 1,
+      "MCM5": 1,
+      "MKI67": 1,
+      "MLH1": 1,
+      "MSH2": 1,
+      "MSH6": 1,
+      "POLD1": 2,
+      "POLD2": 1,
+      "POLD3": 2,
+      "POLD4": 2,
+      "POLE": 2,
+      "POLE2": 1,
+      "POT1": 2,
+      "RAD51": 1,
+      "S100A8": 1,
+      "S100A9": 1,
+      "SERPINE1": 1,
+      "TERF1": 4,
+      "TERF2": 1,
+      "TINF2": 1,
+      "TOP2A": 1,
+      "XRCC1": 1
+    },
+    "93606": {
+      "ACD": 1,
+      "BRCA1": 1,
+      "CD14": 1,
+      "CD28": 1,
+      "CDKN1A": 1,
+      "CDKN2A": 1,
+      "ICOS": 1,
+      "IL6": 2,
+      "ITK": 1,
+      "LCK": 1,
+      "LMNB1": 1,
+      "LST1": 3,
+      "MCM2": 1,
+      "MCM5": 1,
+      "MKI67": 1,
+      "MLH1": 1,
+      "MSH2": 1,
+      "MSH6": 1,
+      "POLD1": 1,
+      "POLD2": 1,
+      "POLD3": 1,
+      "POLD4": 1,
+      "POLE": 1,
+      "POLE2": 1,
+      "POT1": 1,
+      "RAD51": 1,
+      "S100A8": 1,
+      "S100A9": 1,
+      "SERPINE1": 1,
+      "TERF1": 3,
+      "TERF2": 1,
+      "TINF2": 1,
+      "TOP2A": 1,
+      "XRCC1": 1
+    }
+  },
+  "27957": {
+    "people": 45,
+    "events": 15.0,
+    "pairs": 515,
+    "scores": {
+      "demo": {
+        "loss": 0.6679221,
+        "c": 0.5543689,
+        "penalty": 0.03
+      },
+      "immune": {
+        "loss": 0.5283129,
+        "c": 0.807767,
+        "penalty": 0.1
+      },
+      "no_shelterin": {
+        "loss": 0.5959268,
+        "c": 0.7339806,
+        "penalty": 0.3
+      },
+      "no_polymerase": {
+        "loss": 0.5889133,
+        "c": 0.7281553,
+        "penalty": 0.3
+      },
+      "add": {
+        "loss": 0.6003226,
+        "c": 0.7203883,
+        "penalty": 0.3
+      },
+      "link": {
+        "loss": 0.5960351,
+        "c": 0.7339806,
+        "penalty": 0.3,
+        "interaction": 0.029211
+      },
+      "flex": {
+        "loss": 0.6751315,
+        "c": 0.7436893,
+        "penalty": 10.0
+      },
+      "flex_link": {
+        "loss": 0.6745511,
+        "c": 0.7514563,
+        "penalty": 10.0
+      }
+    },
+    "gain": {
+      "chance": 14.0103084,
+      "demo": 10.7627746,
+      "immune": -12.8185757,
+      "no_shelterin": -0.0181778,
+      "no_polymerase": -1.2093081,
+      "add": 0.714191
+    },
+    "flex_gain": 0.0859758,
+    "worst_deletion": 0.5110996,
+    "target_range": [
+      -0.5704157,
+      2.1907768
+    ],
+    "refit_range": [
+      -14.9475255,
+      7.1239986
+    ],
+    "refit_median": -0.0897256,
+    "shuffle_tail": 0.192,
+    "penalty_check": {
+      "0.5": 2.9281684,
+      "2": -2.1938082
+    },
+    "other": {
+      "tcell+myeloid": 0.3685502,
+      "tcell+cycling": -0.6773128,
+      "tcell+repair": 0.6092035,
+      "tcell+senescence": -3.2795324,
+      "tcell+shelterin": 0.2721516,
+      "tcell+polymerase": 0.0043321,
+      "myeloid+cycling": -0.5192701,
+      "myeloid+repair": -0.0773374,
+      "myeloid+senescence": 0.1355215,
+      "myeloid+shelterin": 0.6184761,
+      "myeloid+polymerase": 0.1057205,
+      "cycling+repair": -2.3320185,
+      "cycling+senescence": 0.4052845,
+      "cycling+shelterin": -1.266765,
+      "cycling+polymerase": 0.6736917,
+      "repair+senescence": -0.690343,
+      "repair+shelterin": -0.0257549,
+      "repair+polymerase": -1.9616098,
+      "senescence+shelterin": 0.4898118,
+      "senescence+polymerase": 4.1695081
+    },
+    "rank_of_21": 2,
+    "omit": {
+      "TERF1": -0.1104652,
+      "TERF2": -0.5199859,
+      "POT1": -0.801943,
+      "TINF2": 1.7187884,
+      "ACD": 2.2259311,
+      "POLE": -1.9238125,
+      "POLE2": 0.4406353,
+      "POLD1": 1.3983592,
+      "POLD2": 0.1719875,
+      "POLD3": 0.5522255,
+      "POLD4": 1.8215958
+    },
+    "criteria": {
+      "size": true,
+      "all_basic": false,
+      "product": false,
+      "uncertainty": false,
+      "people": true,
+      "genes": false,
+      "flexible": true,
+      "shuffle": false
+    }
+  },
+  "93606": {
+    "people": 57,
+    "events": 34.0,
+    "pairs": 1146,
+    "scores": {
+      "demo": {
+        "loss": 0.6936679,
+        "c": 0.5471204,
+        "penalty": 0.03
+      },
+      "immune": {
+        "loss": 0.6228086,
+        "c": 0.6753927,
+        "penalty": 0.1
+      },
+      "no_shelterin": {
+        "loss": 0.6439949,
+        "c": 0.6492147,
+        "penalty": 0.3
+      },
+      "no_polymerase": {
+        "loss": 0.6311209,
+        "c": 0.6623037,
+        "penalty": 0.3
+      },
+      "add": {
+        "loss": 0.6426792,
+        "c": 0.6474695,
+        "penalty": 0.3
+      },
+      "link": {
+        "loss": 0.6419747,
+        "c": 0.6422339,
+        "penalty": 0.3,
+        "interaction": 0.029211
+      },
+      "flex": {
+        "loss": 0.6920474,
+        "c": 0.5636998,
+        "penalty": 10.0
+      },
+      "flex_link": {
+        "loss": 0.6919764,
+        "c": 0.5628272,
+        "penalty": 10.0
+      }
+    },
+    "gain": {
+      "chance": 7.3826308,
+      "demo": 7.4521571,
+      "immune": -3.077364,
+      "no_shelterin": 0.3137027,
+      "no_polymerase": -1.7197559,
+      "add": 0.1096154
+    },
+    "flex_gain": 0.0102623,
+    "worst_deletion": -0.1407982,
+    "target_range": [
+      -0.7556789,
+      1.009584
+    ],
+    "refit_range": [
+      -6.9614562,
+      7.9883573
+    ],
+    "refit_median": -0.0177278,
+    "shuffle_tail": 0.33,
+    "penalty_check": {
+      "0.5": -0.7488446,
+      "2": -0.2430265
+    },
+    "other": {
+      "tcell+myeloid": -0.9232588,
+      "tcell+cycling": -2.1726885,
+      "tcell+repair": -0.2794612,
+      "tcell+senescence": -4.7274582,
+      "tcell+shelterin": 0.0135899,
+      "tcell+polymerase": -0.0012082,
+      "myeloid+cycling": 0.6733576,
+      "myeloid+repair": 0.1220733,
+      "myeloid+senescence": 0.2700569,
+      "myeloid+shelterin": -0.5230469,
+      "myeloid+polymerase": 0.0459798,
+      "cycling+repair": -2.1133173,
+      "cycling+senescence": -0.069069,
+      "cycling+shelterin": -1.4750931,
+      "cycling+polymerase": 0.2018839,
+      "repair+senescence": -1.319587,
+      "repair+shelterin": 0.5898357,
+      "repair+polymerase": -0.3897994,
+      "senescence+shelterin": -1.2350103,
+      "senescence+polymerase": -3.9137108
+    },
+    "rank_of_21": 6,
+    "omit": {
+      "TERF1": -0.0420993,
+      "TERF2": -0.0415787,
+      "POT1": -0.1312776,
+      "TINF2": -0.6665816,
+      "ACD": 0.4796666,
+      "POLE": -0.027768,
+      "POLE2": 0.1192572,
+      "POLD1": 0.2863256,
+      "POLD2": 0.0613572,
+      "POLD3": 0.1959285,
+      "POLD4": -0.4515445
+    },
+    "criteria": {
+      "size": true,
+      "all_basic": false,
+      "product": false,
+      "uncertainty": false,
+      "people": false,
+      "genes": false,
+      "flexible": true,
+      "shuffle": false
+    }
+  },
+  "reverse": {
+    "people": 75,
+    "events": 43.0,
+    "pairs": 1954,
+    "scores": {
+      "demo": {
+        "loss": 0.6667893,
+        "c": 0.5757421,
+        "penalty": 0.03
+      },
+      "immune": {
+        "loss": 0.6507589,
+        "c": 0.6386899,
+        "penalty": 0.3
+      },
+      "no_shelterin": {
+        "loss": 0.7010082,
+        "c": 0.6090072,
+        "penalty": 0.3
+      },
+      "no_polymerase": {
+        "loss": 0.7169905,
+        "c": 0.593654,
+        "penalty": 0.3
+      },
+      "add": {
+        "loss": 0.728124,
+        "c": 0.5839304,
+        "penalty": 0.3
+      },
+      "link": {
+        "loss": 0.7433713,
+        "c": 0.5808598,
+        "penalty": 0.3,
+        "interaction": 0.2791732
+      },
+      "flex": {
+        "loss": 0.7801137,
+        "c": 0.5496418,
+        "penalty": 0.3
+      },
+      "flex_link": {
+        "loss": 0.7876875,
+        "c": 0.5609007,
+        "penalty": 0.3
+      }
+    },
+    "gain": {
+      "chance": -7.2458085,
+      "demo": -11.4851931,
+      "immune": -14.231446,
+      "no_shelterin": -6.0431685,
+      "no_polymerase": -3.679383,
+      "add": -2.0940489
+    },
+    "flex_gain": -0.9708489
+  },
+  "pooled": {
+    "people": 57,
+    "events": 34.0,
+    "pairs": 1146,
+    "scores": {
+      "demo": {
+        "loss": 0.7130042,
+        "c": 0.5471204,
+        "penalty": 0.03
+      },
+      "immune": {
+        "loss": 0.6025709,
+        "c": 0.6910995,
+        "penalty": 0.1
+      },
+      "no_shelterin": {
+        "loss": 0.6147058,
+        "c": 0.6780105,
+        "penalty": 0.1
+      },
+      "no_polymerase": {
+        "loss": 0.6029936,
+        "c": 0.6893543,
+        "penalty": 0.3
+      },
+      "add": {
+        "loss": 0.6042005,
+        "c": 0.6876091,
+        "penalty": 0.3
+      },
+      "link": {
+        "loss": 0.6128748,
+        "c": 0.6657941,
+        "penalty": 0.1,
+        "interaction": 0.1907676
+      },
+      "flex": {
+        "loss": 0.6498212,
+        "c": 0.6308901,
+        "penalty": 1.0
+      },
+      "flex_link": {
+        "loss": 0.6505105,
+        "c": 0.6291449,
+        "penalty": 1.0
+      }
+    },
+    "gain": {
+      "chance": 11.580863,
+      "demo": 14.043323,
+      "immune": -1.7099773,
+      "no_shelterin": 0.2978704,
+      "no_polymerase": -1.6386908,
+      "add": -1.4356564
+    },
+    "flex_gain": -0.1060748
+  }
+}

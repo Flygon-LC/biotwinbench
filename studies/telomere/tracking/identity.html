@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The wrong sample test · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+body{background:#f8f7f0;color:#152f32;margin:0 auto;padding:0 20px 32px;max-width:916px;font:16px/1.45 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0 15px;view-transition-name:brand;border-bottom:1px solid #aab8b0}
+header b{font-size:20px;letter-spacing:-.04em}
+header span,small{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase}
+h1,h2,.number{font:400 clamp(38px,5.6vw,60px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:27px 0 14px}
+h2{font-size:32px;margin:0}
+p{margin:10px 0}.intro{font-size:18px;max-width:735px}
+input{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:22px 0 12px}
+label{cursor:pointer;font-size:14px;font-weight:600;text-align:center;padding:10px 4px;border-radius:8px;border:1px solid #b6c4ba;position:relative;isolation:isolate;touch-action:manipulation}
+label:before{content:"";position:absolute;inset:0;background:#bce7c5;z-index:-1;border-radius:inherit;opacity:0;transition:opacity .18s}
+.pages,.bars{display:grid}
+.pages{background:#12333b;color:#fffdf6;border-radius:17px;padding:19px 27px}
+.view,.barpage{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s;display:grid;align-items:center}
+.view{grid-template-columns:1.08fr 1fr;gap:32px}
+#raw:checked~.tabs label[for="raw"]:before{opacity:1}
+#raw:focus-visible~.tabs label[for="raw"]{outline:3px solid #bb5024}
+#raw:checked~.pages .raw{opacity:1;visibility:visible;transition-delay:0s}
+#scaled:checked~.tabs label[for="scaled"]:before{opacity:1}
+#scaled:focus-visible~.tabs label[for="scaled"]{outline:3px solid #bb5024}
+#scaled:checked~.pages .scaled{opacity:1;visibility:visible;transition-delay:0s}
+#refit:checked~.tabs label[for="refit"]:before{opacity:1}
+#refit:focus-visible~.tabs label[for="refit"]{outline:3px solid #bb5024}
+#refit:checked~.pages .refit{opacity:1;visibility:visible;transition-delay:0s}
+#cap:checked~.tabs label[for="cap"]:before{opacity:1}
+#cap:focus-visible~.tabs label[for="cap"]{outline:3px solid #bb5024}
+#cap:checked~.pages .cap{opacity:1;visibility:visible;transition-delay:0s}
+#repeat:checked~.tabs label[for="repeat"]:before{opacity:1}
+#repeat:focus-visible~.tabs label[for="repeat"]{outline:3px solid #bb5024}
+#repeat:checked~.bars .repeat{opacity:1;visibility:visible;transition-delay:0s}
+#regression:checked~.tabs label[for="regression"]:before{opacity:1}
+#regression:focus-visible~.tabs label[for="regression"]{outline:3px solid #bb5024}
+#regression:checked~.bars .regression{opacity:1;visibility:visible;transition-delay:0s}
+
+svg{display:block;width:100%;overflow:visible}text{font:11px system-ui;fill:#d8e6df}
+path{fill:none;stroke:#38575d;stroke-width:.8}.zero{stroke:#cbe7e2;stroke-width:1;stroke-dasharray:4 4}
+circle{fill:#93e0c7;stroke:#0e3039;stroke-width:.9}circle.mark{fill:#ffc578}.label{fill:#ffce86;font-weight:bold;font-size:13px}
+aside small{color:#cde1db}.number{font-size:clamp(50px,6vw,72px);margin:11px 0 3px;color:#a0e5c7}.loss{color:#ffba96}
+aside p{font-size:15px;margin:5px 0 10px}.note{color:#d3e8e5;border-top:1px solid #426068;padding-top:12px;margin-top:16px}
+.read{font-size:14px;color:#365556;margin:9px 2px 24px}
+.detail{background:#e1ede5;padding:24px;border-radius:17px;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.detail .tabs{grid-template-columns:1fr 1fr;margin:0 0 14px}.detail label:before{background:white}
+.row{display:grid;grid-template-columns:100px 1fr 50px;align-items:center;gap:10px;margin:6px 0;font:600 14px system-ui}
+.row strong{font-variant-numeric:tabular-nums;text-align:right}.row div{background:#c6d9d0;border-radius:5px;overflow:hidden}.row i{display:block;background:#167566;height:12px}.row+.row i{background:#984326}
+.detail p,.barpage p{font-size:14px;margin:8px 0 0}
+footer{font-size:14px;color:#3b595d;margin-top:22px}a{color:inherit;text-underline-offset:3px}
+@media(max-width:690px){header span,small{font-size:10px}body{padding:0 12px 30px;max-width:490px}.intro{font-size:16px}.tabs{grid-template-columns:1fr 1fr;margin-top:16px}.pages,.detail{padding:15px}.view,.detail{grid-template-columns:1fr;gap:14px}.view{grid-template-rows:auto 1fr;align-items:start}.number{font-size:46px}svg{max-width:349px;margin:auto}aside{min-height:234px}aside p{font-size:14px}.row{grid-template-columns:87px 1fr 45px}h1{margin-top:22px}h2{font-size:27px}}
+@media(prefers-reduced-motion:no-preference){main{animation:enter .2s ease-out}@keyframes enter{from{opacity:0;transform:translateY(3px)}}::view-transition-group(*){animation-duration:.2s}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){transition:none!important;animation:none!important}}
+
+h1{text-wrap:balance}.item p,.scale{display:flex;justify-content:space-between}.item p{margin:13px 0 6px}.item b,.bound,strong{font-variant-numeric:tabular-nums}
+.rail{position:relative;height:23px;border-radius:6px;background:#264852}
+.rail:after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1px solid #fcfce5}
+.rail i,.rail em{position:absolute;top:0;bottom:0;border-radius:3px}.rail em{top:10px;bottom:auto;height:3px;background:white;box-shadow:0 0 2px #193632}
+.scale,.bound{font-size:13px;color:#cde1db}.scale{font-weight:bold;margin-top:12px}.bound{text-align:right;margin-top:5px}
+.detail small{display:block;margin-bottom:6px}.barpage p{margin-top:5px}
+@media(max-width:690px){.view{gap:20px}.item p{font-size:15px}.bound{font-size:12px}.number{margin-top:5px}}
+</style></head><body>
+<header><b>TeloBench</b><span>BioTwinBench · Research</span></header>
+<main><h1>The wrong sample test</h1>
+<p class="intro">Could you predict a blood telomere reading using <b>someone else’s cheek sample</b>? We tried every substitute from a different family in the same lab batch. Switch to the plate-adjusted readings to see what changes.</p>
+<section aria-label="Measurement and direction"><input type="radio" name="sample" id="raw" checked><input type="radio" name="sample" id="scaled" ><input type="radio" name="sample" id="refit" ><input type="radio" name="sample" id="cap" ><div class="tabs"><label for="raw">Blood · raw</label><label for="scaled">Blood · adjusted</label><label for="refit">Cheek · raw</label><label for="cap">Cheek · adjusted</label></div>
+<div class="pages"><div class="view raw"><div><small>Error reduction vs age and gender</small><div class="item"><p>Own sample<b>+81.5%</b></p>
+        <div class="rail"><i style="left:50%;width:40.75623375000001%;background:#91e5bd"></i>
+        <em style="left:83.38496264999999%;width:11.259796200000011%"></em></div>
+        <div class="bound">95% range &nbsp; +66.8 to +89.3%</div></div><div class="item"><p>Different family<b>+59.3%</b></p>
+        <div class="rail"><i style="left:50%;width:29.660979350000005%;background:#ffbf8e"></i>
+        <em style="left:59.9494407%;width:29.501896950000003%"></em></div>
+        <div class="bound">95% range &nbsp; +19.9 to +78.9%</div></div>
+    <div class="scale"><span>← Worse</span><span>0</span><span>Better →</span></div></div>
+    <aside><small>Raw · predicting blood</small>
+    <div class="number loss">+59.3%</div>
+    <p>using a different family’s sample</p><p>Even with the wrong person’s reading, the model kept much of its gain. Everyone in the comparison shared a batch with their substitute.</p>
+    <p class="note">Using the correct sample reduced error by 54.6% compared with the substitute.</p></aside></div><div class="view scaled"><div><small>Error reduction vs age and gender</small><div class="item"><p>Own sample<b>+31.3%</b></p>
+        <div class="rail"><i style="left:50%;width:15.6707782%;background:#91e5bd"></i>
+        <em style="left:52.60937255000001%;width:24.585490949999986%"></em></div>
+        <div class="bound">95% range &nbsp; +5.2 to +54.4%</div></div><div class="item"><p>Different family<b>-33.3%</b></p>
+        <div class="rail"><i style="left:33.374216849999996%;width:16.625783150000004%;background:#ffbf8e"></i>
+        <em style="left:14.424485400000002%;width:37.00913755%"></em></div>
+        <div class="bound">95% range &nbsp; -71.2 to +2.9%</div></div>
+    <div class="scale"><span>← Worse</span><span>0</span><span>Better →</span></div></div>
+    <aside><small>Plate-adjusted · predicting blood</small>
+    <div class="number ">-33.3%</div>
+    <p>using a different family’s sample</p><p>After the study’s plate adjustment, using another family’s reading increased error on average. The range includes zero.</p>
+    <p class="note">Using the correct sample reduced error by 48.5% compared with the substitute.</p></aside></div><div class="view refit"><div><small>Error reduction vs age and gender</small><div class="item"><p>Own sample<b>+81.8%</b></p>
+        <div class="rail"><i style="left:50%;width:40.904920849999996%;background:#91e5bd"></i>
+        <em style="left:83.42964915%;width:11.750526349999987%"></em></div>
+        <div class="bound">95% range &nbsp; +66.9 to +90.4%</div></div><div class="item"><p>Different family<b>+62.3%</b></p>
+        <div class="rail"><i style="left:50%;width:31.126888800000003%;background:#ffbf8e"></i>
+        <em style="left:63.4792324%;width:26.211374799999987%"></em></div>
+        <div class="bound">95% range &nbsp; +27.0 to +79.4%</div></div>
+    <div class="scale"><span>← Worse</span><span>0</span><span>Better →</span></div></div>
+    <aside><small>Raw · predicting cheek</small>
+    <div class="number loss">+62.3%</div>
+    <p>using a different family’s sample</p><p>Even with the wrong person’s reading, the model kept much of its gain. Everyone in the comparison shared a batch with their substitute.</p>
+    <p class="note">Using the correct sample reduced error by 51.8% compared with the substitute.</p></aside></div><div class="view cap"><div><small>Error reduction vs age and gender</small><div class="item"><p>Own sample<b>+30.8%</b></p>
+        <div class="rail"><i style="left:50%;width:15.402410149999994%;background:#91e5bd"></i>
+        <em style="left:52.7931055%;width:21.032433199999993%"></em></div>
+        <div class="bound">95% range &nbsp; +5.6 to +47.7%</div></div><div class="item"><p>Different family<b>-27.2%</b></p>
+        <div class="rail"><i style="left:36.411003199999996%;width:13.588996800000004%;background:#ffbf8e"></i>
+        <em style="left:4.151213300000002%;width:49.72480600000001%"></em></div>
+        <div class="bound">95% range &nbsp; -91.7 to +7.8%</div></div>
+    <div class="scale"><span>← Worse</span><span>0</span><span>Better →</span></div></div>
+    <aside><small>Plate-adjusted · predicting cheek</small>
+    <div class="number ">-27.2%</div>
+    <p>using a different family’s sample</p><p>After the study’s plate adjustment, using another family’s reading increased error on average. The range includes zero.</p>
+    <p class="note">Using the correct sample reduced error by 45.6% compared with the substitute.</p></aside></div></div></section>
+<p class="read">68 people · 15 eligible batches. Each person’s family and assay batch stayed out of training. Bars show how much a regression reduced mean squared log error. White lines show paired 95% bootstrap ranges. The lab’s plate adjustment could use information from the full study, so that comparison is exploratory.</p>
+<section class="detail" aria-label="Matching effect"><div><small>Simulator check · raw readings</small>
+<h2>What belongs to the person?</h2><p>We separated each batch average from the person’s deviation. Giving that deviation a weight from another tissue study helped in both directions. A regression that learned the weight locally remained competitive.</p></div>
+<div><input type="radio" name="direction" id="repeat" checked><input type="radio" name="direction" id="regression" ><div class="tabs"><label for="repeat">Predict blood</label><label for="regression">Predict cheek</label></div><div class="bars"><div class="barpage repeat"><p>Reduction in error on differences between people from separate families in one batch</p>
+        <p>Versus using only the batch signal<br><strong>+20.7% (+8.1 to +36.0)</strong></p>
+        <p>Versus learning the individual weight locally<br><strong>−3.4% (−42.1 to +16.4)</strong></p></div><div class="barpage regression"><p>Reduction in error on differences between people from separate families in one batch</p>
+        <p>Versus using only the batch signal<br><strong>+10.5% (+5.2 to +18.2)</strong></p>
+        <p>Versus learning the individual weight locally<br><strong>−16.8% (−71.5 to +14.6)</strong></p></div></div></div></section>
+<footer>The two tissues were sampled at the same visit. Shared lab conditions and differences between the people in each batch can both affect predictions. These scores cannot tell us how quickly someone ages.
+<p><a href="FINDINGS.md">Methods and results</a> &nbsp; · &nbsp; <a href="demo.html">Explore the follow-up tests</a> &nbsp; · &nbsp; <a href="https://doi.org/10.6084/m9.figshare.13872683.v2">Hastings · Figshare</a></p></footer>
+</main></body></html>

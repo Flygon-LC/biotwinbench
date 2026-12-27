@@ -1,0 +1,405 @@
+{
+  "matrix": "f7903910154d7f165265a80dfea0b498251b6f418d3de654684cefa25e9e89c2",
+  "plans": {
+    "BRIDGE.md": "6197c4070f7942f4e310f885c215f351123d7a5609e59f4a049d2be710fa2199",
+    "ASSAYS.md": "6f08936214499b6b60e069b0f0d8c66de54a7fb503173feaeaa4d46f1589f9bb"
+  },
+  "counts": {
+    "atlas": 11160,
+    "unique_primary_score": 8358,
+    "matched": 7529,
+    "clinical": 5407,
+    "measured": 5231,
+    "dated": 3300,
+    "timely": 1067,
+    "observed_past_half": 837
+  },
+  "weights": [
+    0.15337142,
+    0.44799587
+  ],
+  "main": {
+    "n": 172,
+    "events": 42,
+    "sites": 33,
+    "diseases": {
+      "BLCA": 39,
+      "BRCA": 71,
+      "THCA": 62
+    },
+    "scores": {
+      "clinical": {
+        "brier": 0.13934463,
+        "bias": 0.01957533,
+        "auc": 0.79908425
+      },
+      "proliferation": {
+        "brier": 0.14392161,
+        "bias": 0.0241909,
+        "auc": 0.79276557
+      },
+      "control": {
+        "brier": 0.15009894,
+        "bias": 0.02869873,
+        "auc": 0.77637363
+      },
+      "linked": {
+        "brier": 0.14678438,
+        "bias": 0.02942407,
+        "auc": 0.78708791
+      },
+      "rna_damage": {
+        "brier": 0.14602709,
+        "bias": 0.02901676,
+        "auc": 0.78956044
+      },
+      "score_damage": {
+        "brier": 0.14782208,
+        "bias": 0.03175818,
+        "auc": 0.79358974
+      },
+      "activity": {
+        "brier": 0.14666861,
+        "bias": 0.0298569,
+        "auc": 0.79652015
+      },
+      "activity_damage": {
+        "brier": 0.14700084,
+        "bias": 0.0310738,
+        "auc": 0.7956044
+      }
+    },
+    "gain": {
+      "clinical": -5.49444199,
+      "proliferation": -2.13951718,
+      "control": 2.06403848,
+      "linked": -0.14746322,
+      "rna_damage": -0.6668263,
+      "score_damage": 0.55556261,
+      "activity": -0.22651261
+    },
+    "omit": {
+      "BLCA": 2.98042546,
+      "BRCA": 1.15041329,
+      "THCA": 2.1079133
+    },
+    "tuned": 0.99258775,
+    "uncertainty": {
+      "valid": 500,
+      "fixed": {
+        "clinical": [
+          -12.06714729,
+          0.80495335
+        ],
+        "proliferation": [
+          -7.67905324,
+          2.80014207
+        ],
+        "control": [
+          -0.33552,
+          4.09679657
+        ],
+        "linked": [
+          -3.73731678,
+          4.28669077
+        ],
+        "rna_damage": [
+          -2.6398985,
+          1.56547281
+        ],
+        "score_damage": [
+          -0.07664401,
+          1.12082786
+        ],
+        "activity": [
+          -1.25070995,
+          0.96083371
+        ]
+      },
+      "refit": {
+        "clinical": [
+          -39.9129258,
+          4.01146803
+        ],
+        "proliferation": [
+          -26.85812856,
+          7.40985451
+        ],
+        "control": [
+          -11.04519895,
+          6.30919701
+        ],
+        "linked": [
+          -8.33467845,
+          11.68288039
+        ],
+        "rna_damage": [
+          -6.63128358,
+          5.80159095
+        ],
+        "score_damage": [
+          -1.78306837,
+          2.52655839
+        ],
+        "activity": [
+          -7.56686805,
+          2.68020155
+        ]
+      }
+    },
+    "panel": 0.69252285,
+    "placebo": {
+      "count": 5,
+      "brier_quantiles": [
+        0.14732052,
+        0.15156122,
+        0.15736191
+      ]
+    }
+  },
+  "one": {
+    "n": 412,
+    "events": 26,
+    "sites": 51,
+    "diseases": {
+      "BLCA": 80,
+      "BRCA": 183,
+      "THCA": 149
+    },
+    "scores": {
+      "clinical": {
+        "brier": 0.05447264,
+        "bias": 0.00371226,
+        "auc": 0.80858908
+      },
+      "proliferation": {
+        "brier": 0.05413713,
+        "bias": 0.00512676,
+        "auc": 0.81566361
+      },
+      "control": {
+        "brier": 0.05509286,
+        "bias": 0.00796942,
+        "auc": 0.78323037
+      },
+      "linked": {
+        "brier": 0.05510749,
+        "bias": 0.0110198,
+        "auc": 0.80400558
+      },
+      "rna_damage": {
+        "brier": 0.05514566,
+        "bias": 0.00960481,
+        "auc": 0.78930849
+      },
+      "score_damage": {
+        "brier": 0.05548356,
+        "bias": 0.00841644,
+        "auc": 0.77560781
+      },
+      "activity": {
+        "brier": 0.05543174,
+        "bias": 0.0086274,
+        "auc": 0.777501
+      },
+      "activity_damage": {
+        "brier": 0.05544188,
+        "bias": 0.00875824,
+        "auc": 0.77789956
+      }
+    },
+    "gain": {
+      "clinical": -1.77931695,
+      "proliferation": -2.4100839,
+      "control": -0.63350834,
+      "linked": -0.60680765,
+      "rna_damage": -0.53716534,
+      "score_damage": 0.0751166,
+      "activity": -0.01828939
+    }
+  },
+  "three": {
+    "n": 97,
+    "events": 45,
+    "sites": 27,
+    "diseases": {
+      "BLCA": 28,
+      "BRCA": 35,
+      "THCA": 34
+    },
+    "scores": {
+      "clinical": {
+        "brier": 0.1638709,
+        "bias": 0.03664092,
+        "auc": 0.82136752
+      },
+      "proliferation": {
+        "brier": 0.1657278,
+        "bias": 0.0256288,
+        "auc": 0.81880342
+      },
+      "control": {
+        "brier": 0.17735055,
+        "bias": 0.0112038,
+        "auc": 0.7965812
+      },
+      "linked": {
+        "brier": 0.15756352,
+        "bias": 0.00137464,
+        "auc": 0.84850427
+      },
+      "rna_damage": {
+        "brier": 0.18007972,
+        "bias": 0.02116365,
+        "auc": 0.7965812
+      },
+      "score_damage": {
+        "brier": 0.17428775,
+        "bias": 0.01887851,
+        "auc": 0.81452991
+      },
+      "activity": {
+        "brier": 0.17279636,
+        "bias": 0.01402354,
+        "auc": 0.81495726
+      },
+      "activity_damage": {
+        "brier": 0.17536944,
+        "bias": 0.02030223,
+        "auc": 0.81474359
+      }
+    },
+    "gain": {
+      "clinical": -7.01682972,
+      "proliferation": -5.81775922,
+      "control": 1.11705739,
+      "linked": -11.30079134,
+      "rna_damage": 2.61566501,
+      "score_damage": -0.62063666,
+      "activity": -1.48908447
+    }
+  },
+  "alternative": {
+    "n": 172,
+    "events": 42,
+    "sites": 33,
+    "diseases": {
+      "BLCA": 39,
+      "BRCA": 71,
+      "THCA": 62
+    },
+    "scores": {
+      "clinical": {
+        "brier": 0.13934463,
+        "bias": 0.01957533,
+        "auc": 0.79908425
+      },
+      "proliferation": {
+        "brier": 0.14392161,
+        "bias": 0.0241909,
+        "auc": 0.79276557
+      },
+      "control": {
+        "brier": 0.15009894,
+        "bias": 0.02869873,
+        "auc": 0.77637363
+      },
+      "linked": {
+        "brier": 0.14678438,
+        "bias": 0.02942407,
+        "auc": 0.78708791
+      },
+      "rna_damage": {
+        "brier": 0.14602709,
+        "bias": 0.02901676,
+        "auc": 0.78956044
+      },
+      "score_damage": {
+        "brier": 0.14782208,
+        "bias": 0.03175818,
+        "auc": 0.79358974
+      },
+      "activity": {
+        "brier": 0.14654186,
+        "bias": 0.02955304,
+        "auc": 0.79652015
+      },
+      "activity_damage": {
+        "brier": 0.14646092,
+        "bias": 0.03036113,
+        "auc": 0.79615385
+      }
+    },
+    "gain": {
+      "clinical": -5.10697115,
+      "proliferation": -1.76436866,
+      "control": 2.42374776,
+      "linked": 0.22036868,
+      "rna_damage": -0.29708683,
+      "score_damage": 0.92081237,
+      "activity": 0.05523531
+    }
+  },
+  "late": {
+    "n": 106,
+    "events": 17,
+    "sites": 17,
+    "diseases": {
+      "BRCA": 53,
+      "THCA": 53
+    },
+    "scores": {
+      "clinical": {
+        "brier": 0.14983471,
+        "bias": 0.02906337,
+        "auc": 0.58691342
+      },
+      "proliferation": {
+        "brier": 0.15299654,
+        "bias": 0.03022849,
+        "auc": 0.61335096
+      },
+      "control": {
+        "brier": 0.15860875,
+        "bias": 0.02953118,
+        "auc": 0.62392597
+      },
+      "linked": {
+        "brier": 0.15061055,
+        "bias": 0.03435453,
+        "auc": 0.6688698
+      },
+      "rna_damage": {
+        "brier": 0.14577195,
+        "bias": 0.0332143,
+        "auc": 0.6827495
+      },
+      "score_damage": {
+        "brier": 0.15299803,
+        "bias": 0.03015112,
+        "auc": 0.65796431
+      },
+      "activity": {
+        "brier": 0.15018448,
+        "bias": 0.02983587,
+        "auc": 0.66820886
+      },
+      "activity_damage": {
+        "brier": 0.15066601,
+        "bias": 0.03093604,
+        "auc": 0.66093853
+      }
+    },
+    "gain": {
+      "clinical": -0.55481028,
+      "proliferation": 1.52326203,
+      "control": 5.00775971,
+      "linked": -0.03681832,
+      "rna_damage": -3.35733375,
+      "score_damage": 1.52422169,
+      "activity": -0.32062106
+    }
+  },
+  "met": false,
+  "interaction": false
+}

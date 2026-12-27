@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same person, different signal · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#132f35;--muted:#496468;--line:#b9cbc4;--green:#146956;--rust:#a14020;background:#f8f7f0;color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+body{margin:0 auto;padding:0 22px 50px;max-width:924px}
+header,.rail,.axis,.key{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:20px 0 15px;border-bottom:1px solid var(--line);view-transition-name:brand}
+header b{letter-spacing:-.035em;font-size:21px}
+small,header span,.axis,.tag,.ci{font:600 12px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em}
+header span,.caption,footer{color:var(--muted)}
+main{animation:arrive .21s both}
+@keyframes arrive{from{opacity:0;transform:translateY(3px)}}
+h1,h2,.big{font:400 clamp(42px,6.5vw,66px)/1.01 Georgia,serif;letter-spacing:-.045em;margin:27px 0 12px;text-wrap:balance}
+h2{font-size:32px;margin:0 0 12px}
+p{margin:10px 0;max-width:80ch}
+.intro{font-size:19px;max-width:720px;margin-bottom:22px}
+.caption,footer{font-size:14px}
+section,footer{margin-top:25px;padding-top:23px;border-top:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+input{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+label{border:1px solid var(--line);border-radius:8px;cursor:pointer;position:relative;isolation:isolate;font-weight:650;text-align:center;align-content:center;padding:10px}
+label:before{content:"";position:absolute;inset:0;background:#d4ebe0;box-shadow:inset 0 0 0 1px var(--green);border-radius:7px;opacity:0;transition:opacity .18s;z-index:-1}
+label:hover{outline:1px solid var(--green)}
+.panels{display:grid}
+.view{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s;min-width:0}
+%%switch%%
+.instrument{background:#14343a;color:#fbf9ee;padding:23px 26px;border-radius:14px}
+.instrument small,.axis{color:#c1dcd7}
+.instrument p{font-size:15px;max-width:650px}
+.rail{margin:14px 0 0;align-items:baseline}
+.rail strong{font-size:17px}.rail strong span{font-weight:400}
+.big{font-size:43px;margin:0;font-variant-numeric:tabular-nums}
+.good{color:#a7e6ca}.bad{color:#ffb691}
+.track{position:relative;height:27px;margin:5px 0 2px;background:linear-gradient(90deg,transparent 49.83%,#fff8 49.83% 50.17%,transparent 50.17%)}
+.track:before{content:"";position:absolute;top:13px;left:0;right:0;height:1px;background:#679096}
+.segment{position:absolute;top:12px;height:3px;background:currentColor;border-radius:2px}
+.dot{width:14px;height:14px;position:absolute;border-radius:50%;background:currentColor;top:6px;transform:translateX(-50%);box-shadow:0 0 0 2px #14343a}
+.ci{color:#d4e9e1;font-weight:400;text-transform:none}
+.axis{margin-top:14px;font-size:11px;letter-spacing:0;position:relative}
+.axis span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+.insight{background:#e7ede4;border-left:3px solid #28755d;padding:13px 18px;margin:15px 0}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{padding:13px 16px;border:1px solid var(--line);border-radius:9px;min-width:0}
+.tile b{display:block;font-size:28px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--green)}
+.tile small{color:var(--muted)}
+.tile .ci{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:10px 5px;text-align:right}
+tr>:first-child{text-align:left;padding-left:0}
+a{color:#135c52;text-underline-offset:3px}
+@media(max-width:630px){
+body{padding:0 14px 32px}header span{font-size:10px}.intro{font-size:17px}
+label{font-size:14px;padding:10px 4px}h2{font-size:28px}
+.instrument{padding:16px}.rail strong{font-size:15px}.rail strong span{display:block;font-size:13px}
+.rail{align-items:center}.big{font-size:34px}.ci{font-size:11px}
+.tiles{grid-template-columns:1fr}.tile{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;padding:8px 12px}
+.tile b{grid-area:1/2/3/3;font-size:24px}
+table{font-size:13px}th,td{padding:10px 3px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}}
+</style></head>
+<body><header><b>TeloBench</b><span>BioTwinBench · Study</span></header>
+<main>
+<h1>Same person, different signal</h1>
+<p class="intro">Blood helped estimate a tumor’s relative telomere content when both samples were read the same way. Switching the blood measurement to exome sequencing made the prediction worse.</p>
+%%experiment%%
+<p class="caption">Dots show the change in squared error from adding blood to a model using age, sex and tumor features. Lines show paired 95% intervals with refitting. Both rows use the same people, tumor samples and model coefficients. Only the blood measurement changes.</p>
+<section><h2>Where the signal breaks</h2>
+<p>We trained the model on 1,435 tumors in 17 projects outside the US. It estimates a sample’s position among similar tumors. Each person in the two tests had blood and tumor samples measured by two methods.</p>
+%%swap%%
+<p class="caption">Here the comparison is against the model with the original blood measurement. The chart above compares both versions against the model without blood.</p></section>
+<section><h2>Can one disagreement predict another?</h2>
+<p>For each person, we measured how far their blood sample moved up or down the ranking when the method changed. That shift helped predict the corresponding shift for their tumor.</p>
+<div class="tiles">%%cards%%</div>
+<p class="caption">Error reduction relative to using genomic context and the average comparison-sample reading. The third group includes non-tumor tissue and metastatic samples. These panels motivated the final check below.</p>
+<div class="insight">%%final%%</div>
+<p>The two raw readings worked about as well as their average and difference. Shared measurement effects can look like a biological connection. These data cannot tell us how much comes from each.</p>
+</section>
+<section><h2>Did the tissue simulator help?</h2>
+<p>%%tissue%%</p>
+<p>All three samples were measured at the same center with the same method. A simple fixed weight did slightly better. The smaller cross-method check included only 33 people.</p>
+</section>
+<section><h2>What would change the conclusion?</h2>
+<p>Repeat the comparison in another study that measures the same samples independently. A link that survives a method change would be more convincing. These results concern existing samples and cannot establish future cancer risk, aging speed or the safety of changing telomerase activity.</p></section>
+<footer>Retrospective research · Official scores unchanged<br>
+<a href="README.md">Methods and replay</a> · <a href="https://doi.org/10.1038/ng.3781">TCGA measurements</a> · <a href="https://doi.org/10.1038/s41467-019-13824-9">PCAWG</a> · <a href="https://doi.org/10.1126/science.aaz6876">GTEx</a></footer>
+</main></body></html>

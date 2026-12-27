@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A later biopsy · TeloBench</title>
+<style>
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.2s}
+*{box-sizing:border-box}
+:root{--fg:#143933;--muted:#486561;--line:#d4dfd8;--teal:#006c5c;--rust:#9b432c;--paper:#f7f7ef;--zero:50%}
+body{margin:0;background:var(--paper);color:var(--fg);font:16px/1.45 system-ui,sans-serif}
+main,header,footer{max-width:870px;margin:auto;padding:0 22px}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:20px}
+header{font-size:16px;font-weight:700;letter-spacing:-.6px}
+header em{font:11px ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+header strong:before{display:inline-block;content:"";width:5px;height:14px;transform:rotate(26deg);border-radius:2px;box-shadow:8px -2px 0 #81af91;margin-right:17px;background:var(--teal)}
+h1,h2,p{margin:0}h1,h2{font:normal clamp(37px,6.2vw,64px)/1.02 Georgia,serif;letter-spacing:-.046em;text-wrap:balance}
+h1{padding:24px 0 16px;border-top:1px solid var(--line)}h2{font-size:clamp(26px,4vw,36px);margin:27px 0 10px}
+p{max-width:72ch;color:var(--muted);text-wrap:pretty}
+.intro{max-width:66ch;font-size:clamp(16px,2.25vw,19px);margin-bottom:22px}
+.box{padding:22px 28px;border-radius:18px;border:1px solid var(--line);background:#fffefa;box-shadow:0 12px 38px -20px #173f3730}
+.label,.tabs{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.label{font-weight:650;font-size:18px;letter-spacing:-.4px}
+.tabs{display:none;gap:1px;border-radius:10px;padding:3px;background:#edf0e8;position:relative;isolation:isolate}
+.live .tabs{display:flex}
+button{background:transparent;position:relative;border:none;font:600 14px/1 system-ui;color:var(--fg);padding:12px 10px;cursor:pointer}
+button:before{content:"";position:absolute;inset:0;background:#16483f;border-radius:8px;opacity:0;z-index:-1;transition:opacity .18s}
+button[aria-pressed=true]{color:#fff}button[aria-pressed=true]:before{opacity:1}
+button:focus-visible{outline:3px solid #ce873e;border-radius:8px}
+.panels{display:grid}article{grid-area:1 / 1;transition:opacity .2s,transform .2s;align-self:stretch}
+article:not(:first-child){visibility:hidden}
+.live article{visibility:visible}
+article:not(.on):not(:first-child),.live article:not(.on){opacity:0;transform:translateY(4px);pointer-events:none}
+.desc{margin:9px 0 17px;min-height:3.25em;font-size:15px}
+.row,.head{display:grid;grid-template-columns:110px 1fr 143px;gap:14px;align-items:center}
+.head{font-size:14px;padding:7px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.row{--tone:var(--teal);font-weight:550;min-height:55px;border-bottom:1px solid #edf0e9}
+.row.neg{--tone:var(--rust)}
+.row small{color:var(--muted);font-weight:400}
+.rail,.axis{position:relative;font:12px ui-monospace,monospace}
+.rail{height:100%;display:flex;align-items:center;background:linear-gradient(to right,#f9efe838 var(--zero),#eff7f13b 0)}
+.rail:before{content:"";position:absolute;left:var(--zero);height:100%;border-left:1px dashed #819b92}
+.axis{height:1.2em}.axis span{position:absolute}.axis span:nth-child(2){transform:translateX(-50%)}.axis span:last-child{right:0}
+.rail i{position:absolute;height:2px;background:var(--tone);border-radius:3px}
+.rail b{position:absolute;transform:translateX(-50%);height:11px;width:11px;background:var(--tone);border-radius:50%;box-shadow:0 0 0 1.5px #fffefa}
+output,.head strong:last-child{text-align:right}
+output{font:600 18px/1.25 ui-monospace,monospace;color:var(--tone);letter-spacing:-.5px}
+output small{display:block;font-size:12px}
+.key{margin-top:16px;font-size:14px}
+footer{justify-content:flex-start;flex-wrap:wrap;gap:20px;font-size:14px;margin-top:18px;border-top:1px solid var(--line)}
+a{color:var(--teal);text-underline-offset:3px}
+@media(max-width:650px){header,main,footer{padding-inline:14px}header{padding-block:14px}.box{padding:15px 12px}.live .tabs{display:grid;width:100%;grid-template-columns:repeat(2,1fr)}button{padding:13px 0;font-size:13px}.desc{font-size:14px;min-height:5.95em;margin:6px 0}.row,.head{grid-template-columns:68px 1fr 93px;gap:5px;font-size:13px}.row{min-height:49px}.row span{font-size:11px}.row span small{font-size:11px;display:block}.axis{font-size:10px}output{font-size:15px}output small{font-size:10px}.rail b{height:9px;width:9px}.key{font-size:13px}h1{padding:18px 0 12px}}
+@media(prefers-reduced-motion:no-preference){main{animation:enter .2s ease-out}@keyframes enter{from{opacity:0;transform:translateY(4px)}}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}::view-transition-group(*){animation:none}}
+.follow{margin:22px 0;background:#153f38;color:#fbfbf2;padding:20px;border-radius:16px}
+.follow h2{margin-top:0}.follow p{color:#e0eee8;font-size:15px}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.cards div{border-top:1px solid #5a8279;padding-top:10px}.cards strong{display:block;color:#b4f1c5;font:normal 34px Georgia,serif}
+.cards small{display:block;font-size:13px}.cards a{color:#e0eee8}
+@media(max-width:600px){.cards{grid-template-columns:1fr}.cards div{display:grid;grid-template-columns:1fr 1fr;align-items:center}.cards strong{font-size:26px;text-align:right}.cards small{grid-column:1/-1}}
+
+.blend{display:none}.live .blend{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.blend label{position:relative;flex:1;min-width:46px;text-align:center;cursor:pointer;font-weight:650;font-size:14px}
+.blend input{position:absolute;opacity:0}
+.blend span{display:block;background:#e6ede7;border-radius:8px;padding:12px 0}
+.blend :checked+span{color:#fff;background:var(--fg)}
+.blend :focus-visible+span{outline:3px solid #ce873e;outline-offset:2px}
+.results{display:grid;grid-template-columns:1fr 1fr;margin:14px 0;gap:12px}
+.results div{min-width:0;display:grid;padding:10px 12px;background:#eef3ee;border-radius:9px;font-size:13px}
+.results b{grid-area:2/1;opacity:0;color:var(--fg);font:normal clamp(22px,6vw,30px) Georgia,serif;transition:opacity .16s}
+.results b.active{opacity:1}
+@media(prefers-reduced-motion:no-preference){.blend :checked+span{animation:select .16s ease-out}@keyframes select{from{opacity:.6;transform:translateY(2px)}}}
+</style>
+<header><strong>TeloBench</strong><em>Research study · 47</em></header>
+<main>
+<h1>What carries over to a second biopsy?</h1>
+<p class="intro">We gave two models the same starting measurements from a breast tumor. One also knew which genes sit near each other on a chromosome. Could it predict whose RNA readings would be higher a few weeks later?</p>
+<section class="follow"><h2>A small gain on a wider panel</h2>
+<p>In two outside studies, adding location reduced squared error for genes linked to telomeres. The original five-gene test failed. We tried the wider panel after seeing that result.</p>
+@@CARDS@@
+</section>
+<section class="box" aria-label="Error reduction by study and gene set">
+<div class="label">Choose the genes<div class="tabs" role="group" aria-label="Gene set">@@BUTTONS@@</div></div>
+<div class="panels" aria-live="polite">@@PANELS@@</div>
+<p class="key">Positive means less squared error. Lines show 95% ranges from resampling people. A line crossing zero leaves the direction uncertain. Counts show paired samples. Studies A, B and C may overlap. See the methods for study names.</p>
+</section>
+<h2>What did the second model know?</h2>
+<p>Both models saw the starting RNA level of each gene and thousands of other readings. Both learned which genes tend to vary together. The wider model also saw the average for the other genes on the same chromosome arm and for its 20 nearest neighbors there.</p>
+<h2>How much should we trust the map?</h2>
+<section class="box">
+<p>Replay the wider telomere panel. Start at the control forecast (0×). Move to the fitted model (1×), reverse its adjustment (−1×) or double it (2×).</p>
+@@REPLAY@@
+<p class="key">Change in squared error relative to the control, with positive values for improvement. Only 1× was the fitted comparison. The other settings illustrate sensitivity and must stay out of model selection.</p>
+</section>
+<h2>What if we scramble the map?</h2>
+<p>@@NULL@@</p>
+<h2>Why the caution?</h2>
+<p>We trained on 157 pairs and explored the wider panel after the first model failed. The forecast concerns relative RNA levels among people who returned for another biopsy. It can pick up stable differences between tumors. It cannot tell us whether telomeres grew, whether DNA copying got more accurate, or whether anyone aged more slowly.</p>
+</main>
+<footer><a href="README.md">Study &amp; replay</a><a href="results.json">Original scores</a><a href="shared.json">Wider panel</a><a href="audit.json">Stress tests</a></footer>
+<script>
+const tabs=[...document.querySelectorAll('button')],frames=[...document.querySelectorAll('article')];
+function choose(i){
+ tabs.forEach((tab,j)=>{
+ tab.setAttribute('aria-pressed',String(i===j));
+ frames[j].classList.toggle('on',i===j);
+ frames[j].setAttribute('aria-hidden',String(i!==j));
+ });
+}
+tabs.forEach((b,j)=>b.addEventListener('click',()=>choose(j)));
+choose(0);
+document.querySelectorAll('.blend input').forEach(input=>input.addEventListener('change',()=>{
+  document.querySelectorAll('.results b').forEach(el=>{
+    const on=el.dataset.w===input.value;
+    el.classList.toggle('active',on);
+    el.setAttribute('aria-hidden',String(!on));
+  });
+}));
+document.documentElement.classList.add('live');
+</script>
+</html>

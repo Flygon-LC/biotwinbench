@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeloBench · From birth to age four</title>
+<style>@style@
+h1{max-width:740px}footer{margin-top:30px}a{color:var(--teal)}
+.axis{margin:12px 0 0;position:relative;font-variant-numeric:tabular-nums}
+.axis span:nth-child(2){position:absolute;left:20%;transform:translateX(-50%)}
+.line{padding:10px 0 5px;border-bottom:1px solid var(--line)}
+.line div{display:flex;align-items:center;justify-content:space-between;gap:5px;font:500 15px system-ui}
+.line strong{font:600 14px ui-monospace,monospace;white-space:nowrap}
+.line .track{height:32px;position:relative;background:linear-gradient(90deg,transparent calc(20% - .5px),var(--sub) calc(20% - .5px),var(--sub) calc(20% + .5px),transparent calc(20% + .5px))}
+.track i{position:absolute;height:8px;background:var(--teal);border-radius:2px}
+.track i.cross{background:#915322}
+section>p{margin-top:6px}article>p:last-child{font-size:13px;margin-top:20px}
+@media(max-width:500px){.line div{font-size:13px}.line strong{font-size:12px}header{letter-spacing:.5px}}
+@view-transition{navigation:auto}header{view-transition-name:mast}
+@media(prefers-reduced-motion:no-preference){::view-transition-group(root){animation-duration:.2s}::view-transition-old(mast){animation:none;opacity:0}::view-transition-new(mast){animation:none}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+</style>
+<main><header><span>BIOTWINBENCH / TELOBENCH</span><span>FROM BIRTH TO FOUR</span></header>
+<article>
+<h1>What does a second tissue tell us at birth?</h1>
+<p>In a Belgian study, a score combining placenta and cord blood tracked a child’s blood telomere reading at age four more closely than cord blood alone. A simple average might work just as well.</p>
+<nav aria-label="Information used"><input type="radio" name="view" id="controls" checked><label for="controls"><span>Any 242 children</span></label><input type="radio" name="view" id="tissues"><label for="tissues"><span>Use group counts</span></label></nav>
+<p class="guide">The study reported cord blood results for 273 children. Only 242 had placenta readings. Explore what changes when we use five group counts from the published figure to narrow the possibilities.</p>
+<div class="views"><div class="view first">@main@</div><div class="view second">@grouped@</div></div>
+<footer><h2>Does this validate the simulator?</h2>
+<p>A single stable trait measured with noise can reproduce every correlation in the main range. The second tissue might simply give us a better reading of that trait. A regression with both inputs can match or beat the model on these data.</p>
+<p>Samples for each child shared a lab plate. That might explain part of the association. With ten times the assumed plotting error, even the comparison with cord blood becomes uncertain.</p>
+<p>This is a retrospective check of published summaries. It tells us about relative telomere readings. It cannot establish a change in aging rate.</p></footer>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7808927/#fig0002">Original study</a> · <a href="README.md">Methods</a> · <a href="../longitudinal/demo.html">Growth and function</a> · <a href="../tissues/demo.html">Adult tissues</a></p>
+</article></main></html>
